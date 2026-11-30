@@ -1,6 +1,6 @@
 'use client';
 
-import { NetworkType, STATUS, WalletSource } from '@dimensiondev/enums';
+import { NetworkType, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
@@ -47,12 +47,12 @@ import {
     isWalletFabOnlyPath,
     isWalletOnDemandPath as isWalletOnDemandPathname,
 } from '#/helpers/walletDockPaths.js';
-import { useAllConnections } from '#/hooks/useAllConnections.js';
 import { useAppKitAccounts } from '#/hooks/useAppKitAccounts.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { useIsCreatedPrivyWallet } from '#/hooks/useIsCreatedPrivyWallet.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useOpenContextualFireflyWallet } from '#/hooks/useOpenContextualFireflyWallet.js';
+import { usePrivyWallets } from '#/hooks/usePrivyWallets.js';
 import { useResumePendingPrediction } from '#/hooks/useResumePendingPrediction.js';
 import { captureFireflyWalletEvent } from '#/providers/telemetry/captureFireflyWalletEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';
@@ -96,7 +96,7 @@ export function FireflyWallet() {
     const isConnected = useFireflyWalletStore((state) => state.isConnected);
     const setWallet = useFireflyWalletStore((state) => state.setWallet);
     const { updateFireflyWalletIsOpen, subscribeToWalletEvents } = useGlobalState();
-    const allConnectionsQuery = useAllConnections();
+    const { wallets: privyWallets } = usePrivyWallets();
     const appKitAccounts = useAppKitAccounts();
     const isMobile = useMediaQuery(MOBILE_WALLET_QUERY);
     const isDocked = useMediaQuery(DOCKED_WALLET_QUERY);
@@ -153,12 +153,6 @@ export function FireflyWallet() {
         handleRefresh();
     }, [handleRefresh]);
 
-    const privyConnections = useMemo(() => {
-        if (!allConnectionsQuery.data) return [];
-        const { connected } = allConnectionsQuery.data;
-        return connected.filter((connection) => connection.source === WalletSource.Privy);
-    }, [allConnectionsQuery.data]);
-
     const walletAccounts = useMemo(() => {
         const ethereum = new Map<string, Address>();
         const solana = new Map<string, string>();
@@ -178,26 +172,16 @@ export function FireflyWallet() {
             }
         }
 
-        for (const connection of privyConnections) {
-            switch (connection.platform) {
-                case 'eth':
-                    ethereum.set(connection.address.toLowerCase(), connection.address as Address);
-                    break;
-                case 'solana':
-                    solana.set(connection.address, connection.address);
-                    break;
-                default:
-                    safeUnreachable(connection.platform);
-            }
-        }
+        if (privyWallets.evm) ethereum.set(privyWallets.evm.toLowerCase(), privyWallets.evm);
+        if (privyWallets.solana) solana.set(privyWallets.solana, privyWallets.solana);
 
         return {
             [NetworkType.Ethereum]: Array.from(ethereum.values()).map((address) => ({ address })),
             [NetworkType.Solana]: Array.from(solana.values()).map((address) => ({ address })),
         };
-    }, [appKitAccounts, privyConnections]);
+    }, [appKitAccounts, privyWallets]);
 
-    // The accounts come from host-side data (appkit + backend privyConnections), so they
+    // The accounts come from host-side data (appkit + the backend's Privy wallets), so they
     // are ready as soon as either the iframe bridge authorized or the host reconnected
     // on its own — no bridge message required.
     useEffect(() => {
@@ -236,10 +220,10 @@ export function FireflyWallet() {
     useUpdateEffect(() => {
         if (isOpen) {
             captureFireflyWalletEvent(EventId.FIREFLY_WALLET_OPEN_SUCCESS, {
-                wallet_address: privyConnections[0]?.address ?? '',
+                wallet_address: privyWallets.evm ?? privyWallets.solana ?? '',
             });
         }
-    }, [isOpen, privyConnections]);
+    }, [isOpen, privyWallets]);
 
     // The iframe (apps/wallet) reports a crash via the bridge (see GlobalError.tsx). Mark it, and if
     // the crash was triggered by returning to the tab (e.g. refetch-on-focus), the focus handler

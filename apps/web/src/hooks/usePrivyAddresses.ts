@@ -1,17 +1,11 @@
-import { NetworkType } from '@dimensiondev/enums';
-import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
-
-import { usePrivyConnections } from '#/hooks/usePrivyConnections.js';
+import { usePrivyWallets } from '#/hooks/usePrivyWallets.js';
 
 export function usePrivyAddresses() {
-    const { connections, isLoading } = usePrivyConnections();
-
-    const privyEvm = connections.find((x) => getAddressType(x.address) === NetworkType.Ethereum);
-    const privySolana = connections.find((x) => getAddressType(x.address) === NetworkType.Solana);
+    const { wallets, isLoading } = usePrivyWallets();
 
     return {
-        evm: privyEvm?.address ?? null,
-        solana: privySolana?.address ?? null,
+        evm: wallets.evm,
+        solana: wallets.solana,
         isLoading,
     };
 }

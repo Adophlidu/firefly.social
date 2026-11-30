@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
     captureException: vi.fn(),
     fetchJson: vi.fn(),
-    getAllConnectionsFormatted: vi.fn(),
+    getPrivyUser: vi.fn(),
 }));
 
 vi.mock('@dimensiondev/exception-tracker', async (importOriginal) => ({
@@ -15,8 +15,8 @@ vi.mock('#/configs/queryClient.js', async () => {
     return { queryClient: new QueryClient() };
 });
 vi.mock('#/helpers/fetchJson.js', () => ({ fetchJson: mocks.fetchJson }));
-vi.mock('#/providers/firefly/endpoint/getAllConnectionsFormatted.js', () => ({
-    getAllConnectionsFormatted: mocks.getAllConnectionsFormatted,
+vi.mock('#/providers/firefly/endpoint/getPrivyUser.js', () => ({
+    getPrivyUser: mocks.getPrivyUser,
 }));
 
 import { queryClient } from '#/configs/queryClient.js';
@@ -40,12 +40,12 @@ describe('refreshLensSession re-login with the Privy wallet', () => {
         vi.clearAllMocks();
     });
 
-    it('does not report the connections query that a logout cancelled', async () => {
-        // autoLoginWithPrivy -> ensureCreatedFireflyWallet -> fetchQuery(queryMyAllConnections) stays in flight
-        mocks.getAllConnectionsFormatted.mockImplementation(() => new Promise(() => {}));
+    it('does not report the Privy wallet query that a logout cancelled', async () => {
+        // autoLoginWithPrivy -> ensureCreatedFireflyWallet -> fetchQuery(queryMyPrivyWallets) stays in flight
+        mocks.getPrivyUser.mockImplementation(() => new Promise(() => {}));
 
         const refresh = refreshLensSession(createExpiredLensSession());
-        await vi.waitFor(() => expect(mocks.getAllConnectionsFormatted).toHaveBeenCalledOnce());
+        await vi.waitFor(() => expect(mocks.getPrivyUser).toHaveBeenCalledOnce());
 
         // logout-all: a SessionHolder.removeSession cancels every viewer-scoped query
         await cancelAndRemoveFollowingQueries(queryClient);
@@ -56,8 +56,8 @@ describe('refreshLensSession re-login with the Privy wallet', () => {
     });
 
     it('still reports a genuine re-login failure', async () => {
-        const failure = new Error('connections failed');
-        mocks.getAllConnectionsFormatted.mockRejectedValue(failure);
+        const failure = new Error('privy user lookup failed');
+        mocks.getPrivyUser.mockRejectedValue(failure);
 
         await expect(refreshLensSession(createExpiredLensSession())).rejects.toBeInstanceOf(SessionExpiredError);
         expect(mocks.captureException).toHaveBeenCalledWith(expect.anything(), failure, {

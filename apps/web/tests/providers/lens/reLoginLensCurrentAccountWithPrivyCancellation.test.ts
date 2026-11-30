@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
     captureException: vi.fn(),
-    getAllConnectionsFormatted: vi.fn(),
+    getPrivyUser: vi.fn(),
 }));
 
 vi.mock('@dimensiondev/exception-tracker', async (importOriginal) => ({
@@ -13,8 +13,8 @@ vi.mock('#/configs/queryClient.js', async () => {
     const { QueryClient } = await import('@tanstack/react-query');
     return { queryClient: new QueryClient() };
 });
-vi.mock('#/providers/firefly/endpoint/getAllConnectionsFormatted.js', () => ({
-    getAllConnectionsFormatted: mocks.getAllConnectionsFormatted,
+vi.mock('#/providers/firefly/endpoint/getPrivyUser.js', () => ({
+    getPrivyUser: mocks.getPrivyUser,
 }));
 
 import { Source } from '@dimensiondev/enums';
@@ -39,12 +39,12 @@ describe('reLoginLensCurrentAccountWithPrivy', () => {
         vi.clearAllMocks();
     });
 
-    it('does not report the connections query that a logout cancelled', async () => {
-        // autoLoginWithPrivy -> ensureCreatedFireflyWallet -> fetchQuery(queryMyAllConnections) stays in flight
-        mocks.getAllConnectionsFormatted.mockImplementation(() => new Promise(() => {}));
+    it('does not report the Privy wallet query that a logout cancelled', async () => {
+        // autoLoginWithPrivy -> ensureCreatedFireflyWallet -> fetchQuery(queryMyPrivyWallets) stays in flight
+        mocks.getPrivyUser.mockImplementation(() => new Promise(() => {}));
 
         const reLogin = reLoginLensCurrentAccountWithPrivy(createLensAccount());
-        await vi.waitFor(() => expect(mocks.getAllConnectionsFormatted).toHaveBeenCalledOnce());
+        await vi.waitFor(() => expect(mocks.getPrivyUser).toHaveBeenCalledOnce());
 
         await cancelAndRemoveFollowingQueries(queryClient);
 
@@ -53,8 +53,8 @@ describe('reLoginLensCurrentAccountWithPrivy', () => {
     });
 
     it('still reports a genuine re-login failure', async () => {
-        const failure = new Error('connections failed');
-        mocks.getAllConnectionsFormatted.mockRejectedValue(failure);
+        const failure = new Error('privy user lookup failed');
+        mocks.getPrivyUser.mockRejectedValue(failure);
 
         await reLoginLensCurrentAccountWithPrivy(createLensAccount());
         expect(mocks.captureException).toHaveBeenCalledWith(expect.anything(), failure, {

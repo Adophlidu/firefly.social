@@ -2075,6 +2075,16 @@ interface PrivyWallet {
 
 export type PrivyWalletResponse = Response<PrivyWallet | null>;
 
+/** A Privy linked account from `/v1/privy-api/user`; only the fields read to find the embedded wallets. */
+export interface PrivyLinkedAccount {
+    type: 'wallet' | (string & {});
+    connector_type?: 'embedded' | (string & {});
+    chain_type?: 'ethereum' | 'solana' | (string & {});
+    address?: string;
+}
+
+export type PrivyUserResponse = Response<{ linked_accounts: PrivyLinkedAccount[] } | null>;
+
 export type GetMultiChainTokenListResponse = Response<Response<{ tokenAssets: TokenAsset[] }>>; // double layers from server response
 
 /** `/v1/wallet/portfolio/summary` — only the field the profile Net Worth reads; the full shape lives in apps/wallet. */

@@ -1,12 +1,12 @@
 'use client';
 
-import { SessionType, WalletSource } from '@dimensiondev/enums';
+import { SessionType } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { isFreeGasSupportedChain } from '@dimensiondev/web3/chains/isFreeGasSupportedChain';
 import { EthereumMethodType } from '@dimensiondev/web3/enums';
 import { isSupportedStablecoin } from '@dimensiondev/web3/utils/isSupportedStablecoin';
 import { compact } from 'lodash-es';
-import { type Address, type Hex, numberToHex, type RpcError, SwitchChainError, UserRejectedRequestError } from 'viem';
+import { type Hex, numberToHex, type RpcError, SwitchChainError, UserRejectedRequestError } from 'viem';
 import { mainnet } from 'viem/chains';
 import { ChainNotConfiguredError, ConnectorChainMismatchError, createConnector, type CreateConnectorFn } from 'wagmi';
 
@@ -14,7 +14,7 @@ import { queryClient } from '#/configs/queryClient.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
-import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
+import { queryMyPrivyWallets } from '#/helpers/queryMyPrivyWallets.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { logger } from '#/libs/Logger.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
@@ -231,11 +231,8 @@ export function createPrivyConnector() {
                 return Number.parseInt(chainId, 16);
             },
             async getAccounts() {
-                const { connected } = await queryClient.ensureQueryData(queryMyAllConnections);
-                const [account] = connected.filter(
-                    (connection) => connection.source === WalletSource.Privy && connection.platform === 'eth',
-                );
-                const accounts = compact([account.address as Address]);
+                const { evm } = await queryClient.ensureQueryData(queryMyPrivyWallets);
+                const accounts = compact([evm]);
                 if (!accounts || accounts.length === 0) {
                     throw new UserRejectedRequestError(new Error('No accounts returned'));
                 }

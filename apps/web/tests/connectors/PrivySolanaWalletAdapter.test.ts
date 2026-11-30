@@ -1,5 +1,4 @@
 // @vitest-environment jsdom
-import { WalletSource } from '@dimensiondev/enums';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const getSessionFromStorageMock = vi.hoisted(() => vi.fn());
@@ -14,8 +13,8 @@ vi.mock('#/configs/queryClient.js', () => ({
     queryClient: { ensureQueryData: ensureQueryDataMock },
 }));
 
-vi.mock('#/helpers/queryMyAllConnections.js', () => ({
-    queryMyAllConnections: { queryKey: ['allConnections'] },
+vi.mock('#/helpers/queryMyPrivyWallets.js', () => ({
+    queryMyPrivyWallets: { queryKey: ['privyWallets'] },
 }));
 
 vi.mock('#/store/useProfileStore/useFireflyProfileStore.js', () => ({
@@ -45,8 +44,8 @@ function mountWalletIframe() {
     document.body.appendChild(iframe);
 }
 
-function setConnections(connected: Array<{ source: WalletSource; platform: string; address: string }>) {
-    ensureQueryDataMock.mockResolvedValue({ connected });
+function setPrivyWallets(wallets: { evm: string | null; solana: string | null }) {
+    ensureQueryDataMock.mockResolvedValue(wallets);
 }
 
 // The adapter and provider are module singletons whose readiness polling starts at
@@ -72,7 +71,7 @@ describe('PrivySolanaWalletAdapter', () => {
         document.body.innerHTML = '';
         getSessionFromStorageMock.mockReturnValue({});
         profileState.currentProfileSession = {};
-        setConnections([{ source: WalletSource.Privy, platform: 'solana', address: SOLANA_ADDRESS }]);
+        setPrivyWallets({ evm: '0x1', solana: SOLANA_ADDRESS });
     });
 
     afterEach(() => {
@@ -114,8 +113,8 @@ describe('PrivySolanaWalletAdapter', () => {
         expect(error.error?.name).toBe('WalletNotReadyError');
     });
 
-    it('fails with WalletAccountError when there is no Privy Solana connection', async () => {
-        setConnections([{ source: WalletSource.Privy, platform: 'eth', address: '0x1' }]);
+    it('fails with WalletAccountError when there is no Privy Solana wallet', async () => {
+        setPrivyWallets({ evm: '0x1', solana: null });
         const { privySolanaProvider } = await loadAdapter();
         mountWalletIframe();
 
@@ -136,7 +135,7 @@ describe('PrivySolanaWalletAdapter', () => {
     });
 
     it('fails with WalletPublicKeyError for an invalid address', async () => {
-        setConnections([{ source: WalletSource.Privy, platform: 'solana', address: 'not-a-key' }]);
+        setPrivyWallets({ evm: '0x1', solana: 'not-a-key' });
         const { privySolanaProvider } = await loadAdapter();
         mountWalletIframe();
 

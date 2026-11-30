@@ -7,13 +7,12 @@ vi.mock('#/providers/firefly/endpoint/getAllConnectionsFormatted.js', () => ({
 
 import { cancelAndRemoveFollowingQueries } from '#/helpers/followingQueryKeys.js';
 import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
-import { getPrivyWalletConnectionsQuery } from '#/hooks/usePrivyConnections.js';
 
 describe('queryMyAllConnections', () => {
-    test('is dropped when the Firefly account switches, even after the Privy observer subscribes', async () => {
+    test('is dropped when the Firefly account switches, even while an observer is subscribed', async () => {
         const client = new QueryClient();
         await client.fetchQuery(queryMyAllConnections);
-        const observer = new QueryObserver(client, getPrivyWalletConnectionsQuery());
+        const observer = new QueryObserver(client, queryMyAllConnections);
         const unsubscribe = observer.subscribe(() => {});
 
         await cancelAndRemoveFollowingQueries(client);

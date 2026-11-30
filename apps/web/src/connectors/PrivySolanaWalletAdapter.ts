@@ -1,7 +1,7 @@
 'use client';
 
 import { web3 } from '@coral-xyz/anchor';
-import { SessionType, WalletSource } from '@dimensiondev/enums';
+import { SessionType } from '@dimensiondev/enums';
 import {
     IframeBridgeMethod,
     iframeBridgeProvider,
@@ -36,7 +36,7 @@ import { queryClient } from '#/configs/queryClient.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
-import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
+import { queryMyPrivyWallets } from '#/helpers/queryMyPrivyWallets.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { logger } from '#/libs/Logger.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
@@ -181,13 +181,8 @@ class PrivySolanaWalletAdapter extends BaseMessageSignerWalletAdapter {
 
     async getAccounts() {
         const isLogin = useFireflyProfileStore.getState().currentProfileSession;
-        const connected = isLogin
-            ? await queryClient.ensureQueryData(queryMyAllConnections).then((res) => res.connected)
-            : [];
-        const [account] = connected.filter(
-            (connection) => connection.source === WalletSource.Privy && connection.platform === 'solana',
-        );
-        const accounts = compact([account?.address]);
+        const solana = isLogin ? (await queryClient.ensureQueryData(queryMyPrivyWallets)).solana : null;
+        const accounts = compact([solana]);
         return accounts;
     }
 

@@ -1,14 +1,13 @@
 /// @vitest-environment jsdom
 
-import { WalletSource } from '@dimensiondev/enums';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
-const { createPrivyWallet, getAllConnectionsFormatted, loginState, pathnameState } = vi.hoisted(() => ({
+const { createPrivyWallet, getPrivyUser, loginState, pathnameState } = vi.hoisted(() => ({
     createPrivyWallet: vi.fn(),
-    getAllConnectionsFormatted: vi.fn(),
+    getPrivyUser: vi.fn(),
     loginState: { current: true },
     pathnameState: { current: '/home' },
 }));
@@ -16,7 +15,7 @@ const { createPrivyWallet, getAllConnectionsFormatted, loginState, pathnameState
 vi.mock('#/hooks/useIsLoginFirefly.js', () => ({ useIsLoginFirefly: () => loginState.current }));
 vi.mock('#/esm/navigation.js', () => ({ usePathname: () => pathnameState.current }));
 vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({ useMediaQuery: () => true }));
-vi.mock('#/providers/firefly/endpoint/getAllConnectionsFormatted.js', () => ({ getAllConnectionsFormatted }));
+vi.mock('#/providers/firefly/endpoint/getPrivyUser.js', () => ({ getPrivyUser }));
 // Only here to prove nothing reaches it: the dock must never create a wallet.
 vi.mock('#/providers/firefly/endpoint/createPrivyWallet.js', () => ({ createPrivyWallet }));
 
@@ -24,12 +23,15 @@ import { useWalletDockPresence } from '#/hooks/useWalletDockPresence.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 import { useWalletStackStore } from '#/store/useWalletStackStore.js';
 
-function privyConnections(count: number) {
+/** A Privy user with the embedded wallet of each chain given. */
+function privyUser(...chains: Array<'ethereum' | 'solana'>) {
     return {
-        connected: Array.from({ length: count }, (_, index) => ({
-            source: WalletSource.Privy,
-            platform: 'eth',
-            address: `0x${index}`,
+        id: 'did:privy:user',
+        linked_accounts: chains.map((chain_type, index) => ({
+            type: 'wallet',
+            connector_type: 'embedded',
+            chain_type,
+            address: `address-${index}`,
         })),
     };
 }
@@ -48,7 +50,7 @@ function openWallet() {
 
 beforeEach(() => {
     queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    getAllConnectionsFormatted.mockResolvedValue(privyConnections(2));
+    getPrivyUser.mockResolvedValue(privyUser('ethereum', 'solana'));
     useWalletStackStore.setState({ active: true });
 });
 
@@ -63,7 +65,7 @@ afterEach(() => {
 });
 
 describe('useWalletDockPresence', () => {
-    test('finds the closed wallet from the account’s Privy connections', async () => {
+    test('finds the closed wallet from the account’s Privy wallets', async () => {
         const { result } = renderPresence();
 
         await waitFor(() => expect(result.current.isPresent).toBe(true));
@@ -74,10 +76,10 @@ describe('useWalletDockPresence', () => {
     });
 
     test('never creates a wallet for an account without one', async () => {
-        getAllConnectionsFormatted.mockResolvedValue(privyConnections(1));
+        getPrivyUser.mockResolvedValue(privyUser('ethereum'));
         const { result } = renderPresence();
 
-        await waitFor(() => expect(getAllConnectionsFormatted).toHaveBeenCalled());
+        await waitFor(() => expect(getPrivyUser).toHaveBeenCalled());
         await act(async () => {});
 
         expect(result.current).toEqual({ isPresent: false, isOpen: false, closedAffordance: 'none' });
@@ -94,14 +96,14 @@ describe('useWalletDockPresence', () => {
         const { result } = renderPresence(mountable);
         await act(async () => {});
 
-        expect(getAllConnectionsFormatted).not.toHaveBeenCalled();
+        expect(getPrivyUser).not.toHaveBeenCalled();
         expect(result.current).toEqual({ isPresent: false, isOpen: false, closedAffordance: 'none' });
     });
 
     test('is absent on pages without the wallet, and shown on on-demand pages only while open', async () => {
         pathnameState.current = '/settings/general';
         const { result, rerender } = renderPresence();
-        await waitFor(() => expect(getAllConnectionsFormatted).toHaveBeenCalled());
+        await waitFor(() => expect(getPrivyUser).toHaveBeenCalled());
         await act(async () => {});
         expect(result.current.isPresent).toBe(false);
 
@@ -121,11 +123,11 @@ describe('useWalletDockPresence', () => {
             openWallet();
 
             expect(result.current.isOpen).toBe(true);
-            expect(getAllConnectionsFormatted).not.toHaveBeenCalled();
+            expect(getPrivyUser).not.toHaveBeenCalled();
         });
 
         test('takes column 0 while the wallet lookup runs', () => {
-            getAllConnectionsFormatted.mockReturnValue(new Promise(() => {}));
+            getPrivyUser.mockReturnValue(new Promise(() => {}));
             const { result } = renderPresence();
 
             openWallet();
@@ -134,9 +136,9 @@ describe('useWalletDockPresence', () => {
         });
 
         test('takes column 0 while the wallet is being created elsewhere', async () => {
-            getAllConnectionsFormatted.mockResolvedValue(privyConnections(1));
+            getPrivyUser.mockResolvedValue(privyUser('ethereum'));
             const { result } = renderPresence();
-            await waitFor(() => expect(getAllConnectionsFormatted).toHaveBeenCalled());
+            await waitFor(() => expect(getPrivyUser).toHaveBeenCalled());
             openWallet();
             await act(async () => {});
             expect(result.current.isOpen).toBe(false);
