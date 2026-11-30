@@ -11,8 +11,8 @@ import dayjs from 'dayjs';
 
 import { FetchError, FireflyAlreadyBoundError } from '#/constants/error.js';
 import { createSelectors } from '#/helpers/createSelector.js';
-import { getBootSession } from '#/helpers/getBootSession.js';
 import { enqueueForbiddenMessage, enqueueMessageFromError, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { getBootSession } from '#/helpers/getBootSession.js';
 import { addTwitterAccount, fetchTwitterAccountProfile } from '#/providers/twitter/addTwitterAccount.js';
 import { TwitterAuthProvider } from '#/providers/twitter/Auth.js';
 import {
