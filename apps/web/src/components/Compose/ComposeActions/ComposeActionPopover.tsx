@@ -1,6 +1,7 @@
 'use client';
 
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
+import { cn } from '@dimensiondev/utils/cn';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { memo, type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
@@ -17,6 +18,8 @@ interface ComposeActionPopoverProps {
     containerRef: RefObject<HTMLElement | null>;
     anchor: ComposeActionPopoverAnchor | null;
     onClose: () => void;
+    /** `top` floats above the row (modal); `bottom` drops below the pill (inline composer at the top of a feed). */
+    placement?: 'top' | 'bottom';
     children: ReactNode;
 }
 
@@ -30,6 +33,13 @@ function resolveLeft(container: HTMLElement | null, anchor: ComposeActionPopover
     return Math.max(0, Math.min(offset, container.clientWidth - anchor.width));
 }
 
+const PANEL_GAP = 8;
+
+function resolveTop(container: HTMLElement | null, anchor: ComposeActionPopoverAnchor) {
+    if (!container) return 0;
+    return anchor.element.getBoundingClientRect().bottom - container.getBoundingClientRect().top + PANEL_GAP;
+}
+
 /**
  * One floating panel shared by every compose action on desktop. Switching the
  * anchor while it is open morphs position and size instead of swapping panels.
@@ -38,6 +48,7 @@ export const ComposeActionPopover = memo(function ComposeActionPopover({
     containerRef,
     anchor,
     onClose,
+    placement = 'top',
     children,
 }: ComposeActionPopoverProps) {
     const panelRef = useRef<HTMLDivElement>(null);
@@ -86,6 +97,9 @@ export const ComposeActionPopover = memo(function ComposeActionPopover({
     });
 
     const left = anchor ? resolveLeft(containerRef.current, anchor) : 0;
+    const below = placement === 'bottom';
+    const top = anchor && below ? resolveTop(containerRef.current, anchor) : undefined;
+    const offsetY = below ? -4 : 4;
     const morph = reducedMotion ? INSTANT_TRANSITION : MORPH_TRANSITION;
     const fade = reducedMotion ? INSTANT_TRANSITION : FADE_TRANSITION;
 
@@ -95,11 +109,15 @@ export const ComposeActionPopover = memo(function ComposeActionPopover({
                 <motion.div
                     ref={panelRef}
                     role="dialog"
-                    className="absolute bottom-full z-10 mb-3 overflow-hidden rounded-lg bg-lightBottom text-medium shadow-popover dark:border dark:border-line dark:bg-darkBottom dark:shadow-none"
-                    initial={{ opacity: 0, y: 4, left, width: anchor.width }}
+                    className={cn(
+                        'absolute z-10 overflow-hidden rounded-lg bg-lightBottom text-medium shadow-popover dark:border dark:border-line dark:bg-darkBottom dark:shadow-none',
+                        below ? '' : 'bottom-full mb-3',
+                    )}
+                    style={below ? { top } : undefined}
+                    initial={{ opacity: 0, y: offsetY, left, width: anchor.width }}
                     // Height stays natural until the first measurement lands.
                     animate={{ opacity: 1, y: 0, left, width: anchor.width, ...(height ? { height } : {}) }}
-                    exit={{ opacity: 0, y: 4 }}
+                    exit={{ opacity: 0, y: offsetY }}
                     transition={{ ...morph, opacity: fade, y: fade }}
                 >
                     <div ref={contentRef} className="relative">

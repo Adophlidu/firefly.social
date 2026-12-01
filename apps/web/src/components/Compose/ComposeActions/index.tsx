@@ -116,7 +116,12 @@ export function ComposeActions({ className }: ComposeActionsProps) {
     }, [anchor, panel, expanded, closePopover]);
 
     const popover = isMedium ? (
-        <ComposeActionPopover containerRef={rowRef} anchor={anchor} onClose={closePopover}>
+        <ComposeActionPopover
+            containerRef={rowRef}
+            anchor={anchor}
+            onClose={closePopover}
+            placement={inline ? 'bottom' : 'top'}
+        >
             {panel}
         </ComposeActionPopover>
     ) : null;
