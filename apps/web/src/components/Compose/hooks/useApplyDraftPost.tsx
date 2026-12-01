@@ -236,7 +236,7 @@ export function useApplyDraftPost() {
                     focused,
                     sealedSource: availableSource || null,
                     posts,
-                    lockThread: posts.some((post) => post.useFireflyLensAccount),
+                    lockThread: posts.some((post) => post.useFireflyLensAccount || post.composeKind),
                     currentDraftId: draft.draftId,
                     showMediaAlert: draft.draftType === DraftPostType.Cloud && !!draft.mediaAlert,
                 });

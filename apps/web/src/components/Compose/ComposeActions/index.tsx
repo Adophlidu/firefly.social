@@ -17,6 +17,11 @@ import { MediaAction } from '#/components/Compose/ComposeActions/MediaAction.js'
 import { PlatformAction } from '#/components/Compose/ComposeActions/PlatformAction.js';
 import { RedPacketAction } from '#/components/Compose/ComposeActions/RedPacketAction.js';
 import { ReplyRestrictionAction } from '#/components/Compose/ComposeActions/ReplyRestrictionAction.js';
+import {
+    TakeAccountAction,
+    TakeAccountPanel,
+    useCanSwitchTakeAccount,
+} from '#/components/Compose/ComposeActions/TakeAccountAction.js';
 import { ComposeSend } from '#/components/Compose/ComposeSend.js';
 import { PostBy } from '#/components/Compose/PostBy.js';
 import { ReplyRestriction } from '#/components/Compose/ReplyRestriction.js';
@@ -34,10 +39,10 @@ import { useComposeModalContext } from '#/modals/ComposeModal/context.js';
 import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 
-type ComposeActionKey = 'platform' | 'restriction' | `channel:${SocialSource}`;
+type ComposeActionKey = 'platform' | 'restriction' | 'take-account' | `channel:${SocialSource}`;
 
 function resolvePanelWidth(key: ComposeActionKey) {
-    if (key === 'platform' || key === 'restriction') return 320;
+    if (key === 'platform' || key === 'restriction' || key === 'take-account') return 320;
     return 350;
 }
 
@@ -53,6 +58,7 @@ export function ComposeActions({ className }: ComposeActionsProps) {
     const { type, posts, lockThread, updateRestriction } = useComposeStateStore();
     const { scheduleTime, disableSchedule } = useComposeScheduleStateStore();
     const compositePost = useCompositePost();
+    const canSwitchTakeAccount = useCanSwitchTakeAccount();
     const { availableSources, images, videos, poll, rpPayload, isAnonymous, restriction } = compositePost;
 
     // Desktop only: the pills share one popover so switching between them morphs instead of swapping.
@@ -80,17 +86,26 @@ export function ComposeActions({ className }: ComposeActionsProps) {
     const showLensChannel =
         availableSources.includes(Source.Lens) && type === 'compose' && !isTakeCompose(compositePost);
     const showReplyScope = type !== 'reply' && !(type === 'quote' && availableSources.includes(Source.Farcaster));
-    // Takes always publish with the default reply scope; they have no reply permission to pick.
-    const showRestrictionAction = showReplyScope && !isAnonymous && !compositePost.useFireflyLensAccount;
+    // Takes and Take replies publish to Lens only, with the default reply scope: no platform or reply
+    // permission to pick. A Take picks its Lens account instead, when the user has one of their own.
+    const isTakeKind = !!compositePost.composeKind;
+    const showRestrictionAction = showReplyScope && !isAnonymous && !isTakeKind;
     const showFarcasterChannelAction = showFarcasterChannel && !isAnonymous;
-    // Takes and Take replies can only publish through the Firefly Lens account, so there is no platform to pick.
-    const showPlatformAction = !compositePost.useFireflyLensAccount;
-    const showPills = showPlatformAction || showRestrictionAction || showFarcasterChannelAction || showLensChannel;
+    const showPlatformAction = !isTakeKind;
+    const showTakeAccountAction = isTakeCompose(compositePost) && canSwitchTakeAccount;
+    const showPills =
+        showPlatformAction ||
+        showTakeAccountAction ||
+        showRestrictionAction ||
+        showFarcasterChannelAction ||
+        showLensChannel;
 
     const renderPanel = () => {
         switch (anchor?.key) {
             case 'platform':
                 return showPlatformAction ? <PostBy /> : null;
+            case 'take-account':
+                return showTakeAccountAction ? <TakeAccountPanel onSelected={closePopover} /> : null;
             case 'restriction':
                 return showRestrictionAction ? (
                     <ReplyRestriction restriction={restriction} setRestriction={updateRestriction} />
@@ -154,6 +169,12 @@ export function ComposeActions({ className }: ComposeActionsProps) {
                                         hasError={hasError}
                                         expanded={anchor?.key === 'platform'}
                                         onToggle={(element) => togglePopover('platform', element)}
+                                    />
+                                ) : null}
+                                {showTakeAccountAction ? (
+                                    <TakeAccountAction
+                                        expanded={anchor?.key === 'take-account'}
+                                        onToggle={(element) => togglePopover('take-account', element)}
                                     />
                                 ) : null}
                                 {showRestrictionAction ? (

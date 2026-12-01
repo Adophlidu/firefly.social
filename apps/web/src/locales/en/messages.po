@@ -4204,6 +4204,9 @@ msgctxt "GIF category"
 msgid "Trending"
 msgstr "Trending"
 
+msgid "Post as"
+msgstr "Post as"
+
 msgid "New chat"
 msgstr "New chat"
 
@@ -6722,6 +6725,9 @@ msgstr "{formattedVol} Vol."
 
 msgid "Korean Won (KRW)"
 msgstr "Korean Won (KRW)"
+
+msgid "Failed to switch account."
+msgstr "Failed to switch account."
 
 msgid "Currency"
 msgstr "Currency"

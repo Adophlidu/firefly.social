@@ -14,6 +14,7 @@ const { composeState } = vi.hoisted(() => ({
         availableSources: [] as string[],
         useFireflyLensAccount: false,
         composeKind: undefined as 'take' | 'take-reply' | undefined,
+        hasOwnLensAccounts: false,
     },
 }));
 
@@ -28,6 +29,11 @@ vi.mock('#/components/Compose/ComposeActions/ChannelAction.js', () => ({
         createElement('div', { 'data-testid': `channel-action-${source}` }),
 }));
 vi.mock('#/components/Compose/ComposeActions/PlatformAction.js', () => ({ PlatformAction: stub('platform-action') }));
+vi.mock('#/components/Compose/ComposeActions/TakeAccountAction.js', () => ({
+    TakeAccountAction: stub('take-account-action'),
+    TakeAccountPanel: stub('take-account-panel'),
+    useCanSwitchTakeAccount: () => composeState.hasOwnLensAccounts,
+}));
 vi.mock('#/components/Compose/ComposeActions/ReplyRestrictionAction.js', () => ({
     ReplyRestrictionAction: stub('restriction-action'),
 }));
@@ -83,6 +89,7 @@ describe('ComposeActions channel chip', () => {
         composeState.availableSources = [Source.Lens];
         composeState.useFireflyLensAccount = false;
         composeState.composeKind = undefined;
+        composeState.hasOwnLensAccounts = false;
     });
 
     test('an ordinary Lens compose shows the Lens channel chip', () => {
@@ -129,5 +136,35 @@ describe('ComposeActions channel chip', () => {
         render(createElement(ComposeActions));
 
         expect(screen.queryByTestId(`channel-action-${Source.Lens}`)).not.toBeNull();
+    });
+
+    test('a Take with own Lens accounts offers the Post as account pill', () => {
+        composeState.useFireflyLensAccount = true;
+        composeState.composeKind = 'take';
+        composeState.hasOwnLensAccounts = true;
+        render(createElement(ComposeActions));
+
+        expect(screen.queryByTestId('take-account-action')).not.toBeNull();
+        expect(screen.queryByTestId('platform-action')).toBeNull();
+    });
+
+    test('a Take from an own Lens account still hides Share to and the reply scope', () => {
+        composeState.useFireflyLensAccount = false;
+        composeState.composeKind = 'take';
+        composeState.hasOwnLensAccounts = true;
+        render(createElement(ComposeActions));
+
+        expect(screen.queryByTestId('platform-action')).toBeNull();
+        expect(screen.queryByTestId('restriction-action')).toBeNull();
+    });
+
+    test('a Take reply never offers the account pill', () => {
+        composeState.type = 'reply';
+        composeState.useFireflyLensAccount = true;
+        composeState.composeKind = 'take-reply';
+        composeState.hasOwnLensAccounts = true;
+        render(createElement(ComposeActions));
+
+        expect(screen.queryByTestId('take-account-action')).toBeNull();
     });
 });

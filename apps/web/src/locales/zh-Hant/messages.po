@@ -4184,6 +4184,9 @@ msgctxt "GIF category"
 msgid "Trending"
 msgstr "熱門"
 
+msgid "Post as"
+msgstr "發布身分"
+
 msgid "New chat"
 msgstr "新對話"
 
@@ -6683,6 +6686,9 @@ msgstr "{formattedVol} 交易量"
 
 msgid "Korean Won (KRW)"
 msgstr "韓元 (KRW)"
+
+msgid "Failed to switch account."
+msgstr "切換帳號失敗。"
 
 msgid "Currency"
 msgstr "貨幣"

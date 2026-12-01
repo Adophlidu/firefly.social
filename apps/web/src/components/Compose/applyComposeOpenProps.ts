@@ -2,6 +2,7 @@ import { getCurrentAvailableSources } from '#/helpers/getCurrentAvailableSources
 import type { ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
 import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
+import { readTakeUsesOwnLens } from '#/store/useTakeAccountStore.js';
 import type { ComposeType } from '#/types/compose.js';
 
 /**
@@ -23,7 +24,9 @@ export function applyComposeOpenProps(props: ComposeModalOpenProps): ComposeType
     if (disabledSources && disabledSources.length > 0) store.updateDisabledSources(disabledSources);
     if (channel) store.updateChannel(channel);
     if (props.isAnonymous) store.toggleAnonymous(true);
-    store.updateUseFireflyLensAccount(props.useFireflyLensAccount ?? false);
+    // A new Take publishes from the user's own Lens account when they picked it last time.
+    const ownLensTake = props.composeKind === 'take' && !!props.useFireflyLensAccount && readTakeUsesOwnLens();
+    store.updateUseFireflyLensAccount(!!props.useFireflyLensAccount && !ownLensTake);
     store.updateComposeKind(props.composeKind);
     if (takeTags) store.updateTakeTags(takeTags);
     if (takeAttributes) store.updateTakeAttributes(takeAttributes);

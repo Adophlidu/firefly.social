@@ -15,6 +15,7 @@ import { InlineComposeAvatar } from '#/components/Compose/InlineComposeAvatar.js
 import { SchedulePostEntryButton } from '#/components/Compose/SchedulePostEntryButton.js';
 import { UploadDropArea } from '#/components/Compose/UploadDropArea.js';
 import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
+import { isTakeCompose } from '#/helpers/isTakeCompose.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useComposeModalContext } from '#/modals/ComposeModal/context.js';
@@ -61,7 +62,12 @@ export const InlineComposeBody = memo(function InlineComposeBody() {
             ) : null}
             <div className="flex gap-3">
                 {/* A thread draws an avatar on every post of its own. */}
-                {isThread ? null : <InlineComposeAvatar fireflyLens={compositePost.useFireflyLensAccount} />}
+                {isThread ? null : (
+                    <InlineComposeAvatar
+                        fireflyLens={compositePost.useFireflyLensAccount}
+                        lens={isTakeCompose(compositePost)}
+                    />
+                )}
                 <div className="min-w-0 flex-1">
                     <UploadDropArea
                         className="relative flex min-h-[52px] flex-col"

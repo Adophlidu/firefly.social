@@ -434,7 +434,7 @@ export async function crossPost(
 
     // refresh the Takes lists so the new Take or reply shows without a manual reload
     try {
-        if (updatedCompositePost.useFireflyLensAccount) await refreshTakeQueries();
+        if (updatedCompositePost.useFireflyLensAccount || updatedCompositePost.composeKind) await refreshTakeQueries();
     } catch (error) {
         logger.error(`[cross post]: failed to refresh Take queries: ${error}`);
     }
