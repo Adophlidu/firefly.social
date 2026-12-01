@@ -188,7 +188,7 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
             slug: 'entity-hover',
             title: 'Entity Hover',
             description:
-                'Live @dimensiondev/ui/EntityHoverCard — hover a profile, channel, or token name to open its card. The first hover waits briefly, the card stays open long enough to move onto it, and the next name opens immediately while one card is warm. Site mentions and cashtags use it, and so do chat profile and club chips.',
+                'Live @dimensiondev/ui/EntityHoverCard — hover a profile, channel, or token name to open its card. Each hover waits briefly before opening, and the card stays open long enough to move onto it. Site mentions and cashtags use it, and so do chat profile and club chips.',
             examples: [
                 {
                     label: 'profile',

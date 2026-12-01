@@ -9,7 +9,7 @@ import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
 import type { TippyProps } from '@tippyjs/react';
 import { memo, useState } from 'react';
 
-import { entityHoverDelays, entityHoverSession, pointerIntent, wheelScrollsInside } from '#/entityHover.js';
+import { ENTITY_HOVER_DELAYS, entityHoverSession, pointerIntent, wheelScrollsInside } from '#/entityHover.js';
 import { LazyTippy } from '#/LazyTippy.js';
 
 const IS_MOBILE_DEVICE = getMobileDevice() !== 'unknown';
@@ -64,7 +64,7 @@ export const EntityHoverCard = memo(function EntityHoverCard({
             animation="entity-hover"
             trigger="mouseenter"
             hideOnClick
-            delay={entityHoverDelays(false)}
+            delay={ENTITY_HOVER_DELAYS}
             popperOptions={{ ...popperOptions, strategy: 'fixed' }}
             className={cn('tippy-card', className)}
             onTrigger={(instance, event) => {
@@ -76,10 +76,6 @@ export const EntityHoverCard = memo(function EntityHoverCard({
                 }
                 unintended.delete(instance);
                 onOpen?.();
-                // Tippy reads `delay` after this hook returns. Write it last so a
-                // content update inside `onOpen` cannot reset the warm delay, and
-                // so we don't `setProps` (that rebinds the listeners mid-event).
-                instance.props.delay = entityHoverDelays(entityHoverSession.isWarm(Date.now()));
             }}
             onShow={(instance) => {
                 if (unintended.has(instance)) return false;
@@ -111,7 +107,7 @@ export const EntityHoverCard = memo(function EntityHoverCard({
             onHidden={(instance) => {
                 cleanups.get(instance)?.();
                 cleanups.delete(instance);
-                entityHoverSession.hide(instance, Date.now());
+                entityHoverSession.hide(instance);
                 onHidden?.(instance);
             }}
             content={content}

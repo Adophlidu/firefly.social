@@ -7,7 +7,6 @@ import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { TippyContext, useTippyContext } from '@dimensiondev/ui/TippyContext';
 import type { TippyProps } from '@tippyjs/react';
 import { memo, useState } from 'react';
-import { flushSync } from 'react-dom';
 
 import { ProfileCard } from '#/components/Profile/ProfileCard.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
@@ -31,10 +30,7 @@ export const ProfileTippy = memo<ProfileTippyProps>(function ProfileTippy({ iden
             <EntityHoverCard
                 maxWidth={350}
                 {...rest}
-                onOpen={() => {
-                    // A warm hover shows on this same turn. Commit the card first so the popper is not empty.
-                    flushSync(() => setEnabled(true));
-                }}
+                onOpen={() => setEnabled(true)}
                 content={enabled ? <ProfileCard identity={identity} defaultProfile={profile} /> : null}
             >
                 {children}

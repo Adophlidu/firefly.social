@@ -4,7 +4,6 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { TippyContext, useTippyContext } from '@dimensiondev/ui/TippyContext';
 import { memo, type ReactElement, useState } from 'react';
-import { flushSync } from 'react-dom';
 
 import { dynamic } from '#/esm/dynamic.js';
 
@@ -31,10 +30,7 @@ export const TokenTagHover = memo<{ symbol: string; children: ReactElement }>(fu
             <EntityHoverCard
                 maxWidth={415}
                 className="symbol-tag-tippy"
-                onOpen={() => {
-                    // A warm hover shows on this same turn. Commit the card first so the popper is not empty.
-                    flushSync(() => setShow(true));
-                }}
+                onOpen={() => setShow(true)}
                 onHidden={() => setShow(false)}
                 content={
                     show ? (

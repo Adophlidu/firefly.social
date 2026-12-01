@@ -7,7 +7,6 @@ import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { TippyContext, useTippyContext } from '@dimensiondev/ui/TippyContext';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useEffect, useMemo, useState } from 'react';
-import { flushSync } from 'react-dom';
 
 import { ChannelCard } from '#/components/Channel/ChannelCard.js';
 import { STALE_TIMES } from '#/constants/query.js';
@@ -90,10 +89,7 @@ export const ChannelTag = memo<ChannelTagProps>(function ChannelTag({ title, sou
         <TippyContext.Provider value>
             <EntityHoverCard
                 maxWidth={350}
-                onOpen={() => {
-                    // A warm hover shows on this same turn. Commit the card first so the popper is not empty.
-                    flushSync(() => setEnabled(true));
-                }}
+                onOpen={() => setEnabled(true)}
                 content={enabled ? <ChannelCard loading={isLoading} channel={data} /> : null}
             >
                 <span>{content}</span>

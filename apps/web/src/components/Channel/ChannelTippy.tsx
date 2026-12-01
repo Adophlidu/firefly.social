@@ -2,7 +2,6 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { useQuery } from '@tanstack/react-query';
 import { type HTMLProps, memo, useState } from 'react';
-import { flushSync } from 'react-dom';
 
 import { ChannelCard } from '#/components/Channel/ChannelCard.js';
 import { STALE_TIMES } from '#/constants/query.js';
@@ -30,10 +29,7 @@ export const ChannelTippy = memo<ChannelTippyProps>(function ChannelTippy({ chan
     return (
         <EntityHoverCard
             maxWidth={350}
-            onOpen={() => {
-                // A warm hover shows on this same turn. Commit the card first so the popper is not empty.
-                flushSync(() => setEnabled(true));
-            }}
+            onOpen={() => setEnabled(true)}
             content={enabled ? <ChannelCard channel={data ?? channel} /> : null}
         >
             <div {...rest} />
