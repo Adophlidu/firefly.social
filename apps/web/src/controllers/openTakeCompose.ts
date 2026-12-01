@@ -1,10 +1,10 @@
 import { Source } from '@dimensiondev/enums';
 
 import { openComposeModal } from '#/controllers/openComposeModal.js';
-import type { ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
 import type { Lpt1PositionInput } from '#/helpers/lpt1.js';
 import type { Ltp1PolymarketEventInput } from '#/helpers/ltp1/producers/polymarket.js';
 import { buildPolymarketEventTakePayload } from '#/helpers/takes/takePayloads.js';
+import type { ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
 
