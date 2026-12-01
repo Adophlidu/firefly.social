@@ -28,8 +28,9 @@ overrides:
     '@types/node': 22.19.21
     '@types/react': ^19.2.18
     '@types/react-dom': ^19.2.4
-    # GHSA-qxc2-j82w-r537: helpers.fake RCE. @farcaster/core@0.18.11 only calls
-    # faker from test factories, which this repo does not invoke.
+    # GHSA-qxc2-j82w-r537: helpers.fake RCE. @farcaster/core@0.18.11 builds test
+    # factories at import time with faker 7 APIs that 10.x removed, so the
+    # farcaster worker aliases faker to workers/farcaster/src/shims/faker.ts.
     '@faker-js/faker@<10.5.0': 10.5.0
     # GHSA-6475-r3vj-m8vf: region values must be a valid hostname label.
     # resolveRegionConfig's signature matches 3.0.13; 4.4.0 brings its own @smithy/* 4 deps.
