@@ -36,6 +36,20 @@ export function fireflyProfileTokensQueryOptions(addresses: string[]) {
     return tokensQueryOptions(addresses, LIST_CHAIN_IDS);
 }
 
+/** USD value of the Firefly EVM + Solana wallets' holdings over every chain, as the wallet totals it. */
+export function fireflyProfileTokenTotalQueryOptions(addresses: string[]) {
+    return queryOptions({
+        ...tokensQueryOptions(addresses, TOTAL_CHAIN_IDS),
+        select: (list) =>
+            list
+                .reduce(
+                    (total, token) => total.plus(Number(token.tokenPrice) * Number(token.balance) || 0),
+                    BigNumber(0),
+                )
+                .toString(),
+    });
+}
+
 /**
  * Proxy (Safe) of the viewer's own Polymarket account, as the wallet reads it. getAccount is
  * session-scoped, so other viewers get null; useFireflyProfilePredictionsProxy covers them.
@@ -101,16 +115,7 @@ export function useFireflyPortfolioValues(summaryPredictions: string | undefined
     const { evmAddress, solanaAddress, isOwner } = useFireflyProfile();
     const addresses = compact([evmAddress, solanaAddress]);
 
-    const tokens = useQuery({
-        ...tokensQueryOptions(addresses, TOTAL_CHAIN_IDS),
-        select: (list) =>
-            list
-                .reduce(
-                    (total, token) => total.plus(Number(token.tokenPrice) * Number(token.balance) || 0),
-                    BigNumber(0),
-                )
-                .toString(),
-    });
+    const tokens = useQuery(fireflyProfileTokenTotalQueryOptions(addresses));
 
     const { proxy, isLoading: isProxyLoading } = useFireflyProfilePolymarketProxy();
     const predictions = useQuery({

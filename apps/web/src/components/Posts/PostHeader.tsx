@@ -19,6 +19,7 @@ import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { PostMoreAction } from '#/components/TrumpTruthSocial/PostMoreAction.js';
 import { TweetUnavailableError } from '#/constants/error.js';
+import { getFireflyProfileUrl } from '#/helpers/getFireflyProfileUrl.js';
 import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
@@ -27,6 +28,7 @@ import { resolveFireflyIdentity } from '#/helpers/resolveFireflyProfileId.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { canAskChatAboutPost, postToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { useIsPostDetailPage } from '#/hooks/post/useIsPostDetailPage.js';
+import { useFireflyAccountOfLensProfile } from '#/hooks/useFireflyAccountOfLensProfile.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface PostHeaderProps {
@@ -63,7 +65,9 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
     compact = false,
 }) {
     const author = post.author;
-    const profileLink = getProfileUrl(author);
+    // A Firefly-created Lens account links to the Firefly profile it stands for.
+    const fireflyUid = useFireflyAccountOfLensProfile(author).uid;
+    const profileLink = fireflyUid ? getFireflyProfileUrl(fireflyUid) : getProfileUrl(author);
 
     const isDetailPage = useIsPostDetailPage();
     const avatarSize = isQuote ? 24 : compact ? 32 : 40;

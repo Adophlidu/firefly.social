@@ -38,6 +38,8 @@ export interface HoverCardHeaderProps {
     badges?: ReactNode;
     /** Picks the dark X glyph. */
     isDark?: boolean;
+    /** Replaces the platform icon after the title, for accounts that stand for another product. */
+    sourceIcon?: ReactNode;
 }
 
 export function HoverCardHeader({
@@ -49,6 +51,7 @@ export function HoverCardHeader({
     subtitle,
     badges,
     isDark,
+    sourceIcon,
 }: HoverCardHeaderProps) {
     return (
         <div className="flex items-center gap-3">
@@ -68,7 +71,7 @@ export function HoverCardHeader({
                         {title}
                     </LinkComponent>
                     {badges}
-                    <SocialSourceIcon source={source} size={16} isDark={isDark} className="shrink-0" />
+                    {sourceIcon ?? <SocialSourceIcon source={source} size={16} isDark={isDark} className="shrink-0" />}
                 </div>
                 {subtitle ? (
                     <LinkComponent href={href} className="text-secondary truncate text-sm leading-5">
