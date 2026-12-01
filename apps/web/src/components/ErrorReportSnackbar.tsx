@@ -3,7 +3,7 @@
 import { envs } from '@dimensiondev/envs/web';
 import { ExceptionId } from '@dimensiondev/exception-tracker';
 import { useReportErrorOnce } from '@dimensiondev/exception-tracker/client';
-import { ClipboardCheckIcon } from '@dimensiondev/icons/ClipboardCheckIcon';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
@@ -113,7 +113,7 @@ export function ErrorReportSnackbar({ id, detail, noReport, icon, message, ref }
                                 aria-label={copied ? 'Copied' : 'Copy error details'}
                             >
                                 {copied ? (
-                                    <ClipboardCheckIcon className="mr-1 size-3" />
+                                    <CheckIcon className="mr-1 size-3 text-success" />
                                 ) : (
                                     <CopyIcon className="mr-1 size-3" />
                                 )}

@@ -1,6 +1,6 @@
 'use client';
 
-import { ClipboardCheckIcon } from '@dimensiondev/icons/ClipboardCheckIcon';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
@@ -77,7 +77,7 @@ export function WarnSnackbar({ id, detail, message, ref }: ErrorReportSnackbarPr
                                 aria-label={copied ? 'Copied' : 'Copy warning details'}
                             >
                                 {copied ? (
-                                    <ClipboardCheckIcon className="mr-1 size-3" />
+                                    <CheckIcon className="mr-1 size-3 text-success" />
                                 ) : (
                                     <CopyIcon className="mr-1 size-3" />
                                 )}
