@@ -158,12 +158,7 @@ export function ComposeActions({ className }: ComposeActionsProps) {
                         inert={!expanded}
                     >
                         <div className="min-h-0 overflow-hidden">
-                            <div
-                                className={cn(
-                                    'flex flex-wrap',
-                                    inline ? 'mb-3 gap-x-4 gap-y-1 border-b border-line pb-2' : 'mb-2 gap-2',
-                                )}
-                            >
+                            <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1 border-b border-line pb-2">
                                 {showPlatformAction ? (
                                     <PlatformAction
                                         hasError={hasError}

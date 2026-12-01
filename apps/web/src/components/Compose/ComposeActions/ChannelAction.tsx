@@ -8,7 +8,6 @@ import { memo, useRef, useState } from 'react';
 
 import { ChannelSearchPanel } from '#/components/Compose/ChannelSearchPanel.js';
 import type { ComposeActionTriggerProps } from '#/components/Compose/ComposeActions/types.js';
-import { usePillStyles } from '#/components/Compose/ComposeActions/usePillStyles.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { resolveChannelName } from '#/helpers/resolveChannelName.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
@@ -25,7 +24,6 @@ export const ChooseChannelAction = memo(function ChooseChannelAction({
     onToggle,
 }: ActionProps) {
     const isMedium = useIsMedium();
-    const styles = usePillStyles();
     const { channel } = useCompositePost();
     const pillRef = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState(false);
@@ -39,7 +37,7 @@ export const ChooseChannelAction = memo(function ChooseChannelAction({
             </span>
             {!hasError ? (
                 <ChevronDownIcon
-                    className={cn('size-4 transition-transform', styles.chevron, expanded ? '' : '-rotate-90')}
+                    className={cn('size-4 text-highlight transition-transform', expanded ? '' : '-rotate-90')}
                     aria-hidden="true"
                 />
             ) : null}
@@ -48,13 +46,10 @@ export const ChooseChannelAction = memo(function ChooseChannelAction({
 
     if (isMedium)
         return (
-            <div ref={pillRef} className={styles.pill}>
+            <div ref={pillRef} className="py-1 font-bold">
                 <button
                     type="button"
-                    className={cn(
-                        'flex cursor-pointer items-center gap-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50',
-                        styles.text,
-                    )}
+                    className="flex cursor-pointer items-center gap-1 text-highlight focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
                     disabled={hasError}
                     aria-haspopup="dialog"
                     aria-expanded={expanded}
@@ -68,12 +63,9 @@ export const ChooseChannelAction = memo(function ChooseChannelAction({
         );
 
     return (
-        <div className={styles.pill}>
+        <div className="py-1 font-bold">
             <ClickableButton
-                className={cn(
-                    'flex items-center gap-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50',
-                    styles.text,
-                )}
+                className="flex items-center gap-1 text-highlight focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
                 onClick={() => setOpen(true)}
             >
                 {renderButtonContent(open)}

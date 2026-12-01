@@ -10,7 +10,6 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useRef, useState } from 'react';
 
 import type { ComposeActionTriggerProps } from '#/components/Compose/ComposeActions/types.js';
-import { usePillStyles } from '#/components/Compose/ComposeActions/usePillStyles.js';
 import { PostBy } from '#/components/Compose/PostBy.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
@@ -30,7 +29,6 @@ export const PlatformAction = memo(function PlatformAction({ hasError, expanded,
     const pillRef = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState(false);
     const isMedium = useIsMedium();
-    const styles = usePillStyles();
 
     const disabled =
         (type !== 'quote' &&
@@ -40,7 +38,7 @@ export const PlatformAction = memo(function PlatformAction({ hasError, expanded,
 
     const renderButtonContent = (expanded: boolean) => (
         <>
-            <div className={cn('text-nowrap text-[14px] leading-[18px]', styles.text)}>
+            <div className="text-nowrap text-[14px] leading-[18px] text-highlight">
                 <Trans>Share to</Trans>
             </div>
             <span className="flex items-center gap-x-1 font-bold">
@@ -56,7 +54,7 @@ export const PlatformAction = memo(function PlatformAction({ hasError, expanded,
             </span>
             {!disabled ? (
                 <ChevronDownIcon
-                    className={cn('size-4 transition-transform', styles.chevron, expanded ? '' : '-rotate-90')}
+                    className={cn('size-4 text-highlight transition-transform', expanded ? '' : '-rotate-90')}
                     aria-hidden="true"
                 />
             ) : null}
@@ -65,13 +63,10 @@ export const PlatformAction = memo(function PlatformAction({ hasError, expanded,
 
     if (isMedium)
         return (
-            <div ref={pillRef} className={cn('flex items-center gap-x-1', styles.pill)}>
+            <div ref={pillRef} className="flex items-center gap-x-1 py-1 font-bold">
                 <button
                     type="button"
-                    className={cn(
-                        'flex cursor-pointer items-center gap-1 focus:outline-none disabled:cursor-default',
-                        styles.text,
-                    )}
+                    className="flex cursor-pointer items-center gap-1 text-highlight focus:outline-none disabled:cursor-default"
                     disabled={disabled}
                     aria-haspopup="dialog"
                     aria-expanded={expanded}
@@ -85,12 +80,9 @@ export const PlatformAction = memo(function PlatformAction({ hasError, expanded,
         );
 
     return (
-        <div className={cn('flex items-center gap-x-1', styles.pill)}>
+        <div className="flex items-center gap-x-1 py-1 font-bold">
             <ClickableButton
-                className={cn(
-                    'flex items-center gap-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50',
-                    styles.text,
-                )}
+                className="flex items-center gap-1 text-highlight focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
                 onClick={() => setOpen(true)}
                 disabled={disabled}
             >

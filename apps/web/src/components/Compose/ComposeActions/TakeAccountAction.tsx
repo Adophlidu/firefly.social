@@ -13,7 +13,6 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useRef, useState } from 'react';
 
 import type { ComposeActionTriggerProps } from '#/components/Compose/ComposeActions/types.js';
-import { usePillStyles } from '#/components/Compose/ComposeActions/usePillStyles.js';
 import { SessionExpiredError } from '#/constants/error.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
@@ -116,11 +115,10 @@ export const TakeAccountAction = memo(function TakeAccountAction({ expanded, onT
     const pillRef = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState(false);
     const isMedium = useIsMedium();
-    const styles = usePillStyles();
 
     const content = (isExpanded: boolean) => (
         <>
-            <span className={cn('text-nowrap text-[14px] leading-[18px]', styles.text)}>
+            <span className="text-nowrap text-[14px] leading-[18px] text-highlight">
                 <Trans>Post as</Trans>
             </span>
             {profile ? (
@@ -130,7 +128,7 @@ export const TakeAccountAction = memo(function TakeAccountAction({ expanded, onT
                 </span>
             ) : null}
             <ChevronDownIcon
-                className={cn('size-4 transition-transform', styles.chevron, isExpanded ? '' : '-rotate-90')}
+                className={cn('size-4 text-highlight transition-transform', isExpanded ? '' : '-rotate-90')}
                 aria-hidden="true"
             />
         </>
@@ -138,10 +136,10 @@ export const TakeAccountAction = memo(function TakeAccountAction({ expanded, onT
 
     if (isMedium)
         return (
-            <div ref={pillRef} className={cn('flex items-center gap-x-1', styles.pill)}>
+            <div ref={pillRef} className="flex items-center gap-x-1 py-1 font-bold">
                 <button
                     type="button"
-                    className={cn('flex cursor-pointer items-center gap-1 focus:outline-none', styles.text)}
+                    className="flex cursor-pointer items-center gap-1 text-highlight focus:outline-none"
                     aria-haspopup="dialog"
                     aria-expanded={expanded}
                     onClick={() => {
@@ -154,9 +152,9 @@ export const TakeAccountAction = memo(function TakeAccountAction({ expanded, onT
         );
 
     return (
-        <div className={cn('flex items-center gap-x-1', styles.pill)}>
+        <div className="flex items-center gap-x-1 py-1 font-bold">
             <ClickableButton
-                className={cn('flex items-center gap-1 focus:outline-none', styles.text)}
+                className="flex items-center gap-1 text-highlight focus:outline-none"
                 onClick={() => setOpen(true)}
             >
                 {content(open)}
