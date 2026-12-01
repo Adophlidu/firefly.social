@@ -8,7 +8,6 @@ import { notFound } from 'next/navigation.js';
 
 import { ChannelContentList } from '#/components/Channel/ChannelContentList.js';
 import { ChannelProvider } from '#/components/Channel/ChannelProvider.js';
-import { TimelineInlineCompose } from '#/components/Compose/TimelineInlineCompose.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { getChannelPageData } from '#/providers/firefly/metadata/getChannelPageData.js';
 import { getChannelPageMetadata } from '#/providers/firefly/metadata/getChannelPageMetadata.js';
@@ -39,7 +38,6 @@ export default async function Page(props: Props) {
     return (
         <NoSSR mode="mounted">
             <ChannelProvider channel={channel}>
-                {type === ChannelTabType.Posts ? <TimelineInlineCompose channel={channel} /> : null}
                 <ChannelContentList type={type} channel={channel} />
             </ChannelProvider>
         </NoSSR>
