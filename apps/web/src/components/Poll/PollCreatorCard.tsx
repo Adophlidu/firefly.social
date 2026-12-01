@@ -8,6 +8,7 @@ import { SubtractSquareIcon } from '@dimensiondev/icons/SubtractSquareIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useRef } from 'react';
@@ -16,6 +17,7 @@ import { DurationSelector } from '#/components/Poll/DurationSelector.js';
 import { POLL_OPTIONS_MIN_COUNT, POLL_PEER_OPTION_MAX_CHARS } from '#/constants/poll.js';
 import { createPollOption, getPollOptionsMaxLength } from '#/helpers/polls.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useComposeModalContext } from '#/modals/ComposeModal/context.js';
 import type { PollOption } from '#/providers/types/Poll.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 import type { CompositePost } from '#/types/compose.js';
@@ -29,6 +31,7 @@ export const PollCreatorCard = memo<PollCreatorCardProps>(function PollCreatorCa
     const pollCardRef = useRef<HTMLDivElement>(null);
     const { updatePoll } = useComposeStateStore();
     const { availableSources } = useCompositePost();
+    const { variant } = useComposeModalContext();
 
     useMount(() => {
         // scroll into view when first mount
@@ -53,7 +56,10 @@ export const PollCreatorCard = memo<PollCreatorCardProps>(function PollCreatorCa
     return (
         <div
             ref={pollCardRef}
-            className="mt-14 rounded-2xl border border-secondaryLine bg-lightBottom p-3 dark:bg-darkBottom"
+            className={cn(
+                'rounded-2xl border border-secondaryLine bg-lightBottom p-3 dark:bg-darkBottom',
+                variant === 'inline' ? 'mt-3' : 'mt-14',
+            )}
         >
             <div className="flex items-center justify-between text-lightMain">
                 <div className="flex items-center gap-2">

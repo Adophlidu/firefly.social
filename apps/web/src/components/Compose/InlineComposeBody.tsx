@@ -16,6 +16,10 @@ import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 
+/** Marks the action row: clicks on it never move focus to the editor. */
+export const INLINE_COMPOSE_ACTIONS_ATTRIBUTE = 'data-inline-compose-actions';
+const actionsMarker = { [INLINE_COMPOSE_ACTIONS_ATTRIBUTE]: '' };
+
 /** The inline composer's editing view: the compose modal's editor and actions without its title bar. */
 export const InlineComposeBody = memo(function InlineComposeBody() {
     const posts = useComposeStateStore.use.posts();
@@ -51,7 +55,9 @@ export const InlineComposeBody = memo(function InlineComposeBody() {
                         {isThread ? <ComposeThreadContent /> : <ComposeContent post={compositePost} />}
                     </div>
                 </UploadDropArea>
-                <ComposeActions className="px-0 pb-0 pt-3" />
+                <div {...actionsMarker}>
+                    <ComposeActions className="px-0 pb-0 pt-3" />
+                </div>
             </div>
         </div>
     );

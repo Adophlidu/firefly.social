@@ -6,6 +6,7 @@ import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext
 import { RouterProvider } from '@tanstack/react-router';
 import { $getRoot } from 'lexical';
 import {
+    type FocusEvent,
     memo,
     type MouseEvent,
     type ReactNode,
@@ -23,6 +24,7 @@ import { applyComposeOpenProps } from '#/components/Compose/applyComposeOpenProp
 import { composerConfig } from '#/components/Compose/composerConfig.js';
 import { useSetEditorContent } from '#/components/Compose/hooks/useSetEditorContent.js';
 import { InlineComposeAvatar } from '#/components/Compose/InlineComposeAvatar.js';
+import { INLINE_COMPOSE_ACTIONS_ATTRIBUTE } from '#/components/Compose/InlineComposeBody.js';
 import { createInlineComposeRouter } from '#/components/Compose/InlineComposeRouter.js';
 import { ComposeModalContext } from '#/modals/ComposeModal/context.js';
 import type { ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
@@ -53,8 +55,9 @@ export interface InlineComposeProps {
 
 /**
  * A composer embedded at the top of a timeline with every compose modal
- * feature except drafts. Focus expands the share and reply pills; focus
- * leaving the composer folds them away, everything else stays put. The
+ * feature except drafts. Focus on its text fields unfolds the share and reply
+ * pills; a press or focus anywhere else on the page (outside the composer and
+ * the modals it opens) folds them away, everything else stays put. The
  * compose stores are singletons, so the composer takes them while it is shown
  * (`useComposeSessionStore`); the compose modal opening on top parks its
  * content and hands it back on close.
@@ -101,8 +104,9 @@ function IdleCompose({
     );
 }
 
-// Clicks on these move focus on their own; anywhere else in the composer focuses the editor.
-const FOCUSABLE_SELECTOR = 'a, button, input, textarea, select, [contenteditable="true"], [role="button"], [tabindex]';
+// Clicks on these and on the action row move focus on their own; anywhere else in the composer focuses the editor.
+const FOCUSABLE_SELECTOR = `a, button, input, textarea, select, [contenteditable="true"], [role="button"], [tabindex], [${INLINE_COMPOSE_ACTIONS_ATTRIBUTE}]`;
+const TEXT_FIELD_SELECTOR = '[contenteditable="true"], input, textarea';
 
 function InlineComposeUI({
     openProps,
@@ -173,39 +177,32 @@ function InlineComposeUI({
     // bottom sheets and mention menu count as inside. The document listener checks the same event.
     // A set, not the last event: pointerdown and the focusin it causes both land before either check runs.
     const insideEventsRef = useRef(new WeakSet<Event>());
-    // A press on an action button that unfolds the composer focuses the editor; its mousedown is
-    // then cancelled so the button doesn't take focus back. The button still gets its click.
-    const keepEditorFocusRef = useRef(false);
     const markInside = useCallback(
         (event: SyntheticEvent) => {
             insideEventsRef.current.add(event.nativeEvent);
-            if (event.type === 'pointerdown') {
-                const target = event.target as Element;
-                keepEditorFocusRef.current =
-                    !expanded &&
-                    !!containerRef.current?.contains(target) &&
-                    !target.closest('[contenteditable="true"], input, textarea, select');
-            }
             if (!active) {
                 claim(true);
                 focusEditor();
-            } else if (keepEditorFocusRef.current) {
-                editor.focus();
             }
-            setExpanded(true);
         },
-        [active, expanded, claim, focusEditor, editor],
+        [active, claim, focusEditor],
     );
 
-    const onMouseDownCapture = useCallback((event: MouseEvent<HTMLDivElement>) => {
-        if (!keepEditorFocusRef.current) return;
-        keepEditorFocusRef.current = false;
-        event.preventDefault();
-    }, []);
+    // Only focus on a text field of the composer itself unfolds it; actions and their pickers don't.
+    const onFocusCapture = useCallback(
+        (event: FocusEvent<HTMLDivElement>) => {
+            markInside(event);
+            const target = event.target as Element;
+            if (containerRef.current?.contains(target) && target.closest(TEXT_FIELD_SELECTOR)) setExpanded(true);
+        },
+        [markInside],
+    );
 
     useEffect(() => {
         if (!expanded) return;
         const onOutside = (event: Event) => {
+            // A modal opened from the composer (lucky drop, schedule post) is not the rest of the page.
+            if (event.target instanceof Element && event.target.closest('[role="dialog"]')) return;
             // React may handle the event before or after this listener; decide once both have run.
             setTimeout(() => {
                 if (!insideEventsRef.current.has(event)) setExpanded(false);
@@ -248,8 +245,7 @@ function InlineComposeUI({
             ref={containerRef}
             className={cn('border-b border-line px-4 py-3', className)}
             onPointerDownCapture={markInside}
-            onFocusCapture={markInside}
-            onMouseDownCapture={onMouseDownCapture}
+            onFocusCapture={onFocusCapture}
             onClick={onClick}
         >
             {active ? (
