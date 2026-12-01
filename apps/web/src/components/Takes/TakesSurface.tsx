@@ -10,8 +10,8 @@ import type { Ltp1TagsFilter } from '#/helpers/ltp1/queries.js';
 import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import type { TakeListItem, TakeTarget } from '#/helpers/takes/take.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
+import { useFireflyLensProfile } from '#/hooks/useFireflyLensProfile.js';
 import type { ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
-import { useFireflyLensProfileStore } from '#/store/useProfileStore/useFireflyLensProfileStore.js';
 import type { TakesFilterSurface } from '#/store/useTakesFilterStore.js';
 
 export interface TakesSurfaceProps {
@@ -58,7 +58,7 @@ export const TakesSurface = memo(function TakesSurface({
     acceptItem,
     filterSurface,
 }: TakesSurfaceProps) {
-    const fireflyLensProfile = useFireflyLensProfileStore.use.currentProfile();
+    const fireflyLensProfile = useFireflyLensProfile();
 
     const query = useMemo(() => ({ kind: 'surface', tags: queryFilter }) as const, [queryFilter]);
     const surface = useMemo<TakesListSurface>(

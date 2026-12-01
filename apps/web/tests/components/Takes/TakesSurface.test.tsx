@@ -18,9 +18,7 @@ vi.mock('#/components/Compose/InlineCompose.js', () => ({
     },
 }));
 vi.mock('#/components/Takes/TakesList.js', () => ({ TakesList: () => null }));
-vi.mock('#/store/useProfileStore/useFireflyLensProfileStore.js', () => ({
-    useFireflyLensProfileStore: { use: { currentProfile: () => mocks.fireflyLensProfile } },
-}));
+vi.mock('#/hooks/useFireflyLensProfile.js', () => ({ useFireflyLensProfile: () => mocks.fireflyLensProfile }));
 
 const { TakesSurface } = await import('#/components/Takes/TakesSurface.js');
 
