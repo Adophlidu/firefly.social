@@ -21,6 +21,7 @@ import { useLocale } from '#/hooks/useLocale.js';
 
 interface PredictionEventTakesProps {
     eventSlug: string;
+    onSent?: () => void;
 }
 
 /**
@@ -29,7 +30,10 @@ interface PredictionEventTakesProps {
  * `lpt1` item tag, the Polymarket badge family (whose pills read the event from
  * PredictionContext), and the FIFA-only World Cup interop tags (via `buildPolymarketEventTakeComposeProps`).
  */
-export const PredictionEventTakes = memo<PredictionEventTakesProps>(function PredictionEventTakes({ eventSlug }) {
+export const PredictionEventTakes = memo<PredictionEventTakesProps>(function PredictionEventTakes({
+    eventSlug,
+    onSent,
+}) {
     const { event } = useContext(PredictionContext);
     // Pre-fetch the commenter's largest position in this event (NOT on click —
     // click must stay instant) so it can be attached to the published Take.
@@ -104,6 +108,7 @@ export const PredictionEventTakes = memo<PredictionEventTakesProps>(function Pre
             replyComposeOptions={replyComposeOptions}
             target={target}
             filterSurface="prediction"
+            onSent={onSent}
         />
     );
 });

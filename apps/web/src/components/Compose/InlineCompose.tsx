@@ -51,6 +51,8 @@ export interface InlineComposeProps {
     /** The prompt shown while the composer cannot edit (signed out, or another composer has the stores). */
     placeholder: ReactNode;
     className?: string;
+    /** Called after a post is published from this composer. */
+    onSent?: () => void;
 }
 
 /**
@@ -68,6 +70,7 @@ export const InlineCompose = memo(function InlineCompose({
     openProps,
     placeholder,
     className,
+    onSent,
 }: InlineComposeProps) {
     if (!isLogin) {
         if (!onRequireLogin) return null;
@@ -76,7 +79,7 @@ export const InlineCompose = memo(function InlineCompose({
     if (!openProps) return null;
     return (
         <LexicalComposer initialConfig={composerConfig}>
-            <InlineComposeUI openProps={openProps} placeholder={placeholder} className={className} />
+            <InlineComposeUI openProps={openProps} placeholder={placeholder} className={className} onSent={onSent} />
         </LexicalComposer>
     );
 });
@@ -112,7 +115,8 @@ function InlineComposeUI({
     openProps,
     placeholder,
     className,
-}: Pick<InlineComposeProps, 'placeholder' | 'className'> & { openProps: ComposeModalOpenProps }) {
+    onSent: onSentProp,
+}: Pick<InlineComposeProps, 'placeholder' | 'className' | 'onSent'> & { openProps: ComposeModalOpenProps }) {
     const owner = `inline:${useId()}`;
     const active = useComposeSessionStore((state) => state.owner === owner);
     const [router] = useState(createInlineComposeRouter);
@@ -139,7 +143,8 @@ function InlineComposeUI({
             applyComposeOpenProps(props);
             editor.update(() => $getRoot().clear());
             if (props.chars) setEditorContent(props.chars);
-            router.navigate({ to: '/' });
+            // The router's default scroll reset would jump the page to the top after every send.
+            router.navigate({ to: '/', resetScroll: false });
         },
         [owner, editor, setEditorContent, router],
     );
@@ -233,7 +238,8 @@ function InlineComposeUI({
         editor.blur();
         // Freeing the stores lets the effect above take them again with a fresh payload.
         releaseComposeSession(owner);
-    }, [editor, owner]);
+        onSentProp?.();
+    }, [editor, owner, onSentProp]);
 
     const context = useMemo(
         () => ({ variant: 'inline' as const, onClose: () => {}, onSent, expanded }),

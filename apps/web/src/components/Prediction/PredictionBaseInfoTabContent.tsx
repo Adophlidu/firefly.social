@@ -4,7 +4,7 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { PredictionMarketResolution } from '@dimensiondev/ui/PredictionMarketResolution';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { type ReactNode, use, useLayoutEffect, useMemo, useRef } from 'react';
+import { type ReactNode, use, useCallback, useLayoutEffect, useMemo, useRef } from 'react';
 
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
@@ -76,6 +76,11 @@ export function PredictionBaseInfoTabContent({
         }
     }, [tab]);
 
+    // After a Take is posted, bring the list (where it lands) up under the sticky tab bar.
+    const scrollToTabs = useCallback(() => {
+        containerRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }, []);
+
     if (!detail || !marketIds) return null;
 
     // min-h keeps the page tall enough while a panel loads, so the browser never clamps the scroll up.
@@ -90,7 +95,7 @@ export function PredictionBaseInfoTabContent({
         switch (tab) {
             case BetsEventInfoTab.Takes:
                 if (!showTakes || !eventSlug) return null;
-                return <PredictionEventTakes eventSlug={eventSlug} />;
+                return <PredictionEventTakes eventSlug={eventSlug} onSent={scrollToTabs} />;
             case BetsEventInfoTab.TopHolders:
                 return (
                     <PredictionMarketTopHolders

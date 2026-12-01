@@ -39,6 +39,8 @@ export interface TakesSurfaceProps {
     replyComposeOptions: CommentComposeOptions;
     /** The page whose tab-row funnel filters this list (`TakesFilterButton`). */
     filterSurface?: TakesFilterSurface;
+    /** Called after a Take is published from the inline composer. */
+    onSent?: () => void;
 }
 
 /**
@@ -58,6 +60,7 @@ export const TakesSurface = memo(function TakesSurface({
     target,
     acceptItem,
     filterSurface,
+    onSent,
 }: TakesSurfaceProps) {
     const query = useMemo(() => ({ kind: 'surface', tags: queryFilter }) as const, [queryFilter]);
     const surface = useMemo<TakesListSurface>(
@@ -72,7 +75,12 @@ export const TakesSurface = memo(function TakesSurface({
             {/* A Take needs a Lens account to publish from: the Firefly Lens account or the user's own. */}
             {composeProps ? (
                 <TakeAccountGate>
-                    <InlineCompose isLogin openProps={composeProps} placeholder={<Trans>Share your take…</Trans>} />
+                    <InlineCompose
+                        isLogin
+                        openProps={composeProps}
+                        placeholder={<Trans>Share your take…</Trans>}
+                        onSent={onSent}
+                    />
                 </TakeAccountGate>
             ) : null}
 
