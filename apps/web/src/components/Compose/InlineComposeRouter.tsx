@@ -4,6 +4,7 @@ import { createMemoryHistory, createRootRoute, createRoute, createRouter, Outlet
 
 import { CropMediaPage } from '#/components/Compose/CropMediaPage.js';
 import { InlineComposeBody } from '#/components/Compose/InlineComposeBody.js';
+import { disableRouterScrollReset } from '#/helpers/disableRouterScrollReset.js';
 
 /** The inline composer's own router: the compose view and the crop editor, no drafts. */
 export function createInlineComposeRouter() {
@@ -19,10 +20,13 @@ export function createInlineComposeRouter() {
         component: CropMediaPage,
     });
 
-    return createRouter({
-        routeTree: rootRoute.addChildren([composeRoute, cropRoute]),
-        history: createMemoryHistory({ initialEntries: ['/'] }),
-        defaultPendingMinMs: 200,
-        defaultPendingComponent: InlineComposeBody,
-    });
+    // The router remounts each time the composer takes the stores back (after a send or the modal closes).
+    return disableRouterScrollReset(
+        createRouter({
+            routeTree: rootRoute.addChildren([composeRoute, cropRoute]),
+            history: createMemoryHistory({ initialEntries: ['/'] }),
+            defaultPendingMinMs: 200,
+            defaultPendingComponent: InlineComposeBody,
+        }),
+    );
 }

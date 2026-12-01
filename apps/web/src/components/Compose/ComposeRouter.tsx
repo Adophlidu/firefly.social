@@ -7,6 +7,7 @@ import { ComposeUI, Title } from '#/components/Compose/ComposeUI.js';
 import { CropMediaPage } from '#/components/Compose/CropMediaPage.js';
 import { DraftPage } from '#/components/Compose/DraftPage.js';
 import { DraftTabs } from '#/components/Compose/DraftTabs.js';
+import { disableRouterScrollReset } from '#/helpers/disableRouterScrollReset.js';
 
 const rootRoute = createRootRoute({
     component: ComposeRouteRoot,
@@ -43,9 +44,11 @@ const memoryHistory = createMemoryHistory({
     initialEntries: ['/'],
 });
 
-export const router = createRouter({
-    routeTree,
-    history: memoryHistory,
-    defaultPendingMinMs: 200,
-    defaultPendingComponent: ComposeUI,
-});
+export const router = disableRouterScrollReset(
+    createRouter({
+        routeTree,
+        history: memoryHistory,
+        defaultPendingMinMs: 200,
+        defaultPendingComponent: ComposeUI,
+    }),
+);
