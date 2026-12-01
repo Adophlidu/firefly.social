@@ -32,6 +32,7 @@ import { PostDetailChannel } from '#/components/Posts/PostDetailChannel.js';
 import { PostDetailPost } from '#/components/Posts/PostDetailPost.js';
 import { DEFAULT_POST_DETAIL_META } from '#/components/Posts/postPresentation.js';
 import { ThreadBody } from '#/components/Posts/ThreadBody.js';
+import { TakeInlineReply } from '#/components/Takes/TakeInlineReply.js';
 import { getTakePresentation } from '#/components/Takes/takePresentation.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { TweetUnavailableError } from '#/constants/error.js';
@@ -207,11 +208,15 @@ export function PageDetail({ id: postId, source, initialPost, clientOnly }: Prop
                     </Section>
                     <Section title="Reply Post">
                         <NoSSR>
-                            <QuickReply
-                                source={source}
-                                post={post}
-                                commentComposeOptions={detailMeta.commentComposeOptions}
-                            />
+                            {take ? (
+                                <TakeInlineReply post={post} commentComposeOptions={detailMeta.commentComposeOptions} />
+                            ) : (
+                                <QuickReply
+                                    source={source}
+                                    post={post}
+                                    commentComposeOptions={detailMeta.commentComposeOptions}
+                                />
+                            )}
                         </NoSSR>
                     </Section>
                 </>
