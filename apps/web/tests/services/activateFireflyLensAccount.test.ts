@@ -12,10 +12,14 @@ const mocks = vi.hoisted(() => ({
     buildFireflyLensSessionFromResponse: vi.fn(),
     populateFireflyLensAccount: vi.fn(),
     ensureFireflyLensSessionInStore: vi.fn(),
+    getAllConnections: vi.fn(),
 }));
 
 vi.mock('#/helpers/ensureCreatedFireflyWallet.js', () => ({
     ensureCreatedFireflyWallet: mocks.ensureCreatedFireflyWallet,
+}));
+vi.mock('#/providers/firefly/endpoint/getAllConnections.js', () => ({
+    getAllConnections: mocks.getAllConnections,
 }));
 vi.mock('#/providers/firefly/lens-account/createLensAccount.js', () => ({
     createLensAccount: mocks.createLensAccount,
@@ -55,6 +59,39 @@ describe('activateFireflyLensAccount', () => {
         expect(mocks.createLensAccount).toHaveBeenCalledWith({ name: 'Alice', avatar: 'https://a/p.png' });
         expect(mocks.populateFireflyLensAccount).toHaveBeenCalledWith({ token: 't' });
         expect(mocks.ensureFireflyLensSessionInStore).not.toHaveBeenCalled();
+        expect(mocks.getAllConnections).not.toHaveBeenCalled();
+    });
+
+    test('a placeholder profile from a restored session reads the name from the connections', async () => {
+        mocks.fireflyProfile = { profileId: '', displayName: '', pfp: '' };
+        mocks.getAllConnections.mockResolvedValue({
+            account: [{ uid: '1269546369', displayName: 'differui', avatar: 'https://a/d.png' }],
+        });
+        mocks.createLensAccount.mockResolvedValue({ ok: true });
+        mocks.buildFireflyLensSessionFromResponse.mockReturnValue({ token: 't' });
+
+        await activateFireflyLensAccount();
+
+        expect(mocks.createLensAccount).toHaveBeenCalledWith({ name: 'differui', avatar: 'https://a/d.png' });
+    });
+
+    test('a connection without a name falls back to the uid', async () => {
+        mocks.fireflyProfile = { profileId: '', displayName: '', pfp: '' };
+        mocks.getAllConnections.mockResolvedValue({ account: [{ uid: '1269546369', displayName: '' }] });
+        mocks.createLensAccount.mockResolvedValue({ ok: true });
+        mocks.buildFireflyLensSessionFromResponse.mockReturnValue({ token: 't' });
+
+        await activateFireflyLensAccount();
+
+        expect(mocks.createLensAccount).toHaveBeenCalledWith({ name: 'Firefly 1269546369', avatar: undefined });
+    });
+
+    test('never creates the account with an empty name', async () => {
+        mocks.fireflyProfile = { profileId: '', displayName: '', pfp: '' };
+        mocks.getAllConnections.mockResolvedValue({ account: [] });
+
+        await expect(activateFireflyLensAccount()).rejects.toThrow('Failed to resolve the Firefly profile name');
+        expect(mocks.createLensAccount).not.toHaveBeenCalled();
     });
 
     test('an already bound account is recovered instead', async () => {
