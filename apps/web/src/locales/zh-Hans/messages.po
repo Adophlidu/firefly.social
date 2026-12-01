@@ -142,10 +142,6 @@ msgstr "由 Firefly 验证"
 msgid "Equal Split"
 msgstr "平均分配"
 
-#. placeholder {0}: formatPrice(totalBalance ?? 0)
-msgid "$ {0} <0>Net worth</0>"
-msgstr "$ {0} <0>净资产</0>"
-
 msgid "Cash"
 msgstr "现金"
 
@@ -6541,9 +6537,6 @@ msgstr "文章已不存在"
 
 msgid "30d PnL"
 msgstr "30 日盈亏"
-
-msgid "Connecting Wallet"
-msgstr "连接中钱包"
 
 msgid "Team to Advance"
 msgstr "球队晋级"

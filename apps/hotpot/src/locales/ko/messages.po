@@ -13,9 +13,6 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-msgid "Redeem failed. Please try again."
-msgstr "교환에 실패했습니다. 다시 시도해 주세요."
-
 msgid "In the draw pool"
 msgstr "추첨 풀 진입"
 
@@ -30,12 +27,6 @@ msgstr "매장에서 QR 코드를 스캔해 훠궈 이용하기"
 
 msgid "Ended"
 msgstr "종료"
-
-msgid "Voucher {prizeLabel} has been marked as used."
-msgstr "{prizeLabel} 바우처가 사용됨으로 표시되었습니다."
-
-msgid "Already Redeemed"
-msgstr "이미 교환됨"
 
 msgid "Progress: {progressPct}% complete"
 msgstr "진행률: {progressPct}% 완료"
@@ -66,14 +57,8 @@ msgstr "바우처 {0}장 발급"
 msgid "Register for the event"
 msgstr "이벤트 참가 신청"
 
-msgid "Scan next voucher"
-msgstr "다음 바우처 스캔"
-
 msgid "During Token2049 Singapore, complete simple social quests for a chance to win <0>up to SG$13,000 in Haidilao vouchers</0>"
 msgstr "Token2049 싱가포르 기간 동안 간단한 소셜 퀘스트를 완료하고 <0>최대 SG$13,000 상당의 하이디라오 쿠폰</0>에 당첨될 기회를 잡으세요"
-
-msgid "Code: {displayCode}"
-msgstr "코드: {displayCode}"
 
 msgid "APPLICABLE STORE LOCATIONS :"
 msgstr "이용 가능 매장 :"
@@ -81,14 +66,8 @@ msgstr "이용 가능 매장 :"
 msgid "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
 msgstr "Firefly 계정마다 SG${prizeAmount} 바우처 추첨 기회가 한 번 주어집니다. 중복·자동화·부정 응모는 실격 처리됩니다."
 
-msgid "Redeemed at"
-msgstr "교환 시각"
-
 msgid "This giveaway has ended"
 msgstr "본 이벤트가 종료되었습니다"
-
-msgid "Cancel"
-msgstr "취소"
 
 msgid "save qr code →"
 msgstr "QR 코드 저장 →"
@@ -127,20 +106,11 @@ msgstr "미션 진행 상황을 업데이트하지 못했습니다. 다시 시�
 msgid "Redeemed. Code: {0}"
 msgstr "교환 완료. 코드: {0}"
 
-msgid "Amount"
-msgstr "금액"
-
-msgid "Valid Voucher — {prizeLabel}"
-msgstr "유효한 바우처 — {prizeLabel}"
-
 msgid "Web3 Hotpot Giveaway - Haidilao Singapore Comic Art"
 msgstr "Web3 훠궈 증정 이벤트 - 하이디라오 싱가포르 코믹 아트"
 
 msgid "Complete it →"
 msgstr "지금 완료하기 →"
-
-msgid "Confirming…"
-msgstr "확인 중…"
 
 msgid "Social"
 msgstr "소셜"
@@ -151,15 +121,6 @@ msgstr "SG${0} 당첨자"
 
 msgid "Show your QR code at a designated Singapore Haidilao branch (<0>MBS, Bugis+, Marina Square</0>) to redeem your hotpot discount."
 msgstr "지정된 싱가포르 하이디라오 매장(<0>MBS, Bugis+, Marina Square</0>)에서 QR 코드를 제시하고 훠궈 할인을 받으세요."
-
-msgid "To be redeemed by staff only. Self-redemption will invalidate this reward."
-msgstr "직원만 교환할 수 있습니다. 자가 교환 시 보상이 무효화됩니다."
-
-msgid "Camera QR scan needs Chrome or Edge on this device. You can also open the voucher link from the system camera."
-msgstr "카메라 QR 스캔은 이 기기에서 Chrome 또는 Edge가 필요합니다. 시스템 카메라로 바우처 링크를 열 수도 있습니다."
-
-msgid "Camera permission denied. Allow camera access and try again."
-msgstr "카메라 권한이 거부되었습니다. 카메라 접근을 허용한 뒤 다시 시도하세요."
 
 msgid "Firefly"
 msgstr "Firefly"
@@ -174,35 +135,14 @@ msgstr "팔로우하기"
 msgid "Unlocks on {0}"
 msgstr "{0}에 잠금 해제"
 
-msgid "Scan the customer's voucher QR to redeem"
-msgstr "고객의 바우처 QR을 스캔하여 사용 처리하세요"
-
-msgid "Confirm Redeem"
-msgstr "교환 확인"
-
-msgid "Store"
-msgstr "매장"
-
 msgid "HOURS"
 msgstr "시간"
-
-msgid "Redeemed successfully"
-msgstr "사용 처리 완료"
 
 msgid "MINS"
 msgstr "분"
 
-msgid "Could not start the camera. Please try again."
-msgstr "카메라를 시작할 수 없습니다. 다시 시도해 주세요."
-
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "TOKEN2049 싱가포르 단독 이벤트"
-
-msgid "Select store (required)"
-msgstr "매장 선택 (필수)"
-
-msgid "Point the camera at the customer's voucher QR code"
-msgstr "고객의 바우처 QR 코드에 카메라를 맞추세요"
 
 msgid "The event runs across 3 orderly rounds, so every participant gets a chance at hotpot"
 msgstr "이벤트는 3라운드에 걸쳐 순서대로 진행되어 모든 참가자에게 훠궈를 맛볼 기회가 주어집니다"
@@ -234,9 +174,6 @@ msgstr "이벤트 유의사항: 본 이벤트에 참여함으로써 참가자는
 msgid "Ready to redeem"
 msgstr "사용 가능"
 
-msgid "Checking voucher…"
-msgstr "바우처 확인 중…"
-
 msgid "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
 msgstr "Firefly 계정으로 가입하거나 로그인하여 싱가포르 오프라인 단독 이벤트에 참여하세요."
 
@@ -252,23 +189,14 @@ msgstr "로그인"
 msgid "CONTACT US"
 msgstr "문의하기"
 
-msgid "Scan another code"
-msgstr "다른 코드 스캔"
-
 msgid "SECS"
 msgstr "초"
 
 msgid "My Voucher"
 msgstr "내 쿠폰"
 
-msgid "Could not read a voucher code from that QR. Please try again."
-msgstr "해당 QR에서 바우처 코드를 읽을 수 없습니다. 다시 시도해 주세요."
-
 msgid "Could not complete this task. Please try again."
 msgstr "이 미션을 완료하지 못했습니다. 다시 시도해 주세요."
-
-msgid "Invalid Voucher Code"
-msgstr "유효하지 않은 바우처 코드"
 
 msgid "READY"
 msgstr "준비 완료"
@@ -318,9 +246,6 @@ msgstr "사용 완료 ✓"
 
 msgid "Did not win"
 msgstr "미당첨"
-
-msgid "Scan again"
-msgstr "다시 스캔"
 
 msgid "Redeem now →"
 msgstr "지금 교환 →"

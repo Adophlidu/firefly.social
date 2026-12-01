@@ -142,10 +142,6 @@ msgstr "Firefly による認証済み"
 msgid "Equal Split"
 msgstr "均等分割"
 
-#. placeholder {0}: formatPrice(totalBalance ?? 0)
-msgid "$ {0} <0>Net worth</0>"
-msgstr "$ {0} <0>純資産</0>"
-
 msgid "Cash"
 msgstr "現金"
 
@@ -6541,9 +6537,6 @@ msgstr "この記事は利用できなくなりました"
 
 msgid "30d PnL"
 msgstr "30日間損益"
-
-msgid "Connecting Wallet"
-msgstr "ウォレットを接続中"
 
 msgid "Team to Advance"
 msgstr "勝ち進出チーム"

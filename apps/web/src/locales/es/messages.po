@@ -145,10 +145,6 @@ msgstr "Verificado por Firefly"
 msgid "Equal Split"
 msgstr "Reparto Igual"
 
-#. placeholder {0}: formatPrice(totalBalance ?? 0)
-msgid "$ {0} <0>Net worth</0>"
-msgstr "$ {0} <0>Patrimonio neto</0>"
-
 msgid "Cash"
 msgstr "Efectivo"
 
@@ -6580,9 +6576,6 @@ msgstr "Este artículo ya no está disponible"
 
 msgid "30d PnL"
 msgstr "PnL 30 d"
-
-msgid "Connecting Wallet"
-msgstr "Conectando billetera"
 
 msgid "Team to Advance"
 msgstr "Equipo que avanza"

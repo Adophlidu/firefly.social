@@ -142,10 +142,6 @@ msgstr "Firefly 인증됨"
 msgid "Equal Split"
 msgstr "균등 분배"
 
-#. placeholder {0}: formatPrice(totalBalance ?? 0)
-msgid "$ {0} <0>Net worth</0>"
-msgstr "$ {0} <0>순자산</0>"
-
 msgid "Cash"
 msgstr "현금"
 
@@ -6541,9 +6537,6 @@ msgstr "이 아티클은 더 이상 이용할 수 없습니다"
 
 msgid "30d PnL"
 msgstr "30일 손익"
-
-msgid "Connecting Wallet"
-msgstr "지갑 연결 중"
 
 msgid "Team to Advance"
 msgstr "진출 팀"

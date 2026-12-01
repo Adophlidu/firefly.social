@@ -13,9 +13,6 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-msgid "Redeem failed. Please try again."
-msgstr "Redeem failed. Please try again."
-
 msgid "In the draw pool"
 msgstr "In the draw pool"
 
@@ -30,12 +27,6 @@ msgstr "Scan in-store to redeem hotpot"
 
 msgid "Ended"
 msgstr "Ended"
-
-msgid "Voucher {prizeLabel} has been marked as used."
-msgstr "Voucher {prizeLabel} has been marked as used."
-
-msgid "Already Redeemed"
-msgstr "Already Redeemed"
 
 msgid "Progress: {progressPct}% complete"
 msgstr "Progress: {progressPct}% complete"
@@ -66,14 +57,8 @@ msgstr "{0} vouchers issued"
 msgid "Register for the event"
 msgstr "Register for the event"
 
-msgid "Scan next voucher"
-msgstr "Scan next voucher"
-
 msgid "During Token2049 Singapore, complete simple social quests for a chance to win <0>up to SG$13,000 in Haidilao vouchers</0>"
 msgstr "During Token2049 Singapore, complete simple social quests for a chance to win <0>up to SG$13,000 in Haidilao vouchers</0>"
-
-msgid "Code: {displayCode}"
-msgstr "Code: {displayCode}"
 
 msgid "APPLICABLE STORE LOCATIONS :"
 msgstr "APPLICABLE STORE LOCATIONS :"
@@ -81,14 +66,8 @@ msgstr "APPLICABLE STORE LOCATIONS :"
 msgid "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
 msgstr "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Duplicate, automated, or fraudulent entries will be disqualified."
 
-msgid "Redeemed at"
-msgstr "Redeemed at"
-
 msgid "This giveaway has ended"
 msgstr "This giveaway has ended"
-
-msgid "Cancel"
-msgstr "Cancel"
 
 msgid "save qr code →"
 msgstr "save qr code →"
@@ -127,20 +106,11 @@ msgstr "Could not update task progress. Please try again."
 msgid "Redeemed. Code: {0}"
 msgstr "Redeemed. Code: {0}"
 
-msgid "Amount"
-msgstr "Amount"
-
-msgid "Valid Voucher — {prizeLabel}"
-msgstr "Valid Voucher — {prizeLabel}"
-
 msgid "Web3 Hotpot Giveaway - Haidilao Singapore Comic Art"
 msgstr "Web3 Hotpot Giveaway - Haidilao Singapore Comic Art"
 
 msgid "Complete it →"
 msgstr "Complete it →"
-
-msgid "Confirming…"
-msgstr "Confirming…"
 
 msgid "Social"
 msgstr "Social"
@@ -151,15 +121,6 @@ msgstr "SG${0} winner"
 
 msgid "Show your QR code at a designated Singapore Haidilao branch (<0>MBS, Bugis+, Marina Square</0>) to redeem your hotpot discount."
 msgstr "Show your QR code at a designated Singapore Haidilao branch (<0>MBS, Bugis+, Marina Square</0>) to redeem your hotpot discount."
-
-msgid "To be redeemed by staff only. Self-redemption will invalidate this reward."
-msgstr "To be redeemed by staff only. Self-redemption will invalidate this reward."
-
-msgid "Camera QR scan needs Chrome or Edge on this device. You can also open the voucher link from the system camera."
-msgstr "Camera QR scan needs Chrome or Edge on this device. You can also open the voucher link from the system camera."
-
-msgid "Camera permission denied. Allow camera access and try again."
-msgstr "Camera permission denied. Allow camera access and try again."
 
 msgid "Firefly"
 msgstr "Firefly"
@@ -174,35 +135,14 @@ msgstr "Follow Us"
 msgid "Unlocks on {0}"
 msgstr "Unlocks on {0}"
 
-msgid "Scan the customer's voucher QR to redeem"
-msgstr "Scan the customer's voucher QR to redeem"
-
-msgid "Confirm Redeem"
-msgstr "Confirm Redeem"
-
-msgid "Store"
-msgstr "Store"
-
 msgid "HOURS"
 msgstr "HOURS"
-
-msgid "Redeemed successfully"
-msgstr "Redeemed successfully"
 
 msgid "MINS"
 msgstr "MINS"
 
-msgid "Could not start the camera. Please try again."
-msgstr "Could not start the camera. Please try again."
-
 msgid "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
 msgstr "TOKEN2049 SINGAPORE EXCLUSIVE EVENT"
-
-msgid "Select store (required)"
-msgstr "Select store (required)"
-
-msgid "Point the camera at the customer's voucher QR code"
-msgstr "Point the camera at the customer's voucher QR code"
 
 msgid "The event runs across 3 orderly rounds, so every participant gets a chance at hotpot"
 msgstr "The event runs across 3 orderly rounds, so every participant gets a chance at hotpot"
@@ -234,9 +174,6 @@ msgstr "Event disclaimer: participation constitutes consent for Mask Network to 
 msgid "Ready to redeem"
 msgstr "Ready to redeem"
 
-msgid "Checking voucher…"
-msgstr "Checking voucher…"
-
 msgid "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
 msgstr "Sign up or log in with your Firefly account to join the Singapore offline exclusive event."
 
@@ -252,23 +189,14 @@ msgstr "Log in"
 msgid "CONTACT US"
 msgstr "CONTACT US"
 
-msgid "Scan another code"
-msgstr "Scan another code"
-
 msgid "SECS"
 msgstr "SECS"
 
 msgid "My Voucher"
 msgstr "My Voucher"
 
-msgid "Could not read a voucher code from that QR. Please try again."
-msgstr "Could not read a voucher code from that QR. Please try again."
-
 msgid "Could not complete this task. Please try again."
 msgstr "Could not complete this task. Please try again."
-
-msgid "Invalid Voucher Code"
-msgstr "Invalid Voucher Code"
 
 msgid "READY"
 msgstr "READY"
@@ -318,9 +246,6 @@ msgstr "Redeemed ✓"
 
 msgid "Did not win"
 msgstr "Did not win"
-
-msgid "Scan again"
-msgstr "Scan again"
 
 msgid "Redeem now →"
 msgstr "Redeem now →"
