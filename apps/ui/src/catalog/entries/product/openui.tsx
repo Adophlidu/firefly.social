@@ -62,7 +62,7 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
             examples: [
                 demo(
                     'text',
-                    'Title(value, size?, weight?, textAlign?), Text(value, weight?, color?, textAlign?), Caption(value, textAlign?).',
+                    'Title(value, size?, weight?, textAlign?), Text(value, weight?, color?, textAlign?), Caption(value, textAlign?, size?).',
                     'textStyles',
                 ),
                 demo('comparison', 'A Row of two Cols comparing values.', 'comparison'),

@@ -22,8 +22,8 @@
             "description": "One line of body text inside a block, such as a label next to a value. Plain text, no markdown."
         },
         "Caption": {
-            "signature": "Caption(value: string, textAlign?: \"start\" | \"center\" | \"end\")",
-            "description": "One small secondary line under a Title or Text: the breakdown, unit or qualifier. Plain text."
+            "signature": "Caption(value: string, textAlign?: \"start\" | \"center\" | \"end\", size?: \"xs\" | \"sm\")",
+            "description": "One small secondary line under a Title or Text: the breakdown, unit or qualifier. Plain text. Use size \"xs\" for metadata such as the data source or an as-of date."
         },
         "Card": {
             "signature": "Card(children: (Title | Text | Caption | Badge | Progress | Link | Stats | KeyValue | Timeline | Gauge | Divider)[])",
@@ -534,13 +534,20 @@
                             "center",
                             "end"
                         ]
+                    },
+                    "size": {
+                        "type": "string",
+                        "enum": [
+                            "xs",
+                            "sm"
+                        ]
                     }
                 },
                 "required": [
                     "value"
                 ],
                 "additionalProperties": false,
-                "description": "One small secondary line under a Title or Text: the breakdown, unit or qualifier. Plain text."
+                "description": "One small secondary line under a Title or Text: the breakdown, unit or qualifier. Plain text. Use size \"xs\" for metadata such as the data source or an as-of date."
             },
             "Badge": {
                 "type": "object",

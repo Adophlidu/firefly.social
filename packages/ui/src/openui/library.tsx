@@ -32,6 +32,7 @@ const TITLE_SIZE: Record<string, string> = {
     xl: 'text-2xl leading-8',
     '2xl': 'text-[32px] leading-10',
 };
+const CAPTION_SIZE: Record<string, string> = { xs: 'text-xs leading-4', sm: 'text-sm leading-5' };
 const WEIGHT: Record<string, string> = {
     normal: 'font-normal',
     medium: 'font-medium',
@@ -107,15 +108,18 @@ const Text = defineComponent({
 
 const Caption = defineComponent({
     name: 'Caption',
-    description: 'One small secondary line under a Title or Text: the breakdown, unit or qualifier. Plain text.',
+    description:
+        'One small secondary line under a Title or Text: the breakdown, unit or qualifier. Plain text. Use size "xs" for metadata such as the data source or an as-of date.',
     props: z.object({
         value: z.string(),
         textAlign: ALIGN.optional(),
+        size: z.enum(['xs', 'sm']).optional(),
     }),
     component: ({ props }) => (
         <div
             className={cn(
-                'text-second max-w-full break-words text-sm leading-5',
+                'text-second max-w-full break-words',
+                lookup(CAPTION_SIZE, props.size, 'sm'),
                 lookup(TEXT_ALIGN, props.textAlign, 'start'),
             )}
         >

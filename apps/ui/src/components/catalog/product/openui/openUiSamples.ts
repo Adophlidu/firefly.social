@@ -108,7 +108,7 @@ const BAR_CHART = `root = Box([c])
 c = DataChart("bar", ["Ethereum", "Solana", "Base", "Arbitrum", "BSC"], [{name: "TVL", values: [62.1, 9.4, 4.2, 3.1, 5.6]}], "TVL by chain", "B")`;
 
 const LINE_CHART = `root = Box([t, c])
-t = Caption("Monthly protocol fees, sample data")
+t = Caption("Monthly protocol fees, sample data", "start", "xs")
 c = DataChart("line", ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"], [{name: "Uniswap", values: [82, 91, 77, 104, 118, 96]}, {name: "Aave", values: [41, 46, 52, 49, 58, 63]}, {name: "Lido", values: [70, 72, 69, 74, 71, 75]}], "Fees", "$")`;
 
 const SUSHI_REPLY = `There are around ten common kinds. The ones you'll see most:
