@@ -75,16 +75,14 @@ export const TakesSurface = memo(function TakesSurface({
                 <InlineCompose isLogin openProps={composeProps} placeholder={<Trans>Share your take…</Trans>} />
             ) : null}
 
-            <div className="px-4 pt-4">
-                <TakesList
-                    queryKey={queryKey}
-                    query={query}
-                    listKey={`${ScrollListKey.Takes}:surface:${queryScopeKey}`}
-                    emptyMessage={emptyMessage}
-                    replyComposeOptions={replyComposeOptions}
-                    surface={surface}
-                />
-            </div>
+            <TakesList
+                queryKey={queryKey}
+                query={query}
+                listKey={`${ScrollListKey.Takes}:surface:${queryScopeKey}`}
+                emptyMessage={emptyMessage}
+                replyComposeOptions={replyComposeOptions}
+                surface={surface}
+            />
         </div>
     );
 });
