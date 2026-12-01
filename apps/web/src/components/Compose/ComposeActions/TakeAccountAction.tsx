@@ -36,9 +36,10 @@ function useTakeProfile(): Profile | null {
     return useFireflyLensAccount ? fireflyLensProfile : lensProfile;
 }
 
-/** Whether a Take can switch accounts: the user has a Lens account of their own besides the Firefly one. */
+/** Whether a Take can switch accounts: more than one of the Firefly Lens account and the user's own Lens accounts. */
 export function useCanSwitchTakeAccount() {
-    return useAccounts(Source.Lens).length > 0;
+    const hasFireflyLens = !!useFireflyLensProfileStore.use.currentProfile();
+    return useAccounts(Source.Lens).length + (hasFireflyLens ? 1 : 0) > 1;
 }
 
 /** The accounts a Take can publish from: the Firefly Lens account and the user's own Lens accounts. */

@@ -355,9 +355,6 @@ msgstr "Conectando billeteras"
 msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
 msgstr "¿Permitir que el sandbox acceda a <0>{sandboxHost}</0>?"
 
-msgid "Failed to log in to your Firefly Lens account."
-msgstr "No se pudo iniciar sesión en tu cuenta de Firefly Lens."
-
 msgid "Failed to get information of the transaction"
 msgstr "No se pudo obtener la información de la transacción"
 
@@ -8017,6 +8014,9 @@ msgstr "Contenido para adultos"
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "{remainTryTimes} intentos de contraseña incorrectos más eliminarán todas tus sesiones de inicio de sesión cifradas."
 
+msgid "Log in to join Takes."
+msgstr "Inicia sesión para participar en Takes."
+
 msgid "Text with cards"
 msgstr "Texto con tarjetas"
 
@@ -8208,9 +8208,6 @@ msgstr "Inicia sesión para ver las posiciones"
 
 msgid "Comment on X once"
 msgstr "Comentar una vez en X"
-
-msgid "Log in to your Firefly Lens account to join Takes."
-msgstr "Inicia sesión en tu cuenta de Firefly Lens para participar en Takes."
 
 msgid "Your {coin} SL order was triggered to protect your capital."
 msgstr "Tu orden SL de {coin} se activó para proteger tu capital."

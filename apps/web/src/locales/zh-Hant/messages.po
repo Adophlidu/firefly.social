@@ -351,9 +351,6 @@ msgstr "連接中錢包"
 msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
 msgstr "允許沙箱存取 <0>{sandboxHost}</0> 嗎？"
 
-msgid "Failed to log in to your Firefly Lens account."
-msgstr "登入 Firefly Lens 帳號失敗。"
-
 msgid "Failed to get information of the transaction"
 msgstr "無法取得交易資訊"
 
@@ -7975,6 +7972,9 @@ msgstr "成人內容"
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "剩餘{remainTryTimes}次嘗試機會，失敗將觸發安全重置。"
 
+msgid "Log in to join Takes."
+msgstr "登入以參與 Takes。"
+
 msgid "Text with cards"
 msgstr "文字加卡片"
 
@@ -8166,9 +8166,6 @@ msgstr "登入以查看持倉"
 
 msgid "Comment on X once"
 msgstr "在 X 上留言一次"
-
-msgid "Log in to your Firefly Lens account to join Takes."
-msgstr "登入 Firefly Lens 帳號以參與 Takes。"
 
 msgid "Your {coin} SL order was triggered to protect your capital."
 msgstr "你的 {coin} 止損訂單已觸發，以保護你的資金。"

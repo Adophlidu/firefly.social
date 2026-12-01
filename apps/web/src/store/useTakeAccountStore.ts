@@ -3,6 +3,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 
 import { createSelectors } from '#/helpers/createSelector.js';
+import { useFireflyLensProfileStore } from '#/store/useProfileStore/useFireflyLensProfileStore.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
 
@@ -35,14 +36,17 @@ const useTakeAccountStateBase = create<TakeAccountState, [['zustand/persist', un
 export const useTakeAccountStore = createSelectors(useTakeAccountStateBase);
 
 /**
- * Whether a new Take should publish from the user's own Lens account: only when
- * they picked it last time and it is still their current Lens account. Anything
- * else falls back to the Firefly Lens account.
+ * Whether a Take or Take reply should publish from the user's own Lens account
+ * rather than the Firefly Lens account: when they picked it last time and it is
+ * still their current Lens account, or when they have no Firefly Lens account
+ * but do have a Lens account of their own. Otherwise the Firefly Lens account.
  */
 export function readTakeUsesOwnLens() {
+    const lensProfileId = useLensProfileStore.getState().currentProfile?.profileId;
+    if (!lensProfileId) return false;
+    if (!useFireflyLensProfileStore.getState().currentProfile) return true;
+
     const uid = useFireflyProfileStore.getState().currentProfile?.profileId;
     if (!uid) return false;
-    const choice = useTakeAccountStateBase.getState().byUid[uid];
-    if (!choice || choice === TAKE_ACCOUNT_FIREFLY_LENS) return false;
-    return useLensProfileStore.getState().currentProfile?.profileId === choice;
+    return useTakeAccountStateBase.getState().byUid[uid] === lensProfileId;
 }

@@ -19,6 +19,7 @@ import { canReplyToFireflyLensPost } from '#/providers/firefly-lens/canReplyToFi
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { useHasJoinedChannel } from '#/store/useJoinedChannelStore.js';
+import { useFireflyLensProfileStore } from '#/store/useProfileStore/useFireflyLensProfileStore.js';
 import type { ComposeKind } from '#/types/compose.js';
 
 /**
@@ -40,7 +41,10 @@ export function useCommentPost(post: Post, disabled = false, commentComposeOptio
     const { source, author } = post;
 
     const myProfile = useCurrentProfile(source);
-    const isFireflyReply = source === Source.Lens && !!commentComposeOptions?.useFireflyLensAccount;
+    const hasFireflyLens = !!useFireflyLensProfileStore.use.currentProfile();
+    // Without a Firefly Lens account, a Take reply goes out from the user's own Lens account (`readTakeUsesOwnLens`).
+    const isFireflyReply =
+        source === Source.Lens && !!commentComposeOptions?.useFireflyLensAccount && (hasFireflyLens || !myProfile);
     const isFireflyLogin = useIsLoginFirefly();
     const isLogin = isFireflyReply ? isFireflyLogin : !!myProfile?.profileId;
     const { following, followedBy } = author.viewerContext || {};

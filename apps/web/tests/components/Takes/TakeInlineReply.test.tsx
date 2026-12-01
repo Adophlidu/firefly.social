@@ -17,8 +17,8 @@ vi.mock('#/components/Compose/InlineCompose.js', () => ({
         return null;
     },
 }));
-vi.mock('#/components/Takes/FireflyLensGate.js', () => ({
-    FireflyLensGate: ({ children }: { children: ReactNode }) => children,
+vi.mock('#/components/Takes/TakeAccountGate.js', () => ({
+    TakeAccountGate: ({ children }: { children: ReactNode }) => children,
 }));
 
 const { TakeInlineReply } = await import('#/components/Takes/TakeInlineReply.js');

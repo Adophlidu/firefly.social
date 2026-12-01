@@ -7,6 +7,8 @@ const mocks = vi.hoisted(() => ({
     warning: vi.fn(),
     query: vi.fn(),
     login: vi.fn(),
+    lensProfile: null as { profileId: string } | null,
+    fireflyLensProfile: { profileId: '0xff' } as { profileId: string } | null,
 }));
 vi.mock('react', async (importOriginal) => ({
     ...(await importOriginal<typeof import('react')>()),
@@ -21,7 +23,10 @@ vi.mock('#/helpers/resolveMessageForCommentDisabled.js', () => ({
     resolveMessageForCommentDisabled: () => ({ message: 'Restricted', type: 'restricted' }),
 }));
 vi.mock('#/helpers/openUrl.js', () => ({ openUrl: vi.fn() }));
-vi.mock('#/hooks/useCurrentProfile.js', () => ({ useCurrentProfile: () => null }));
+vi.mock('#/hooks/useCurrentProfile.js', () => ({ useCurrentProfile: () => mocks.lensProfile }));
+vi.mock('#/store/useProfileStore/useFireflyLensProfileStore.js', () => ({
+    useFireflyLensProfileStore: { use: { currentProfile: () => mocks.fireflyLensProfile } },
+}));
 vi.mock('#/hooks/useIsLoginFirefly.js', () => ({ useIsLoginFirefly: () => true }));
 vi.mock('#/hooks/useAnonymousPostAvailability.js', () => ({
     useAnonymousPostAvailability: () => ({ canPost: false, sources: [] }),
@@ -40,6 +45,8 @@ const options = { useFireflyLensAccount: true, takeTags: [] };
 beforeEach(() => {
     vi.resetAllMocks();
     mocks.query.mockReturnValue({ data: false });
+    mocks.lensProfile = null;
+    mocks.fireflyLensProfile = { profileId: '0xff' };
 });
 
 describe('Firefly reply composer', () => {
@@ -64,5 +71,15 @@ describe('Firefly reply composer', () => {
         await useCommentPost(post, false, { takeTags: ['lpt1', 'lpt1/app/firefly'] }).onComment();
         expect(mocks.permission).not.toHaveBeenCalled();
         expect(mocks.login).toHaveBeenCalled();
+    });
+
+    it('without a Firefly Lens account, replies from the own Lens account through the regular checks', async () => {
+        mocks.fireflyLensProfile = null;
+        mocks.lensProfile = { profileId: '0xaa' };
+        mocks.query.mockReturnValue({ data: true });
+        await useCommentPost({ ...post, canComment: true } as Post, false, options).onComment();
+        expect(mocks.permission).not.toHaveBeenCalled();
+        expect(mocks.query.mock.calls[0][0].enabled).toBe(true);
+        expect(mocks.compose).toHaveBeenCalledWith(expect.objectContaining({ type: 'reply', ...options }));
     });
 });

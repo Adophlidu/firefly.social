@@ -87,12 +87,12 @@ export function ComposeActions({ className }: ComposeActionsProps) {
         availableSources.includes(Source.Lens) && type === 'compose' && !isTakeCompose(compositePost);
     const showReplyScope = type !== 'reply' && !(type === 'quote' && availableSources.includes(Source.Farcaster));
     // Takes and Take replies publish to Lens only, with the default reply scope: no platform or reply
-    // permission to pick. A Take picks its Lens account instead, when the user has one of their own.
+    // permission to pick. They pick their Lens account instead, when there is more than one.
     const isTakeKind = !!compositePost.composeKind;
     const showRestrictionAction = showReplyScope && !isAnonymous && !isTakeKind;
     const showFarcasterChannelAction = showFarcasterChannel && !isAnonymous;
     const showPlatformAction = !isTakeKind;
-    const showTakeAccountAction = isTakeCompose(compositePost) && canSwitchTakeAccount;
+    const showTakeAccountAction = isTakeKind && canSwitchTakeAccount;
     const showPills =
         showPlatformAction ||
         showTakeAccountAction ||

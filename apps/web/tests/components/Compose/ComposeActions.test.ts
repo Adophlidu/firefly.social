@@ -158,13 +158,14 @@ describe('ComposeActions channel chip', () => {
         expect(screen.queryByTestId('restriction-action')).toBeNull();
     });
 
-    test('a Take reply never offers the account pill', () => {
+    test('a Take reply offers the account pill too', () => {
         composeState.type = 'reply';
         composeState.useFireflyLensAccount = true;
         composeState.composeKind = 'take-reply';
         composeState.hasOwnLensAccounts = true;
         render(createElement(ComposeActions));
 
-        expect(screen.queryByTestId('take-account-action')).toBeNull();
+        expect(screen.queryByTestId('take-account-action')).not.toBeNull();
+        expect(screen.queryByTestId('platform-action')).toBeNull();
     });
 });

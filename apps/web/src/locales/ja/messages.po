@@ -351,9 +351,6 @@ msgstr "ウォレット接続中"
 msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
 msgstr "サンドボックスから <0>{sandboxHost}</0> へのアクセスを許可しますか？"
 
-msgid "Failed to log in to your Firefly Lens account."
-msgstr "Firefly Lens アカウントにログインできませんでした。"
-
 msgid "Failed to get information of the transaction"
 msgstr "トランザクション情報の取得に失敗しました"
 
@@ -7975,6 +7972,9 @@ msgstr "アダルトコンテンツ"
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "あと {remainTryTimes} 回パスワードを間違えると、暗号化されたログインセッションがすべてクリアされます。"
 
+msgid "Log in to join Takes."
+msgstr "Takes に参加するにはログインしてください。"
+
 msgid "Text with cards"
 msgstr "テキストとカード"
 
@@ -8166,9 +8166,6 @@ msgstr "ポジションを表示するにはサインインしてください"
 
 msgid "Comment on X once"
 msgstr "Xに一度コメントする"
-
-msgid "Log in to your Firefly Lens account to join Takes."
-msgstr "Takes に参加するには Firefly Lens アカウントにログインしてください。"
 
 msgid "Your {coin} SL order was triggered to protect your capital."
 msgstr "資金を守るため、{coin} のストップロス注文が発動しました。"

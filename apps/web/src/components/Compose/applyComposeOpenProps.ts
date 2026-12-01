@@ -24,8 +24,8 @@ export function applyComposeOpenProps(props: ComposeModalOpenProps): ComposeType
     if (disabledSources && disabledSources.length > 0) store.updateDisabledSources(disabledSources);
     if (channel) store.updateChannel(channel);
     if (props.isAnonymous) store.toggleAnonymous(true);
-    // A new Take publishes from the user's own Lens account when they picked it last time.
-    const ownLensTake = props.composeKind === 'take' && !!props.useFireflyLensAccount && readTakeUsesOwnLens();
+    // A Take or Take reply publishes from the user's own Lens account when they picked it, or have no Firefly Lens account.
+    const ownLensTake = !!props.composeKind && !!props.useFireflyLensAccount && readTakeUsesOwnLens();
     store.updateUseFireflyLensAccount(!!props.useFireflyLensAccount && !ownLensTake);
     store.updateComposeKind(props.composeKind);
     if (takeTags) store.updateTakeTags(takeTags);

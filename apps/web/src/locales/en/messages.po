@@ -354,9 +354,6 @@ msgstr "Connecting wallets"
 msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
 msgstr "Allow the sandbox to reach <0>{sandboxHost}</0>?"
 
-msgid "Failed to log in to your Firefly Lens account."
-msgstr "Failed to log in to your Firefly Lens account."
-
 msgid "Failed to get information of the transaction"
 msgstr "Failed to get information of the transaction"
 
@@ -8016,6 +8013,9 @@ msgstr "Adult content"
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 
+msgid "Log in to join Takes."
+msgstr "Log in to join Takes."
+
 msgid "Text with cards"
 msgstr "Text with cards"
 
@@ -8207,9 +8207,6 @@ msgstr "Sign in to view positions"
 
 msgid "Comment on X once"
 msgstr "Comment on X once"
-
-msgid "Log in to your Firefly Lens account to join Takes."
-msgstr "Log in to your Firefly Lens account to join Takes."
 
 msgid "Your {coin} SL order was triggered to protect your capital."
 msgstr "Your {coin} SL order was triggered to protect your capital."

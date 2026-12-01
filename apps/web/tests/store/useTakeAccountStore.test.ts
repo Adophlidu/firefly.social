@@ -3,6 +3,13 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
     uid: '42' as string | undefined,
     lensProfileId: '0xaa' as string | undefined,
+    hasFireflyLens: true,
+}));
+
+vi.mock('#/store/useProfileStore/useFireflyLensProfileStore.js', () => ({
+    useFireflyLensProfileStore: {
+        getState: () => ({ currentProfile: mocks.hasFireflyLens ? { profileId: '0xff' } : null }),
+    },
 }));
 
 vi.mock('#/store/useProfileStore/useFireflyProfileStore.js', () => ({
@@ -22,11 +29,23 @@ const { readTakeUsesOwnLens, TAKE_ACCOUNT_FIREFLY_LENS, useTakeAccountStore } =
 beforeEach(() => {
     mocks.uid = '42';
     mocks.lensProfileId = '0xaa';
+    mocks.hasFireflyLens = true;
     useTakeAccountStore.setState({ byUid: {} });
 });
 
 describe('readTakeUsesOwnLens', () => {
-    test('defaults to the Firefly Lens account', () => {
+    test('without a Firefly Lens account the own Lens account is used', () => {
+        mocks.hasFireflyLens = false;
+        expect(readTakeUsesOwnLens()).toBe(true);
+    });
+
+    test('without any Lens account of their own the Firefly Lens account is used', () => {
+        mocks.lensProfileId = undefined;
+        useTakeAccountStore.getState().setTakeAccount('42', '0xaa');
+        expect(readTakeUsesOwnLens()).toBe(false);
+    });
+
+    test('defaults to the Firefly Lens account when the user has both', () => {
         expect(readTakeUsesOwnLens()).toBe(false);
     });
 

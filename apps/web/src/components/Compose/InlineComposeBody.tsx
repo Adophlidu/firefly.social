@@ -15,7 +15,6 @@ import { InlineComposeAvatar } from '#/components/Compose/InlineComposeAvatar.js
 import { SchedulePostEntryButton } from '#/components/Compose/SchedulePostEntryButton.js';
 import { UploadDropArea } from '#/components/Compose/UploadDropArea.js';
 import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
-import { isTakeCompose } from '#/helpers/isTakeCompose.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useComposeModalContext } from '#/modals/ComposeModal/context.js';
@@ -65,7 +64,7 @@ export const InlineComposeBody = memo(function InlineComposeBody() {
                 {isThread ? null : (
                     <InlineComposeAvatar
                         fireflyLens={compositePost.useFireflyLensAccount}
-                        lens={isTakeCompose(compositePost)}
+                        lens={!!compositePost.composeKind}
                     />
                 )}
                 <div className="min-w-0 flex-1">

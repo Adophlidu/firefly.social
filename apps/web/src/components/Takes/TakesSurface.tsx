@@ -5,7 +5,7 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
 import { InlineCompose } from '#/components/Compose/InlineCompose.js';
-import { FireflyLensGate } from '#/components/Takes/FireflyLensGate.js';
+import { TakeAccountGate } from '#/components/Takes/TakeAccountGate.js';
 import { TakesList, type TakesListSurface } from '#/components/Takes/TakesList.js';
 import type { Ltp1TagsFilter } from '#/helpers/ltp1/queries.js';
 import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
@@ -24,8 +24,8 @@ export interface TakesSurfaceProps {
      */
     queryScopeKey: string;
     /**
-     * The surface's Take compose payload (always publishes via the Firefly Lens
-     * account); memoize it. Null leaves the composer out.
+     * The surface's Take compose payload (publishes via the Firefly Lens account
+     * by default); memoize it. Null leaves the composer out.
      */
     composeProps: ComposeModalOpenProps | null;
     /**
@@ -46,8 +46,9 @@ export interface TakesSurfaceProps {
  * take" composer above the surface flavour of `TakesList` (Take cells, plain cells for
  * legacy comments, one level of collapsed replies, the tab filter). Polymarket
  * events, perps and token pages each wrap it with their own tag filter, target
- * and compose payload; publishing always goes through
- * the internal Firefly Lens account (see `buildTakeComposeProps` / `crossPost`).
+ * and compose payload; publishing goes through the Firefly Lens account, or the
+ * user's own Lens account when picked or when there is no Firefly one
+ * (`readTakeUsesOwnLens`, `crossPost`).
  */
 export const TakesSurface = memo(function TakesSurface({
     queryFilter,
@@ -68,11 +69,11 @@ export const TakesSurface = memo(function TakesSurface({
 
     return (
         <div>
-            {/* Takes publish through the Firefly Lens account, so the composer waits for that account. */}
+            {/* A Take needs a Lens account to publish from: the Firefly Lens account or the user's own. */}
             {composeProps ? (
-                <FireflyLensGate>
+                <TakeAccountGate>
                     <InlineCompose isLogin openProps={composeProps} placeholder={<Trans>Share your take…</Trans>} />
-                </FireflyLensGate>
+                </TakeAccountGate>
             ) : null}
 
             <TakesList
