@@ -173,17 +173,35 @@ function InlineComposeUI({
     // bottom sheets and mention menu count as inside. The document listener checks the same event.
     // A set, not the last event: pointerdown and the focusin it causes both land before either check runs.
     const insideEventsRef = useRef(new WeakSet<Event>());
+    // A press on an action button that unfolds the composer focuses the editor; its mousedown is
+    // then cancelled so the button doesn't take focus back. The button still gets its click.
+    const keepEditorFocusRef = useRef(false);
     const markInside = useCallback(
         (event: SyntheticEvent) => {
             insideEventsRef.current.add(event.nativeEvent);
+            if (event.type === 'pointerdown') {
+                const target = event.target as Element;
+                keepEditorFocusRef.current =
+                    !expanded &&
+                    !!containerRef.current?.contains(target) &&
+                    !target.closest('[contenteditable="true"], input, textarea, select');
+            }
             if (!active) {
                 claim(true);
                 focusEditor();
+            } else if (keepEditorFocusRef.current) {
+                editor.focus();
             }
             setExpanded(true);
         },
-        [active, claim, focusEditor],
+        [active, expanded, claim, focusEditor, editor],
     );
+
+    const onMouseDownCapture = useCallback((event: MouseEvent<HTMLDivElement>) => {
+        if (!keepEditorFocusRef.current) return;
+        keepEditorFocusRef.current = false;
+        event.preventDefault();
+    }, []);
 
     useEffect(() => {
         if (!expanded) return;
@@ -231,6 +249,7 @@ function InlineComposeUI({
             className={cn('border-b border-line px-4 py-3', className)}
             onPointerDownCapture={markInside}
             onFocusCapture={markInside}
+            onMouseDownCapture={onMouseDownCapture}
             onClick={onClick}
         >
             {active ? (
