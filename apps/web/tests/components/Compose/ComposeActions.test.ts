@@ -91,13 +91,19 @@ describe('ComposeActions channel chip', () => {
         expect(screen.queryByTestId(`channel-action-${Source.Lens}`)).not.toBeNull();
     });
 
-    test('a Take compose hides the Lens channel chip and Share to but keeps the reply scope', () => {
+    test('a Take compose shows no pills: no Lens channel chip, Share to or reply scope', () => {
         composeState.useFireflyLensAccount = true;
         composeState.composeKind = 'take';
         render(createElement(ComposeActions));
 
         expect(screen.queryByTestId(`channel-action-${Source.Lens}`)).toBeNull();
         expect(screen.queryByTestId('platform-action')).toBeNull();
+        expect(screen.queryByTestId('restriction-action')).toBeNull();
+    });
+
+    test('a regular compose keeps the reply scope', () => {
+        render(createElement(ComposeActions));
+
         expect(screen.queryByTestId('restriction-action')).not.toBeNull();
     });
 

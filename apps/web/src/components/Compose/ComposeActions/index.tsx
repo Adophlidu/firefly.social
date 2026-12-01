@@ -80,7 +80,8 @@ export function ComposeActions({ className }: ComposeActionsProps) {
     const showLensChannel =
         availableSources.includes(Source.Lens) && type === 'compose' && !isTakeCompose(compositePost);
     const showReplyScope = type !== 'reply' && !(type === 'quote' && availableSources.includes(Source.Farcaster));
-    const showRestrictionAction = showReplyScope && !isAnonymous;
+    // Takes always publish with the default reply scope; they have no reply permission to pick.
+    const showRestrictionAction = showReplyScope && !isAnonymous && !compositePost.useFireflyLensAccount;
     const showFarcasterChannelAction = showFarcasterChannel && !isAnonymous;
     // Takes and Take replies can only publish through the Firefly Lens account, so there is no platform to pick.
     const showPlatformAction = !compositePost.useFireflyLensAccount;
