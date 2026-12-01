@@ -225,12 +225,9 @@ export function ComposeSend(_props: ComposeSendProps) {
                         />
                     ) : null}
                     {loading ? (
-                        <>
-                            <LoadingIcon size="sm" />
-                            <span>
-                                <Trans>Posting...</Trans>
-                            </span>
-                        </>
+                        <span>
+                            <Trans>Posting...</Trans>
+                        </span>
                     ) : hasError ? (
                         <span>
                             <Trans>Retry</Trans>
