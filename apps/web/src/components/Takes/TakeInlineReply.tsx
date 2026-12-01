@@ -4,8 +4,8 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
 import { InlineCompose } from '#/components/Compose/InlineCompose.js';
+import { FireflyLensGate } from '#/components/Takes/FireflyLensGate.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
-import { useFireflyLensProfile } from '#/hooks/useFireflyLensProfile.js';
 import type { ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
@@ -15,9 +15,8 @@ interface TakeInlineReplyProps {
     commentComposeOptions?: CommentComposeOptions;
 }
 
-/** The inline reply composer of a Take's detail page; shown only once the Firefly Lens account exists. */
+/** The inline reply composer of a Take's detail page, behind the Firefly Lens account (`FireflyLensGate`). */
 export const TakeInlineReply = memo(function TakeInlineReply({ post, commentComposeOptions }: TakeInlineReplyProps) {
-    const fireflyLensProfile = useFireflyLensProfile();
     const openProps = useMemo<ComposeModalOpenProps>(
         () => ({
             type: 'reply',
@@ -29,6 +28,9 @@ export const TakeInlineReply = memo(function TakeInlineReply({ post, commentComp
         [post, commentComposeOptions],
     );
 
-    if (!fireflyLensProfile) return null;
-    return <InlineCompose isLogin openProps={openProps} placeholder={<Trans>Post your reply</Trans>} />;
+    return (
+        <FireflyLensGate>
+            <InlineCompose isLogin openProps={openProps} placeholder={<Trans>Post your reply</Trans>} />
+        </FireflyLensGate>
+    );
 });

@@ -5,12 +5,12 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
 import { InlineCompose } from '#/components/Compose/InlineCompose.js';
+import { FireflyLensGate } from '#/components/Takes/FireflyLensGate.js';
 import { TakesList, type TakesListSurface } from '#/components/Takes/TakesList.js';
 import type { Ltp1TagsFilter } from '#/helpers/ltp1/queries.js';
 import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import type { TakeListItem, TakeTarget } from '#/helpers/takes/take.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
-import { useFireflyLensProfile } from '#/hooks/useFireflyLensProfile.js';
 import type { ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
 import type { TakesFilterSurface } from '#/store/useTakesFilterStore.js';
 
@@ -58,8 +58,6 @@ export const TakesSurface = memo(function TakesSurface({
     acceptItem,
     filterSurface,
 }: TakesSurfaceProps) {
-    const fireflyLensProfile = useFireflyLensProfile();
-
     const query = useMemo(() => ({ kind: 'surface', tags: queryFilter }) as const, [queryFilter]);
     const surface = useMemo<TakesListSurface>(
         () => ({ surface: filterSurface, scopeKey: queryScopeKey, target, acceptItem }),
@@ -70,9 +68,11 @@ export const TakesSurface = memo(function TakesSurface({
 
     return (
         <div>
-            {/* Takes publish through the Firefly Lens account, so the composer shows only once that account exists. */}
-            {fireflyLensProfile ? (
-                <InlineCompose isLogin openProps={composeProps} placeholder={<Trans>Share your take…</Trans>} />
+            {/* Takes publish through the Firefly Lens account, so the composer waits for that account. */}
+            {composeProps ? (
+                <FireflyLensGate>
+                    <InlineCompose isLogin openProps={composeProps} placeholder={<Trans>Share your take…</Trans>} />
+                </FireflyLensGate>
             ) : null}
 
             <TakesList

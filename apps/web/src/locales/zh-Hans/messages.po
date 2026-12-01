@@ -351,6 +351,9 @@ msgstr "连接中钱包"
 msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
 msgstr "允许沙箱访问 <0>{sandboxHost}</0> 吗？"
 
+msgid "Failed to log in to your Firefly Lens account."
+msgstr "登录 Firefly Lens 账号失败。"
+
 msgid "Failed to get information of the transaction"
 msgstr "无法获取交易信息"
 
@@ -7375,6 +7378,9 @@ msgstr "在 OKX 创建 API 密钥"
 msgid "No wallet for tipping"
 msgstr "暂无可用于打赏的钱包"
 
+msgid "Log in"
+msgstr "登录"
+
 msgid "View on explorer"
 msgstr "在区块链浏览器查看"
 
@@ -8154,6 +8160,9 @@ msgstr "登录以查看持仓"
 
 msgid "Comment on X once"
 msgstr "在 X 上评论一次"
+
+msgid "Log in to your Firefly Lens account to join Takes."
+msgstr "登录 Firefly Lens 账号以参与 Takes。"
 
 msgid "Your {coin} SL order was triggered to protect your capital."
 msgstr "你的 {coin} 止损订单已触发，以保护你的资金。"

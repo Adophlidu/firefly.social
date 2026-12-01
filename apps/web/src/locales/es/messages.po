@@ -355,6 +355,9 @@ msgstr "Conectando billeteras"
 msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
 msgstr "¿Permitir que el sandbox acceda a <0>{sandboxHost}</0>?"
 
+msgid "Failed to log in to your Firefly Lens account."
+msgstr "No se pudo iniciar sesión en tu cuenta de Firefly Lens."
+
 msgid "Failed to get information of the transaction"
 msgstr "No se pudo obtener la información de la transacción"
 
@@ -7417,6 +7420,9 @@ msgstr "Crea una clave de API en OKX"
 msgid "No wallet for tipping"
 msgstr "No hay una billetera para enviar propinas"
 
+msgid "Log in"
+msgstr "Iniciar sesión"
+
 msgid "View on explorer"
 msgstr "Ver en el explorador"
 
@@ -8196,6 +8202,9 @@ msgstr "Inicia sesión para ver las posiciones"
 
 msgid "Comment on X once"
 msgstr "Comentar una vez en X"
+
+msgid "Log in to your Firefly Lens account to join Takes."
+msgstr "Inicia sesión en tu cuenta de Firefly Lens para participar en Takes."
 
 msgid "Your {coin} SL order was triggered to protect your capital."
 msgstr "Tu orden SL de {coin} se activó para proteger tu capital."

@@ -351,6 +351,9 @@ msgstr "지갑 연결 중"
 msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
 msgstr "샌드박스가 <0>{sandboxHost}</0>에 접속하도록 허용할까요?"
 
+msgid "Failed to log in to your Firefly Lens account."
+msgstr "Firefly Lens 계정에 로그인하지 못했습니다."
+
 msgid "Failed to get information of the transaction"
 msgstr "트랜잭션 정보를 가져오지 못했습니다"
 
@@ -7375,6 +7378,9 @@ msgstr "OKX에서 API 키 생성"
 msgid "No wallet for tipping"
 msgstr "팁을 보낼 지갑이 없어요"
 
+msgid "Log in"
+msgstr "로그인"
+
 msgid "View on explorer"
 msgstr "익스플로러에서 보기"
 
@@ -8154,6 +8160,9 @@ msgstr "포지션을 보려면 로그인하세요"
 
 msgid "Comment on X once"
 msgstr "X에 한 번 댓글 달기"
+
+msgid "Log in to your Firefly Lens account to join Takes."
+msgstr "Takes에 참여하려면 Firefly Lens 계정에 로그인하세요."
 
 msgid "Your {coin} SL order was triggered to protect your capital."
 msgstr "자금 보호를 위해 {coin} 손절 주문이 트리거되었습니다."

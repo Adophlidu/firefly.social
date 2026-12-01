@@ -351,6 +351,9 @@ msgstr "ウォレット接続中"
 msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
 msgstr "サンドボックスから <0>{sandboxHost}</0> へのアクセスを許可しますか？"
 
+msgid "Failed to log in to your Firefly Lens account."
+msgstr "Firefly Lens アカウントにログインできませんでした。"
+
 msgid "Failed to get information of the transaction"
 msgstr "トランザクション情報の取得に失敗しました"
 
@@ -7375,6 +7378,9 @@ msgstr "OKXでAPIキーを作成"
 msgid "No wallet for tipping"
 msgstr "チップに使えるウォレットはありません"
 
+msgid "Log in"
+msgstr "ログイン"
+
 msgid "View on explorer"
 msgstr "エクスプローラーで表示"
 
@@ -8154,6 +8160,9 @@ msgstr "ポジションを表示するにはサインインしてください"
 
 msgid "Comment on X once"
 msgstr "Xに一度コメントする"
+
+msgid "Log in to your Firefly Lens account to join Takes."
+msgstr "Takes に参加するには Firefly Lens アカウントにログインしてください。"
 
 msgid "Your {coin} SL order was triggered to protect your capital."
 msgstr "資金を守るため、{coin} のストップロス注文が発動しました。"

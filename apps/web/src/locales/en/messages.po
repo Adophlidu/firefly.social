@@ -354,6 +354,9 @@ msgstr "Connecting wallets"
 msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
 msgstr "Allow the sandbox to reach <0>{sandboxHost}</0>?"
 
+msgid "Failed to log in to your Firefly Lens account."
+msgstr "Failed to log in to your Firefly Lens account."
+
 msgid "Failed to get information of the transaction"
 msgstr "Failed to get information of the transaction"
 
@@ -7416,6 +7419,9 @@ msgstr "Create an API key on OKX"
 msgid "No wallet for tipping"
 msgstr "No wallet for tipping"
 
+msgid "Log in"
+msgstr "Log in"
+
 msgid "View on explorer"
 msgstr "View on explorer"
 
@@ -8195,6 +8201,9 @@ msgstr "Sign in to view positions"
 
 msgid "Comment on X once"
 msgstr "Comment on X once"
+
+msgid "Log in to your Firefly Lens account to join Takes."
+msgstr "Log in to your Firefly Lens account to join Takes."
 
 msgid "Your {coin} SL order was triggered to protect your capital."
 msgstr "Your {coin} SL order was triggered to protect your capital."

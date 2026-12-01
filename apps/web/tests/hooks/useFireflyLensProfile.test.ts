@@ -57,15 +57,26 @@ describe('useFireflyLensProfile', () => {
         mocks.profile = { profileId: '0x01' };
         const { result } = renderHook(() => useFireflyLensProfile(), { wrapper });
 
-        expect(result.current).toBe(mocks.profile);
+        expect(result.current).toEqual({ profile: mocks.profile, loading: false });
         expect(mocks.ensureFireflyLensSessionInStore).not.toHaveBeenCalled();
     });
 
     test('waits while the store is still restoring on page load', () => {
         mocks.status = AsyncStatus.Pending;
-        renderHook(() => useFireflyLensProfile(), { wrapper });
+        const { result } = renderHook(() => useFireflyLensProfile(), { wrapper });
 
+        expect(result.current.loading).toBe(true);
         expect(mocks.ensureFireflyLensSessionInStore).not.toHaveBeenCalled();
+    });
+
+    test('loading while the account is fetched, then settles without one', async () => {
+        let resolve = () => {};
+        mocks.ensureFireflyLensSessionInStore.mockReturnValueOnce(new Promise<void>((r) => (resolve = r)));
+        const { result } = renderHook(() => useFireflyLensProfile(), { wrapper });
+
+        expect(result.current.loading).toBe(true);
+        resolve();
+        await waitFor(() => expect(result.current).toEqual({ profile: null, loading: false }));
     });
 
     test('signed out: returns null and loads nothing', () => {
@@ -73,7 +84,7 @@ describe('useFireflyLensProfile', () => {
         mocks.profile = { profileId: '0x01' };
         const { result } = renderHook(() => useFireflyLensProfile(), { wrapper });
 
-        expect(result.current).toBeNull();
+        expect(result.current).toEqual({ profile: null, loading: false });
         expect(mocks.ensureFireflyLensSessionInStore).not.toHaveBeenCalled();
     });
 });

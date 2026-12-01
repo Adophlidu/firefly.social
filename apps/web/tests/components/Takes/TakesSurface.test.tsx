@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 
 import { cleanup, render } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import type { InlineComposeProps } from '#/components/Compose/InlineCompose.js';
 import type { ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
 
 const mocks = vi.hoisted(() => ({
-    fireflyLensProfile: null as { profileId: string } | null,
     inlineProps: null as InlineComposeProps | null,
 }));
 
@@ -18,7 +18,9 @@ vi.mock('#/components/Compose/InlineCompose.js', () => ({
     },
 }));
 vi.mock('#/components/Takes/TakesList.js', () => ({ TakesList: () => null }));
-vi.mock('#/hooks/useFireflyLensProfile.js', () => ({ useFireflyLensProfile: () => mocks.fireflyLensProfile }));
+vi.mock('#/components/Takes/FireflyLensGate.js', () => ({
+    FireflyLensGate: ({ children }: { children: ReactNode }) => children,
+}));
 
 const { TakesSurface } = await import('#/components/Takes/TakesSurface.js');
 
@@ -40,13 +42,11 @@ afterEach(() => {
 });
 
 describe('TakesSurface inline "Share your take…" composer', () => {
-    test('without the Firefly Lens account the composer is not rendered', () => {
-        mocks.fireflyLensProfile = null;
-        expect(renderSection({ composeKind: 'take', lockThread: true })).toBeNull();
+    test('without a compose payload the composer is left out', () => {
+        expect(renderSection(null)).toBeNull();
     });
 
-    test('with the Firefly Lens account the composer gets the surface payload', () => {
-        mocks.fireflyLensProfile = { profileId: '0x01' };
+    test('the composer sits behind the Firefly Lens gate with the surface payload', () => {
         const composeProps: ComposeModalOpenProps = { composeKind: 'take', lockThread: true };
         const props = renderSection(composeProps);
         expect(props?.isLogin).toBe(true);
