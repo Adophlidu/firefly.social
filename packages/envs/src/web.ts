@@ -75,7 +75,7 @@ const ExternalEnvSchema = z.object({
     NEXT_PUBLIC_ACTIVATION_GUIDE: z.nativeEnum(STATUS).default(STATUS.Disabled),
     NEXT_PUBLIC_ACTIVITY_PARTICLE: z.nativeEnum(STATUS).default(STATUS.Disabled),
     /** Web3 Calendar card in the Discover right sidebar. */
-    NEXT_PUBLIC_CALENDAR: z.nativeEnum(STATUS).default(STATUS.Enabled),
+    NEXT_PUBLIC_CALENDAR: z.nativeEnum(STATUS).default(STATUS.Disabled),
     NEXT_PUBLIC_CHAT: z.nativeEnum(STATUS).default(STATUS.Enabled),
     NEXT_PUBLIC_COMPOSE_GIF: z.nativeEnum(STATUS).default(STATUS.Enabled),
     /** Hidden on firefly.social production unless explicitly enabled. */
