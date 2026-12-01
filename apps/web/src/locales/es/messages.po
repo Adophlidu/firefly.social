@@ -9235,7 +9235,9 @@ msgstr "Donaste {formattedAmount} {symbol} a DeFiUnited"
 msgid "Scan the QR code with the <0>Firefly mobile app</0><1/>to sign in directly within the app."
 msgstr "Escanea el código QR con la <0>aplicación móvil Firefly</0><1/>para iniciar sesión directamente en la aplicación."
 
+#. placeholder {0}: getProfileDisplayHandle(parentPost.author)
 #. placeholder {0}: getProfileDisplayHandle(post.author)
+#. placeholder {1}: resolveSourceName(parentPost.source)
 #. placeholder {1}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> on {1}"
 msgstr "Respondiendo a <0>@{0}</0> en {1}"

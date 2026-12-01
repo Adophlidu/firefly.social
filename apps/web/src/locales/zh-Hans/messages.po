@@ -9189,7 +9189,9 @@ msgstr "向 DeFiUnited 捐赠了 {formattedAmount} {symbol}"
 msgid "Scan the QR code with the <0>Firefly mobile app</0><1/>to sign in directly within the app."
 msgstr "使用<0>Firefly 移动应用</0><1/>扫描二维码，即可在应用内直接登录。"
 
+#. placeholder {0}: getProfileDisplayHandle(parentPost.author)
 #. placeholder {0}: getProfileDisplayHandle(post.author)
+#. placeholder {1}: resolveSourceName(parentPost.source)
 #. placeholder {1}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> on {1}"
 msgstr "在 {1} 上回复 <0>@{0}</0>"

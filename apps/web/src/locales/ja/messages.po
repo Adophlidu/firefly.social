@@ -9189,7 +9189,9 @@ msgstr "DeFiUnitedに{formattedAmount} {symbol}を寄付しました"
 msgid "Scan the QR code with the <0>Firefly mobile app</0><1/>to sign in directly within the app."
 msgstr "<0>Firefly モバイルアプリ</0><1/>で QR コードをスキャンし、アプリ内で直接サインインしてください。"
 
+#. placeholder {0}: getProfileDisplayHandle(parentPost.author)
 #. placeholder {0}: getProfileDisplayHandle(post.author)
+#. placeholder {1}: resolveSourceName(parentPost.source)
 #. placeholder {1}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> on {1}"
 msgstr "{1} で <0>@{0}</0> に返信"
