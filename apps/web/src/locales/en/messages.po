@@ -570,6 +570,9 @@ msgstr "{teamName} Corners"
 msgid "No archived chats"
 msgstr "No archived chats"
 
+msgid "More dates"
+msgstr "More dates"
+
 msgid "Password Verification"
 msgstr "Password Verification"
 
@@ -2222,6 +2225,9 @@ msgstr "Archive"
 msgid "Get Cast"
 msgstr "Get Cast"
 
+msgid "Ended markets"
+msgstr "Ended markets"
+
 msgid "Mark"
 msgstr "Mark"
 
@@ -3224,6 +3230,9 @@ msgstr "Legacy Firefly wallet"
 msgid "The request timed out. Please try again with the same code."
 msgstr "The request timed out. Please try again with the same code."
 
+msgid "Upcoming markets"
+msgstr "Upcoming markets"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
@@ -3542,9 +3551,6 @@ msgstr "Theme"
 
 msgid "Join the conversation"
 msgstr "Join the conversation"
-
-msgid "Past"
-msgstr "Past"
 
 msgid "Leaving Firefly"
 msgstr "Leaving Firefly"
@@ -4354,6 +4360,9 @@ msgstr "Open {0}"
 
 msgid "TBD"
 msgstr "TBD"
+
+msgid "Resolution date"
+msgstr "Resolution date"
 
 msgid "Owner can change balance"
 msgstr "Owner can change balance"

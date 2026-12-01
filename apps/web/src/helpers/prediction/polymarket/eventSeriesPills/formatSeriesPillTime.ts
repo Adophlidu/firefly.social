@@ -134,14 +134,23 @@ export function formatPastDropdownTime(
     return { timeText, dateText };
 }
 
+export interface RelativeDayLabels {
+    todayLabel: string;
+    tomorrowLabel: string;
+}
+
 /**
- * Polymarket current-pill label when `useHourlyFiltering` (time only, compact AM/PM).
+ * Current-pill label: time only (compact AM/PM) for hourly series, otherwise the date,
+ * shown as Today / Tomorrow when `relativeLabels` is given.
  */
-export function formatCurrentPillTime(event: SeriesEventForPills): string | null {
+export function formatCurrentPillTime(event: SeriesEventForPills, relativeLabels?: RelativeDayLabels): string | null {
     const { useHourlyFiltering, timezone: tz } = getSeriesSettings(event.slug);
 
     if (!useHourlyFiltering) {
-        return formatSeriesEventTime(event, { shouldShowTime: false });
+        return formatSeriesEventTime(event, {
+            shouldShowTime: false,
+            ...(relativeLabels ? { checkTodayTomorrow: true, ...relativeLabels } : null),
+        });
     }
 
     const raw = event.endDate ?? event.eventDate;

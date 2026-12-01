@@ -567,6 +567,9 @@ msgstr "{teamName} 角球"
 msgid "No archived chats"
 msgstr "暂无已归档对话"
 
+msgid "More dates"
+msgstr "更多日期"
+
 msgid "Password Verification"
 msgstr "密码验证"
 
@@ -2212,6 +2215,9 @@ msgstr "归档"
 msgid "Get Cast"
 msgstr "获取 Cast"
 
+msgid "Ended markets"
+msgstr "已结束的市场"
+
 msgid "Mark"
 msgstr "标记"
 
@@ -3211,6 +3217,9 @@ msgstr "旧版 Firefly 钱包"
 msgid "The request timed out. Please try again with the same code."
 msgstr "请求超时，请使用同一邀请码重试。"
 
+msgid "Upcoming markets"
+msgstr "即将开始的市场"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
@@ -3527,9 +3536,6 @@ msgstr "主题"
 
 msgid "Join the conversation"
 msgstr "加入对话"
-
-msgid "Past"
-msgstr "过去"
 
 msgid "Leaving Firefly"
 msgstr "即将离开 Firefly"
@@ -4332,6 +4338,9 @@ msgstr "打开 {0}"
 
 msgid "TBD"
 msgstr "待定"
+
+msgid "Resolution date"
+msgstr "结算日期"
 
 msgid "Owner can change balance"
 msgstr "所有者可以更改余额"

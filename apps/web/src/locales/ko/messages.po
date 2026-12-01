@@ -567,6 +567,9 @@ msgstr "{teamName} 코너킥"
 msgid "No archived chats"
 msgstr "보관된 채팅이 없어요"
 
+msgid "More dates"
+msgstr "다른 날짜"
+
 msgid "Password Verification"
 msgstr "비밀번호 확인"
 
@@ -2212,6 +2215,9 @@ msgstr "보관"
 msgid "Get Cast"
 msgstr "Cast 가져오기"
 
+msgid "Ended markets"
+msgstr "종료된 마켓"
+
 msgid "Mark"
 msgstr "마크"
 
@@ -3211,6 +3217,9 @@ msgstr "레거시 Firefly 지갑"
 msgid "The request timed out. Please try again with the same code."
 msgstr "요청 시간이 초과되었습니다. 같은 코드로 다시 시도해 주세요."
 
+msgid "Upcoming markets"
+msgstr "예정된 마켓"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
@@ -3527,9 +3536,6 @@ msgstr "테마"
 
 msgid "Join the conversation"
 msgstr "대화에 참여하세요"
-
-msgid "Past"
-msgstr "과거"
 
 msgid "Leaving Firefly"
 msgstr "Firefly를 떠납니다"
@@ -4332,6 +4338,9 @@ msgstr "{0} 열기"
 
 msgid "TBD"
 msgstr "미정"
+
+msgid "Resolution date"
+msgstr "결과 확정일"
 
 msgid "Owner can change balance"
 msgstr "소유자가 잔액을 변경할 수 있음"

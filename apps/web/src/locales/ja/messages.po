@@ -567,6 +567,9 @@ msgstr "{teamName} コーナーキック"
 msgid "No archived chats"
 msgstr "アーカイブしたチャットはありません"
 
+msgid "More dates"
+msgstr "その他の日付"
+
 msgid "Password Verification"
 msgstr "パスワード確認"
 
@@ -2212,6 +2215,9 @@ msgstr "アーカイブ"
 msgid "Get Cast"
 msgstr "Cast を取得"
 
+msgid "Ended markets"
+msgstr "終了したマーケット"
+
 msgid "Mark"
 msgstr "マーク"
 
@@ -3211,6 +3217,9 @@ msgstr "レガシー Firefly ウォレット"
 msgid "The request timed out. Please try again with the same code."
 msgstr "リクエストがタイムアウトしました。同じコードでもう一度お試しください。"
 
+msgid "Upcoming markets"
+msgstr "今後のマーケット"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
@@ -3527,9 +3536,6 @@ msgstr "テーマ"
 
 msgid "Join the conversation"
 msgstr "会話に参加する"
-
-msgid "Past"
-msgstr "過去"
 
 msgid "Leaving Firefly"
 msgstr "Firefly を離れます"
@@ -4332,6 +4338,9 @@ msgstr "{0} を開く"
 
 msgid "TBD"
 msgstr "未定"
+
+msgid "Resolution date"
+msgstr "決済日"
 
 msgid "Owner can change balance"
 msgstr "オーナーは残高を変更できます"

@@ -4,7 +4,7 @@ import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/re
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone.js';
 import utc from 'dayjs/plugin/utc.js';
-import { Fragment, memo, type PropsWithChildren } from 'react';
+import { Fragment, memo, type PropsWithChildren, type ReactNode } from 'react';
 
 import { EventResult } from '#/components/Prediction/PredictionSeries/EventResult.js';
 import { Link } from '#/esm/Link.js';
@@ -19,6 +19,10 @@ interface EventsPopoverProps {
     events: BetsEventDataForUI[];
     eventSlug: string;
     showResult?: boolean;
+    /** Header shown above the list. */
+    title?: ReactNode;
+    /** Accessible name for the trigger when its content is not descriptive (e.g. "+5"). */
+    buttonLabel?: string;
 }
 
 export const EventsPopover = memo<PropsWithChildren<EventsPopoverProps>>(function EventsPopover({
@@ -26,12 +30,17 @@ export const EventsPopover = memo<PropsWithChildren<EventsPopoverProps>>(functio
     children,
     eventSlug,
     showResult = false,
+    title,
+    buttonLabel,
 }) {
     return (
         <Popover as="div" className="relative">
             {({ close }) => (
                 <>
-                    <PopoverButton className="h-[30px] rounded-full border border-secondaryLine px-2.5 focus:outline-none">
+                    <PopoverButton
+                        aria-label={buttonLabel}
+                        className="h-[30px] rounded-full border border-secondaryLine px-2.5 hover:bg-lightBg focus:outline-none"
+                    >
                         {children}
                     </PopoverButton>
                     <Transition
@@ -46,10 +55,13 @@ export const EventsPopover = memo<PropsWithChildren<EventsPopoverProps>>(functio
                         <PopoverPanel
                             portal={false}
                             anchor="bottom start"
-                            style={{ height: 36 * events.length + 32 }}
+                            style={{ height: 36 * events.length + (title ? 56 : 32) }}
                             className="no-scrollbar absolute bottom-full right-0 z-30 w-[240px] !max-w-[80vw] rounded-lg bg-lightBottom py-4 text-medium shadow-popover [--anchor-max-height:214px] dark:border dark:border-line dark:bg-darkBottom dark:shadow-none"
                         >
                             <div>
+                                {title ? (
+                                    <div className="flex h-6 items-center px-3 text-xs text-second">{title}</div>
+                                ) : null}
                                 {events.map((event) => {
                                     return (
                                         <Link

@@ -1,14 +1,19 @@
 'use client';
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { EventTime } from '@dimensiondev/ui/EventTime';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { memo, use, useMemo } from 'react';
+import { memo, use, useEffect, useMemo, useRef } from 'react';
 
-import { CurrentSeriesPills } from '#/components/Prediction/EventSeriesPills/CurrentSeriesPills.js';
+import {
+    CurrentSeriesPills,
+    seriesPillClassName,
+} from '#/components/Prediction/EventSeriesPills/CurrentSeriesPills.js';
 import { PastSeriesDropdown } from '#/components/Prediction/EventSeriesPills/PastSeriesDropdown.js';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { PredictionMarketBuyButtons } from '#/components/Prediction/PredictionMarketBuyButtons.js';
@@ -139,6 +144,19 @@ export const EventSeriesPills = memo<EventSeriesPillsProps>(function EventSeries
         return sortedPast.map((e) => uiBySlug.get(e.slug)).filter((e): e is BetsEventDataForUI => !!e);
     }, [sortedPast, uiBySlug]);
 
+    const scrollerRef = useRef<HTMLDivElement>(null);
+
+    // Keep the selected pill visible when the row overflows; set scrollLeft so the page never scrolls.
+    useEffect(() => {
+        const scroller = scrollerRef.current;
+        const selected = scroller?.querySelector<HTMLElement>('[aria-current="page"]');
+        if (!scroller || !selected) return;
+        const left = selected.offsetLeft - scroller.offsetLeft;
+        if (left < scroller.scrollLeft || left + selected.offsetWidth > scroller.scrollLeft + scroller.clientWidth) {
+            scroller.scrollLeft = left;
+        }
+    }, [currentSlug, currentPillsUi]);
+
     if (openQuery.isPending || pastQuery.isPending) return null;
     if (!sortedOpen.length && !sortedPast.length) return null;
 
@@ -154,16 +172,23 @@ export const EventSeriesPills = memo<EventSeriesPillsProps>(function EventSeries
 
     return (
         <div className={cn('mt-3', className)}>
-            <div className="flex items-start gap-4 px-4">
-                <div className="flex flex-wrap gap-2">
-                    <PastSeriesDropdown
-                        eventSlug={currentSlug}
-                        pastEvents={pastUiList}
-                        pastLogic={sortedPast}
-                        outcomesBySlug={outcomesBySlug}
-                    />
+            <div className="flex h-6 items-center justify-between gap-4 px-4">
+                <span className="text-xs text-second">
+                    <Trans>Resolution date</Trans>
+                </span>
+                <ToggleChartTypeButtons />
+            </div>
+            <div className="mt-2 flex items-center gap-2 px-4">
+                <PastSeriesDropdown
+                    eventSlug={currentSlug}
+                    pastEvents={pastUiList}
+                    pastLogic={sortedPast}
+                    outcomesBySlug={outcomesBySlug}
+                />
+                {pastUiList.length ? <div className="h-4 w-px shrink-0 bg-secondaryLine" /> : null}
+                <div ref={scrollerRef} className="no-scrollbar flex min-w-0 gap-2 overflow-x-auto">
                     {showEnded && endedLabel ? (
-                        <ClickableButton className="flex h-[30px] items-center gap-1 rounded-full bg-main px-3 text-xs font-bold text-primaryBottom">
+                        <ClickableButton className={seriesPillClassName(true)} aria-current="page">
                             <Trans>Ended: </Trans>
                             <EventTime event={currentEvent} onlyShowDate />
                         </ClickableButton>
@@ -173,18 +198,21 @@ export const EventSeriesPills = memo<EventSeriesPillsProps>(function EventSeries
                         eventSlug={currentSlug}
                         shouldShowLive={(slug) => shouldShowLiveOnPill(slug, currentSlug, liveSlugs)}
                     />
-                    {moreUi.length ? (
-                        <EventsPopover eventSlug={currentSlug} events={moreUi}>
-                            <div className="flex items-center gap-1 text-main">
-                                <span className="shrink-0 whitespace-nowrap text-xs font-bold">
-                                    <Trans>More</Trans>
-                                </span>
-                                <ChevronDownIcon className="size-[7px] shrink-0" />
-                            </div>
-                        </EventsPopover>
-                    ) : null}
                 </div>
-                <ToggleChartTypeButtons />
+                {moreUi.length ? (
+                    <EventsPopover
+                        eventSlug={currentSlug}
+                        events={moreUi}
+                        title={<Trans>Upcoming markets</Trans>}
+                        buttonLabel={t`More dates`}
+                    >
+                        <div className="flex items-center gap-1.5 text-main">
+                            <CalendarIcon className="size-3.5 shrink-0 text-second" />
+                            <span className="shrink-0 whitespace-nowrap text-xs font-bold">+{moreUi.length}</span>
+                            <ChevronDownIcon className="size-[7px] shrink-0" />
+                        </div>
+                    </EventsPopover>
+                ) : null}
             </div>
             {showBuyButtons ? (
                 <PredictionMarketBuyButtons

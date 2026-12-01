@@ -1,6 +1,7 @@
 'use client';
 
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { HistoryIcon } from '@dimensiondev/icons/HistoryIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
@@ -46,10 +47,12 @@ export const PastSeriesDropdown = memo<PastSeriesDropdownProps>(function PastSer
         <Popover as="div" className="relative">
             {({ close }) => (
                 <>
-                    <PopoverButton className="flex h-[30px] items-center gap-2 rounded-full border border-secondaryLine px-2.5 focus:outline-none">
+                    <PopoverButton className="flex h-[30px] items-center gap-1.5 rounded-full border border-secondaryLine px-2.5 text-main hover:bg-lightBg focus:outline-none">
+                        <HistoryIcon className="size-3.5 shrink-0 text-second" />
                         <span className="shrink-0 whitespace-nowrap text-xs font-bold">
-                            <Trans>Past</Trans>
+                            <Trans>Ended</Trans>
                         </span>
+                        <span className="text-xs font-bold text-second">{pastEvents.length}</span>
                         {previewEvents.map((event) => {
                             const outcome = resolveOutcome(event, outcomesBySlug);
                             return outcome ? (
@@ -70,10 +73,13 @@ export const PastSeriesDropdown = memo<PastSeriesDropdownProps>(function PastSer
                         <PopoverPanel
                             portal={false}
                             anchor="bottom start"
-                            style={{ height: 36 * pastEvents.length + 32 }}
+                            style={{ height: 36 * pastEvents.length + 56 }}
                             className="no-scrollbar absolute bottom-full right-0 z-30 w-[240px] !max-w-[80vw] rounded-lg bg-lightBottom py-4 text-medium shadow-popover [--anchor-max-height:214px] dark:border dark:border-line dark:bg-darkBottom dark:shadow-none"
                         >
                             <div>
+                                <div className="flex h-6 items-center px-3 text-xs text-second">
+                                    <Trans>Ended markets</Trans>
+                                </div>
                                 {pastEvents.map((event) => {
                                     const logic = pastLogic.find((e) => e.slug === event.slug);
                                     const { timeText, dateText } = logic

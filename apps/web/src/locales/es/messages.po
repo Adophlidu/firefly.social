@@ -571,6 +571,9 @@ msgstr "{teamName} Rincones"
 msgid "No archived chats"
 msgstr "No hay chats archivados"
 
+msgid "More dates"
+msgstr "Más fechas"
+
 msgid "Password Verification"
 msgstr "Verificación de contraseña"
 
@@ -2223,6 +2226,9 @@ msgstr "Archivar"
 msgid "Get Cast"
 msgstr "Obtener Cast"
 
+msgid "Ended markets"
+msgstr "Mercados finalizados"
+
 msgid "Mark"
 msgstr "Marca"
 
@@ -3225,6 +3231,9 @@ msgstr "Cartera Firefly heredada"
 msgid "The request timed out. Please try again with the same code."
 msgstr "La solicitud ha caducado. Vuelve a intentarlo con el mismo código."
 
+msgid "Upcoming markets"
+msgstr "Próximos mercados"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
@@ -3543,9 +3552,6 @@ msgstr "Tema"
 
 msgid "Join the conversation"
 msgstr "Únete a la conversación"
-
-msgid "Past"
-msgstr "Pasado"
 
 msgid "Leaving Firefly"
 msgstr "Saliendo de Firefly"
@@ -4355,6 +4361,9 @@ msgstr "Abrir {0}"
 
 msgid "TBD"
 msgstr "Por definir"
+
+msgid "Resolution date"
+msgstr "Fecha de resolución"
 
 msgid "Owner can change balance"
 msgstr "El propietario puede cambiar el saldo"
