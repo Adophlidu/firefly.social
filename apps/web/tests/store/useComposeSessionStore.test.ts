@@ -46,6 +46,22 @@ describe('compose session ownership', () => {
         expect(useComposeSessionStore.getState().parked).toEqual({});
     });
 
+    test('the modal hands a parked draft back without freeing the stores in between', () => {
+        takeOverComposeSession(INLINE);
+        useComposeStateStore.getState().updateChars('inline draft');
+        takeOverComposeSession(COMPOSE_MODAL_OWNER);
+        useComposeStateStore.getState().clear();
+
+        // Inline composers take the stores as soon as the owner turns null.
+        const owners: Array<string | null> = [];
+        const unsubscribe = useComposeSessionStore.subscribe((state) => owners.push(state.owner));
+        releaseComposeSession(COMPOSE_MODAL_OWNER);
+        unsubscribe();
+
+        expect(owners).not.toContain(null);
+        expect(useComposeSessionStore.getState().owner).toBe(INLINE);
+    });
+
     test('an empty inline composer is not parked, so the modal close leaves the stores free', () => {
         takeOverComposeSession(INLINE);
         takeOverComposeSession(COMPOSE_MODAL_OWNER);

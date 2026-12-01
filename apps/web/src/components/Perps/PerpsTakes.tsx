@@ -60,17 +60,20 @@ const PerpsTakesSection = memo(function PerpsTakesSection({
     // Replies carry the replier's position snapshot only — no LTP-1 tags — so a
     // reply never matches the market's tag query and always nests under its parent.
     const replyComposeOptions = useMemo(() => buildTakeReplyOptions(position), [position]);
+    const composeProps = useMemo(
+        () =>
+            buildTakeComposeProps({
+                ...buildLtp1PerpsTakePayload({ coin, assetIndex, position, entityTag }),
+                channel: null,
+            }),
+        [coin, assetIndex, position, entityTag],
+    );
 
     return (
         <TakesSurface
             queryFilter={queryFilter}
             queryScopeKey={`perps:${coin}`}
-            resolveComposeProps={() =>
-                buildTakeComposeProps({
-                    ...buildLtp1PerpsTakePayload({ coin, assetIndex, position, entityTag }),
-                    channel: null,
-                })
-            }
+            composeProps={composeProps}
             target={target}
             filterSurface="perps"
             replyComposeOptions={replyComposeOptions}

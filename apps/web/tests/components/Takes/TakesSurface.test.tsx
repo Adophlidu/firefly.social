@@ -4,6 +4,7 @@ import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import type { InlineComposeProps } from '#/components/Compose/InlineCompose.js';
+import type { ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
 
 const mocks = vi.hoisted(() => ({
     isLogin: false,
@@ -23,12 +24,12 @@ vi.mock('#/hooks/useIsLoginFirefly.js', () => ({ useIsLoginFirefly: () => mocks.
 
 const { TakesSurface } = await import('#/components/Takes/TakesSurface.js');
 
-function renderSection(resolveComposeProps: () => null) {
+function renderSection(composeProps: ComposeModalOpenProps | null) {
     render(
         <TakesSurface
             queryFilter={{ oneOf: ['ltp1'] }}
             queryScopeKey="scope"
-            resolveComposeProps={resolveComposeProps}
+            composeProps={composeProps}
             replyComposeOptions={{}}
         />,
     );
@@ -46,18 +47,17 @@ afterEach(() => {
 describe('TakesSurface inline "Share your take…" composer', () => {
     test('signed out: the composer stays visible and asks for the login modal', () => {
         mocks.isLogin = false;
-        const props = renderSection(() => null);
+        const props = renderSection(null);
         expect(props.isLogin).toBe(false);
         props.onRequireLogin?.();
         expect(mocks.openLoginModalWithGuard).toHaveBeenCalledTimes(1);
     });
 
-    test('signed in: the composer resolves the surface payload', () => {
+    test('signed in: the composer gets the surface payload', () => {
         mocks.isLogin = true;
-        const resolveComposeProps = vi.fn(() => null);
-        const props = renderSection(resolveComposeProps);
+        const composeProps: ComposeModalOpenProps = { composeKind: 'take', lockThread: true };
+        const props = renderSection(composeProps);
         expect(props.isLogin).toBe(true);
-        props.resolveOpenProps?.();
-        expect(resolveComposeProps).toHaveBeenCalledTimes(1);
+        expect(props.openProps).toBe(composeProps);
     });
 });

@@ -232,17 +232,11 @@ export function ComposeSend(_props: ComposeSendProps) {
                             </span>
                         </>
                     ) : hasError ? (
-                        <>
-                            <SendIcon width={18} height={18} className="mr-1" />
-                            <span>
-                                <Trans>Retry</Trans>
-                            </span>
-                        </>
+                        <span>
+                            <Trans>Retry</Trans>
+                        </span>
                     ) : (
-                        <>
-                            <SendIcon width={18} height={18} className="mr-1 text-primaryBottom" />
-                            <span>{scheduleTime ? <Trans>Send on schedule</Trans> : <Trans>Send</Trans>}</span>
-                        </>
+                        <span>{scheduleTime ? <Trans>Send on schedule</Trans> : <Trans>Send</Trans>}</span>
                     )}
                 </ClickableButton>
             </EntityHoverCard>

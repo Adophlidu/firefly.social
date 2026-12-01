@@ -1,16 +1,13 @@
 'use client';
 
 import { Locale, PredictionPlatform } from '@dimensiondev/enums';
-import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { t } from '@lingui/core/macro';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { memo, useContext, useMemo } from 'react';
 
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { buildTakeReplyOptions } from '#/components/Takes/takeActions.js';
 import { TakesSurface } from '#/components/Takes/TakesSurface.js';
 import { buildPolymarketEventTakeComposeProps } from '#/controllers/openTakeCompose.js';
-import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { buildOrbComposePayload } from '#/helpers/lpt1.js';
 import {
     isLtp1PolymarketEventId,
@@ -54,16 +51,31 @@ export const PredictionEventTakes = memo<PredictionEventTakesProps>(function Pre
     }, [event, eventSlug]);
 
     // The page's event is in the viewer's language; the Take writes the source-language title and icon,
-    // which every reader shows. Prefetched so the click stays instant; English pages already have it.
-    const queryClient = useQueryClient();
+    // which every reader shows. English pages already have it; elsewhere the draft picks it up once loaded.
     const isSourceLocale = useLocale() === Locale.en;
-    useQuery({ ...canonicalBetsEventBySlugQueryOptions(eventSlug), enabled: !!ltp1Event && !isSourceLocale });
-    const resolvePublishedEvent = async (): Promise<Ltp1PolymarketEventInput | null> => {
-        if (!ltp1Event || isSourceLocale) return ltp1Event;
-        const source = await queryClient.fetchQuery(canonicalBetsEventBySlugQueryOptions(eventSlug));
-        if (source?.id !== ltp1Event.eventId) return ltp1Event;
-        return { ...ltp1Event, title: source.title, icon: source.icon ?? source.image ?? ltp1Event.icon };
-    };
+    const { data: sourceEvent } = useQuery({
+        ...canonicalBetsEventBySlugQueryOptions(eventSlug),
+        enabled: !!ltp1Event && !isSourceLocale,
+    });
+    const publishedEvent = useMemo<Ltp1PolymarketEventInput | null>(() => {
+        if (!ltp1Event || isSourceLocale || sourceEvent?.id !== ltp1Event.eventId) return ltp1Event;
+        return {
+            ...ltp1Event,
+            title: sourceEvent.title,
+            icon: sourceEvent.icon ?? sourceEvent.image ?? ltp1Event.icon,
+        };
+    }, [ltp1Event, isSourceLocale, sourceEvent]);
+    // Always publishes as the Firefly Social Account (postToFireflyLens,
+    // dispatched from crossPost.ts on useFireflyLensAccount) — no account setup needed here.
+    const composeProps = useMemo(
+        () =>
+            buildPolymarketEventTakeComposeProps({
+                eventSlug,
+                event: publishedEvent,
+                position: lpt1Position ?? undefined,
+            }),
+        [eventSlug, publishedEvent, lpt1Position],
+    );
 
     const eventId = ltp1Event?.eventId ?? null;
     const entityTag = useMemo(() => (eventId ? ltp1PolymarketEventEntityTag(eventId) : null), [eventId]);
@@ -88,26 +100,7 @@ export const PredictionEventTakes = memo<PredictionEventTakesProps>(function Pre
         <TakesSurface
             queryFilter={queryFilter}
             queryScopeKey={eventSlug}
-            resolveComposeProps={() =>
-                // Always publishes as the Firefly Social Account (postToFireflyLens,
-                // dispatched from crossPost.ts on useFireflyLensAccount) — no account setup needed here.
-                resolvePublishedEvent()
-                    .then((publishedEvent) =>
-                        buildPolymarketEventTakeComposeProps({
-                            eventSlug,
-                            event: publishedEvent,
-                            position: lpt1Position ?? undefined,
-                        }),
-                    )
-                    .catch((error) => {
-                        captureException(ExceptionId.RUNTIME_ERROR, error, {
-                            handler: 'PredictionEventTakes.resolveComposeProps',
-                            eventSlug,
-                        });
-                        enqueueErrorMessage(t`Something went wrong. Please try again.`, { error });
-                        return null;
-                    })
-            }
+            composeProps={composeProps}
             replyComposeOptions={replyComposeOptions}
             target={target}
             filterSurface="prediction"

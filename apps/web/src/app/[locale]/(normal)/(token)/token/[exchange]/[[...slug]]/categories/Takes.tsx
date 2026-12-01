@@ -1,13 +1,12 @@
 'use client';
 
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { t } from '@lingui/core/macro';
 import { memo, Suspense, useCallback, useMemo } from 'react';
 
 import { buildTakeReplyOptions } from '#/components/Takes/takeActions.js';
 import { TakesSurface } from '#/components/Takes/TakesSurface.js';
 import { buildTakeComposeProps } from '#/controllers/openTakeCompose.js';
-import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import type { Ltp1TokenPageAssets } from '#/helpers/ltp1/assets.js';
 import { ltp1AssetDigestTag } from '#/helpers/ltp1/protocol.js';
 import { ltp1TokenDigestTags, ltp1TokenQueryFilter, ltp1TokenSymbolQueryFilter } from '#/helpers/ltp1/queries.js';
@@ -55,6 +54,18 @@ const TakesSection = memo(function TakesSection({
     // Replies carry the replier's position snapshot only — no LTP-1 tags — so a
     // reply never matches the asset's tag query and always nests under its parent.
     const replyComposeOptions = useMemo(() => buildTakeReplyOptions(position), [position]);
+    const composeProps = useMemo(() => {
+        // The builder throws on tag sets the protocol would reject; the composer is then left out.
+        try {
+            return buildTakeComposeProps({
+                ...buildLtp1TokenTakePayload({ asset, position, digestTag }),
+                channel: null,
+            });
+        } catch (error) {
+            captureException(ExceptionId.RUNTIME_ERROR, error, { handler: 'TokenTakes.composeProps' });
+            return null;
+        }
+    }, [asset, position, digestTag]);
 
     const assetIds = useMemo(() => assets.map((item) => item.assetId), [assets]);
     const isMultiAsset = assetIds.length > 1;
@@ -85,18 +96,7 @@ const TakesSection = memo(function TakesSection({
             <TakesSurface
                 queryFilter={queryFilter}
                 queryScopeKey={isMultiAsset ? `token:${token.id}:all` : `token:${asset.assetId}`}
-                resolveComposeProps={() => {
-                    // The builder throws on tag sets the protocol would reject.
-                    try {
-                        return buildTakeComposeProps({
-                            ...buildLtp1TokenTakePayload({ asset, position, digestTag }),
-                            channel: null,
-                        });
-                    } catch (error) {
-                        enqueueErrorMessage(t`Something went wrong. Please try again.`, { error });
-                        return null;
-                    }
-                }}
+                composeProps={composeProps}
                 target={target}
                 acceptItem={isMultiAsset ? acceptItem : undefined}
                 filterSurface="token"

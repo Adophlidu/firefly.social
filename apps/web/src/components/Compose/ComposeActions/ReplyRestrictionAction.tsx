@@ -9,6 +9,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { memo, useRef, useState } from 'react';
 
 import type { ComposeActionTriggerProps } from '#/components/Compose/ComposeActions/types.js';
+import { usePillStyles } from '#/components/Compose/ComposeActions/usePillStyles.js';
 import { ReplyRestriction } from '#/components/Compose/ReplyRestriction.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useValidRestrictionTypes } from '#/hooks/useValidRestrictionTypes.js';
@@ -24,6 +25,7 @@ export const ReplyRestrictionAction = memo(function ReplyRestrictionAction({
     onToggle,
 }: ActionProps) {
     const isMedium = useIsMedium();
+    const styles = usePillStyles();
 
     const { restriction, availableSources } = useCompositePost();
     const { updateRestriction } = useComposeStateStore();
@@ -44,7 +46,7 @@ export const ReplyRestrictionAction = memo(function ReplyRestrictionAction({
             </span>
             {!disabled ? (
                 <ChevronDownIcon
-                    className={cn('size-4 text-secondary transition-transform', expanded ? '' : '-rotate-90')}
+                    className={cn('size-4 transition-transform', styles.chevron, expanded ? '' : '-rotate-90')}
                     aria-hidden="true"
                 />
             ) : null}
@@ -54,17 +56,20 @@ export const ReplyRestrictionAction = memo(function ReplyRestrictionAction({
     if (disabled && restriction === RestrictionType.Everyone) return null;
     if (disabled)
         return (
-            <div className="flex gap-1 text-nowrap rounded-lg border border-secondaryLine p-2 text-main focus:outline-none">
+            <div className={cn('flex gap-1 text-nowrap focus:outline-none', styles.pill, styles.text)}>
                 {renderButtonContent(false)}
             </div>
         );
 
     if (isMedium) {
         return (
-            <div ref={pillRef} className="text-nowrap rounded-lg border border-secondaryLine p-2">
+            <div ref={pillRef} className={cn('text-nowrap', styles.pill)}>
                 <button
                     type="button"
-                    className="flex cursor-pointer items-center gap-1 text-main focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                    className={cn(
+                        'flex cursor-pointer items-center gap-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50',
+                        styles.text,
+                    )}
                     disabled={hasError}
                     aria-haspopup="dialog"
                     aria-expanded={expanded}
@@ -78,9 +83,12 @@ export const ReplyRestrictionAction = memo(function ReplyRestrictionAction({
         );
     }
     return (
-        <div className="text-nowrap rounded-lg border border-secondaryLine p-2">
+        <div className={cn('text-nowrap', styles.pill)}>
             <ClickableButton
-                className="flex cursor-pointer gap-1 text-main focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                className={cn(
+                    'flex cursor-pointer gap-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50',
+                    styles.text,
+                )}
                 onClick={() => setOpen(true)}
                 disabled={disabled}
             >

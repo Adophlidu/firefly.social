@@ -9,6 +9,8 @@ interface ComposeModalContextValue {
     onClose: () => void | Promise<unknown>;
     /** Called after a successful send. */
     onSent: (props?: ComposeModalCloseProps) => void;
+    /** Inline only: false while the composer is out of focus, which folds the share and reply pills away. */
+    expanded?: boolean;
 }
 
 export const ComposeModalContext = createContext<ComposeModalContextValue>({

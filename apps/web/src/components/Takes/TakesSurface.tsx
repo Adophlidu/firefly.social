@@ -26,9 +26,9 @@ export interface TakesSurfaceProps {
     queryScopeKey: string;
     /**
      * The surface's Take compose payload (always publishes via the Firefly Lens
-     * account), resolved when the inline composer is activated; null cancels.
+     * account); memoize it. Null leaves the composer out.
      */
-    resolveComposeProps: () => ComposeModalOpenProps | null | Promise<ComposeModalOpenProps | null>;
+    composeProps: ComposeModalOpenProps | null;
     /**
      * The page's own market / token: Takes about it render without their card,
      * and plain comments and their replies show only a snapshot about it.
@@ -53,7 +53,7 @@ export interface TakesSurfaceProps {
 export const TakesSurface = memo(function TakesSurface({
     queryFilter,
     queryScopeKey,
-    resolveComposeProps,
+    composeProps,
     replyComposeOptions,
     target,
     acceptItem,
@@ -75,7 +75,7 @@ export const TakesSurface = memo(function TakesSurface({
             <InlineCompose
                 isLogin={isLogin}
                 onRequireLogin={openLoginModalWithGuard}
-                resolveOpenProps={resolveComposeProps}
+                openProps={composeProps}
                 placeholder={<Trans>Share your take…</Trans>}
             />
 

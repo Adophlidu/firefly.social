@@ -100,8 +100,9 @@ export function restoreComposeSession(owner: string) {
 export function releaseComposeSession(owner: string) {
     const { owner: current, displaced } = useComposeSessionStore.getState();
     if (current !== owner) return;
+    // Hand over directly: inline composers take the stores as soon as the owner turns null.
+    if (owner === COMPOSE_MODAL_OWNER && displaced && restoreComposeSession(displaced)) return;
     useComposeSessionStore.setState({ owner: null, displaced: null });
-    if (owner === COMPOSE_MODAL_OWNER && displaced) restoreComposeSession(displaced);
 }
 
 /** Park `owner`'s unsent content and free the stores, e.g. when its page is hidden. */

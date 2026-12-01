@@ -47,8 +47,9 @@ interface ComposeActionsProps {
 
 export function ComposeActions({ className }: ComposeActionsProps) {
     const isMedium = useIsMedium();
+    const { variant, expanded = true } = useComposeModalContext();
     // Inline there is no title bar, so the send button stays in this row on every width.
-    const inline = useComposeModalContext().variant === 'inline';
+    const inline = variant === 'inline';
     const { type, posts, lockThread, updateRestriction } = useComposeStateStore();
     const { scheduleTime, disableSchedule } = useComposeScheduleStateStore();
     const compositePost = useCompositePost();
@@ -108,49 +109,69 @@ export function ComposeActions({ className }: ComposeActionsProps) {
     };
     const panel = isMedium ? renderPanel() : null;
 
-    // The open action can disappear underneath the popover (sources change, viewport shrinks).
+    // The open action can disappear underneath the popover (sources change, viewport shrinks, the
+    // inline composer folds the pills away).
     useEffect(() => {
-        if (anchor && !panel) closePopover();
-    }, [anchor, panel, closePopover]);
+        if (anchor && (!panel || !expanded)) closePopover();
+    }, [anchor, panel, expanded, closePopover]);
+
+    const popover = isMedium ? (
+        <ComposeActionPopover containerRef={rowRef} anchor={anchor} onClose={closePopover}>
+            {panel}
+        </ComposeActionPopover>
+    ) : null;
 
     return (
         <div className={cn('px-4 pb-4', className)}>
-            <div ref={rowRef} className="relative mb-2 flex flex-wrap gap-2">
-                <PlatformAction
-                    hasError={hasError}
-                    expanded={anchor?.key === 'platform'}
-                    onToggle={(element) => togglePopover('platform', element)}
-                />
-                {showRestrictionAction ? (
-                    <ReplyRestrictionAction
-                        hasError={hasError}
-                        expanded={anchor?.key === 'restriction'}
-                        onToggle={(element) => togglePopover('restriction', element)}
-                    />
-                ) : null}
+            {/* The row clips while it folds, so the popover sits beside it inside the positioned wrapper. */}
+            <div ref={rowRef} className="relative">
+                <div
+                    className={cn(
+                        'grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none',
+                        expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
+                    )}
+                    inert={!expanded}
+                >
+                    <div className="min-h-0 overflow-hidden">
+                        <div
+                            className={cn(
+                                'flex flex-wrap',
+                                inline ? 'mb-3 gap-x-4 gap-y-1 border-b border-line pb-2' : 'mb-2 gap-2',
+                            )}
+                        >
+                            <PlatformAction
+                                hasError={hasError}
+                                expanded={anchor?.key === 'platform'}
+                                onToggle={(element) => togglePopover('platform', element)}
+                            />
+                            {showRestrictionAction ? (
+                                <ReplyRestrictionAction
+                                    hasError={hasError}
+                                    expanded={anchor?.key === 'restriction'}
+                                    onToggle={(element) => togglePopover('restriction', element)}
+                                />
+                            ) : null}
 
-                {showFarcasterChannelAction ? (
-                    <ChooseChannelAction
-                        source={Source.Farcaster}
-                        hasError={hasError}
-                        expanded={anchor?.key === `channel:${Source.Farcaster}`}
-                        onToggle={(element) => togglePopover(`channel:${Source.Farcaster}`, element)}
-                    />
-                ) : null}
-                {showLensChannel ? (
-                    <ChooseChannelAction
-                        source={Source.Lens}
-                        hasError={hasError}
-                        expanded={anchor?.key === `channel:${Source.Lens}`}
-                        onToggle={(element) => togglePopover(`channel:${Source.Lens}`, element)}
-                    />
-                ) : null}
-
-                {isMedium ? (
-                    <ComposeActionPopover containerRef={rowRef} anchor={anchor} onClose={closePopover}>
-                        {panel}
-                    </ComposeActionPopover>
-                ) : null}
+                            {showFarcasterChannelAction ? (
+                                <ChooseChannelAction
+                                    source={Source.Farcaster}
+                                    hasError={hasError}
+                                    expanded={anchor?.key === `channel:${Source.Farcaster}`}
+                                    onToggle={(element) => togglePopover(`channel:${Source.Farcaster}`, element)}
+                                />
+                            ) : null}
+                            {showLensChannel ? (
+                                <ChooseChannelAction
+                                    source={Source.Lens}
+                                    hasError={hasError}
+                                    expanded={anchor?.key === `channel:${Source.Lens}`}
+                                    onToggle={(element) => togglePopover(`channel:${Source.Lens}`, element)}
+                                />
+                            ) : null}
+                        </div>
+                    </div>
+                </div>
+                {popover}
             </div>
 
             <div className="flex items-center justify-between">
