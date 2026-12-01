@@ -12,7 +12,7 @@ import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { getFollowingTransactions } from '#/components/Transactions/getTransactions.js';
 import { getTransactionsItemContent } from '#/components/Transactions/getTransactionsItemContent.js';
 import { mergeSortedTransactionsPages } from '#/components/Transactions/mergeSortedTransactionsPages.js';
-import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
+import { TRADES_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
 import { followingQueryKeys, resolveFollowingQueryScope } from '#/helpers/followingQueryKeys.js';
 import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
 import type { TransactionsItem } from '#/providers/types/Firefly.js';
@@ -38,7 +38,7 @@ function FollowingTransactionsTimeline({ scope }: { scope: string }) {
         followingQueryKeys.transactions(scope, selectedChainId || undefined, selectedTypes),
         sources.map((source) => ({
             key: source,
-            timeout: HOME_PERSONALIZED_FEED_TIMEOUT_MS,
+            timeout: TRADES_FEED_TIMEOUT_MS,
             queryFn({ pageParam, signal }) {
                 return getFollowingTransactions(
                     source as TransactionsItem['source'],
@@ -49,7 +49,7 @@ function FollowingTransactionsTimeline({ scope }: { scope: string }) {
             },
         })),
         (data) => mergeSortedTransactionsPages(data.pages),
-        { gcTime: 10 * 60 * 1000, staleTime: 10 * 60 * 1000 },
+        { gcTime: 10 * 60 * 1000, staleTime: 10 * 60 * 1000, throwOnAllFailed: true },
     );
 
     const { data: transactions, fetchNextPage, hasNextPage, isFetching, isFetchNextPageError } = queryResult;

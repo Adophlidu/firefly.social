@@ -9,7 +9,7 @@ import { FeedLoadingIndicator } from '#/components/FeedLoadingIndicator.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { type DiscoverTransactionsSource, getDiscoverTransactions } from '#/components/Transactions/getTransactions.js';
 import { getTransactionsItemContent } from '#/components/Transactions/getTransactionsItemContent.js';
-import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
+import { TRADES_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
 import { fetchFeedPageWithCursorRecovery, selectPagesAfterRestart } from '#/helpers/feedCursorRecovery.js';
 import { resolveFollowingQueryScope } from '#/helpers/followingQueryKeys.js';
 import { withDeadline } from '#/helpers/withDeadline.js';
@@ -40,7 +40,7 @@ function DiscoverTransactionsTimeline({ scope }: { scope: string }) {
             fetchFeedPageWithCursorRecovery(pageParam, async (cursor) => {
                 const result = await withDeadline(
                     (deadlineSignal) => getDiscoverTransactions(sources, cursor, deadlineSignal),
-                    HOME_PERSONALIZED_FEED_TIMEOUT_MS,
+                    TRADES_FEED_TIMEOUT_MS,
                     signal,
                 );
                 if (!result.done) throw new Error('The trades feed request timed out.');

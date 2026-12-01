@@ -1,0 +1,26 @@
+'use client';
+
+import { classifyError, ExceptionId } from '@dimensiondev/exception-tracker';
+import { useReportErrorOnce } from '@dimensiondev/exception-tracker/client';
+import { AllPageableQueriesFailedError } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
+
+import { ErrorHandler } from '#/components/ErrorHandler.js';
+
+export default function Error({ error, retry }: { error: Error; retry: () => void }) {
+    useReportErrorOnce(error, {
+        exceptionId: classifyError(error, ExceptionId.UI_CRASH),
+        tags: {
+            handler: '/following/trades/error.tsx',
+            ...(error instanceof AllPageableQueriesFailedError
+                ? {
+                      causes: error.failures
+                          .map((failure) => `${failure.key}: ${failure.error.name}: ${failure.error.message}`)
+                          .join(' | ')
+                          .slice(0, 500),
+                  }
+                : {}),
+        },
+    });
+
+    return <ErrorHandler error={error} reset={retry} className="h-auto min-h-80" />;
+}
