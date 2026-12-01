@@ -4,7 +4,7 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { PredictionMarketResolution } from '@dimensiondev/ui/PredictionMarketResolution';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { use, useMemo } from 'react';
+import { type ReactNode, use, useLayoutEffect, useMemo, useRef } from 'react';
 
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
@@ -58,38 +58,66 @@ export function PredictionBaseInfoTabContent({
         [detail?.markets, platform],
     );
 
+    const containerRef = useRef<HTMLDivElement>(null);
+    const isFirstTabRef = useRef(true);
+
+    // When the sticky tab bar is pinned, start the new tab's content right under it
+    // instead of leaving the page scrolled into the middle of a shorter panel.
+    useLayoutEffect(() => {
+        if (isFirstTabRef.current) {
+            isFirstTabRef.current = false;
+            return;
+        }
+        const container = containerRef.current;
+        if (!container) return;
+        const stickyBottom = parseFloat(getComputedStyle(container).scrollMarginTop) || 0;
+        if (container.getBoundingClientRect().top < stickyBottom) {
+            container.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+    }, [tab]);
+
     if (!detail || !marketIds) return null;
 
-    switch (tab) {
-        case BetsEventInfoTab.Takes:
-            if (!showTakes || !eventSlug) return null;
-            return <PredictionEventTakes eventSlug={eventSlug} />;
-        case BetsEventInfoTab.TopHolders:
-            return (
-                <PredictionMarketTopHolders
-                    platform={platform}
-                    markets={detail.markets}
-                    eventSlug={eventSlug}
-                    eventTitle={eventTitle}
-                />
-            );
-        case BetsEventInfoTab.Trades:
-            return <PredictionTradeTimeline platform={platform} marketIds={marketIds} eventSlug={eventSlug} />;
-        case BetsEventInfoTab.Info:
-            return (
-                <PredictionEventInfo
-                    eventId={detail.id}
-                    platform={platform}
-                    tags={detail.tags}
-                    volume={detail.volume}
-                    endDate={detail.endTime}
-                    description={market?.description || detail.description}
-                />
-            );
-        case BetsEventInfoTab.Resolution:
-            return <PredictionMarketResolution market={detail.markets[0]} />;
-        default:
-            safeUnreachable(tab);
-            return null;
+    // min-h keeps the page tall enough while a panel loads, so the browser never clamps the scroll up.
+    return (
+        <div ref={containerRef} className="min-h-screen scroll-mt-[calc(var(--mobile-header-offset,54px)+49px)]">
+            {renderTab()}
+        </div>
+    );
+
+    function renderTab(): ReactNode {
+        if (!detail || !marketIds) return null;
+        switch (tab) {
+            case BetsEventInfoTab.Takes:
+                if (!showTakes || !eventSlug) return null;
+                return <PredictionEventTakes eventSlug={eventSlug} />;
+            case BetsEventInfoTab.TopHolders:
+                return (
+                    <PredictionMarketTopHolders
+                        platform={platform}
+                        markets={detail.markets}
+                        eventSlug={eventSlug}
+                        eventTitle={eventTitle}
+                    />
+                );
+            case BetsEventInfoTab.Trades:
+                return <PredictionTradeTimeline platform={platform} marketIds={marketIds} eventSlug={eventSlug} />;
+            case BetsEventInfoTab.Info:
+                return (
+                    <PredictionEventInfo
+                        eventId={detail.id}
+                        platform={platform}
+                        tags={detail.tags}
+                        volume={detail.volume}
+                        endDate={detail.endTime}
+                        description={market?.description || detail.description}
+                    />
+                );
+            case BetsEventInfoTab.Resolution:
+                return <PredictionMarketResolution market={detail.markets[0]} />;
+            default:
+                safeUnreachable(tab);
+                return null;
+        }
     }
 }
