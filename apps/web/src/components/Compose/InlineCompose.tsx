@@ -171,10 +171,11 @@ function InlineComposeUI({
 
     // React events bubble through portals along the component tree, so the composer's own popovers,
     // bottom sheets and mention menu count as inside. The document listener checks the same event.
-    const insideEventRef = useRef<Event | null>(null);
+    // A set, not the last event: pointerdown and the focusin it causes both land before either check runs.
+    const insideEventsRef = useRef(new WeakSet<Event>());
     const markInside = useCallback(
         (event: SyntheticEvent) => {
-            insideEventRef.current = event.nativeEvent;
+            insideEventsRef.current.add(event.nativeEvent);
             if (!active) {
                 claim(true);
                 focusEditor();
@@ -189,7 +190,7 @@ function InlineComposeUI({
         const onOutside = (event: Event) => {
             // React may handle the event before or after this listener; decide once both have run.
             setTimeout(() => {
-                if (insideEventRef.current !== event) setExpanded(false);
+                if (!insideEventsRef.current.has(event)) setExpanded(false);
             });
         };
         document.addEventListener('pointerdown', onOutside, true);
