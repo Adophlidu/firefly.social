@@ -947,6 +947,9 @@ msgstr "PUBLICACIÓN FALLIDA"
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "Nombre de Usuario debe comenzar con una letra/número, solo se permite _ entre caracteres"
 
+msgid "Log in to join Takes."
+msgstr "Inicia sesión para participar en Takes."
+
 msgid "MARKET"
 msgstr "MERCADO"
 
@@ -8013,9 +8016,6 @@ msgstr "Contenido para adultos"
 
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "{remainTryTimes} intentos de contraseña incorrectos más eliminarán todas tus sesiones de inicio de sesión cifradas."
-
-msgid "Log in to join Takes."
-msgstr "Inicia sesión para participar en Takes."
 
 msgid "Text with cards"
 msgstr "Texto con tarjetas"

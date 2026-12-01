@@ -941,6 +941,9 @@ msgstr "게시 실패"
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "사용자 이름은 문자 또는 숫자로 시작해야 하며 중간에는 밑줄(_)만 사용할 수 있습니다"
 
+msgid "Log in to join Takes."
+msgstr "Takes에 참여하려면 로그인하세요."
+
 msgid "MARKET"
 msgstr "마켓"
 
@@ -7971,9 +7974,6 @@ msgstr "성인 콘텐츠"
 
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "비밀번호를 {remainTryTimes}번 더 잘못 입력하면 암호화된 로그인 세션이 모두 삭제됩니다."
-
-msgid "Log in to join Takes."
-msgstr "Takes에 참여하려면 로그인하세요."
 
 msgid "Text with cards"
 msgstr "텍스트와 카드"

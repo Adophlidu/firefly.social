@@ -941,6 +941,9 @@ msgstr "投稿に失敗しました"
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "ユーザー名は文字または数字で始まる必要があり、中間にはアンダースコア（_）のみ使用できます"
 
+msgid "Log in to join Takes."
+msgstr "Takes に参加するにはログインしてください。"
+
 msgid "MARKET"
 msgstr "マーケット"
 
@@ -7971,9 +7974,6 @@ msgstr "アダルトコンテンツ"
 
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "あと {remainTryTimes} 回パスワードを間違えると、暗号化されたログインセッションがすべてクリアされます。"
-
-msgid "Log in to join Takes."
-msgstr "Takes に参加するにはログインしてください。"
 
 msgid "Text with cards"
 msgstr "テキストとカード"

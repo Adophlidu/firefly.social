@@ -946,6 +946,9 @@ msgstr "FAILED POST"
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "User Name must start with a letter/number, only _ allowed in between"
 
+msgid "Log in to join Takes."
+msgstr "Log in to join Takes."
+
 msgid "MARKET"
 msgstr "MARKET"
 
@@ -8012,9 +8015,6 @@ msgstr "Adult content"
 
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
-
-msgid "Log in to join Takes."
-msgstr "Log in to join Takes."
 
 msgid "Text with cards"
 msgstr "Text with cards"
