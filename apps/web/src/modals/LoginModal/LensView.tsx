@@ -197,24 +197,32 @@ export const LensView = memo(function LensView() {
                         {profiles.map((profile) => {
                             return (
                                 <div
-                                    className="flex cursor-pointer items-center gap-2 rounded-lg border border-secondaryLine p-2"
+                                    className="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-secondaryLine p-2"
                                     key={profile.profileId}
                                     onClick={() => {
                                         setSelectedProfile(profile);
                                     }}
                                 >
                                     <ProfileAvatar
+                                        className="shrink-0"
                                         profile={profile}
                                         size={40}
                                         enableDefaultAvatar
                                         enableSourceIcon={false}
                                     />
 
-                                    <div className="flex flex-1 flex-col text-left text-[14px] leading-5">
-                                        <span className="font-bold text-main">{profile.displayName}</span>
-                                        <span className="text-second">@{getProfileDisplayHandle(profile)}</span>
+                                    <div className="flex min-w-0 flex-1 flex-col text-left text-[14px] leading-5">
+                                        <span className="max-w-full truncate font-bold text-main">
+                                            {profile.displayName}
+                                        </span>
+                                        <span className="max-w-full truncate text-second">
+                                            @{getProfileDisplayHandle(profile)}
+                                        </span>
                                     </div>
-                                    <CircleCheckboxIcon checked={isSameProfile(currentProfile, profile)} />
+                                    <CircleCheckboxIcon
+                                        className="shrink-0"
+                                        checked={isSameProfile(currentProfile, profile)}
+                                    />
                                 </div>
                             );
                         })}
