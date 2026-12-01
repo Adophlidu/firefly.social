@@ -13,6 +13,11 @@ export const TimelineInlineCompose = memo(function TimelineInlineCompose() {
     const isLogin = useIsLogin();
 
     return (
-        <InlineCompose isLogin={isLogin} openProps={OPEN_PROPS} placeholder={<Trans>What&apos;s happening...</Trans>} />
+        <InlineCompose
+            isLogin={isLogin}
+            openProps={OPEN_PROPS}
+            placeholder={<Trans>What&apos;s happening...</Trans>}
+            className="border-t"
+        />
     );
 });
