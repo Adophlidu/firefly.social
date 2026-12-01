@@ -7,8 +7,7 @@ import type { InlineComposeProps } from '#/components/Compose/InlineCompose.js';
 import type { ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
 
 const mocks = vi.hoisted(() => ({
-    isLogin: false,
-    openLoginModalWithGuard: vi.fn(),
+    fireflyLensProfile: null as { profileId: string } | null,
     inlineProps: null as InlineComposeProps | null,
 }));
 
@@ -19,8 +18,9 @@ vi.mock('#/components/Compose/InlineCompose.js', () => ({
     },
 }));
 vi.mock('#/components/Takes/TakesList.js', () => ({ TakesList: () => null }));
-vi.mock('#/controllers/openLoginModal.js', () => ({ openLoginModalWithGuard: mocks.openLoginModalWithGuard }));
-vi.mock('#/hooks/useIsLoginFirefly.js', () => ({ useIsLoginFirefly: () => mocks.isLogin }));
+vi.mock('#/store/useProfileStore/useFireflyLensProfileStore.js', () => ({
+    useFireflyLensProfileStore: { use: { currentProfile: () => mocks.fireflyLensProfile } },
+}));
 
 const { TakesSurface } = await import('#/components/Takes/TakesSurface.js');
 
@@ -33,31 +33,25 @@ function renderSection(composeProps: ComposeModalOpenProps | null) {
             replyComposeOptions={{}}
         />,
     );
-    const props = mocks.inlineProps;
-    if (!props) throw new Error('InlineCompose was not rendered');
-    return props;
+    return mocks.inlineProps;
 }
 
 afterEach(() => {
     cleanup();
     mocks.inlineProps = null;
-    mocks.openLoginModalWithGuard.mockReset();
 });
 
 describe('TakesSurface inline "Share your take…" composer', () => {
-    test('signed out: the composer stays visible and asks for the login modal', () => {
-        mocks.isLogin = false;
-        const props = renderSection(null);
-        expect(props.isLogin).toBe(false);
-        props.onRequireLogin?.();
-        expect(mocks.openLoginModalWithGuard).toHaveBeenCalledTimes(1);
+    test('without the Firefly Lens account the composer is not rendered', () => {
+        mocks.fireflyLensProfile = null;
+        expect(renderSection({ composeKind: 'take', lockThread: true })).toBeNull();
     });
 
-    test('signed in: the composer gets the surface payload', () => {
-        mocks.isLogin = true;
+    test('with the Firefly Lens account the composer gets the surface payload', () => {
+        mocks.fireflyLensProfile = { profileId: '0x01' };
         const composeProps: ComposeModalOpenProps = { composeKind: 'take', lockThread: true };
         const props = renderSection(composeProps);
-        expect(props.isLogin).toBe(true);
-        expect(props.openProps).toBe(composeProps);
+        expect(props?.isLogin).toBe(true);
+        expect(props?.openProps).toBe(composeProps);
     });
 });

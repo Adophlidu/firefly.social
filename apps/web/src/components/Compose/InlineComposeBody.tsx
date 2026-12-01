@@ -31,7 +31,7 @@ export const InlineComposeBody = memo(function InlineComposeBody() {
     return (
         <div className="flex gap-3">
             {/* A thread draws an avatar on every post of its own. */}
-            {isThread ? null : <InlineComposeAvatar />}
+            {isThread ? null : <InlineComposeAvatar fireflyLens={compositePost.useFireflyLensAccount} />}
             <div className="min-w-0 flex-1">
                 <UploadDropArea
                     className="relative flex min-h-[52px] flex-col"

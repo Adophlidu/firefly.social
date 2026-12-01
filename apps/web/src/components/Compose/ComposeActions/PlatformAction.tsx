@@ -1,6 +1,7 @@
 'use client';
 
 import { SORTED_SOCIAL_SOURCES, SUPPORTED_ANONYMOUS_POST_SOURCES } from '@dimensiondev/constants/computed';
+import { type SocialSource, Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
@@ -13,17 +14,23 @@ import type { ComposeActionTriggerProps } from '#/components/Compose/ComposeActi
 import { usePillStyles } from '#/components/Compose/ComposeActions/usePillStyles.js';
 import { PostBy } from '#/components/Compose/PostBy.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { isTakeCompose } from '#/helpers/isTakeCompose.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { postFeatures } from '#/settings/post.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
+
+const TAKE_SOURCES: SocialSource[] = [Source.Lens];
 
 interface ActionProps extends ComposeActionTriggerProps {
     hasError: boolean;
 }
 
 export const PlatformAction = memo(function PlatformAction({ hasError, expanded, onToggle }: ActionProps) {
-    const { availableSources, parentPost, isAnonymous } = useCompositePost();
+    const compositePost = useCompositePost();
+    const { availableSources, parentPost, isAnonymous } = compositePost;
+    // A Take always publishes to Lens through the Firefly Lens account, so its platform is fixed.
+    const isTake = isTakeCompose(compositePost);
     const { type, sealedSource } = useComposeStateStore();
     const profilesAll = useCurrentProfilesAll();
 
@@ -33,6 +40,7 @@ export const PlatformAction = memo(function PlatformAction({ hasError, expanded,
     const styles = usePillStyles();
 
     const disabled =
+        isTake ||
         (type !== 'quote' &&
             (sealedSource && postFeatures.anonymousPost(sealedSource) ? type !== 'reply' : true) &&
             availableSources.some((x) => !!parentPost[x])) ||
@@ -44,15 +52,16 @@ export const PlatformAction = memo(function PlatformAction({ hasError, expanded,
                 <Trans>Share to</Trans>
             </div>
             <span className="flex items-center gap-x-1 font-bold">
-                {availableSources
-                    .filter(
-                        (x) =>
-                            (!!profilesAll[x] || (isAnonymous && SUPPORTED_ANONYMOUS_POST_SOURCES.includes(x))) &&
-                            SORTED_SOCIAL_SOURCES.includes(x),
-                    )
-                    .map((y) => (
-                        <SocialSourceIcon key={y} source={y} size={14} />
-                    ))}
+                {(isTake
+                    ? TAKE_SOURCES
+                    : availableSources.filter(
+                          (x) =>
+                              (!!profilesAll[x] || (isAnonymous && SUPPORTED_ANONYMOUS_POST_SOURCES.includes(x))) &&
+                              SORTED_SOCIAL_SOURCES.includes(x),
+                      )
+                ).map((y) => (
+                    <SocialSourceIcon key={y} source={y} size={14} />
+                ))}
             </span>
             {!disabled ? (
                 <ChevronDownIcon

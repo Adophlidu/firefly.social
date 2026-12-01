@@ -254,7 +254,7 @@ function InlineComposeUI({
                 </ComposeModalContext.Provider>
             ) : (
                 <div className="flex gap-3">
-                    <InlineComposeAvatar />
+                    <InlineComposeAvatar fireflyLens={openProps.useFireflyLensAccount} />
                     <span className="min-w-0 flex-1 truncate py-2 text-[16px] leading-6 text-secondary">
                         {placeholder}
                     </span>

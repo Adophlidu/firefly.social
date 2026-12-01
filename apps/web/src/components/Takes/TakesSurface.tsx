@@ -6,13 +6,12 @@ import { memo, useMemo } from 'react';
 
 import { InlineCompose } from '#/components/Compose/InlineCompose.js';
 import { TakesList, type TakesListSurface } from '#/components/Takes/TakesList.js';
-import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import type { Ltp1TagsFilter } from '#/helpers/ltp1/queries.js';
 import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import type { TakeListItem, TakeTarget } from '#/helpers/takes/take.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
-import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import type { ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
+import { useFireflyLensProfileStore } from '#/store/useProfileStore/useFireflyLensProfileStore.js';
 import type { TakesFilterSurface } from '#/store/useTakesFilterStore.js';
 
 export interface TakesSurfaceProps {
@@ -59,7 +58,7 @@ export const TakesSurface = memo(function TakesSurface({
     acceptItem,
     filterSurface,
 }: TakesSurfaceProps) {
-    const isLogin = useIsLoginFirefly();
+    const fireflyLensProfile = useFireflyLensProfileStore.use.currentProfile();
 
     const query = useMemo(() => ({ kind: 'surface', tags: queryFilter }) as const, [queryFilter]);
     const surface = useMemo<TakesListSurface>(
@@ -71,13 +70,10 @@ export const TakesSurface = memo(function TakesSurface({
 
     return (
         <div>
-            {/* Takes publish through the Firefly Lens account, so signed-out users sign in first, as with `TakeButton`. */}
-            <InlineCompose
-                isLogin={isLogin}
-                onRequireLogin={openLoginModalWithGuard}
-                openProps={composeProps}
-                placeholder={<Trans>Share your take…</Trans>}
-            />
+            {/* Takes publish through the Firefly Lens account, so the composer shows only once that account exists. */}
+            {fireflyLensProfile ? (
+                <InlineCompose isLogin openProps={composeProps} placeholder={<Trans>Share your take…</Trans>} />
+            ) : null}
 
             <div className="px-4 pt-4">
                 <TakesList
