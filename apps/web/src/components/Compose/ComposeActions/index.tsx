@@ -82,11 +82,14 @@ export function ComposeActions({ className }: ComposeActionsProps) {
     const showReplyScope = type !== 'reply' && !(type === 'quote' && availableSources.includes(Source.Farcaster));
     const showRestrictionAction = showReplyScope && !isAnonymous;
     const showFarcasterChannelAction = showFarcasterChannel && !isAnonymous;
+    // Takes and Take replies can only publish through the Firefly Lens account, so there is no platform to pick.
+    const showPlatformAction = !compositePost.useFireflyLensAccount;
+    const showPills = showPlatformAction || showRestrictionAction || showFarcasterChannelAction || showLensChannel;
 
     const renderPanel = () => {
         switch (anchor?.key) {
             case 'platform':
-                return <PostBy />;
+                return showPlatformAction ? <PostBy /> : null;
             case 'restriction':
                 return showRestrictionAction ? (
                     <ReplyRestriction restriction={restriction} setRestriction={updateRestriction} />
@@ -130,52 +133,56 @@ export function ComposeActions({ className }: ComposeActionsProps) {
         <div className={cn('px-4 pb-4', className)}>
             {/* The row clips while it folds, so the popover sits beside it inside the positioned wrapper. */}
             <div ref={rowRef} className="relative">
-                <div
-                    className={cn(
-                        'grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none',
-                        expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
-                    )}
-                    inert={!expanded}
-                >
-                    <div className="min-h-0 overflow-hidden">
-                        <div
-                            className={cn(
-                                'flex flex-wrap',
-                                inline ? 'mb-3 gap-x-4 gap-y-1 border-b border-line pb-2' : 'mb-2 gap-2',
-                            )}
-                        >
-                            <PlatformAction
-                                hasError={hasError}
-                                expanded={anchor?.key === 'platform'}
-                                onToggle={(element) => togglePopover('platform', element)}
-                            />
-                            {showRestrictionAction ? (
-                                <ReplyRestrictionAction
-                                    hasError={hasError}
-                                    expanded={anchor?.key === 'restriction'}
-                                    onToggle={(element) => togglePopover('restriction', element)}
-                                />
-                            ) : null}
+                {showPills ? (
+                    <div
+                        className={cn(
+                            'grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none',
+                            expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
+                        )}
+                        inert={!expanded}
+                    >
+                        <div className="min-h-0 overflow-hidden">
+                            <div
+                                className={cn(
+                                    'flex flex-wrap',
+                                    inline ? 'mb-3 gap-x-4 gap-y-1 border-b border-line pb-2' : 'mb-2 gap-2',
+                                )}
+                            >
+                                {showPlatformAction ? (
+                                    <PlatformAction
+                                        hasError={hasError}
+                                        expanded={anchor?.key === 'platform'}
+                                        onToggle={(element) => togglePopover('platform', element)}
+                                    />
+                                ) : null}
+                                {showRestrictionAction ? (
+                                    <ReplyRestrictionAction
+                                        hasError={hasError}
+                                        expanded={anchor?.key === 'restriction'}
+                                        onToggle={(element) => togglePopover('restriction', element)}
+                                    />
+                                ) : null}
 
-                            {showFarcasterChannelAction ? (
-                                <ChooseChannelAction
-                                    source={Source.Farcaster}
-                                    hasError={hasError}
-                                    expanded={anchor?.key === `channel:${Source.Farcaster}`}
-                                    onToggle={(element) => togglePopover(`channel:${Source.Farcaster}`, element)}
-                                />
-                            ) : null}
-                            {showLensChannel ? (
-                                <ChooseChannelAction
-                                    source={Source.Lens}
-                                    hasError={hasError}
-                                    expanded={anchor?.key === `channel:${Source.Lens}`}
-                                    onToggle={(element) => togglePopover(`channel:${Source.Lens}`, element)}
-                                />
-                            ) : null}
+                                {showFarcasterChannelAction ? (
+                                    <ChooseChannelAction
+                                        source={Source.Farcaster}
+                                        hasError={hasError}
+                                        expanded={anchor?.key === `channel:${Source.Farcaster}`}
+                                        onToggle={(element) => togglePopover(`channel:${Source.Farcaster}`, element)}
+                                    />
+                                ) : null}
+                                {showLensChannel ? (
+                                    <ChooseChannelAction
+                                        source={Source.Lens}
+                                        hasError={hasError}
+                                        expanded={anchor?.key === `channel:${Source.Lens}`}
+                                        onToggle={(element) => togglePopover(`channel:${Source.Lens}`, element)}
+                                    />
+                                ) : null}
+                            </div>
                         </div>
                     </div>
-                </div>
+                ) : null}
                 {popover}
             </div>
 

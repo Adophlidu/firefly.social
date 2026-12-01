@@ -91,14 +91,31 @@ describe('ComposeActions channel chip', () => {
         expect(screen.queryByTestId(`channel-action-${Source.Lens}`)).not.toBeNull();
     });
 
-    test('a Take compose hides the Lens channel chip but keeps Share to and the reply scope', () => {
+    test('a Take compose hides the Lens channel chip and Share to but keeps the reply scope', () => {
         composeState.useFireflyLensAccount = true;
         composeState.composeKind = 'take';
         render(createElement(ComposeActions));
 
         expect(screen.queryByTestId(`channel-action-${Source.Lens}`)).toBeNull();
-        expect(screen.queryByTestId('platform-action')).not.toBeNull();
+        expect(screen.queryByTestId('platform-action')).toBeNull();
         expect(screen.queryByTestId('restriction-action')).not.toBeNull();
+    });
+
+    test('a Take reply shows no pills at all', () => {
+        composeState.type = 'reply';
+        composeState.useFireflyLensAccount = true;
+        composeState.composeKind = 'take-reply';
+        render(createElement(ComposeActions));
+
+        expect(screen.queryByTestId('platform-action')).toBeNull();
+        expect(screen.queryByTestId('restriction-action')).toBeNull();
+        expect(screen.queryByTestId(`channel-action-${Source.Lens}`)).toBeNull();
+    });
+
+    test('a regular compose keeps Share to', () => {
+        render(createElement(ComposeActions));
+
+        expect(screen.queryByTestId('platform-action')).not.toBeNull();
     });
 
     test('a compose through the Firefly Lens account that is not a Take keeps the Lens channel chip', () => {

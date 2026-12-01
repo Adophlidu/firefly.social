@@ -15,6 +15,7 @@ import { Quote } from '#/components/Posts/Quote.js';
 import { Reply } from '#/components/Posts/Reply.js';
 import { resolveEmbedMediaType } from '#/helpers/resolveEmbedMediaType.js';
 import { sanitizeDStorageUrl } from '#/helpers/sanitizeDStorageUrl.js';
+import { useComposeModalContext } from '#/modals/ComposeModal/context.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 import type { CompositePost } from '#/types/compose.js';
 
@@ -32,7 +33,9 @@ export function ComposeContent(props: ComposeContentProps) {
         Object.entries(parentPost).find(
             ([source, value]) => value && SORTED_SOCIAL_SOURCES.includes(source as SocialSource),
         ) ?? [];
-    const replying = type === 'reply' && !!post;
+    // Inline, the post being replied to is already on the page above the composer.
+    const inline = useComposeModalContext().variant === 'inline';
+    const replying = type === 'reply' && !!post && !inline;
 
     const imagesInUrl = urls.filter((url) => resolveEmbedMediaType(url) === AttachmentType.Image);
     const lastImageInUrl = last(imagesInUrl);

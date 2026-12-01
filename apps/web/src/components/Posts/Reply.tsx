@@ -21,6 +21,7 @@ import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useCurrentAvailableProfile } from '#/hooks/useCurrentProfile.js';
 import type { Post, Profile } from '#/providers/types/SocialMedia.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
+import { useFireflyLensProfileStore } from '#/store/useProfileStore/useFireflyLensProfileStore.js';
 import type { CompositePost } from '#/types/compose.js';
 
 interface ReplyProps {
@@ -30,7 +31,10 @@ interface ReplyProps {
 
 export const Reply = memo<ReplyProps>(function Reply({ post, compositePost }) {
     const isLarge = useIsLarge();
-    const currentProfile = useCurrentAvailableProfile(post.source);
+    const ownProfile = useCurrentAvailableProfile(post.source);
+    const fireflyLensProfile = useFireflyLensProfileStore.use.currentProfile();
+    // A Take reply publishes as the Firefly Lens account, not the user's own profile.
+    const currentProfile = compositePost.useFireflyLensAccount ? fireflyLensProfile : ownProfile;
 
     const [open, setOpen] = useState(false);
     const { excludeReplyProfileIds = EMPTY_LIST } = useCompositePost();
