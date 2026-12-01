@@ -4,6 +4,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -77,38 +78,36 @@ export const CommentList = memo<CommentListProps>(function CommentList({
         [postId, source],
     );
 
-    return (
-        <>
-            <ListInPage<Post, CommentsFooterProps['context']>
+    // Only less-relevant comments: offer them instead of claiming there are none.
+    if (queryResult.data.length <= 0) {
+        return (
+            <HideComments
                 source={source}
-                key={source}
-                queryResult={queryResult}
-                VirtualListProps={{
-                    listKey: `${ScrollListKey.Comment}:${postId}`,
-                    computeItemKey: (index, post) => `${post.postId}-${index}`,
-                    itemContent: (index, post) =>
-                        getPostItemContent(index, post, `${ScrollListKey.Comment}:${postId}`, {
-                            isComment: true,
-                            bodyFooter: <LegacyCommentBodyFooter post={post} />,
-                        }),
-                    context,
-                    components: CommentListComponents,
-                    ...(customScrollParent ? { customScrollParent, useWindowScroll: false } : undefined),
-                }}
-                NoResultsFallbackProps={{
-                    size: 'md',
-                    icon: <MailIcon />,
-                    message: <Trans>No comments yet</Trans>,
-                }}
+                excludePostIds={excludePostIds}
+                postId={postId}
+                className="border-t border-t-line"
+                fallback={<NoResultsFallback size="md" icon={<MailIcon />} message={<Trans>No comments yet</Trans>} />}
             />
-            {queryResult.data.length <= 0 ? (
-                <HideComments
-                    source={source}
-                    excludePostIds={excludePostIds}
-                    postId={postId}
-                    className="border-t border-t-line"
-                />
-            ) : null}
-        </>
+        );
+    }
+
+    return (
+        <ListInPage<Post, CommentsFooterProps['context']>
+            source={source}
+            key={source}
+            queryResult={queryResult}
+            VirtualListProps={{
+                listKey: `${ScrollListKey.Comment}:${postId}`,
+                computeItemKey: (index, post) => `${post.postId}-${index}`,
+                itemContent: (index, post) =>
+                    getPostItemContent(index, post, `${ScrollListKey.Comment}:${postId}`, {
+                        isComment: true,
+                        bodyFooter: <LegacyCommentBodyFooter post={post} />,
+                    }),
+                context,
+                components: CommentListComponents,
+                ...(customScrollParent ? { customScrollParent, useWindowScroll: false } : undefined),
+            }}
+        />
     );
 });
