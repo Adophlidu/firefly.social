@@ -5,6 +5,7 @@ import { unstable_rethrow } from 'next/navigation.js';
 import { Suspense } from 'react';
 
 import { getDiscoverPostsPageData } from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/posts/getDiscoverPostsPageData.js';
+import { TimelineInlineCompose } from '#/components/Compose/TimelineInlineCompose.js';
 import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { HomeFeedLoadError } from '#/components/HomeFeedLoadError.js';
 import { GoogleOneTap } from '#/components/Login/GoogleOneTap.js';
@@ -36,6 +37,7 @@ export default async function Posts({ searchParams }: Props) {
             <SilentErrorBoundary>
                 <GoogleOneTap clientId={envs.internal.GOOGLE_CLIENT_ID ?? ''} />
             </SilentErrorBoundary>
+            <TimelineInlineCompose />
             <Suspense
                 fallback={
                     <DiscoverPostListFallback

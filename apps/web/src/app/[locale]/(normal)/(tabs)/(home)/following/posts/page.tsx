@@ -1,6 +1,7 @@
 import { msg } from '@lingui/core/macro';
 import { Suspense } from 'react';
 
+import { TimelineInlineCompose } from '#/components/Compose/TimelineInlineCompose.js';
 import { FeedLoadingIndicator } from '#/components/FeedLoadingIndicator.js';
 import { HomeAccessReadyBoundary } from '#/components/HomeAccessReadyBoundary.js';
 import { FollowingPosts } from '#/components/Posts/FollowingPosts.js';
@@ -23,8 +24,11 @@ function FollowingPostsContent() {
 
 export default function Posts() {
     return (
-        <Suspense fallback={<FeedLoadingIndicator />}>
-            <FollowingPostsContent />
-        </Suspense>
+        <>
+            <TimelineInlineCompose />
+            <Suspense fallback={<FeedLoadingIndicator />}>
+                <FollowingPostsContent />
+            </Suspense>
+        </>
     );
 }
