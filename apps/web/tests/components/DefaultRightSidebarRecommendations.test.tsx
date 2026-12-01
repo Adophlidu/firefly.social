@@ -9,9 +9,13 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { DefaultRightSidebarRecommendations } from '#/components/DefaultRightSidebarRecommendations.js';
 import { ContentSegmentsProvider } from '#/contexts/ContentSegmentsContext.js';
 
-const { advertisement, calendar, sidebarState, suggestedChannels, suggestedFollows } = vi.hoisted(() => ({
+const { advertisement, calendar, flagState, sidebarState, suggestedChannels, suggestedFollows } = vi.hoisted(() => ({
     advertisement: vi.fn(),
     calendar: vi.fn(),
+    flagState: {
+        activationGuide: false,
+        calendar: true,
+    },
     suggestedChannels: vi.fn(),
     suggestedFollows: vi.fn(),
     sidebarState: {
@@ -27,6 +31,7 @@ vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({
 }));
 // The provider reads the (mocked) content column segments the way the (normal) layout does.
 vi.mock('next/navigation.js', () => ({ useSelectedLayoutSegments: () => sidebarState.segments }));
+vi.mock('#/constants/featureFlags.js', () => ({ FEATURE_FLAGS: flagState }));
 vi.mock('#/hooks/useIsLogin.js', () => ({ useIsLogin: () => sidebarState.isLogin }));
 vi.mock('#/hooks/usePersistedProfilesReady.js', () => ({
     usePersistedProfilesReady: () => sidebarState.profilesReady,
@@ -69,6 +74,8 @@ function sectionTitles(container: HTMLElement) {
 
 describe('DefaultRightSidebarRecommendations', () => {
     beforeEach(() => {
+        flagState.activationGuide = false;
+        flagState.calendar = true;
         sidebarState.viewportWidth = 820;
         sidebarState.isLogin = false;
         sidebarState.profilesReady = true;
@@ -176,6 +183,25 @@ describe('DefaultRightSidebarRecommendations', () => {
         expect(suggestedFollows).not.toHaveBeenCalled();
         expect(suggestedChannels).not.toHaveBeenCalled();
         expect(sectionTitles(container)).toEqual(['Advertisement', 'Web3 Calendar']);
+    });
+
+    test('omits the calendar on discover routes while the calendar feature flag is off', () => {
+        flagState.calendar = false;
+        sidebarState.viewportWidth = 1280;
+        sidebarState.isLogin = true;
+        sidebarState.segments = ['(discover)'];
+
+        const { container } = render(
+            <ContentSegmentsProvider>
+                <DefaultRightSidebarRecommendations />
+            </ContentSegmentsProvider>,
+        );
+
+        expect(sectionTitles(container)).toEqual(['Advertisement']);
+        expect(container.querySelector('[data-session-only]')).toBeNull();
+        expect(calendar).not.toHaveBeenCalled();
+        expect(suggestedFollows).not.toHaveBeenCalled();
+        expect(suggestedChannels).not.toHaveBeenCalled();
     });
 
     test('keeps only the advertisement once the visitor is known to be signed out', () => {

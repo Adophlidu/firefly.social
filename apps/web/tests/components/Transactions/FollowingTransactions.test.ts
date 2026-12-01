@@ -46,7 +46,7 @@ vi.mock('#/store/useTransactionsStore.js', () => ({
 }));
 
 import { FollowingTransactions } from '#/components/Transactions/FollowingTransactions.js';
-import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
+import { TRADES_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
 
 describe('FollowingTransactions', () => {
     beforeEach(() => {
@@ -71,20 +71,27 @@ describe('FollowingTransactions', () => {
         expect(useMultiInfiniteQueryPageable).not.toHaveBeenCalled();
     });
 
-    test('forwards the personalized deadline and cancellation after Firefly is ready', async () => {
+    test('forwards the trades deadline and cancellation after Firefly is ready', async () => {
         state.hydrated = true;
         state.session = { profileId: 'private-firefly-id' };
         render(createElement(FollowingTransactions));
 
         const calls = useMultiInfiniteQueryPageable.mock.calls as unknown as Array<
-            [unknown[], Array<{ key: string; timeout: number; queryFn: (options: { signal: AbortSignal }) => unknown }>]
+            [
+                unknown[],
+                Array<{ key: string; timeout: number; queryFn: (options: { signal: AbortSignal }) => unknown }>,
+                unknown,
+                { throwOnAllFailed?: boolean },
+            ]
         >;
-        const [queryKey, queries] = calls[0]!;
+        const call = calls[0]!;
+        const [queryKey, queries] = call;
         expect(JSON.stringify(queryKey)).not.toContain('private-firefly-id');
         expect(queries.map(({ key, timeout }) => ({ key, timeout }))).toEqual([
-            { key: Source.Swap, timeout: HOME_PERSONALIZED_FEED_TIMEOUT_MS },
-            { key: Source.Perps, timeout: HOME_PERSONALIZED_FEED_TIMEOUT_MS },
+            { key: Source.Swap, timeout: TRADES_FEED_TIMEOUT_MS },
+            { key: Source.Perps, timeout: TRADES_FEED_TIMEOUT_MS },
         ]);
+        expect(call[3]).toMatchObject({ throwOnAllFailed: true });
 
         const signal = new AbortController().signal;
         await queries[0]!.queryFn({ signal });
