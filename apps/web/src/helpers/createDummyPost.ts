@@ -7,7 +7,7 @@ import { readChars } from '#/helpers/chars.js';
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { resolveMediaObjectUrl } from '#/helpers/resolveMediaObjectUrl.js';
-import type { Post } from '#/providers/types/SocialMedia.js';
+import type { Post, Profile } from '#/providers/types/SocialMedia.js';
 import type { CompositePost } from '#/types/compose.js';
 
 export function createDummyPost(source: SocialSource, content: string, url?: string, urls?: string[]) {
@@ -27,10 +27,15 @@ export function createDummyPost(source: SocialSource, content: string, url?: str
     } satisfies Post;
 }
 
-export function createDummyCommentPost(source: SocialSource, compositePost: CompositePost): Post | null {
+export function createDummyCommentPost(
+    source: SocialSource,
+    compositePost: CompositePost,
+    author?: Profile | null,
+): Post | null {
     const parentPost = compositePost.parentPost[source];
     const postId = compositePost.postId[source];
-    const currentProfile = getCurrentProfileFromStorage(source);
+    const profileSource = source === Source.Lens && compositePost.useFireflyLensAccount ? Source.FireflyLens : source;
+    const currentProfile = author ?? getCurrentProfileFromStorage(profileSource);
     if (!parentPost || !postId) return null;
     return {
         publicationId: crypto.randomUUID(),

@@ -3,6 +3,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { NODE_ENV, Source } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { getDetailedErrorMessage } from '@dimensiondev/utils/getDetailedErrorMessage';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { t } from '@lingui/core/macro';
 import { produce } from 'immer';
 import { compact, difference, first } from 'lodash-es';
@@ -22,6 +23,7 @@ import {
 import { getCompositePost } from '#/helpers/getCompositePost.js';
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { getPostFailedAt } from '#/helpers/getPostFailedAt.js';
+import { getProfileState } from '#/helpers/getProfileState.js';
 import { resolveClubGatedMessage } from '#/helpers/resolveClubGatedMessage.js';
 import { resolvePostTo } from '#/helpers/resolvePostTo.js';
 import { resolveRedPacketPlatformType } from '#/helpers/resolveRedPacketPlatformType.js';
@@ -31,10 +33,12 @@ import { logger } from '#/libs/Logger.js';
 import { commitPoll } from '#/providers/firefly/poll/commitPoll.js';
 import { updateClaimStrategy } from '#/providers/firefly/red-packet/updateClaimStrategy.js';
 import { postToFireflyLens } from '#/providers/firefly-lens/postToFireflyLens.js';
+import { fireflyLensSessionHolder } from '#/providers/firefly-lens/SessionHolder.js';
+import { getLensProfileById } from '#/providers/lens/getLensProfileById.js';
 import { captureComposeEvent } from '#/providers/telemetry/captureComposeEvent.js';
 import { captureCreatePollEvent } from '#/providers/telemetry/capturePollEvent.js';
 import type { PostOn } from '#/providers/types/FireflyRedPacket.js';
-import type { Post } from '#/providers/types/SocialMedia.js';
+import type { Post, Profile } from '#/providers/types/SocialMedia.js';
 import { reportCrossedPost } from '#/services/reportCrossedPost.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 import type { ComposeType, CompositePost } from '#/types/compose.js';
@@ -110,6 +114,21 @@ async function updateRpClaimStrategy(compositePost: CompositePost) {
     }
 }
 
+async function resolveCommentAuthor(source: SocialSource, post: CompositePost): Promise<Profile | null> {
+    const profileSource = source === Source.Lens && post.useFireflyLensAccount ? Source.FireflyLens : source;
+    const profile = getProfileState(profileSource).currentProfile ?? getCurrentProfileFromStorage(profileSource);
+    if (profile) return profile;
+
+    // `postToFireflyLens` fetches its session on demand, so the store/storage may not be populated yet.
+    if (profileSource === Source.FireflyLens && fireflyLensSessionHolder.session?.profileId) {
+        const profileId = fireflyLensSessionHolder.session.profileId;
+        const fetched = await runInSafeAsync(() => getLensProfileById(profileId));
+        return fetched ? { ...fetched, profileSource: Source.FireflyLens } : null;
+    }
+
+    return null;
+}
+
 async function setQueryDataForComment(post: CompositePost, updatedPost: CompositePost) {
     const source = post.availableSources[0];
 
@@ -121,7 +140,8 @@ async function setQueryDataForComment(post: CompositePost, updatedPost: Composit
      * because the real comment data may not be available immediately after posting
      * so we don't refresh the comments list from server here, but invalidate the query to mark it as stale
      */
-    const mockPost = createDummyCommentPost(source, updatedPost);
+    const author = await resolveCommentAuthor(source, updatedPost);
+    const mockPost = createDummyCommentPost(source, updatedPost, author);
     const queryKey = ['posts', source, 'comments', parentPost.postId];
     // Replies on a Takes surface use a distinct query key from the generic comments list.
     const takeRepliesQueryKey = takeQueryKeys.repliesOf(parentPost.postId);
