@@ -13,6 +13,7 @@ import { SignedInSlot } from '#/components/SignedInSlot.js';
 import { SuggestedChannels } from '#/components/SuggestedChannels/SuggestedChannels.js';
 import { SuggestedFollows } from '#/components/SuggestedFollows/SuggestedFollows.js';
 import { WithinDiscover } from '#/components/WithinDiscover.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 
 /** Same heights as the `loading` skeletons of SuggestedFollows (247) and SuggestedChannels (160). */
@@ -54,18 +55,20 @@ export const DefaultRightSidebarRecommendations = memo(function DefaultRightSide
                     </SignedInSlot>
                 }
             >
-                <SignedInSlot
-                    signedIn={signedIn}
-                    placeholder={
+                {FEATURE_FLAGS.calendar ? (
+                    <SignedInSlot
+                        signedIn={signedIn}
+                        placeholder={
+                            <Section title="Web3 Calendar">
+                                <CalendarCardSkeleton />
+                            </Section>
+                        }
+                    >
                         <Section title="Web3 Calendar">
-                            <CalendarCardSkeleton />
+                            <Calendar />
                         </Section>
-                    }
-                >
-                    <Section title="Web3 Calendar">
-                        <Calendar />
-                    </Section>
-                </SignedInSlot>
+                    </SignedInSlot>
+                ) : null}
             </WithinDiscover>
         </>
     );

@@ -72,7 +72,7 @@ The rewrites that map those paths to the deployed apps per tier are in `apps/web
 
 ## 8. Feature flags and settings
 
-- `apps/web/src/constants/featureFlags.ts` has five flags: `messages` (`NEXT_PUBLIC_DM`), `perpetuals` (`NEXT_PUBLIC_PERPS_FEATURES`), `farcasterRecoveryPhrase` (`NEXT_PUBLIC_FARCASTER_RECOVERY_PHRASE`), `takes` (`NEXT_PUBLIC_TRADING_COMMENTS`) and `activationGuide` (`NEXT_PUBLIC_ACTIVATION_GUIDE`, the first-session guide card).
+- `apps/web/src/constants/featureFlags.ts` has six flags: `messages` (`NEXT_PUBLIC_DM`), `perpetuals` (`NEXT_PUBLIC_PERPS_FEATURES`), `farcasterRecoveryPhrase` (`NEXT_PUBLIC_FARCASTER_RECOVERY_PHRASE`), `takes` (`NEXT_PUBLIC_TRADING_COMMENTS`), `activationGuide` (`NEXT_PUBLIC_ACTIVATION_GUIDE`, the first-session guide card) and `calendar` (`NEXT_PUBLIC_CALENDAR`, the Discover sidebar Web3 Calendar, on by default).
 - Every other switch is a `NEXT_PUBLIC_*` in `packages/envs/src/web.ts` (`z.nativeEnum(STATUS)` with a default) read at the call site: `CHAT`, `NITTER`, `KOO_SOCIAL`, `FRAME*`, `SNAP`, `POLL`, `SCHEDULE_POST`, `SHORT_LINK`, `TELEMETRY`, `TIPS`, `PIN_CODE`, `WALLET_MIX`, `LENS_SIGNUP`, `FARCASTER_SIGNUP`, ... Wallet flags are in `packages/envs/src/wallet.ts`.
 - Runtime user settings: `usePreferenceStore`, `useThemeModeStore` (`light | dark | default`, mirrored to the `firefly_root_class` cookie for SSR), `useDeveloperSettingsStore` (`developmentAPI`).
 

@@ -74,6 +74,8 @@ const ExternalEnvSchema = z.object({
     /** Master switch for the first-session activation guide (right-rail card, signup seeding and events). */
     NEXT_PUBLIC_ACTIVATION_GUIDE: z.nativeEnum(STATUS).default(STATUS.Disabled),
     NEXT_PUBLIC_ACTIVITY_PARTICLE: z.nativeEnum(STATUS).default(STATUS.Disabled),
+    /** Web3 Calendar card in the Discover right sidebar. */
+    NEXT_PUBLIC_CALENDAR: z.nativeEnum(STATUS).default(STATUS.Enabled),
     NEXT_PUBLIC_CHAT: z.nativeEnum(STATUS).default(STATUS.Enabled),
     NEXT_PUBLIC_COMPOSE_GIF: z.nativeEnum(STATUS).default(STATUS.Enabled),
     /** Hidden on firefly.social production unless explicitly enabled. */
@@ -167,6 +169,7 @@ export const envs = {
         // features
         NEXT_PUBLIC_ACTIVATION_GUIDE: process.env.NEXT_PUBLIC_ACTIVATION_GUIDE,
         NEXT_PUBLIC_ACTIVITY_PARTICLE: process.env.NEXT_PUBLIC_ACTIVITY_PARTICLE,
+        NEXT_PUBLIC_CALENDAR: process.env.NEXT_PUBLIC_CALENDAR,
         NEXT_PUBLIC_CHAT: process.env.NEXT_PUBLIC_CHAT,
         NEXT_PUBLIC_COMPOSE_GIF: process.env.NEXT_PUBLIC_COMPOSE_GIF,
         NEXT_PUBLIC_DM: process.env.NEXT_PUBLIC_DM,
