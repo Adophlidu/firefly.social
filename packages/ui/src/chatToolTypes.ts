@@ -141,10 +141,6 @@ export interface ChatStreamEvent {
     };
 }
 
-export function isChatToolPart(part: ChatMessagePart): part is ChatToolPart {
-    return part.type === 'dynamic-tool';
-}
-
 /** True when markdown would render visible copy, not just an empty wrapper. */
 export function hasVisibleText(text: string): boolean {
     return text.trim().length > 0;

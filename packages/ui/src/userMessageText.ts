@@ -1,4 +1,3 @@
-import type { ClientToolInvocation } from '#/fireflyUi.js';
 import { splitUserMessageText, type UserMessageContent } from '#/userClientTools.js';
 
 export function userMessageElementId(messageId: string): string {
@@ -25,11 +24,6 @@ export function getUserMessageContent(message: { parts: readonly UserMessageFile
 /** What the user typed, without an attached entity card's `firefly-ui` comment. */
 export function getMessageText(message: { parts: readonly UserMessageFilePart[] }): string {
     return getUserMessageContent(message).text;
-}
-
-/** The entity card attached to a user message, if any. */
-export function getMessageClientTool(message: { parts: readonly UserMessageFilePart[] }): ClientToolInvocation | null {
-    return getUserMessageContent(message).invocation;
 }
 
 export function getUserImageParts(message: { parts: readonly UserMessageFilePart[] }): UserMessageFilePart[] {

@@ -52,8 +52,6 @@ export function isSameLauncherPlacement(a: DockLauncherPlacement, b: DockLaunche
     return !!b && a.index === b.index && a.right === b.right && a.bottom === b.bottom;
 }
 
-export type DockPanelPlacement = Extract<DockPlacement, { type: 'panel' }>;
-
 export const HIDDEN_DOCK_PLACEMENT: DockPlacement = { type: 'hidden' };
 
 /** Right-edge inset of the dock container at this viewport width. */

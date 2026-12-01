@@ -109,7 +109,7 @@ class EthereumTransferProvider implements TransferProvider<number, Address, Hash
         if (!accountAddress) {
             throw new Error('Wallet not connected');
         }
-        const { isEIP1559, gasPrice, maxFeePerGas } = await getDefaultGas(this.config, {
+        const { gasPrice } = await getDefaultGas(this.config, {
             ...options,
             account: accountAddress,
         });
@@ -122,14 +122,6 @@ class EthereumTransferProvider implements TransferProvider<number, Address, Hash
             gas: BigInt(gas),
         } as const;
 
-        if (isEIP1559) {
-            return sendTransaction(this.config, {
-                ...parameters,
-                connector: options.connector,
-                type: 'eip1559',
-                maxFeePerGas,
-            });
-        }
         return sendTransaction(this.config, {
             ...parameters,
             connector: options.connector,
@@ -141,7 +133,7 @@ class EthereumTransferProvider implements TransferProvider<number, Address, Hash
     private async transferContract(options: TransactionOptions<number, Address>): Promise<Address> {
         const accountAddress = await this.resolveSignerAddress(options);
         if (!accountAddress) throw new Error('Wallet not connected');
-        const { isEIP1559, gasPrice, maxFeePerGas, maxPriorityFeePerGas } = await getDefaultGas(this.config, {
+        const { gasPrice } = await getDefaultGas(this.config, {
             ...options,
             account: accountAddress,
         });
@@ -179,16 +171,6 @@ class EthereumTransferProvider implements TransferProvider<number, Address, Hash
             gas: BigInt(gas),
         } as const;
 
-        if (isEIP1559) {
-            return writeContract(this.config, {
-                ...parameters,
-                connector: options.connector,
-                type: 'eip1559',
-                gas: undefined,
-                maxFeePerGas,
-                maxPriorityFeePerGas,
-            });
-        }
         return writeContract(this.config, {
             ...parameters,
             connector: options.connector,

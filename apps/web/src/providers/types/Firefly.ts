@@ -119,12 +119,6 @@ export interface User {
     isProUser?: boolean;
 }
 
-interface UsersData {
-    list: User[];
-    total: number;
-    next_cursor: string;
-}
-
 export enum NotificationType {
     CastBeLiked = 1,
     CastBeRecasted = 2,

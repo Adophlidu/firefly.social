@@ -6,13 +6,11 @@ import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { EnsName } from '@dimensiondev/ui/EnsName';
-import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { Trans } from '@lingui/react/macro';
-import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { mainnet } from 'viem/chains';
 
@@ -26,15 +24,11 @@ import { isMPCWallet } from '#/helpers/isMPCWallet.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { useWalletRisk } from '#/hooks/useWalletRisk.js';
 import { BlockScanExplorerResolver } from '#/providers/ethereum/ExplorerResolver.js';
-import { getWalletPortfolioTotalValue } from '#/providers/firefly/endpoint/getWalletPortfolioTotalValue.js';
-import { getUserSolanaTotalValue } from '#/providers/okx/getUserSolanaTotalValue.js';
 
 interface WalletInfoProps {
     profile: WalletProfile;
     accountSwitcher?: ReactNode;
 }
-
-const HIDDEN_NET_WORTH = true;
 
 function FireflyWalletText({ dataSource }: { dataSource: WalletProfileDataSource }) {
     switch (dataSource) {
@@ -73,25 +67,6 @@ export function WalletInfo({ profile, accountSwitcher }: WalletInfoProps) {
         ensName || formatAddress(profile.address, 4, undefined, false)
     );
 
-    const address = profile.address;
-    const { data: totalBalance } = useQuery({
-        queryKey: ['wallet', 'portfolio-total', networkType, address.toLowerCase()],
-        queryFn: async () => {
-            if (!networkType) return null;
-
-            switch (networkType) {
-                case NetworkType.Ethereum:
-                    return getWalletPortfolioTotalValue(address);
-                case NetworkType.Solana:
-                    return getUserSolanaTotalValue(address);
-                default:
-                    safeUnreachable(networkType);
-                    return null;
-            }
-        },
-        enabled: !HIDDEN_NET_WORTH,
-    });
-
     return (
         <div className="flex w-full flex-col items-start">
             <div className="flex w-full flex-col gap-3">
@@ -119,14 +94,6 @@ export function WalletInfo({ profile, accountSwitcher }: WalletInfoProps) {
                                 <WalletProfileTags profile={profile} />
                                 {accountSwitcher}
                             </div>
-                            {!HIDDEN_NET_WORTH ? (
-                                <div className="mt-1 text-xl font-bold leading-6">
-                                    <Trans>
-                                        $ {formatPrice(totalBalance ?? 0)}{' '}
-                                        <span className="text-sm text-second">Net worth</span>
-                                    </Trans>
-                                </div>
-                            ) : null}
                         </div>
                         <NoSSR>
                             <WalletActions profile={profile} />

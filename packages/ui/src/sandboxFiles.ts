@@ -141,12 +141,6 @@ export function subscribeSandboxFiles(listener: () => void): () => void {
     return () => channel.close();
 }
 
-export async function listSandboxFiles(): Promise<SandboxFileRecord[]> {
-    const db = await openDb();
-    const all: unknown[] = await promisify(db.transaction(FILE_STORE, 'readonly').objectStore(FILE_STORE).getAll());
-    return sortSandboxFiles(all.filter(isSandboxFileRecord));
-}
-
 export async function getSandboxFile(url: string): Promise<SandboxFileRecord | null> {
     const db = await openDb();
     const value: unknown = await promisify(db.transaction(FILE_STORE, 'readonly').objectStore(FILE_STORE).get(url));

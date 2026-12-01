@@ -1,4 +1,4 @@
-import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { createIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
@@ -20,8 +20,6 @@ export async function getTopSearchTokens({ indicator }: { indicator?: PageIndica
     });
 
     const currentIndicator = createIndicator(indicator);
-    const hasNextPage = false;
-    const nextIndicator = hasNextPage ? createNextIndicator(indicator, `${page + 1}`, 20) : undefined;
 
-    return createPageable(formattedData, currentIndicator, nextIndicator);
+    return createPageable(formattedData, currentIndicator);
 }

@@ -51,18 +51,6 @@ import { addAccount } from '#/services/account.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
 
-export const LensViewBeforeLoad = () => {
-    return {
-        title: <Title />,
-    };
-};
-
-function Title() {
-    const account = useConnection();
-    if (account.isReconnecting) return <Trans>Connecting Wallet</Trans>;
-    return <Trans>Sign in with Lens</Trans>;
-}
-
 export const LensView = memo(function LensView() {
     const controller = useAbortController();
     const { setAsyncStatus } = useGlobalState();

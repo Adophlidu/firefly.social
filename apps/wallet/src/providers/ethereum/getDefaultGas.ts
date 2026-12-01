@@ -60,7 +60,6 @@ export async function getDefaultGas(
     config: Config,
     { token, to, amount, account }: GetDefaultGasOptions<number, Address>,
 ) {
-    const isEIP1559 = false; // TODO
     const isNative = isNativeTokenDebank(token);
     const parameters = {
         chainId: token.chainId,
@@ -73,7 +72,7 @@ export async function getDefaultGas(
     const [feeData, gasLimit] = await Promise.all([
         estimateFeesPerGas(config, {
             chainId: token.chainId,
-            type: isEIP1559 ? 'eip1559' : 'legacy',
+            type: 'legacy',
         }),
         (isNative
             ? estimateGasForNativeToken(config, to, parameters, amount)
@@ -87,22 +86,13 @@ export async function getDefaultGas(
             return defaultGasLimit;
         }),
     ]);
-    const { gasPrice, maxFeePerGas, maxPriorityFeePerGas } = feeData;
+    const { gasPrice } = feeData;
 
-    const gasFee = isEIP1559
-        ? !maxFeePerGas
-            ? ZERO
-            : multipliedBy(maxFeePerGas.toString(), gasLimit.toString())
-        : !gasPrice
-          ? ZERO
-          : multipliedBy(gasPrice.toString(), gasLimit.toString());
+    const gasFee = !gasPrice ? ZERO : multipliedBy(gasPrice.toString(), gasLimit.toString());
 
     return {
         gas: BigNumber(toFixed(multipliedBy(gasFee, '1.3'))),
-        maxFeePerGas,
-        maxPriorityFeePerGas,
         gasPrice,
         gasLimit,
-        isEIP1559,
     };
 }
