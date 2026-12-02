@@ -287,10 +287,7 @@ class PrivySolanaWalletProvider extends ProviderEventEmitter implements Provider
         return this.adapter.publicKey ?? undefined;
     }
 
-    get imageId() {
-        return PRIVY_CONNECTOR_ID;
-    }
-
+    // No `imageId`: AppKit would fetch it from the web3modal asset API, which 404s for this id.
     get imageUrl() {
         return '/firefly.png';
     }
