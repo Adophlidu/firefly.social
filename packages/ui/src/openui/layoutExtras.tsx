@@ -1,5 +1,6 @@
 'use client';
 
+import { IS_DEVELOPMENT } from '@dimensiondev/constants/runtime';
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
@@ -56,7 +57,7 @@ function OpenUiLink({ label, href: rawHref, variant: rawVariant }: { label: stri
 
     useEffect(() => {
         // A whole action row can vanish without a trace: say why in development, once the href has settled.
-        if (typeof process !== 'undefined' && process.env.NODE_ENV === 'development' && dropped && !streaming) {
+        if (IS_DEVELOPMENT && dropped && !streaming) {
             console.warn('[OpenUI] Link dropped: not a recognised firefly.social page', rawHref);
         }
     }, [dropped, streaming, rawHref]);
