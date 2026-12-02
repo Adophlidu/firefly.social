@@ -18,6 +18,7 @@ import { memo, type ReactNode } from 'react';
 import { Link } from '#/components/Link.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import { formatPriceCents } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+import { formatSportPeriod } from '#/helpers/prediction/formatSportPeriod.js';
 import {
     abbreviateOutcomeLabel,
     compareScorePair,
@@ -445,7 +446,7 @@ function StatusLine({ activity }: { activity: SportTimelineActivityCardData }) {
                 {sport.periodShow ? (
                     <>
                         <span className="size-1.5 rounded-full bg-danger" />
-                        <span className="whitespace-nowrap text-lightMain">{sport.periodShow}</span>
+                        <span className="whitespace-nowrap text-lightMain">{formatSportPeriod(sport.periodShow)}</span>
                     </>
                 ) : null}
             </div>

@@ -1269,6 +1269,9 @@ msgstr "未发现恶意挖矿活动。"
 msgid "Reply activity"
 msgstr "回复过程"
 
+msgid "Penalty shootout"
+msgstr "点球大战"
+
 msgid "<0>The amount of coins that have already been created, minus any coins that have been burned (removed from circulation). It is comparable to outstanding shares in the stock market.</0><1>Total Supply = Onchain supply - burned tokens</1>"
 msgstr "<0>已创建的代币数量减去已销毁（从流通中移除）的代币数量。它相当于股票市场上的流通股。</0><1>总供应量 = 链上供应量 - 已销毁的代币</1>"
 
@@ -2655,9 +2658,6 @@ msgstr "点赞交易动态失败。"
 msgid "Phishing activities found."
 msgstr "发现钓鱼活动。"
 
-msgid "Light Mode"
-msgstr "明亮模式"
-
 msgid "Multi-device login is required for schedule post. Enter your password to confirm your identity."
 msgstr "定时发布需启用多设备登录。请输入密码验证身份。"
 
@@ -3248,9 +3248,6 @@ msgstr "即将开始的市场"
 msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "# 个身份"
-
-msgid "Follow System"
-msgstr "跟随系统"
 
 msgid "Link up to three accounts"
 msgstr "最多连接 3 个账号"
@@ -4194,6 +4191,9 @@ msgstr "端口 {port} · {path}"
 
 msgid "Wrap"
 msgstr "换行"
+
+msgid "End of {segment}"
+msgstr "{segment} 结束"
 
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth 点赞了你的交易"
@@ -6319,9 +6319,6 @@ msgstr "热门搜索"
 msgid "Article added to your Bookmarks"
 msgstr "文章已添加到收藏夹"
 
-msgid "Dark Mode"
-msgstr "深色模式"
-
 msgid "Just now"
 msgstr "刚刚"
 
@@ -7959,6 +7956,9 @@ msgstr "合约源代码未验证"
 
 msgid "Game Handicap"
 msgstr "单局让分"
+
+msgid "2nd Half"
+msgstr "下半场"
 
 msgid "Show Resolved"
 msgstr "显示已结算"

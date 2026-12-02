@@ -1276,6 +1276,9 @@ msgstr "No se detectaron actividades de minería maliciosas."
 msgid "Reply activity"
 msgstr "Actividad de la respuesta"
 
+msgid "Penalty shootout"
+msgstr "Tanda de penaltis"
+
 msgid "<0>The amount of coins that have already been created, minus any coins that have been burned (removed from circulation). It is comparable to outstanding shares in the stock market.</0><1>Total Supply = Onchain supply - burned tokens</1>"
 msgstr "<0>La cantidad de monedas que ya se han creado, menos las monedas que han sido quemadas (retiradas de la circulación). Es comparable a las acciones en circulación en el mercado bursátil.</0><1>Oferta total = suministro on-chain - tokens quemados</1>"
 
@@ -2667,9 +2670,6 @@ msgstr "No se pudo marcar la operación como Me gusta."
 msgid "Phishing activities found."
 msgstr "Actividades de phishing detectadas."
 
-msgid "Light Mode"
-msgstr "Modo Claro"
-
 msgid "Multi-device login is required for schedule post. Enter your password to confirm your identity."
 msgstr "Se requiere inicio de sesión en varios dispositivos para programar la publicación. Introduce tu contraseña para confirmar tu identidad."
 
@@ -3263,9 +3263,6 @@ msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "# identidad"
 msgstr[1] "# identidades"
-
-msgid "Follow System"
-msgstr "Usar la configuración del sistema"
 
 msgid "Link up to three accounts"
 msgstr "Vincular hasta tres cuentas"
@@ -4215,6 +4212,9 @@ msgstr "Puerto {port} · {path}"
 
 msgid "Wrap"
 msgstr "Ajustar"
+
+msgid "End of {segment}"
+msgstr "Fin del {segment}"
 
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth le gustó tu transacción"
@@ -6355,9 +6355,6 @@ msgstr "Búsquedas Más Populares"
 msgid "Article added to your Bookmarks"
 msgstr "Artículo añadido a tus Marcadores"
 
-msgid "Dark Mode"
-msgstr "Modo Oscuro"
-
 msgid "Just now"
 msgstr "Ahora mismo"
 
@@ -8001,6 +7998,9 @@ msgstr "Código Fuente Del Contrato No Verificado"
 
 msgid "Game Handicap"
 msgstr "Hándicap del juego"
+
+msgid "2nd Half"
+msgstr "2.ª parte"
 
 msgid "Show Resolved"
 msgstr "Mostrar resueltos"

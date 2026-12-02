@@ -1275,6 +1275,9 @@ msgstr "No malicious mining activities found."
 msgid "Reply activity"
 msgstr "Reply activity"
 
+msgid "Penalty shootout"
+msgstr "Penalty shootout"
+
 msgid "<0>The amount of coins that have already been created, minus any coins that have been burned (removed from circulation). It is comparable to outstanding shares in the stock market.</0><1>Total Supply = Onchain supply - burned tokens</1>"
 msgstr "<0>The amount of coins that have already been created, minus any coins that have been burned (removed from circulation). It is comparable to outstanding shares in the stock market.</0><1>Total Supply = Onchain supply - burned tokens</1>"
 
@@ -2666,9 +2669,6 @@ msgstr "Failed to like trade."
 msgid "Phishing activities found."
 msgstr "Phishing activities found."
 
-msgid "Light Mode"
-msgstr "Light Mode"
-
 msgid "Multi-device login is required for schedule post. Enter your password to confirm your identity."
 msgstr "Multi-device login is required for schedule post. Enter your password to confirm your identity."
 
@@ -3262,9 +3262,6 @@ msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "# identity"
 msgstr[1] "# identities"
-
-msgid "Follow System"
-msgstr "Follow System"
 
 msgid "Link up to three accounts"
 msgstr "Link up to three accounts"
@@ -4214,6 +4211,9 @@ msgstr "Port {port} · {path}"
 
 msgid "Wrap"
 msgstr "Wrap"
+
+msgid "End of {segment}"
+msgstr "End of {segment}"
 
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth liked your transaction"
@@ -6354,9 +6354,6 @@ msgstr "Top Searches"
 msgid "Article added to your Bookmarks"
 msgstr "Article added to your Bookmarks"
 
-msgid "Dark Mode"
-msgstr "Dark Mode"
-
 msgid "Just now"
 msgstr "Just now"
 
@@ -8000,6 +7997,9 @@ msgstr "Contract source code not verified"
 
 msgid "Game Handicap"
 msgstr "Game Handicap"
+
+msgid "2nd Half"
+msgstr "2nd Half"
 
 msgid "Show Resolved"
 msgstr "Show resolved"

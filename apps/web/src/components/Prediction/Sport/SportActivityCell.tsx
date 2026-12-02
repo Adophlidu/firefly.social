@@ -8,6 +8,7 @@ import { memo } from 'react';
 import { SportBuyButtons } from '#/components/Prediction/Sport/SportBuyButtons.js';
 import { SportScoreBar } from '#/components/Prediction/Sport/SportScoreBar.js';
 import { SportTeamDisplay } from '#/components/Prediction/Sport/SportTeamDisplay.js';
+import { formatSportPeriod } from '#/helpers/prediction/formatSportPeriod.js';
 import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 interface SportActivityCellProps {
@@ -31,7 +32,7 @@ export const SportActivityCell = memo(function SportActivityCell({ event }: Spor
             <SportTeamDisplay homeTeam={homeTeam} awayTeam={awayTeam} />
 
             {live ? (
-                <SportLiveScore scores={scores} period={period} />
+                <SportLiveScore scores={scores} period={formatSportPeriod(period)} />
             ) : ended ? (
                 <SportFinalScore
                     homeTeam={homeTeam}

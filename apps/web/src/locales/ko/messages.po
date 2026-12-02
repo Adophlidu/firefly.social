@@ -1269,6 +1269,9 @@ msgstr "악성 채굴 활동이 발견되지 않았습니다."
 msgid "Reply activity"
 msgstr "답변 활동"
 
+msgid "Penalty shootout"
+msgstr "승부차기"
+
 msgid "<0>The amount of coins that have already been created, minus any coins that have been burned (removed from circulation). It is comparable to outstanding shares in the stock market.</0><1>Total Supply = Onchain supply - burned tokens</1>"
 msgstr "<0>이미 생성된 코인 수에서 소각(유통에서 제거)된 코인 수를 뺀 값입니다. 주식 시장의 유통 주식 수와 유사합니다.</0><1>총 공급량 = 온체인 공급량 - 소각된 토큰</1>"
 
@@ -2655,9 +2658,6 @@ msgstr "거래 좋아요에 실패했습니다."
 msgid "Phishing activities found."
 msgstr "피싱 활동이 발견되었습니다."
 
-msgid "Light Mode"
-msgstr "라이트 모드"
-
 msgid "Multi-device login is required for schedule post. Enter your password to confirm your identity."
 msgstr "예약 게시에는 다중 기기 로그인이 필요합니다. 신원 확인을 위해 비밀번호를 입력하세요."
 
@@ -3248,9 +3248,6 @@ msgstr "예정된 마켓"
 msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "신원 #개"
-
-msgid "Follow System"
-msgstr "시스템 설정 따르기"
 
 msgid "Link up to three accounts"
 msgstr "최대 3개 계정 연결"
@@ -4194,6 +4191,9 @@ msgstr "포트 {port} · {path}"
 
 msgid "Wrap"
 msgstr "줄 바꿈"
+
+msgid "End of {segment}"
+msgstr "{segment} 종료"
 
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth가 회원님의 거래에 좋아요를 눌렀습니다"
@@ -6319,9 +6319,6 @@ msgstr "인기 검색"
 msgid "Article added to your Bookmarks"
 msgstr "아티클이 북마크에 추가되었습니다"
 
-msgid "Dark Mode"
-msgstr "다크 모드"
-
 msgid "Just now"
 msgstr "방금"
 
@@ -7959,6 +7956,9 @@ msgstr "컨트랙트 소스 코드 미검증"
 
 msgid "Game Handicap"
 msgstr "게임 핸디캡"
+
+msgid "2nd Half"
+msgstr "후반전"
 
 msgid "Show Resolved"
 msgstr "해결된 항목 보기"

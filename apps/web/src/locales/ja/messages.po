@@ -1269,6 +1269,9 @@ msgstr "悪意のあるマイニング活動は検出されませんでした。
 msgid "Reply activity"
 msgstr "返信のアクティビティ"
 
+msgid "Penalty shootout"
+msgstr "PK戦"
+
 msgid "<0>The amount of coins that have already been created, minus any coins that have been burned (removed from circulation). It is comparable to outstanding shares in the stock market.</0><1>Total Supply = Onchain supply - burned tokens</1>"
 msgstr "<0>既に作成されたコインの数量から、バーン（流通から除外）されたコインを差し引いた量。株式市場における発行済み株式に相当します。</0><1>総供給量 = オンチェーン供給量 - バーン済みトークン</1>"
 
@@ -2655,9 +2658,6 @@ msgstr "取引へのいいねに失敗しました。"
 msgid "Phishing activities found."
 msgstr "フィッシング行為が検出されました。"
 
-msgid "Light Mode"
-msgstr "ライトモード"
-
 msgid "Multi-device login is required for schedule post. Enter your password to confirm your identity."
 msgstr "予約投稿にはマルチデバイスログインが必要です。本人確認のためパスワードを入力してください。"
 
@@ -3248,9 +3248,6 @@ msgstr "今後のマーケット"
 msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "# 件のアイデンティティ"
-
-msgid "Follow System"
-msgstr "システムに従う"
 
 msgid "Link up to three accounts"
 msgstr "最大 3 つのアカウントをリンク"
@@ -4194,6 +4191,9 @@ msgstr "ポート {port} · {path}"
 
 msgid "Wrap"
 msgstr "折り返す"
+
+msgid "End of {segment}"
+msgstr "{segment} 終了"
 
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth があなたの取引にいいねしました"
@@ -6319,9 +6319,6 @@ msgstr "人気の検索"
 msgid "Article added to your Bookmarks"
 msgstr "記事がブックマークに追加されました"
 
-msgid "Dark Mode"
-msgstr "ダークモード"
-
 msgid "Just now"
 msgstr "たった今"
 
@@ -7959,6 +7956,9 @@ msgstr "コントラクトのソースコードが未検証"
 
 msgid "Game Handicap"
 msgstr "ゲームハンディキャップ"
+
+msgid "2nd Half"
+msgstr "後半"
 
 msgid "Show Resolved"
 msgstr "解決済みを表示"

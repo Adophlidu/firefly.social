@@ -4,6 +4,7 @@ import { AddEmailReminderBanner } from '#/components/AddEmailReminderBanner.js';
 import { ComposeWatcher } from '#/components/Compose/ComposeWatcher.js';
 import { LinkCloud } from '#/components/LinkCloud.js';
 import { AsideSearchBar } from '#/components/Search/SearchBar.js';
+import { SignedOutGetAppCard } from '#/components/SignedOutPromo/SignedOutGetAppCard.js';
 import { SignedOutPromos } from '#/components/SignedOutPromo/SignedOutPromos.js';
 import { TwitterDeveloperAccountBanner } from '#/components/TwitterDeveloperAccountBanner.js';
 import { ContentSegmentsProvider } from '#/contexts/ContentSegmentsContext.js';
@@ -49,6 +50,7 @@ export default async function Layout({ children, modal, sidebar }: Props) {
                         {/* @sidebar: its layout renders the default aside, its (override) group the route-specific ones. */}
                         {sidebar}
                         <LinkCloud />
+                        <SignedOutGetAppCard />
                     </div>
                 </aside>
             </ContentSegmentsProvider>

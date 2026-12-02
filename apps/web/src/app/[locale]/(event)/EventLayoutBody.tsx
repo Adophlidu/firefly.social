@@ -60,9 +60,9 @@ export function EventLayoutBody({ children }: { children: ReactNode }) {
                         </>
                     ) : null}
                     <LinkCloud />
+                    <SignedOutGetAppCard />
                 </div>
             </aside>
-            {promo ? <SignedOutGetAppCard /> : null}
         </>
     );
 }

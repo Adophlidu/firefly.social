@@ -1269,6 +1269,9 @@ msgstr "未發現惡意挖礦活動"
 msgid "Reply activity"
 msgstr "回覆過程"
 
+msgid "Penalty shootout"
+msgstr "PK 大戰"
+
 msgid "<0>The amount of coins that have already been created, minus any coins that have been burned (removed from circulation). It is comparable to outstanding shares in the stock market.</0><1>Total Supply = Onchain supply - burned tokens</1>"
 msgstr "<0>已創建代幣總量扣除已銷毀代幣（退出流通）。類似股市流通股數概念。</0><1>總供應量 = 鏈上供應量 - 已焚毀代幣</1>"
 
@@ -2655,9 +2658,6 @@ msgstr "按讚交易動態失敗。"
 msgid "Phishing activities found."
 msgstr "發現釣魚活動。"
 
-msgid "Light Mode"
-msgstr "淺色模式"
-
 msgid "Multi-device login is required for schedule post. Enter your password to confirm your identity."
 msgstr "預約發佈需啟用多裝置登入。請輸入密碼驗證身份。"
 
@@ -3248,9 +3248,6 @@ msgstr "即將開始的市場"
 msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "# 個身分"
-
-msgid "Follow System"
-msgstr "跟隨系統"
 
 msgid "Link up to three accounts"
 msgstr "連結最多三個帳戶"
@@ -4194,6 +4191,9 @@ msgstr "連接埠 {port} · {path}"
 
 msgid "Wrap"
 msgstr "換行"
+
+msgid "End of {segment}"
+msgstr "{segment} 結束"
 
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth 喜歡您的交易"
@@ -6319,9 +6319,6 @@ msgstr "熱門搜尋"
 msgid "Article added to your Bookmarks"
 msgstr "文章已加入書籤"
 
-msgid "Dark Mode"
-msgstr "暗黑模式"
-
 msgid "Just now"
 msgstr "剛剛"
 
@@ -7959,6 +7956,9 @@ msgstr "合約源代碼未驗證"
 
 msgid "Game Handicap"
 msgstr "單局讓分"
+
+msgid "2nd Half"
+msgstr "下半場"
 
 msgid "Show Resolved"
 msgstr "顯示已結算"

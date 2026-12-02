@@ -54,9 +54,9 @@ export default function General() {
                     />
                     <div role="radiogroup" className="grid grid-cols-3 gap-3 sm:gap-4">
                         {[
-                            { value: 'default', variant: 'system', label: <Trans>Follow System</Trans> },
-                            { value: 'light', variant: 'light', label: <Trans>Light Mode</Trans> },
-                            { value: 'dark', variant: 'dark', label: <Trans>Dark Mode</Trans> },
+                            { value: 'default', variant: 'system', label: <Trans>System</Trans> },
+                            { value: 'light', variant: 'light', label: <Trans>Light</Trans> },
+                            { value: 'dark', variant: 'dark', label: <Trans>Dark</Trans> },
                         ].map((option) => (
                             <ThemeOptionCard
                                 key={option.value}

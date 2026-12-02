@@ -5,24 +5,24 @@ import { memo } from 'react';
 
 import { usePathname } from '#/esm/navigation.js';
 import { buildDownloadAppLink } from '#/helpers/downloadAppLink.js';
+import { resolveSignedOutPromo } from '#/helpers/resolveSignedOutPromo.js';
 import { useIsSignedIn } from '#/hooks/useIsSignedIn.js';
 import { useSignedInSlotState } from '#/hooks/useSignedInSlotState.js';
 
 /**
- * The get-the-app card pinned to the bottom-right corner for signed-out visitors on
- * desktop. `lg` is this app's 1280px breakpoint (there is no `xl`), so phone and tablet
- * stay hidden. The code carries the page the visitor is on, e.g. the profile, so the
- * download deep-links back to it. It stays up until the visitor signs in.
+ * Signed-out get-the-app card, sticky at the bottom of the right aside (desktop `lg` only).
+ * Not fixed, so scrolling the aside always reveals the footer links (#12578 L3). The code
+ * deep-links back to the current page.
  */
 export const SignedOutGetAppCard = memo(function SignedOutGetAppCard() {
     const state = useSignedInSlotState(useIsSignedIn());
     const pathname = usePathname();
 
-    if (state !== 'signed-out') return null;
+    if (state !== 'signed-out' || !resolveSignedOutPromo(pathname)) return null;
 
     return (
         <GetAppQRCodeCard
-            className="fixed bottom-6 right-6 z-10 hidden lg:flex"
+            className="sticky bottom-6 mt-auto hidden shrink-0 self-end lg:flex"
             value={buildDownloadAppLink(pathname)}
         />
     );
