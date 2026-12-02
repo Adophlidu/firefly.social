@@ -36,6 +36,21 @@ html[data-session='1'] [data-signed-out-only] {
     display: none;
 }
 
+/* Clearance for the floating wallet button (FireflyWallet, data-wallet-fab): 48px at 16px from the
+   bottom. Below 1024px it sits over the content column (from there up, over the right aside), so
+   columns marked data-fab-clearance end 5rem lower and their last card can scroll out from under it.
+   Below md (619px), pages with the mobile tab bar hide the button and keep their own spacing. */
+@media not all and (min-width: 619px) {
+    body:has([data-wallet-fab]):not(:has([data-mobile-tab-bar])) [data-fab-clearance] {
+        padding-bottom: calc(var(--mobile-bottom-bar-height, 0px) + 5rem);
+    }
+}
+@media (min-width: 619px) and (not (min-width: 1024px)) {
+    body:has([data-wallet-fab]) [data-fab-clearance] {
+        padding-bottom: calc(var(--mobile-bottom-bar-height, 0px) + 5rem);
+    }
+}
+
 /* Anti-flash: the inline head script sets <html data-aside-hidden> before first paint when the
    viewport is below the aside's 1024px breakpoint but wide enough for the navigation rail (the
    md..1024px band: iPad portrait, narrow windows), where AppShell folds the route's expanded

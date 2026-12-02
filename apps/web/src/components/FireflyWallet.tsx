@@ -573,6 +573,8 @@ export function FireflyWallet() {
                 <button
                     type="button"
                     aria-label={t`Open Firefly Wallet`}
+                    // Content columns leave room for it (globals.css, data-fab-clearance).
+                    data-wallet-fab
                     className={cn(
                         'absolute right-4 z-50 flex size-12 origin-bottom-right items-center justify-center rounded-2xl bg-lightBg text-main shadow-lg duration-150 lg:right-0',
                         // Above a page's fixed bottom action bar, if it has one (useMobileBottomBarInset).
