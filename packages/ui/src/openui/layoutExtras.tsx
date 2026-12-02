@@ -56,7 +56,7 @@ function OpenUiLink({ label, href: rawHref, variant: rawVariant }: { label: stri
 
     useEffect(() => {
         // A whole action row can vanish without a trace: say why in development, once the href has settled.
-        if (process.env.NODE_ENV === 'development' && dropped && !streaming) {
+        if (typeof process !== 'undefined' && process.env.NODE_ENV === 'development' && dropped && !streaming) {
             console.warn('[OpenUI] Link dropped: not a recognised firefly.social page', rawHref);
         }
     }, [dropped, streaming, rawHref]);
