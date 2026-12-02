@@ -9332,6 +9332,9 @@ msgstr "<0>{0}</0> recasted"
 msgid "Close"
 msgstr "Close"
 
+msgid "Link"
+msgstr "Link"
+
 msgid "Chats you bookmark will appear here."
 msgstr "Chats you bookmark will appear here."
 

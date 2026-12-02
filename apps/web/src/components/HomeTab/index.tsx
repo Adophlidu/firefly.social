@@ -265,7 +265,9 @@ export function HomeTabs({
                                             // 32px to the eye, the row's full 44px to a thumb (#11829 M4); the
                                             // scroller is stretched to the row so it does not clip the target
                                             "max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']",
-                                            isActive ? SELECTED_CHIP_CLASSES : 'bg-thirdMain text-second hover:text-highlight',
+                                            isActive
+                                                ? SELECTED_CHIP_CLASSES
+                                                : 'bg-thirdMain text-second hover:text-highlight',
                                         )}
                                         onClick={(event) => {
                                             if (isActive) {

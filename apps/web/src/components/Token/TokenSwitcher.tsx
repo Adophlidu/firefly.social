@@ -75,7 +75,9 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
                             key={tab.platformType}
                             className={cn(
                                 'flex h-6 cursor-pointer list-none justify-center rounded-md px-1.5 text-xs leading-6 outline-none focus-visible:ring-2 focus-visible:ring-highlight lg:flex-initial lg:justify-start',
-                                platform === tab.platformType ? SELECTED_CHIP_CLASSES : 'bg-thirdMain text-second hover:text-highlight',
+                                platform === tab.platformType
+                                    ? SELECTED_CHIP_CLASSES
+                                    : 'bg-thirdMain text-second hover:text-highlight',
                             )}
                             onClick={() => setPlatform(tab.platformType)}
                             aria-pressed={platform === tab.platformType}
@@ -124,7 +126,9 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
                                         <ChevronUpIcon
                                             width={16}
                                             height={16}
-                                            className={isUp ? 'shrink-0 text-success' : 'shrink-0 rotate-180 text-danger'}
+                                            className={
+                                                isUp ? 'shrink-0 text-success' : 'shrink-0 rotate-180 text-danger'
+                                            }
                                         />
                                         <span className={isUp ? 'text-success' : 'text-danger'}>
                                             {market_data.price_change_percentage_24h.toFixed(2)}%

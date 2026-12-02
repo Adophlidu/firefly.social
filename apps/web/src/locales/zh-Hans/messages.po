@@ -9288,6 +9288,9 @@ msgstr "<0>{0}</0> 转发了"
 msgid "Close"
 msgstr "关闭"
 
+msgid "Link"
+msgstr ""
+
 msgid "Chats you bookmark will appear here."
 msgstr "你收藏的对话会显示在这里。"
 
