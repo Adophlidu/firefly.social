@@ -3686,6 +3686,9 @@ msgstr "自成交保護。"
 msgid "Upload to change"
 msgstr "上傳以變更"
 
+msgid "No assets yet"
+msgstr "暫無資產"
+
 msgid "Sign in within Firefly App"
 msgstr "在 Firefly App 內登入"
 
@@ -9539,6 +9542,3 @@ msgstr "讚"
 
 msgid "Please confirm the login with Farcaster."
 msgstr "請透過 Farcaster 確認登入。"
-
-msgid "No assets yet"
-msgstr "暫無資產"

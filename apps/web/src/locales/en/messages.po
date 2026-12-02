@@ -3702,6 +3702,9 @@ msgstr "Self-trade prevention."
 msgid "Upload to change"
 msgstr "Upload to change"
 
+msgid "No assets yet"
+msgstr "No assets yet"
+
 msgid "Sign in within Firefly App"
 msgstr "Sign in within Firefly App"
 
@@ -9586,6 +9589,3 @@ msgstr "Likes"
 
 msgid "Please confirm the login with Farcaster."
 msgstr "Please confirm the login with Farcaster."
-
-msgid "No assets yet"
-msgstr "No assets yet"

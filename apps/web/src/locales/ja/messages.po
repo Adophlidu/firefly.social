@@ -3686,6 +3686,9 @@ msgstr "自己取引防止。"
 msgid "Upload to change"
 msgstr "アップロードして変更"
 
+msgid "No assets yet"
+msgstr "資産はまだありません"
+
 msgid "Sign in within Firefly App"
 msgstr "Firefly アプリ内でログイン"
 
@@ -9539,6 +9542,3 @@ msgstr "いいね"
 
 msgid "Please confirm the login with Farcaster."
 msgstr "Farcaster でログインを確認してください。"
-
-msgid "No assets yet"
-msgstr "資産はまだありません"
