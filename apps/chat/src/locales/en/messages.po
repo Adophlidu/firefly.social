@@ -64,6 +64,9 @@ msgstr "Get the app"
 msgid "The hottest Polymarket events right now and their odds."
 msgstr "The hottest Polymarket events right now and their odds."
 
+msgid "Move {choice} up"
+msgstr "Move {choice} up"
+
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -262,6 +265,9 @@ msgstr "Allowance spender"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "User Name must start with a letter/number, only _ allowed in between"
+
+msgid "Remove {choice} from ranking"
+msgstr "Remove {choice} from ranking"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -1700,6 +1706,9 @@ msgstr "BTC Hashrate"
 
 msgid "How is USDC distributed across chains?"
 msgstr "How is USDC distributed across chains?"
+
+msgid "Move {choice} down"
+msgstr "Move {choice} down"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"

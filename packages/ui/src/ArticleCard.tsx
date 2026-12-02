@@ -2,7 +2,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import type { ComponentType, MouseEvent, ReactNode } from 'react';
 
 import { ARTICLE_COVER_FRAME_CLASSNAME } from '#/ArticleExcerptPreview.js';
-import { ClickableArea } from '#/ClickableArea.js';
+import { ClickableButton } from '#/ClickableButton.js';
 
 export interface ArticleCardLinkProps {
     href: string;
@@ -27,7 +27,7 @@ export interface ArticleCardProps {
     /** Trailing actions, revealed at >=619px. */
     actions?: ReactNode;
     className?: string;
-    /** ClickableArea variant — the whole card is the button. Takes precedence over `href`. */
+    /** Overlay-button variant — a button covering the card, named by `ariaLabel`. Takes precedence over `href`. */
     onClick?: () => void;
     /** Overlay-link variant — an absolutely positioned anchor covering the card. */
     href?: string;
@@ -72,10 +72,20 @@ export function ArticleCard({
     );
 
     if (onClick) {
+        // A sibling button rather than a clickable wrapper: the card holds author links and action
+        // buttons, which cannot nest inside a <button>, and a clickable <article> is mouse-only.
+        // The card still swallows clicks, as before, so a click on an inner link (the author) does not
+        // also fire a clickable ancestor such as a notification row.
         return (
-            <ClickableArea as="article" onClick={onClick} className={cn(CARD_CLASSNAME, className)}>
+            <article className={cn(CARD_CLASSNAME, className)} onClick={(event) => event.stopPropagation()}>
                 {body}
-            </ClickableArea>
+                <ClickableButton
+                    type="button"
+                    className="absolute inset-0 z-0 rounded-2xl"
+                    aria-label={ariaLabel}
+                    onClick={() => onClick()}
+                />
+            </article>
         );
     }
 

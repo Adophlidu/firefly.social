@@ -58,6 +58,9 @@ msgstr "みんなが何に賭けているか見てみましょう"
 msgid "Volume"
 msgstr "取引量"
 
+msgid "Move {choice} up"
+msgstr "{choice} を上に移動"
+
 #. js-lingui:icu=%7Bshares%2C+plural%2C+one+%7BRepost+or+Quote%7D+other+%7BReposts+or+Quotes%7D%7D&pluralize_on=shares
 msgid "Repost or Quote"
 msgid_plural "Reposts or Quotes"
@@ -961,6 +964,9 @@ msgstr "マーケット"
 
 msgid "Published successfully on {sortedSourceNames}"
 msgstr "{sortedSourceNames} への投稿が完了しました"
+
+msgid "Remove {choice} from ranking"
+msgstr "{choice} をランキングから削除"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -2834,6 +2840,9 @@ msgstr "コンテンツ設定"
 
 msgid "Save failed post?"
 msgstr "失敗した投稿を保存しますか？"
+
+msgid "Move {choice} down"
+msgstr "{choice} を下に移動"
 
 #. js-lingui:icu=%7Bminutes%2C+plural%2C+one+%7B%23+minute+left%7D+other+%7B%23+minutes+left%7D%7D&pluralize_on=minutes
 msgid "# minute left"

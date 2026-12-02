@@ -18,7 +18,7 @@ export const articleCategory: CatalogCategory = {
             slug: 'article-card',
             title: 'Article Card',
             description:
-                'Live @dimensiondev/ui/ArticleCard — the timeline card shell. Slots for cover, title, inline excerpt, author, and actions; the excerpt only shows when there is no cover. Actions reveal at ≥619px. Pass href + LinkComponent for the overlay-link variant, or onClick for the whole-card ClickableArea variant.',
+                'Live @dimensiondev/ui/ArticleCard — the timeline card shell. Slots for cover, title, inline excerpt, author, and actions; the excerpt only shows when there is no cover. Actions reveal at ≥619px. Pass href + LinkComponent for the overlay-link variant, or onClick for the overlay-button variant (a keyboard-reachable button covering the card, named by ariaLabel).',
             examples: [
                 {
                     label: 'with cover',

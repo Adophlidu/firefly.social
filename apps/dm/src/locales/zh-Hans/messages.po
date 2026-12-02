@@ -57,6 +57,9 @@ msgstr "AHR999 指标"
 msgid "Get the app"
 msgstr "下载 App"
 
+msgid "Move {choice} up"
+msgstr "将 {choice} 上移"
+
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -214,6 +217,9 @@ msgstr "授权对象"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "用户名必须以字母或数字开头，中间只能包含下划线 (_)"
+
+msgid "Remove {choice} from ranking"
+msgstr "从排名中移除 {choice}"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -1386,6 +1392,9 @@ msgstr "ETH 质押"
 
 msgid "BTC Hashrate"
 msgstr "BTC 算力"
+
+msgid "Move {choice} down"
+msgstr "将 {choice} 下移"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"

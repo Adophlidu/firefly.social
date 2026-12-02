@@ -65,6 +65,9 @@ msgstr "Descargar la app"
 msgid "The hottest Polymarket events right now and their odds."
 msgstr "Los eventos más populares de Polymarket ahora mismo y sus probabilidades."
 
+msgid "Move {choice} up"
+msgstr "Subir {choice}"
+
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -263,6 +266,9 @@ msgstr "Gastador de la autorización"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "Nombre de Usuario debe comenzar con una letra/número, solo se permite _ entre caracteres"
+
+msgid "Remove {choice} from ranking"
+msgstr "Quitar {choice} de la clasificación"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -1702,6 +1708,9 @@ msgstr "Tasa de hash de BTC"
 
 msgid "How is USDC distributed across chains?"
 msgstr "¿Cómo está distribuido USDC entre las cadenas?"
+
+msgid "Move {choice} down"
+msgstr "Bajar {choice}"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"

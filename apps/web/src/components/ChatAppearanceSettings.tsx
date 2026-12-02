@@ -74,7 +74,7 @@ const CodeFontField = memo(function CodeFontField({ value }: { value: string }) 
             autoCapitalize="off"
             autoCorrect="off"
             value={draft}
-            className="h-8 w-48 rounded-lg border border-main/40 bg-transparent px-3 text-base text-main outline-none placeholder:text-third md:text-medium"
+            className="h-8 w-48 rounded-lg border border-main/40 bg-transparent px-3 text-base text-main outline-none placeholder:text-third focus-visible:ring-2 focus-visible:ring-highlight md:text-medium"
             onChange={(event) => {
                 const next = event.target.value;
                 setDraft(next);

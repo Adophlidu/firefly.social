@@ -63,6 +63,9 @@ msgstr "앱 받기"
 msgid "The hottest Polymarket events right now and their odds."
 msgstr "지금 Polymarket에서 가장 인기 있는 이벤트와 배당률."
 
+msgid "Move {choice} up"
+msgstr "{choice} 위로 이동"
+
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -259,6 +262,9 @@ msgstr "허용량 지출자"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "사용자 이름은 문자 또는 숫자로 시작해야 하며 중간에는 밑줄(_)만 사용할 수 있습니다"
+
+msgid "Remove {choice} from ranking"
+msgstr "순위에서 {choice} 제거"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -1688,6 +1694,9 @@ msgstr "BTC 해시레이트"
 
 msgid "How is USDC distributed across chains?"
 msgstr "USDC는 체인별로 어떻게 분포되어 있나요?"
+
+msgid "Move {choice} down"
+msgstr "{choice} 아래로 이동"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"

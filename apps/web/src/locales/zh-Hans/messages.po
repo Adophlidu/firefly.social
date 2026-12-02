@@ -58,6 +58,9 @@ msgstr "看看大家都在押注什么"
 msgid "Volume"
 msgstr "交易量"
 
+msgid "Move {choice} up"
+msgstr "将 {choice} 上移"
+
 #. js-lingui:icu=%7Bshares%2C+plural%2C+one+%7BRepost+or+Quote%7D+other+%7BReposts+or+Quotes%7D%7D&pluralize_on=shares
 msgid "Repost or Quote"
 msgid_plural "Reposts or Quotes"
@@ -961,6 +964,9 @@ msgstr "市场"
 
 msgid "Published successfully on {sortedSourceNames}"
 msgstr "已成功发布至 {sortedSourceNames}"
+
+msgid "Remove {choice} from ranking"
+msgstr "从排名中移除 {choice}"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -2834,6 +2840,9 @@ msgstr "内容偏好"
 
 msgid "Save failed post?"
 msgstr "保存发送失败的帖子？"
+
+msgid "Move {choice} down"
+msgstr "将 {choice} 下移"
 
 #. js-lingui:icu=%7Bminutes%2C+plural%2C+one+%7B%23+minute+left%7D+other+%7B%23+minutes+left%7D%7D&pluralize_on=minutes
 msgid "# minute left"

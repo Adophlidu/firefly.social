@@ -58,6 +58,9 @@ msgstr "사람들이 무엇에 베팅하는지 살펴보세요"
 msgid "Volume"
 msgstr "거래량"
 
+msgid "Move {choice} up"
+msgstr "{choice} 위로 이동"
+
 #. js-lingui:icu=%7Bshares%2C+plural%2C+one+%7BRepost+or+Quote%7D+other+%7BReposts+or+Quotes%7D%7D&pluralize_on=shares
 msgid "Repost or Quote"
 msgid_plural "Reposts or Quotes"
@@ -961,6 +964,9 @@ msgstr "마켓"
 
 msgid "Published successfully on {sortedSourceNames}"
 msgstr "{sortedSourceNames}에 성공적으로 게시되었습니다"
+
+msgid "Remove {choice} from ranking"
+msgstr "순위에서 {choice} 제거"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -2834,6 +2840,9 @@ msgstr "콘텐츠 환경설정"
 
 msgid "Save failed post?"
 msgstr "실패한 게시물을 저장하시겠습니까?"
+
+msgid "Move {choice} down"
+msgstr "{choice} 아래로 이동"
 
 #. js-lingui:icu=%7Bminutes%2C+plural%2C+one+%7B%23+minute+left%7D+other+%7B%23+minutes+left%7D%7D&pluralize_on=minutes
 msgid "# minute left"

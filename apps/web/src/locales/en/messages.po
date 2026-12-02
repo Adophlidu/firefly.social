@@ -59,6 +59,9 @@ msgstr "See what the crowd is betting on"
 msgid "Volume"
 msgstr "Volume"
 
+msgid "Move {choice} up"
+msgstr "Move {choice} up"
+
 #. js-lingui:icu=%7Bshares%2C+plural%2C+one+%7BRepost+or+Quote%7D+other+%7BReposts+or+Quotes%7D%7D&pluralize_on=shares
 msgid "Repost or Quote"
 msgid_plural "Reposts or Quotes"
@@ -966,6 +969,9 @@ msgstr "MARKET"
 
 msgid "Published successfully on {sortedSourceNames}"
 msgstr "Published successfully on {sortedSourceNames}"
+
+msgid "Remove {choice} from ranking"
+msgstr "Remove {choice} from ranking"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -2845,6 +2851,9 @@ msgstr "Content preference"
 
 msgid "Save failed post?"
 msgstr "Save failed post?"
+
+msgid "Move {choice} down"
+msgstr "Move {choice} down"
 
 #. js-lingui:icu=%7Bminutes%2C+plural%2C+one+%7B%23+minute+left%7D+other+%7B%23+minutes+left%7D%7D&pluralize_on=minutes
 msgid "# minute left"
