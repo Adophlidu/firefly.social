@@ -146,7 +146,7 @@ export function ComposeActions({ className }: ComposeActionsProps) {
     ) : null;
 
     return (
-        <div className={cn('px-4 pb-4', className)}>
+        <div className={cn('px-6 pb-4', className)}>
             {/* The row clips while it folds, so the popover sits beside it inside the positioned wrapper. */}
             <div ref={rowRef} className="relative">
                 {showPills ? (
