@@ -3,13 +3,13 @@
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
+import { useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useState } from 'react';
 import urlcat from 'urlcat';
 
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { useComeBack } from '#/hooks/useComeback.js';
-import { useLingui } from '@lingui/react/macro';
 
 const IFRAME_URL = urlcat(SITE_URL, '/prophet-iframe');
 

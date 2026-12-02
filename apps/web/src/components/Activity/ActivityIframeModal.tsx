@@ -4,12 +4,12 @@ import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
+import { useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useState } from 'react';
 
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { useComeBack } from '#/hooks/useComeback.js';
-import { useLingui } from '@lingui/react/macro';
 
 interface ActivityIframeModalProps {
     /** Site-relative url of the activity page to embed. */
