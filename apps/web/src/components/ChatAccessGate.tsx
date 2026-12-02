@@ -1,8 +1,11 @@
 'use client';
 
 import { FireflyAiIcon } from '@dimensiondev/icons/FireflyAiIcon';
+import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 
@@ -14,6 +17,7 @@ import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { usePathname } from '#/esm/navigation.js';
 import { useChatAccess } from '#/hooks/useChatAccess.js';
 import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
+import { useNavigatorState } from '#/store/useNavigatorStore.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 /**
@@ -62,6 +66,23 @@ const QuotaErrorState = memo(function QuotaErrorState({
     );
 });
 
+/**
+ * Phones only: `/chat` has no header or tab bar of its own, so a gated page had no way back but the
+ * browser's. This opens the navigation drawer, like the settings header's menu button.
+ */
+function GateMenuButton() {
+    const { updateSidebarOpen } = useNavigatorState();
+    return (
+        <IconButton
+            icon={MenuIcon}
+            label={t`Menu`}
+            size="lg"
+            className="absolute left-4 top-3 z-10 text-main md:hidden"
+            onClick={() => updateSidebarOpen(true)}
+        />
+    );
+}
+
 /** Centers a gate dialog over the blurred chat placeholder. */
 function GateOverlay({ children }: { children: ReactNode }) {
     return (
@@ -70,6 +91,7 @@ function GateOverlay({ children }: { children: ReactNode }) {
             <div className="absolute inset-0 flex items-center justify-center overflow-y-auto bg-primaryBottom/30 px-4 py-6">
                 {children}
             </div>
+            <GateMenuButton />
         </div>
     );
 }
@@ -115,8 +137,9 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
 
     if (!isLogin) {
         return (
-            <div className="h-dvh min-h-0 w-full overflow-hidden bg-primaryBottom">
+            <div className="relative h-dvh min-h-0 w-full overflow-hidden bg-primaryBottom">
                 <SignedOutState />
+                <GateMenuButton />
             </div>
         );
     }
