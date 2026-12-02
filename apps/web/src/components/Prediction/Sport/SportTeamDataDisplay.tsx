@@ -8,6 +8,7 @@ import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
 import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
 import { cn } from '@dimensiondev/utils/cn';
 import { getDayjsLocaleName } from '@dimensiondev/utils/dayjsLocale';
+import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
@@ -35,6 +36,12 @@ interface SportTeamDataDisplayProps {
     event: BetsEventDataForUI;
 }
 
+function isValidHexColor(color: string | undefined): boolean {
+    if (!color) return false;
+    const hex = color.trim();
+    return /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(hex);
+}
+
 function TeamColumn({
     team,
     fallbackLabel,
@@ -49,6 +56,8 @@ function TeamColumn({
     const resolveTeamName = useLocalizedSportsTeamName();
     const label = (team.name ? resolveTeamName(team.name) : '') || team.abbreviation || fallbackLabel;
     const hasPenaltyDots = !!penaltyOutcomes && penaltyOutcomes.length > 0;
+    const validColor = isValidHexColor(team.color) ? team.color : '#666666';
+    const textColor = getReadableTextColor(validColor);
 
     return (
         <div
@@ -60,7 +69,7 @@ function TeamColumn({
                 <div
                     className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg"
                     style={{
-                        backgroundColor: team.logo ? undefined : team.color,
+                        backgroundColor: team.logo ? undefined : validColor,
                     }}
                 >
                     {team.logo ? (
@@ -73,7 +82,9 @@ function TeamColumn({
                             fallback="square"
                         />
                     ) : (
-                        <span className="text-xl font-bold text-white">{label[0] || '?'}</span>
+                        <span className="text-xl font-bold" style={{ color: textColor }} aria-hidden="true">
+                            {label[0] || '?'}
+                        </span>
                     )}
                 </div>
                 <p

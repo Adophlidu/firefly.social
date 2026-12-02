@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from '@dimensiondev/utils/cn';
+import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { memo } from 'react';
 
 import { Image } from '#/esm/Image.js';
@@ -12,14 +13,24 @@ interface SportTeamDisplayProps {
     className?: string;
 }
 
+function isValidHexColor(color: string | undefined): boolean {
+    if (!color) return false;
+    const hex = color.trim();
+    return /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(hex);
+}
+
 function TeamLogo({ team, size = 32 }: { team: SportTeam; size?: number }) {
+    const validColor = isValidHexColor(team.color) ? team.color : '#f0f0f0';
+    const bgColor = team.color ? `${validColor}15` : '#f0f0f0';
+    const textColor = getReadableTextColor(validColor);
+
     return (
         <div
             className="flex shrink-0 items-center justify-center rounded-full"
             style={{
                 width: size,
                 height: size,
-                backgroundColor: team.color ? `${team.color}15` : '#f0f0f0',
+                backgroundColor: bgColor,
             }}
         >
             {team.logo ? (
@@ -31,9 +42,14 @@ function TeamLogo({ team, size = 32 }: { team: SportTeam; size?: number }) {
                     height={size * 0.6}
                 />
             ) : (
-                <span className="text-xs font-bold" style={{ color: team.color || '#666' }}>
-                    {(team.name || team.abbreviation || '?')[0]}
-                </span>
+                <div
+                    className="flex size-full items-center justify-center rounded-full"
+                    style={{ backgroundColor: validColor }}
+                >
+                    <span className="text-xs font-bold" style={{ color: textColor }} aria-hidden="true">
+                        {(team.name || team.abbreviation || '?')[0]}
+                    </span>
+                </div>
             )}
         </div>
     );

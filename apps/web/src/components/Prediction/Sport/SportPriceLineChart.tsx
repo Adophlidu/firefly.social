@@ -20,6 +20,7 @@ import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSport
 import { formatPolymarketTimeRange } from '#/providers/prediction/getBetsMarketPriceHistory.js';
 import { getPriceHistory } from '#/providers/prediction/polymarket/getPriceHistory.js';
 import type { BetsMarketDataForUI, BetsMarketOutcome, SportTeam } from '#/types/prediction.js';
+import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 
 export interface SportChartConfig {
     moneylineMarkets?: BetsMarketDataForUI[];
@@ -67,8 +68,8 @@ const yAxisOffset = 47;
 const oddsLabelGap = 100;
 const oddsLabelOffset = 14;
 const gridTrailing = 4;
-const labelHeight = 43;
-const labelMinGap = 11;
+const labelHeight = 48;
+const labelMinGap = 8;
 // Candidate "nice" Y-axis tick spacings (from Polymarket). niceYAxisDomain picks
 // the step closest to 5 ticks and zooms the axis to the data range.
 const Y_AXIS_STEP_SIZES = [0.01, 0.02, 0.03, 0.04, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5];
@@ -151,6 +152,12 @@ const topMargin = 0;
 const bottomMargin = 0;
 const minDistance = labelHeight + labelMinGap;
 
+function isValidHexColor(color: string | undefined): boolean {
+    if (!color) return false;
+    const hex = color.trim();
+    return /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(hex);
+}
+
 function resolveLabelPositions(
     yOf: (value: number) => number,
     homeValue: number,
@@ -226,6 +233,11 @@ function resolveLabelPositions(
         if (cur.adjustedY < minTop) cur.adjustedY = minTop;
     }
 
+    // Final clamp: ensure all labels stay within [0, plotHeight - labelHeight]
+    for (const item of sorted) {
+        item.adjustedY = Math.max(topMargin, Math.min(item.adjustedY, plotHeight - labelHeight - bottomMargin));
+    }
+
     const result: Record<string, number> = {};
     for (const item of sorted) {
         result[`${item.data.key}Top`] = plotTop + item.adjustedY;
@@ -297,10 +309,11 @@ function SideOddsLabel({
     top: number;
     left: number;
 }) {
-    const textStyle: CSSProperties = {
-        color,
-        WebkitTextStroke: '3px var(--chart-bg, var(--color-bg, #fff))',
-        paintOrder: 'stroke fill',
+    const validColor = isValidHexColor(color) ? color : '#8B5CF6';
+    const textColor = getReadableTextColor(validColor);
+    const pillStyle: CSSProperties = {
+        backgroundColor: validColor,
+        color: textColor,
     };
 
     return (
@@ -319,16 +332,9 @@ function SideOddsLabel({
             }}
             exit={{ opacity: 0, transition: { duration: 0.1 } }}
         >
-            <div className="flex flex-col items-start gap-[3.3px]">
-                <span
-                    className="line-clamp-2 max-w-[7.5rem] break-words text-small font-medium leading-[14px]"
-                    style={textStyle}
-                >
-                    {name}
-                </span>
-                <span className="whitespace-nowrap text-[26px] font-semibold leading-none" style={textStyle}>
-                    {pct}
-                </span>
+            <div className="flex flex-col rounded-lg px-2 py-0.5" style={pillStyle}>
+                <span className="max-w-[6.5rem] truncate text-xs font-medium leading-4">{name}</span>
+                <span className="whitespace-nowrap text-lg font-semibold leading-7">{pct}</span>
             </div>
         </motion.div>
     );
@@ -415,8 +421,8 @@ export const SportPriceLineChart = memo(function SportPriceLineChart({
     const [width, setWidth] = useState(0);
     const [tooltip, setTooltip] = useState<TooltipState | null>(null);
 
-    const homeColor = homeTeam.color || '#BB761B';
-    const awayColor = awayTeam.color || '#87BFFF';
+    const homeColor = isValidHexColor(homeTeam.color) ? homeTeam.color : '#BB761B';
+    const awayColor = isValidHexColor(awayTeam.color) ? awayTeam.color : '#87BFFF';
     const drawColor = '#8B5CF6';
 
     // Use the underlying home leg for the time window when passed a merged

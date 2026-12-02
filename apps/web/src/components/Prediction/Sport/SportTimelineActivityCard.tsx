@@ -8,6 +8,7 @@ import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { cn } from '@dimensiondev/utils/cn';
+import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { t } from '@lingui/core/macro';
@@ -299,11 +300,20 @@ function formatStartTime(activity: SportTimelineActivityCardData) {
     return dayjs(timestamp).format('MMM D h:mm A');
 }
 
+function isValidHexColor(color: string | undefined): boolean {
+    if (!color) return false;
+    const hex = color.trim();
+    return /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(hex);
+}
+
 function TeamLogo({ team }: { team: TeamViewModel }) {
+    const validColor = isValidHexColor(team.color) ? team.color : '#666666';
+    const textColor = getReadableTextColor(validColor);
+
     return (
         <div
             className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg"
-            style={{ backgroundColor: team.logo ? undefined : `${team.color}18` }}
+            style={{ backgroundColor: team.logo ? undefined : validColor }}
         >
             {team.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -313,7 +323,7 @@ function TeamLogo({ team }: { team: TeamViewModel }) {
                     className="size-full rounded-lg object-contain"
                 />
             ) : (
-                <span className="text-sm font-bold leading-5" style={{ color: team.color }}>
+                <span className="text-sm font-bold leading-5" style={{ color: textColor }} aria-hidden="true">
                     {(team.name || team.abbreviation || '?').slice(0, 3)}
                 </span>
             )}
@@ -516,6 +526,9 @@ function SportTimelineOutcomeButton({ slug, outcome }: { slug?: string; outcome:
         await openPredictionPage(slug, { outcome: outcome.outcomeIndex });
     }, [slug, outcome.outcomeIndex]);
 
+    const validColor = isValidHexColor(outcome.color) ? outcome.color : '#8B5CF6';
+    const textColor = getReadableTextColor(validColor);
+
     return (
         <ClickableButton
             className="flex h-9 w-full items-center justify-center gap-1 overflow-hidden rounded-lg px-2 text-xs leading-6 disabled:opacity-60 md:text-sm"
@@ -525,7 +538,7 @@ function SportTimelineOutcomeButton({ slug, outcome }: { slug?: string; outcome:
                           backgroundColor: isDarkMode ? 'rgb(38 42 52)' : 'rgb(230 230 237)',
                           color: 'var(--color-light-main, #181818)',
                       }
-                    : { backgroundColor: outcome.color, color: '#fff' }
+                    : { backgroundColor: validColor, color: textColor }
             }
             data-prevent-progress
             disabled={!canOpen}
