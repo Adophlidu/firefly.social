@@ -2000,3 +2000,6 @@ msgid "# wallet"
 msgid_plural "# wallets"
 msgstr[0] "# wallet"
 msgstr[1] "# wallets"
+
+msgid "Current"
+msgstr "Actual"

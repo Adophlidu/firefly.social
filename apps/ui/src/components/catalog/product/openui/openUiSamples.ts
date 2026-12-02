@@ -232,6 +232,92 @@ k = KnowledgeCard("Ethereum", "Programmable proof-of-stake blockchain", {url: "$
     {label: "Native token", value: "ETH"}
 ], "https://ethereum.org")`;
 
+const LIST = `root = Box([h, l])
+h = Text("Why the score is low", "semibold")
+l = List([a, b, c, d])
+a = ListItem("Liquidity is locked for 12 months", "success")
+b = ListItem("The owner can still mint new tokens", "danger")
+c = ListItem("Top 10 wallets hold 68% of supply", "warning")
+d = ListItem("Trading opened 3 days ago")`;
+
+const PROS_CONS = `root = Box([r, n])
+r = Row([pros, cons])
+pros = Col([pt, pl])
+pt = Text("For", "semibold")
+pl = List([p1, p2, p3])
+p1 = ListItem("Fees under $0.01", "success")
+p2 = ListItem("Native USDC", "success")
+p3 = ListItem("Coinbase on-ramp", "success")
+cons = Col([ct, cl])
+ct = Text("Against", "semibold")
+cl = List([c1, c2, c3])
+c1 = ListItem("Single sequencer", "danger")
+c2 = ListItem("7-day withdrawal to L1", "warning")
+c3 = ListItem("Fraud proofs not live", "danger")
+n = Callout("Withdrawals through the official bridge take 7 days; a third-party bridge is faster but adds its own risk.", null, "warning")`;
+
+const CALLOUTS = `root = Box([a, b, c, d])
+a = Callout("This contract is not verified on Etherscan. Read the code before approving it.", "Unverified contract", "warning")
+b = Callout("Expected slippage is 4.8% at this size. Split the order or raise the limit.", "High slippage", "danger")
+c = Callout("The market resolves on Dec 5, 2026 at 00:00 UTC.", null, "success")
+d = Callout("Prices are from 2 hours ago; the API was rate-limited.")`;
+
+const TABLE = `root = Box([h, t, s])
+h = Text("Layer 2s, last 24h", "semibold")
+t = Table(["Chain", "TVL", "Fees", "24h"], [
+    {cells: [{value: "Arbitrum"}, {value: "$3.1B"}, {value: "$41K"}, {value: "+1.2%", color: "success"}]},
+    {cells: [{value: "Base"}, {value: "$4.2B"}, {value: "$96K"}, {value: "+3.8%", color: "success"}]},
+    {cells: [{value: "Optimism"}, {value: "$0.9B"}, {value: "$12K"}, {value: "-2.4%", color: "danger"}]},
+    {cells: [{value: "zkSync"}, {value: "$0.4B"}]}
+])
+s = Caption("Sample data. The zkSync row has two cells for four columns, so it is dropped.", "start", "xs")`;
+
+const STACK = `root = Box([a, b])
+a = Stack([{label: "Community", value: 45, color: "success"}, {label: "Investors", value: 25}, {label: "Team", value: 20}, {label: "Treasury", value: 10}])
+b = Stack([{label: "Yes", value: 0.62, color: "success"}, {label: "No", value: 0.38, color: "danger"}])`;
+
+const RANGE = `root = Box([s, r])
+s = Range(1762.4, 1841.9, 1807.2, "ETH 24h range", "USD")
+r = Row([a, b])
+a = Range(1520, 1980, 1807.2, "Liquidation vs mark", "USD")
+b = Range(0, 100, 37, "Funding percentile", "%")`;
+
+const KEY_VALUE_COPY = `root = Box([t, kv])
+t = Text("PEPE on Ethereum", "semibold")
+kv = KeyValue([a, b, c, d])
+a = KeyValueItem("Contract", "0x6982508145454Ce325dDbE47a25d4ec3d2311933", null, true)
+b = KeyValueItem("Deploy tx", "0x9b3a7c1e2f8d4a6b5c0e1f2a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e", null, true)
+c = KeyValueItem("Audit", "Audited by CertiK in May 2023, no critical findings", "success")
+d = KeyValueItem("Ownership status after the April 2023 renounce transaction", "Renounced")`;
+
+const BADGE_CLIPPED = `root = Box([r])
+r = Row([a, b, c])
+a = Badge("Bullish", "success")
+b = Badge("Unverified contract with mint authority", "warning")
+c = Badge("Settled")`;
+
+const GAUGE_ROW_THREE = `root = Box([r])
+r = Row([a, b, c])
+a = Gauge(18, "Fear & Greed", [{to: 25, label: "Extreme fear", color: "danger"}, {to: 50, label: "Fear", color: "warning"}, {to: 100, label: "Greed", color: "success"}])
+b = Gauge(64, "Utilisation")
+c = Gauge(100, "Health score", [{to: 50, label: "Weak", color: "danger"}, {to: 100, label: "Strong", color: "success"}])`;
+
+const BLOCKS_IN_CARD = `root = Box([c])
+c = Card([t, cap, n, d, l, d2, tb])
+t = Title("NEWT", "md")
+cap = Caption("Launched 3 days ago on Base")
+n = Callout("Data is from a single DEX pool; the price can move sharply on small trades.", null, "warning")
+d = Divider()
+l = List([a, b, e])
+a = ListItem("Liquidity locked until Dec 2027", "success")
+b = ListItem("Owner can pause transfers", "danger")
+e = ListItem("Holders: 1,204")
+d2 = Divider()
+tb = Table(["Pool", "Liquidity", "24h"], [
+    {cells: [{value: "NEWT/WETH"}, {value: "$412K"}, {value: "+18%", color: "success"}]},
+    {cells: [{value: "NEWT/USDC"}, {value: "$96K"}, {value: "-4%", color: "danger"}]}
+])`;
+
 /** Bare programs, for the Usage blocks. */
 
 export const OPENUI_PROGRAMS = {
@@ -263,6 +349,16 @@ export const OPENUI_PROGRAMS = {
     recipeToken: RECIPE_TOKEN,
     knowledge: KNOWLEDGE,
     knowledgeToken: KNOWLEDGE_TOKEN,
+    list: LIST,
+    prosCons: PROS_CONS,
+    callouts: CALLOUTS,
+    table: TABLE,
+    stack: STACK,
+    range: RANGE,
+    keyValueCopy: KEY_VALUE_COPY,
+    badgeClipped: BADGE_CLIPPED,
+    gaugeRowThree: GAUGE_ROW_THREE,
+    blocksInCard: BLOCKS_IN_CARD,
 } as const;
 
 /** Whole replies, as the agent streams them. */
@@ -341,6 +437,20 @@ ${fence(KNOWLEDGE)}
 
 它旗下的马力欧、宝可梦和塞尔达系列都是全球最知名的游戏系列。`,
     knowledgeToken: fence(KNOWLEDGE_TOKEN),
+    list: fence(LIST),
+    prosCons: `Base is cheap and easy to reach, but it still leans on one operator.
+
+${fence(PROS_CONS)}`,
+    callouts: fence(CALLOUTS),
+    table: fence(TABLE),
+    stack: fence(STACK),
+    range: fence(RANGE),
+    keyValueCopy: fence(KEY_VALUE_COPY),
+    badgeClipped: fence(BADGE_CLIPPED),
+    gaugeRowThree: fence(GAUGE_ROW_THREE),
+    blocksInCard: `NEWT is a three-day-old token, so treat every number below with care.
+
+${fence(BLOCKS_IN_CARD)}`,
     streaming: `Ethereum beat Bitcoin over the month.
 
 ${fence(COMPARISON)}

@@ -68,13 +68,21 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                 demo('comparison', 'A Row of two Cols comparing values.', 'comparison'),
                 demo('centered', 'align = "center" on Box, Row and Col.', 'centeredRow'),
                 demo('divider', 'Divider() between the numbers and the details of a Card.', 'divider'),
+                {
+                    ...recipe(
+                        'blocks in a card',
+                        'A Callout, a List and a Table inside a Card. List, Callout and Table are full-width blocks: they sit in a Box, Card or Col, never directly in a Row.',
+                        'blocksInCard',
+                    ),
+                    usage: fence(OPENUI_PROGRAMS.blocksInCard),
+                },
             ],
         },
         {
             slug: 'openui-data',
             title: 'Data',
             description:
-                'Nodes that present figures and facts: Stats of Stat for 2–4 headline numbers, Badge for a one-word verdict, Progress for one share, KeyValue for a list of details, and Gauge for one reading on a 0–100 dial. Every figure is copied from a tool result.',
+                'Nodes that present figures and facts: Stats of Stat for 2–4 headline numbers, Badge for a one-word verdict, Callout for the sentence to read before acting, Progress for one share, Stack for the parts of a whole, Range for where a value sits between two ends, KeyValue for a list of details, Table for 3 or more things on the same columns, and Gauge for one reading on a 0–100 dial. Every figure is copied from a tool result. None of them is a card: they never count toward the four-card budget.',
             examples: [
                 demo(
                     'stats + progress',
@@ -83,9 +91,34 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                 ),
                 demo('badges', 'Badge(label, color?): neutral, success, danger, warning.', 'badges'),
                 demo(
+                    'clipped badge',
+                    'A Badge longer than its Row column is truncated; the full label stays in its title tooltip.',
+                    'badgeClipped',
+                ),
+                demo(
+                    'callout',
+                    'Callout(body, title?, tone?): one or two sentences on a tinted surface for what the reader must see before acting. A Badge stays the one-to-three-word verdict.',
+                    'callouts',
+                ),
+                demo(
+                    'stack',
+                    'Stack(items) of 2–6 {label, value, color?}: the bar shows each value as a share of the sum, the legend prints the value as written. Fewer than two valid parts, or a sum of 0, draws nothing.',
+                    'stack',
+                ),
+                demo(
+                    'range',
+                    'Range(min, max, value, label?, unit?): a marker between two ends, clamped into [min, max]. min >= max or a non-number draws nothing. It may sit in a Row.',
+                    'range',
+                ),
+                demo(
                     'key-value',
                     'KeyValue(items) of KeyValueItem(label, value, color?): a vertical list of 4 to 12 facts about one thing. Long values such as a contract address wrap; color tints a verdict.',
                     'keyValue',
+                ),
+                demo(
+                    'key-value with copy',
+                    'KeyValueItem(label, value, color?, copy?): copy adds a button that copies the value; the value stays text and never becomes a link. A value too long for the right-hand column drops under its label and wraps between words, or anywhere for an address.',
+                    'keyValueCopy',
                 ),
                 demo(
                     'key-value in cards',
@@ -105,13 +138,23 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                     'Two Gauges side by side; without zones the dial fills to the value.',
                     'gaugeRow',
                 ),
+                demo(
+                    'gauges three across',
+                    'Three Gauges in a Row: on a narrow column the dial shrinks and the value scales with it instead of overlapping the arc.',
+                    'gaugeRowThree',
+                ),
+                demo(
+                    'table',
+                    'Table(columns, rows): 2–6 header strings, then 2–8 rows of {cells: {value, color?}[]}. Cells are plain strings; a row whose cell count differs from the columns is dropped. For two things use a Row of Cards, for a series use DataChart.',
+                    'table',
+                ),
             ],
         },
         {
             slug: 'openui-lists',
             title: 'Lists & timelines',
             description:
-                'EntityList is a client-tool card (@firefly/entity-list) for rankings and short lists: up to ten rows of avatar or logo, name, second line, and a value with its change. It counts as one card against the reply budget however many rows it has. Timeline is a layout node for steps and dated events.',
+                'EntityList is a client-tool card (@firefly/entity-list) for rankings and short lists: up to ten rows of avatar or logo, name, second line, and a value with its change. It counts as one card against the reply budget however many rows it has. Timeline is a layout node for steps and dated events, and List a layout node for reasons, risks and requirements.',
             examples: [
                 demo(
                     'ranked list',
@@ -129,6 +172,16 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                     'timelineSteps',
                 ),
                 demo('history in a card', 'A dated Timeline inside a Card.', 'timelineHistory'),
+                demo(
+                    'list',
+                    'List(items) of 3–8 ListItem(text, tone?). tone colours the disc marker; Timeline stays the node for ordered steps.',
+                    'list',
+                ),
+                recipe(
+                    'pros and cons',
+                    'Two Lists, each in a Col of a Row, then a Callout: the pros/cons answer without a dedicated node.',
+                    'prosCons',
+                ),
             ],
         },
         {

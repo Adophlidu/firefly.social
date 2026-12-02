@@ -1981,3 +1981,6 @@ msgstr "授权代币"
 msgid "# wallet"
 msgid_plural "# wallets"
 msgstr[0] "# 个钱包"
+
+msgid "Current"
+msgstr "当前"

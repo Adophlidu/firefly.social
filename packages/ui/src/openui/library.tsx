@@ -1,25 +1,31 @@
 'use client';
 
 import { cn } from '@dimensiondev/utils/cn';
-import { createContext, type ReactNode, useContext } from 'react';
+import { useLingui } from '@lingui/react/macro';
+import { createContext, type ReactNode, useContext, useId } from 'react';
 import { z } from 'zod/v4';
 
+import { CopyTextButton } from '#/CopyTextButton.js';
 import { InsideLayoutCardContext } from '#/openui/cardBudget.js';
 import { openUiCards } from '#/openui/cards.js';
+import { Callout, List, ListItem, Range, Stack, Table } from '#/openui/layoutBlocks.js';
 import { Divider, Gauge, Link, Timeline, TimelineItem } from '#/openui/layoutExtras.js';
 import { createLibrary, defineComponent } from '#/openui/reactLang.js';
+import { lookup, TONE, toneClass } from '#/openui/tone.js';
 
 /**
  * What the model may compose inside an OpenUI block: layout nodes and the
  * domain cards. Layout names and props follow ChatKit widgets (`Box`, `Row`,
  * `Col`, `Title`, `Text`, `Caption`, `Card`, `Badge`) so the vocabulary is a published one;
- * `KeyValue`, `Timeline`, `Gauge`, `Divider` and `Link` are ours (see `layoutExtras.tsx`).
+ * `KeyValue`, `Timeline`, `Gauge`, `Divider` and `Link` are ours (see `layoutExtras.tsx`), and so are
+ * `List`, `Callout`, `Table`, `Stack` and `Range` (see `layoutBlocks.tsx`).
  * Arguments are positional in OpenUI Lang: the order of the keys in each
  * `props` object is the wire order, so append new props at the end and never
  * reorder.
  *
  * A prop can arrive half-streamed (`"2x"` on its way to `"2xl"`), so every
- * enum is read through a lookup with a default instead of being trusted.
+ * enum is read through a lookup with a default instead of being trusted
+ * (`lookup` and `toneClass` in `tone.ts`).
  */
 
 const ALIGN = z.enum(['start', 'center', 'end']);
@@ -40,23 +46,6 @@ const WEIGHT: Record<string, string> = {
 };
 const TEXT_COLOR: Record<string, string> = { primary: 'text-main', secondary: 'text-second' };
 const TREND_COLOR: Record<string, string> = { up: 'text-success', down: 'text-danger', neutral: 'text-second' };
-const BADGE_COLOR: Record<string, string> = {
-    neutral: 'bg-bg text-second',
-    success: 'bg-success/10 text-success',
-    danger: 'bg-danger/10 text-danger',
-    warning: 'bg-warn/10 text-warn',
-};
-const BAR_COLOR: Record<string, string> = {
-    neutral: 'bg-main',
-    success: 'bg-success',
-    danger: 'bg-danger',
-    warning: 'bg-warn',
-};
-const TONE = z.enum(['neutral', 'success', 'danger', 'warning']);
-
-function lookup(table: Record<string, string>, key: string | undefined, fallback: string): string {
-    return (key === undefined ? undefined : table[key]) ?? table[fallback] ?? '';
-}
 
 const Title = defineComponent({
     name: 'Title',
@@ -140,8 +129,9 @@ const Badge = defineComponent({
         <span
             className={cn(
                 'inline-flex w-fit max-w-full items-center truncate rounded-full px-2.5 text-xs font-semibold leading-6',
-                lookup(BADGE_COLOR, props.color, 'neutral'),
+                toneClass(props.color, 'soft'),
             )}
+            title={props.label}
         >
             {props.label}
         </span>
@@ -163,26 +153,40 @@ const Progress = defineComponent({
         label: z.string().optional(),
         color: TONE.optional(),
     }),
-    component: ({ props }) => {
-        const percent = clampPercent(props.value);
-        return (
-            <div className="flex w-full min-w-0 flex-col gap-1">
-                <div className="flex items-baseline justify-between gap-3 text-sm leading-5">
-                    <span className="text-main min-w-0 truncate">{props.label}</span>
-                    <span className="text-main shrink-0 font-semibold tabular-nums">
-                        {Math.round(percent * 10) / 10}%
-                    </span>
-                </div>
-                <div className="bg-bg h-1.5 w-full overflow-hidden rounded-full">
-                    <div
-                        className={cn('h-full rounded-full', lookup(BAR_COLOR, props.color, 'neutral'))}
-                        style={{ width: `${percent}%` }}
-                    />
-                </div>
-            </div>
-        );
-    },
+    component: ({ props }) => <ProgressBar value={props.value} label={props.label} color={props.color} />,
 });
+
+function ProgressBar({ value, label, color }: { value: number; label?: string; color?: string }) {
+    const { i18n } = useLingui();
+    const labelId = useId();
+    const percent = clampPercent(value);
+    const formatted = new Intl.NumberFormat(i18n.locale, { style: 'percent', maximumFractionDigits: 1 }).format(
+        percent / 100,
+    );
+    const hasLabel = typeof label === 'string' && label.length > 0;
+
+    return (
+        <div className="flex w-full min-w-0 flex-col gap-1">
+            <div className="flex items-baseline justify-between gap-3 text-sm leading-5">
+                <span id={labelId} className="text-main min-w-0 truncate" title={hasLabel ? label : undefined}>
+                    {label}
+                </span>
+                <span className="text-main shrink-0 font-semibold tabular-nums">{formatted}</span>
+            </div>
+            <div
+                role="progressbar"
+                aria-valuenow={percent}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuetext={formatted}
+                aria-labelledby={hasLabel ? labelId : undefined}
+                className="bg-bg h-1.5 w-full overflow-hidden rounded-full"
+            >
+                <div className={cn('h-full rounded-full', toneClass(color, 'solid'))} style={{ width: `${percent}%` }} />
+            </div>
+        </div>
+    );
+}
 
 const TRENDS = new Set(['up', 'down', 'neutral']);
 
@@ -211,7 +215,9 @@ const Stat = defineComponent({
         const { change, trend } = statChange(props);
         return (
             <div className="flex min-w-0 flex-col">
-                <span className="text-second truncate text-xs leading-5">{props.label}</span>
+                <span className="text-second truncate text-xs leading-5" title={props.label}>
+                    {props.label}
+                </span>
                 {/* A long figure wraps inside its column instead of running over the next one. */}
                 <span className="text-main break-words text-base font-semibold tabular-nums leading-6">
                     {props.value}
@@ -246,36 +252,51 @@ const Stats = defineComponent({
     ),
 });
 
-const VALUE_COLOR: Record<string, string> = {
-    neutral: 'text-main',
-    success: 'text-success',
-    danger: 'text-danger',
-    warning: 'text-warn',
-};
+/** Past this many characters a value drops under its label instead of squeezing into a narrow column. */
+const LONG_VALUE_LENGTH = 24;
 
 const KeyValueItem = defineComponent({
     name: 'KeyValueItem',
     description:
-        'One row of a KeyValue list: a short label and its value, both plain text. `color` tints the value when it is a verdict: success is good, danger is bad, warning needs care.',
+        'One row of a KeyValue list: a short label and its value, both plain text. `color` tints the value when it is a verdict: success is good, danger is bad, warning needs care. Set `copy` to true for a value the reader will paste somewhere, such as a contract address or a transaction hash: the row gets a copy button and the value stays text.',
     props: z.object({
         label: z.string(),
         value: z.string(),
         color: TONE.optional(),
+        copy: z.boolean().optional(),
     }),
-    component: ({ props }) => (
-        <div className="border-main/10 flex min-w-0 items-baseline justify-between gap-4 border-b py-2 text-sm leading-5 last:border-b-0">
-            <dt className="text-second shrink-0">{props.label}</dt>
-            {/* A contract address has no break point of its own. */}
-            <dd
+    component: ({ props }) => {
+        const value = typeof props.value === 'string' ? props.value : '';
+        const long = value.length > LONG_VALUE_LENGTH;
+        return (
+            <div
                 className={cn(
-                    'min-w-0 break-all text-end font-medium tabular-nums',
-                    lookup(VALUE_COLOR, props.color, 'neutral'),
+                    'border-main/10 flex min-w-0 border-b py-2 text-sm leading-5 last:border-b-0',
+                    long ? 'flex-col gap-0.5' : 'items-baseline justify-between gap-4',
                 )}
             >
-                {props.value}
-            </dd>
-        </div>
-    ),
+                <dt className="text-second min-w-0 break-words">{props.label}</dt>
+                <dd
+                    className={cn(
+                        'm-0 flex min-w-0 items-start gap-1 font-medium tabular-nums',
+                        long ? 'justify-start' : 'justify-end',
+                    )}
+                >
+                    {/* Words wrap between words; a contract address, which has no break point, wraps anywhere. */}
+                    <span
+                        className={cn(
+                            'min-w-0 break-words [overflow-wrap:anywhere]',
+                            long ? 'text-start' : 'text-end',
+                            toneClass(props.color, 'text'),
+                        )}
+                    >
+                        {value}
+                    </span>
+                    {props.copy === true && value ? <CopyTextButton text={value} className="shrink-0" /> : null}
+                </dd>
+            </div>
+        );
+    },
 });
 
 const KeyValue = defineComponent({
@@ -312,10 +333,29 @@ function Container({ className, children, ...rest }: { className: string; childr
 }
 
 const cardRefs = openUiCards.map((card) => card.ref);
-const textRefs = [Title.ref, Text.ref, Caption.ref, Badge.ref, Progress.ref, Link.ref] as const;
+/** Leaves that may also sit side by side in a Row. */
+const textRefs = [
+    Title.ref,
+    Text.ref,
+    Caption.ref,
+    Badge.ref,
+    Progress.ref,
+    Stack.ref,
+    Range.ref,
+    Link.ref,
+] as const;
 const leafRefs = [...textRefs, ...cardRefs] as const;
 /** Full-width blocks: they stack in a Box, Card or Col but never sit side by side, except a Gauge. */
-const blockRefs = [Stats.ref, KeyValue.ref, Timeline.ref, Gauge.ref, Divider.ref] as const;
+const blockRefs = [
+    Stats.ref,
+    KeyValue.ref,
+    Timeline.ref,
+    List.ref,
+    Callout.ref,
+    Table.ref,
+    Gauge.ref,
+    Divider.ref,
+] as const;
 
 const Card = defineComponent({
     name: 'Card',
@@ -412,6 +452,12 @@ const LAYOUT_COMPONENTS = [
     Link,
     Badge,
     Progress,
+    List,
+    ListItem,
+    Callout,
+    Table,
+    Stack,
+    Range,
 ];
 const LAYOUT_GROUP = { name: 'Layout', components: LAYOUT_COMPONENTS.map((component) => component.name) };
 

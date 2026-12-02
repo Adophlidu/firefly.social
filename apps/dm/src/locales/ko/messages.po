@@ -1981,3 +1981,6 @@ msgstr "허용량 토큰"
 msgid "# wallet"
 msgid_plural "# wallets"
 msgstr[0] "지갑 #개"
+
+msgid "Current"
+msgstr "현재"

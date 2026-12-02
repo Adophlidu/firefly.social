@@ -2,23 +2,20 @@
 
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { cn } from '@dimensiondev/utils/cn';
+import { Trans } from '@lingui/react/macro';
+import { useEffect } from 'react';
 import { z } from 'zod/v4';
 
 import { actionButtonClassName } from '#/actionButtonClassName.js';
 import { parseFireflyLinkUrl, resolveFireflyLinkHref } from '#/fireflyLinkData.js';
-import { defineComponent } from '#/openui/reactLang.js';
+import { defineComponent, useIsStreaming } from '#/openui/reactLang.js';
+import { lookup, TONE, toneClass } from '#/openui/tone.js';
 
 /**
  * Layout nodes beyond the ChatKit set: Divider, Link, Timeline and Gauge.
  * Same rules as `library.tsx`: arguments are positional, so append props at
  * the end, and read every enum through a lookup with a default.
  */
-
-const TONE = z.enum(['neutral', 'success', 'danger', 'warning']);
-
-function pick(table: Record<string, string>, key: string | undefined, fallback: string): string {
-    return (key === undefined ? undefined : table[key]) ?? table[fallback] ?? '';
-}
 
 export const Divider = defineComponent({
     name: 'Divider',
@@ -48,30 +45,42 @@ export const Link = defineComponent({
         href: z.string(),
         variant: LINK_VARIANT.optional(),
     }),
-    component: ({ props }) => {
-        const href = openUiLinkHref(props.href);
-        const variant = props.variant === 'primary' || props.variant === 'secondary' ? props.variant : 'link';
-
-        if (!href) {
-            // A button that goes nowhere is worse than none; inline text keeps its words.
-            return variant === 'link' ? <span className="text-main">{props.label}</span> : null;
-        }
-        return (
-            <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={
-                    variant === 'link'
-                        ? 'text-link w-fit max-w-full truncate font-medium hover:underline'
-                        : actionButtonClassName({ variant, size: 'md', className: 'min-w-0 max-w-full truncate' })
-                }
-            >
-                {props.label}
-            </a>
-        );
-    },
+    component: ({ props }) => <OpenUiLink label={props.label} href={props.href} variant={props.variant} />,
 });
+
+function OpenUiLink({ label, href: rawHref, variant: rawVariant }: { label: string; href: string; variant?: string }) {
+    const streaming = useIsStreaming();
+    const href = openUiLinkHref(rawHref);
+    const variant = rawVariant === 'primary' || rawVariant === 'secondary' ? rawVariant : 'link';
+    const dropped = !href && variant !== 'link';
+
+    useEffect(() => {
+        // A whole action row can vanish without a trace: say why in development, once the href has settled.
+        if (process.env.NODE_ENV === 'development' && dropped && !streaming) {
+            console.warn('[OpenUI] Link dropped: not a recognised firefly.social page', rawHref);
+        }
+    }, [dropped, streaming, rawHref]);
+
+    if (!href) {
+        // A button that goes nowhere is worse than none; inline text keeps its words.
+        return variant === 'link' ? <span className="text-main">{label}</span> : null;
+    }
+    return (
+        <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={label}
+            className={
+                variant === 'link'
+                    ? 'text-link w-fit max-w-full truncate font-medium hover:underline'
+                    : actionButtonClassName({ variant, size: 'md', className: 'min-w-0 max-w-full truncate' })
+            }
+        >
+            {label}
+        </a>
+    );
+}
 
 const STEP_DOT: Record<string, string> = {
     done: 'bg-success border-success',
@@ -92,15 +101,29 @@ export const TimelineItem = defineComponent({
     component: ({ props }) => {
         const state = props.state === 'done' || props.state === 'current' ? props.state : 'upcoming';
         return (
-            <li className="group relative flex min-w-0 gap-3 pb-4 last:pb-0">
+            <li
+                className="group relative flex min-w-0 gap-3 pb-4 last:pb-0"
+                aria-current={state === 'current' ? 'step' : undefined}
+            >
                 {/* The rail runs from this dot to the next; the last item has none. */}
                 <span className="bg-main/10 absolute bottom-0 left-[5px] top-4 w-0.5 group-last:hidden" />
                 <span
                     className={cn(
                         'relative mt-1.5 size-3 shrink-0 rounded-full border',
-                        pick(STEP_DOT, state, 'upcoming'),
+                        lookup(STEP_DOT, state, 'upcoming'),
                     )}
-                />
+                >
+                    {/* The dot's colour is not read out: its state is. */}
+                    <span className="sr-only">
+                        {state === 'done' ? (
+                            <Trans>Completed</Trans>
+                        ) : state === 'current' ? (
+                            <Trans>Current</Trans>
+                        ) : (
+                            <Trans>Upcoming</Trans>
+                        )}
+                    </span>
+                </span>
                 <span className="flex min-w-0 flex-1 flex-col">
                     {props.time ? <span className="text-second text-xs leading-5">{props.time}</span> : null}
                     <span
@@ -132,19 +155,6 @@ export const Timeline = defineComponent({
         <ol className="m-0 flex w-full min-w-0 list-none flex-col p-0">{renderNode(props.items)}</ol>
     ),
 });
-
-const ZONE_STROKE: Record<string, string> = {
-    neutral: 'var(--color-second)',
-    success: 'rgb(var(--color-success))',
-    danger: 'rgb(var(--color-danger))',
-    warning: 'rgb(var(--color-warn))',
-};
-const ZONE_TEXT: Record<string, string> = {
-    neutral: 'text-second',
-    success: 'text-success',
-    danger: 'text-danger',
-    warning: 'text-warn',
-};
 
 interface GaugeZone {
     to: number;
@@ -215,41 +225,47 @@ export const Gauge = defineComponent({
 
         return (
             <div className="flex w-full min-w-0 flex-col items-center">
-                <svg
-                    viewBox={`0 0 ${CX * 2} ${CY + STROKE / 2}`}
-                    className="w-full max-w-[220px]"
-                    role="img"
-                    aria-label={[props.label, String(Math.round(value)), active?.label].filter(Boolean).join(', ')}
-                >
-                    <path d={arc(0, 100)} fill="none" stroke="rgb(var(--color-main) / 0.08)" strokeWidth={STROKE} />
-                    {zones.length ? (
-                        zones.map((zone) => (
-                            <path
-                                key={`${zone.from}-${zone.to}`}
-                                d={arc(zone.from, zone.to)}
-                                fill="none"
-                                stroke={pick(ZONE_STROKE, zone.color, 'neutral')}
-                                strokeOpacity={zone === active ? 1 : 0.3}
-                                strokeWidth={STROKE}
-                            />
-                        ))
-                    ) : value > 0 ? (
-                        <path d={arc(0, value)} fill="none" stroke="rgb(var(--color-main))" strokeWidth={STROKE} />
-                    ) : null}
-                    <circle
-                        cx={mx}
-                        cy={my}
-                        r={STROKE / 2 + 3}
-                        fill="rgb(var(--color-main))"
-                        stroke="var(--color-light-bg)"
-                        strokeWidth={3}
-                    />
-                </svg>
-                <div className="text-main -mt-12 text-[32px] font-semibold tabular-nums leading-10">
-                    {Math.round(value)}
+                {/* The number sits in the dial's own box, so it shrinks with the arc in a narrow column. */}
+                <div className="relative w-full max-w-[220px] [container-type:inline-size]">
+                    <svg
+                        viewBox={`0 0 ${CX * 2} ${CY + STROKE / 2}`}
+                        className="block w-full"
+                        role="img"
+                        aria-label={[props.label, String(Math.round(value)), active?.label].filter(Boolean).join(', ')}
+                    >
+                        <path d={arc(0, 100)} fill="none" stroke="rgb(var(--color-main) / 0.08)" strokeWidth={STROKE} />
+                        {zones.length ? (
+                            zones.map((zone) => (
+                                <path
+                                    key={`${zone.from}-${zone.to}`}
+                                    d={arc(zone.from, zone.to)}
+                                    fill="none"
+                                    stroke={toneClass(zone.color, 'stroke')}
+                                    strokeOpacity={zone === active ? 1 : 0.3}
+                                    strokeWidth={STROKE}
+                                />
+                            ))
+                        ) : value > 0 ? (
+                            <path d={arc(0, value)} fill="none" stroke="rgb(var(--color-main))" strokeWidth={STROKE} />
+                        ) : null}
+                        <circle
+                            cx={mx}
+                            cy={my}
+                            r={STROKE / 2 + 3}
+                            fill="rgb(var(--color-main))"
+                            stroke="var(--color-light-bg)"
+                            strokeWidth={3}
+                        />
+                    </svg>
+                    <div
+                        className="text-main absolute inset-x-0 bottom-0 text-center text-[clamp(1rem,15cqw,2rem)] font-semibold tabular-nums leading-none"
+                        aria-hidden
+                    >
+                        {Math.round(value)}
+                    </div>
                 </div>
                 {active ? (
-                    <div className={cn('text-sm font-semibold leading-5', pick(ZONE_TEXT, active.color, 'neutral'))}>
+                    <div className={cn('text-sm font-semibold leading-5', toneClass(active.color, 'label'))}>
                         {active.label}
                     </div>
                 ) : null}

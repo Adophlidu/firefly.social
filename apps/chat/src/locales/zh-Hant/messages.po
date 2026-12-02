@@ -2562,3 +2562,6 @@ msgstr "重試（{retryIn} 秒）"
 msgid "# wallet"
 msgid_plural "# wallets"
 msgstr[0] "# 個錢包"
+
+msgid "Current"
+msgstr "當前"

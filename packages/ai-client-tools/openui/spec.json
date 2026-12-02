@@ -2,15 +2,15 @@
     "root": "Box",
     "components": {
         "Box": {
-            "signature": "Box(children: (Title | Text | Caption | Badge | Progress | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | Stats | KeyValue | Timeline | Gauge | Divider | Card | Row | Col)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Box(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | Card | Row | Col)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "The root of every block. Stacks its children vertically; `align` places them on the horizontal axis."
         },
         "Row": {
-            "signature": "Row(children: (Title | Text | Caption | Badge | Progress | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | Stats | Gauge | Card | Col)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Row(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | Stats | Gauge | Card | Col)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values, or 2 cards: a third card does not fit on the line."
         },
         "Col": {
-            "signature": "Col(children: (Title | Text | Caption | Badge | Progress | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | Stats | KeyValue | Timeline | Gauge | Divider)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Col(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "Stacks its children vertically inside a Row: one column of a side-by-side comparison."
         },
         "Title": {
@@ -26,7 +26,7 @@
             "description": "One small secondary line under a Title or Text: the breakdown, unit or qualifier. Plain text. Use size \"xs\" for metadata such as the data source or an as-of date."
         },
         "Card": {
-            "signature": "Card(children: (Title | Text | Caption | Badge | Progress | Link | Stats | KeyValue | Timeline | Gauge | Divider)[])",
+            "signature": "Card(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider)[])",
             "description": "A bordered surface that groups a few layout nodes into one unit: a title, a line of Stats, a Badge. Holds layout nodes only, never an entity card. Put two in a Row to compare two things."
         },
         "Stats": {
@@ -42,8 +42,8 @@
             "description": "A vertical list of labelled facts about one thing: contract address, launch date, holders, audit status. Use it for 4 to 12 details; for 2 to 4 headline numbers use Stats."
         },
         "KeyValueItem": {
-            "signature": "KeyValueItem(label: string, value: string, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\")",
-            "description": "One row of a KeyValue list: a short label and its value, both plain text. `color` tints the value when it is a verdict: success is good, danger is bad, warning needs care."
+            "signature": "KeyValueItem(label: string, value: string, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\", copy?: boolean)",
+            "description": "One row of a KeyValue list: a short label and its value, both plain text. `color` tints the value when it is a verdict: success is good, danger is bad, warning needs care. Set `copy` to true for a value the reader will paste somewhere, such as a contract address or a transaction hash: the row gets a copy button and the value stays text."
         },
         "Timeline": {
             "signature": "Timeline(items: TimelineItem[])",
@@ -72,6 +72,30 @@
         "Progress": {
             "signature": "Progress(value: number, label?: string, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\")",
             "description": "A bar for one share or probability from 0 to 100, with its label on the left and the percentage on the right: a market share, the odds of an outcome, how far along something is."
+        },
+        "List": {
+            "signature": "List(items: ListItem[])",
+            "description": "A bulleted list of 3 to 8 ListItem points inside a block or a Card: the reasons for a verdict, the risks of a trade, the requirements to qualify. Use Timeline instead for ordered steps or dated events, and KeyValue for labelled facts. For pros and cons, put two Lists in a Col each inside a Row."
+        },
+        "ListItem": {
+            "signature": "ListItem(text: string, tone?: \"neutral\" | \"success\" | \"danger\" | \"warning\")",
+            "description": "One point of a List: a short sentence of plain text. `tone` colours the marker: success for a reason in favour, danger for a risk, warning for a caveat, neutral for a plain requirement."
+        },
+        "Callout": {
+            "signature": "Callout(body: string, title?: string, tone?: \"neutral\" | \"success\" | \"danger\" | \"warning\")",
+            "description": "One or two sentences of plain text on a tinted surface, for the thing the reader must see before acting: an unverified contract, high slippage, stale data, a market that resolves soon. `title` is an optional short lead. `tone`: warning needs care, danger is a risk of loss, success is good news, neutral is a plain note. Use Badge instead for a one-to-three-word verdict; use at most one Callout per block."
+        },
+        "Table": {
+            "signature": "Table(columns: string[], rows: {cells: {value: string, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\"}[]}[])",
+            "description": "A table comparing 3 or more tokens, wallets or outcomes on the same 2 to 6 columns, such as {cells: [{value: \"ETH\"}, {value: \"$3,120\"}, {value: \"+2.1%\", color: \"success\"}]} per row, 2 to 8 rows. Every cell is a plain string copied from a tool result; `color` tints it: success is good, danger is bad, warning needs care. Each row has exactly one cell per column, or it is dropped. Cells never hold other nodes. Use a Row of two Cards to compare two things, KeyValue for the details of one thing, DataChart for a series over time, and EntityList for a list of entities the reader can open."
+        },
+        "Stack": {
+            "signature": "Stack(items: {label: string, value: number, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\"}[])",
+            "description": "One bar split into 2 to 6 parts of a whole, with a legend: a supply split, portfolio weights, the odds of several outcomes that have no PredictionEvent. Each item is {label, value, color?}; `value` is a non-negative quantity copied from a tool result, and the bar shows its share of the sum. Use Progress instead for a single share, and PredictionEvent for a prediction market it can identify."
+        },
+        "Range": {
+            "signature": "Range(min: number, max: number, value: number, label?: string, unit?: string)",
+            "description": "A marker showing where one value sits between a low and a high end: a 24h low and high around the price, a liquidation price against the mark price. `min`, `max` and `value` are numbers copied from a tool result; `label` names the reading and `unit` is a suffix such as \"USD\" or \"%\". Use it instead of three Stats when the position matters; use Progress for a share of 100 and Gauge for a 0 to 100 score."
         },
         "TokenCard": {
             "signature": "TokenCard(coingecko_id?: string, chain_id?: number, address?: string, symbol?: string)",
@@ -159,7 +183,13 @@
                 "Divider",
                 "Link",
                 "Badge",
-                "Progress"
+                "Progress",
+                "List",
+                "ListItem",
+                "Callout",
+                "Table",
+                "Stack",
+                "Range"
             ]
         },
         {
@@ -245,6 +275,24 @@
             "Progress": {
                 "$ref": "#/$defs/Progress"
             },
+            "List": {
+                "$ref": "#/$defs/List"
+            },
+            "ListItem": {
+                "$ref": "#/$defs/ListItem"
+            },
+            "Callout": {
+                "$ref": "#/$defs/Callout"
+            },
+            "Table": {
+                "$ref": "#/$defs/Table"
+            },
+            "Stack": {
+                "$ref": "#/$defs/Stack"
+            },
+            "Range": {
+                "$ref": "#/$defs/Range"
+            },
             "TokenCard": {
                 "$ref": "#/$defs/TokenCard"
             },
@@ -313,6 +361,12 @@
             "Link",
             "Badge",
             "Progress",
+            "List",
+            "ListItem",
+            "Callout",
+            "Table",
+            "Stack",
+            "Range",
             "TokenCard",
             "PriceChart",
             "PerpsCard",
@@ -353,6 +407,12 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Progress"
+                                },
+                                {
+                                    "$ref": "#/$defs/Stack"
+                                },
+                                {
+                                    "$ref": "#/$defs/Range"
                                 },
                                 {
                                     "$ref": "#/$defs/Link"
@@ -413,6 +473,15 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Timeline"
+                                },
+                                {
+                                    "$ref": "#/$defs/List"
+                                },
+                                {
+                                    "$ref": "#/$defs/Callout"
+                                },
+                                {
+                                    "$ref": "#/$defs/Table"
                                 },
                                 {
                                     "$ref": "#/$defs/Gauge"
@@ -595,6 +664,71 @@
                 ],
                 "additionalProperties": false,
                 "description": "A bar for one share or probability from 0 to 100, with its label on the left and the percentage on the right: a market share, the odds of an outcome, how far along something is."
+            },
+            "Stack": {
+                "type": "object",
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "label": {
+                                    "type": "string"
+                                },
+                                "value": {
+                                    "type": "number"
+                                },
+                                "color": {
+                                    "type": "string",
+                                    "enum": [
+                                        "neutral",
+                                        "success",
+                                        "danger",
+                                        "warning"
+                                    ]
+                                }
+                            },
+                            "required": [
+                                "label",
+                                "value"
+                            ],
+                            "additionalProperties": false
+                        }
+                    }
+                },
+                "required": [
+                    "items"
+                ],
+                "additionalProperties": false,
+                "description": "One bar split into 2 to 6 parts of a whole, with a legend: a supply split, portfolio weights, the odds of several outcomes that have no PredictionEvent. Each item is {label, value, color?}; `value` is a non-negative quantity copied from a tool result, and the bar shows its share of the sum. Use Progress instead for a single share, and PredictionEvent for a prediction market it can identify."
+            },
+            "Range": {
+                "type": "object",
+                "properties": {
+                    "min": {
+                        "type": "number"
+                    },
+                    "max": {
+                        "type": "number"
+                    },
+                    "value": {
+                        "type": "number"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "unit": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "min",
+                    "max",
+                    "value"
+                ],
+                "additionalProperties": false,
+                "description": "A marker showing where one value sits between a low and a high end: a 24h low and high around the price, a liquidation price against the mark price. `min`, `max` and `value` are numbers copied from a tool result; `label` names the reading and `unit` is a suffix such as \"USD\" or \"%\". Use it instead of three Stats when the position matters; use Progress for a share of 100 and Gauge for a 0 to 100 score."
             },
             "Link": {
                 "type": "object",
@@ -1236,6 +1370,9 @@
                             "danger",
                             "warning"
                         ]
+                    },
+                    "copy": {
+                        "type": "boolean"
                     }
                 },
                 "required": [
@@ -1243,7 +1380,7 @@
                     "value"
                 ],
                 "additionalProperties": false,
-                "description": "One row of a KeyValue list: a short label and its value, both plain text. `color` tints the value when it is a verdict: success is good, danger is bad, warning needs care."
+                "description": "One row of a KeyValue list: a short label and its value, both plain text. `color` tints the value when it is a verdict: success is good, danger is bad, warning needs care. Set `copy` to true for a value the reader will paste somewhere, such as a contract address or a transaction hash: the row gets a copy button and the value stays text."
             },
             "Timeline": {
                 "type": "object",
@@ -1287,6 +1424,122 @@
                 ],
                 "additionalProperties": false,
                 "description": "One step or event of a Timeline: a short title, then an optional time label (\"Mar 2024\", \"Step 2\"), a caption line and a state. `done` is past or finished, `current` is now or the step the user is on, `upcoming` is not reached yet."
+            },
+            "List": {
+                "type": "object",
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/$defs/ListItem"
+                        }
+                    }
+                },
+                "required": [
+                    "items"
+                ],
+                "additionalProperties": false,
+                "description": "A bulleted list of 3 to 8 ListItem points inside a block or a Card: the reasons for a verdict, the risks of a trade, the requirements to qualify. Use Timeline instead for ordered steps or dated events, and KeyValue for labelled facts. For pros and cons, put two Lists in a Col each inside a Row."
+            },
+            "ListItem": {
+                "type": "object",
+                "properties": {
+                    "text": {
+                        "type": "string"
+                    },
+                    "tone": {
+                        "type": "string",
+                        "enum": [
+                            "neutral",
+                            "success",
+                            "danger",
+                            "warning"
+                        ]
+                    }
+                },
+                "required": [
+                    "text"
+                ],
+                "additionalProperties": false,
+                "description": "One point of a List: a short sentence of plain text. `tone` colours the marker: success for a reason in favour, danger for a risk, warning for a caveat, neutral for a plain requirement."
+            },
+            "Callout": {
+                "type": "object",
+                "properties": {
+                    "body": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "tone": {
+                        "type": "string",
+                        "enum": [
+                            "neutral",
+                            "success",
+                            "danger",
+                            "warning"
+                        ]
+                    }
+                },
+                "required": [
+                    "body"
+                ],
+                "additionalProperties": false,
+                "description": "One or two sentences of plain text on a tinted surface, for the thing the reader must see before acting: an unverified contract, high slippage, stale data, a market that resolves soon. `title` is an optional short lead. `tone`: warning needs care, danger is a risk of loss, success is good news, neutral is a plain note. Use Badge instead for a one-to-three-word verdict; use at most one Callout per block."
+            },
+            "Table": {
+                "type": "object",
+                "properties": {
+                    "columns": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "rows": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "cells": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "value": {
+                                                "type": "string"
+                                            },
+                                            "color": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "neutral",
+                                                    "success",
+                                                    "danger",
+                                                    "warning"
+                                                ]
+                                            }
+                                        },
+                                        "required": [
+                                            "value"
+                                        ],
+                                        "additionalProperties": false
+                                    }
+                                }
+                            },
+                            "required": [
+                                "cells"
+                            ],
+                            "additionalProperties": false
+                        }
+                    }
+                },
+                "required": [
+                    "columns",
+                    "rows"
+                ],
+                "additionalProperties": false,
+                "description": "A table comparing 3 or more tokens, wallets or outcomes on the same 2 to 6 columns, such as {cells: [{value: \"ETH\"}, {value: \"$3,120\"}, {value: \"+2.1%\", color: \"success\"}]} per row, 2 to 8 rows. Every cell is a plain string copied from a tool result; `color` tints it: success is good, danger is bad, warning needs care. Each row has exactly one cell per column, or it is dropped. Cells never hold other nodes. Use a Row of two Cards to compare two things, KeyValue for the details of one thing, DataChart for a series over time, and EntityList for a list of entities the reader can open."
             },
             "Gauge": {
                 "type": "object",
@@ -1361,6 +1614,12 @@
                                     "$ref": "#/$defs/Progress"
                                 },
                                 {
+                                    "$ref": "#/$defs/Stack"
+                                },
+                                {
+                                    "$ref": "#/$defs/Range"
+                                },
+                                {
                                     "$ref": "#/$defs/Link"
                                 },
                                 {
@@ -1371,6 +1630,15 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Timeline"
+                                },
+                                {
+                                    "$ref": "#/$defs/List"
+                                },
+                                {
+                                    "$ref": "#/$defs/Callout"
+                                },
+                                {
+                                    "$ref": "#/$defs/Table"
                                 },
                                 {
                                     "$ref": "#/$defs/Gauge"
@@ -1409,6 +1677,12 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Progress"
+                                },
+                                {
+                                    "$ref": "#/$defs/Stack"
+                                },
+                                {
+                                    "$ref": "#/$defs/Range"
                                 },
                                 {
                                     "$ref": "#/$defs/Link"
@@ -1514,6 +1788,12 @@
                                     "$ref": "#/$defs/Progress"
                                 },
                                 {
+                                    "$ref": "#/$defs/Stack"
+                                },
+                                {
+                                    "$ref": "#/$defs/Range"
+                                },
+                                {
                                     "$ref": "#/$defs/Link"
                                 },
                                 {
@@ -1572,6 +1852,15 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Timeline"
+                                },
+                                {
+                                    "$ref": "#/$defs/List"
+                                },
+                                {
+                                    "$ref": "#/$defs/Callout"
+                                },
+                                {
+                                    "$ref": "#/$defs/Table"
                                 },
                                 {
                                     "$ref": "#/$defs/Gauge"
