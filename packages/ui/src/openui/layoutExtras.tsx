@@ -1,6 +1,6 @@
 'use client';
 
-import { IS_DEVELOPMENT } from '@dimensiondev/constants/runtime';
+import { IS_DEVELOPMENT } from '@dimensiondev/constants';
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
