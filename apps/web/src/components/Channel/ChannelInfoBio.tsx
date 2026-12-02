@@ -13,7 +13,7 @@ export function ChannelInfoBio({
     source?: SocialSource;
 }) {
     return (
-        <BioMarkup className="text-medium max-md:ml-[-60px]" source={source}>
+        <BioMarkup className="text-medium max-md:ml-[-50px]" source={source}>
             {description ?? '-'}
         </BioMarkup>
     );
