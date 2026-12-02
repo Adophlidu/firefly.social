@@ -323,6 +323,9 @@ msgstr[0] "멤버"
 msgid "Scroll tabs right"
 msgstr "탭 오른쪽으로 스크롤"
 
+msgid "Tabs"
+msgstr ""
+
 msgid "Activities"
 msgstr "활동"
 
@@ -1140,6 +1143,9 @@ msgstr "지갑 연결"
 
 msgid "Wallet addresses"
 msgstr "지갑 주소"
+
+msgid "Add one vote for {label}"
+msgstr ""
 
 msgid "Not supported route"
 msgstr "지원되지 않는 경로입니다"
@@ -2742,6 +2748,9 @@ msgstr "매수"
 
 msgid "Cancel all"
 msgstr "모두 취소"
+
+msgid "Remove one vote for {label}"
+msgstr ""
 
 msgid "Stop loss"
 msgstr "스탑 로스"

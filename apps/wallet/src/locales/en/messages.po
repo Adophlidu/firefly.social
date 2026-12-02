@@ -326,6 +326,9 @@ msgstr[1] "Members"
 msgid "Scroll tabs right"
 msgstr "Scroll tabs right"
 
+msgid "Tabs"
+msgstr "Tabs"
+
 msgid "Activities"
 msgstr "Activities"
 
@@ -1144,6 +1147,9 @@ msgstr "Connect Wallet"
 
 msgid "Wallet addresses"
 msgstr "Wallet addresses"
+
+msgid "Add one vote for {label}"
+msgstr "Add one vote for {label}"
 
 msgid "Not supported route"
 msgstr "Not supported route"
@@ -2757,6 +2763,9 @@ msgstr "Buy"
 
 msgid "Cancel all"
 msgstr "Cancel all"
+
+msgid "Remove one vote for {label}"
+msgstr "Remove one vote for {label}"
 
 msgid "Stop loss"
 msgstr "Stop loss"

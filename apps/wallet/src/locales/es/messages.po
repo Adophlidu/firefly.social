@@ -326,6 +326,9 @@ msgstr[1] "Miembros"
 msgid "Scroll tabs right"
 msgstr "Desplazar pestañas a la derecha"
 
+msgid "Tabs"
+msgstr ""
+
 msgid "Activities"
 msgstr "Actividades"
 
@@ -1144,6 +1147,9 @@ msgstr "Conectar billetera"
 
 msgid "Wallet addresses"
 msgstr "Direcciones de billetera"
+
+msgid "Add one vote for {label}"
+msgstr ""
 
 msgid "Not supported route"
 msgstr "Ruta no compatible"
@@ -2757,6 +2763,9 @@ msgstr "Comprar"
 
 msgid "Cancel all"
 msgstr "Cancelar todo"
+
+msgid "Remove one vote for {label}"
+msgstr ""
 
 msgid "Stop loss"
 msgstr "stop loss"

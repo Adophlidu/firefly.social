@@ -323,6 +323,9 @@ msgstr[0] "成员"
 msgid "Scroll tabs right"
 msgstr "向右滚动标签"
 
+msgid "Tabs"
+msgstr ""
+
 msgid "Activities"
 msgstr "活动"
 
@@ -1140,6 +1143,9 @@ msgstr "连接钱包"
 
 msgid "Wallet addresses"
 msgstr "钱包地址"
+
+msgid "Add one vote for {label}"
+msgstr ""
 
 msgid "Not supported route"
 msgstr "不支持该路径"
@@ -2742,6 +2748,9 @@ msgstr "买入"
 
 msgid "Cancel all"
 msgstr "全部取消"
+
+msgid "Remove one vote for {label}"
+msgstr ""
 
 msgid "Stop loss"
 msgstr "止损"
