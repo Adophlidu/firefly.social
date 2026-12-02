@@ -237,10 +237,7 @@ export function TabBarItem<E extends ElementType = 'button'>({
             disabled={as ? undefined : disabled}
             aria-disabled={as && disabled ? true : undefined}
             tabIndex={selected ? 0 : -1}
-            className={cn(
-                'focus-visible:ring-highlight outline-none focus-visible:ring-2',
-                className,
-            )}
+            className={cn('focus-visible:ring-highlight outline-none focus-visible:ring-2', className)}
             onMouseDown={(event: MouseEvent<HTMLElement>) => {
                 props.onMouseDown?.(event as MouseEvent<HTMLButtonElement>);
                 selectedOnMouseDownRef.current = selected;
