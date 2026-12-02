@@ -86,14 +86,14 @@ export const WalletCard = memo<AddressCardProps>(function WalletCard({ address, 
             <div
                 {...rest}
                 className={cn(
-                    'flex cursor-default items-center gap-1.5 rounded-2xl border border-line bg-lightBg p-3',
+                    'flex cursor-default items-center gap-3 rounded-2xl border border-line bg-lightBg p-3',
                     rest.className,
                 )}
                 onClick={(e) => {
                     e.stopPropagation();
                 }}
             >
-                <Link className="shrink-0 rounded-full ring ring-primaryBottom" href={profileUrl}>
+                <Link className="shrink-0 rounded-full ring-2 ring-primaryBottom" href={profileUrl}>
                     <Avatar
                         className="size-12 overflow-hidden rounded-full bg-bg"
                         loading="lazy"
@@ -126,7 +126,12 @@ export const WalletCard = memo<AddressCardProps>(function WalletCard({ address, 
                             {formatAddress(address, 4)}
                         </Link>
                         <CopyTextButton text={address} />
-                        <AddressLink address={address} networkType={networkType ?? NetworkType.Ethereum} size={14} />
+                        <AddressLink
+                            address={address}
+                            networkType={networkType ?? NetworkType.Ethereum}
+                            size={16}
+                            className="-my-1.5 inline-flex size-7 shrink-0 items-center justify-center rounded-md align-middle transition-colors hover:bg-lightBg active:bg-lightBg"
+                        />
                     </div>
                 </div>
                 <div className="ml-auto flex flex-col items-end gap-1">
