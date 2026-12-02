@@ -87,6 +87,10 @@
     --color-success: 14 129 4; /* #0e8104 */
     /* Solid success fill under white text (perps Buy). Same as light `success`, which now clears 4.5:1; dark mode inherits it because dark `success` is a lighter text green. */
     --color-success-solid: 14 129 4; /* #0e8104 */
+    /* Solid danger fill under white text. Same as light `danger`; dark mode inherits it because dark `danger` is a brighter text red. */
+    --color-danger-solid: 223 2 46; /* #df022e */
+    /* Boundary of a text field (WCAG 1.4.11): 3.16:1 on lightBg, 3.44:1 on white. Dividers keep `line`. */
+    --color-field-border: #8a8a8f;
     --color-fail: 255 53 69; /* #ff3545 */
     --color-light-warn: 255 122 85; /* #ff7a55 */
     --color-light-highlight: 172 157 246; /* #ac9df6 */
@@ -144,6 +148,8 @@
         --color-warn: 255 177 0; /* #ffb100 */
         /* Light `success` is darkened for 4.5:1 on white; dark text keeps the brighter green. */
         --color-success: 61 194 51; /* #3dc233 */
+        /* Field boundary: 3.2:1 or more on bottom, bg and darkBottom. */
+        --color-field-border: rgba(255, 255, 255, 0.4); /* #ffffff66 */
         --color-lens-primary: 154 227 42; /* #9ae32a */
         --color-twitter-primary: 29 161 243; /* #1da1f3 */
         --color-farcaster-primary: 146 80 255; /* #9250ff */
@@ -281,6 +287,10 @@
     --color-success: 14 129 4; /* #0e8104 */
     /* Solid success fill under white text (perps Buy). Same as light `success`, which now clears 4.5:1; dark mode inherits it because dark `success` is a lighter text green. */
     --color-success-solid: 14 129 4; /* #0e8104 */
+    /* Solid danger fill under white text. Same as light `danger`; dark mode inherits it because dark `danger` is a brighter text red. */
+    --color-danger-solid: 223 2 46; /* #df022e */
+    /* Boundary of a text field (WCAG 1.4.11): 3.16:1 on lightBg, 3.44:1 on white. Dividers keep `line`. */
+    --color-field-border: #8a8a8f;
     --color-fail: 255 53 69; /* #ff3545 */
     --color-light-warn: 255 122 85; /* #ff7a55 */
     --color-light-highlight: 172 157 246; /* #ac9df6 */
@@ -326,6 +336,8 @@
     --color-warn: 255 177 0; /* #ffb100 */
     /* Light `success` is darkened for 4.5:1 on white; dark text keeps the brighter green. */
     --color-success: 61 194 51; /* #3dc233 */
+    /* Field boundary: 3.2:1 or more on bottom, bg and darkBottom. */
+    --color-field-border: rgba(255, 255, 255, 0.4); /* #ffffff66 */
     --color-lens-primary: 154 227 42; /* #9ae32a */
     --color-twitter-primary: 29 161 243; /* #1da1f3 */
     --color-farcaster-primary: 146 80 255; /* #9250ff */

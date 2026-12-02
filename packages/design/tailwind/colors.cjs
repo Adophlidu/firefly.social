@@ -57,6 +57,8 @@ module.exports = {
     fireflyBrand: 'rgb(var(--color-firefly-brand-rgb) / <alpha-value>)',
     success: 'rgb(var(--color-success) / <alpha-value>)',
     successSolid: 'rgb(var(--color-success-solid) / <alpha-value>)',
+    dangerSolid: 'rgb(var(--color-danger-solid) / <alpha-value>)',
+    fieldBorder: 'var(--color-field-border)',
     fail: 'rgb(var(--color-fail) / <alpha-value>)',
     lightWarn: 'rgb(var(--color-light-warn) / <alpha-value>)',
     lightHighlight: 'rgb(var(--color-light-highlight) / <alpha-value>)',

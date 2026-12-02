@@ -23,7 +23,7 @@ const SOLID: Record<BadgeTone, string> = {
     neutral: 'bg-secondaryMain text-white',
     highlight: 'bg-highlight text-white',
     success: 'bg-success text-white',
-    danger: 'bg-danger text-white',
+    danger: 'bg-dangerSolid text-white',
     warn: 'bg-warn text-white',
 };
 

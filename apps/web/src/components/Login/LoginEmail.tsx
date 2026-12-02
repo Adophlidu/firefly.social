@@ -110,7 +110,7 @@ export function LoginEmail() {
                 </Trans>
             </h2>
             <div className="flex w-[300px] flex-col gap-5 max-md:w-full">
-                <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
+                <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl border border-fieldBorder bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
                     <MailIcon width={18} height={18} className="absolute left-3 shrink-0" />
                     <input
                         ref={emailRef}
@@ -144,7 +144,7 @@ export function LoginEmail() {
                     ) : null}
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                    <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
+                    <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl border border-fieldBorder bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
                         <LockIcon width={18} height={18} className="absolute left-3 shrink-0" />
                         <input
                             ref={passcodeRef}

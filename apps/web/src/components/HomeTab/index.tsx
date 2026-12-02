@@ -286,7 +286,7 @@ export function HomeTabs({
                                         {x === Source.Swap && !hasOpenSwap ? (
                                             <span className="relative">
                                                 {resolveSourceUIName(x)}
-                                                <span className="absolute -top-2 right-[-18px] rounded-full bg-danger px-1 py-0.5 text-[9px] leading-[9px] text-white">
+                                                <span className="absolute -top-2 right-[-18px] rounded-full bg-dangerSolid px-1 py-0.5 text-[9px] leading-[9px] text-white">
                                                     <Trans>New</Trans>
                                                 </span>
                                             </span>

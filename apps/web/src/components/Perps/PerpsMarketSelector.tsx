@@ -478,7 +478,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                     );
                 const panelContent = (
                     <div className={cn({ [styles.mobileMarketSheetContent]: isMobile })}>
-                        <label className="flex h-10 shrink-0 items-center gap-2 rounded-xl bg-lightBg px-3 text-second focus-within:ring-1 focus-within:ring-highlight">
+                        <label className="flex h-10 shrink-0 items-center gap-2 rounded-xl border border-fieldBorder bg-lightBg px-3 text-second focus-within:ring-1 focus-within:ring-highlight">
                             <SearchIcon className="size-5 shrink-0" />
                             <input
                                 type="search"

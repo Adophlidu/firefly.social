@@ -20,7 +20,7 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
     secondary: 'bg-lightBg text-secondary-foreground shadow-sm hover:bg-lightBg/80',
     ghost: 'hover:bg-accent hover:text-accent-foreground',
     link: 'text-primary underline-offset-4 hover:underline',
-    danger: 'bg-danger text-bg shadow hover:bg-danger/90 dark:text-white dark:hover:bg-danger/90',
+    danger: 'bg-dangerSolid text-bg shadow hover:bg-dangerSolid/90 dark:text-white',
 };
 
 const SIZE_CLASS: Record<ButtonSize, string> = {

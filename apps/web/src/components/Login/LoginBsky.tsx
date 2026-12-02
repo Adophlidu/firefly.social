@@ -260,7 +260,7 @@ export function LoginBsky() {
                     <Trans>Enter your username and password to sign in instantly</Trans>
                 </h2>
 
-                <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
+                <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl border border-fieldBorder bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
                     <AtIcon width={18} height={18} className="absolute left-3 shrink-0" />
                     <input
                         disabled={loading}
@@ -287,7 +287,7 @@ export function LoginBsky() {
                         />
                     ) : null}
                 </div>
-                <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
+                <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl border border-fieldBorder bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
                     <LockIcon width={18} height={18} className="absolute left-3 shrink-0" />
                     <input
                         disabled={loading}
@@ -324,7 +324,7 @@ export function LoginBsky() {
                         onClick={() => setShowPassword((show) => !show)}
                     />
                 </div>
-                <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
+                <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl border border-fieldBorder bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
                     <ServiceUrlIcon className="absolute left-3 size-[18px] shrink-0" />
                     <input
                         disabled={loading}
@@ -381,7 +381,7 @@ export function LoginBsky() {
                     ) : null}
                 </div>
                 {show2FAInput ? (
-                    <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
+                    <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl border border-fieldBorder bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
                         <ShieldCheckIcon width={18} height={18} className="absolute left-3 shrink-0" />
                         <input
                             disabled={loading}

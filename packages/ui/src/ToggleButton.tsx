@@ -42,7 +42,7 @@ export const ToggleButton = memo<ToggleButtonProps>(function ToggleButton({
                     'border-main text-main hover:border-danger hover:bg-danger/50 hover:text-danger border':
                         tone === 'main' && active,
                     'border-danger text-danger border': tone === 'danger' && !active,
-                    'border-danger bg-danger border text-white hover:border-opacity-50': tone === 'danger' && active,
+                    'border-dangerSolid bg-dangerSolid border text-white hover:border-opacity-50': tone === 'danger' && active,
                 },
                 className,
             )}

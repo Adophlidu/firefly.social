@@ -104,6 +104,13 @@ export default function ColorsPage() {
                     usage="Stronger border"
                     count={66}
                 />
+                <ColorSwatch
+                    name="fieldBorder"
+                    className="bg-fieldBorder"
+                    cssVar="--color-field-border"
+                    usage="Text field boundary (3:1)"
+                    count={10}
+                />
             </Section>
 
             <Section title="Accent" contentClassName={SWATCH_GRID}>
@@ -138,6 +145,13 @@ export default function ColorsPage() {
                     cssVar="--color-danger"
                     usage="Errors, destructive"
                     count={124}
+                />
+                <ColorSwatch
+                    name="dangerSolid"
+                    className="bg-dangerSolid"
+                    cssVar="--color-danger-solid"
+                    usage="Solid danger fill under white text"
+                    count={9}
                 />
                 <ColorSwatch
                     name="commonDanger"

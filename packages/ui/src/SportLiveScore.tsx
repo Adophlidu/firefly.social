@@ -37,7 +37,7 @@ function formatMultipleScores(scores: SportScore[]) {
 export const SportLiveScore = memo(function SportLiveScore({ scores, period }: SportLiveScoreProps) {
     return (
         <div className="flex items-center gap-2">
-            <span className="bg-danger rounded px-1.5 py-0.5 text-xs font-bold text-white">
+            <span className="bg-dangerSolid rounded px-1.5 py-0.5 text-xs font-bold text-white">
                 <Trans>LIVE</Trans>
             </span>
             {period ? <span className="text-second text-xs">{period}</span> : null}

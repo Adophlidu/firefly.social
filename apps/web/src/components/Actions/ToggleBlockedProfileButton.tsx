@@ -31,7 +31,7 @@ export const ToggleBlockedProfileButton = memo(function ToggleBlockedProfileButt
             ref={hoverRef}
             className={cn(
                 'flex h-8 items-center justify-center rounded-full border text-medium font-semibold transition-all',
-                isHover ? 'border-danger border-opacity-50' : 'border-danger bg-danger text-white',
+                isHover ? 'border-danger border-opacity-50' : 'border-dangerSolid bg-dangerSolid text-white',
                 variant === 'text' ? 'min-w-[112px]' : 'size-8 shrink-0 !border-transparent',
                 className,
             )}

@@ -10,8 +10,8 @@ function inputClassName({
     className?: string;
 } = {}) {
     return cn(
-        'bg-bg text-main leading-12 h-12 w-full rounded-2xl border-none !outline-offset-0 ring-0 duration-100 focus:bg-transparent focus:outline-1',
-        error ? 'focus:shadow-inputDanger focus:ring-fail/50' : 'focus:ring-highlight/50',
+        'bg-bg text-main leading-12 h-12 w-full border-fieldBorder rounded-2xl border !outline-offset-0 ring-0 duration-100 focus:bg-transparent focus:outline-1',
+        error ? 'border-danger focus:shadow-inputDanger focus:ring-fail/50' : 'focus:ring-highlight/50',
         className,
     );
 }
