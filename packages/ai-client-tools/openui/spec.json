@@ -22,7 +22,7 @@
             "description": "One line of body text inside a block, such as a label next to a value. Plain text, no markdown."
         },
         "Caption": {
-            "signature": "Caption(value: string, textAlign?: \"start\" | \"center\" | \"end\", size?: \"xs\" | \"sm\")",
+            "signature": "Caption(value: string, textAlign?: \"start\" | \"center\" | \"end\", size?: \"xs\" | \"sm\", tone?: \"neutral\" | \"success\" | \"danger\" | \"warning\")",
             "description": "One small secondary line under a Title or Text: the breakdown, unit or qualifier. Plain text. Use size \"xs\" for metadata such as the data source or an as-of date."
         },
         "Card": {
@@ -42,8 +42,8 @@
             "description": "A vertical list of labelled facts about one thing: contract address, launch date, holders, audit status. Use it for 4 to 12 details; for 2 to 4 headline numbers use Stats."
         },
         "KeyValueItem": {
-            "signature": "KeyValueItem(label: string, value: string, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\", copy?: boolean)",
-            "description": "One row of a KeyValue list: a short label and its value, both plain text. `color` tints the value when it is a verdict: success is good, danger is bad, warning needs care. Set `copy` to true for a value the reader will paste somewhere, such as a contract address or a transaction hash: the row gets a copy button and the value stays text."
+            "signature": "KeyValueItem(label: string, value: string, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\", copy?: boolean, shortAddress?: boolean)",
+            "description": "One row of a KeyValue list: a short label and its value, both plain text. `color` tints the value when it is a verdict: success is good, danger is bad, warning needs care. Set `copy` to true for a value the reader will paste somewhere, such as a contract address or a transaction hash: the row gets a copy button and the value stays text. Set `shortAddress` to true to display addresses and hashes in short form like \"0x1234…abcd\"; the full value stays in the title tooltip and the copy button."
         },
         "Timeline": {
             "signature": "Timeline(items: TimelineItem[])",
@@ -75,7 +75,7 @@
         },
         "List": {
             "signature": "List(items: ListItem[])",
-            "description": "A bulleted list of 3 to 8 ListItem points inside a block or a Card: the reasons for a verdict, the risks of a trade, the requirements to qualify. Use Timeline instead for ordered steps or dated events, and KeyValue for labelled facts. For pros and cons, put two Lists in a Col each inside a Row."
+            "description": "A bulleted list of 3 to 8 ListItem points inside a block or a Card: the reasons for a verdict, the risks of a trade, the requirements to qualify. Use it for related points that are all one kind of thing. Use Timeline instead for ordered steps or dated events, and KeyValue for labelled facts. For pros and cons, put two Lists in a Col each inside a Row. Do not use List for unrelated mixed information or single facts."
         },
         "ListItem": {
             "signature": "ListItem(text: string, tone?: \"neutral\" | \"success\" | \"danger\" | \"warning\")",
@@ -83,19 +83,19 @@
         },
         "Callout": {
             "signature": "Callout(body: string, title?: string, tone?: \"neutral\" | \"success\" | \"danger\" | \"warning\")",
-            "description": "One or two sentences of plain text on a tinted surface, for the thing the reader must see before acting: an unverified contract, high slippage, stale data, a market that resolves soon. `title` is an optional short lead. `tone`: warning needs care, danger is a risk of loss, success is good news, neutral is a plain note. Use Badge instead for a one-to-three-word verdict; use at most one Callout per block."
+            "description": "One or two sentences of plain text on a tinted surface, for the thing the reader must see before acting: an unverified contract, high slippage, stale data, a market that resolves soon. `title` is an optional short lead. `tone`: warning needs care, danger is a risk of loss, success is good news, neutral is a plain note. Use it for one important warning or note. Use Badge instead for a one-to-three-word verdict; use at most one Callout per block. Do not use Callout for every paragraph or for general information."
         },
         "Table": {
             "signature": "Table(columns: string[], rows: {cells: {value: string, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\"}[]}[])",
-            "description": "A table comparing 3 or more tokens, wallets or outcomes on the same 2 to 6 columns, such as {cells: [{value: \"ETH\"}, {value: \"$3,120\"}, {value: \"+2.1%\", color: \"success\"}]} per row, 2 to 8 rows. Every cell is a plain string copied from a tool result; `color` tints it: success is good, danger is bad, warning needs care. Each row has exactly one cell per column, or it is dropped. Cells never hold other nodes. Use a Row of two Cards to compare two things, KeyValue for the details of one thing, DataChart for a series over time, and EntityList for a list of entities the reader can open."
+            "description": "A table comparing 3 or more tokens, wallets or outcomes on the same 2 to 6 columns, such as {cells: [{value: \"ETH\"}, {value: \"$3,120\"}, {value: \"+2.1%\", color: \"success\"}]} per row, 2 to 8 rows. Use it for comparing multiple items (3+ rows) across the same attributes (2+ columns). Every cell is a plain string copied from a tool result; `color` tints it: success is good, danger is bad, warning needs care. Each row has exactly one cell per column, or it is dropped. Cells never hold other nodes. Use a Row of two Cards to compare two things, KeyValue for the details of one thing, DataChart for a series over time, and EntityList for a list of entities the reader can open. Do not use Table for lists with one column or comparisons with only two rows."
         },
         "Stack": {
             "signature": "Stack(items: {label: string, value: number, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\"}[])",
-            "description": "One bar split into 2 to 6 parts of a whole, with a legend: a supply split, portfolio weights, the odds of several outcomes that have no PredictionEvent. Each item is {label, value, color?}; `value` is a non-negative quantity copied from a tool result, and the bar shows its share of the sum. Use Progress instead for a single share, and PredictionEvent for a prediction market it can identify."
+            "description": "One bar split into 2 to 6 parts of a whole, with a legend: a supply split, portfolio weights, the odds of several outcomes that have no PredictionEvent. Use it when showing parts of a whole that add up to 100%. Each item is {label, value, color?}; `value` is a non-negative quantity copied from a tool result, and the bar shows its share of the sum. Use Progress instead for a single share, and PredictionEvent for a prediction market it can identify. Do not use Stack for unrelated values that are not parts of one total."
         },
         "Range": {
             "signature": "Range(min: number, max: number, value: number, label?: string, unit?: string)",
-            "description": "A marker showing where one value sits between a low and a high end: a 24h low and high around the price, a liquidation price against the mark price. `min`, `max` and `value` are numbers copied from a tool result; `label` names the reading and `unit` is a suffix such as \"USD\" or \"%\". Use it instead of three Stats when the position matters; use Progress for a share of 100 and Gauge for a 0 to 100 score."
+            "description": "A marker showing where one value sits between a low and a high end: a 24h low and high around the price, a liquidation price against the mark price. Use it when the position between two bounds matters. `min`, `max` and `value` are numbers copied from a tool result; `label` names the reading and `unit` is a suffix such as \"USD\" or \"%\". Use it instead of three Stats when the position matters; use Progress for a share of 100 and Gauge for a 0 to 100 score. Do not use Range for a single value without meaningful bounds."
         },
         "TokenCard": {
             "signature": "TokenCard(coingecko_id?: string, chain_id?: number, address?: string, symbol?: string)",
@@ -609,6 +609,15 @@
                         "enum": [
                             "xs",
                             "sm"
+                        ]
+                    },
+                    "tone": {
+                        "type": "string",
+                        "enum": [
+                            "neutral",
+                            "success",
+                            "danger",
+                            "warning"
                         ]
                     }
                 },
@@ -1373,6 +1382,9 @@
                     },
                     "copy": {
                         "type": "boolean"
+                    },
+                    "shortAddress": {
+                        "type": "boolean"
                     }
                 },
                 "required": [
@@ -1380,7 +1392,7 @@
                     "value"
                 ],
                 "additionalProperties": false,
-                "description": "One row of a KeyValue list: a short label and its value, both plain text. `color` tints the value when it is a verdict: success is good, danger is bad, warning needs care. Set `copy` to true for a value the reader will paste somewhere, such as a contract address or a transaction hash: the row gets a copy button and the value stays text."
+                "description": "One row of a KeyValue list: a short label and its value, both plain text. `color` tints the value when it is a verdict: success is good, danger is bad, warning needs care. Set `copy` to true for a value the reader will paste somewhere, such as a contract address or a transaction hash: the row gets a copy button and the value stays text. Set `shortAddress` to true to display addresses and hashes in short form like \"0x1234…abcd\"; the full value stays in the title tooltip and the copy button."
             },
             "Timeline": {
                 "type": "object",

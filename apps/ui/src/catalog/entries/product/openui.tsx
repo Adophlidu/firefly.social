@@ -62,8 +62,13 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
             examples: [
                 demo(
                     'text',
-                    'Title(value, size?, weight?, textAlign?), Text(value, weight?, color?, textAlign?), Caption(value, textAlign?, size?).',
+                    'Title(value, size?, weight?, textAlign?), Text(value, weight?, color?, textAlign?), Caption(value, textAlign?, size?, tone?).',
                     'textStyles',
+                ),
+                demo(
+                    'caption tones',
+                    'Caption(value, textAlign?, size?, tone?): tone colours the text with success, warning, danger or neutral (default).',
+                    'captionTones',
                 ),
                 demo('comparison', 'A Row of two Cols comparing values.', 'comparison'),
                 demo('centered', 'align = "center" on Box, Row and Col.', 'centeredRow'),
@@ -119,6 +124,16 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                     'key-value with copy',
                     'KeyValueItem(label, value, color?, copy?): copy adds a button that copies the value; the value stays text and never becomes a link. A value too long for the right-hand column drops under its label and wraps between words, or anywhere for an address.',
                     'keyValueCopy',
+                ),
+                demo(
+                    'short address display',
+                    'KeyValueItem(label, value, color?, copy?, shortAddress?): shortAddress displays addresses and hashes as "0x1234…abcd"; the full value stays in the title tooltip and copy button.',
+                    'keyValueShortAddress',
+                ),
+                demo(
+                    'narrow width',
+                    'A KeyValue on a narrow column: long values drop under their labels instead of running over the next column.',
+                    'keyValueNarrow',
                 ),
                 demo(
                     'key-value in cards',

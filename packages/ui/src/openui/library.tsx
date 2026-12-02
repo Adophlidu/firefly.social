@@ -103,13 +103,15 @@ const Caption = defineComponent({
         value: z.string(),
         textAlign: ALIGN.optional(),
         size: z.enum(['xs', 'sm']).optional(),
+        tone: TONE.optional(),
     }),
     component: ({ props }) => (
         <div
             className={cn(
-                'text-second max-w-full break-words',
+                'max-w-full break-words',
                 lookup(CAPTION_SIZE, props.size, 'sm'),
                 lookup(TEXT_ALIGN, props.textAlign, 'start'),
+                toneClass(props.tone, 'label'),
             )}
         >
             {props.value}
@@ -258,18 +260,30 @@ const Stats = defineComponent({
 /** Past this many characters a value drops under its label instead of squeezing into a narrow column. */
 const LONG_VALUE_LENGTH = 24;
 
+/**
+ * Formats an address or hash as a short form like "0x1234…abcd" when it looks
+ * like an Ethereum address or transaction hash. Otherwise returns the original value.
+ */
+function formatShortAddress(value: string): string {
+    const trimmed = value.trim();
+    if (!/^0x[0-9a-fA-F]{40,}$/.test(trimmed)) return value;
+    return `${trimmed.slice(0, 6)}…${trimmed.slice(-4)}`;
+}
+
 const KeyValueItem = defineComponent({
     name: 'KeyValueItem',
     description:
-        'One row of a KeyValue list: a short label and its value, both plain text. `color` tints the value when it is a verdict: success is good, danger is bad, warning needs care. Set `copy` to true for a value the reader will paste somewhere, such as a contract address or a transaction hash: the row gets a copy button and the value stays text.',
+        'One row of a KeyValue list: a short label and its value, both plain text. `color` tints the value when it is a verdict: success is good, danger is bad, warning needs care. Set `copy` to true for a value the reader will paste somewhere, such as a contract address or a transaction hash: the row gets a copy button and the value stays text. Set `shortAddress` to true to display addresses and hashes in short form like "0x1234…abcd"; the full value stays in the title tooltip and the copy button.',
     props: z.object({
         label: z.string(),
         value: z.string(),
         color: TONE.optional(),
         copy: z.boolean().optional(),
+        shortAddress: z.boolean().optional(),
     }),
     component: ({ props }) => {
         const value = typeof props.value === 'string' ? props.value : '';
+        const displayValue = props.shortAddress === true ? formatShortAddress(value) : value;
         const long = value.length > LONG_VALUE_LENGTH;
         return (
             <div
@@ -292,8 +306,9 @@ const KeyValueItem = defineComponent({
                             long ? 'text-start' : 'text-end',
                             toneClass(props.color, 'text'),
                         )}
+                        title={props.shortAddress === true && displayValue !== value ? value : undefined}
                     >
-                        {value}
+                        {displayValue}
                     </span>
                     {props.copy === true && value ? <CopyTextButton text={value} className="shrink-0" /> : null}
                 </dd>

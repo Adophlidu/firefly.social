@@ -84,6 +84,27 @@ describe('OpenUI truncated text', () => {
     });
 });
 
+describe('OpenUI Caption tone', () => {
+    it('applies tone classes to Caption', () => {
+        const html = render(
+            'root = Box([a, b, c, d])\na = Caption("Success message", "start", "sm", "success")\nb = Caption("Warning message", "start", "sm", "warning")\nc = Caption("Danger message", "start", "sm", "danger")\nd = Caption("Neutral message", "start", "sm", "neutral")',
+        );
+        expect(html).toContain('Success message');
+        expect(html).toContain('Warning message');
+        expect(html).toContain('Danger message');
+        expect(html).toContain('Neutral message');
+        expect(html).toContain('text-success');
+        expect(html).toContain('text-warn');
+        expect(html).toContain('text-danger');
+    });
+
+    it('defaults to neutral tone without the prop', () => {
+        const html = render('root = Box([c])\nc = Caption("Default caption")');
+        expect(html).toContain('Default caption');
+        expect(html).toContain('text-second');
+    });
+});
+
 describe('OpenUI Gauge', () => {
     it('places the value inside the dial instead of a fixed margin', () => {
         const html = render('root = Box([r])\nr = Row([a, b, c])\na = Gauge(20)\nb = Gauge(50)\nc = Gauge(80)');

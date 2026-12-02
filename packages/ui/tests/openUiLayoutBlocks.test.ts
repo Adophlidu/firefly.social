@@ -197,6 +197,27 @@ describe('OpenUI KeyValueItem copy', () => {
         expect(html).toContain('[overflow-wrap:anywhere]');
         expect(html).not.toContain('break-all');
     });
+
+    it('displays addresses in short form when shortAddress is true', () => {
+        const html = render(
+            `root = Box([k])\nk = KeyValue([i])\ni = KeyValueItem("Contract", "${address}", null, true, true)`,
+        );
+        expect(html).toContain('0x6982…1933');
+        expect(html).not.toContain(address);
+        expect(html).toContain(`title="${address}"`);
+        expect(iconButtonClicks).toHaveLength(1);
+        iconButtonClicks[0]?.({});
+        expect(copyText).toHaveBeenCalledWith(address);
+    });
+
+    it('displays non-address values normally even with shortAddress=true', () => {
+        const plainValue = 'Some normal text value';
+        const html = render(
+            `root = Box([k])\nk = KeyValue([i])\ni = KeyValueItem("Note", "${plainValue}", null, false, true)`,
+        );
+        expect(html).toContain(plainValue);
+        expect(html).not.toContain('…');
+    });
 });
 
 describe('OpenUI layout blocks', () => {

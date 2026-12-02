@@ -290,6 +290,19 @@ b = KeyValueItem("Deploy tx", "0x9b3a7c1e2f8d4a6b5c0e1f2a3b4c5d6e7f8091a2b3c4d5e
 c = KeyValueItem("Audit", "Audited by CertiK in May 2023, no critical findings", "success")
 d = KeyValueItem("Ownership status after the April 2023 renounce transaction", "Renounced")`;
 
+const KEY_VALUE_SHORT_ADDRESS = `root = Box([t, kv])
+t = Text("USDT on Ethereum", "semibold")
+kv = KeyValue([a, b, c])
+a = KeyValueItem("Contract", "0xdAC17F958D2ee523a2206206994597C13D831ec7", null, true, true)
+b = KeyValueItem("Owner", "0x5041ed759Dd4aFc3a72b8192C143F72f4724081A", null, false, true)
+c = KeyValueItem("Deployer", "0x36928500Bc1dCd7af6a2B4008875CC336b927D57", null, true, true)`;
+
+const KEY_VALUE_NARROW = `root = Box([kv])
+kv = KeyValue([a, b, c])
+a = KeyValueItem("Contract", "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984", null, true)
+b = KeyValueItem("Supply", "1,000,000,000 UNI")
+c = KeyValueItem("Note", "The contract address wraps to multiple lines on a narrow column instead of running over the next one")`;
+
 const BADGE_CLIPPED = `root = Box([r])
 r = Row([a, b, c])
 a = Badge("Bullish", "success")
@@ -301,6 +314,13 @@ r = Row([a, b, c])
 a = Gauge(18, "Fear & Greed", [{to: 25, label: "Extreme fear", color: "danger"}, {to: 50, label: "Fear", color: "warning"}, {to: 100, label: "Greed", color: "success"}])
 b = Gauge(64, "Utilisation")
 c = Gauge(100, "Health score", [{to: 50, label: "Weak", color: "danger"}, {to: 100, label: "Strong", color: "success"}])`;
+
+const CAPTION_TONES = `root = Box([a, b, c, d, e])
+a = Title("Price alert triggered", "md")
+b = Caption("Your ETH price alert at $1,850 was reached", "start", "sm", "success")
+c = Caption("Warning: High network congestion", "start", "sm", "warning")
+d = Caption("Error: Failed to fetch latest data", "start", "sm", "danger")
+e = Caption("Last updated 2 hours ago", "start", "xs")`;
 
 const BLOCKS_IN_CARD = `root = Box([c])
 c = Card([t, cap, n, d, l, d2, tb])
@@ -356,6 +376,9 @@ export const OPENUI_PROGRAMS = {
     stack: STACK,
     range: RANGE,
     keyValueCopy: KEY_VALUE_COPY,
+    keyValueShortAddress: KEY_VALUE_SHORT_ADDRESS,
+    keyValueNarrow: KEY_VALUE_NARROW,
+    captionTones: CAPTION_TONES,
     badgeClipped: BADGE_CLIPPED,
     gaugeRowThree: GAUGE_ROW_THREE,
     blocksInCard: BLOCKS_IN_CARD,
@@ -446,6 +469,9 @@ ${fence(PROS_CONS)}`,
     stack: fence(STACK),
     range: fence(RANGE),
     keyValueCopy: fence(KEY_VALUE_COPY),
+    keyValueShortAddress: fence(KEY_VALUE_SHORT_ADDRESS),
+    keyValueNarrow: fence(KEY_VALUE_NARROW),
+    captionTones: fence(CAPTION_TONES),
     badgeClipped: fence(BADGE_CLIPPED),
     gaugeRowThree: fence(GAUGE_ROW_THREE),
     blocksInCard: `NEWT is a three-day-old token, so treat every number below with care.
