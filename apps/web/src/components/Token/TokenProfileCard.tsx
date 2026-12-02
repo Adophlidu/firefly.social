@@ -218,15 +218,17 @@ export const TokenProfileCard = memo<Props>(function TokenProfileCard({ symbol, 
                     ) : null}
                 </div>
                 {tokenInfos.length > 1 ? (
-                    <div
-                        className="ml-auto flex cursor-pointer items-center gap-1 self-start"
+                    <button
+                        type="button"
+                        className="ml-auto flex cursor-pointer items-center gap-1 self-start rounded-md outline-none focus-visible:ring-2 focus-visible:ring-highlight"
+                        aria-expanded={openSwitcher}
                         onClick={() => setOpenSwitcher(true)}
                     >
-                        <div className="text-sm font-bold leading-[18px] text-main">
+                        <span className="text-sm font-bold leading-[18px] text-main">
                             <Trans>View similar symbols</Trans>
-                        </div>
+                        </span>
                         <ChevronUpIcon className="rotate-180" width={20} height={20} />
-                    </div>
+                    </button>
                 ) : null}
             </div>
             {showRisks && tokenSecurity ? (

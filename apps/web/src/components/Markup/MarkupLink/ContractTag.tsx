@@ -45,7 +45,7 @@ export const ContractTag = memo<ContractTagProps>(function ContractTag({ detecte
                 height={15}
             />
             <Link
-                className="cursor-pointer text-highlight hover:underline"
+                className="cursor-pointer text-highlight underline"
                 onClick={(e) => {
                     e.stopPropagation();
                 }}

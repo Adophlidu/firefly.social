@@ -18,7 +18,7 @@ export const DomainTag = memo<DomainTagProps>(function DomainTag({ title, ...res
         return (
             <Link
                 onClick={stopPropagation}
-                className="text-highlight hover:underline"
+                className="text-highlight underline"
                 href={resolveSearchUrl(title, SearchType.Profiles)}
             >
                 {title}
