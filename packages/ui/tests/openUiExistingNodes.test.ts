@@ -105,9 +105,7 @@ describe('isolateNode', () => {
     });
 
     it('keeps the rest of the block when nodes are isolated', () => {
-        const html = render(
-            'root = Box([a, b])\na = Badge("Kept")\nb = Timeline([i])\ni = TimelineItem("Also kept")',
-        );
+        const html = render('root = Box([a, b])\na = Badge("Kept")\nb = Timeline([i])\ni = TimelineItem("Also kept")');
         expect(html).toContain('Kept');
         expect(html).toContain('Also kept');
     });

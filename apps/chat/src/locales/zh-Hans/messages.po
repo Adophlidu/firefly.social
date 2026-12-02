@@ -1144,6 +1144,9 @@ msgstr[0] "# 条结果：{query}"
 msgid "High effort"
 msgstr "深度思考"
 
+msgid "Current"
+msgstr "当前"
+
 msgid "See what Firefly AI can do"
 msgstr "看看 Firefly AI 能做什么"
 
@@ -2562,6 +2565,3 @@ msgstr "重试（{retryIn} 秒）"
 msgid "# wallet"
 msgid_plural "# wallets"
 msgstr[0] "# 个钱包"
-
-msgid "Current"
-msgstr "当前"

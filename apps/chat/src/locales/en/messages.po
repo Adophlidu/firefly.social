@@ -1152,6 +1152,9 @@ msgstr[1] "# results for {query}"
 msgid "High effort"
 msgstr "High effort"
 
+msgid "Current"
+msgstr "Current"
+
 msgid "See what Firefly AI can do"
 msgstr "See what Firefly AI can do"
 
@@ -2580,6 +2583,3 @@ msgid "# wallet"
 msgid_plural "# wallets"
 msgstr[0] "# wallet"
 msgstr[1] "# wallets"
-
-msgid "Current"
-msgstr "Current"

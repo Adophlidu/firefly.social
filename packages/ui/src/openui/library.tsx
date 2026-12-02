@@ -182,7 +182,10 @@ function ProgressBar({ value, label, color }: { value: number; label?: string; c
                 aria-labelledby={hasLabel ? labelId : undefined}
                 className="bg-bg h-1.5 w-full overflow-hidden rounded-full"
             >
-                <div className={cn('h-full rounded-full', toneClass(color, 'solid'))} style={{ width: `${percent}%` }} />
+                <div
+                    className={cn('h-full rounded-full', toneClass(color, 'solid'))}
+                    style={{ width: `${percent}%` }}
+                />
             </div>
         </div>
     );
@@ -334,16 +337,7 @@ function Container({ className, children, ...rest }: { className: string; childr
 
 const cardRefs = openUiCards.map((card) => card.ref);
 /** Leaves that may also sit side by side in a Row. */
-const textRefs = [
-    Title.ref,
-    Text.ref,
-    Caption.ref,
-    Badge.ref,
-    Progress.ref,
-    Stack.ref,
-    Range.ref,
-    Link.ref,
-] as const;
+const textRefs = [Title.ref, Text.ref, Caption.ref, Badge.ref, Progress.ref, Stack.ref, Range.ref, Link.ref] as const;
 const leafRefs = [...textRefs, ...cardRefs] as const;
 /** Full-width blocks: they stack in a Box, Card or Col but never sit side by side, except a Gauge. */
 const blockRefs = [

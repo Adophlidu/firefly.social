@@ -948,6 +948,9 @@ msgstr[0] "# 条结果：{query}"
 msgid "High effort"
 msgstr "深度思考"
 
+msgid "Current"
+msgstr "当前"
+
 msgid "Reload"
 msgstr "重新生成"
 
@@ -1981,6 +1984,3 @@ msgstr "授权代币"
 msgid "# wallet"
 msgid_plural "# wallets"
 msgstr[0] "# 个钱包"
-
-msgid "Current"
-msgstr "当前"

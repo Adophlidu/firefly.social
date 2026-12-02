@@ -173,7 +173,9 @@ describe('OpenUI KeyValueItem copy', () => {
     const address = '0x6982508145454Ce325dDbE47a25d4ec3d2311933';
 
     it('offers a button that copies the value without navigating', () => {
-        const html = render(`root = Box([k])\nk = KeyValue([i])\ni = KeyValueItem("Contract", "${address}", null, true)`);
+        const html = render(
+            `root = Box([k])\nk = KeyValue([i])\ni = KeyValueItem("Contract", "${address}", null, true)`,
+        );
         expect(html).toContain(address);
         expect(html).toContain('<button type="button" aria-label="Copy"');
         expect(html).not.toContain('<a ');

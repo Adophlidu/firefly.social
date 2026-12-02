@@ -948,6 +948,9 @@ msgstr[0] "{query}의 결과 #개"
 msgid "High effort"
 msgstr "깊이 생각함"
 
+msgid "Current"
+msgstr "현재"
+
 msgid "Reload"
 msgstr "다시 생성"
 
@@ -1981,6 +1984,3 @@ msgstr "허용량 토큰"
 msgid "# wallet"
 msgid_plural "# wallets"
 msgstr[0] "지갑 #개"
-
-msgid "Current"
-msgstr "현재"

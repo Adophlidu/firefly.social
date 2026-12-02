@@ -948,6 +948,9 @@ msgstr[0] "{query} の結果 # 件"
 msgid "High effort"
 msgstr "じっくり思考"
 
+msgid "Current"
+msgstr "現在"
+
 msgid "Reload"
 msgstr "再生成"
 
@@ -1981,6 +1984,3 @@ msgstr "アローワンスのトークン"
 msgid "# wallet"
 msgid_plural "# wallets"
 msgstr[0] "# 件のウォレット"
-
-msgid "Current"
-msgstr "現在"
