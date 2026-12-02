@@ -1,6 +1,12 @@
 import { resolveAiQuotaUsage } from '@dimensiondev/ai-quota/helpers';
 import { resolveUsageCheck, type UsageCheckTrigger } from '@dimensiondev/ai-quota/usageCheckPolicy';
-import { takeUsageWarning } from '@dimensiondev/ai-quota/usageWarning';
+import {
+    decideUsageReminder,
+    readUsageNoticeMark,
+    USAGE_REMINDER_HOLD_MS,
+    type UsageReminderLevel,
+    writeUsageNoticeMark,
+} from '@dimensiondev/ai-quota/usageWarning';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useHostMessage } from '#/hooks/useHostMessage.js';
@@ -8,8 +14,15 @@ import { aiQuotaClient } from '#/lib/aiQuotaClient.js';
 import { isHostAiQuotaInvalidateMessage, isHostAiQuotaMessage, requestHostAiQuota } from '#/lib/iframeBridge.js';
 import { QuotaBlock, resolveQuotaBlock } from '#/lib/quotaBlock.js';
 
-// How long a usage warning or `/usage` summary holds the disclaimer line before it swaps back.
+// How long a `/usage` summary holds the line before it swaps back.
 const USAGE_LINE_HOLD_MS = 8000;
+
+export interface UsageWarning {
+    level: UsageReminderLevel;
+    usedPercent: number;
+    /** Unknown when the reminder came from a host snapshot. */
+    remainingCredits?: string;
+}
 
 export type UsageCommandNotice =
     | {
@@ -35,8 +48,8 @@ interface UseAiUsageOptions {
 export function useAiUsage({ hasMessages, displayError }: UseAiUsageOptions) {
     // Standalone loads with no quota yet are not limited here.
     const [isUsageLimitReached, setIsUsageLimitReached] = useState(false);
-    // A used percent to warn about briefly in place of the disclaimer line; `null` shows the disclaimer.
-    const [usageWarningPercent, setUsageWarningPercent] = useState<number | null>(null);
+    // A usage reminder above the composer; `null` shows nothing (or the incognito line).
+    const [usageWarning, setUsageWarning] = useState<UsageWarning | null>(null);
     // `/usage` borrows that same line, then the disclaimer (or a still-active warning) returns.
     const [usageCommandNotice, setUsageCommandNotice] = useState<UsageCommandNotice | null>(null);
     const usageCommandRequestRef = useRef(0);
@@ -58,6 +71,10 @@ export function useAiUsage({ hasMessages, displayError }: UseAiUsageOptions) {
     // Set when a check asks to evaluateWarning; the next quota update may show the reminder
     // once messages exist (a blank chat has no disclaimer line yet).
     const pendingEvaluateWarningRef = useRef(false);
+    // Completed agent turns not yet fed to a reminder decision (a failed fetch carries them over).
+    const uncountedTurnsRef = useRef(0);
+    // Turns since the last warning-tier reminder; in memory for this chat only.
+    const warningTurnsRef = useRef<number | null>(null);
 
     const applyUsageSnapshot = useCallback((limitReached: boolean, usedPercent: number | null | undefined) => {
         setIsUsageLimitReached(limitReached);
@@ -65,17 +82,33 @@ export function useAiUsage({ hasMessages, displayError }: UseAiUsageOptions) {
         if (!limitReached && quotaErrorRef.current) setDismissedQuotaError(quotaErrorRef.current);
     }, []);
 
-    // Warn once per newly crossed threshold.
-    const warnUsage = useCallback(() => {
+    // Remind per tier: notice thresholds once a session, warning every few turns, critical every turn.
+    // Only a client fetch counts turns; a host snapshot may predate the turn's billing.
+    const warnUsage = useCallback((fromFetch?: { remainingCredits: string }) => {
         const usedPercent = usedPercentRef.current;
+        // Exhausted: the lock takes over, so earlier turns no longer count.
+        if (usedPercent === null) uncountedTurnsRef.current = 0;
         if (!hasMessagesRef.current || usedPercent === null) return;
-        if (takeUsageWarning(usedPercent)) setUsageWarningPercent(usedPercent);
+        const completedTurns = fromFetch ? uncountedTurnsRef.current : 0;
+        if (fromFetch) uncountedTurnsRef.current = 0;
+        const noticeMark = readUsageNoticeMark();
+        const { reminder, nextState } = decideUsageReminder({
+            usedPercent,
+            completedTurns,
+            state: { noticeMark, warningTurns: warningTurnsRef.current },
+        });
+        warningTurnsRef.current = nextState.warningTurns;
+        if (nextState.noticeMark !== noticeMark) writeUsageNoticeMark(nextState.noticeMark);
+        if (reminder) setUsageWarning({ ...reminder, remainingCredits: fromFetch?.remainingCredits });
     }, []);
 
     const runUsageCheck = useCallback(
         (trigger: UsageCheckTrigger) => {
             const actions = resolveUsageCheck(trigger);
-            if (actions.evaluateWarning) {
+            const isTurnComplete = trigger === 'agent_turn_complete';
+            if (isTurnComplete) uncountedTurnsRef.current += 1;
+            // A completed turn is judged only on the fresh quota below, never the pre-fetch value.
+            if (actions.evaluateWarning && !isTurnComplete) {
                 pendingEvaluateWarningRef.current = true;
                 warnUsage();
             }
@@ -88,7 +121,7 @@ export function useAiUsage({ hasMessages, displayError }: UseAiUsageOptions) {
                         applyUsageSnapshot(usage.limitReached, usage.usedPercent);
                         if (actions.evaluateWarning || pendingEvaluateWarningRef.current) {
                             pendingEvaluateWarningRef.current = false;
-                            warnUsage();
+                            warnUsage({ remainingCredits: quota.remainingCredits });
                         }
                     })
                     .catch(() => {
@@ -135,11 +168,13 @@ export function useAiUsage({ hasMessages, displayError }: UseAiUsageOptions) {
         runUsageCheck('session_open');
     }, [runUsageCheck]);
 
+    // Each reminder restarts its level's hold; critical has none and stays until dismissed or a send.
     useEffect(() => {
-        if (usageWarningPercent === null) return;
-        const timer = window.setTimeout(() => setUsageWarningPercent(null), USAGE_LINE_HOLD_MS);
+        const holdMs = usageWarning ? USAGE_REMINDER_HOLD_MS[usageWarning.level] : null;
+        if (holdMs === null) return;
+        const timer = window.setTimeout(() => setUsageWarning(null), holdMs);
         return () => window.clearTimeout(timer);
-    }, [usageWarningPercent]);
+    }, [usageWarning]);
 
     const usageCommandToken = usageCommandNotice?.token ?? null;
     useEffect(() => {
@@ -150,8 +185,16 @@ export function useAiUsage({ hasMessages, displayError }: UseAiUsageOptions) {
 
     // First message on a blank chat: warn + soft refresh. Later sends skip the check.
     const checkUsageOnSend = useCallback(() => {
+        setUsageWarning((warning) => (warning?.level === 'critical' ? null : warning));
         runUsageCheck(hasMessagesRef.current ? 'later_send' : 'new_chat_first_send');
     }, [runUsageCheck]);
+
+    // An agent turn settled: billing landed, so refetch and count the turn toward the reminders.
+    const checkUsageOnTurnComplete = useCallback(() => {
+        runUsageCheck('agent_turn_complete');
+    }, [runUsageCheck]);
+
+    const dismissUsageWarning = useCallback(() => setUsageWarning(null), []);
 
     // `/usage`: a fresh quota, shown in place of the disclaimer. Only the latest request lands.
     const showUsageSummary = useCallback(() => {
@@ -181,7 +224,7 @@ export function useAiUsage({ hasMessages, displayError }: UseAiUsageOptions) {
 
     // The quota notice takes the line's place; a `/usage` summary wins over a warning.
     const visibleUsageCommandNotice = quotaBlock ? null : usageCommandNotice;
-    const visibleUsageWarningPercent = quotaBlock || usageCommandNotice ? null : usageWarningPercent;
+    const visibleUsageWarning = quotaBlock || usageCommandNotice ? null : usageWarning;
 
     return {
         /** What locks the composer, if anything. */
@@ -189,8 +232,10 @@ export function useAiUsage({ hasMessages, displayError }: UseAiUsageOptions) {
         /** Set when `displayError` itself is a quota failure, dismissed or not. */
         quotaErrorBlock,
         usageCommandNotice: visibleUsageCommandNotice,
-        usageWarningPercent: visibleUsageWarningPercent,
+        usageWarning: visibleUsageWarning,
         checkUsageOnSend,
+        checkUsageOnTurnComplete,
+        dismissUsageWarning,
         showUsageSummary,
         dismissQuotaError,
     };

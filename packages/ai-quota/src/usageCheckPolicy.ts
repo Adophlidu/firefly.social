@@ -28,8 +28,8 @@ const POLICY: Record<UsageCheckTrigger, UsageCheckActions> = {
     new_chat_first_send: { refresh: 'throttled', evaluateWarning: true, applyLimit: true },
     // Mid-thread sends rely on the last known limit / a 402 from the agent.
     later_send: { refresh: false, evaluateWarning: false, applyLimit: false },
-    // Billing just landed; bypass the soft TTL.
-    agent_turn_complete: { refresh: 'force', evaluateWarning: false, applyLimit: true },
+    // Billing just landed; bypass the soft TTL, then count the turn toward the reminder cadence.
+    agent_turn_complete: { refresh: 'force', evaluateWarning: true, applyLimit: true },
     // Host pushed a quota update: always apply limit; warning only if a prior check asked for it.
     quota_push: { refresh: false, evaluateWarning: false, applyLimit: true },
 };

@@ -26,10 +26,10 @@ describe('resolveUsageCheck', () => {
         });
     });
 
-    it('force-refreshes after an agent turn without warning', () => {
+    it('force-refreshes and warns after an agent turn', () => {
         expect(resolveUsageCheck('agent_turn_complete')).toEqual({
             refresh: 'force',
-            evaluateWarning: false,
+            evaluateWarning: true,
             applyLimit: true,
         });
     });

@@ -168,6 +168,9 @@ msgstr "사용 한도의 {usageWarningPercent}%를 사용했습니다. 코드를
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "이 대화는 Telegram에서 시작되었습니다. Telegram에서 계속하세요."
 
+msgid "Dismiss"
+msgstr "닫기"
+
 msgid "Being lazy"
 msgstr "성의 없음"
 
@@ -1436,6 +1439,9 @@ msgstr "Base 채널 둘러보기"
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 허용량"
 
+msgid "Only {remaining} credits left. Redeem a code to keep chatting."
+msgstr "{remaining} 크레딧만 남았습니다. 코드를 사용해 대화를 계속하세요."
+
 msgid "Executed"
 msgstr "실행됨"
 
@@ -1482,6 +1488,9 @@ msgstr "대화 옵션"
 
 msgid "Web Search"
 msgstr "웹 검색"
+
+msgid "Only {remaining} credits left. <0>Redeem a code</0> to keep chatting."
+msgstr "{remaining} 크레딧만 남았습니다. <0>코드를 사용해</0> 대화를 계속하세요."
 
 msgid "EVM Transaction Rescue"
 msgstr "EVM 트랜잭션 복구"

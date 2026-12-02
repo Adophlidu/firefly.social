@@ -170,6 +170,9 @@ msgstr "You've used {usageWarningPercent}% of your usage limit. Redeem a code to
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "This conversation is from Telegram. Continue it in Telegram."
 
+msgid "Dismiss"
+msgstr "Dismiss"
+
 msgid "Being lazy"
 msgstr "Being lazy"
 
@@ -1446,6 +1449,9 @@ msgstr "Browse the Base channel"
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 Allowance"
 
+msgid "Only {remaining} credits left. Redeem a code to keep chatting."
+msgstr "Only {remaining} credits left. Redeem a code to keep chatting."
+
 msgid "Executed"
 msgstr "Executed"
 
@@ -1492,6 +1498,9 @@ msgstr "Session options"
 
 msgid "Web Search"
 msgstr "Web Search"
+
+msgid "Only {remaining} credits left. <0>Redeem a code</0> to keep chatting."
+msgstr "Only {remaining} credits left. <0>Redeem a code</0> to keep chatting."
 
 msgid "EVM Transaction Rescue"
 msgstr "EVM Transaction Rescue"

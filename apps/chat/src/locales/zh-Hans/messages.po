@@ -168,6 +168,9 @@ msgstr "你已使用 {usageWarningPercent}% 的用量额度。兑换码可领取
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "此对话来自 Telegram，请在 Telegram 中继续。"
 
+msgid "Dismiss"
+msgstr "关闭"
+
 msgid "Being lazy"
 msgstr "敷衍了事"
 
@@ -1436,6 +1439,9 @@ msgstr "逛逛 Base 频道"
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 授权额度"
 
+msgid "Only {remaining} credits left. Redeem a code to keep chatting."
+msgstr "仅剩 {remaining} Token，请使用兑换码后继续聊天。"
+
 msgid "Executed"
 msgstr "已执行"
 
@@ -1482,6 +1488,9 @@ msgstr "对话选项"
 
 msgid "Web Search"
 msgstr "网页搜索"
+
+msgid "Only {remaining} credits left. <0>Redeem a code</0> to keep chatting."
+msgstr "仅剩 {remaining} Token，请<0>使用兑换码</0>后继续聊天。"
 
 msgid "EVM Transaction Rescue"
 msgstr "EVM 交易救援"

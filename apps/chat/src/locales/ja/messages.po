@@ -168,6 +168,9 @@ msgstr "利用上限の {usageWarningPercent}% を使用しました。コード
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "この会話は Telegram からのものです。Telegram で続けてください。"
 
+msgid "Dismiss"
+msgstr "閉じる"
+
 msgid "Being lazy"
 msgstr "手を抜いている"
 
@@ -1436,6 +1439,9 @@ msgstr "Base チャンネルを見る"
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 許可額"
 
+msgid "Only {remaining} credits left. Redeem a code to keep chatting."
+msgstr "残り {remaining} クレジットです。コードを引き換えてチャットを続けてください。"
+
 msgid "Executed"
 msgstr "実行済み"
 
@@ -1482,6 +1488,9 @@ msgstr "会話のオプション"
 
 msgid "Web Search"
 msgstr "ウェブ検索"
+
+msgid "Only {remaining} credits left. <0>Redeem a code</0> to keep chatting."
+msgstr "残り {remaining} クレジットです。<0>コードを引き換えて</0>チャットを続けてください。"
 
 msgid "EVM Transaction Rescue"
 msgstr "EVM トランザクション救援"

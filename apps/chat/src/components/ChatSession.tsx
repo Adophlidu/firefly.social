@@ -94,6 +94,7 @@ import { isSessionEndedError } from '#/lib/sessionEnded.js';
 import { hasFinishedShareableTurn } from '#/lib/shareableTurns.js';
 import { createStreamingTransitionReporter } from '#/lib/streamingTransitions.js';
 import { findTrailingTurnFailure, turnFailureError } from '#/lib/turnFailure.js';
+import { shouldNotifyOnTurnEnd } from '#/lib/turnSummary.js';
 
 interface ChatSessionProps {
     sessionId: string | null;
@@ -372,11 +373,25 @@ export function ChatSession({
         quotaBlock,
         quotaErrorBlock,
         usageCommandNotice,
-        usageWarningPercent,
+        usageWarning,
         checkUsageOnSend,
+        checkUsageOnTurnComplete,
+        dismissUsageWarning,
         showUsageSummary,
         dismissQuotaError,
     } = useAiUsage({ hasMessages, displayError });
+    // A turn settling refetches the quota for the usage reminders. Arms only on an idle→busy
+    // transition seen in this mount, so a page load or a resumed turn settling never counts.
+    const previousBusyRef = useRef(isBusy);
+    const turnArmedRef = useRef(false);
+    useEffect(() => {
+        const previousBusy = previousBusyRef.current;
+        previousBusyRef.current = isBusy;
+        if (!previousBusy && isBusy) turnArmedRef.current = true;
+        if (!shouldNotifyOnTurnEnd(turnArmedRef.current, previousBusy, isBusy)) return;
+        turnArmedRef.current = false;
+        if (!isReadOnly) checkUsageOnTurnComplete();
+    }, [isBusy, isReadOnly, checkUsageOnTurnComplete]);
     // Every path that starts a stream checks this, not just the locked composer.
     const quotaBlockRef = useRef(quotaBlock);
     quotaBlockRef.current = quotaBlock;
@@ -922,7 +937,8 @@ export function ChatSession({
                         ) : hasMessages && !isArchived ? (
                             <ChatUsageLine
                                 usageCommandNotice={usageCommandNotice}
-                                usageWarningPercent={usageWarningPercent}
+                                usageWarning={usageWarning}
+                                onDismissUsageWarning={dismissUsageWarning}
                                 isIncognito={isIncognito}
                                 onRedeem={embedded ? openRedeem : undefined}
                             />
