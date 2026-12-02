@@ -57,6 +57,9 @@ msgstr "BTC、ETH と過去 24 時間で最も動いた銘柄。"
 msgid "AHR999 Indicator"
 msgstr "AHR999 指標"
 
+msgid "Edit & publish"
+msgstr "編集して投稿"
+
 msgid "Get the app"
 msgstr "アプリを入手"
 
@@ -909,6 +912,9 @@ msgstr "拒否済み"
 msgid "Sign Transaction"
 msgstr "トランザクションに署名"
 
+msgid "Draft"
+msgstr "下書き"
+
 msgid "Search files"
 msgstr "ファイルを検索"
 
@@ -1447,6 +1453,10 @@ msgstr "実行済み"
 
 msgid "exit {exitCode}"
 msgstr "終了 {exitCode}"
+
+#. placeholder {0}: PLATFORM_NAME[platform]
+msgid "Over the {0} limit"
+msgstr "{0} の文字数制限を超えています"
 
 msgid "Hide results"
 msgstr "結果を隠す"

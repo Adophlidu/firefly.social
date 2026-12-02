@@ -29,13 +29,12 @@
         },
         "hydrateFrom": {
             "type": "array",
-            "minItems": 1,
             "uniqueItems": true,
             "items": {
                 "type": "string",
                 "minLength": 1
             },
-            "description": "Server tool names whose output hydrates the component when the payload includes ref."
+            "description": "Server tool names whose output hydrates the component when the payload includes ref. Empty for a card whose content the agent writes itself (post-draft)."
         },
         "schema": {
             "type": "object",

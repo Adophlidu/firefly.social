@@ -54,6 +54,9 @@ msgstr "BTC 资金费率"
 msgid "AHR999 Indicator"
 msgstr "AHR999 指标"
 
+msgid "Edit & publish"
+msgstr "编辑并发布"
+
 msgid "Get the app"
 msgstr "下载 App"
 
@@ -756,6 +759,9 @@ msgstr "已拒绝"
 msgid "Sign Transaction"
 msgstr "签名交易"
 
+msgid "Draft"
+msgstr "草稿"
+
 msgid "Domain"
 msgstr "域"
 
@@ -1166,6 +1172,10 @@ msgstr "已执行"
 
 msgid "exit {exitCode}"
 msgstr "退出 {exitCode}"
+
+#. placeholder {0}: PLATFORM_NAME[platform]
+msgid "Over the {0} limit"
+msgstr "超出 {0} 的字数上限"
 
 msgid "Hide results"
 msgstr "收起结果"

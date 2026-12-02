@@ -16,6 +16,7 @@ import {
     isHostSessionRenamedMessage,
     parseHostPageContext,
     requestHostEnqueueMessage,
+    requestHostOpenComposer,
     requestHostPageContext,
     requestHostPagePromptSelected,
 } from '#/lib/iframeBridge.js';
@@ -81,6 +82,28 @@ describe('requestHostEnqueueMessage', () => {
         stubWindow(false);
 
         requestHostEnqueueMessage('info', 'Link copied to clipboard.');
+
+        expect(request).not.toHaveBeenCalled();
+    });
+});
+
+describe('requestHostOpenComposer', () => {
+    it('asks the host to open its composer with the text, without waiting for the post', () => {
+        stubWindow(true);
+
+        requestHostOpenComposer('gm\n\nshipping today');
+
+        expect(request).toHaveBeenCalledWith(
+            IframeBridgeMethod.COMPOSE,
+            { text: 'gm\n\nshipping today' },
+            { awaitResponse: false },
+        );
+    });
+
+    it('does nothing standalone, where there is no host composer', () => {
+        stubWindow(false);
+
+        requestHostOpenComposer('gm');
 
         expect(request).not.toHaveBeenCalled();
     });

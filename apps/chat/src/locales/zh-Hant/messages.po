@@ -57,6 +57,9 @@ msgstr "BTC、ETH 以及過去 24 小時漲跌幅最大的幣種。"
 msgid "AHR999 Indicator"
 msgstr "AHR999 指標"
 
+msgid "Edit & publish"
+msgstr "編輯並發佈"
+
 msgid "Get the app"
 msgstr "下載 App"
 
@@ -909,6 +912,9 @@ msgstr "已拒絕"
 msgid "Sign Transaction"
 msgstr "簽署交易"
 
+msgid "Draft"
+msgstr "草稿"
+
 msgid "Search files"
 msgstr "搜尋檔案"
 
@@ -1447,6 +1453,10 @@ msgstr "已執行"
 
 msgid "exit {exitCode}"
 msgstr "結束 {exitCode}"
+
+#. placeholder {0}: PLATFORM_NAME[platform]
+msgid "Over the {0} limit"
+msgstr "超出 {0} 的字數上限"
 
 msgid "Hide results"
 msgstr "收起結果"

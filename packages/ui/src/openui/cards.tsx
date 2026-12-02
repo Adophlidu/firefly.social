@@ -6,6 +6,7 @@ import entityList from '@dimensiondev/ai-client-tools/schemas/entity-list.json' 
 import imageGallery from '@dimensiondev/ai-client-tools/schemas/image-gallery.json' with { type: 'json' };
 import knowledgeCard from '@dimensiondev/ai-client-tools/schemas/knowledge-card.json' with { type: 'json' };
 import perpsCard from '@dimensiondev/ai-client-tools/schemas/perps-card.json' with { type: 'json' };
+import postDraft from '@dimensiondev/ai-client-tools/schemas/post-draft.json' with { type: 'json' };
 import predictionEvent from '@dimensiondev/ai-client-tools/schemas/prediction-event.json' with { type: 'json' };
 import predictionTrader from '@dimensiondev/ai-client-tools/schemas/prediction-trader.json' with { type: 'json' };
 import priceChart from '@dimensiondev/ai-client-tools/schemas/price-chart.json' with { type: 'json' };
@@ -158,4 +159,8 @@ export const openUiCards = [
         'Short profile of one company, person, place or project: picture, name, one-line summary and key facts.',
     ),
     defineCard(entityList, 'Compact ranked list of up to ten people, tokens, traders or projects: one row each.'),
+    defineCard(
+        postDraft,
+        'Unsent post the user asked you to write: the text, its character count, Copy and Edit & publish.',
+    ),
 ];

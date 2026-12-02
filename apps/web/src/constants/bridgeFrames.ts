@@ -36,6 +36,8 @@ export const BRIDGE_FRAME_PERMISSIONS: Readonly<Record<BridgeFrameKind, readonly
     ],
     chat: [
         IframeBridgeMethod.LOGIN,
+        // The post-draft card's "Edit & publish": opens the composer, the user publishes there.
+        IframeBridgeMethod.COMPOSE,
         IframeBridgeMethod.ENQUEUE_MESSAGE,
         IframeBridgeMethod.CHAT_NOTIFICATION,
         IframeBridgeMethod.CHAT_OPEN_PERPS_ORDER,

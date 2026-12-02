@@ -1,0 +1,40 @@
+{
+    "$schema": "./meta.schema.json",
+    "name": "@firefly/post-draft",
+    "schemaVersion": 1,
+    "execution": "client",
+    "hydrateFrom": [],
+    "description": "Render an unsent social post the agent wrote, inline in the reply: the draft text with its character count, a Copy button and, inside the Firefly app, an \"Edit & publish\" button that opens the Firefly composer with the text filled in. This is a client UI tool — do not call it as a server function. Use it when the user asks you to write, draft or rewrite a post, tweet, cast or caption. text is only the post body, exactly as it should be published; commentary goes outside the card. Emit one card per version. Nothing is posted until the user publishes it from the composer, so never say the post was published.",
+    "schema": {
+        "$id": "https://firefly.social/client-tools/@firefly/post-draft/v1",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text"],
+        "properties": {
+            "schemaVersion": {
+                "type": "integer",
+                "const": 1,
+                "default": 1,
+                "description": "Payload schema version. Omit to use 1."
+            },
+            "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 5000,
+                "description": "The post body, plain text, exactly as it should be published. Line breaks are kept. No commentary, quotes around it or hashtags the user did not ask for."
+            },
+            "platform": {
+                "type": "string",
+                "enum": ["farcaster", "lens", "twitter", "bsky"],
+                "description": "Network the draft is written for, when the user named one (twitter is X). The card counts characters against that network's limit."
+            },
+            "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "description": "Short label telling versions apart (\"Version 2 · shorter\")."
+            }
+        }
+    }
+}

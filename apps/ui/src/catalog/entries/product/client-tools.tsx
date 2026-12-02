@@ -31,6 +31,11 @@ import {
     PerpsCardTradeDemo,
 } from '#/components/catalog/product/client-tools/PerpsCardDemo.js';
 import {
+    PostDraftCardComposerDemo,
+    PostDraftCardDemo,
+    PostDraftCardOverLimitDemo,
+} from '#/components/catalog/product/client-tools/PostDraftCardDemo.js';
+import {
     PredictionEventBinaryDemo,
     PredictionEventErrorDemo,
     PredictionEventFieldDemo,
@@ -275,6 +280,45 @@ collectSavedArtifacts(message.parts).map((artifact) => <SavedArtifactCard key={a
                     description: 'Unlisted coin — the market is missing and the card shows an error with a retry.',
                     render: <PerpsCardErrorDemo />,
                     usage: `<PerpsCard target={{ coin: 'NOTAMARKET' }} />`,
+                },
+            ],
+        },
+        {
+            slug: 'post-draft',
+            title: 'Post Draft',
+            description:
+                'Live @dimensiondev/ui/PostDraftCard — @firefly/post-draft. An unsent post the agent wrote: a Draft badge, an optional version title and network, the text with its line breaks, and a character count that turns red past the network limit. Copy copies only the text. In the Firefly app the host adds "Edit & publish", which opens the composer with the text filled in; the card itself never publishes. One card per version; the payload carries the text, so there is nothing to fetch. It never rides in a user message.',
+            examples: [
+                {
+                    label: 'html comment',
+                    description: 'Canonical firefly-ui comment, two versions. Copy only, as in a standalone chat.',
+                    render: <MarkdownDemo source={CLIENT_TOOL_SAMPLES.postDraft} />,
+                    usage: `<!-- firefly-ui
+\`\`\`@firefly/post-draft
+{"text":"gm Firefly 🔥 Shipping AI-written posts today.","platform":"twitter","title":"Version 2 · shorter"}
+\`\`\`
+-->`,
+                },
+                {
+                    label: 'copy only',
+                    description: 'No host composer (standalone chat, compact card): only Copy.',
+                    render: <PostDraftCardDemo />,
+                    usage: `import { PostDraftCard } from '@dimensiondev/ui/PostDraftCard';
+
+<PostDraftCard data={{ text, platform: 'twitter', title: 'Version 1' }} />`,
+                },
+                {
+                    label: 'edit & publish',
+                    description:
+                        'With onOpenComposer the card adds Edit & publish; the host opens its composer with the text.',
+                    render: <PostDraftCardComposerDemo />,
+                    usage: `<PostDraftCard data={data} onOpenComposer={(text) => requestHostOpenComposer(text)} />`,
+                },
+                {
+                    label: 'over the limit',
+                    description: 'A draft longer than the network allows: the count turns red and says which limit.',
+                    render: <PostDraftCardOverLimitDemo />,
+                    usage: `<PostDraftCard data={{ text: longText, platform: 'twitter' }} onOpenComposer={openComposer} />`,
                 },
             ],
         },

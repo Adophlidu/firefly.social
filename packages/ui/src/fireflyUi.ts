@@ -1,5 +1,6 @@
 import articleCard from '@dimensiondev/ai-client-tools/schemas/article-card.json' with { type: 'json' };
 import perpsCard from '@dimensiondev/ai-client-tools/schemas/perps-card.json' with { type: 'json' };
+import postDraft from '@dimensiondev/ai-client-tools/schemas/post-draft.json' with { type: 'json' };
 import predictionEvent from '@dimensiondev/ai-client-tools/schemas/prediction-event.json' with { type: 'json' };
 import predictionTrader from '@dimensiondev/ai-client-tools/schemas/prediction-trader.json' with { type: 'json' };
 import priceChart from '@dimensiondev/ai-client-tools/schemas/price-chart.json' with { type: 'json' };
@@ -54,6 +55,7 @@ const CATALOG: ReadonlyMap<string, ClientToolSchema> = new Map([
     catalogEntry(socialProfile),
     catalogEntry(socialChannel),
     catalogEntry(perpsCard),
+    catalogEntry(postDraft),
 ]);
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {

@@ -2,15 +2,15 @@
     "root": "Box",
     "components": {
         "Box": {
-            "signature": "Box(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | Card | Row | Col)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Box(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | Card | Row | Col)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "The root of every block. Stacks its children vertically; `align` places them on the horizontal axis."
         },
         "Row": {
-            "signature": "Row(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | Stats | Gauge | Card | Col)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Row(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | Gauge | Card | Col)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values, or 2 cards: a third card does not fit on the line."
         },
         "Col": {
-            "signature": "Col(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Col(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "Stacks its children vertically inside a Row: one column of a side-by-side comparison."
         },
         "Title": {
@@ -75,7 +75,7 @@
         },
         "List": {
             "signature": "List(items: ListItem[])",
-            "description": "A bulleted list of 3 to 8 ListItem points inside a block or a Card: the reasons for a verdict, the risks of a trade, the requirements to qualify. Use it for related points that are all one kind of thing. Use Timeline instead for ordered steps or dated events, and KeyValue for labelled facts. For pros and cons, put two Lists in a Col each inside a Row. Do not use List for unrelated mixed information or single facts."
+            "description": "A bulleted list of 3 to 8 ListItem points inside a block or a Card: the reasons for a verdict, the risks of a trade, the requirements to qualify. Use Timeline instead for ordered steps or dated events, and KeyValue for labelled facts. For pros and cons, put two Lists in a Col each inside a Row."
         },
         "ListItem": {
             "signature": "ListItem(text: string, tone?: \"neutral\" | \"success\" | \"danger\" | \"warning\")",
@@ -83,19 +83,19 @@
         },
         "Callout": {
             "signature": "Callout(body: string, title?: string, tone?: \"neutral\" | \"success\" | \"danger\" | \"warning\")",
-            "description": "One or two sentences of plain text on a tinted surface, for the thing the reader must see before acting: an unverified contract, high slippage, stale data, a market that resolves soon. `title` is an optional short lead. `tone`: warning needs care, danger is a risk of loss, success is good news, neutral is a plain note. Use it for one important warning or note. Use Badge instead for a one-to-three-word verdict; use at most one Callout per block. Do not use Callout for every paragraph or for general information."
+            "description": "One or two sentences of plain text on a tinted surface, for the thing the reader must see before acting: an unverified contract, high slippage, stale data, a market that resolves soon. `title` is an optional short lead. `tone`: warning needs care, danger is a risk of loss, success is good news, neutral is a plain note. Use Badge instead for a one-to-three-word verdict; use at most one Callout per block."
         },
         "Table": {
             "signature": "Table(columns: string[], rows: {cells: {value: string, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\"}[]}[])",
-            "description": "A table comparing 3 or more tokens, wallets or outcomes on the same 2 to 6 columns, such as {cells: [{value: \"ETH\"}, {value: \"$3,120\"}, {value: \"+2.1%\", color: \"success\"}]} per row, 2 to 8 rows. Use it for comparing multiple items (3+ rows) across the same attributes (2+ columns). Every cell is a plain string copied from a tool result; `color` tints it: success is good, danger is bad, warning needs care. Each row has exactly one cell per column, or it is dropped. Cells never hold other nodes. Use a Row of two Cards to compare two things, KeyValue for the details of one thing, DataChart for a series over time, and EntityList for a list of entities the reader can open. Do not use Table for lists with one column or comparisons with only two rows."
+            "description": "A table comparing 3 or more tokens, wallets or outcomes on the same 2 to 6 columns, such as {cells: [{value: \"ETH\"}, {value: \"$3,120\"}, {value: \"+2.1%\", color: \"success\"}]} per row, 2 to 8 rows. Every cell is a plain string copied from a tool result; `color` tints it: success is good, danger is bad, warning needs care. Each row has exactly one cell per column, or it is dropped. Cells never hold other nodes. Use a Row of two Cards to compare two things, KeyValue for the details of one thing, DataChart for a series over time, and EntityList for a list of entities the reader can open."
         },
         "Stack": {
             "signature": "Stack(items: {label: string, value: number, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\"}[])",
-            "description": "One bar split into 2 to 6 parts of a whole, with a legend: a supply split, portfolio weights, the odds of several outcomes that have no PredictionEvent. Use it when showing parts of a whole that add up to 100%. Each item is {label, value, color?}; `value` is a non-negative quantity copied from a tool result, and the bar shows its share of the sum. Use Progress instead for a single share, and PredictionEvent for a prediction market it can identify. Do not use Stack for unrelated values that are not parts of one total."
+            "description": "One bar split into 2 to 6 parts of a whole, with a legend: a supply split, portfolio weights, the odds of several outcomes that have no PredictionEvent. Each item is {label, value, color?}; `value` is a non-negative quantity copied from a tool result, and the bar shows its share of the sum. Use Progress instead for a single share, and PredictionEvent for a prediction market it can identify."
         },
         "Range": {
             "signature": "Range(min: number, max: number, value: number, label?: string, unit?: string)",
-            "description": "A marker showing where one value sits between a low and a high end: a 24h low and high around the price, a liquidation price against the mark price. Use it when the position between two bounds matters. `min`, `max` and `value` are numbers copied from a tool result; `label` names the reading and `unit` is a suffix such as \"USD\" or \"%\". Use it instead of three Stats when the position matters; use Progress for a share of 100 and Gauge for a 0 to 100 score. Do not use Range for a single value without meaningful bounds."
+            "description": "A marker showing where one value sits between a low and a high end: a 24h low and high around the price, a liquidation price against the mark price. `min`, `max` and `value` are numbers copied from a tool result; `label` names the reading and `unit` is a suffix such as \"USD\" or \"%\". Use it instead of three Stats when the position matters; use Progress for a share of 100 and Gauge for a 0 to 100 score."
         },
         "TokenCard": {
             "signature": "TokenCard(coingecko_id?: string, chain_id?: number, address?: string, symbol?: string)",
@@ -160,6 +160,10 @@
         "EntityList": {
             "signature": "EntityList(items: {name: string, href?: string, image?: string, subtitle?: string, value?: string, change?: string, trend?: \"up\" | \"down\" | \"neutral\"}[], title?: string, ranked?: boolean)",
             "description": "Compact ranked list of up to ten people, tokens, traders or projects: one row each."
+        },
+        "PostDraft": {
+            "signature": "PostDraft(text: string, platform?: \"farcaster\" | \"lens\" | \"twitter\" | \"bsky\", title?: string)",
+            "description": "Unsent post the user asked you to write: the text, its character count, Copy and Edit & publish."
         }
     },
     "componentGroups": [
@@ -210,7 +214,8 @@
                 "ImageGallery",
                 "DataChart",
                 "KnowledgeCard",
-                "EntityList"
+                "EntityList",
+                "PostDraft"
             ],
             "notes": [
                 "Pass only the arguments listed, each copied from a tool result."
@@ -340,6 +345,9 @@
             },
             "EntityList": {
                 "$ref": "#/$defs/EntityList"
+            },
+            "PostDraft": {
+                "$ref": "#/$defs/PostDraft"
             }
         },
         "required": [
@@ -382,7 +390,8 @@
             "ImageGallery",
             "DataChart",
             "KnowledgeCard",
-            "EntityList"
+            "EntityList",
+            "PostDraft"
         ],
         "additionalProperties": false,
         "$defs": {
@@ -464,6 +473,9 @@
                                 },
                                 {
                                     "$ref": "#/$defs/EntityList"
+                                },
+                                {
+                                    "$ref": "#/$defs/PostDraft"
                                 },
                                 {
                                     "$ref": "#/$defs/Stats"
@@ -1302,6 +1314,31 @@
                 "additionalProperties": false,
                 "description": "Compact ranked list of up to ten people, tokens, traders or projects: one row each."
             },
+            "PostDraft": {
+                "type": "object",
+                "properties": {
+                    "text": {
+                        "type": "string"
+                    },
+                    "platform": {
+                        "type": "string",
+                        "enum": [
+                            "farcaster",
+                            "lens",
+                            "twitter",
+                            "bsky"
+                        ]
+                    },
+                    "title": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "text"
+                ],
+                "additionalProperties": false,
+                "description": "Unsent post the user asked you to write: the text, its character count, Copy and Edit & publish."
+            },
             "Stats": {
                 "type": "object",
                 "properties": {
@@ -1748,6 +1785,9 @@
                                     "$ref": "#/$defs/EntityList"
                                 },
                                 {
+                                    "$ref": "#/$defs/PostDraft"
+                                },
+                                {
                                     "$ref": "#/$defs/Stats"
                                 },
                                 {
@@ -1855,6 +1895,9 @@
                                 },
                                 {
                                     "$ref": "#/$defs/EntityList"
+                                },
+                                {
+                                    "$ref": "#/$defs/PostDraft"
                                 },
                                 {
                                     "$ref": "#/$defs/Stats"

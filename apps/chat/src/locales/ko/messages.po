@@ -57,6 +57,9 @@ msgstr "BTC, ETH 그리고 지난 24시간 동안 가장 크게 움직인 코인
 msgid "AHR999 Indicator"
 msgstr "AHR999 지표"
 
+msgid "Edit & publish"
+msgstr "편집 후 게시"
+
 msgid "Get the app"
 msgstr "앱 받기"
 
@@ -909,6 +912,9 @@ msgstr "거부됨"
 msgid "Sign Transaction"
 msgstr "트랜잭션 서명"
 
+msgid "Draft"
+msgstr "초안"
+
 msgid "Search files"
 msgstr "파일 검색"
 
@@ -1447,6 +1453,10 @@ msgstr "실행됨"
 
 msgid "exit {exitCode}"
 msgstr "종료 {exitCode}"
+
+#. placeholder {0}: PLATFORM_NAME[platform]
+msgid "Over the {0} limit"
+msgstr "{0} 글자 수 제한을 초과했습니다"
 
 msgid "Hide results"
 msgstr "결과 숨기기"

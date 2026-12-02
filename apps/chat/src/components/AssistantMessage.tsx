@@ -11,6 +11,7 @@ import { memo, type ReactNode, useCallback, useMemo } from 'react';
 
 import { MarkdownLink } from '#/components/MarkdownLink.js';
 import { renderPerpsClientCard } from '#/components/PerpsClientCard.js';
+import { renderPostDraftClientCard } from '#/components/PostDraftClientCard.js';
 import { SandboxPreviewCard } from '#/components/SandboxPreviewCard.js';
 import { SavedArtifactCard } from '#/components/SavedArtifactCard.js';
 import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
@@ -175,6 +176,8 @@ export const AssistantMessage = memo(function AssistantMessage({
             if (profile !== undefined) return profile;
             const perps = renderPerpsClientCard(name, payload, options);
             if (perps !== undefined) return perps;
+            const draft = renderPostDraftClientCard(name, payload, options);
+            if (draft !== undefined) return draft;
             if (name !== '@firefly/sandbox-preview') return undefined;
             const parsed = parseSandboxPreviewPayload(payload);
             if (!parsed) return null;

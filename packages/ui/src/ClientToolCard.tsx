@@ -7,6 +7,7 @@ import { EntityListCard } from '@dimensiondev/ui/EntityListCard';
 import { ImageGalleryCard } from '@dimensiondev/ui/ImageGalleryCard';
 import { KnowledgeCard } from '@dimensiondev/ui/KnowledgeCard';
 import { PerpsCard } from '@dimensiondev/ui/PerpsCard';
+import { PostDraftCard } from '@dimensiondev/ui/PostDraftCard';
 import { PredictionEventCard } from '@dimensiondev/ui/PredictionEventCard';
 import { PredictionTraderCard } from '@dimensiondev/ui/PredictionTraderCard';
 import { PriceChartCard } from '@dimensiondev/ui/PriceChartCard';
@@ -25,6 +26,7 @@ import { parseEntityListPayload } from '#/entityListData.js';
 import { parseImageGalleryPayload } from '#/imageGalleryData.js';
 import { parseKnowledgeCardPayload } from '#/knowledgeCardData.js';
 import { parsePerpsCardPayload } from '#/perpsCardData.js';
+import { parsePostDraftCardPayload } from '#/postDraftCardData.js';
 import { parsePredictionEventPayload } from '#/predictionEventData.js';
 import { parsePredictionTraderPayload } from '#/predictionTraderData.js';
 import { parsePriceChartPayload } from '#/priceChartSeries.js';
@@ -162,6 +164,13 @@ export const ClientToolCard = memo(function ClientToolCard({ name, payload, comp
         const data = parseKnowledgeCardPayload(payload);
         if (!data) return null;
         return <KnowledgeCard data={data} />;
+    }
+
+    if (name === '@firefly/post-draft') {
+        // Copy only: "Edit & publish" needs a host composer, which the app adds through `RenderClientToolContext`.
+        const data = parsePostDraftCardPayload(payload);
+        if (!data) return null;
+        return <PostDraftCard data={data} />;
     }
 
     if (name === '@firefly/entity-list') {

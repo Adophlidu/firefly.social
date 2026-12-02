@@ -59,6 +59,9 @@ msgstr "BTC, ETH y los mayores movimientos de las últimas 24 horas."
 msgid "AHR999 Indicator"
 msgstr "Indicador AHR999"
 
+msgid "Edit & publish"
+msgstr "Editar y publicar"
+
 msgid "Get the app"
 msgstr "Descargar la app"
 
@@ -915,6 +918,9 @@ msgstr "Rechazado"
 msgid "Sign Transaction"
 msgstr "Firmar transacción"
 
+msgid "Draft"
+msgstr "Borrador"
+
 msgid "Search files"
 msgstr "Buscar archivos"
 
@@ -1458,6 +1464,10 @@ msgstr "Ejecutado"
 
 msgid "exit {exitCode}"
 msgstr "salida {exitCode}"
+
+#. placeholder {0}: PLATFORM_NAME[platform]
+msgid "Over the {0} limit"
+msgstr "Supera el límite de {0}"
 
 msgid "Hide results"
 msgstr "Ocultar resultados"

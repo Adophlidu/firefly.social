@@ -217,7 +217,7 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
             slug: 'openui-cards',
             title: 'Cards',
             description:
-                'Every @dimensiondev/ai-client-tools card is also an OpenUI component (TokenCard, PriceChart, PerpsCard, PredictionEvent, PredictionTrader, ArticleCard, WalletCard, TransactionCard, SocialPost, SocialProfile, SocialChannel, SandboxPreview, ImageGallery, DataChart, KnowledgeCard, EntityList), generated from the same schema and rendered through the same ClientToolCard. Required arguments come first, then optional ones, each in schema order. A card shows a skeleton while its program streams, and a reply draws at most four cards.',
+                'Every @dimensiondev/ai-client-tools card is also an OpenUI component (TokenCard, PriceChart, PerpsCard, PredictionEvent, PredictionTrader, ArticleCard, WalletCard, TransactionCard, SocialPost, SocialProfile, SocialChannel, SandboxPreview, ImageGallery, DataChart, KnowledgeCard, EntityList, PostDraft), generated from the same schema and rendered through the same ClientToolCard. Required arguments come first, then optional ones, each in schema order. A card shows a skeleton while its program streams, and a reply draws at most four cards.',
             examples: [
                 {
                     label: 'row',

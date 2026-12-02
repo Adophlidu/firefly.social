@@ -106,6 +106,21 @@ The landing page is ready.
 -->
 `,
 
+    postDraft: `Here are two takes, the second one shorter:
+
+<!-- firefly-ui
+\`\`\`@firefly/post-draft
+{"text":"gm Firefly 🔥\\n\\nShipping a new way to write posts with AI today.","platform":"twitter","title":"Version 1"}
+\`\`\`
+-->
+
+<!-- firefly-ui
+\`\`\`@firefly/post-draft
+{"text":"gm Firefly 🔥 Shipping AI-written posts today.","platform":"twitter","title":"Version 2 · shorter"}
+\`\`\`
+-->
+`,
+
     sandboxPreviewFormats: `A few files from the sandbox:
 
 <!-- firefly-ui

@@ -21,6 +21,7 @@
         "./schemas/data-chart.json": "./schemas/data-chart.json",
         "./schemas/entity-list.json": "./schemas/entity-list.json",
         "./schemas/knowledge-card.json": "./schemas/knowledge-card.json",
+        "./schemas/post-draft.json": "./schemas/post-draft.json",
         "./openui/spec.json": "./openui/spec.json"
     },
     "files": [

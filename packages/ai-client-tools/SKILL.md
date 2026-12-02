@@ -36,6 +36,7 @@ After `@dimensiondev/ai-client-tools` is installed, each public tool is one JSON
 | `schemas/data-chart.json`        | `@firefly/data-chart`        | the data tool you charted   |
 | `schemas/entity-list.json`       | `@firefly/entity-list`       | the ranking tool you listed |
 | `schemas/knowledge-card.json`    | `@firefly/knowledge-card`    | `image_search` + a lookup   |
+| `schemas/post-draft.json`        | `@firefly/post-draft`        | none (you write the text)   |
 
 ```ts
 import priceChart from '@dimensiondev/ai-client-tools/schemas/price-chart.json';
@@ -54,6 +55,7 @@ import imageGallery from '@dimensiondev/ai-client-tools/schemas/image-gallery.js
 import dataChart from '@dimensiondev/ai-client-tools/schemas/data-chart.json';
 import entityList from '@dimensiondev/ai-client-tools/schemas/entity-list.json';
 import knowledgeCard from '@dimensiondev/ai-client-tools/schemas/knowledge-card.json';
+import postDraft from '@dimensiondev/ai-client-tools/schemas/post-draft.json';
 ```
 
 Envelope format: `schemas/meta.schema.json`. When listing tools, skip `package.json` and `meta.schema.json`.
@@ -354,6 +356,35 @@ Nintendo is a Japanese video game company.
 {"title":"Nintendo","subtitle":"Video game company","image":{"url":"<image_search url>","alt":"Nintendo headquarters"},"facts":[{"label":"Founded","value":"<as returned>"},{"label":"Headquarters","value":"<as returned>"}],"source":"<page url>","ref":"<toolCallId>"}
 ```
 -->
+````
+
+### `@firefly/post-draft`
+
+An unsent post you wrote for the user, shown as a card with its character count, a **Copy** button and, inside the Firefly app, an **Edit & publish** button that opens the Firefly composer with the text filled in. Use it when the user asks you to write, draft or rewrite a post, tweet, cast or caption.
+
+- `text` — only the post body, exactly as it should be published (≤ 5000 chars; line breaks are kept). Put commentary, options and questions outside the card, not inside `text`.
+- `platform` (optional) — `farcaster` | `lens` | `twitter` | `bsky` (`twitter` is X), when the user named a network. The card counts characters against that network's limit and flags a draft that is over it.
+- `title` (optional, ≤ 60 chars) — a short label to tell versions apart, e.g. `Version 2 · shorter`.
+- One card per version. When the user asks for a change ("shorter", "a different tone"), emit a new card and leave the old one in the conversation.
+- Nothing is posted until the user presses **Edit & publish** and publishes from the composer. Never say or imply the post was published, and never ask the user to copy text out of the reply by hand.
+- This card has no server tool and never appears in a user message.
+
+````markdown
+Here are two takes, the second one shorter:
+
+<!-- firefly-ui
+```@firefly/post-draft
+{"text":"gm Firefly 🔥\n\nShipping a new way to write posts with AI today.","platform":"twitter","title":"Version 1"}
+```
+-->
+
+<!-- firefly-ui
+```@firefly/post-draft
+{"text":"gm Firefly 🔥 Shipping AI-written posts today.","platform":"twitter","title":"Version 2 · shorter"}
+```
+-->
+
+Press "Edit & publish" on the one you like.
 ````
 
 ## Linking Firefly pages (plain links, not a client tool)

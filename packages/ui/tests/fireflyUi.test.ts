@@ -269,6 +269,34 @@ describe('splitMarkdownWithClientTools', () => {
         const source = 'Lead.\n\n<!-- TODO';
         expect(splitMarkdownWithClientTools(source)).toEqual([{ type: 'markdown', text: source }]);
     });
+
+    it('splits post drafts, one card per version', () => {
+        const first = { text: 'gm\n\nshipping today 🚀', platform: 'twitter', title: 'Version 1' };
+        const second = { text: 'gm, shipping today', title: 'Version 2 · shorter' };
+        const source = [
+            'Here are two takes.',
+            comment('@firefly/post-draft', JSON.stringify(first)),
+            comment('@firefly/post-draft', JSON.stringify(second)),
+            'Press "Edit & publish" to post one.',
+        ].join('\n\n');
+
+        expect(splitMarkdownWithClientTools(source)).toEqual([
+            { type: 'markdown', text: 'Here are two takes.\n\n' },
+            { type: 'client-tool', name: '@firefly/post-draft', payload: first },
+            { type: 'markdown', text: '\n\n' },
+            { type: 'client-tool', name: '@firefly/post-draft', payload: second },
+            { type: 'markdown', text: '\n\nPress "Edit & publish" to post one.' },
+        ]);
+    });
+
+    it('drops a post draft without text or with extra keys', () => {
+        expect(
+            splitMarkdownWithClientTools(`Lead.\n\n${comment('@firefly/post-draft', '{"platform":"lens"}')}`),
+        ).toEqual([{ type: 'markdown', text: 'Lead.\n\n' }]);
+        expect(
+            splitMarkdownWithClientTools(`Lead.\n\n${comment('@firefly/post-draft', '{"text":"gm","ref":"a"}')}`),
+        ).toEqual([{ type: 'markdown', text: 'Lead.\n\n' }]);
+    });
 });
 
 describe('isolateFireflyUiComments', () => {

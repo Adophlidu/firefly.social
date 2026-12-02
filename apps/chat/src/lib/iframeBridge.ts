@@ -426,6 +426,15 @@ export function requestHostOpenPerpsOrder(coin: string, direction: 'buy' | 'sell
 }
 
 /**
+ * Ask the host to open its post composer with `text` filled in. The user edits and publishes
+ * there; nothing is posted from here. Only does something when embedded in the Firefly host.
+ */
+export function requestHostOpenComposer(text: string) {
+    if (!isEmbedded()) return;
+    void iframeBridgeProvider.request(IframeBridgeMethod.COMPOSE, { text }, { awaitResponse: false });
+}
+
+/**
  * Tell the host this blank chat is mounted and listening, so it can hand over
  * an entity the user picked on a Firefly detail page (the "Ask Firefly AI"
  * entry). A handshake rather than a push on iframe `load`: the child hydrates
