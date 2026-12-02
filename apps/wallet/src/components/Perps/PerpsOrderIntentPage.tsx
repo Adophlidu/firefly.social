@@ -1077,7 +1077,11 @@ function DirectionTab({
             aria-selected={selected}
             className={cn(
                 'flex-1 rounded px-3 py-1.5 text-sm font-semibold',
-                selected ? (direction === 'buy' ? 'bg-successSolid text-white' : 'bg-dangerSolid text-white') : 'text-second',
+                selected
+                    ? direction === 'buy'
+                        ? 'bg-successSolid text-white'
+                        : 'bg-dangerSolid text-white'
+                    : 'text-second',
             )}
             onClick={onClick}
         >
