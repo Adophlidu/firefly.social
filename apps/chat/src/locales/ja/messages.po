@@ -63,9 +63,6 @@ msgstr "アプリを入手"
 msgid "The hottest Polymarket events right now and their odds."
 msgstr "今 Polymarket で最も注目のイベントとそのオッズ。"
 
-msgid "Move {choice} up"
-msgstr "{choice} を上に移動"
-
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -262,9 +259,6 @@ msgstr "アローワンスの支出者"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "ユーザー名は文字または数字で始まる必要があり、中間にはアンダースコア（_）のみ使用できます"
-
-msgid "Remove {choice} from ranking"
-msgstr "{choice} をランキングから削除"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -938,6 +932,9 @@ msgstr "この取引で何が起きた？0x0ec3f2488a93839524add10ea229e773f6bc8
 
 msgid "Send Solana Transaction"
 msgstr "Solana トランザクションを送信"
+
+msgid "Move {choice} up"
+msgstr "{choice} を上に移動"
 
 msgid "Article"
 msgstr "記事"
@@ -1695,9 +1692,6 @@ msgstr "BTC ハッシュレート"
 msgid "How is USDC distributed across chains?"
 msgstr "USDC は各チェーンにどのように分布していますか？"
 
-msgid "Move {choice} down"
-msgstr "{choice} を下に移動"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
@@ -2088,6 +2082,9 @@ msgstr "スキルを読み込み"
 msgid "See what's happening in Web3 and join the conversation"
 msgstr "Web3の最新動向をチェックして、会話に参加しよう"
 
+msgid "Remove {choice} from ranking"
+msgstr "{choice} をランキングから削除"
+
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "この取引を呼び出し過程と手数料つきでステップごとに説明して：0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
@@ -2364,6 +2361,9 @@ msgstr "vitalik.eth は最近どんな記事を書いた？"
 
 msgid "Clear"
 msgstr "クリア"
+
+msgid "Move {choice} down"
+msgstr "{choice} を下に移動"
 
 msgid "Running command"
 msgstr "コマンドを実行中"

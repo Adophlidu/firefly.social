@@ -52,9 +52,6 @@ msgstr "AHR999 Indicator"
 msgid "Get the app"
 msgstr "Get the app"
 
-msgid "Move {choice} up"
-msgstr "Move {choice} up"
-
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -205,9 +202,6 @@ msgstr "Allowance spender"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "User Name must start with a letter/number, only _ allowed in between"
-
-msgid "Remove {choice} from ranking"
-msgstr "Remove {choice} from ranking"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -679,6 +673,9 @@ msgstr "Net worth"
 
 msgid "Send Solana Transaction"
 msgstr "Send Solana Transaction"
+
+msgid "Move {choice} up"
+msgstr "Move {choice} up"
 
 msgid "Article"
 msgstr "Article"
@@ -1216,9 +1213,6 @@ msgstr "ETH staking"
 msgid "BTC Hashrate"
 msgstr "BTC Hashrate"
 
-msgid "Move {choice} down"
-msgstr "Move {choice} down"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
@@ -1450,6 +1444,9 @@ msgstr "Load Skill"
 msgid "See what's happening in Web3 and join the conversation"
 msgstr "See what's happening in Web3 and join the conversation"
 
+msgid "Remove {choice} from ranking"
+msgstr "Remove {choice} from ranking"
+
 msgid "Polymarket"
 msgstr "Polymarket"
 
@@ -1587,6 +1584,9 @@ msgstr "This grants {0} the right to move this token out of the wallet without a
 
 msgid "Clear"
 msgstr "Clear"
+
+msgid "Move {choice} down"
+msgstr "Move {choice} down"
 
 msgid "Running command"
 msgstr "Running command"

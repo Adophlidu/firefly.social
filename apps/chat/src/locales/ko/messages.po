@@ -63,9 +63,6 @@ msgstr "앱 받기"
 msgid "The hottest Polymarket events right now and their odds."
 msgstr "지금 Polymarket에서 가장 인기 있는 이벤트와 배당률."
 
-msgid "Move {choice} up"
-msgstr "{choice} 위로 이동"
-
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -262,9 +259,6 @@ msgstr "허용량 지출자"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "사용자 이름은 문자 또는 숫자로 시작해야 하며 중간에는 밑줄(_)만 사용할 수 있습니다"
-
-msgid "Remove {choice} from ranking"
-msgstr "순위에서 {choice} 제거"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -938,6 +932,9 @@ msgstr "이 트랜잭션에서 무슨 일이 있었나요? 0x0ec3f2488a93839524a
 
 msgid "Send Solana Transaction"
 msgstr "Solana 트랜잭션 전송"
+
+msgid "Move {choice} up"
+msgstr "{choice} 위로 이동"
 
 msgid "Article"
 msgstr "아티클"
@@ -1695,9 +1692,6 @@ msgstr "BTC 해시레이트"
 msgid "How is USDC distributed across chains?"
 msgstr "USDC는 체인별로 어떻게 분포되어 있나요?"
 
-msgid "Move {choice} down"
-msgstr "{choice} 아래로 이동"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
@@ -2088,6 +2082,9 @@ msgstr "스킬 불러오기"
 msgid "See what's happening in Web3 and join the conversation"
 msgstr "Web3에서 무슨 일이 일어나고 있는지 확인하고 대화에 참여하세요"
 
+msgid "Remove {choice} from ranking"
+msgstr "순위에서 {choice} 제거"
+
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "이 트랜잭션을 호출 과정과 수수료까지 단계별로 설명해 주세요: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
@@ -2364,6 +2361,9 @@ msgstr "vitalik.eth는 최근에 어떤 글을 썼나요?"
 
 msgid "Clear"
 msgstr "지우기"
+
+msgid "Move {choice} down"
+msgstr "{choice} 아래로 이동"
 
 msgid "Running command"
 msgstr "명령 실행 중"

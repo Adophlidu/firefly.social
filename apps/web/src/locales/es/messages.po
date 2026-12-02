@@ -60,9 +60,6 @@ msgstr "Mira en qué está apostando la gente"
 msgid "Volume"
 msgstr "Volumen"
 
-msgid "Move {choice} up"
-msgstr "Subir {choice}"
-
 #. js-lingui:icu=%7Bshares%2C+plural%2C+one+%7BRepost+or+Quote%7D+other+%7BReposts+or+Quotes%7D%7D&pluralize_on=shares
 msgid "Repost or Quote"
 msgid_plural "Reposts or Quotes"
@@ -970,9 +967,6 @@ msgstr "MERCADO"
 
 msgid "Published successfully on {sortedSourceNames}"
 msgstr "Publicado correctamente en {sortedSourceNames}"
-
-msgid "Remove {choice} from ranking"
-msgstr "Quitar {choice} de la clasificación"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -2853,9 +2847,6 @@ msgstr "Preferencia de contenido"
 msgid "Save failed post?"
 msgstr "¿Guardar publicación fallida?"
 
-msgid "Move {choice} down"
-msgstr "Bajar {choice}"
-
 #. js-lingui:icu=%7Bminutes%2C+plural%2C+one+%7B%23+minute+left%7D+other+%7B%23+minutes+left%7D%7D&pluralize_on=minutes
 msgid "# minute left"
 msgid_plural "# minutes left"
@@ -3513,6 +3504,9 @@ msgstr "👉 Para mantenerte al tanto de las operaciones, habilita las notificac
 
 msgid "Wallets"
 msgstr "Billeteras"
+
+msgid "Move {choice} up"
+msgstr "Subir {choice}"
 
 msgid "Spread {spread}¢"
 msgstr "Diferencial {spread}¢"
@@ -7726,6 +7720,9 @@ msgctxt "GIF category"
 msgid "Sad"
 msgstr "Tristeza"
 
+msgid "Remove {choice} from ranking"
+msgstr "Quitar {choice} de la clasificación"
+
 msgid "Reload page"
 msgstr "Recargar página"
 
@@ -8827,6 +8824,9 @@ msgstr "Borrar"
 
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "¿Confirmar la desconexión de este monedero de Firefly?"
+
+msgid "Move {choice} down"
+msgstr "Bajar {choice}"
 
 msgid "You can call it in a chat with {command}."
 msgstr "Puedes usarla en un chat con {command}."

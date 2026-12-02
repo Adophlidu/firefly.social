@@ -65,9 +65,6 @@ msgstr "Descargar la app"
 msgid "The hottest Polymarket events right now and their odds."
 msgstr "Los eventos más populares de Polymarket ahora mismo y sus probabilidades."
 
-msgid "Move {choice} up"
-msgstr "Subir {choice}"
-
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -266,9 +263,6 @@ msgstr "Gastador de la autorización"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "Nombre de Usuario debe comenzar con una letra/número, solo se permite _ entre caracteres"
-
-msgid "Remove {choice} from ranking"
-msgstr "Quitar {choice} de la clasificación"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -944,6 +938,9 @@ msgstr "¿Qué pasó en esta transacción? 0x0ec3f2488a93839524add10ea229e773f6b
 
 msgid "Send Solana Transaction"
 msgstr "Enviar transacción de Solana"
+
+msgid "Move {choice} up"
+msgstr "Subir {choice}"
 
 msgid "Article"
 msgstr "Artículo"
@@ -1709,9 +1706,6 @@ msgstr "Tasa de hash de BTC"
 msgid "How is USDC distributed across chains?"
 msgstr "¿Cómo está distribuido USDC entre las cadenas?"
 
-msgid "Move {choice} down"
-msgstr "Bajar {choice}"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
@@ -2104,6 +2098,9 @@ msgstr "Cargar habilidad"
 msgid "See what's happening in Web3 and join the conversation"
 msgstr "Descubre lo que pasa en Web3 y únete a la conversación"
 
+msgid "Remove {choice} from ranking"
+msgstr "Quitar {choice} de la clasificación"
+
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "Explícame esta transacción paso a paso, con la traza de llamadas y las comisiones: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
@@ -2383,6 +2380,9 @@ msgstr "¿Qué ha escrito vitalik.eth últimamente?"
 
 msgid "Clear"
 msgstr "Borrar"
+
+msgid "Move {choice} down"
+msgstr "Bajar {choice}"
 
 msgid "Running command"
 msgstr "Ejecutando comando"

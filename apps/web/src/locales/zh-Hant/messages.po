@@ -58,9 +58,6 @@ msgstr "看看大家都在押注什麼"
 msgid "Volume"
 msgstr "交易量"
 
-msgid "Move {choice} up"
-msgstr "將 {choice} 上移"
-
 #. js-lingui:icu=%7Bshares%2C+plural%2C+one+%7BRepost+or+Quote%7D+other+%7BReposts+or+Quotes%7D%7D&pluralize_on=shares
 msgid "Repost or Quote"
 msgid_plural "Reposts or Quotes"
@@ -964,9 +961,6 @@ msgstr "市場"
 
 msgid "Published successfully on {sortedSourceNames}"
 msgstr "已成功發佈至 {sortedSourceNames}"
-
-msgid "Remove {choice} from ranking"
-msgstr "從排名中移除 {choice}"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -2841,9 +2835,6 @@ msgstr "內容偏好"
 msgid "Save failed post?"
 msgstr "儲存失敗貼文？"
 
-msgid "Move {choice} down"
-msgstr "將 {choice} 下移"
-
 #. js-lingui:icu=%7Bminutes%2C+plural%2C+one+%7B%23+minute+left%7D+other+%7B%23+minutes+left%7D%7D&pluralize_on=minutes
 msgid "# minute left"
 msgid_plural "# minutes left"
@@ -3497,6 +3488,9 @@ msgstr "👉 為了隨時掌握交易動態，請在瀏覽器設定中開啟通�
 
 msgid "Wallets"
 msgstr "錢包"
+
+msgid "Move {choice} up"
+msgstr "將 {choice} 上移"
 
 msgid "Spread {spread}¢"
 msgstr "價差 {spread}¢"
@@ -7684,6 +7678,9 @@ msgctxt "GIF category"
 msgid "Sad"
 msgstr "難過"
 
+msgid "Remove {choice} from ranking"
+msgstr "從排名中移除 {choice}"
+
 msgid "Reload page"
 msgstr "重新載入頁面"
 
@@ -8782,6 +8779,9 @@ msgstr "清除"
 
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "確認要斷開該錢包與 Firefly 社交圖譜的綁定嗎？"
+
+msgid "Move {choice} down"
+msgstr "將 {choice} 下移"
 
 msgid "You can call it in a chat with {command}."
 msgstr "你可以在對話中用 {command} 呼叫它。"

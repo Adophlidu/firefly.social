@@ -57,9 +57,6 @@ msgstr "AHR999 指標"
 msgid "Get the app"
 msgstr "アプリを入手"
 
-msgid "Move {choice} up"
-msgstr "{choice} を上に移動"
-
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -217,9 +214,6 @@ msgstr "アローワンスの支出者"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "ユーザー名は文字または数字で始まる必要があり、中間にはアンダースコア（_）のみ使用できます"
-
-msgid "Remove {choice} from ranking"
-msgstr "{choice} をランキングから削除"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -782,6 +776,9 @@ msgstr "純資産"
 
 msgid "Send Solana Transaction"
 msgstr "Solana トランザクションを送信"
+
+msgid "Move {choice} up"
+msgstr "{choice} を上に移動"
 
 msgid "Article"
 msgstr "記事"
@@ -1393,9 +1390,6 @@ msgstr "ETHステーキング"
 msgid "BTC Hashrate"
 msgstr "BTC ハッシュレート"
 
-msgid "Move {choice} down"
-msgstr "{choice} を下に移動"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
@@ -1660,6 +1654,9 @@ msgstr "ログインしてメッセージを表示"
 msgid "See what's happening in Web3 and join the conversation"
 msgstr "Web3の最新動向をチェックして、会話に参加しよう"
 
+msgid "Remove {choice} from ranking"
+msgstr "{choice} をランキングから削除"
+
 msgid "Media attachment"
 msgstr "メディア添付"
 
@@ -1823,6 +1820,9 @@ msgstr "これにより {0} は追加の確認なしにこのトークンをウ�
 
 msgid "Clear"
 msgstr "クリア"
+
+msgid "Move {choice} down"
+msgstr "{choice} を下に移動"
 
 msgid "Message"
 msgstr "メッセージ"

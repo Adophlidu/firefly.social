@@ -84,9 +84,6 @@ msgstr "AHR999 指標"
 msgid "Get the app"
 msgstr "アプリを入手"
 
-msgid "Move {choice} up"
-msgstr "{choice} を上に移動"
-
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -380,9 +377,6 @@ msgstr "ユーザー名は文字または数字で始まる必要があり、中
 
 msgid "Trading perpetuals on Hyperliquid"
 msgstr "Hyperliquidで無期限契約を取引"
-
-msgid "Remove {choice} from ranking"
-msgstr "{choice} をランキングから削除"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -1392,6 +1386,9 @@ msgstr "アップグレードに失敗しました"
 
 msgid "Available to remove"
 msgstr "削除可能額"
+
+msgid "Move {choice} up"
+msgstr "{choice} を上に移動"
 
 msgid "Unable to approve the service fee. Please try again."
 msgstr "サービス手数料を承認できませんでした。もう一度お試しください。"
@@ -2543,9 +2540,6 @@ msgstr "プラットフォーム手数料"
 msgid "Total traded"
 msgstr "合計取引量"
 
-msgid "Move {choice} down"
-msgstr "{choice} を下に移動"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
@@ -3054,6 +3048,9 @@ msgstr "Web3の最新動向をチェックして、会話に参加しよう"
 msgid "Market Closed"
 msgstr "市場は閉場しています"
 
+msgid "Remove {choice} from ranking"
+msgstr "{choice} をランキングから削除"
+
 msgid "Save"
 msgstr "保存"
 
@@ -3466,6 +3463,9 @@ msgstr "損失"
 
 msgid "Clear"
 msgstr "クリア"
+
+msgid "Move {choice} down"
+msgstr "{choice} を下に移動"
 
 msgid "Message"
 msgstr "メッセージ"

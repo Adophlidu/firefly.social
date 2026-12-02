@@ -85,9 +85,6 @@ msgstr "Indicador AHR999"
 msgid "Get the app"
 msgstr "Descargar la app"
 
-msgid "Move {choice} up"
-msgstr "Subir {choice}"
-
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -383,9 +380,6 @@ msgstr "Nombre de Usuario debe comenzar con una letra/número, solo se permite _
 
 msgid "Trading perpetuals on Hyperliquid"
 msgstr "Opera perpetuos en Hyperliquid"
-
-msgid "Remove {choice} from ranking"
-msgstr "Quitar {choice} de la clasificación"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -1397,6 +1391,9 @@ msgstr "Error al actualizar"
 
 msgid "Available to remove"
 msgstr "Disponible para retirar"
+
+msgid "Move {choice} up"
+msgstr "Subir {choice}"
 
 msgid "Unable to approve the service fee. Please try again."
 msgstr "No se pudo aprobar la comisión de servicio. Inténtalo de nuevo."
@@ -2556,9 +2553,6 @@ msgstr "Comisión de la plataforma"
 msgid "Total traded"
 msgstr "Total operado"
 
-msgid "Move {choice} down"
-msgstr "Bajar {choice}"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
@@ -3069,6 +3063,9 @@ msgstr "Descubre lo que pasa en Web3 y únete a la conversación"
 msgid "Market Closed"
 msgstr "Mercado cerrado"
 
+msgid "Remove {choice} from ranking"
+msgstr "Quitar {choice} de la clasificación"
+
 msgid "Save"
 msgstr "Guardar"
 
@@ -3482,6 +3479,9 @@ msgstr "Perdido"
 
 msgid "Clear"
 msgstr "Borrar"
+
+msgid "Move {choice} down"
+msgstr "Bajar {choice}"
 
 msgid "Message"
 msgstr "Mensaje"

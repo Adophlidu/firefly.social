@@ -63,9 +63,6 @@ msgstr "下載 App"
 msgid "The hottest Polymarket events right now and their odds."
 msgstr "當下 Polymarket 上最熱門的事件及其賠率。"
 
-msgid "Move {choice} up"
-msgstr "將 {choice} 上移"
-
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -262,9 +259,6 @@ msgstr "授權對象"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "使用者名稱必須以字母或數字開頭，中間僅允許使用下劃線 (_)"
-
-msgid "Remove {choice} from ranking"
-msgstr "從排名中移除 {choice}"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -938,6 +932,9 @@ msgstr "這筆交易發生了什麼？0x0ec3f2488a93839524add10ea229e773f6bc891b
 
 msgid "Send Solana Transaction"
 msgstr "發送 Solana 交易"
+
+msgid "Move {choice} up"
+msgstr "將 {choice} 上移"
 
 msgid "Article"
 msgstr "文章"
@@ -1695,9 +1692,6 @@ msgstr "BTC 算力"
 msgid "How is USDC distributed across chains?"
 msgstr "USDC 在各條鏈上是怎麼分布的？"
 
-msgid "Move {choice} down"
-msgstr "將 {choice} 下移"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
@@ -2088,6 +2082,9 @@ msgstr "載入技能"
 msgid "See what's happening in Web3 and join the conversation"
 msgstr "看看 Web3 正在發生什麼，並加入討論"
 
+msgid "Remove {choice} from ranking"
+msgstr "從排名中移除 {choice}"
+
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "一步步帶我看這筆交易，包括呼叫過程和手續費：0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
@@ -2364,6 +2361,9 @@ msgstr "vitalik.eth 最近寫了什麼文章？"
 
 msgid "Clear"
 msgstr "清除"
+
+msgid "Move {choice} down"
+msgstr "將 {choice} 下移"
 
 msgid "Running command"
 msgstr "正在執行命令"

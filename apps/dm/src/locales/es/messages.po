@@ -58,9 +58,6 @@ msgstr "Indicador AHR999"
 msgid "Get the app"
 msgstr "Descargar la app"
 
-msgid "Move {choice} up"
-msgstr "Subir {choice}"
-
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -220,9 +217,6 @@ msgstr "Gastador de la autorización"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "Nombre de Usuario debe comenzar con una letra/número, solo se permite _ entre caracteres"
-
-msgid "Remove {choice} from ranking"
-msgstr "Quitar {choice} de la clasificación"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -787,6 +781,9 @@ msgstr "Patrimonio"
 
 msgid "Send Solana Transaction"
 msgstr "Enviar transacción de Solana"
+
+msgid "Move {choice} up"
+msgstr "Subir {choice}"
 
 msgid "Article"
 msgstr "Artículo"
@@ -1406,9 +1403,6 @@ msgstr "Staking de ETH"
 msgid "BTC Hashrate"
 msgstr "Tasa de hash de BTC"
 
-msgid "Move {choice} down"
-msgstr "Bajar {choice}"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
@@ -1676,6 +1670,9 @@ msgstr "Inicia sesión para ver los mensajes"
 msgid "See what's happening in Web3 and join the conversation"
 msgstr "Descubre lo que pasa en Web3 y únete a la conversación"
 
+msgid "Remove {choice} from ranking"
+msgstr "Quitar {choice} de la clasificación"
+
 msgid "Media attachment"
 msgstr "Archivo multimedia adjunto"
 
@@ -1840,6 +1837,9 @@ msgstr "Esto otorga a {0} el derecho de retirar este token de la cartera sin otr
 
 msgid "Clear"
 msgstr "Borrar"
+
+msgid "Move {choice} down"
+msgstr "Bajar {choice}"
 
 msgid "Message"
 msgstr "Mensaje"

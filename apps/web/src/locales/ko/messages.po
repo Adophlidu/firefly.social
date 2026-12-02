@@ -58,9 +58,6 @@ msgstr "사람들이 무엇에 베팅하는지 살펴보세요"
 msgid "Volume"
 msgstr "거래량"
 
-msgid "Move {choice} up"
-msgstr "{choice} 위로 이동"
-
 #. js-lingui:icu=%7Bshares%2C+plural%2C+one+%7BRepost+or+Quote%7D+other+%7BReposts+or+Quotes%7D%7D&pluralize_on=shares
 msgid "Repost or Quote"
 msgid_plural "Reposts or Quotes"
@@ -964,9 +961,6 @@ msgstr "마켓"
 
 msgid "Published successfully on {sortedSourceNames}"
 msgstr "{sortedSourceNames}에 성공적으로 게시되었습니다"
-
-msgid "Remove {choice} from ranking"
-msgstr "순위에서 {choice} 제거"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -2841,9 +2835,6 @@ msgstr "콘텐츠 환경설정"
 msgid "Save failed post?"
 msgstr "실패한 게시물을 저장하시겠습니까?"
 
-msgid "Move {choice} down"
-msgstr "{choice} 아래로 이동"
-
 #. js-lingui:icu=%7Bminutes%2C+plural%2C+one+%7B%23+minute+left%7D+other+%7B%23+minutes+left%7D%7D&pluralize_on=minutes
 msgid "# minute left"
 msgid_plural "# minutes left"
@@ -3497,6 +3488,9 @@ msgstr "👉 거래 소식을 놓치지 않으려면 브라우저 설정에서 �
 
 msgid "Wallets"
 msgstr "지갑"
+
+msgid "Move {choice} up"
+msgstr "{choice} 위로 이동"
 
 msgid "Spread {spread}¢"
 msgstr "스프레드 {spread}¢"
@@ -7684,6 +7678,9 @@ msgctxt "GIF category"
 msgid "Sad"
 msgstr "슬픔"
 
+msgid "Remove {choice} from ranking"
+msgstr "순위에서 {choice} 제거"
+
 msgid "Reload page"
 msgstr "페이지 새로고침"
 
@@ -8782,6 +8779,9 @@ msgstr "지우기"
 
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "이 지갑을 Firefly에서 연결 해제하시겠습니까?"
+
+msgid "Move {choice} down"
+msgstr "{choice} 아래로 이동"
 
 msgid "You can call it in a chat with {command}."
 msgstr "채팅에서 {command}(으)로 호출할 수 있습니다."

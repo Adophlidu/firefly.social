@@ -57,9 +57,6 @@ msgstr "AHR999 지표"
 msgid "Get the app"
 msgstr "앱 받기"
 
-msgid "Move {choice} up"
-msgstr "{choice} 위로 이동"
-
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -217,9 +214,6 @@ msgstr "허용량 지출자"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "사용자 이름은 문자 또는 숫자로 시작해야 하며 중간에는 밑줄(_)만 사용할 수 있습니다"
-
-msgid "Remove {choice} from ranking"
-msgstr "순위에서 {choice} 제거"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -782,6 +776,9 @@ msgstr "순자산"
 
 msgid "Send Solana Transaction"
 msgstr "Solana 트랜잭션 전송"
+
+msgid "Move {choice} up"
+msgstr "{choice} 위로 이동"
 
 msgid "Article"
 msgstr "아티클"
@@ -1393,9 +1390,6 @@ msgstr "ETH 스테이킹"
 msgid "BTC Hashrate"
 msgstr "BTC 해시레이트"
 
-msgid "Move {choice} down"
-msgstr "{choice} 아래로 이동"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
@@ -1660,6 +1654,9 @@ msgstr "로그인하여 메시지 보기"
 msgid "See what's happening in Web3 and join the conversation"
 msgstr "Web3에서 무슨 일이 일어나고 있는지 확인하고 대화에 참여하세요"
 
+msgid "Remove {choice} from ranking"
+msgstr "순위에서 {choice} 제거"
+
 msgid "Media attachment"
 msgstr "미디어 첨부파일"
 
@@ -1823,6 +1820,9 @@ msgstr "이렇게 하면 {0}이(가) 추가 확인 없이 이 토큰을 지갑�
 
 msgid "Clear"
 msgstr "지우기"
+
+msgid "Move {choice} down"
+msgstr "{choice} 아래로 이동"
 
 msgid "Message"
 msgstr "메시지"

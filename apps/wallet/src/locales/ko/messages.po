@@ -84,9 +84,6 @@ msgstr "AHR999 지표"
 msgid "Get the app"
 msgstr "앱 받기"
 
-msgid "Move {choice} up"
-msgstr "{choice} 위로 이동"
-
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -380,9 +377,6 @@ msgstr "사용자 이름은 문자 또는 숫자로 시작해야 하며 중간�
 
 msgid "Trading perpetuals on Hyperliquid"
 msgstr "Hyperliquid에서 무기한 계약 거래"
-
-msgid "Remove {choice} from ranking"
-msgstr "순위에서 {choice} 제거"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -1392,6 +1386,9 @@ msgstr "업그레이드 실패"
 
 msgid "Available to remove"
 msgstr "제거 가능"
+
+msgid "Move {choice} up"
+msgstr "{choice} 위로 이동"
 
 msgid "Unable to approve the service fee. Please try again."
 msgstr "서비스 수수료를 승인하지 못했습니다. 다시 시도해 주세요."
@@ -2543,9 +2540,6 @@ msgstr "플랫폼 수수료"
 msgid "Total traded"
 msgstr "총 거래량"
 
-msgid "Move {choice} down"
-msgstr "{choice} 아래로 이동"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
@@ -3054,6 +3048,9 @@ msgstr "Web3에서 무슨 일이 일어나고 있는지 확인하고 대화에 �
 msgid "Market Closed"
 msgstr "시장 마감"
 
+msgid "Remove {choice} from ranking"
+msgstr "순위에서 {choice} 제거"
+
 msgid "Save"
 msgstr "저장"
 
@@ -3466,6 +3463,9 @@ msgstr "손실"
 
 msgid "Clear"
 msgstr "지우기"
+
+msgid "Move {choice} down"
+msgstr "{choice} 아래로 이동"
 
 msgid "Message"
 msgstr "메시지"

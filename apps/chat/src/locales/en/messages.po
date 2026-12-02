@@ -64,9 +64,6 @@ msgstr "Get the app"
 msgid "The hottest Polymarket events right now and their odds."
 msgstr "The hottest Polymarket events right now and their odds."
 
-msgid "Move {choice} up"
-msgstr "Move {choice} up"
-
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -265,9 +262,6 @@ msgstr "Allowance spender"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "User Name must start with a letter/number, only _ allowed in between"
-
-msgid "Remove {choice} from ranking"
-msgstr "Remove {choice} from ranking"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -943,6 +937,9 @@ msgstr "What happened in this transaction? 0x0ec3f2488a93839524add10ea229e773f6b
 
 msgid "Send Solana Transaction"
 msgstr "Send Solana Transaction"
+
+msgid "Move {choice} up"
+msgstr "Move {choice} up"
 
 msgid "Article"
 msgstr "Article"
@@ -1707,9 +1704,6 @@ msgstr "BTC Hashrate"
 msgid "How is USDC distributed across chains?"
 msgstr "How is USDC distributed across chains?"
 
-msgid "Move {choice} down"
-msgstr "Move {choice} down"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
@@ -2102,6 +2096,9 @@ msgstr "Load Skill"
 msgid "See what's happening in Web3 and join the conversation"
 msgstr "See what's happening in Web3 and join the conversation"
 
+msgid "Remove {choice} from ranking"
+msgstr "Remove {choice} from ranking"
+
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
@@ -2380,6 +2377,9 @@ msgstr "What has vitalik.eth written recently?"
 
 msgid "Clear"
 msgstr "Clear"
+
+msgid "Move {choice} down"
+msgstr "Move {choice} down"
 
 msgid "Running command"
 msgstr "Running command"
