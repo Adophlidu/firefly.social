@@ -255,7 +255,7 @@ msgid "Crypto Quotes"
 msgstr "암호화폐 시세"
 
 msgid "Mute video"
-msgstr ""
+msgstr "동영상 음소거"
 
 msgid "Ended"
 msgstr "종료됨"
@@ -324,7 +324,7 @@ msgid "Scroll tabs right"
 msgstr "탭 오른쪽으로 스크롤"
 
 msgid "Tabs"
-msgstr ""
+msgstr "탭"
 
 msgid "Activities"
 msgstr "활동"
@@ -633,7 +633,7 @@ msgid "{platform} post"
 msgstr "{platform} 게시물"
 
 msgid "Play video"
-msgstr ""
+msgstr "동영상 재생"
 
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "최소 증거금 금액은 0.01 USDC입니다."
@@ -1085,7 +1085,7 @@ msgid "Making 1 wallet lookup"
 msgstr "지갑 조회 1회 진행 중"
 
 msgid "Pause video"
-msgstr ""
+msgstr "동영상 일시정지"
 
 msgid "Cross"
 msgstr "교차"
@@ -1145,7 +1145,7 @@ msgid "Wallet addresses"
 msgstr "지갑 주소"
 
 msgid "Add one vote for {label}"
-msgstr ""
+msgstr "{label}에 1표 추가"
 
 msgid "Not supported route"
 msgstr "지원되지 않는 경로입니다"
@@ -1758,7 +1758,7 @@ msgid "Replaces the current stop loss at {price}"
 msgstr "현재 손절가 {price}을(를) 대체합니다"
 
 msgid "Exit full screen"
-msgstr ""
+msgstr "전체 화면 종료"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
@@ -2462,7 +2462,7 @@ msgid "🎉 Auto Redeem enabled. All pending positions settled."
 msgstr "🎉 자동 상환이 활성화되었습니다. 보류 중인 포지션이 모두 정산되었습니다."
 
 msgid "Video volume"
-msgstr ""
+msgstr "동영상 볼륨"
 
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "유효한 이메일 주소를 입력해 주세요. PIN 코드를 재설정하려면 인증 코드가 이 이메일로 전송됩니다."
@@ -2583,7 +2583,7 @@ msgid "BTC Futures Open Interest"
 msgstr "BTC 선물 미결제약정"
 
 msgid "Full screen"
-msgstr ""
+msgstr "전체 화면"
 
 msgid "Continue with Google"
 msgstr "Google로 계속하기"
@@ -2750,7 +2750,7 @@ msgid "Cancel all"
 msgstr "모두 취소"
 
 msgid "Remove one vote for {label}"
-msgstr ""
+msgstr "{label}에서 1표 빼기"
 
 msgid "Stop loss"
 msgstr "스탑 로스"
@@ -2901,7 +2901,7 @@ msgid "Failed to download image. Please try again later."
 msgstr "이미지를 다운로드하지 못했습니다. 나중에 다시 시도해 주세요."
 
 msgid "Video progress"
-msgstr ""
+msgstr "동영상 진행률"
 
 msgid "Skill Files"
 msgstr "스킬 파일"
@@ -3462,7 +3462,7 @@ msgid "Running command"
 msgstr "명령 실행 중"
 
 msgid "Play GIF"
-msgstr ""
+msgstr "GIF 재생"
 
 msgid "Text"
 msgstr "텍스트"
@@ -3651,7 +3651,7 @@ msgid "You lost"
 msgstr "손실"
 
 msgid "Pause GIF"
-msgstr ""
+msgstr "GIF 일시정지"
 
 msgid "There are no positions to close."
 msgstr "청산할 포지션이 없습니다."
@@ -3704,7 +3704,7 @@ msgid "Show results"
 msgstr "결과 보기"
 
 msgid "Unmute video"
-msgstr ""
+msgstr "동영상 음소거 해제"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

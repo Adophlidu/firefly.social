@@ -129,7 +129,7 @@ export function UnderlineTabs({
                             'no-scrollbar flex min-w-0 grow gap-3 overflow-x-auto',
                             size === 'lg' ? 'text-xl' : 'text-base',
                         )}
-                        aria-label="Tabs"
+                        aria-label={t`Tabs`}
                         onScroll={onScroll}
                     >
                         {children}

@@ -255,7 +255,7 @@ msgid "Crypto Quotes"
 msgstr "加密行情"
 
 msgid "Mute video"
-msgstr ""
+msgstr "视频静音"
 
 msgid "Ended"
 msgstr "已结束"
@@ -324,7 +324,7 @@ msgid "Scroll tabs right"
 msgstr "向右滚动标签"
 
 msgid "Tabs"
-msgstr ""
+msgstr "标签页"
 
 msgid "Activities"
 msgstr "活动"
@@ -633,7 +633,7 @@ msgid "{platform} post"
 msgstr "{platform} 帖子"
 
 msgid "Play video"
-msgstr ""
+msgstr "播放视频"
 
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "最低保证金金额为 0.01 USDC。"
@@ -1085,7 +1085,7 @@ msgid "Making 1 wallet lookup"
 msgstr "正在查询 1 个钱包"
 
 msgid "Pause video"
-msgstr ""
+msgstr "暂停视频"
 
 msgid "Cross"
 msgstr "全仓"
@@ -1145,7 +1145,7 @@ msgid "Wallet addresses"
 msgstr "钱包地址"
 
 msgid "Add one vote for {label}"
-msgstr ""
+msgstr "为 {label} 增加一票"
 
 msgid "Not supported route"
 msgstr "不支持该路径"
@@ -1758,7 +1758,7 @@ msgid "Replaces the current stop loss at {price}"
 msgstr "将替换当前止损价 {price}"
 
 msgid "Exit full screen"
-msgstr ""
+msgstr "退出全屏"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
@@ -2462,7 +2462,7 @@ msgid "🎉 Auto Redeem enabled. All pending positions settled."
 msgstr "🎉 自动兑付已开启。所有待结算仓位已结算。"
 
 msgid "Video volume"
-msgstr ""
+msgstr "视频音量"
 
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "请输入有效的邮箱地址。如果您想重置 PIN 码，验证码将发送到此邮箱。"
@@ -2583,7 +2583,7 @@ msgid "BTC Futures Open Interest"
 msgstr "BTC 期货持仓量"
 
 msgid "Full screen"
-msgstr ""
+msgstr "全屏"
 
 msgid "Continue with Google"
 msgstr "使用 Google 继续"
@@ -2750,7 +2750,7 @@ msgid "Cancel all"
 msgstr "全部取消"
 
 msgid "Remove one vote for {label}"
-msgstr ""
+msgstr "为 {label} 减少一票"
 
 msgid "Stop loss"
 msgstr "止损"
@@ -2901,7 +2901,7 @@ msgid "Failed to download image. Please try again later."
 msgstr "下载图片失败。请稍后重试。"
 
 msgid "Video progress"
-msgstr ""
+msgstr "视频进度"
 
 msgid "Skill Files"
 msgstr "技能文件"
@@ -3462,7 +3462,7 @@ msgid "Running command"
 msgstr "正在运行命令"
 
 msgid "Play GIF"
-msgstr ""
+msgstr "播放 GIF"
 
 msgid "Text"
 msgstr "文本"
@@ -3651,7 +3651,7 @@ msgid "You lost"
 msgstr "亏损"
 
 msgid "Pause GIF"
-msgstr ""
+msgstr "暂停 GIF"
 
 msgid "There are no positions to close."
 msgstr "当前没有可平仓的仓位。"
@@ -3704,7 +3704,7 @@ msgid "Show results"
 msgstr "查看结果"
 
 msgid "Unmute video"
-msgstr ""
+msgstr "取消视频静音"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

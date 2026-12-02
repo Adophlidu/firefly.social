@@ -1,5 +1,6 @@
 import { cn } from '@dimensiondev/utils/cn';
 import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
+import { t } from '@lingui/core/macro';
 import type { ComponentType, HTMLProps, JSX, MouseEvent, ReactNode } from 'react';
 
 export interface SourceNavLinkProps {
@@ -30,7 +31,7 @@ export function SourceNav<T>({
 }: SourceNavProps<T>) {
     if (!sources) return null;
     return (
-        <nav className={cn('flex space-x-2 px-1.5 pb-1.5 pt-3', className)} aria-label="Tabs" {...rest}>
+        <nav className={cn('flex space-x-2 px-1.5 pb-1.5 pt-3', className)} aria-label={t`Tabs`} {...rest}>
             {sources.map((x, index) => (
                 <LinkComponent
                     key={index}

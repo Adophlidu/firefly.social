@@ -257,7 +257,7 @@ msgid "Crypto Quotes"
 msgstr "Cotizaciones cripto"
 
 msgid "Mute video"
-msgstr ""
+msgstr "Silenciar vídeo"
 
 msgid "Ended"
 msgstr "Finalizado"
@@ -327,7 +327,7 @@ msgid "Scroll tabs right"
 msgstr "Desplazar pestañas a la derecha"
 
 msgid "Tabs"
-msgstr ""
+msgstr "Pestañas"
 
 msgid "Activities"
 msgstr "Actividades"
@@ -637,7 +637,7 @@ msgid "{platform} post"
 msgstr "Publicación de {platform}"
 
 msgid "Play video"
-msgstr ""
+msgstr "Reproducir vídeo"
 
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "La cantidad mínima de margen es de 0,01 USDC."
@@ -1089,7 +1089,7 @@ msgid "Making 1 wallet lookup"
 msgstr "Consultando 1 wallet"
 
 msgid "Pause video"
-msgstr ""
+msgstr "Pausar vídeo"
 
 msgid "Cross"
 msgstr "Cruzado"
@@ -1149,7 +1149,7 @@ msgid "Wallet addresses"
 msgstr "Direcciones de billetera"
 
 msgid "Add one vote for {label}"
-msgstr ""
+msgstr "Añadir un voto a {label}"
 
 msgid "Not supported route"
 msgstr "Ruta no compatible"
@@ -1768,7 +1768,7 @@ msgid "Replaces the current stop loss at {price}"
 msgstr "Reemplaza el stop loss actual en {price}"
 
 msgid "Exit full screen"
-msgstr ""
+msgstr "Salir de pantalla completa"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
@@ -2475,7 +2475,7 @@ msgid "🎉 Auto Redeem enabled. All pending positions settled."
 msgstr "🎉 Canje automático activado. Todas las posiciones pendientes han sido liquidadas."
 
 msgid "Video volume"
-msgstr ""
+msgstr "Volumen del vídeo"
 
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "Ingrese una dirección de correo válida. Si desea restablecer su PIN, se enviará un código de verificación a este correo."
@@ -2597,7 +2597,7 @@ msgid "BTC Futures Open Interest"
 msgstr "Interés abierto de futuros de BTC"
 
 msgid "Full screen"
-msgstr ""
+msgstr "Pantalla completa"
 
 msgid "Continue with Google"
 msgstr "Continuar con Google"
@@ -2765,7 +2765,7 @@ msgid "Cancel all"
 msgstr "Cancelar todo"
 
 msgid "Remove one vote for {label}"
-msgstr ""
+msgstr "Quitar un voto a {label}"
 
 msgid "Stop loss"
 msgstr "stop loss"
@@ -2916,7 +2916,7 @@ msgid "Failed to download image. Please try again later."
 msgstr "No se pudo descargar la imagen. Inténtalo de nuevo más tarde."
 
 msgid "Video progress"
-msgstr ""
+msgstr "Progreso del vídeo"
 
 msgid "Skill Files"
 msgstr "Archivos de la habilidad"
@@ -3478,7 +3478,7 @@ msgid "Running command"
 msgstr "Ejecutando comando"
 
 msgid "Play GIF"
-msgstr ""
+msgstr "Reproducir GIF"
 
 msgid "Text"
 msgstr "Texto"
@@ -3667,7 +3667,7 @@ msgid "You lost"
 msgstr "Perdió"
 
 msgid "Pause GIF"
-msgstr ""
+msgstr "Pausar GIF"
 
 msgid "There are no positions to close."
 msgstr "No hay posiciones que cerrar."
@@ -3721,7 +3721,7 @@ msgid "Show results"
 msgstr "Ver resultados"
 
 msgid "Unmute video"
-msgstr ""
+msgstr "Activar sonido del vídeo"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

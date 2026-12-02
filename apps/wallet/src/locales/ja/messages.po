@@ -255,7 +255,7 @@ msgid "Crypto Quotes"
 msgstr "暗号資産相場"
 
 msgid "Mute video"
-msgstr ""
+msgstr "動画をミュート"
 
 msgid "Ended"
 msgstr "終了"
@@ -324,7 +324,7 @@ msgid "Scroll tabs right"
 msgstr "タブを右にスクロール"
 
 msgid "Tabs"
-msgstr ""
+msgstr "タブ"
 
 msgid "Activities"
 msgstr "アクティビティ"
@@ -633,7 +633,7 @@ msgid "{platform} post"
 msgstr "{platform} の投稿"
 
 msgid "Play video"
-msgstr ""
+msgstr "動画を再生"
 
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "最低証拠金額は 0.01 USDC です。"
@@ -1085,7 +1085,7 @@ msgid "Making 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行中"
 
 msgid "Pause video"
-msgstr ""
+msgstr "動画を一時停止"
 
 msgid "Cross"
 msgstr "クロス"
@@ -1145,7 +1145,7 @@ msgid "Wallet addresses"
 msgstr "ウォレットアドレス"
 
 msgid "Add one vote for {label}"
-msgstr ""
+msgstr "{label} に1票追加"
 
 msgid "Not supported route"
 msgstr "サポートされていないルートです"
@@ -1758,7 +1758,7 @@ msgid "Replaces the current stop loss at {price}"
 msgstr "現在の損切り価格 {price} を置き換えます"
 
 msgid "Exit full screen"
-msgstr ""
+msgstr "全画面表示を終了"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
@@ -2462,7 +2462,7 @@ msgid "🎉 Auto Redeem enabled. All pending positions settled."
 msgstr "🎉 自動清算が有効になりました。保留中のポジションはすべて清算されました。"
 
 msgid "Video volume"
-msgstr ""
+msgstr "動画の音量"
 
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "有効なメールアドレスを入力してください。PIN コードをリセットする場合は、確認コードがこのメールに送信されます。"
@@ -2583,7 +2583,7 @@ msgid "BTC Futures Open Interest"
 msgstr "BTC 先物の建玉"
 
 msgid "Full screen"
-msgstr ""
+msgstr "全画面表示"
 
 msgid "Continue with Google"
 msgstr "Googleで続ける"
@@ -2750,7 +2750,7 @@ msgid "Cancel all"
 msgstr "すべてキャンセル"
 
 msgid "Remove one vote for {label}"
-msgstr ""
+msgstr "{label} から1票減らす"
 
 msgid "Stop loss"
 msgstr "ストップロス"
@@ -2901,7 +2901,7 @@ msgid "Failed to download image. Please try again later."
 msgstr "画像をダウンロードできませんでした。後でもう一度お試しください。"
 
 msgid "Video progress"
-msgstr ""
+msgstr "動画の再生位置"
 
 msgid "Skill Files"
 msgstr "スキルのファイル"
@@ -3462,7 +3462,7 @@ msgid "Running command"
 msgstr "コマンドを実行中"
 
 msgid "Play GIF"
-msgstr ""
+msgstr "GIFを再生"
 
 msgid "Text"
 msgstr "テキスト"
@@ -3651,7 +3651,7 @@ msgid "You lost"
 msgstr "損失"
 
 msgid "Pause GIF"
-msgstr ""
+msgstr "GIFを一時停止"
 
 msgid "There are no positions to close."
 msgstr "決済するポジションはありません。"
@@ -3704,7 +3704,7 @@ msgid "Show results"
 msgstr "結果を表示"
 
 msgid "Unmute video"
-msgstr ""
+msgstr "動画のミュートを解除"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

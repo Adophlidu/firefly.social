@@ -1,5 +1,6 @@
 import FootballIcon from '@dimensiondev/assets/football.svg';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { type HTMLProps, memo } from 'react';
 
 export interface FootballLoadingProps extends HTMLProps<HTMLDivElement> {
@@ -12,6 +13,7 @@ export const FootballLoading = memo(function FootballLoading({
     className,
     minHeight = 500,
     size = 40,
+    'aria-label': ariaLabel,
 }: FootballLoadingProps) {
     return (
         <div
@@ -21,7 +23,7 @@ export const FootballLoading = memo(function FootballLoading({
             }}
             data-page-loading
             role="status"
-            aria-label="Loading"
+            aria-label={ariaLabel ?? t`Loading`}
         >
             <span className="football-loading">
                 <FootballIcon width={size} height={size} className="football-loading__ball" />

@@ -1,5 +1,6 @@
 import { LoaderIcon } from '@dimensiondev/icons/LoaderIcon';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { type HTMLProps, memo } from 'react';
 
 /** Spinner sizes, see /ui/guidelines/loading: sm inline and in buttons, md rows and inputs, lg cards and sections, xl full pages. */
@@ -26,6 +27,7 @@ export const LoadingIcon = memo(function LoadingIcon({
     size = 'lg',
     animate = true,
     className,
+    'aria-label': ariaLabel,
     ...rest
 }: LoadingIconProps) {
     const pixels = resolveLoadingIconSize(size);
@@ -36,7 +38,7 @@ export const LoadingIcon = memo(function LoadingIcon({
             height={pixels}
             className={cn('shrink-0', animate ? 'animate-spin motion-reduce:animate-none' : '', className)}
             role="status"
-            aria-label="Loading"
+            aria-label={ariaLabel ?? t`Loading`}
         />
     );
 });
