@@ -6439,6 +6439,10 @@ msgstr "Google로 계속하기"
 msgid "Position"
 msgstr "포지션"
 
+#. placeholder {0}: nFormatter(likeCount)
+msgid "Like, {0}"
+msgstr ""
+
 msgid "Setting up your account. This can take a few seconds."
 msgstr "계정을 설정하고 있어요. 몇 초 정도 걸릴 수 있어요."
 

@@ -6439,6 +6439,10 @@ msgstr "使用 Google 繼續"
 msgid "Position"
 msgstr "倉位"
 
+#. placeholder {0}: nFormatter(likeCount)
+msgid "Like, {0}"
+msgstr ""
+
 msgid "Setting up your account. This can take a few seconds."
 msgstr "正在設定你的帳戶，可能需要幾秒鐘。"
 

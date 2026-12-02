@@ -6439,6 +6439,10 @@ msgstr "Googleで続ける"
 msgid "Position"
 msgstr "ポジション"
 
+#. placeholder {0}: nFormatter(likeCount)
+msgid "Like, {0}"
+msgstr ""
+
 msgid "Setting up your account. This can take a few seconds."
 msgstr "アカウントを設定しています。数秒かかる場合があります。"
 
