@@ -19,7 +19,7 @@ import { SquareButton } from '#/app/[locale]/(whiteboard)/components/Signup/Squa
 import type { CreatedProfile } from '#/app/[locale]/(whiteboard)/signup/hooks/useSignupFlow.js';
 import { FIREFLY_DISPLAY_NAME_REGEXP } from '#/constants/regexp.js';
 import { downloadUrlWithProxy } from '#/helpers/downloadMediaObjects.js';
-import { enqueueErrorMessage, enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { updateProfile } from '#/providers/firefly/endpoint/updateProfile.js';
@@ -84,26 +84,25 @@ export function AccountForm({ onBack, onCompleted }: AccountFormProps) {
 
     const [{ loading }, setNicknameAndAvatar] = useAsyncFn(async () => {
         try {
-            let avatarFile = avatar.type === 'custom' ? avatar.file : null;
-            if (avatar.type !== 'custom') {
-                avatarFile = await downloadUrlWithProxy(avatar.url, `avatar-${crypto.randomUUID()}.jpg`);
-            }
-            if (!avatarFile) {
-                enqueueErrorMessage(<Trans>Failed to read avatar file, please try again.</Trans>);
-                return;
-            }
-
-            const s3Url = await uploadToS3(avatarFile);
+            // TODO: make the avatar mandatory again once S3 downloads are ready.
+            const s3Url =
+                (await runInSafeAsync(async () => {
+                    const avatarFile =
+                        avatar.type === 'custom'
+                            ? avatar.file
+                            : await downloadUrlWithProxy(avatar.url, `avatar-${crypto.randomUUID()}.jpg`);
+                    return avatarFile ? uploadToS3(avatarFile) : undefined;
+                })) ?? '';
             await updateProfile({
                 displayName: nickname,
-                avatar: s3Url,
+                avatar: s3Url || undefined,
             });
             // auto-create & bind a Lens account now that the Firefly profile
             // (nickname + avatar) exists; tolerate failures and never retry.
             await runInSafeAsync(() =>
                 autoCreateLensAccount({
                     displayName: nickname,
-                    avatarUrl: s3Url,
+                    avatarUrl: s3Url || undefined,
                 }),
             );
             onCompleted({ nickname, avatar: s3Url });

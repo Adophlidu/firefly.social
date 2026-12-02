@@ -42,7 +42,7 @@ export function hasSocialConnection(connections: AllConnections) {
     );
 }
 
-/** The profile form is mandatory until the account carries both a display name and an avatar. */
+/** The profile form is mandatory until the account carries a display name. */
 export function needsProfile(connections: AllConnections) {
     return !hasFireflyAccount(connections.account);
 }
