@@ -78,6 +78,19 @@ describe('tryFreeGasTransaction', () => {
         await expect(tryFreeGasTransaction(params)).rejects.toThrow('operation was aborted due to timeout');
     });
 
+    // The relay refused before broadcasting (sponsorship switched off on the Privy app): the
+    // wallet pays the gas itself instead of the transfer failing.
+    it('falls back when the relay rejected the tx before broadcasting it', async () => {
+        submitFreeGasTransaction.mockResolvedValue({
+            canFreeGas: true,
+            hash: '',
+            failedReason: 'Gas sponsorship is not enabled.',
+        });
+
+        await expect(tryFreeGasTransaction(params)).resolves.toEqual({ type: 'fallback' });
+        expect(invalidateQueries).not.toHaveBeenCalled();
+    });
+
     it('returns a free-gas result with the hash on success', async () => {
         submitFreeGasTransaction.mockResolvedValue({
             canFreeGas: true,

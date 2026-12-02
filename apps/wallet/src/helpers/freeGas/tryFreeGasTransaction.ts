@@ -21,6 +21,17 @@ export interface TryFreeGasParams {
 }
 export type TryFreeGasResult = { type: 'free-gas'; hash: string } | { type: 'fallback' };
 
+/**
+ * Failed reasons that prove the relay rejected the transaction before broadcasting it, so paying
+ * the gas from the wallet cannot send it twice. Anything else (a timeout above all, FW-7393) may
+ * already be on chain and has to stay an error.
+ */
+const NOT_BROADCAST_FAILED_REASONS = [/gas sponsorship is not enabled/i];
+
+function isNotBroadcastFailedReason(failedReason: string) {
+    return NOT_BROADCAST_FAILED_REASONS.some((pattern) => pattern.test(failedReason));
+}
+
 async function executeFreeGasTransaction(params: TryFreeGasParams, privyCodeHash?: string): Promise<TryFreeGasResult> {
     let apiResult: FreeGasResponse | undefined;
     try {
@@ -87,6 +98,16 @@ async function executeFreeGasTransaction(params: TryFreeGasParams, privyCodeHash
     // Check response OUTSIDE try/catch so errors (e.g. timeout) propagate to callers
     if (apiResult?.canFreeGas) {
         if (apiResult.failedReason) {
+            if (!apiResult.hash && isNotBroadcastFailedReason(apiResult.failedReason)) {
+                // Sponsorship is down on the relay side, which nobody notices while this stays silent.
+                captureException(ExceptionId.RUNTIME_ERROR, new Error(apiResult.failedReason), {
+                    handler: 'tryFreeGasTransaction',
+                    op: 'sponsorshipRejected',
+                    chainId: params.chainId,
+                    txType: params.txType,
+                });
+                return { type: 'fallback' };
+            }
             throw new Error(apiResult.failedReason);
         }
         if (apiResult.hash) {
