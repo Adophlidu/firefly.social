@@ -73,13 +73,19 @@ describe('checkFireflyAccount', () => {
         expect(usePreferencesState.getState().preferences.FIREFLY_ACCOUNT_CHECKED_MAP).toEqual({ 'uid-1': true });
     });
 
-    test('a profile missing its avatar is not an account and is not remembered', async () => {
+    test('a profile with a display name but no avatar is an account', async () => {
         getAllConnections.mockResolvedValue(connections({ displayName: 'dudu' }));
         await expect(checkFireflyAccount('uid-1')).resolves.toEqual({
-            hasFireflyAccount: false,
+            hasFireflyAccount: true,
             displayName: 'dudu',
             avatar: undefined,
         });
+        expect(usePreferencesState.getState().preferences.FIREFLY_ACCOUNT_CHECKED_MAP).toEqual({ 'uid-1': true });
+    });
+
+    test('a profile missing its display name is not an account and is not remembered', async () => {
+        getAllConnections.mockResolvedValue(connections({ avatar: 'https://cdn/a.png' }));
+        await expect(checkFireflyAccount('uid-1')).resolves.toMatchObject({ hasFireflyAccount: false });
         expect(usePreferencesState.getState().preferences.FIREFLY_ACCOUNT_CHECKED_MAP).toEqual({});
     });
 
@@ -94,7 +100,7 @@ describe('checkFireflyAccount', () => {
     });
 
     test('recordFireflyAccountCheck caches an incomplete profile without remembering it', () => {
-        const check = recordFireflyAccountCheck('uid-1', connections({ displayName: 'dudu' }).account);
+        const check = recordFireflyAccountCheck('uid-1', connections({ avatar: 'https://cdn/a.png' }).account);
         expect(check.hasFireflyAccount).toBe(false);
         expect(usePreferencesState.getState().preferences.FIREFLY_ACCOUNT_CHECKED_MAP).toEqual({});
         expect(queryClient.setQueryData).toHaveBeenCalledWith(['check-firefly-account', 'uid-1'], check);
