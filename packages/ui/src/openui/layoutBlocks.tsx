@@ -48,7 +48,7 @@ export const ListItem = defineComponent({
 export const List = defineComponent({
     name: 'List',
     description:
-        'A bulleted list of 3 to 8 ListItem points inside a block or a Card: the reasons for a verdict, the risks of a trade, the requirements to qualify. Use Timeline instead for ordered steps or dated events, and KeyValue for labelled facts. For pros and cons, put two Lists in a Col each inside a Row.',
+        'A bulleted list of 3 to 8 ListItem points inside a block or a Card: the reasons for a verdict, the risks of a trade, the requirements to qualify. Use it for related points that are all one kind of thing. Use Timeline instead for ordered steps or dated events, and KeyValue for labelled facts. For pros and cons, put two Lists in a Col each inside a Row. Do not use List for unrelated mixed information or single facts.',
     props: z.object({
         items: z.array(ListItem.ref),
     }),
@@ -62,7 +62,7 @@ export const List = defineComponent({
 export const Callout = defineComponent({
     name: 'Callout',
     description:
-        'One or two sentences of plain text on a tinted surface, for the thing the reader must see before acting: an unverified contract, high slippage, stale data, a market that resolves soon. `title` is an optional short lead. `tone`: warning needs care, danger is a risk of loss, success is good news, neutral is a plain note. Use Badge instead for a one-to-three-word verdict; use at most one Callout per block.',
+        'One or two sentences of plain text on a tinted surface, for the thing the reader must see before acting: an unverified contract, high slippage, stale data, a market that resolves soon. `title` is an optional short lead. `tone`: warning needs care, danger is a risk of loss, success is good news, neutral is a plain note. Use it for one important warning or note. Use Badge instead for a one-to-three-word verdict; use at most one Callout per block. Do not use Callout for every paragraph or for general information.',
     props: z.object({
         body: z.string(),
         title: z.string().optional(),
@@ -110,7 +110,7 @@ function openUiTableRows(rows: unknown, columnCount: number): TableCell[][] {
 export const Table = defineComponent({
     name: 'Table',
     description:
-        'A table comparing 3 or more tokens, wallets or outcomes on the same 2 to 6 columns, such as {cells: [{value: "ETH"}, {value: "$3,120"}, {value: "+2.1%", color: "success"}]} per row, 2 to 8 rows. Every cell is a plain string copied from a tool result; `color` tints it: success is good, danger is bad, warning needs care. Each row has exactly one cell per column, or it is dropped. Cells never hold other nodes. Use a Row of two Cards to compare two things, KeyValue for the details of one thing, DataChart for a series over time, and EntityList for a list of entities the reader can open.',
+        'A table comparing 3 or more tokens, wallets or outcomes on the same 2 to 6 columns, such as {cells: [{value: "ETH"}, {value: "$3,120"}, {value: "+2.1%", color: "success"}]} per row, 2 to 8 rows. Use it for comparing multiple items (3+ rows) across the same attributes (2+ columns). Every cell is a plain string copied from a tool result; `color` tints it: success is good, danger is bad, warning needs care. Each row has exactly one cell per column, or it is dropped. Cells never hold other nodes. Use a Row of two Cards to compare two things, KeyValue for the details of one thing, DataChart for a series over time, and EntityList for a list of entities the reader can open. Do not use Table for lists with one column or comparisons with only two rows.',
     props: z.object({
         columns: z.array(z.string()),
         rows: z.array(
@@ -209,7 +209,7 @@ function stackColor(segment: StackSegment, index: number): string {
 export const Stack = defineComponent({
     name: 'Stack',
     description:
-        'One bar split into 2 to 6 parts of a whole, with a legend: a supply split, portfolio weights, the odds of several outcomes that have no PredictionEvent. Each item is {label, value, color?}; `value` is a non-negative quantity copied from a tool result, and the bar shows its share of the sum. Use Progress instead for a single share, and PredictionEvent for a prediction market it can identify.',
+        'One bar split into 2 to 6 parts of a whole, with a legend: a supply split, portfolio weights, the odds of several outcomes that have no PredictionEvent. Use it when showing parts of a whole that add up to 100%. Each item is {label, value, color?}; `value` is a non-negative quantity copied from a tool result, and the bar shows its share of the sum. Use Progress instead for a single share, and PredictionEvent for a prediction market it can identify. Do not use Stack for unrelated values that are not parts of one total.',
     props: z.object({
         items: z.array(
             z.object({
@@ -278,7 +278,7 @@ function openUiRangePosition(min: unknown, max: unknown, value: unknown): number
 export const Range = defineComponent({
     name: 'Range',
     description:
-        'A marker showing where one value sits between a low and a high end: a 24h low and high around the price, a liquidation price against the mark price. `min`, `max` and `value` are numbers copied from a tool result; `label` names the reading and `unit` is a suffix such as "USD" or "%". Use it instead of three Stats when the position matters; use Progress for a share of 100 and Gauge for a 0 to 100 score.',
+        'A marker showing where one value sits between a low and a high end: a 24h low and high around the price, a liquidation price against the mark price. Use it when the position between two bounds matters. `min`, `max` and `value` are numbers copied from a tool result; `label` names the reading and `unit` is a suffix such as "USD" or "%". Use it instead of three Stats when the position matters; use Progress for a share of 100 and Gauge for a 0 to 100 score. Do not use Range for a single value without meaningful bounds.',
     props: z.object({
         min: z.number(),
         max: z.number(),

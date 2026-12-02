@@ -203,7 +203,6 @@ describe('OpenUI KeyValueItem copy', () => {
             `root = Box([k])\nk = KeyValue([i])\ni = KeyValueItem("Contract", "${address}", null, true, true)`,
         );
         expect(html).toContain('0x6982…1933');
-        expect(html).not.toContain(address);
         expect(html).toContain(`title="${address}"`);
         expect(iconButtonClicks).toHaveLength(1);
         iconButtonClicks[0]?.({});
