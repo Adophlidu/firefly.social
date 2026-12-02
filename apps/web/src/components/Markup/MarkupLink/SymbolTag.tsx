@@ -31,7 +31,7 @@ export const SymbolTag = memo<Omit<MarkupLinkProps, 'post'>>(function SymbolTag(
     return (
         <TokenTagHover symbol={symbol}>
             <Link
-                className="cursor-pointer text-highlight hover:underline"
+                className="cursor-pointer text-highlight underline"
                 onClick={(e) => {
                     e.stopPropagation();
                 }}

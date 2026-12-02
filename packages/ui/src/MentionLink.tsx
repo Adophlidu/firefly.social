@@ -33,7 +33,7 @@ export const MentionLink = memo<MentionLinkProps>(function MentionLink({
     return (
         <LinkComponent
             ref={ref}
-            className={cn('text-highlight', className)}
+            className={cn('text-highlight underline', className)}
             href={href}
             onClick={(event) => event.stopPropagation()}
         >

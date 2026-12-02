@@ -65,7 +65,7 @@ export const ChannelTag = memo<ChannelTagProps>(function ChannelTag({ title, sou
         if (!channelId) return;
         return (
             <ClickableArea
-                className="cursor-pointer text-highlight hover:underline"
+                className="cursor-pointer text-highlight underline"
                 as="span"
                 ref={ref}
                 onClick={() => {

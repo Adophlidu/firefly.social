@@ -21,7 +21,7 @@ export const Hashtag = memo<Omit<MarkupLinkProps, 'post'>>(function Hashtag({ ti
 
     return (
         <ClickableArea
-            className="cursor-pointer text-highlight hover:underline"
+            className="cursor-pointer text-highlight underline"
             as="span"
             ref={ref}
             onClick={() => {

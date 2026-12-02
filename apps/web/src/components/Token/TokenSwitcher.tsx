@@ -59,6 +59,7 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
             <button
                 type="button"
                 className="grid w-full cursor-pointer grid-cols-[20px_auto_20px] grid-rows-1 rounded-md text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight"
+                aria-expanded={true}
                 onClick={onClose}
             >
                 <span className="col-start-2 block text-center text-sm font-bold leading-[18px] text-main">
