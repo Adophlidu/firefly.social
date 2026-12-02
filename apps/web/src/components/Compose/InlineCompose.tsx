@@ -111,6 +111,14 @@ function IdleCompose({
 const FOCUSABLE_SELECTOR = `a, button, input, textarea, select, [contenteditable="true"], [role="button"], [tabindex], [${INLINE_COMPOSE_ACTIONS_ATTRIBUTE}]`;
 const TEXT_FIELD_SELECTOR = '[contenteditable="true"], input, textarea';
 
+/** A detached copy of the element's children, mounted as nodes rather than re-parsed HTML. */
+function cloneChildren(element: HTMLElement | null) {
+    if (!element) return null;
+    const fragment = document.createDocumentFragment();
+    for (const child of element.childNodes) fragment.append(child.cloneNode(true));
+    return fragment;
+}
+
 function InlineComposeUI({
     openProps,
     placeholder,
@@ -121,7 +129,7 @@ function InlineComposeUI({
     const active = useComposeSessionStore((state) => state.owner === owner);
     const modalOwns = useComposeSessionStore((state) => state.owner === COMPOSE_MODAL_OWNER);
     // The composer as it looked when the modal took the stores, shown unchanged until they come back.
-    const [frozenHtml, setFrozenHtml] = useState<string | null>(null);
+    const [frozen, setFrozen] = useState<DocumentFragment | null>(null);
     const [router] = useState(createInlineComposeRouter);
     const [editor] = useLexicalComposerContext();
     const setEditorContent = useSetEditorContent();
@@ -159,7 +167,7 @@ function InlineComposeUI({
         const unsubscribe = useComposeSessionStore.subscribe((state, prev) => {
             // The modal takes the stores before React re-renders, so the editing view is still in the DOM.
             if (state.owner === COMPOSE_MODAL_OWNER && prev.owner !== COMPOSE_MODAL_OWNER) {
-                setFrozenHtml(prev.owner === owner ? (containerRef.current?.innerHTML ?? null) : null);
+                setFrozen(prev.owner === owner ? cloneChildren(containerRef.current) : null);
             }
             if (state.owner === null) claim(false);
         });
@@ -248,6 +256,13 @@ function InlineComposeUI({
         onSentProp?.();
     }, [editor, owner, onSentProp]);
 
+    const mountFrozen = useCallback(
+        (element: HTMLDivElement | null) => {
+            if (element && frozen) element.replaceChildren(frozen.cloneNode(true));
+        },
+        [frozen],
+    );
+
     const context = useMemo(
         () => ({ variant: 'inline' as const, onClose: () => {}, onSent, expanded }),
         [onSent, expanded],
@@ -265,8 +280,8 @@ function InlineComposeUI({
                 <ComposeModalContext.Provider value={context}>
                     <RouterProvider router={router} />
                 </ComposeModalContext.Provider>
-            ) : modalOwns && frozenHtml ? (
-                <div className="contents" inert dangerouslySetInnerHTML={{ __html: frozenHtml }} />
+            ) : modalOwns && frozen ? (
+                <div className="contents" inert ref={mountFrozen} />
             ) : (
                 <div className="flex gap-3">
                     <InlineComposeAvatar fireflyLens={openProps.useFireflyLensAccount} />
