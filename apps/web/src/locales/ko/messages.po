@@ -7306,9 +7306,6 @@ msgstr "출처"
 msgid "Price History"
 msgstr "가격 기록"
 
-msgid "Failed to read avatar file, please try again."
-msgstr "아바타 파일을 읽지 못했습니다. 다시 시도해 주세요."
-
 msgid "My Accounts"
 msgstr "내 계정"
 

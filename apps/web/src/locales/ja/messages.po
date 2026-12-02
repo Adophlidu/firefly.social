@@ -7306,9 +7306,6 @@ msgstr "出典"
 msgid "Price History"
 msgstr "価格履歴"
 
-msgid "Failed to read avatar file, please try again."
-msgstr "アバターファイルの読み込みに失敗しました。もう一度お試しください。"
-
 msgid "My Accounts"
 msgstr "マイアカウント"
 
