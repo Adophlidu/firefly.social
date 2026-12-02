@@ -12,8 +12,10 @@ import urlcat from 'urlcat';
 
 import { walletConnectIcon, walletConnectId, WalletId } from '#/constants/reown.js';
 import type { AppkitConnectorItem } from '#/hooks/appkit/useAppkitWalletList.js';
+import { WalletConnectContext } from '#/hooks/useWalletConnectContext.js';
 import { walletRouter } from '#/modals/WalletConnectModal/routes.js';
 import { WalletItem } from '#/modals/WalletConnectModal/WalletItem.js';
+import type { ChainNamespace } from '#/types/utility.js';
 
 interface AppkitConnectorProps {
     item: AppkitConnectorItem;
@@ -32,7 +34,7 @@ function getConnectorNamespaces(item: AppkitConnectorItem) {
           : [];
 }
 
-function onConnectorClick(item: AppkitConnectorItem) {
+function onConnectorClick(item: AppkitConnectorItem, chainNamespace?: ChainNamespace | null) {
     const { connector, subtype } = item;
     const connectorName = connector.name ? encodeURIComponent(connector.name) : undefined;
     const isMobile = CoreHelperUtil.isMobile();
@@ -73,6 +75,29 @@ function onConnectorClick(item: AppkitConnectorItem) {
     }
 
     if (subtype === 'multiChain') {
+        const matchedConnector = chainNamespace
+            ? connector.connectors?.find((c) => c.chain === chainNamespace)
+            : undefined;
+        if (matchedConnector) {
+            const matchedName = matchedConnector.name ? encodeURIComponent(matchedConnector.name) : connectorName;
+            CoreConnectorController.setActiveConnector(matchedConnector);
+            if (matchedConnector.id === walletConnectId) {
+                if (isMobile) {
+                    walletRouter.navigate({ to: '/all-wallets' });
+                } else {
+                    CoreRouterController.state.data = { redirectView: undefined };
+                    walletRouter.navigate({ to: urlcat('/connecting-wc', { name: matchedName }) });
+                }
+                return;
+            }
+            CoreRouterController.state.data = {
+                connector: matchedConnector,
+                redirectView: undefined,
+                wallet: matchedConnector.explorerWallet ?? connector.explorerWallet,
+            };
+            walletRouter.navigate({ to: urlcat('/connecting', { name: matchedName }) });
+            return;
+        }
         CoreConnectorController.setActiveConnector(connector);
         CoreRouterController.state.data = { redirectView: undefined };
         walletRouter.navigate({ to: '/multiple-chain' });
@@ -130,6 +155,7 @@ function onConnectorClick(item: AppkitConnectorItem) {
 }
 
 export const AppkitConnector = memo<AppkitConnectorProps>(function AppkitConnector({ item }) {
+    const { chainNamespace } = WalletConnectContext.useContainer();
     const [connections, setConnections] = useState(CoreConnectionController.state.connections);
     const [connectorImages, setConnectorImages] = useState(CoreAssetController.state.connectorImages);
 
@@ -164,7 +190,7 @@ export const AppkitConnector = memo<AppkitConnectorProps>(function AppkitConnect
             disabled={disabled}
             chains={getConnectorNamespaces(item) || []}
             connected={isAlreadyConnected}
-            onClick={() => onConnectorClick(item)}
+            onClick={() => onConnectorClick(item, chainNamespace)}
             tagIcon={isWalletConnect ? <ScanIcon width={20} height={20} className="text-main" /> : null}
         />
     );

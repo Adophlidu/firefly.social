@@ -2,7 +2,7 @@
 
 import OrbIcon from '@dimensiondev/assets/orb.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { AsyncStatus, Source, STATUS } from '@dimensiondev/enums';
+import { AsyncStatus, NetworkType, Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
@@ -180,7 +180,7 @@ export const LensView = memo(function LensView() {
                         <span
                             className="ml-1 cursor-pointer text-highlight"
                             onClick={() => {
-                                openWalletConnectModal();
+                                openWalletConnectModal({ networkType: NetworkType.Ethereum });
                             }}
                         >
                             current wallet
@@ -244,7 +244,7 @@ export const LensView = memo(function LensView() {
                                         <ClickableButton
                                             className="mx-1 text-highlight"
                                             onClick={() => {
-                                                openWalletConnectModal();
+                                                openWalletConnectModal({ networkType: NetworkType.Ethereum });
                                             }}
                                             aria-label="Change wallet"
                                         >
@@ -269,7 +269,7 @@ export const LensView = memo(function LensView() {
                                             <ClickableButton
                                                 className="mx-1 text-highlight"
                                                 onClick={() => {
-                                                    openWalletConnectModal();
+                                                    openWalletConnectModal({ networkType: NetworkType.Ethereum });
                                                 }}
                                                 aria-label="Change wallet"
                                             >
@@ -299,7 +299,7 @@ export const LensView = memo(function LensView() {
                 <ActionButton
                     className="mt-2 flex-none"
                     onClick={() => {
-                        openWalletConnectModal();
+                        openWalletConnectModal({ networkType: NetworkType.Ethereum });
                     }}
                     aria-label="Connect Wallet"
                 >

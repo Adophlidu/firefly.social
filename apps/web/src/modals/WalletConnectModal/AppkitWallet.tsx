@@ -8,21 +8,23 @@ import urlcat from 'urlcat';
 
 import { WalletChainConfig, walletConnectId, type WalletId } from '#/constants/reown.js';
 import type { AppkitWalletItem } from '#/hooks/appkit/useAppkitWalletList.js';
+import { WalletConnectContext } from '#/hooks/useWalletConnectContext.js';
 import { findConnectorByWallet } from '#/modals/WalletConnectModal/findConnectorByWallet.js';
 import { walletRouter } from '#/modals/WalletConnectModal/routes.js';
 import { selectWallet } from '#/modals/WalletConnectModal/selectWallet.js';
 import { WalletItem } from '#/modals/WalletConnectModal/WalletItem.js';
+import type { ChainNamespace } from '#/types/utility.js';
 
 interface AppkitWalletProps {
     item: AppkitWalletItem;
 }
 
-function onWalletClick(item: AppkitWalletItem) {
+function onWalletClick(item: AppkitWalletItem, chainNamespace?: ChainNamespace | null) {
     const { subtype, wallet } = item;
     const walletName = wallet.name ? encodeURIComponent(wallet.name) : undefined;
 
     if (subtype === 'featured' || subtype === 'recent') {
-        selectWallet(wallet);
+        selectWallet(wallet, chainNamespace);
         return;
     }
 
@@ -34,7 +36,7 @@ function onWalletClick(item: AppkitWalletItem) {
         return;
     }
 
-    const connector = findConnectorByWallet(wallet);
+    const connector = findConnectorByWallet(wallet, chainNamespace);
     if (connector) {
         CoreRouterController.state.data = { connector, redirectView: undefined };
         walletRouter.navigate({ to: urlcat('/connecting', { name: walletName }) });
@@ -47,6 +49,7 @@ function onWalletClick(item: AppkitWalletItem) {
 }
 
 export const AppkitWallet = memo<AppkitWalletProps>(function AppkitWallet({ item }) {
+    const { chainNamespace } = WalletConnectContext.useContainer();
     const wallet = item.wallet;
     const imageSrc = CoreAssetUtil.getWalletImage(wallet);
     const hasWcConnection = CoreConnectionController.hasAnyConnection(walletConnectId);
@@ -59,7 +62,7 @@ export const AppkitWallet = memo<AppkitWalletProps>(function AppkitWallet({ item
             name={wallet.name}
             icon={imageSrc}
             chains={WalletChainConfig[wallet.id as WalletId] || []}
-            onClick={() => onWalletClick(item)}
+            onClick={() => onWalletClick(item, chainNamespace)}
         />
     );
 });

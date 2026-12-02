@@ -1,3 +1,4 @@
+import { NetworkType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
@@ -53,7 +54,7 @@ export const AddLensManagerModalContent = memo<Props>(function AddLensManagerMod
 
     const [{ loading }, bindManager] = useAsyncFn(async () => {
         if (!isOwnerConnected) {
-            openWalletConnectModal();
+            openWalletConnectModal({ networkType: NetworkType.Ethereum });
             onFinished?.(false);
             return;
         }

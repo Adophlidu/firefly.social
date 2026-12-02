@@ -10,6 +10,7 @@ import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { walletConnectId, WalletId } from '#/constants/reown.js';
 import { findConnectorByWallet } from '#/modals/WalletConnectModal/findConnectorByWallet.js';
 import { walletRouter } from '#/modals/WalletConnectModal/routes.js';
+import type { ChainNamespace } from '#/types/utility.js';
 
 const CUSTOM_DEEPLINK_WALLETS = {
     PHANTOM: {
@@ -85,8 +86,8 @@ function redirectSolanaLinkInNeed(id: string, namespace: ChainControllerState['a
     }
 }
 
-export function selectWallet(wallet: WcWallet) {
-    const connector = findConnectorByWallet(wallet);
+export function selectWallet(wallet: WcWallet, chainNamespace?: ChainNamespace | null) {
+    const connector = findConnectorByWallet(wallet, chainNamespace);
     const walletName = encodeURIComponent(wallet.name || '');
 
     if (connector) {
