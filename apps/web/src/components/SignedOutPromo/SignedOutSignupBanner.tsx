@@ -52,12 +52,13 @@ export const SignedOutSignupBanner = memo(function SignedOutSignupBanner({ page,
         captureSignupBannerExposeEvent('signup', page, source);
     }, [state, revealed, page, source]);
 
-    // The dock is pulled out of flow, so the column keeps a matching pad. Otherwise the last posts
-    // sit under it and can never scroll clear.
+    // The dock is pulled out of flow, so the column keeps a matching pad once it shows. Otherwise
+    // the last posts sit under it and can never scroll clear. No pad while hidden: short pages
+    // would get empty scroll (#12578 L9).
     useLayoutEffect(() => {
         const dock = dockRef.current;
         const column = dock?.closest('main');
-        if (!dock || !column) return;
+        if (!dock || !column || !revealed) return;
 
         const reserve = () => {
             column.style.paddingBottom = dock.offsetHeight ? `${dock.offsetHeight}px` : '';
@@ -69,7 +70,7 @@ export const SignedOutSignupBanner = memo(function SignedOutSignupBanner({ page,
             observer.disconnect();
             column.style.paddingBottom = '';
         };
-    }, [state]);
+    }, [state, revealed]);
 
     if (state === 'signed-in') return null;
 
