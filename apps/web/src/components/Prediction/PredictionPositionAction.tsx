@@ -42,7 +42,7 @@ export const PredictionPositionAction = memo<Props>(function PredictionPositionA
                 </ClickableButton>
             ) : !position.isClaimable && position.shares && position.shares >= MIN_SELLABLE_SHARES ? (
                 <ClickableButton
-                    className="box-border h-8 w-full whitespace-nowrap rounded-lg bg-highlightSelected py-2 text-xs text-white md:w-[128px] dark:bg-lightHighlight dark:text-main"
+                    className="box-border h-8 w-full whitespace-nowrap rounded-lg bg-highlightSelected py-2 text-xs text-white dark:bg-lightHighlight dark:text-main md:w-[128px]"
                     onClick={() => {
                         const outcomeIndex = position.outcomeIndex ?? 0;
                         const params = new URLSearchParams();

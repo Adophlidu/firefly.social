@@ -3125,6 +3125,9 @@ msgstr "最新"
 msgid "Choose the currency used for token prices on the token detail page."
 msgstr "选择代币详情页中代币价格所用的货币。"
 
+msgid "Video {n}"
+msgstr ""
+
 msgid "Current price"
 msgstr "当前价格"
 
@@ -3152,6 +3155,9 @@ msgstr "市价平仓"
 
 msgid "Failed to add to favorites"
 msgstr "添加到收藏夹失败"
+
+msgid "Video by @{handle}"
+msgstr ""
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "仅计算平仓产生的盈亏，不包含交易手续费。"
@@ -3563,6 +3569,9 @@ msgstr "平空"
 
 msgid "Saved {savedAt}"
 msgstr "保存于 {savedAt}"
+
+msgid "GIF by @{handle}"
+msgstr ""
 
 msgid "Theme"
 msgstr "主题"
@@ -7102,6 +7111,9 @@ msgstr "发行时长"
 
 msgid "Preview"
 msgstr "预览"
+
+msgid "GIF {n}"
+msgstr ""
 
 msgid "Failed to recast."
 msgstr "转发失败。"

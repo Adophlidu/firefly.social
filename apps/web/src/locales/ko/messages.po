@@ -3125,6 +3125,9 @@ msgstr "최신"
 msgid "Choose the currency used for token prices on the token detail page."
 msgstr "토큰 상세 페이지의 토큰 가격에 사용되는 통화를 선택하세요."
 
+msgid "Video {n}"
+msgstr ""
+
 msgid "Current price"
 msgstr "현재 가격"
 
@@ -3152,6 +3155,9 @@ msgstr "시장가 청산"
 
 msgid "Failed to add to favorites"
 msgstr "북마크에 추가하지 못했습니다"
+
+msgid "Video by @{handle}"
+msgstr ""
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "포지션을 종료할 때 확정된 손익만 포함합니다. 거래 수수료는 포함되지 않습니다."
@@ -3563,6 +3569,9 @@ msgstr "숏 종료"
 
 msgid "Saved {savedAt}"
 msgstr "{savedAt}에 저장됨"
+
+msgid "GIF by @{handle}"
+msgstr ""
 
 msgid "Theme"
 msgstr "테마"
@@ -7102,6 +7111,9 @@ msgstr "경과 기간"
 
 msgid "Preview"
 msgstr "미리보기"
+
+msgid "GIF {n}"
+msgstr ""
 
 msgid "Failed to recast."
 msgstr "리포스트에 실패했습니다."
