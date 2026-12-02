@@ -666,6 +666,9 @@ msgid "# hour left"
 msgid_plural "# hours left"
 msgstr[0] "残り # 時間"
 
+msgid "Mute video"
+msgstr "動画をミュート"
+
 #. placeholder {0}: snapshot.title
 msgid "🙌 Just voted “{choice}” on “{0}”"
 msgstr "🙌 「{0}」で「{choice}」に投票しました"
@@ -1110,6 +1113,9 @@ msgstr "アンケート"
 msgid "Transactions"
 msgstr "取引"
 
+msgid "Profile picture"
+msgstr "プロフィール画像"
+
 #. placeholder {0}: post.source
 #. placeholder {0}: profile.source
 msgid "Report submitted on {0}"
@@ -1507,6 +1513,9 @@ msgstr "ユーザー名"
 
 msgid "Tell us something about you!"
 msgstr "自己紹介をしてください！"
+
+msgid "Play video"
+msgstr "動画を再生"
 
 msgid "Connect Telegram?"
 msgstr "Telegram を接続しますか？"
@@ -2612,6 +2621,9 @@ msgstr "トーナメント"
 
 msgid "Making 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行中"
+
+msgid "Pause video"
+msgstr "動画を一時停止"
 
 msgid "Cross"
 msgstr "クロス"
@@ -6084,6 +6096,9 @@ msgstr "{sourceName} で #{0} を追加しました"
 msgid "Instructions"
 msgstr "指示"
 
+msgid "Video volume"
+msgstr "動画の音量"
+
 msgid "Failed to switch chain"
 msgstr "チェーンの切り替えに失敗しました"
 
@@ -7183,6 +7198,9 @@ msgstr "Lens"
 
 msgid "This contract is an Admin Upgradeability Proxy. The proxy contract means the contract owner can modify the function of the token and could possibly effect the price.There is possibly a way for the team to Rug or Scam. Please confirm the details with the project team before buying."
 msgstr "このコントラクトは Admin Upgradeability Proxy です。プロキシコントラクトは、コントラクトオーナーがトークンの機能を変更し、価格に影響を与える可能性があることを意味します。チームがラグプルまたは詐欺を行う可能性があります。購入前にプロジェクトチームに詳細を確認してください。"
+
+msgid "Video progress"
+msgstr "動画の再生位置"
 
 msgid "Congratulations!"
 msgstr "おめでとうございます！"
@@ -8750,6 +8768,9 @@ msgstr "メッセージ"
 msgid "Running command"
 msgstr "コマンドを実行中"
 
+msgid "Play GIF"
+msgstr "GIFを再生"
+
 msgid "Any Player Ultra Kill"
 msgstr "いずれかの選手がウルトラキル"
 
@@ -9188,6 +9209,9 @@ msgstr "スプレッド"
 msgid "What has this wallet been doing on-chain lately?"
 msgstr "このウォレットの最近のオンチェーン活動は？"
 
+msgid "Pause GIF"
+msgstr "GIFを一時停止"
+
 msgid "Use automatically"
 msgstr "自動で使う"
 
@@ -9326,6 +9350,9 @@ msgstr "マーケットのピン留め解除に失敗しました"
 
 msgid "Trades"
 msgstr "取引"
+
+msgid "Unmute video"
+msgstr "動画のミュートを解除"
 
 msgid "OK"
 msgstr "OK"

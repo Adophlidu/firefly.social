@@ -47,7 +47,7 @@ export const PastSeriesDropdown = memo<PastSeriesDropdownProps>(function PastSer
         <Popover as="div" className="relative">
             {({ close }) => (
                 <>
-                    <PopoverButton className="flex h-[30px] items-center gap-1.5 rounded-full border border-secondaryLine px-2.5 text-main hover:bg-lightBg focus:outline-none">
+                    <PopoverButton className="flex h-[30px] items-center gap-1.5 rounded-full border border-secondaryLine px-2.5 text-main hover:bg-lightBg focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight">
                         <HistoryIcon className="size-3.5 shrink-0 text-second" />
                         <span className="shrink-0 whitespace-nowrap text-xs font-bold">
                             <Trans>Ended</Trans>

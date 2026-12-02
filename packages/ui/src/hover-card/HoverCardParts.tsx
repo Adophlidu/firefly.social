@@ -12,6 +12,8 @@ export interface HoverCardLinkProps {
     href: string;
     className?: string;
     prefetch?: boolean;
+    tabIndex?: number;
+    'aria-hidden'?: boolean;
     children?: ReactNode;
 }
 
@@ -55,9 +57,10 @@ export function HoverCardHeader({
 }: HoverCardHeaderProps) {
     return (
         <div className="flex items-center gap-3">
-            <LinkComponent href={href} className="shrink-0">
+            {/* Duplicate of the title link below, so it stays out of the tab order and the accessibility tree. */}
+            <LinkComponent href={href} className="shrink-0" aria-hidden tabIndex={-1}>
                 {imageUrl ? (
-                    <Avatar src={imageUrl} alt="avatar" size={56} className="size-14 rounded-full" />
+                    <Avatar src={imageUrl} alt="" size={56} className="size-14 rounded-full" />
                 ) : (
                     <SocialSourceIcon source={source} size={56} isDark={isDark} className="rounded-full" />
                 )}

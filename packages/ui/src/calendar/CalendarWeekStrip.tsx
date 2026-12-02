@@ -131,7 +131,7 @@ export const CalendarWeekStrip = memo(function CalendarWeekStrip(props: Calendar
                                 <span className="text-third text-caption leading-[14px]">{weekdays[index]}</span>
                                 <span
                                     className={cn(
-                                        'text-main text-small flex size-8 items-center justify-center rounded-full font-medium leading-none transition-colors',
+                                        'text-main text-small group-focus-visible:ring-highlight flex size-8 items-center justify-center rounded-full font-medium leading-none transition-colors group-focus-visible:ring-2',
                                         {
                                             'group-hover:bg-bg': allowed && !selected,
                                             'text-highlight font-bold': isToday(day) && !selected,

@@ -146,6 +146,9 @@ msgstr "FDV"
 msgid "Crypto Quotes"
 msgstr "Cotizaciones cripto"
 
+msgid "Mute video"
+msgstr "Silenciar vídeo"
+
 msgid "Ended"
 msgstr "Finalizado"
 
@@ -364,6 +367,9 @@ msgstr "Publicación de {platform}"
 
 msgid "Muted {displayHandle}"
 msgstr "{displayHandle} silenciado"
+
+msgid "Play video"
+msgstr "Reproducir vídeo"
 
 msgid "Search Tweets"
 msgstr "Buscar tweets"
@@ -615,6 +621,9 @@ msgstr "Solo se admiten imágenes, GIF y vídeos."
 
 msgid "Making 1 wallet lookup"
 msgstr "Consultando 1 wallet"
+
+msgid "Pause video"
+msgstr "Pausar vídeo"
 
 msgid "Querying {networks} social networks"
 msgstr "Consultando {networks} redes sociales"
@@ -995,6 +1004,9 @@ msgstr "Adjuntar"
 msgid "Back"
 msgstr "Atrás"
 
+msgid "Exit full screen"
+msgstr "Salir de pantalla completa"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
@@ -1351,6 +1363,9 @@ msgstr "Desfijar"
 msgid "Telegram chats will appear here."
 msgstr "Los chats de Telegram aparecerán aquí."
 
+msgid "Video volume"
+msgstr "Volumen del vídeo"
+
 msgid "Everything app for Web3 natives"
 msgstr "Aplicación todo en uno para nativos de Web3"
 
@@ -1390,6 +1405,9 @@ msgstr "Long"
 
 msgid "BTC Futures Open Interest"
 msgstr "Interés abierto de futuros de BTC"
+
+msgid "Full screen"
+msgstr "Pantalla completa"
 
 msgid "Continue with Google"
 msgstr "Continuar con Google"
@@ -1551,6 +1569,9 @@ msgstr "Obtener seguidos"
 
 msgid "Continue with Email"
 msgstr "Continuar con correo electrónico"
+
+msgid "Video progress"
+msgstr "Progreso del vídeo"
 
 msgid "Skill Files"
 msgstr "Archivos de la habilidad"
@@ -1808,6 +1829,9 @@ msgstr "Mensaje"
 msgid "Running command"
 msgstr "Ejecutando comando"
 
+msgid "Play GIF"
+msgstr "Reproducir GIF"
+
 msgid "Chain"
 msgstr "Cadena"
 
@@ -1904,6 +1928,9 @@ msgstr "Ver perfil"
 msgid "Requested"
 msgstr "Solicitado"
 
+msgid "Pause GIF"
+msgstr "Pausar GIF"
+
 msgid "Close"
 msgstr "Cerrar"
 
@@ -1927,6 +1954,9 @@ msgstr "Compartir"
 
 msgid "Show results"
 msgstr "Ver resultados"
+
+msgid "Unmute video"
+msgstr "Activar sonido del vídeo"
 
 msgid "Unmute {displayHandle}"
 msgstr "Dejar de silenciar a {displayHandle}"

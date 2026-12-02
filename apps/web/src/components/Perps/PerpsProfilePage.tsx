@@ -286,8 +286,8 @@ const PerpsProfileIdentity = memo(function PerpsProfileIdentity({ address }: { a
     const profileUrl = resolveIdentityUrl(address, identity);
     return (
         <div className="flex items-center gap-4 px-4 pt-3">
-            <Link href={profileUrl} className="relative shrink-0">
-                <Avatar src={avatar} alt="avatar" size={40} className="size-10 rounded-full border border-highlight" />
+            <Link href={profileUrl} className="relative shrink-0" aria-hidden tabIndex={-1}>
+                <Avatar src={avatar} alt="" size={40} className="size-10 rounded-full border border-highlight" />
                 {isSocialSource(identity?.source) ? (
                     <ProfileSourceIcon
                         source={identity.source}

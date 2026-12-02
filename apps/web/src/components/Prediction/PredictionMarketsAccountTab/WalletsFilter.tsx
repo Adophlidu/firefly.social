@@ -28,7 +28,7 @@ export const WalletsFilter = memo<WalletsFilterProps>(function WalletsFilter({ w
         <Popover as="div" className="relative mb-4">
             {({ close }) => (
                 <>
-                    <PopoverButton className="flex h-9 min-w-32 cursor-pointer items-center justify-between gap-1 rounded-md border border-secondaryLine bg-bottom px-2 text-sm font-semibold text-main focus:outline-none">
+                    <PopoverButton className="flex h-9 min-w-32 cursor-pointer items-center justify-between gap-1 rounded-md border border-secondaryLine bg-bottom px-2 text-sm font-semibold text-main focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight">
                         <span>{currentWallet.label}</span>
                         <ChevronDownIcon className="size-4 text-secondary" />
                     </PopoverButton>

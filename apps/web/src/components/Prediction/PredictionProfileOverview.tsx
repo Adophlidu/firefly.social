@@ -183,10 +183,16 @@ export function PredictionProfileOverview({ profile, platform, address }: Predic
     return (
         <div className="flex flex-col">
             <div className="flex items-center gap-4 px-4 pt-3">
-                <Link href={profileUrl} className="relative" onClick={handleWalletProfileClick}>
+                <Link
+                    href={profileUrl}
+                    className="relative"
+                    onClick={handleWalletProfileClick}
+                    aria-hidden
+                    tabIndex={-1}
+                >
                     <Avatar
                         src={avatar || getStampAvatarByProfileId(Source.Wallet, profile.wallet)}
-                        alt="avatar"
+                        alt=""
                         size={40}
                         className="size-10 rounded-full border border-highlight"
                     />

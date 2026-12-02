@@ -144,6 +144,9 @@ msgstr "FDV"
 msgid "Crypto Quotes"
 msgstr "암호화폐 시세"
 
+msgid "Mute video"
+msgstr "동영상 음소거"
+
 msgid "Ended"
 msgstr "종료됨"
 
@@ -360,6 +363,9 @@ msgstr "{platform} 게시물"
 
 msgid "Muted {displayHandle}"
 msgstr "{displayHandle}님을 숨겼습니다"
+
+msgid "Play video"
+msgstr "동영상 재생"
 
 msgid "Search Tweets"
 msgstr "트윗 검색"
@@ -611,6 +617,9 @@ msgstr "이미지, GIF, 동영상만 지원됩니다."
 
 msgid "Making 1 wallet lookup"
 msgstr "지갑 조회 1회 진행 중"
+
+msgid "Pause video"
+msgstr "동영상 일시정지"
 
 msgid "Querying {networks} social networks"
 msgstr "소셜 네트워크 {networks}개 조회 중"
@@ -986,6 +995,9 @@ msgstr "첨부"
 msgid "Back"
 msgstr "뒤로"
 
+msgid "Exit full screen"
+msgstr "전체 화면 종료"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
@@ -1338,6 +1350,9 @@ msgstr "고정 해제"
 msgid "Telegram chats will appear here."
 msgstr "Telegram 채팅이 여기에 표시됩니다."
 
+msgid "Video volume"
+msgstr "동영상 볼륨"
+
 msgid "Everything app for Web3 natives"
 msgstr "Web3 네이티브를 위한 올인원 앱"
 
@@ -1376,6 +1391,9 @@ msgstr "롱"
 
 msgid "BTC Futures Open Interest"
 msgstr "BTC 선물 미결제약정"
+
+msgid "Full screen"
+msgstr "전체 화면"
 
 msgid "Continue with Google"
 msgstr "Google로 계속하기"
@@ -1536,6 +1554,9 @@ msgstr "팔로잉 가져오기"
 
 msgid "Continue with Email"
 msgstr "이메일로 계속하기"
+
+msgid "Video progress"
+msgstr "동영상 진행률"
 
 msgid "Skill Files"
 msgstr "스킬 파일"
@@ -1791,6 +1812,9 @@ msgstr "메시지"
 msgid "Running command"
 msgstr "명령 실행 중"
 
+msgid "Play GIF"
+msgstr "GIF 재생"
+
 msgid "Chain"
 msgstr "체인"
 
@@ -1887,6 +1911,9 @@ msgstr "프로필 보기"
 msgid "Requested"
 msgstr "요청됨"
 
+msgid "Pause GIF"
+msgstr "GIF 일시정지"
+
 msgid "Close"
 msgstr "닫기"
 
@@ -1909,6 +1936,9 @@ msgstr "공유"
 
 msgid "Show results"
 msgstr "결과 보기"
+
+msgid "Unmute video"
+msgstr "동영상 음소거 해제"
 
 msgid "Unmute {displayHandle}"
 msgstr "{displayHandle} 음소거 해제"

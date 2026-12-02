@@ -53,7 +53,7 @@ export function ProfileInList({
 
     return selectable ? (
         <ClickableButton
-            className="inline-flex h-12 w-full items-center justify-start gap-4 outline-none"
+            className="inline-flex h-12 w-full items-center justify-start gap-4 rounded outline-none focus-visible:ring-2 focus-visible:ring-highlight"
             onClick={() => onSelect?.(profile)}
         >
             {content}

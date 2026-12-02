@@ -36,7 +36,7 @@ export const WithPreviewLink = memo<WithPreviewLinkProps>(function WithPreviewLi
 
     return !disablePreview && !useModal ? (
         <Link
-            className="outline-none"
+            className="rounded outline-none focus-visible:ring-2 focus-visible:ring-highlight"
             prefetch={prefetch}
             href={getPostImageUrl(post, index, isPostPage)}
             scroll={false}

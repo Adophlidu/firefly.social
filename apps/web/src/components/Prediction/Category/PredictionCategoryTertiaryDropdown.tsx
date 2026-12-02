@@ -35,7 +35,10 @@ export const PredictionCategoryTertiaryDropdown = memo<Props>(function Predictio
             {({ open }) => (
                 <>
                     <PopoverButton
-                        className={cn(secondaryChipClassName(isSecondaryActive || open), 'focus:outline-none')}
+                        className={cn(
+                            secondaryChipClassName(isSecondaryActive || open),
+                            'rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight',
+                        )}
                     >
                         <PredictionCategorySlugIcon item={item} />
                         <span className="whitespace-nowrap">{resolvePredictionCategoryLabel(locale, item.label)}</span>

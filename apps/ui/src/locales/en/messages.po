@@ -137,6 +137,9 @@ msgstr "FDV"
 msgid "Crypto Quotes"
 msgstr "Crypto Quotes"
 
+msgid "Mute video"
+msgstr "Mute video"
+
 msgid "Ended"
 msgstr "Ended"
 
@@ -325,6 +328,9 @@ msgstr "Only people who follow you"
 
 msgid "{platform} post"
 msgstr "{platform} post"
+
+msgid "Play video"
+msgstr "Play video"
 
 msgid "Search Tweets"
 msgstr "Search Tweets"
@@ -528,6 +534,9 @@ msgstr "PDF"
 
 msgid "Making 1 wallet lookup"
 msgstr "Making 1 wallet lookup"
+
+msgid "Pause video"
+msgstr "Pause video"
 
 msgid "Querying {networks} social networks"
 msgstr "Querying {networks} social networks"
@@ -857,6 +866,9 @@ msgstr "Attach"
 msgid "Back"
 msgstr "Back"
 
+msgid "Exit full screen"
+msgstr "Exit full screen"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
@@ -1161,6 +1173,9 @@ msgstr "Unpin"
 msgid "Telegram chats will appear here."
 msgstr "Telegram chats will appear here."
 
+msgid "Video volume"
+msgstr "Video volume"
+
 msgid "Everything app for Web3 natives"
 msgstr "Everything app for Web3 natives"
 
@@ -1200,6 +1215,9 @@ msgstr "Long"
 
 msgid "BTC Futures Open Interest"
 msgstr "BTC Futures Open Interest"
+
+msgid "Full screen"
+msgstr "Full screen"
 
 msgid "Continue with Google"
 msgstr "Continue with Google"
@@ -1349,6 +1367,9 @@ msgstr "Get Following"
 
 msgid "Continue with Email"
 msgstr "Continue with Email"
+
+msgid "Video progress"
+msgstr "Video progress"
 
 msgid "Skill Files"
 msgstr "Skill Files"
@@ -1552,6 +1573,9 @@ msgstr "Clear"
 msgid "Running command"
 msgstr "Running command"
 
+msgid "Play GIF"
+msgstr "Play GIF"
+
 msgid "Chain"
 msgstr "Chain"
 
@@ -1636,6 +1660,9 @@ msgstr "Uniswap V3 Liquidity"
 msgid "GIFs"
 msgstr "GIFs"
 
+msgid "Pause GIF"
+msgstr "Pause GIF"
+
 msgid "Close"
 msgstr "Close"
 
@@ -1659,6 +1686,9 @@ msgstr "Share"
 
 msgid "Show results"
 msgstr "Show results"
+
+msgid "Unmute video"
+msgstr "Unmute video"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

@@ -113,7 +113,7 @@ export function DatePicker({
                                     >
                                         <span
                                             className={cn(
-                                                'text-third text-small flex size-8 items-center justify-center rounded-full font-medium leading-none transition-colors',
+                                                'text-third text-small group-focus-visible:ring-highlight flex size-8 items-center justify-center rounded-full font-medium leading-none transition-colors group-focus-visible:ring-2',
                                                 {
                                                     'text-main group-hover:bg-bg cursor-pointer': allowed && !selected,
                                                     'text-second': allowed && outsideMonth && !selected,

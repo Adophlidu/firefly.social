@@ -41,7 +41,7 @@ function FilterSelector({
             <div className="text-sm leading-5 text-second">{title}</div>
             <MoreActionMenu
                 menuButton={
-                    <MenuButton className="flex h-11 w-full items-center justify-between gap-2 rounded-lg bg-lightBg px-3 text-left text-sm font-semibold leading-5 text-main outline-none">
+                    <MenuButton className="flex h-11 w-full items-center justify-between gap-2 rounded-lg bg-lightBg px-3 text-left text-sm font-semibold leading-5 text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight">
                         <span className="truncate">{current?.label}</span>
                         <ChevronDownIcon className="size-4 shrink-0" />
                     </MenuButton>
@@ -118,7 +118,7 @@ export const TakesFilterButton = memo(function TakesFilterButton({ surface }: { 
                 <PopoverButton
                     aria-label={t`Filter`}
                     data-active={isTakesFilterActive(filter) || undefined}
-                    className="p-2 text-main outline-none data-[active]:text-highlight"
+                    className="rounded p-2 text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight data-[active]:text-highlight"
                 >
                     <FilterIcon width={24} height={24} />
                 </PopoverButton>

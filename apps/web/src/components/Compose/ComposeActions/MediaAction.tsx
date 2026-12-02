@@ -49,7 +49,7 @@ export const MediaAction = memo(function MediaAction() {
                 {({ close }) => (
                     <>
                         <Tooltip content={tooltip} placement="top" disabled={mediaDisabled}>
-                            <Popover.Button className="flex cursor-pointer gap-1 text-main focus:outline-none">
+                            <Popover.Button className="flex cursor-pointer gap-1 rounded text-main focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight">
                                 {icon}
                             </Popover.Button>
                         </Tooltip>

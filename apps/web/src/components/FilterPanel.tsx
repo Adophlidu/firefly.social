@@ -46,7 +46,7 @@ export const FilterPanel = memo(function FilterPanel({
 
     return (
         <Popover className={cn('relative flex items-center justify-center', className)}>
-            <PopoverButton className="flex items-center gap-2 p-2 outline-none">
+            <PopoverButton className="flex items-center gap-2 rounded p-2 outline-none focus-visible:ring-2 focus-visible:ring-highlight">
                 {selectedTimeRange && enableTimeRange ? (
                     <span className="flex items-center text-xs leading-[18px] text-main">
                         {resolveTimeRangeShortName(selectedTimeRange)}

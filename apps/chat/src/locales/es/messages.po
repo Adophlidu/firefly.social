@@ -189,6 +189,9 @@ msgstr "FDV"
 msgid "Crypto Quotes"
 msgstr "Cotizaciones cripto"
 
+msgid "Mute video"
+msgstr "Silenciar vídeo"
+
 msgid "Ended"
 msgstr "Finalizado"
 
@@ -446,6 +449,9 @@ msgstr "Publicación de {platform}"
 
 msgid "OP Mainnet TVL trend"
 msgstr "Tendencia del TVL de OP Mainnet"
+
+msgid "Play video"
+msgstr "Reproducir vídeo"
 
 msgid "Tell me about Infinity Ground: what it does, who its investors are, and who is on the team."
 msgstr "Háblame de Infinity Ground: qué hace, quiénes son sus inversores y quién forma el equipo."
@@ -743,6 +749,9 @@ msgstr "Aún no hay archivos compartidos"
 
 msgid "Making 1 wallet lookup"
 msgstr "Consultando 1 wallet"
+
+msgid "Pause video"
+msgstr "Pausar vídeo"
 
 msgid "The biggest stablecoins by market cap, and who grew fastest in 30 days."
 msgstr "Las mayores stablecoins por capitalización y cuáles crecieron más en 30 días."
@@ -1651,6 +1660,9 @@ msgstr "Desfijar"
 msgid "Telegram chats will appear here."
 msgstr "Los chats de Telegram aparecerán aquí."
 
+msgid "Video volume"
+msgstr "Volumen del vídeo"
+
 msgid "Compare the TVL of two lending giants."
 msgstr "Compara el TVL de dos gigantes de los préstamos."
 
@@ -1958,6 +1970,9 @@ msgstr "Continuar con correo electrónico"
 
 msgid "Could not rename this chat."
 msgstr "No se pudo cambiar el nombre de este chat."
+
+msgid "Video progress"
+msgstr "Progreso del vídeo"
 
 msgid "Skill Files"
 msgstr "Archivos de la habilidad"
@@ -2354,6 +2369,9 @@ msgstr "Borrar"
 msgid "Running command"
 msgstr "Ejecutando comando"
 
+msgid "Play GIF"
+msgstr "Reproducir GIF"
+
 msgid "Text"
 msgstr "Texto"
 
@@ -2472,6 +2490,9 @@ msgstr "GIFs"
 msgid "Could not delete that file."
 msgstr "No se pudo eliminar el archivo."
 
+msgid "Pause GIF"
+msgstr "Pausar GIF"
+
 msgid "Could not create the share link."
 msgstr "No se pudo crear el enlace para compartir."
 
@@ -2507,6 +2528,9 @@ msgstr "¿Cuáles son los proyectos más populares del sector cripto de IA ahora
 
 msgid "Show results"
 msgstr "Ver resultados"
+
+msgid "Unmute video"
+msgstr "Activar sonido del vídeo"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

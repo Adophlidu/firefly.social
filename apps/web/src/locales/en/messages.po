@@ -670,6 +670,9 @@ msgid_plural "# hours left"
 msgstr[0] "# hour left"
 msgstr[1] "# hours left"
 
+msgid "Mute video"
+msgstr "Mute video"
+
 #. placeholder {0}: snapshot.title
 msgid "🙌 Just voted “{choice}” on “{0}”"
 msgstr "🙌 Just voted “{choice}” on “{0}”"
@@ -1116,6 +1119,9 @@ msgstr "Poll"
 msgid "Transactions"
 msgstr "Transactions"
 
+msgid "Profile picture"
+msgstr "Profile picture"
+
 #. placeholder {0}: post.source
 #. placeholder {0}: profile.source
 msgid "Report submitted on {0}"
@@ -1515,6 +1521,9 @@ msgstr "Username"
 
 msgid "Tell us something about you!"
 msgstr "Tell us something about you!"
+
+msgid "Play video"
+msgstr "Play video"
 
 msgid "Connect Telegram?"
 msgstr "Connect Telegram?"
@@ -2623,6 +2632,9 @@ msgstr "Bracket"
 
 msgid "Making 1 wallet lookup"
 msgstr "Making 1 wallet lookup"
+
+msgid "Pause video"
+msgstr "Pause video"
 
 msgid "Cross"
 msgstr "Cross"
@@ -6116,6 +6128,9 @@ msgstr "Added #{0} on {sourceName}"
 msgid "Instructions"
 msgstr "Instructions"
 
+msgid "Video volume"
+msgstr "Video volume"
+
 msgid "Failed to switch chain"
 msgstr "Failed to switch chain"
 
@@ -7223,6 +7238,9 @@ msgstr "Lens"
 
 msgid "This contract is an Admin Upgradeability Proxy. The proxy contract means the contract owner can modify the function of the token and could possibly effect the price.There is possibly a way for the team to Rug or Scam. Please confirm the details with the project team before buying."
 msgstr "This contract is an Admin Upgradeability Proxy. The proxy contract means the contract owner can modify the function of the token and could possibly effect the price.There is possibly a way for the team to Rug or Scam. Please confirm the details with the project team before buying."
+
+msgid "Video progress"
+msgstr "Video progress"
 
 msgid "Congratulations!"
 msgstr "Congratulations!"
@@ -8794,6 +8812,9 @@ msgstr "Message"
 msgid "Running command"
 msgstr "Running command"
 
+msgid "Play GIF"
+msgstr "Play GIF"
+
 msgid "Any Player Ultra Kill"
 msgstr "Any Player Ultra Kill"
 
@@ -9232,6 +9253,9 @@ msgstr "Spread"
 msgid "What has this wallet been doing on-chain lately?"
 msgstr "What has this wallet been doing on-chain lately?"
 
+msgid "Pause GIF"
+msgstr "Pause GIF"
+
 msgid "Use automatically"
 msgstr "Use automatically"
 
@@ -9371,6 +9395,9 @@ msgstr "Failed to unpin market"
 
 msgid "Trades"
 msgstr "Trades"
+
+msgid "Unmute video"
+msgstr "Unmute video"
 
 msgid "OK"
 msgstr "OK"

@@ -186,6 +186,9 @@ msgstr "FDV"
 msgid "Crypto Quotes"
 msgstr "暗号資産相場"
 
+msgid "Mute video"
+msgstr "動画をミュート"
+
 msgid "Ended"
 msgstr "終了"
 
@@ -441,6 +444,9 @@ msgstr "{platform} の投稿"
 
 msgid "OP Mainnet TVL trend"
 msgstr "OP Mainnet の TVL 推移"
+
+msgid "Play video"
+msgstr "動画を再生"
 
 msgid "Tell me about Infinity Ground: what it does, who its investors are, and who is on the team."
 msgstr "Infinity Ground について教えて：何をしているプロジェクトで、投資家は誰で、チームには誰がいる？"
@@ -738,6 +744,9 @@ msgstr "共有されたファイルはまだありません"
 
 msgid "Making 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行中"
+
+msgid "Pause video"
+msgstr "動画を一時停止"
 
 msgid "The biggest stablecoins by market cap, and who grew fastest in 30 days."
 msgstr "時価総額上位のステーブルコインと、30 日間で最も成長した銘柄。"
@@ -1637,6 +1646,9 @@ msgstr "ピン留め解除"
 msgid "Telegram chats will appear here."
 msgstr "Telegram のチャットがここに表示されます。"
 
+msgid "Video volume"
+msgstr "動画の音量"
+
 msgid "Compare the TVL of two lending giants."
 msgstr "2 大レンディングプロトコルの TVL を比較。"
 
@@ -1942,6 +1954,9 @@ msgstr "メールで続ける"
 
 msgid "Could not rename this chat."
 msgstr "このチャットの名前を変更できませんでした。"
+
+msgid "Video progress"
+msgstr "動画の再生位置"
 
 msgid "Skill Files"
 msgstr "スキルのファイル"
@@ -2335,6 +2350,9 @@ msgstr "クリア"
 msgid "Running command"
 msgstr "コマンドを実行中"
 
+msgid "Play GIF"
+msgstr "GIFを再生"
+
 msgid "Text"
 msgstr "テキスト"
 
@@ -2453,6 +2471,9 @@ msgstr "GIF"
 msgid "Could not delete that file."
 msgstr "ファイルを削除できませんでした。"
 
+msgid "Pause GIF"
+msgstr "GIFを一時停止"
+
 msgid "Could not create the share link."
 msgstr "共有リンクを作成できませんでした。"
 
@@ -2487,6 +2508,9 @@ msgstr "いま AI 暗号資産セクターで最も注目されているプロ�
 
 msgid "Show results"
 msgstr "結果を表示"
+
+msgid "Unmute video"
+msgstr "動画のミュートを解除"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

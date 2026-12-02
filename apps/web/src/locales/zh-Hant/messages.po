@@ -666,6 +666,9 @@ msgid "# hour left"
 msgid_plural "# hours left"
 msgstr[0] "剩餘 # 小時"
 
+msgid "Mute video"
+msgstr "影片靜音"
+
 #. placeholder {0}: snapshot.title
 msgid "🙌 Just voted “{choice}” on “{0}”"
 msgstr "🙌 剛在「{0}」投了「{choice}」"
@@ -1110,6 +1113,9 @@ msgstr "投票"
 msgid "Transactions"
 msgstr "交易"
 
+msgid "Profile picture"
+msgstr "頭像"
+
 #. placeholder {0}: post.source
 #. placeholder {0}: profile.source
 msgid "Report submitted on {0}"
@@ -1507,6 +1513,9 @@ msgstr "用戶名"
 
 msgid "Tell us something about you!"
 msgstr "請向我們介紹一下你自己！"
+
+msgid "Play video"
+msgstr "播放影片"
 
 msgid "Connect Telegram?"
 msgstr "綁定 Telegram？"
@@ -2612,6 +2621,9 @@ msgstr "淘汰賽"
 
 msgid "Making 1 wallet lookup"
 msgstr "正在查詢 1 個錢包"
+
+msgid "Pause video"
+msgstr "暫停影片"
 
 msgid "Cross"
 msgstr "全倉"
@@ -6084,6 +6096,9 @@ msgstr "在 {sourceName} 新增了 #{0}"
 msgid "Instructions"
 msgstr "指令"
 
+msgid "Video volume"
+msgstr "影片音量"
+
 msgid "Failed to switch chain"
 msgstr "切換鏈失敗"
 
@@ -7183,6 +7198,9 @@ msgstr "Lens"
 
 msgid "This contract is an Admin Upgradeability Proxy. The proxy contract means the contract owner can modify the function of the token and could possibly effect the price.There is possibly a way for the team to Rug or Scam. Please confirm the details with the project team before buying."
 msgstr "此合約為由管理員控制的可升級代理合約。代理合約意味著合約擁有者可以修改代幣的功能，並可能影響其價格。這可能成為項目方跑路或詐騙的手段之一。請在購買前務必與項目團隊確認相關細節。"
+
+msgid "Video progress"
+msgstr "影片進度"
 
 msgid "Congratulations!"
 msgstr "恭喜！"
@@ -8750,6 +8768,9 @@ msgstr "訊息"
 msgid "Running command"
 msgstr "正在執行命令"
 
+msgid "Play GIF"
+msgstr "播放 GIF"
+
 msgid "Any Player Ultra Kill"
 msgstr "任意選手極限連殺"
 
@@ -9188,6 +9209,9 @@ msgstr "價差"
 msgid "What has this wallet been doing on-chain lately?"
 msgstr "這個錢包最近有哪些鏈上活動？"
 
+msgid "Pause GIF"
+msgstr "暫停 GIF"
+
 msgid "Use automatically"
 msgstr "自動使用"
 
@@ -9326,6 +9350,9 @@ msgstr "取消釘選市場失敗"
 
 msgid "Trades"
 msgstr "交易記錄"
+
+msgid "Unmute video"
+msgstr "取消影片靜音"
 
 msgid "OK"
 msgstr "確認"

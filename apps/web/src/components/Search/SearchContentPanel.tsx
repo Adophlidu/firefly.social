@@ -69,7 +69,7 @@ export function FilterPopover<F>({
         <MoreActionMenu
             className="shrink-0"
             menuButton={
-                <HeadlessMenuButton className="group flex h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-lightLineSecond px-3 text-sm font-medium text-main outline-none transition-colors hover:bg-bg data-[open]:bg-bg">
+                <HeadlessMenuButton className="group flex h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-lightLineSecond px-3 text-sm font-medium text-main outline-none transition-colors hover:bg-bg focus-visible:ring-2 focus-visible:ring-highlight data-[open]:bg-bg">
                     {selected !== undefined ? itemRenderer(selected, true) : placeholder}
                     <ChevronDownIcon className="size-4 shrink-0 text-secondary transition-transform group-data-[open]:rotate-180" />
                 </HeadlessMenuButton>

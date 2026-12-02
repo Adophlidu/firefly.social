@@ -33,14 +33,7 @@ export function ShowMoreComments(props: ShowMoreCommentsProps) {
                 {avatarUrls && avatarUrls.length > 0 ? (
                     <div className="flex space-x-[-4px]">
                         {avatarUrls.map((url) => (
-                            <Image
-                                width={24}
-                                height={24}
-                                key={url}
-                                className="size-6 rounded-full"
-                                src={url}
-                                alt="avatar"
-                            />
+                            <Image width={24} height={24} key={url} className="size-6 rounded-full" src={url} alt="" />
                         ))}
                     </div>
                 ) : null}

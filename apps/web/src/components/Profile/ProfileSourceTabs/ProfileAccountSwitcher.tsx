@@ -57,7 +57,7 @@ export function ProfileAccountSwitcher({
             menuButton={
                 <HeadlessMenuButton
                     aria-label={t`Switch account`}
-                    className="inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-line text-main outline-none hover:bg-lightBg"
+                    className="inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-line text-main outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight"
                 >
                     <ChevronDownIcon width={16} height={16} />
                 </HeadlessMenuButton>

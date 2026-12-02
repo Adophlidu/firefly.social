@@ -139,7 +139,7 @@ export const TakeAccountAction = memo(function TakeAccountAction({ expanded, onT
             <div ref={pillRef} className="flex items-center gap-x-1 py-1 font-bold">
                 <button
                     type="button"
-                    className="flex cursor-pointer items-center gap-1 text-highlight focus:outline-none"
+                    className="flex cursor-pointer items-center gap-1 rounded text-highlight focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                     aria-haspopup="dialog"
                     aria-expanded={expanded}
                     onClick={() => {
@@ -154,7 +154,7 @@ export const TakeAccountAction = memo(function TakeAccountAction({ expanded, onT
     return (
         <div className="flex items-center gap-x-1 py-1 font-bold">
             <ClickableButton
-                className="flex items-center gap-1 text-highlight focus:outline-none"
+                className="flex items-center gap-1 rounded text-highlight focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                 onClick={() => setOpen(true)}
             >
                 {content(open)}

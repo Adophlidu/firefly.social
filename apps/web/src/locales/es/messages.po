@@ -671,6 +671,9 @@ msgid_plural "# hours left"
 msgstr[0] "# hora restante"
 msgstr[1] "# horas restantes"
 
+msgid "Mute video"
+msgstr "Silenciar vídeo"
+
 #. placeholder {0}: snapshot.title
 msgid "🙌 Just voted “{choice}” on “{0}”"
 msgstr "🙌 Acabo de votar “{choice}” en “{0}”"
@@ -1117,6 +1120,9 @@ msgstr "Encuesta"
 msgid "Transactions"
 msgstr "Transacciones"
 
+msgid "Profile picture"
+msgstr "Foto de perfil"
+
 #. placeholder {0}: post.source
 #. placeholder {0}: profile.source
 msgid "Report submitted on {0}"
@@ -1516,6 +1522,9 @@ msgstr "Nombre de usuario"
 
 msgid "Tell us something about you!"
 msgstr "¡Cuéntanos algo sobre ti!"
+
+msgid "Play video"
+msgstr "Reproducir vídeo"
 
 msgid "Connect Telegram?"
 msgstr "¿Conectar Telegram?"
@@ -2624,6 +2633,9 @@ msgstr "Cuadro"
 
 msgid "Making 1 wallet lookup"
 msgstr "Consultando 1 wallet"
+
+msgid "Pause video"
+msgstr "Pausar vídeo"
 
 msgid "Cross"
 msgstr "Cruzado"
@@ -6117,6 +6129,9 @@ msgstr "Agregaste #{0} en {sourceName}"
 msgid "Instructions"
 msgstr "Instrucciones"
 
+msgid "Video volume"
+msgstr "Volumen del vídeo"
+
 msgid "Failed to switch chain"
 msgstr "Error al cambiar de cadena"
 
@@ -7224,6 +7239,9 @@ msgstr "Lens"
 
 msgid "This contract is an Admin Upgradeability Proxy. The proxy contract means the contract owner can modify the function of the token and could possibly effect the price.There is possibly a way for the team to Rug or Scam. Please confirm the details with the project team before buying."
 msgstr "Este contrato es un Proxy de Actualización Administrativa. El contrato proxy significa que el propietario del contrato puede modificar la función del token y posiblemente afectar el precio. Posiblemente exista una forma para que el equipo haga rug pull o estafe. Por favor confirme los detalles con el equipo del proyecto antes de comprar."
+
+msgid "Video progress"
+msgstr "Progreso del vídeo"
 
 msgid "Congratulations!"
 msgstr "¡Felicidades!"
@@ -8795,6 +8813,9 @@ msgstr "Mensaje"
 msgid "Running command"
 msgstr "Ejecutando comando"
 
+msgid "Play GIF"
+msgstr "Reproducir GIF"
+
 msgid "Any Player Ultra Kill"
 msgstr "Cualquier jugador hace Ultra Kill"
 
@@ -9233,6 +9254,9 @@ msgstr "Spread"
 msgid "What has this wallet been doing on-chain lately?"
 msgstr "¿Qué ha hecho esta wallet on-chain últimamente?"
 
+msgid "Pause GIF"
+msgstr "Pausar GIF"
+
 msgid "Use automatically"
 msgstr "Usar automáticamente"
 
@@ -9372,6 +9396,9 @@ msgstr "No se pudo desanclar el mercado"
 
 msgid "Trades"
 msgstr "Operaciones"
+
+msgid "Unmute video"
+msgstr "Activar sonido del vídeo"
 
 msgid "OK"
 msgstr "Aceptar"

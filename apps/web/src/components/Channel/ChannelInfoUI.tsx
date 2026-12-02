@@ -32,7 +32,7 @@ export const ChannelInfoUI = memo<Props>(function ChannelInfoUI({
 }) {
     const url = getChannelUrl(channel);
     const avatar = channel.imageUrl ? (
-        <Avatar src={channel.imageUrl} alt="avatar" size={40} className="size-10 rounded-full" />
+        <Avatar src={channel.imageUrl} alt="" size={40} className="size-10 rounded-full" />
     ) : (
         <SocialSourceIcon className="rounded-full" source={source} size={40} />
     );

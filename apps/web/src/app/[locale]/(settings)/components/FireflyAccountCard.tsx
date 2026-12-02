@@ -92,7 +92,7 @@ export function FireflyAccountCard() {
                                     <Tooltip content={<Trans>More</Trans>} placement="top">
                                         <HeadlessMenuButton
                                             aria-label={t`More`}
-                                            className="flex size-9 items-center justify-center rounded-lg outline-none hover:bg-lightBg"
+                                            className="flex size-9 items-center justify-center rounded-lg outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight"
                                         >
                                             <MoreIcon width={20} height={20} className="size-5 shrink-0" />
                                         </HeadlessMenuButton>

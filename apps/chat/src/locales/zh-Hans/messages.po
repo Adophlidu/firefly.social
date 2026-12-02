@@ -186,6 +186,9 @@ msgstr "FDV"
 msgid "Crypto Quotes"
 msgstr "加密行情"
 
+msgid "Mute video"
+msgstr "视频静音"
+
 msgid "Ended"
 msgstr "已结束"
 
@@ -441,6 +444,9 @@ msgstr "{platform} 帖子"
 
 msgid "OP Mainnet TVL trend"
 msgstr "OP 链 TVL 走势"
+
+msgid "Play video"
+msgstr "播放视频"
 
 msgid "Tell me about Infinity Ground: what it does, who its investors are, and who is on the team."
 msgstr "介绍一下 Infinity Ground：它是做什么的，投资方有哪些，团队成员是谁？"
@@ -738,6 +744,9 @@ msgstr "暂无分享的文件"
 
 msgid "Making 1 wallet lookup"
 msgstr "正在查询 1 个钱包"
+
+msgid "Pause video"
+msgstr "暂停视频"
 
 msgid "The biggest stablecoins by market cap, and who grew fastest in 30 days."
 msgstr "市值最大的稳定币，以及 30 天内谁增长最快。"
@@ -1637,6 +1646,9 @@ msgstr "取消置顶"
 msgid "Telegram chats will appear here."
 msgstr "Telegram 对话会显示在这里。"
 
+msgid "Video volume"
+msgstr "视频音量"
+
 msgid "Compare the TVL of two lending giants."
 msgstr "对比两大借贷协议的 TVL。"
 
@@ -1942,6 +1954,9 @@ msgstr "使用邮箱继续"
 
 msgid "Could not rename this chat."
 msgstr "无法重命名此对话。"
+
+msgid "Video progress"
+msgstr "视频进度"
 
 msgid "Skill Files"
 msgstr "技能文件"
@@ -2335,6 +2350,9 @@ msgstr "清空"
 msgid "Running command"
 msgstr "正在运行命令"
 
+msgid "Play GIF"
+msgstr "播放 GIF"
+
 msgid "Text"
 msgstr "文本"
 
@@ -2453,6 +2471,9 @@ msgstr "动图"
 msgid "Could not delete that file."
 msgstr "无法删除该文件。"
 
+msgid "Pause GIF"
+msgstr "暂停 GIF"
+
 msgid "Could not create the share link."
 msgstr "无法创建分享链接。"
 
@@ -2487,6 +2508,9 @@ msgstr "现在 AI 加密赛道有哪些热门项目？"
 
 msgid "Show results"
 msgstr "查看结果"
+
+msgid "Unmute video"
+msgstr "取消视频静音"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

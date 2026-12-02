@@ -102,7 +102,8 @@ export const Avatar = memo(function Avatar({
             src={imageSrc}
             width={size}
             height={size}
-            alt={rest.alt}
+            // Most avatars sit next to the name they show; callers pass alt when the image stands alone (WCAG 1.1.1).
+            alt={rest.alt ?? ''}
             onError={resource.onError}
             onLoad={(event) => {
                 resource.onLoad();

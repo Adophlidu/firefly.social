@@ -62,7 +62,7 @@ export function ShareAccountsPopover({ accounts, children, onSelect, className, 
                 <>
                     <PopoverButton
                         className={cn(
-                            'flex cursor-pointer gap-1 text-main focus:outline-none disabled:cursor-default',
+                            'flex cursor-pointer gap-1 rounded text-main focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight disabled:cursor-default',
                             className,
                         )}
                     >

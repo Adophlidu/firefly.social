@@ -55,7 +55,10 @@ export const TradesTypeFilter = memo<TradesTypeFilterProps>(function TradesTypeF
     return (
         <Popover className="relative flex items-center justify-center">
             <Tooltip content={<Trans>Filter</Trans>} placement="top">
-                <PopoverButton aria-label={t`Filter`} className="p-2 outline-none">
+                <PopoverButton
+                    aria-label={t`Filter`}
+                    className="rounded p-2 outline-none focus-visible:ring-2 focus-visible:ring-highlight"
+                >
                     <FilterIcon width={24} height={24} />
                 </PopoverButton>
             </Tooltip>

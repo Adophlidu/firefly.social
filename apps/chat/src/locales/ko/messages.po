@@ -186,6 +186,9 @@ msgstr "FDV"
 msgid "Crypto Quotes"
 msgstr "암호화폐 시세"
 
+msgid "Mute video"
+msgstr "동영상 음소거"
+
 msgid "Ended"
 msgstr "종료됨"
 
@@ -441,6 +444,9 @@ msgstr "{platform} 게시물"
 
 msgid "OP Mainnet TVL trend"
 msgstr "OP 메인넷 TVL 추이"
+
+msgid "Play video"
+msgstr "동영상 재생"
 
 msgid "Tell me about Infinity Ground: what it does, who its investors are, and who is on the team."
 msgstr "Infinity Ground에 대해 알려 주세요: 무엇을 하는 프로젝트이고, 투자자는 누구이며, 팀에는 누가 있나요?"
@@ -738,6 +744,9 @@ msgstr "아직 공유된 파일이 없어요"
 
 msgid "Making 1 wallet lookup"
 msgstr "지갑 조회 1회 진행 중"
+
+msgid "Pause video"
+msgstr "동영상 일시정지"
 
 msgid "The biggest stablecoins by market cap, and who grew fastest in 30 days."
 msgstr "시가총액 상위 스테이블코인과 30일간 가장 빠르게 성장한 코인."
@@ -1637,6 +1646,9 @@ msgstr "고정 해제"
 msgid "Telegram chats will appear here."
 msgstr "Telegram 채팅이 여기에 표시됩니다."
 
+msgid "Video volume"
+msgstr "동영상 볼륨"
+
 msgid "Compare the TVL of two lending giants."
 msgstr "두 대형 대출 프로토콜의 TVL 비교."
 
@@ -1942,6 +1954,9 @@ msgstr "이메일로 계속하기"
 
 msgid "Could not rename this chat."
 msgstr "이 채팅의 이름을 변경하지 못했습니다."
+
+msgid "Video progress"
+msgstr "동영상 진행률"
 
 msgid "Skill Files"
 msgstr "스킬 파일"
@@ -2335,6 +2350,9 @@ msgstr "지우기"
 msgid "Running command"
 msgstr "명령 실행 중"
 
+msgid "Play GIF"
+msgstr "GIF 재생"
+
 msgid "Text"
 msgstr "텍스트"
 
@@ -2453,6 +2471,9 @@ msgstr "GIF"
 msgid "Could not delete that file."
 msgstr "파일을 삭제하지 못했습니다."
 
+msgid "Pause GIF"
+msgstr "GIF 일시정지"
+
 msgid "Could not create the share link."
 msgstr "공유 링크를 만들 수 없습니다."
 
@@ -2487,6 +2508,9 @@ msgstr "지금 AI 크립토 섹터에서 가장 인기 있는 프로젝트는 �
 
 msgid "Show results"
 msgstr "결과 보기"
+
+msgid "Unmute video"
+msgstr "동영상 음소거 해제"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

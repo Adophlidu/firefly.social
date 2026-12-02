@@ -239,7 +239,7 @@ export const Gta6MarketCard = memo(function Gta6MarketCard({ market, index }: Pr
                 target="_blank"
                 rel="noreferrer noopener"
                 onClick={onClick}
-                className="gta6-card relative flex h-full flex-col gap-1.5 rounded-[20px] border border-[#3f3266] bg-[#1d1636] p-6 shadow-[0px_10px_15px_-3px_rgba(0,0,0,0.1),0px_4px_6px_-4px_rgba(0,0,0,0.1)] outline-none max-md:p-4"
+                className="gta6-card relative flex h-full flex-col gap-1.5 rounded-[20px] border border-[#3f3266] bg-[#1d1636] p-6 shadow-[0px_10px_15px_-3px_rgba(0,0,0,0.1),0px_4px_6px_-4px_rgba(0,0,0,0.1)] outline-none focus-visible:ring-2 focus-visible:ring-highlight max-md:p-4"
                 style={{ '--gta6-accent': accent.color } as CSSProperties}
             >
                 {lapPath ? (

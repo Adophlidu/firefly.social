@@ -94,7 +94,7 @@ export function EditCrossAtModal({ ref }: Props) {
                                     <Popover className="relative leading-[18px]">
                                         {({ open, close }) => (
                                             <>
-                                                <PopoverButton className="outline-none">
+                                                <PopoverButton className="rounded outline-none focus-visible:ring-2 focus-visible:ring-highlight">
                                                     <ChevronDownIcon className="size-4 cursor-pointer text-second" />
                                                 </PopoverButton>
                                                 <Transition

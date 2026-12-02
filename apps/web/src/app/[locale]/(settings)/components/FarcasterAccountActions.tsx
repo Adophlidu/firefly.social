@@ -26,7 +26,10 @@ export const FarcasterAccountActions = memo<Props>(function FarcasterAccountActi
         <MoreActionMenu
             menuButton={
                 <Tooltip content={<Trans>More</Trans>} placement="top">
-                    <HeadlessMenuButton aria-label={t`More`} className="rounded p-1 outline-none hover:bg-lightBg">
+                    <HeadlessMenuButton
+                        aria-label={t`More`}
+                        className="rounded p-1 outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight"
+                    >
                         <MoreIcon width={20} height={20} className="size-5 shrink-0" />
                     </HeadlessMenuButton>
                 </Tooltip>

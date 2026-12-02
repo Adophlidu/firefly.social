@@ -188,6 +188,9 @@ msgstr "FDV"
 msgid "Crypto Quotes"
 msgstr "Crypto Quotes"
 
+msgid "Mute video"
+msgstr "Mute video"
+
 msgid "Ended"
 msgstr "Ended"
 
@@ -445,6 +448,9 @@ msgstr "{platform} post"
 
 msgid "OP Mainnet TVL trend"
 msgstr "OP Mainnet TVL trend"
+
+msgid "Play video"
+msgstr "Play video"
 
 msgid "Tell me about Infinity Ground: what it does, who its investors are, and who is on the team."
 msgstr "Tell me about Infinity Ground: what it does, who its investors are, and who is on the team."
@@ -742,6 +748,9 @@ msgstr "No shared files yet"
 
 msgid "Making 1 wallet lookup"
 msgstr "Making 1 wallet lookup"
+
+msgid "Pause video"
+msgstr "Pause video"
 
 msgid "The biggest stablecoins by market cap, and who grew fastest in 30 days."
 msgstr "The biggest stablecoins by market cap, and who grew fastest in 30 days."
@@ -1649,6 +1658,9 @@ msgstr "Unpin"
 msgid "Telegram chats will appear here."
 msgstr "Telegram chats will appear here."
 
+msgid "Video volume"
+msgstr "Video volume"
+
 msgid "Compare the TVL of two lending giants."
 msgstr "Compare the TVL of two lending giants."
 
@@ -1956,6 +1968,9 @@ msgstr "Continue with Email"
 
 msgid "Could not rename this chat."
 msgstr "Could not rename this chat."
+
+msgid "Video progress"
+msgstr "Video progress"
 
 msgid "Skill Files"
 msgstr "Skill Files"
@@ -2351,6 +2366,9 @@ msgstr "Clear"
 msgid "Running command"
 msgstr "Running command"
 
+msgid "Play GIF"
+msgstr "Play GIF"
+
 msgid "Text"
 msgstr "Text"
 
@@ -2469,6 +2487,9 @@ msgstr "GIFs"
 msgid "Could not delete that file."
 msgstr "Could not delete that file."
 
+msgid "Pause GIF"
+msgstr "Pause GIF"
+
 msgid "Could not create the share link."
 msgstr "Could not create the share link."
 
@@ -2504,6 +2525,9 @@ msgstr "What are the hottest projects in the AI crypto sector right now?"
 
 msgid "Show results"
 msgstr "Show results"
+
+msgid "Unmute video"
+msgstr "Unmute video"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

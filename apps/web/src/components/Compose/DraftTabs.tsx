@@ -33,7 +33,7 @@ export const DraftTabs = memo(function DraftTabs() {
         <MoreActionMenu
             className="inline-flex"
             menuButton={
-                <HeadlessMenuButton className="group -my-1 inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg px-2 text-lg font-bold text-main outline-none transition-colors hover:bg-bg">
+                <HeadlessMenuButton className="group -my-1 inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg px-2 text-lg font-bold text-main outline-none transition-colors hover:bg-bg focus-visible:ring-2 focus-visible:ring-highlight">
                     <span className="sr-only">
                         <Trans>Drafts</Trans>
                     </span>

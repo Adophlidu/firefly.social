@@ -144,6 +144,9 @@ msgstr "FDV"
 msgid "Crypto Quotes"
 msgstr "加密行情"
 
+msgid "Mute video"
+msgstr "视频静音"
+
 msgid "Ended"
 msgstr "已结束"
 
@@ -360,6 +363,9 @@ msgstr "{platform} 帖子"
 
 msgid "Muted {displayHandle}"
 msgstr "已隐藏 {displayHandle}"
+
+msgid "Play video"
+msgstr "播放视频"
 
 msgid "Search Tweets"
 msgstr "搜索推文"
@@ -611,6 +617,9 @@ msgstr "仅支持图片、GIF 和视频。"
 
 msgid "Making 1 wallet lookup"
 msgstr "正在查询 1 个钱包"
+
+msgid "Pause video"
+msgstr "暂停视频"
 
 msgid "Querying {networks} social networks"
 msgstr "正在查询 {networks} 个社交网络"
@@ -986,6 +995,9 @@ msgstr "添加附件"
 msgid "Back"
 msgstr "返回"
 
+msgid "Exit full screen"
+msgstr "退出全屏"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
@@ -1338,6 +1350,9 @@ msgstr "取消置顶"
 msgid "Telegram chats will appear here."
 msgstr "Telegram 对话会显示在这里。"
 
+msgid "Video volume"
+msgstr "视频音量"
+
 msgid "Everything app for Web3 natives"
 msgstr "Web3 原住民的万能应用"
 
@@ -1376,6 +1391,9 @@ msgstr "做多"
 
 msgid "BTC Futures Open Interest"
 msgstr "BTC 期货持仓量"
+
+msgid "Full screen"
+msgstr "全屏"
 
 msgid "Continue with Google"
 msgstr "使用 Google 继续"
@@ -1536,6 +1554,9 @@ msgstr "获取关注中"
 
 msgid "Continue with Email"
 msgstr "使用邮箱继续"
+
+msgid "Video progress"
+msgstr "视频进度"
 
 msgid "Skill Files"
 msgstr "技能文件"
@@ -1791,6 +1812,9 @@ msgstr "信息"
 msgid "Running command"
 msgstr "正在运行命令"
 
+msgid "Play GIF"
+msgstr "播放 GIF"
+
 msgid "Chain"
 msgstr "链"
 
@@ -1887,6 +1911,9 @@ msgstr "查看主页"
 msgid "Requested"
 msgstr "已请求"
 
+msgid "Pause GIF"
+msgstr "暂停 GIF"
+
 msgid "Close"
 msgstr "关闭"
 
@@ -1909,6 +1936,9 @@ msgstr "分享"
 
 msgid "Show results"
 msgstr "查看结果"
+
+msgid "Unmute video"
+msgstr "取消视频静音"
 
 msgid "Unmute {displayHandle}"
 msgstr "取消静音 {displayHandle}"

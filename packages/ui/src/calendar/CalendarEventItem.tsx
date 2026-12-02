@@ -30,7 +30,7 @@ export const CalendarEventItem = memo(function CalendarEventItem({
     return (
         <LinkComponent
             className={cn(
-                'text-main hover:bg-bg flex cursor-pointer flex-col gap-2 rounded-lg px-2.5 py-3 outline-none transition-colors hover:no-underline',
+                'text-main hover:bg-bg focus-visible:ring-highlight flex cursor-pointer flex-col gap-2 rounded-lg px-2.5 py-3 outline-none transition-colors hover:no-underline focus-visible:ring-2',
                 className,
             )}
             href={event.event_url}

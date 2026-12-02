@@ -326,7 +326,7 @@ export const PriceChartCard = memo(function PriceChartCard({
                                 key={next.id}
                                 className={cn(
                                     // 32px to the eye and a 44px touch target on phones; they were 24px (#11829 PG5, L17)
-                                    "h-8 min-w-10 rounded-lg px-2 outline-none max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']",
+                                    "focus-visible:ring-highlight h-8 min-w-10 rounded-lg px-2 outline-none focus-visible:ring-2 max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']",
                                     range === next.id
                                         ? 'bg-input text-main light rounded-[18px] font-bold'
                                         : 'text-secondary bg-transparent',

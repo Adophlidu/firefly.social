@@ -39,7 +39,7 @@ export const EventsPopover = memo<PropsWithChildren<EventsPopoverProps>>(functio
                 <>
                     <PopoverButton
                         aria-label={buttonLabel}
-                        className="h-[30px] rounded-full border border-secondaryLine px-2.5 hover:bg-lightBg focus:outline-none"
+                        className="h-[30px] rounded-full border border-secondaryLine px-2.5 hover:bg-lightBg focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                     >
                         {children}
                     </PopoverButton>

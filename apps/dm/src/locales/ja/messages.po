@@ -144,6 +144,9 @@ msgstr "FDV"
 msgid "Crypto Quotes"
 msgstr "暗号資産相場"
 
+msgid "Mute video"
+msgstr "動画をミュート"
+
 msgid "Ended"
 msgstr "終了"
 
@@ -360,6 +363,9 @@ msgstr "{platform} の投稿"
 
 msgid "Muted {displayHandle}"
 msgstr "{displayHandle} をミュートしました"
+
+msgid "Play video"
+msgstr "動画を再生"
 
 msgid "Search Tweets"
 msgstr "ツイートを検索"
@@ -611,6 +617,9 @@ msgstr "画像、GIF、動画のみサポートされています。"
 
 msgid "Making 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行中"
+
+msgid "Pause video"
+msgstr "動画を一時停止"
 
 msgid "Querying {networks} social networks"
 msgstr "ソーシャルネットワークを {networks} 件照会中"
@@ -986,6 +995,9 @@ msgstr "添付"
 msgid "Back"
 msgstr "戻る"
 
+msgid "Exit full screen"
+msgstr "全画面表示を終了"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
@@ -1338,6 +1350,9 @@ msgstr "ピン留め解除"
 msgid "Telegram chats will appear here."
 msgstr "Telegram のチャットがここに表示されます。"
 
+msgid "Video volume"
+msgstr "動画の音量"
+
 msgid "Everything app for Web3 natives"
 msgstr "Web3 ネイティブ向けのオールインワンアプリ"
 
@@ -1376,6 +1391,9 @@ msgstr "ロング"
 
 msgid "BTC Futures Open Interest"
 msgstr "BTC 先物の建玉"
+
+msgid "Full screen"
+msgstr "全画面表示"
 
 msgid "Continue with Google"
 msgstr "Googleで続ける"
@@ -1536,6 +1554,9 @@ msgstr "フォロー中を取得"
 
 msgid "Continue with Email"
 msgstr "メールで続ける"
+
+msgid "Video progress"
+msgstr "動画の再生位置"
 
 msgid "Skill Files"
 msgstr "スキルのファイル"
@@ -1791,6 +1812,9 @@ msgstr "メッセージ"
 msgid "Running command"
 msgstr "コマンドを実行中"
 
+msgid "Play GIF"
+msgstr "GIFを再生"
+
 msgid "Chain"
 msgstr "チェーン"
 
@@ -1887,6 +1911,9 @@ msgstr "プロフィールを見る"
 msgid "Requested"
 msgstr "リクエスト済み"
 
+msgid "Pause GIF"
+msgstr "GIFを一時停止"
+
 msgid "Close"
 msgstr "閉じる"
 
@@ -1909,6 +1936,9 @@ msgstr "共有"
 
 msgid "Show results"
 msgstr "結果を表示"
+
+msgid "Unmute video"
+msgstr "動画のミュートを解除"
 
 msgid "Unmute {displayHandle}"
 msgstr "{displayHandle} のミュートを解除"

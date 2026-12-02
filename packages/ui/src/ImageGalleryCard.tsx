@@ -36,7 +36,7 @@ const Tile = memo(function Tile({ image, single }: { image: ImageGalleryItem; si
         >
             <span
                 className={cn(
-                    'bg-bg relative block w-full overflow-hidden rounded-xl',
+                    'bg-bg group-focus-visible:ring-highlight relative block w-full overflow-hidden rounded-xl group-focus-visible:ring-2',
                     single ? 'aspect-[16/10]' : 'aspect-square',
                     resource.loading ? 'animate-pulse' : undefined,
                 )}

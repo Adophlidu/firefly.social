@@ -666,6 +666,9 @@ msgid "# hour left"
 msgid_plural "# hours left"
 msgstr[0] "# 시간 남음"
 
+msgid "Mute video"
+msgstr "동영상 음소거"
+
 #. placeholder {0}: snapshot.title
 msgid "🙌 Just voted “{choice}” on “{0}”"
 msgstr "🙌 방금 '{0}'에서 '{choice}'에 투표했습니다."
@@ -1110,6 +1113,9 @@ msgstr "투표"
 msgid "Transactions"
 msgstr "거래"
 
+msgid "Profile picture"
+msgstr "프로필 사진"
+
 #. placeholder {0}: post.source
 #. placeholder {0}: profile.source
 msgid "Report submitted on {0}"
@@ -1507,6 +1513,9 @@ msgstr "사용자 이름"
 
 msgid "Tell us something about you!"
 msgstr "자신에 대해 소개해 주세요!"
+
+msgid "Play video"
+msgstr "동영상 재생"
 
 msgid "Connect Telegram?"
 msgstr "Telegram을 연결하시겠습니까?"
@@ -2612,6 +2621,9 @@ msgstr "토너먼트"
 
 msgid "Making 1 wallet lookup"
 msgstr "지갑 조회 1회 진행 중"
+
+msgid "Pause video"
+msgstr "동영상 일시정지"
 
 msgid "Cross"
 msgstr "교차"
@@ -6084,6 +6096,9 @@ msgstr "{sourceName}에서 #{0} 추가함"
 msgid "Instructions"
 msgstr "지침"
 
+msgid "Video volume"
+msgstr "동영상 볼륨"
+
 msgid "Failed to switch chain"
 msgstr "체인 전환에 실패했습니다"
 
@@ -7183,6 +7198,9 @@ msgstr "Lens"
 
 msgid "This contract is an Admin Upgradeability Proxy. The proxy contract means the contract owner can modify the function of the token and could possibly effect the price.There is possibly a way for the team to Rug or Scam. Please confirm the details with the project team before buying."
 msgstr "이 컨트랙트는 관리자 업그레이드 가능 프록시입니다. 프록시 컨트랙트는 컨트랙트 소유자가 토큰 기능을 수정하여 가격에 영향을 줄 수 있음을 의미합니다. 팀이 러그풀 또는 사기를 할 가능성이 있습니다. 구매 전 프로젝트 팀에 세부 사항을 확인하세요."
+
+msgid "Video progress"
+msgstr "동영상 진행률"
 
 msgid "Congratulations!"
 msgstr "축하합니다!"
@@ -8750,6 +8768,9 @@ msgstr "메시지"
 msgid "Running command"
 msgstr "명령 실행 중"
 
+msgid "Play GIF"
+msgstr "GIF 재생"
+
 msgid "Any Player Ultra Kill"
 msgstr "임의 선수 울트라 킬"
 
@@ -9188,6 +9209,9 @@ msgstr "스프레드"
 msgid "What has this wallet been doing on-chain lately?"
 msgstr "이 지갑의 최근 온체인 활동은 무엇인가요?"
 
+msgid "Pause GIF"
+msgstr "GIF 일시정지"
+
 msgid "Use automatically"
 msgstr "자동으로 사용"
 
@@ -9326,6 +9350,9 @@ msgstr "마켓 고정 해제에 실패했습니다"
 
 msgid "Trades"
 msgstr "거래"
+
+msgid "Unmute video"
+msgstr "동영상 음소거 해제"
 
 msgid "OK"
 msgstr "확인"

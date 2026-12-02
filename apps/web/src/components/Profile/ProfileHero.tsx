@@ -86,7 +86,7 @@ export function ProfileHero({
                     {avatar ? (
                         <Avatar
                             src={avatar}
-                            alt="avatar"
+                            alt=""
                             size={AVATAR_SIZE}
                             className="rounded-full border-2 border-primaryBottom"
                         />

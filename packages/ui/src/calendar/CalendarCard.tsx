@@ -61,7 +61,7 @@ export const CalendarCard = memo(function CalendarCard({
                         <Tab
                             key={tab.id}
                             className={cn(
-                                'text-second hover:text-main text-medium relative flex h-10 flex-1 cursor-pointer items-center justify-center px-4 font-bold leading-none outline-none transition-colors',
+                                'text-second hover:text-main text-medium focus-visible:ring-highlight relative flex h-10 flex-1 cursor-pointer items-center justify-center px-4 font-bold leading-none outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset',
                                 {
                                     'text-main after:bg-highlight after:absolute after:bottom-0 after:left-1/2 after:h-[3px] after:w-10 after:-translate-x-1/2 after:rounded-full':
                                         index === activeIndex,

@@ -95,7 +95,7 @@ export const EmojiPicker = memo(function EmojiPicker({
     return (
         <>
             <ClickableButton
-                className="text-main flex items-center gap-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                className="text-main focus-visible:ring-highlight flex items-center gap-1 rounded focus:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50"
                 onClick={handleOpen}
             >
                 {children}

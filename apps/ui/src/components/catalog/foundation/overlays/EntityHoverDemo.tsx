@@ -99,9 +99,9 @@ export const TokenHoverDemo = memo(function TokenHoverDemo() {
 });
 
 // The site passes its Next Link; a plain anchor is enough for the catalog.
-function DemoLink({ href, className, children }: HoverCardLinkProps) {
+function DemoLink({ href, className, tabIndex, 'aria-hidden': ariaHidden, children }: HoverCardLinkProps) {
     return (
-        <a href={href} className={className}>
+        <a href={href} className={className} tabIndex={tabIndex} aria-hidden={ariaHidden}>
             {children}
         </a>
     );

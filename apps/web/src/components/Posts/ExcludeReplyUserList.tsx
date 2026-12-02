@@ -98,7 +98,7 @@ export const ExcludeReplyUserListModal = memo(function ExcludeReplyUserListModal
     if (isMedium) {
         return (
             <Popover>
-                <Popover.Button className="flex cursor-pointer gap-1 text-main focus:outline-none">
+                <Popover.Button className="flex cursor-pointer gap-1 rounded text-main focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight">
                     {children}
                 </Popover.Button>
                 <Popover.Panel

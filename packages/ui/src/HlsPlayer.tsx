@@ -9,7 +9,7 @@ import { VolumeIcon } from '@dimensiondev/icons/VolumeIcon';
 import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import Hls from 'hls.js';
 import { type ChangeEvent, memo, useCallback, useEffect, useRef, useState } from 'react';
 
@@ -113,6 +113,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
     const onFatalErrorRef = useRef(onFatalError);
     onFatalErrorRef.current = onFatalError;
 
+    const { t } = useLingui();
     const [isPlaying, setIsPlaying] = useState(false);
     const [isMuted, setIsMuted] = useState(false);
     const [volume, setVolume] = useState(1);
@@ -630,6 +631,8 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                     value={isNaN(progress) ? 0 : progress}
                                     onChange={handleSeek}
                                     onClick={(e) => e.stopPropagation()}
+                                    aria-label={t`Video progress`}
+                                    aria-valuetext={`${formatTime(currentTime)} / ${formatTime(duration)}`}
                                     className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/20 accent-blue-500 transition-all hover:h-2"
                                 />
                             </div>
@@ -642,7 +645,8 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                         e.stopPropagation();
                                         togglePlay();
                                     }}
-                                    className="text-white transition-colors hover:scale-110 hover:text-blue-400 active:scale-95"
+                                    aria-label={isPlaying ? t`Pause video` : t`Play video`}
+                                    className="focus-visible:ring-highlight rounded text-white transition-colors hover:scale-110 hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2 active:scale-95"
                                 >
                                     {isPlaying ? <PauseIcon className="size-6" /> : <PlayIcon className="size-6" />}
                                 </button>
@@ -653,7 +657,8 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                             e.stopPropagation();
                                             toggleMute();
                                         }}
-                                        className="p-1 text-white transition-colors hover:text-blue-400"
+                                        aria-label={isMuted || volume === 0 ? t`Unmute video` : t`Mute video`}
+                                        className="focus-visible:ring-highlight rounded p-1 text-white transition-colors hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2"
                                     >
                                         {isMuted || volume === 0 ? (
                                             <VolumeOffIcon className="size-6" />
@@ -669,7 +674,8 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                         value={isMuted ? 0 : isNaN(volume) ? 1 : volume}
                                         onChange={handleVolumeChange}
                                         onClick={(e) => e.stopPropagation()}
-                                        className="h-1.5 w-0 cursor-pointer appearance-none overflow-hidden rounded-full bg-white/20 accent-blue-500 transition-all group-hover/volume:w-20"
+                                        aria-label={t`Video volume`}
+                                        className="h-1.5 w-0 cursor-pointer appearance-none overflow-hidden rounded-full bg-white/20 accent-blue-500 transition-all focus-visible:w-20 group-hover/volume:w-20"
                                     />
                                 </div>
 
@@ -693,7 +699,8 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                         e.stopPropagation();
                                         toggleFullscreen();
                                     }}
-                                    className="p-1 text-white transition-colors hover:scale-110 hover:text-blue-400"
+                                    aria-label={isFullscreen ? t`Exit full screen` : t`Full screen`}
+                                    className="focus-visible:ring-highlight rounded p-1 text-white transition-colors hover:scale-110 hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2"
                                 >
                                     {isFullscreen ? (
                                         <MinimizeIcon className="size-6" />
@@ -711,7 +718,8 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                 e.stopPropagation();
                                 togglePlay();
                             }}
-                            className="text-white transition-colors hover:scale-110 hover:text-blue-400 active:scale-95"
+                            aria-label={isPlaying ? t`Pause GIF` : t`Play GIF`}
+                            className="focus-visible:ring-highlight rounded text-white transition-colors hover:scale-110 hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2 active:scale-95"
                         >
                             {isPlaying ? <PauseIcon className="size-6" /> : <PlayIcon className="size-6" />}
                         </button>
