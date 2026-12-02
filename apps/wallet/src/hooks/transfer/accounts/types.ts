@@ -27,6 +27,22 @@ export interface TransferAccountView {
     isTokenLoading: boolean;
     isAvailableLoading: boolean;
     availableUsd: number | null;
+    /**
+     * USD the From account pays on top of the amount, so Max and the balance check keep it back.
+     * Fees taken out of the amount (`sendFeeUsd`, or out of what arrives) are not part of it. Known
+     * without a quote, so Max is the same on every press.
+     */
+    reserveUsd: number;
+    /**
+     * The same reserve in the From token's units, for an account whose amount is typed in token
+     * units: Max and the balance check then stay in those units, without a USD round trip.
+     */
+    reserveTokenAmount?: string;
+    /**
+     * USD the From account takes out of the typed amount before it sends (the perps transfer gas):
+     * the amount is what leaves the account, so the minimum and the estimate of what arrives move by it.
+     */
+    sendFeeUsd?: number;
     fee: FeeValue;
     /**
      * Read only for the From side: what the To account receives through this account. Left out, the

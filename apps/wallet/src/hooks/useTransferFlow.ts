@@ -84,8 +84,10 @@ export function useTransferFlow(search: TransferSearch) {
         [from, navigate, tokenSearch],
     );
 
-    // The From view's fee is leg A's fee in a composite, which the delivered amount must cover.
-    const minUsd = resolveTransferMinUsd(pair, typeof view.fee === 'object' ? view.fee.usd : 0);
+    // The From view's fee is leg A's fee in a composite, which the delivered amount must cover. A fee
+    // the account takes out of the amount before sending raises the floor on the amount by itself.
+    const sendFeeUsd = view.sendFeeUsd ?? 0;
+    const minUsd = resolveTransferMinUsd(pair, typeof view.fee === 'object' ? view.fee.usd : 0) + sendFeeUsd;
 
     const routeUnavailable = view.routeUnavailable || (to !== null && accounts[to].routeUnavailable);
 
@@ -106,9 +108,22 @@ export function useTransferFlow(search: TransferSearch) {
     const validation: TransferValidation = resolveTransferValidation({
         hasDestination: to !== null,
         amount: String(amountUsd),
-        receivedAmount: receive && receive !== 'loading' && !isDirect ? receive.amount : undefined,
+        // The floor above is on the amount when the account takes a fee out of it.
+        receivedAmount: receive && receive !== 'loading' && !isDirect && !sendFeeUsd ? receive.amount : undefined,
         minUsd,
         availableUsd: view.availableUsd,
+        reserveUsd: view.reserveUsd,
+        // Token units for a token-unit input: Max is sized in them, and the USD figures above are
+        // float products that can disagree with it by a rounding error.
+        ...(isTokenAmountMode && fromToken?.swapToken
+            ? {
+                  spend: {
+                      amount,
+                      available: fromToken.swapToken.balance ?? 0,
+                      reserve: view.reserveTokenAmount ?? 0,
+                  },
+              }
+            : {}),
         routeUnavailable,
     });
 
@@ -140,10 +155,18 @@ export function useTransferFlow(search: TransferSearch) {
         /** Whether the From account lets the user choose its token. */
         canPickFromToken: Boolean(view.pickToken),
         availableUsd: view.availableUsd,
+        /** USD the From account pays on top of the amount; Max keeps it back. */
+        reserveUsd: view.reserveUsd,
+        /** The same reserve in the From token's units, when the amount is typed in them. */
+        reserveTokenAmount: view.reserveTokenAmount ?? '0',
+        /** The From balance or its reserve is still loading: Max has nothing sound to size from yet. */
+        isAvailableLoading: view.isAvailableLoading,
         validation,
         fee: view.fee,
-        /** What the To account receives; `undefined` when the page shows the amount's USD value. */
+        /** What the To account receives; `undefined` when the page shows `receiveUsd`. */
         receive,
+        /** USD value of what arrives when there is no `receive`: the amount less what the account takes out of it. */
+        receiveUsd: Math.max(amountUsd - sendFeeUsd, 0),
         execute,
         perpsEnabled,
         // Block submits while the From balance or the delivered amount is still resolving, so a

@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { extractPerpsWithdrawFeeUsd, extractPerpsWithdrawReceive } from '#/helpers/perpsWithdrawFee.js';
+import {
+    extractPerpsWithdrawFeeUsd,
+    extractPerpsWithdrawReceive,
+    resolvePerpsWithdrawSendAmount,
+} from '#/helpers/perpsWithdrawFee.js';
 import { resolvePerpsWithdrawOutcome } from '#/helpers/perpsWithdrawStatus.js';
 import type { PerpsWithdrawStatus } from '#/providers/types/Firefly.js';
 
@@ -116,5 +120,19 @@ describe('extractPerpsWithdrawReceive', () => {
         expect(
             extractPerpsWithdrawReceive({ details: { currencyOut: { currency, amountFormatted: '0' } } }),
         ).toBeNull();
+    });
+});
+
+describe('resolvePerpsWithdrawSendAmount', () => {
+    it('sends the amount less the 1 USDC transfer gas', () => {
+        // The prod case: the whole 7.95 balance leaves the account, 6.95 of it is sent.
+        expect(resolvePerpsWithdrawSendAmount('7.95')).toBe('6.95');
+        expect(resolvePerpsWithdrawSendAmount('1.01')).toBe('0.01');
+    });
+
+    it('sends nothing when the amount does not cover the gas', () => {
+        expect(resolvePerpsWithdrawSendAmount('1')).toBe('0');
+        expect(resolvePerpsWithdrawSendAmount('0.5')).toBe('0');
+        expect(resolvePerpsWithdrawSendAmount('')).toBe('0');
     });
 });

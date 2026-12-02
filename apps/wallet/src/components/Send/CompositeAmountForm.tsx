@@ -74,9 +74,9 @@ export const CompositeAmountForm = memo(function CompositeAmountForm() {
         setValue('amount', normalized, { shouldValidate: true });
     };
 
-    // 25/50/75/Max over the withdrawable USD; Max leaves the service fee behind.
+    // 25/50/75/Max over the withdrawable USD: the amount is what leaves the account, fees included.
     const pickQuickAmount = (rate: number) => {
-        const quick = resolveTransferQuickUsdAmount({ rate, availableUsd: quote.availableUsd, feeUsd });
+        const quick = resolveTransferQuickUsdAmount({ rate, availableUsd: quote.availableUsd, reserveUsd: 0 });
         setInputValue(quick);
         setValue('amount', quick, { shouldValidate: true });
     };
@@ -84,8 +84,10 @@ export const CompositeAmountForm = memo(function CompositeAmountForm() {
     const onConfirm = handleSubmit((values) => execute(values, expectedAmount));
 
     // Predictions shows the previewed delivery; perps has no client-side
-    // amount-out, so its estimate stays in USD (risk accepted in the spec).
+    // amount-out, so its estimate stays in USD (risk accepted in the spec), less the gas the withdraw
+    // takes out of the amount.
     const receiveTokenText = expectedAmount !== null ? formatTokenItemAmount(expectedAmount) : null;
+    const receiveUsd = Math.max(Number(amount || 0) - quote.sendFeeUsd, 0);
 
     return (
         <form className="flex min-h-0 w-full flex-1 flex-col" onSubmit={onConfirm}>
@@ -142,8 +144,8 @@ export const CompositeAmountForm = memo(function CompositeAmountForm() {
                             <Trans>
                                 {receiveTokenText} {token.symbol}
                             </Trans>
-                        ) : amount ? (
-                            `≈ ${formatPortfolioUSD(amount ?? '')}`
+                        ) : receiveUsd > 0 ? (
+                            `≈ ${formatPortfolioUSD(receiveUsd)}`
                         ) : (
                             '-'
                         )}

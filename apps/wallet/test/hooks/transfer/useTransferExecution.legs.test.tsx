@@ -69,6 +69,10 @@ const mocks = vi.hoisted(() => {
 
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
 vi.mock('@tanstack/react-query', () => ({ useQueryClient: () => ({}) }));
+// The Tokens view's gas reserve loads the wagmi config, which this react-query mock cannot serve.
+vi.mock('#/hooks/swap/useNativeTokenGasReserve.js', () => ({
+    useNativeTokenGasReserve: () => ({ gasReserve: null, isLoading: false }),
+}));
 vi.mock('#/helpers/invalidatePerpsQueries.js', () => ({ invalidatePerpsQueries: mocks.invalidatePerpsQueries }));
 vi.mock('#/queries/polymarket/refetchPolymarketBalances.js', () => ({
     refetchPolymarketBalances: mocks.refetchPolymarketBalances,
@@ -381,7 +385,8 @@ describe('useTransferExecution — single legs', () => {
 
             expect(mocks.perpsWithdraw.mutateAsync).toHaveBeenCalledTimes(1);
             expect(mocks.perpsWithdraw.mutateAsync).toHaveBeenCalledWith({
-                amount: AMOUNT,
+                // The amount leaves the account; the 1 USDC Hyperliquid transfer gas comes out of it.
+                amount: '11.5',
                 destinationChainId: ARBITRUM_CHAIN_ID,
                 destinationCurrency: ARBITRUM_USDC_ADDRESS,
                 onDelayed: expect.any(Function),
@@ -524,7 +529,8 @@ describe('useTransferExecution — Perps → Predictions (direct)', () => {
         await run(pair);
 
         expect(mocks.perpsWithdraw.mutateAsync).toHaveBeenCalledWith({
-            amount: AMOUNT,
+            // The amount leaves the account; the 1 USDC Hyperliquid transfer gas comes out of it.
+            amount: '11.5',
             destinationChainId: 137,
             destinationCurrency: P_USDC_POLYGON_ADDRESS,
             destination: 'polymarket',

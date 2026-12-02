@@ -85,11 +85,12 @@ function TransferPage() {
                 </span>
             );
         }
-        return flow.amountUsd > 0 ? <span>≈ {formatPortfolioUSD(flow.amountUsd)}</span> : null;
+        return flow.receiveUsd > 0 ? <span>≈ {formatPortfolioUSD(flow.receiveUsd)}</span> : null;
     })();
 
     const pickPercentage = (rate: number) => {
-        const feeUsd = flow.fee === 'loading' ? null : flow.fee === 'free' ? 0 : flow.fee.usd;
+        // Max before the balance and its reserve are known would overshoot what can be sent.
+        if (flow.isAvailableLoading) return;
         flow.setAmount(
             flow.isTokenAmountMode && flow.fromToken?.swapToken
                 ? resolveTransferQuickTokenAmount({
@@ -97,9 +98,13 @@ function TransferPage() {
                       balance: flow.fromToken.swapToken.balance,
                       price: flow.fromToken.swapToken.price,
                       decimals: flow.fromToken.swapToken.decimals,
-                      feeUsd,
+                      reserve: flow.reserveTokenAmount,
                   })
-                : resolveTransferQuickUsdAmount({ rate, availableUsd: flow.availableUsd, feeUsd }),
+                : resolveTransferQuickUsdAmount({
+                      rate,
+                      availableUsd: flow.availableUsd,
+                      reserveUsd: flow.reserveUsd,
+                  }),
         );
     };
 

@@ -1,7 +1,11 @@
 import { type PerpsAddress, usePerpsComputedAccountValue } from '@dimensiondev/perps-react';
 import { useQuery } from '@tanstack/react-query';
 
-import { extractPerpsWithdrawFeeUsd } from '#/helpers/perpsWithdrawFee.js';
+import {
+    extractPerpsWithdrawFeeUsd,
+    PERPS_WITHDRAW_TRANSFER_GAS_USD,
+    resolvePerpsWithdrawSendAmount,
+} from '#/helpers/perpsWithdrawFee.js';
 import { perpsTransferAccount } from '#/helpers/transfer/accounts/perps.js';
 import { predictionsTransferAccount } from '#/helpers/transfer/accounts/predictions.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
@@ -18,11 +22,16 @@ export interface SendWithdrawQuote {
     /** Leg-A service fee in USD; null while the per-amount quote is loading or errored. */
     feeUsd: number | null;
     /**
+     * USD the withdraw takes out of the amount before it sends (perps: the Hyperliquid transfer gas):
+     * the amount is what leaves the account.
+     */
+    sendFeeUsd: number;
+    /**
      * Predictions: the token units the withdraw is expected to deliver (the authoritative
      * leg-B size). Perps has no client-side amount-out — leg B sizes from the delivered delta.
      */
     expectedAmount: string | null;
-    /** The account's own USD floor for a send. */
+    /** The account's own USD floor for a send, on the amount. */
     minUsd: number;
 }
 
@@ -70,10 +79,11 @@ export function useSendWithdrawQuote({
         account === 'perps' ? (evmAddress as PerpsAddress | undefined) : undefined,
     );
 
+    const perpsSendAmount = resolvePerpsWithdrawSendAmount(debouncedAmount);
     const { data: perpsQuote, isLoading: isPerpsQuoteLoading } = useQuery(
         getPerpsWithdrawQuoteQueryOptions(
-            account === 'perps' && Number(debouncedAmount) > 0 && token
-                ? { amount: debouncedAmount, destinationChainId: token.chainId, destinationCurrency: String(token.id) }
+            account === 'perps' && Number(perpsSendAmount) > 0 && token
+                ? { amount: perpsSendAmount, destinationChainId: token.chainId, destinationCurrency: String(token.id) }
                 : null,
         ),
     );
@@ -85,6 +95,7 @@ export function useSendWithdrawQuote({
             availableUsd: withdrawableAmount === undefined ? null : Number(withdrawableAmount),
             isLoading: isWithdrawableLoading || (Number(debouncedAmount) > 0 && isPreviewLoading),
             feeUsd,
+            sendFeeUsd: 0,
             expectedAmount: withdrawPreview ? String(withdrawPreview.amount) : null,
             minUsd: predictionsTransferAccount.minUsd.asSource,
         };
@@ -92,9 +103,10 @@ export function useSendWithdrawQuote({
 
     return {
         availableUsd: perpsWithdrawable === null || perpsWithdrawable === undefined ? null : Number(perpsWithdrawable),
-        isLoading: isPerpsValuePending || (Number(debouncedAmount) > 0 && isPerpsQuoteLoading),
+        isLoading: isPerpsValuePending || (Number(perpsSendAmount) > 0 && isPerpsQuoteLoading),
         feeUsd: extractPerpsWithdrawFeeUsd(perpsQuote),
+        sendFeeUsd: PERPS_WITHDRAW_TRANSFER_GAS_USD,
         expectedAmount: null,
-        minUsd: perpsTransferAccount.minUsd.asSource,
+        minUsd: perpsTransferAccount.minUsd.asSource + PERPS_WITHDRAW_TRANSFER_GAS_USD,
     };
 }

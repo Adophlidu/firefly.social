@@ -14,6 +14,7 @@ import { resolveTransferDefaultToken } from '#/helpers/transfer/defaultToken.js'
 import { resolveTransferFreeGasCheck } from '#/helpers/transfer/freeGasCheck.js';
 import { resolveHubReceive } from '#/helpers/transfer/resolveHubReceive.js';
 import { resolveTransferSwapRoute } from '#/helpers/transfer/swapRoute.js';
+import { useNativeTokenGasReserve } from '#/hooks/swap/useNativeTokenGasReserve.js';
 import { useSwapTokenDetail } from '#/hooks/swap/useSwapTokenDetail.js';
 import type { TransferAccountView, TransferFromToken, TransferViewContext } from '#/hooks/transfer/accounts/types.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
@@ -194,6 +195,13 @@ export function useTokensTransferView({
 
     const swapToken = token?.swapToken;
     const availableUsd = swapToken ? Number(swapToken.balance ?? 0) * (swapToken.price ?? 0) : null;
+    // A native token pays its own gas, so Max leaves the same reserve the Swap form does. ERC20 gas is
+    // paid in the native token, and the swap fees come out of what arrives: nothing to keep back.
+    const { gasReserve, isLoading: isGasReserveLoading } = useNativeTokenGasReserve(
+        swapToken ?? null,
+        swapToken ? swapToken.chainId : null,
+    );
+    const reserveUsd = gasReserve ? Number(gasReserve) * (swapToken?.price ?? 0) : 0;
 
     const fee = useMemo<FeeValue>(() => {
         // Direct (non-swap) routes: an unchecked/erroring or ineligible leg shows "-", only a
@@ -223,8 +231,10 @@ export function useTokensTransferView({
     return {
         token,
         isTokenLoading: isDefaultTokenLoading || isDetailLoading || isBalanceLoading,
-        isAvailableLoading: isBalanceLoading,
+        isAvailableLoading: isBalanceLoading || isGasReserveLoading,
         availableUsd,
+        reserveUsd: Number.isFinite(reserveUsd) ? reserveUsd : 0,
+        ...(gasReserve ? { reserveTokenAmount: gasReserve } : {}),
         fee,
         sourceReceive,
         routeUnavailable: false,

@@ -1,6 +1,25 @@
+import { BigNumber } from 'bignumber.js';
 import { formatUnits } from 'viem';
 
 import type { PerpsWithdrawQuote } from '#/providers/types/Firefly.js';
+
+/**
+ * USDC Hyperliquid charges the sender of a Relay perps withdraw's `sendAsset`, on top of the amount
+ * (Relay quotes it as `fees.gas`, fixed at 1 whatever the amount). Sending the whole balance leaves
+ * nothing for it, and Hyperliquid rejects the transfer with "Insufficient USDC balance for token
+ * transfer gas".
+ */
+export const PERPS_WITHDRAW_TRANSFER_GAS_USD = 1;
+
+/**
+ * The amount a Relay perps withdraw sends when `amount` is what should leave the account: the
+ * Transfer and Send pages take the amount the account pays, so the transfer gas comes out of it
+ * like every other account's fee. '0' when the amount does not cover the gas.
+ */
+export function resolvePerpsWithdrawSendAmount(amount: string): string {
+    const sent = BigNumber(amount).minus(PERPS_WITHDRAW_TRANSFER_GAS_USD);
+    return sent.isFinite() && sent.gt(0) ? sent.toFixed() : '0';
+}
 
 /**
  * Total execution fee of a Relay perps-withdraw quote in USD, from the top-level

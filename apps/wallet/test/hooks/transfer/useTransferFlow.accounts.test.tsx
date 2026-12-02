@@ -663,7 +663,7 @@ describe('useTransferFlow — From Predictions', () => {
 });
 
 describe('useTransferFlow — From Perps', () => {
-    it('Perps → Tokens: fixed Arbitrum USDC, withdrawable balance, quoted fee, $1 minimum', async () => {
+    it('Perps → Tokens: fixed Arbitrum USDC, withdrawable balance, quoted fee, $1 sent after the $1 gas', async () => {
         await render({ from: 'perps', to: 'tokens' });
 
         expect(result.fromToken).toEqual({
@@ -675,22 +675,22 @@ describe('useTransferFlow — From Perps', () => {
         });
         expect(mocks.usePerpsComputedAccountValue).toHaveBeenLastCalledWith(ME);
         expect(result.availableUsd).toBe(20.5);
-        expect(result.minUsd).toBe(1);
+        expect(result.minUsd).toBe(2);
         expect(result.isTokenAmountMode).toBe(false);
         // No amount, no quote.
         expect(result.fee).toBe('loading');
         expect(mocks.perpsWithdrawQuote).not.toHaveBeenCalled();
     });
 
-    it('quotes the withdraw to Arbitrum USDC once an amount is typed', async () => {
+    it('quotes the withdraw to Arbitrum USDC once an amount is typed, less the transfer gas', async () => {
         await render({ from: 'perps', to: 'tokens' });
         await type('5');
 
         expect(mocks.perpsWithdrawQuote).toHaveBeenCalledWith({
             destinationChainId: '42161',
             destinationCurrency: ARB_USDC,
-            // Hyperliquid USDC raw units (8 decimals).
-            amount: '500000000',
+            // 5 leaves the account, 4 is sent: Hyperliquid USDC raw units (8 decimals).
+            amount: '400000000',
             slippage: undefined,
             originChainId: '1337',
         });
@@ -718,7 +718,8 @@ describe('useTransferFlow — From Perps', () => {
         });
         await render({ from: 'perps', to: 'predictions' });
 
-        expect(result.minUsd).toBe(2);
+        // The $2 direct floor is on what is sent, after the $1 transfer gas.
+        expect(result.minUsd).toBe(3);
         expect(result.fromToken).toMatchObject({ key: 'perps-usdc' });
         await type('5');
         expect(mocks.perpsWithdrawQuote).toHaveBeenCalledWith(
@@ -731,11 +732,11 @@ describe('useTransferFlow — From Perps', () => {
         expect(result.fee).toEqual({ usd: 0.12 });
         expect(result.receive).toEqual({ amount: '4.87', symbol: 'pUSD' });
         expect(result.validation).toBeNull();
-        await type('1.5');
+        await type('2.5');
         expect(result.validation).toBe('below-minimum');
     });
 
-    it('Perps → Tokens quotes the Arbitrum USDC withdraw and shows no receive estimate', async () => {
+    it('Perps → Tokens quotes the Arbitrum USDC withdraw and estimates the amount less the gas', async () => {
         await render({ from: 'perps', to: 'tokens' });
         await type('5');
 
@@ -743,6 +744,19 @@ describe('useTransferFlow — From Perps', () => {
             expect.not.objectContaining({ destination: expect.anything() }),
         );
         expect(result.receive).toBeUndefined();
+        expect(result.receiveUsd).toBe(4);
+    });
+
+    it('Max spends the whole Perps balance, the gas coming out of it', async () => {
+        await render({ from: 'perps', to: 'tokens' });
+        expect(result.reserveUsd).toBe(0);
+        await type('20.5');
+        expect(result.validation).toBeNull();
+        await type('20.51');
+        expect(result.validation).toBe('insufficient-balance');
+        // 1.5 leaves 0.5 after the gas, under the $1 floor.
+        await type('1.5');
+        expect(result.validation).toBe('below-minimum');
     });
 
     it('is unavailable while Perps is geoblocked', async () => {

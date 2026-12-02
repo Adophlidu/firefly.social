@@ -188,6 +188,8 @@ export function usePredictionsTransferView({
         isTokenLoading: isWhitelistLoading,
         isAvailableLoading: isWithdrawableLoading,
         availableUsd: Number(withdrawableAmount ?? 0),
+        // The Polymarket withdraw fee comes out of the amount, so the whole balance can leave.
+        reserveUsd: 0,
         fee,
         ...(sourceReceive === undefined ? {} : { sourceReceive }),
         routeUnavailable: false,

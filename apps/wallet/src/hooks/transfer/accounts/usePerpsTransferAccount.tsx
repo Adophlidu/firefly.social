@@ -10,7 +10,12 @@ import { P_USDC_POLYGON_ADDRESS } from '#/constants/ethereum.js';
 import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS, arbUsdcTokenFallback } from '#/constants/hyperliquid.js';
 import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
-import { extractPerpsWithdrawFeeUsd, extractPerpsWithdrawReceive } from '#/helpers/perpsWithdrawFee.js';
+import {
+    extractPerpsWithdrawFeeUsd,
+    extractPerpsWithdrawReceive,
+    PERPS_WITHDRAW_TRANSFER_GAS_USD,
+    resolvePerpsWithdrawSendAmount,
+} from '#/helpers/perpsWithdrawFee.js';
 import { resolvePerpsWithdrawOutcome } from '#/helpers/perpsWithdrawStatus.js';
 import { ARBITRUM_USDC_TRANSFER_TOKEN } from '#/helpers/transfer/accounts/perps.js';
 import { getDirectTransferLeg } from '#/helpers/transfer/accounts/registry.js';
@@ -39,7 +44,8 @@ const PREDICTIONS_WITHDRAW = {
 /**
  * The Perps account as the From side: withdraws Arbitrum USDC (Polygon pUSD straight into
  * Predictions), the withdrawable USD is the balance and the Relay quote the fee, and on the direct
- * leg also what arrives. A geoblock blocks every leg with Perps on either side.
+ * leg also what arrives. The amount is what leaves the account: the withdraw sends it less the
+ * Hyperliquid transfer gas. A geoblock blocks every leg with Perps on either side.
  */
 export function usePerpsTransferView({
     pair: { from, to },
@@ -55,13 +61,14 @@ export function usePerpsTransferView({
         isFrom ? (evmAddress as PerpsAddress | undefined) : undefined,
     );
 
+    const sendAmount = resolvePerpsWithdrawSendAmount(debouncedAmount);
     const { data: quote, isLoading: isQuoteLoading } = useQuery(
         getPerpsWithdrawQuoteQueryOptions(
-            isFrom && Number(debouncedAmount) > 0
+            isFrom && Number(sendAmount) > 0
                 ? isDirect
-                    ? { amount: debouncedAmount, ...PREDICTIONS_WITHDRAW }
+                    ? { amount: sendAmount, ...PREDICTIONS_WITHDRAW }
                     : {
-                          amount: debouncedAmount,
+                          amount: sendAmount,
                           destinationChainId: ARBITRUM_CHAIN_ID,
                           destinationCurrency: ARBITRUM_USDC_ADDRESS,
                       }
@@ -78,7 +85,7 @@ export function usePerpsTransferView({
 
     // Only the direct leg shows what arrives; a withdraw to the Tokens account keeps the USD value.
     const sourceReceive = useMemo<TransferReceive | undefined>(() => {
-        if (!isDirect || !(Number(amount) > 0)) return undefined;
+        if (!isDirect || !(Number(resolvePerpsWithdrawSendAmount(amount)) > 0)) return undefined;
         if (isQuoteLoading || amount !== debouncedAmount) return 'loading';
         return extractPerpsWithdrawReceive(quote);
     }, [amount, debouncedAmount, isDirect, isQuoteLoading, quote]);
@@ -96,6 +103,8 @@ export function usePerpsTransferView({
         isTokenLoading: false,
         isAvailableLoading: isQueryPending,
         availableUsd: Number(withdrawable ?? 0),
+        reserveUsd: 0,
+        ...(isFrom ? { sendFeeUsd: PERPS_WITHDRAW_TRANSFER_GAS_USD } : {}),
         fee,
         ...(sourceReceive === undefined ? {} : { sourceReceive }),
         routeUnavailable: (from === 'perps' || to === 'perps') && isBlocked,
@@ -104,7 +113,8 @@ export function usePerpsTransferView({
 
 /**
  * The Perps legs: the Relay withdraw to the EOA, the Hyperliquid deposit from it, and the Relay
- * withdraw straight into Predictions.
+ * withdraw straight into Predictions. A withdraw leg's amount is what leaves the account, so it
+ * sends that less the Hyperliquid transfer gas.
  */
 export function usePerpsTransferLegs({
     pair,
@@ -130,6 +140,7 @@ export function usePerpsTransferLegs({
         try {
             const status = await perpsWithdraw.mutateAsync({
                 ...params,
+                amount: resolvePerpsWithdrawSendAmount(params.amount),
                 onProgress,
                 // The caller goes home once the leg settles, delayed or not.
                 onDelayed: () => {
