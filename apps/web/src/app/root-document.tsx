@@ -3,6 +3,7 @@ import '#/app/globals.css';
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { cn } from '@dimensiondev/utils/cn';
 import { THEME_COLOR_LIGHT, WEB_THEME_INIT_SCRIPT } from '@dimensiondev/utils/resolveIsDarkMode';
 import { Analytics } from '@vercel/analytics/next';
 import type { ReactNode } from 'react';
@@ -13,19 +14,15 @@ import { Script } from '#/esm/Script.js';
 import { inter } from '#/fonts/inter.js';
 import { AGENT_INIT_SCRIPT } from '#/helpers/agentInitScript.js';
 import { ASIDE_HIDDEN_HINT_INIT_SCRIPT } from '#/helpers/asideHiddenHint.js';
-import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { HOME_SESSION_HINT_INIT_SCRIPT } from '#/helpers/homeSessionHint.js';
 
-export const metadata = createSiteMetadata('/');
-
-export const viewport = {
-    width: 'device-width',
-    initialScale: 1,
-};
-
-export default function RootLayout({ children }: { children: ReactNode }) {
+/**
+ * The `<html>` document shared by the `[locale]` root layout and `global-not-found.tsx`.
+ * It lives below `[locale]` so the server-rendered `<html>` carries `lang` (WCAG 3.1.1).
+ */
+export function RootDocument({ lang, children }: { lang: string; children: ReactNode }) {
     return (
-        <html suppressHydrationWarning>
+        <html lang={lang} suppressHydrationWarning>
             <head>
                 {/* Browser default, so outbound links keep Firefly as the referrer for
                     attribution. video.twimg.com accepts a firefly.social Referer (checked
@@ -68,7 +65,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                     <TelemetryGoogleAnalytics gaId={envs.external.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID} />
                 ) : null}
             </head>
-            <body className={`${inter.variable} notranslate font-inter`}>
+            <body className={cn(inter.variable, 'notranslate font-inter')}>
                 <ErrorBoundary>{children}</ErrorBoundary>
                 {IS_PRODUCTION || envs.external.NEXT_PUBLIC_TELEMETRY === STATUS.Enabled ? <Analytics /> : null}
             </body>

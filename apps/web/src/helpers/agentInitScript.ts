@@ -1,5 +1,5 @@
 /**
- * Pre-paint inline script for `apps/web/src/app/layout.tsx`. When the native
+ * Pre-paint inline script for `apps/web/src/app/root-document.tsx`. When the native
  * app opens a WebView with `?agent=firefly_app`, it marks `<html data-agent>`
  * (globals.css hides the sidebar). It also queues `gtag('set', { agent })`
  * ahead of GA's `config`, so the first page_view carries the agent dimension.

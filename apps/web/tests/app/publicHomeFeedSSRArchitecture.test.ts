@@ -104,7 +104,7 @@ describe('public Home feed SSR architecture', () => {
 
         const layouts = listLayouts('src/app/[locale]');
         expect(layouts.length).toBeGreaterThan(10);
-        for (const path of [...layouts, 'src/app/[locale]/not-found.tsx', 'src/app/not-found.tsx']) {
+        for (const path of [...layouts, 'src/app/[locale]/not-found.tsx', 'src/app/global-not-found.tsx']) {
             const source = readSource(path);
             expect(source, path).not.toContain('components/AppShell.js');
             expect(source, path).not.toContain('components/SideBar/index.js');

@@ -4,7 +4,7 @@ export const HOME_SESSION_HINT_MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
 export type HomeSessionHint = '0' | '1';
 
 /**
- * Pre-paint inline script for `apps/web/src/app/layout.tsx`. It mirrors the cookie onto
+ * Pre-paint inline script for `apps/web/src/app/root-document.tsx`. It mirrors the cookie onto
  * `<html data-session="1">` so the CSS in globals.css can reveal the signed-in placeholders
  * before hydration. Keep the string deterministic: its CSP hash below must stay stable.
  */

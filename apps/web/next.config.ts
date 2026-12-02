@@ -126,6 +126,9 @@ const config: NextConfig = {
         // The default merge put the perps CSS module in the share button's chunk, so every
         // feed page blocked on it; `graph` weighs unused bytes per route against requests (#12308).
         cssChunking: 'graph',
+        // The root layout lives under `[locale]` (for an SSR `<html lang>`), so unmatched URLs
+        // need app/global-not-found.tsx.
+        globalNotFound: true,
         scrollRestoration: true,
         serverSourceMaps: false,
         // @lingui/swc-plugin 6.7.x is the line built for the swc_core Next 16.4 bundles (6.6 and

@@ -41,7 +41,7 @@ export const headersConfig: NonNullable<NextConfig['headers']> = async () => {
                 },
                 // CSP is set by the proxy (src/proxy/handlers/cspHandler.ts): report-only in
                 // production, enforced in development. There is no nonce; the pre-paint inline
-                // scripts in app/layout.tsx are allow-listed by sha256 hash.
+                // scripts in app/root-document.tsx are allow-listed by sha256 hash.
 
                 // last tried Mar 2026, Chrome not sending SEC-CH-Width of <img>.
                 // {

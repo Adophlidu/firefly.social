@@ -110,16 +110,16 @@ function buildCSP(): string {
     const scriptSrc = [
         "'self'",
         "'report-sample'",
-        // Pre-paint theme script (WEB_THEME_INIT_SCRIPT in apps/web/src/app/layout.tsx)
+        // Pre-paint theme script (WEB_THEME_INIT_SCRIPT in apps/web/src/app/root-document.tsx)
         // enable hash-based script in development will require all scripts to be trusted, which will break dev mode of React and Next.js
         IS_DEVELOPMENT ? null : "'sha256-IoD/NIHBstSh6bn2b6skgzYWAE/UK41u8Khs6lUyB4w='",
         // Pre-paint ?agent=firefly_app sidebar anti-flash + GA agent seed (AGENT_INIT_SCRIPT)
         IS_DEVELOPMENT ? null : AGENT_INIT_SCRIPT_CSP_HASH,
-        // Pre-paint session hint script (HOME_SESSION_HINT_INIT_SCRIPT in apps/web/src/app/layout.tsx);
+        // Pre-paint session hint script (HOME_SESSION_HINT_INIT_SCRIPT in apps/web/src/app/root-document.tsx);
         // the hash lives next to the script so a test can recompute it from the source string
         IS_DEVELOPMENT ? null : HOME_SESSION_HINT_INIT_SCRIPT_CSP_HASH,
         // Pre-paint aside-hidden sidebar fold script (ASIDE_HIDDEN_HINT_INIT_SCRIPT in
-        // apps/web/src/app/layout.tsx); the hash lives next to the script so a test can
+        // apps/web/src/app/root-document.tsx); the hash lives next to the script so a test can
         // recompute it from the source string
         IS_DEVELOPMENT ? null : ASIDE_HIDDEN_HINT_INIT_SCRIPT_CSP_HASH,
         IS_DEVELOPMENT ? "'unsafe-eval' 'unsafe-inline'" : null,

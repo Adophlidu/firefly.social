@@ -13,7 +13,7 @@
 export const ASIDE_HIDDEN_HINT_MEDIA_QUERY = '(min-width: 619px) and (not (min-width: 1024px))';
 
 /**
- * Pre-paint inline script for `apps/web/src/app/layout.tsx`. It mirrors the band onto
+ * Pre-paint inline script for `apps/web/src/app/root-document.tsx`. It mirrors the band onto
  * `<html data-aside-hidden>` so the CSS in globals.css can hold the shell in its compact shape
  * before hydration makes the same fold in AppShell. The viewport is only known on the client,
  * so this stays client-side; AppShell remains the source of truth after hydration.
