@@ -39,7 +39,9 @@ export function SourceNav<T>({
                     replace
                     className={cn(
                         'flex h-6 cursor-pointer list-none justify-center rounded-md px-1.5 text-xs leading-6 lg:flex-initial lg:justify-start',
-                        source === x ? 'bg-highlight text-white' : 'bg-thirdMain text-second hover:text-highlight',
+                        source === x
+                            ? 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main'
+                            : 'bg-thirdMain text-second hover:text-highlight',
                     )}
                     aria-current={source === x ? 'page' : undefined}
                     onClick={source === x ? (event) => handleTabReselect(event) : undefined}

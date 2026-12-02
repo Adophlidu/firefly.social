@@ -71,8 +71,10 @@ const AdvanceProbabilityButton = memo<{
         <ClickableButton
             type="button"
             className={cn(
-                'flex items-center justify-center text-white',
-                team.team_color?.trim() ? '' : 'bg-highlight',
+                'flex items-center justify-center',
+                team.team_color?.trim()
+                    ? 'text-white'
+                    : 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main',
                 className,
             )}
             style={getAdvancingStyle(team)}

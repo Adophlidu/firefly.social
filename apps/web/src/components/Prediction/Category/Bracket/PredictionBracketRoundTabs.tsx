@@ -71,7 +71,9 @@ export const PredictionBracketRoundTabs = memo(function PredictionBracketRoundTa
                         onClick={() => onSelect(roundId)}
                         className={cn(
                             'whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-bold transition-colors',
-                            active ? 'bg-highlight text-white' : 'bg-bg text-second',
+                            active
+                                ? 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main'
+                                : 'bg-bg text-second',
                         )}
                     >
                         {ROUND_LABELS[roundId]}

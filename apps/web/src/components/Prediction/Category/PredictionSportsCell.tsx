@@ -239,25 +239,42 @@ const TeamInfoRow = memo<{
     const penaltyScore = getPenaltyScore(penaltyOutcomes);
 
     return (
-        <div className={cn('flex min-w-0 items-center gap-2', showLoserStyle ? 'opacity-40' : '')}>
+        <div className="flex min-w-0 items-center gap-2">
             {typeof team.score === 'number' ? (
                 <span
                     className={cn(
                         'flex h-9 w-10 shrink-0 items-center justify-center rounded-lg text-sm font-bold',
-                        team.isWinner ? 'bg-main text-white dark:bg-bg' : 'bg-bg text-main',
+                        team.isWinner
+                            ? 'bg-main text-white dark:bg-bg'
+                            : showLoserStyle
+                              ? 'bg-bg text-secondary'
+                              : 'bg-bg text-main',
                     )}
                 >
                     <SportScoreWithPenalty score={team.score} penaltyScore={penaltyScore} />
                 </span>
             ) : null}
-            <SportTeamAvatar logo={team.logo} name={team.name} abbreviation={team.abbreviation} color={team.color} />
+            <SportTeamAvatar
+                logo={team.logo}
+                name={team.name}
+                abbreviation={team.abbreviation}
+                color={team.color}
+                className={showLoserStyle ? 'opacity-40' : ''}
+            />
             <div className="flex min-w-0 flex-col gap-1">
                 <div className="flex min-w-0 items-center gap-2">
-                    <span className="truncate text-sm font-semibold leading-[18px] text-main">
+                    <span
+                        className={cn(
+                            'truncate text-sm font-semibold leading-[18px]',
+                            showLoserStyle ? 'text-secondary' : 'text-main',
+                        )}
+                    >
                         {resolveTeamName(team.name)}
                     </span>
                     {team.record ? (
-                        <span className="shrink-0 text-sm font-medium leading-[18px] text-second">{team.record}</span>
+                        <span className="shrink-0 text-sm font-medium leading-[18px] text-secondary">
+                            {team.record}
+                        </span>
                     ) : null}
                 </div>
                 {hasPenaltyDots ? <PenaltyShootoutDots outcomes={penaltyOutcomes} /> : null}
@@ -375,8 +392,10 @@ const OutcomePriceButton = memo<{
                         marketSlug={team.marketSlug}
                         outcomeIndex={team.outcomeIndex}
                         className={cn(
-                            'flex items-center justify-center gap-1 rounded-lg px-2 text-sm text-white',
-                            team.color ? '' : 'bg-highlight',
+                            'flex items-center justify-center gap-1 rounded-lg px-2 text-sm',
+                            team.color
+                                ? 'text-white'
+                                : 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main',
                             className,
                         )}
                         style={team.color ? { backgroundColor: team.color } : undefined}

@@ -138,7 +138,7 @@ export const PredictionSourceNav = memo<Props>(function PredictionSourceNav({ cl
                                 className={cn(
                                     'flex h-[30px] shrink-0 cursor-pointer list-none items-center justify-center whitespace-nowrap rounded-md px-1.5 text-xs lg:flex-initial lg:justify-start',
                                     isActive
-                                        ? 'bg-highlight text-white'
+                                        ? 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main'
                                         : 'bg-thirdMain text-second hover:text-highlight',
                                 )}
                                 onClick={(event) => {
@@ -153,7 +153,7 @@ export const PredictionSourceNav = memo<Props>(function PredictionSourceNav({ cl
                 </nav>
             </div>
             <Link
-                className="flex h-[30px] items-center gap-1 rounded-full bg-highlight px-3 text-white"
+                className="flex h-[30px] items-center gap-1 rounded-full bg-highlightSelected px-3 text-white dark:bg-lightHighlight dark:text-main"
                 href={RouteResolver.predictionCategory({
                     slugs: first(tags)?.slug || '',
                 })}

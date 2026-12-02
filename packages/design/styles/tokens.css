@@ -30,7 +30,7 @@
     --color-third-bottom: #fff;
     --color-secondary-success: 24 195 123; /* #18C37B */
     --color-second: #666666;
-    --color-danger: 223 2 46; /* #df022e */
+    --color-danger: 184 0 38; /* #b80026 */
     --color-warn: 149 102 0; /* #956600 */
     /* Prediction up/down pair (Figma 85151:45725), deliberately apart from success / fail. */
     --color-prediction-success: 72 173 60; /* #48ad3c */
@@ -84,17 +84,18 @@
     --plyr-range-fill-background: rgba(118, 118, 118, 1); /* #767676 */
     --plyr-audio-progress-buffered-background: rgba(207, 207, 207, 1); /* #cfcfcf */
     --plyr-control-icon-size: 16px;
-    --color-success: 14 129 4; /* #0e8104 */
+    --color-success: 10 107 3; /* #0a6b03 */
     /* Solid success fill under white text (perps Buy). Same as light `success`, which now clears 4.5:1; dark mode inherits it because dark `success` is a lighter text green. */
-    --color-success-solid: 14 129 4; /* #0e8104 */
+    --color-success-solid: 10 107 3; /* #0a6b03 */
     /* Solid danger fill under white text. Same as light `danger`; dark mode inherits it because dark `danger` is a brighter text red. */
-    --color-danger-solid: 223 2 46; /* #df022e */
+    --color-danger-solid: 184 0 38; /* #b80026 */
     /* Boundary of a text field (WCAG 1.4.11): 3.16:1 on lightBg, 3.44:1 on white. Dividers keep `line`. */
     --color-field-border: #8a8a8f;
     --color-fail: 255 53 69; /* #ff3545 */
     --color-light-warn: 255 122 85; /* #ff7a55 */
     --color-light-highlight: 172 157 246; /* #ac9df6 */
     --color-highlight: 76 74 169; /* #4c4aa9 */
+    --color-highlight-selected: 76 74 169; /* #4c4aa9 */
     --color-bg02: 247 248 249; /* #f7f8f9 */
     --color-bg03: 230 230 237; /* #e6e6ed */
     --color-farcaster-bg: 243 240 250; /* #f3f0fa */
@@ -144,7 +145,7 @@
         --color-third-bottom: #181818;
         --color-second: rgba(255, 255, 255, 0.78); /* #ffffffc7 */
         --color-secondary-success: 24 195 123; /* #18c37b */
-        --color-danger: 255 53 69; /* #ff3545 */
+        --color-danger: 255 122 133; /* #ff7a85 */
         --color-warn: 255 177 0; /* #ffb100 */
         /* Light `success` is darkened for 4.5:1 on white; dark text keeps the brighter green. */
         --color-success: 61 194 51; /* #3dc233 */
@@ -191,6 +192,7 @@
         --color-light-warn: 255 122 85; /* #ff7a55 */
         --color-light-highlight: 76 74 169; /* #4c4aa9 */
         --color-highlight: 172 157 246; /* #ac9df6 */
+        --color-highlight-selected: 76 74 169; /* #4c4aa9 */
         --color-bg02: 38 42 52; /* #262a34 */
         --color-bg03: 230 230 237; /* #e6e6ed */
         --color-farcaster-bg: 43 39 51; /* #2b2733 */
@@ -201,7 +203,7 @@
         --color-danger-bg: rgba(255, 53, 69, 0.16); /* #ff354529 */
         /* Soft success / fail fills: order-book depth, yes/no rate pills. */
         --color-success-bg: #284129;
-        --color-fail-bg: #502829;
+        --color-fail-bg: #3a2024;
         --polymarket-yes-background: #284129;
         --polymarket-yes-background-end: rgba(40, 65, 41, 0.08);
         --color-lens-button: 171 254 44; /* #abfe2c */
@@ -230,7 +232,7 @@
     --color-third-bottom: #fff;
     --color-secondary-success: 24 195 123; /* #18c37b */
     --color-second: #666666;
-    --color-danger: 223 2 46; /* #df022e */
+    --color-danger: 184 0 38; /* #b80026 */
     --color-warn: 149 102 0; /* #956600 */
     /* Prediction up/down pair (Figma 85151:45725), deliberately apart from success / fail. */
     --color-prediction-success: 72 173 60; /* #48ad3c */
@@ -284,17 +286,18 @@
     --plyr-range-fill-background: rgba(118, 118, 118, 1); /* #767676 */
     --plyr-audio-progress-buffered-background: rgba(207, 207, 207, 1); /* #cfcfcf */
     --plyr-control-icon-size: 16px;
-    --color-success: 14 129 4; /* #0e8104 */
+    --color-success: 10 107 3; /* #0a6b03 */
     /* Solid success fill under white text (perps Buy). Same as light `success`, which now clears 4.5:1; dark mode inherits it because dark `success` is a lighter text green. */
-    --color-success-solid: 14 129 4; /* #0e8104 */
+    --color-success-solid: 10 107 3; /* #0a6b03 */
     /* Solid danger fill under white text. Same as light `danger`; dark mode inherits it because dark `danger` is a brighter text red. */
-    --color-danger-solid: 223 2 46; /* #df022e */
+    --color-danger-solid: 184 0 38; /* #b80026 */
     /* Boundary of a text field (WCAG 1.4.11): 3.16:1 on lightBg, 3.44:1 on white. Dividers keep `line`. */
     --color-field-border: #8a8a8f;
     --color-fail: 255 53 69; /* #ff3545 */
     --color-light-warn: 255 122 85; /* #ff7a55 */
     --color-light-highlight: 172 157 246; /* #ac9df6 */
     --color-highlight: 76 74 169; /* #4c4aa9 */
+    --color-highlight-selected: 76 74 169; /* #4c4aa9 */
     --color-bg02: 247 248 249; /* #f7f8f9 */
     --color-bg03: 230 230 237; /* #e6e6ed */
     --color-farcaster-bg: 243 240 250; /* #f3f0fa */
@@ -332,7 +335,7 @@
     --color-third-bottom: #181818;
     --color-second: rgba(255, 255, 255, 0.78); /* #ffffffc7 */
     --color-secondary-success: 24 195 123; /* #18c37b */
-    --color-danger: 255 53 69; /* #ff3545 */
+    --color-danger: 255 122 133; /* #ff7a85 */
     --color-warn: 255 177 0; /* #ffb100 */
     /* Light `success` is darkened for 4.5:1 on white; dark text keeps the brighter green. */
     --color-success: 61 194 51; /* #3dc233 */
@@ -389,7 +392,7 @@
     --color-danger-bg: rgba(255, 53, 69, 0.16); /* #ff354529 */
     /* Soft success / fail fills: order-book depth, yes/no rate pills. */
     --color-success-bg: #284129;
-    --color-fail-bg: #502829;
+    --color-fail-bg: #3a2024;
     --polymarket-yes-background: #284129;
     --polymarket-yes-background-end: rgba(40, 65, 41, 0.08);
     --color-lens-button: 171 254 44; /* #abfe2c */

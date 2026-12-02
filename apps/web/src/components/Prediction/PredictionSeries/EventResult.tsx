@@ -22,7 +22,7 @@ export function EventResult({ event, className }: EventResultProps) {
         <div
             className={cn(
                 'flex size-[15px] items-center justify-center rounded-full text-white',
-                isUp ? 'bg-success' : 'bg-danger',
+                isUp ? 'bg-successSolid' : 'bg-dangerSolid',
                 className,
             )}
         >

@@ -89,10 +89,10 @@ export const PredictionMarketBuyButtons = memo<PredictionMarketBuyButtonsProps>(
                             isLarge ? 'h-12 rounded-full text-base text-white' : 'h-9 rounded-lg text-sm',
                             i === 0
                                 ? isLarge
-                                    ? 'bg-success'
+                                    ? 'bg-successSolid'
                                     : 'bg-success/20 text-success'
                                 : isLarge
-                                  ? 'bg-danger'
+                                  ? 'bg-dangerSolid'
                                   : 'bg-danger/20 text-danger',
                         )}
                         data-prevent-progress

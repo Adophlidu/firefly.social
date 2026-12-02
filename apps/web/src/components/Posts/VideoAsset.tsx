@@ -47,7 +47,7 @@ export const VideoAsset = memo<VideoAssetProps>(function VideoAsset({
                     height={120}
                     className="size-full rounded-xl object-cover"
                     src={asset.coverUri}
-                    alt={asset.coverUri}
+                    alt=""
                 />
             ) : source === Source.Farcaster ? (
                 <VideoPoster src={asset.uri} />

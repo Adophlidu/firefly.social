@@ -39,7 +39,7 @@ function PercentBadge({ team, percent }: { team: FifaBracketTeam | null; percent
         <span
             className={cn(
                 'flex h-6 w-12 shrink-0 items-center justify-center rounded-lg text-xs font-medium md:h-8 md:w-[66px] md:text-small',
-                color ? '' : 'bg-highlight',
+                color ? '' : 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main',
             )}
             style={style}
         >

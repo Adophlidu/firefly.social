@@ -74,6 +74,28 @@ function getPhotoLinkLabel(post: Post, attachment: Attachment, index: number) {
     return t`Photo ${n}`;
 }
 
+// A video or GIF link needs an accessible name similar to photos.
+function getMediaLinkLabel(post: Post, attachment: Attachment, index: number) {
+    if (attachment.type === AttachmentType.Image) {
+        return getPhotoLinkLabel(post, attachment, index);
+    }
+    const alt = attachment.alt?.trim();
+    if (alt) return alt;
+    if (attachment.type === AttachmentType.Video) {
+        const handle = post.author.handle;
+        if (handle) return t`Video by @${handle}`;
+        const n = index + 1;
+        return t`Video ${n}`;
+    }
+    if (attachment.type === AttachmentType.AnimatedGif) {
+        const handle = post.author.handle;
+        if (handle) return t`GIF by @${handle}`;
+        const n = index + 1;
+        return t`GIF ${n}`;
+    }
+    return;
+}
+
 interface AttachmentsProps {
     post: Post;
     attachments: Attachment[];
@@ -144,7 +166,7 @@ const AttachmentGridItem = memo<AttachmentGridItemProps>(function AttachmentGrid
             post={post}
             index={index}
             disablePreview={!SUPPORTED_PREVIEW_MEDIA_TYPES.includes(attachment.type)}
-            ariaLabel={getPhotoLinkLabel(post, attachment, index)}
+            ariaLabel={getMediaLinkLabel(post, attachment, index)}
         >
             {media}
         </WithPreviewLink>
@@ -286,7 +308,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                     post={post}
                     index={0}
                     disablePreview={!SUPPORTED_PREVIEW_MEDIA_TYPES.includes(asset.type)}
-                    ariaLabel={getPhotoLinkLabel(post, asset, 0)}
+                    ariaLabel={getMediaLinkLabel(post, asset, 0)}
                 >
                     {singleAttachmentMedia}
                 </WithPreviewLink>
@@ -326,7 +348,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                             <WithPreviewLink
                                 post={post}
                                 index={item.index}
-                                ariaLabel={getPhotoLinkLabel(post, item.attachment, item.index)}
+                                ariaLabel={getMediaLinkLabel(post, item.attachment, item.index)}
                             >
                                 {img}
                             </WithPreviewLink>

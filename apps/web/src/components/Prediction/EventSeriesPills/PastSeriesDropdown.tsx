@@ -140,7 +140,7 @@ function PastOutcomeIcon({ outcome, className }: { outcome: PastOutcome; classNa
         <span
             className={cn(
                 'flex shrink-0 items-center justify-center rounded-full text-white',
-                isUp ? 'bg-success' : 'bg-danger',
+                isUp ? 'bg-successSolid' : 'bg-dangerSolid',
                 className,
             )}
         >
