@@ -1561,6 +1561,9 @@ msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
 msgstr[0] "{pattern}에 파일 #개"
 
+msgid "Popular"
+msgstr "인기"
+
 msgid "Search Posts"
 msgstr "게시물 검색"
 

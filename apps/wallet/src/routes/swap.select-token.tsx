@@ -42,6 +42,7 @@ import { createSwapTokenIdentityKey, isSameSwapChain, isSameSwapToken } from '#/
 import { useTrendingTokensForWithdraw } from '#/hooks/bet/useTrendingTokensForWithdraw.js';
 import { useEffectiveSwapWalletAddress } from '#/hooks/swap/useEffectiveSwapWalletAddress.js';
 import { useGoBackAfterSelectToken } from '#/hooks/swap/useGoBackAfterSelectToken.js';
+import { usePopularSwapTokens } from '#/hooks/swap/usePopularSwapTokens.js';
 import { useResolvedSwapTokens } from '#/hooks/swap/useResolvedSwapTokens.js';
 import { normalizeRwaSearchKeyword, useRwaTokens } from '#/hooks/swap/useRwaTokens.js';
 import { useSwapSupportedChains } from '#/hooks/swap/useSwapSupportedChains.js';
@@ -62,6 +63,8 @@ import {
 export const Route = createFileRoute('/swap/select-token')({
     component: SelectTokenPage,
 });
+
+const EMPTY_TOKENS: SwapToken[] = [];
 
 function sortStockTokensByVolume(tokens: readonly SwapToken[]): SwapToken[] {
     return [...tokens].sort((left, right) => {
@@ -209,6 +212,12 @@ export function SelectTokenPage() {
         hideRecent: isWalletDeposit,
         supportedChains,
     });
+    // Shown wherever Trendings is: the whitelisted deposit/withdraw pickers list neither.
+    const { data: popularTokens = EMPTY_TOKENS, isLoading: isLoadingPopularTokens } = usePopularSwapTokens({
+        chainId: activeCryptoChainId,
+        supportedChains,
+        enabled: !isLoadingChains && !isBetPage,
+    });
     const { data: withdrawSupportedTokens } = useQuery({
         ...getPolymarketWithdrawSupportedTokensQueryOptions(),
         enabled: isBetPage,
@@ -354,7 +363,6 @@ export function SelectTokenPage() {
 
     const filteredMyTokens = useMemo(() => filterTokens(myTokens), [filterTokens, myTokens]);
     const filteredRecentTokens = useMemo(() => filterTokens(recentTokens), [filterTokens, recentTokens]);
-    const filteredTrendingTokens = useMemo(() => filterTokens(trendingTokens), [filterTokens, trendingTokens]);
     const filteredSearchResults = useMemo(() => filterTokens(searchResults), [filterTokens, searchResults]);
 
     // Fold tokens with value < $1 or no value
@@ -371,6 +379,16 @@ export function SelectTokenPage() {
 
         return [visible, folded];
     }, [filteredMyTokens]);
+
+    // A token is listed once: Popular skips what the sections above it show, Trendings skips Popular.
+    const filteredPopularTokens = useMemo(() => {
+        const listed = new Set([...visibleMyTokens, ...filteredRecentTokens].map(createSwapTokenIdentityKey));
+        return filterTokens(popularTokens).filter((token) => !listed.has(createSwapTokenIdentityKey(token)));
+    }, [filterTokens, popularTokens, visibleMyTokens, filteredRecentTokens]);
+    const filteredTrendingTokens = useMemo(() => {
+        const popular = new Set(filteredPopularTokens.map(createSwapTokenIdentityKey));
+        return filterTokens(trendingTokens).filter((token) => !popular.has(createSwapTokenIdentityKey(token)));
+    }, [filterTokens, trendingTokens, filteredPopularTokens]);
 
     const filterStockTokensForNetwork = useCallback(
         (tokens: readonly SwapToken[]) =>
@@ -511,7 +529,7 @@ export function SelectTokenPage() {
             : isLoadingChains || isLoadingStockTokens || isLoadingSameStock
         : cryptoSearchMode
           ? isLoadingChains || isDebouncingCryptoSearch || isSearching
-          : isLoading || isLoadingChains;
+          : isLoading || isLoadingChains || isLoadingPopularTokens;
     const hasNoResults = isTokenizedStockCategory
         ? stockSearchMode
             ? !pageIsLoading && stockSearchItems.length === 0
@@ -525,6 +543,7 @@ export function SelectTokenPage() {
             visibleMyTokens.length === 0 &&
             foldedMyTokens.length === 0 &&
             filteredRecentTokens.length === 0 &&
+            filteredPopularTokens.length === 0 &&
             filteredTrendingTokens.length === 0;
     const criticalStockError = stockSearchMode ? stockSearchError : stockListError;
     const partialStockError = stockSearchMode ? stockBalancesError : (sameStockError ?? stockBalancesError);
@@ -831,6 +850,22 @@ export function SelectTokenPage() {
                             </div>
                         ) : null}
 
+                        {filteredPopularTokens.length > 0 ? (
+                            <div className="flex flex-col">
+                                <div className={cryptoSectionTitleClassName}>
+                                    <Trans>Popular</Trans>
+                                </div>
+                                {filteredPopularTokens.map((token) => (
+                                    <TrendingTokenItem
+                                        key={`popular-${token.chainId}-${token.address}`}
+                                        token={token}
+                                        metric="price"
+                                        onClick={() => handleSelect(token)}
+                                    />
+                                ))}
+                            </div>
+                        ) : null}
+
                         {filteredTrendingTokens.length > 0 ? (
                             <div className="flex flex-col">
                                 <div className={cryptoSectionTitleClassName}>
@@ -1006,9 +1041,25 @@ const MyTokenItem = memo(function MyTokenItem({ token, onClick }: TokenItemProps
     );
 });
 
-const TrendingTokenItem = memo(function TrendingTokenItem({ token, onClick }: TokenItemProps) {
+interface TrendingTokenItemProps extends TokenItemProps {
+    /** The figure above the 24h change: the market cap, or the price for tokens listed without one. */
+    metric?: 'marketCap' | 'price';
+}
+
+const TrendingTokenItem = memo(function TrendingTokenItem({
+    token,
+    onClick,
+    metric = 'marketCap',
+}: TrendingTokenItemProps) {
     const truncatedAddress = formatTokenAddress(token.address);
-    const marketCap = token.marketCapUsd ? formatMarketCap(parseFloat(token.marketCapUsd)) : null;
+    const headline =
+        metric === 'price'
+            ? token.price
+                ? formatTokenUSD(token.price)
+                : null
+            : token.marketCapUsd
+              ? formatMarketCap(parseFloat(token.marketCapUsd))
+              : null;
     const priceChange = token.priceChange24h
         ? `${parseFloat(token.priceChange24h) >= 0 ? '+' : ''}${parseFloat(token.priceChange24h).toFixed(2)}%`
         : null;
@@ -1018,11 +1069,11 @@ const TrendingTokenItem = memo(function TrendingTokenItem({ token, onClick }: To
 
     return (
         <TokenItemBase token={token} onClick={onClick} subtitle={subtitle}>
-            {marketCap || priceChange ? (
+            {headline || priceChange ? (
                 <div className="flex shrink-0 flex-col items-end font-mono">
-                    {marketCap ? (
+                    {headline ? (
                         <span className="text-right text-medium font-medium leading-[22px] text-ui-v2-text-primary">
-                            {marketCap}
+                            {headline}
                         </span>
                     ) : null}
                     {priceChange ? (

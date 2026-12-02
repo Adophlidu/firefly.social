@@ -1561,6 +1561,9 @@ msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
 msgstr[0] "{pattern} に # 件のファイル"
 
+msgid "Popular"
+msgstr "人気"
+
 msgid "Search Posts"
 msgstr "投稿を検索"
 

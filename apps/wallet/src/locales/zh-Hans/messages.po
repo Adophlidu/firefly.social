@@ -1561,6 +1561,9 @@ msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
 msgstr[0] "# 个文件匹配 {pattern}"
 
+msgid "Popular"
+msgstr "主流"
+
 msgid "Search Posts"
 msgstr "搜索帖子"
 

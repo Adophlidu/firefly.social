@@ -1567,6 +1567,9 @@ msgid_plural "# files for {pattern}"
 msgstr[0] "# archivo para {pattern}"
 msgstr[1] "# archivos para {pattern}"
 
+msgid "Popular"
+msgstr "Populares"
+
 msgid "Search Posts"
 msgstr "Buscar publicaciones"
 
