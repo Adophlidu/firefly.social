@@ -54,7 +54,6 @@ function TeamColumn({
         <div
             className={cn(
                 'flex h-full min-w-0 flex-1 flex-col items-center justify-center md:w-[156px] md:flex-none md:shrink-0',
-                muted ? 'opacity-40' : '',
             )}
         >
             <div className="flex min-h-[81px] w-full max-w-[156px] flex-col items-center justify-center gap-2">
@@ -77,7 +76,12 @@ function TeamColumn({
                         <span className="text-xl font-bold text-white">{label[0] || '?'}</span>
                     )}
                 </div>
-                <p className="w-full max-w-[156px] truncate text-center text-small font-semibold leading-4 text-lightMain">
+                <p
+                    className={cn(
+                        'w-full max-w-[156px] truncate text-center text-small font-semibold leading-4',
+                        muted ? 'text-secondary' : 'text-lightMain',
+                    )}
+                >
                     {label}
                 </p>
                 {hasPenaltyDots ? <PenaltyShootoutDots outcomes={penaltyOutcomes} /> : null}
@@ -203,11 +207,11 @@ function ScoreRow({
     const awayPenaltyScore = getPenaltyScore(penaltyShootout?.away);
     return (
         <div className="flex w-full items-center justify-center gap-1 text-base font-semibold leading-6 text-lightMain">
-            <span className={cn(loser === 'home' ? 'opacity-40' : '')}>
+            <span className={cn(loser === 'home' ? 'text-secondary' : '')}>
                 <SportScoreWithPenalty score={homeScore} penaltyScore={homePenaltyScore} />
             </span>
             <span>-</span>
-            <span className={cn(loser === 'away' ? 'opacity-40' : '')}>
+            <span className={cn(loser === 'away' ? 'text-secondary' : '')}>
                 <SportScoreWithPenalty score={awayScore} penaltyScore={awayPenaltyScore} />
             </span>
         </div>

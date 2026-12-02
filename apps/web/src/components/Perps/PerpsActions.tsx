@@ -87,7 +87,7 @@ export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ acti
     return (
         <div className={cn('mt-2 flex items-center justify-between gap-2')}>
             <ClickableButton
-                className="flex items-center gap-1 rounded-lg !text-[12px] !font-normal !leading-5 !text-commonWarn"
+                className="flex items-center gap-1 rounded-lg !text-[12px] !font-normal !leading-5 !text-[#875600] dark:!text-commonWarn"
                 disabled={handleTradeLoading}
                 onClick={handleTrade}
             >

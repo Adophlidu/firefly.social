@@ -5,6 +5,7 @@ import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { cn } from '@dimensiondev/utils/cn';
+import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -207,8 +208,8 @@ const SportBuyButton = memo(function SportBuyButton({
                                   color: 'var(--color-light-main, #181818)',
                               }
                             : variant === 'soft'
-                              ? { backgroundColor: `${color}20`, color }
-                              : { backgroundColor: color, color: '#fff' }
+                              ? { backgroundColor: `${color}20`, color: 'var(--color-light-main, #181818)' }
+                              : { backgroundColor: color, color: getReadableTextColor(color) }
                     }
                     data-prevent-progress
                     type="button"

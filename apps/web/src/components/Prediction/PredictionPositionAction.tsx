@@ -21,7 +21,7 @@ export const PredictionPositionAction = memo<Props>(function PredictionPositionA
         <div className="flex flex-1 items-center justify-end empty:hidden">
             {position.isClaimable && position.isWin ? (
                 <ClickableButton
-                    className="box-border h-8 w-[128px] whitespace-nowrap rounded-lg bg-[#429F37] py-2 text-xs text-white"
+                    className="box-border h-8 w-[128px] whitespace-nowrap rounded-lg bg-successSolid py-2 text-xs text-white"
                     onClick={() => {
                         // Only identifiers travel in the URL; the wallet re-fetches the
                         // position so a crafted link cannot drive the claim payload.

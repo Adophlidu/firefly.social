@@ -3,6 +3,7 @@
 import type { PenaltyShootout } from '@dimensiondev/polymarket/types';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { cn } from '@dimensiondev/utils/cn';
+import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -52,14 +53,17 @@ export const SportMarketResultLabel = memo(function SportMarketResultLabel({
 
     let label: ReactNode;
     let colorClassName: string | undefined;
-    let style: { color?: string } | undefined;
+    let style: { backgroundColor?: string; color?: string } | undefined;
 
     if (isTeamMarket) {
         if (result.team) {
-            // Winning team name in the team's color (fall back to danger when the color is missing).
+            // Winning team name: solid background with the team color, readable text on top.
             label = result.team.name || outcome.label;
             if (result.team.color) {
-                style = { color: result.team.color };
+                style = {
+                    backgroundColor: result.team.color,
+                    color: getReadableTextColor(result.team.color),
+                };
             } else {
                 colorClassName = 'text-danger';
             }
@@ -109,6 +113,7 @@ export const SportMarketResultLabel = memo(function SportMarketResultLabel({
                             'max-w-[160px] truncate text-base font-bold leading-6',
                             bedStead.className,
                             colorClassName,
+                            style?.backgroundColor ? 'rounded px-1.5' : '',
                         )}
                         style={style}
                     >

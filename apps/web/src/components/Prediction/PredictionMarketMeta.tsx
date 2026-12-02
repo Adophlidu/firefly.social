@@ -83,7 +83,7 @@ export const PredictionMarketMeta = memo(function PredictionMarketMeta({
             {recurrence ? <span>{capitalize(recurrence)}</span> : null}
             {isNew ? (
                 <span className="flex h-4 shrink-0 items-center rounded bg-[#ffedce] px-1.5">
-                    <span className={cn(bedStead.className, 'text-xs font-bold leading-[14px] text-[#d98c09]')}>
+                    <span className={cn(bedStead.className, 'text-xs font-bold leading-[14px] text-[#875600]')}>
                         <Trans>NEW</Trans>
                     </span>
                 </span>

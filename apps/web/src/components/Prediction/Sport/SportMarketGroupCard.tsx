@@ -213,7 +213,7 @@ function SportLineSwitcher({
                                 'shrink-0 rounded-full px-2 py-1 text-sm leading-[18px]',
                                 option.key === selectedKey
                                     ? 'font-semibold text-main'
-                                    : 'font-medium text-second opacity-80 hover:bg-lightBg hover:text-main',
+                                    : 'font-medium text-secondary hover:bg-lightBg hover:text-main',
                             )}
                             onClick={() => onSelect(option.key)}
                         >

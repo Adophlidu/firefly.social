@@ -88,7 +88,8 @@ export const LikeButtonUI = memo<LikeButtonUIProps>(function LikeButtonUI({
             )}
             disabled={isDisabled}
             // Toggle button: the label stays "Like" and aria-pressed carries the state.
-            aria-label={t`Like`}
+            // When count > 0, include the visible count in the accessible name.
+            aria-label={likeCount > 0 ? t`Like, ${nFormatter(likeCount)}` : t`Like`}
             aria-pressed={isLiked}
             id={buttonId}
             onClick={() => {

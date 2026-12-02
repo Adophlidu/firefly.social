@@ -16,7 +16,7 @@ const SOFT: Record<BadgeTone, string> = {
     highlight: 'bg-highlight/10 text-highlight',
     success: 'bg-success/10 text-success',
     danger: 'bg-danger/10 text-danger',
-    warn: 'bg-warn/10 text-warn',
+    warn: 'bg-warn/10 text-[#875600] dark:text-warn',
 };
 
 const SOLID: Record<BadgeTone, string> = {
