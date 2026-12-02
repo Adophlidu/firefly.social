@@ -5,6 +5,8 @@ import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { isValidAddress } from '@dimensiondev/web3/utils/isValidAddress';
 import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import type { Address } from 'viem';
@@ -24,7 +26,17 @@ interface Props extends Omit<ClickableButtonProps, 'children'> {
     isMuted?: boolean;
 }
 
-export function MuteWalletButton({ handleOrEnsOrAddress, address, isMuted, ref, onClick, ...rest }: Props) {
+export function MuteWalletButton({
+    handleOrEnsOrAddress: rawHandleOrEnsOrAddress,
+    address,
+    isMuted,
+    ref,
+    onClick,
+    ...rest
+}: Props) {
+    const handleOrEnsOrAddress = isValidAddress(rawHandleOrEnsOrAddress, false)
+        ? formatAddress(rawHandleOrEnsOrAddress, 4, undefined, false)
+        : rawHandleOrEnsOrAddress;
     const isLogin = useIsLogin();
     const mutation = useMutation({
         mutationFn: async () => {

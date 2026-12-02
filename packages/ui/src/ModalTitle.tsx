@@ -70,9 +70,11 @@ export const ModalTitle = memo(function ModalTitle({
                     className="text-main"
                 />
             ) : null}
-            <div className="text-main h-6 shrink grow basis-0 text-center text-lg font-bold leading-snug">{title}</div>
+            <div className="text-main h-6 min-w-0 shrink grow basis-0 text-center text-lg font-bold leading-snug">
+                {title}
+            </div>
             {actions || enableClose || enableBack ? (
-                <div className={cn('flex items-center justify-end', wideActions ? 'h-8 gap-2' : 'size-8')}>
+                <div className={cn('flex shrink-0 items-center justify-end', wideActions ? 'h-8 gap-2' : 'size-8')}>
                     {actions}
                 </div>
             ) : null}
