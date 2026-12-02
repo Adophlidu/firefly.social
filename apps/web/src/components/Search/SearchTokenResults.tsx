@@ -1,6 +1,7 @@
 'use client';
 
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { SELECTED_CHIP_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
@@ -32,10 +33,10 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                 <button
                     type="button"
                     aria-pressed={category === 'rwa'}
-                    className={cn('h-6 rounded-lg px-1.5 text-sm font-medium leading-6', {
-                        'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main': category === 'rwa',
-                        'bg-lightBg text-second': category !== 'rwa',
-                    })}
+                    className={cn(
+                        'h-6 rounded-lg px-1.5 text-sm font-medium leading-6',
+                        category === 'rwa' ? SELECTED_CHIP_CLASSES : 'bg-lightBg text-second',
+                    )}
                     onClick={() => setCategory('rwa')}
                 >
                     <Trans>Tokenized Stock</Trans>
@@ -43,10 +44,10 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                 <button
                     type="button"
                     aria-pressed={category === 'coins'}
-                    className={cn('h-6 rounded-lg px-1.5 text-sm font-medium leading-6', {
-                        'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main': category === 'coins',
-                        'bg-lightBg text-second': category !== 'coins',
-                    })}
+                    className={cn(
+                        'h-6 rounded-lg px-1.5 text-sm font-medium leading-6',
+                        category === 'coins' ? SELECTED_CHIP_CLASSES : 'bg-lightBg text-second',
+                    )}
                     onClick={() => setCategory('coins')}
                 >
                     <Trans>Coins</Trans>
@@ -54,10 +55,10 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                 <button
                     type="button"
                     aria-pressed={category === 'dex'}
-                    className={cn('h-6 rounded-lg px-1.5 text-sm font-medium leading-6', {
-                        'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main': category === 'dex',
-                        'bg-lightBg text-second': category !== 'dex',
-                    })}
+                    className={cn(
+                        'h-6 rounded-lg px-1.5 text-sm font-medium leading-6',
+                        category === 'dex' ? SELECTED_CHIP_CLASSES : 'bg-lightBg text-second',
+                    )}
                     onClick={() => setCategory('dex')}
                 >
                     <Trans>Dex</Trans>

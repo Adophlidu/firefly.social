@@ -2,6 +2,7 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { HIGHLIGHT_SOLID_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
 import { cn } from '@dimensiondev/utils/cn';
 import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { Trans } from '@lingui/react/macro';
@@ -39,7 +40,7 @@ function PercentBadge({ team, percent }: { team: FifaBracketTeam | null; percent
         <span
             className={cn(
                 'flex h-6 w-12 shrink-0 items-center justify-center rounded-lg text-xs font-medium md:h-8 md:w-[66px] md:text-small',
-                color ? '' : 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main',
+                color ? '' : HIGHLIGHT_SOLID_CLASSES,
             )}
             style={style}
         >

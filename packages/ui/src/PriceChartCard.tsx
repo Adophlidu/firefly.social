@@ -272,9 +272,9 @@ export const PriceChartCard = memo(function PriceChartCard({
                             <ChevronUpIcon
                                 width={20}
                                 height={20}
-                                className={isUp ? 'text-success' : 'text-fail rotate-180'}
+                                className={isUp ? 'text-success' : 'text-danger rotate-180'}
                             />
-                            <span className={isUp ? 'text-medium text-success' : 'text-medium text-fail'}>
+                            <span className={isUp ? 'text-medium text-success' : 'text-medium text-danger'}>
                                 {resolvedChange === undefined ? '--%' : `${resolvedChange.toFixed(2)}%`}
                             </span>
                         </>

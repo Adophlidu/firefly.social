@@ -272,9 +272,9 @@ export const TokenProfileCard = memo<Props>(function TokenProfileCard({ symbol, 
                             <ChevronUpIcon
                                 width={16}
                                 height={16}
-                                className={isUp ? 'shrink-0 text-success' : 'shrink-0 rotate-180 text-fail'}
+                                className={isUp ? 'shrink-0 text-success' : 'shrink-0 rotate-180 text-danger'}
                             />
-                            <span className={isUp ? 'text-xs text-success' : 'text-xs text-fail'}>
+                            <span className={isUp ? 'text-xs text-success' : 'text-xs text-danger'}>
                                 {changePercent.toFixed(2)}%
                             </span>
                         </>

@@ -1,6 +1,7 @@
 'use client';
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { HIGHLIGHT_SOLID_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 import urlcat from 'urlcat';
@@ -42,7 +43,7 @@ export const PredictionPositionAction = memo<Props>(function PredictionPositionA
                 </ClickableButton>
             ) : !position.isClaimable && position.shares && position.shares >= MIN_SELLABLE_SHARES ? (
                 <ClickableButton
-                    className="box-border h-8 w-full whitespace-nowrap rounded-lg bg-highlightSelected py-2 text-xs text-white dark:bg-lightHighlight dark:text-main md:w-[128px]"
+                    className={`box-border h-8 w-full whitespace-nowrap rounded-lg py-2 text-xs md:w-[128px] ${HIGHLIGHT_SOLID_CLASSES}`}
                     onClick={() => {
                         const outcomeIndex = position.outcomeIndex ?? 0;
                         const params = new URLSearchParams();

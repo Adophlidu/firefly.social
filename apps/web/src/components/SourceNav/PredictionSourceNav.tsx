@@ -2,6 +2,7 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { SELECTED_CHIP_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
 import { cn } from '@dimensiondev/utils/cn';
 import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -137,9 +138,7 @@ export const PredictionSourceNav = memo<Props>(function PredictionSourceNav({ cl
                                 key={slug.slug}
                                 className={cn(
                                     'flex h-[30px] shrink-0 cursor-pointer list-none items-center justify-center whitespace-nowrap rounded-md px-1.5 text-xs lg:flex-initial lg:justify-start',
-                                    isActive
-                                        ? 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main'
-                                        : 'bg-thirdMain text-second hover:text-highlight',
+                                    isActive ? SELECTED_CHIP_CLASSES : 'bg-thirdMain text-second hover:text-highlight',
                                 )}
                                 onClick={(event) => {
                                     captureExplorePredictionsCategoryClick(slug.slug, slug.label);
@@ -153,7 +152,7 @@ export const PredictionSourceNav = memo<Props>(function PredictionSourceNav({ cl
                 </nav>
             </div>
             <Link
-                className="flex h-[30px] items-center gap-1 rounded-full bg-highlightSelected px-3 text-white dark:bg-lightHighlight dark:text-main"
+                className={cn('flex h-[30px] items-center gap-1 rounded-full px-3', SELECTED_CHIP_CLASSES)}
                 href={RouteResolver.predictionCategory({
                     slugs: first(tags)?.slug || '',
                 })}

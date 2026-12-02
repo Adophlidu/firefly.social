@@ -10,6 +10,7 @@ import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
+import { HIGHLIGHT_SOLID_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
 import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { cn } from '@dimensiondev/utils/cn';
@@ -401,7 +402,7 @@ const OutcomePriceButton = memo<{
                         outcomeIndex={team.outcomeIndex}
                         className={cn(
                             'flex items-center justify-center gap-1 rounded-lg px-2 text-sm',
-                            validColor ? '' : 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main',
+                            validColor ? '' : HIGHLIGHT_SOLID_CLASSES,
                             className,
                         )}
                         style={

@@ -6,6 +6,7 @@ import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ChevronCircleDownIcon } from '@dimensiondev/icons/ChevronCircleDownIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
+import { SELECTED_CHIP_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
 import { centerTabInStrip } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
@@ -264,9 +265,7 @@ export function HomeTabs({
                                             // 32px to the eye, the row's full 44px to a thumb (#11829 M4); the
                                             // scroller is stretched to the row so it does not clip the target
                                             "max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']",
-                                            isActive
-                                                ? 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main'
-                                                : 'bg-thirdMain text-second hover:text-highlight',
+                                            isActive ? SELECTED_CHIP_CLASSES : 'bg-thirdMain text-second hover:text-highlight',
                                         )}
                                         onClick={(event) => {
                                             if (isActive) {

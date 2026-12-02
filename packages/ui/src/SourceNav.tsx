@@ -3,6 +3,8 @@ import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { t } from '@lingui/core/macro';
 import type { ComponentType, HTMLProps, JSX, MouseEvent, ReactNode } from 'react';
 
+import { SELECTED_CHIP_CLASSES } from '#/selectedChipClasses.js';
+
 export interface SourceNavLinkProps {
     href: string;
     replace?: boolean;
@@ -39,9 +41,7 @@ export function SourceNav<T>({
                     replace
                     className={cn(
                         'flex h-6 cursor-pointer list-none justify-center rounded-md px-1.5 text-xs leading-6 lg:flex-initial lg:justify-start',
-                        source === x
-                            ? 'bg-highlightSelected dark:bg-lightHighlight dark:text-main text-white'
-                            : 'bg-thirdMain text-second hover:text-highlight',
+                        source === x ? SELECTED_CHIP_CLASSES : 'bg-thirdMain text-second hover:text-highlight',
                     )}
                     aria-current={source === x ? 'page' : undefined}
                     onClick={source === x ? (event) => handleTabReselect(event) : undefined}

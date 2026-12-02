@@ -10,6 +10,7 @@ import { Source } from '@dimensiondev/enums';
 import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
+import { t } from '@lingui/core/macro';
 import { skipToken, useQuery } from '@tanstack/react-query';
 
 import { Link } from '#/components/Link.js';
@@ -57,9 +58,21 @@ export function ClubLink({ link, iconSize = 16 }: Props) {
 
     const PlatformIcon = brands[link.type];
 
+    const platformName =
+        link.type === 'twitter'
+            ? 'X'
+            : link.type === 'other'
+              ? url?.host || t`Link`
+              : link.type.charAt(0).toUpperCase() + link.type.slice(1);
+
     return (
         <Tooltip content={fireflyTwitterLink ? `@${handle}` : url?.host} placement="top">
-            <Link className="z-10" href={href} target={fireflyTwitterLink ? undefined : '_blank'}>
+            <Link
+                className="z-10"
+                href={href}
+                target={fireflyTwitterLink ? undefined : '_blank'}
+                aria-label={platformName}
+            >
                 <PlatformIcon width={iconSize} height={iconSize} />
             </Link>
         </Tooltip>

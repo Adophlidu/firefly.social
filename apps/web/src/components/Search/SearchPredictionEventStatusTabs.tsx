@@ -1,6 +1,7 @@
 'use client';
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { SELECTED_CHIP_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
 import { cn } from '@dimensiondev/utils/cn';
 import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { Trans } from '@lingui/react/macro';
@@ -38,9 +39,7 @@ export function SearchPredictionEventStatusTabs({ className, ...props }: HTMLPro
                         key={option.value}
                         className={cn(
                             'flex h-8 shrink-0 items-center justify-center rounded-md px-3 text-base leading-8 transition-colors',
-                            selected
-                                ? 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main'
-                                : 'bg-thirdMain text-second hover:text-highlight',
+                            selected ? SELECTED_CHIP_CLASSES : 'bg-thirdMain text-second hover:text-highlight',
                         )}
                         aria-pressed={selected}
                         onClick={(event) => {

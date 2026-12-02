@@ -6,6 +6,7 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { HIGHLIGHT_SOLID_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
 import { cn } from '@dimensiondev/utils/cn';
 import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { Trans } from '@lingui/react/macro';
@@ -72,9 +73,7 @@ const AdvanceProbabilityButton = memo<{
             type="button"
             className={cn(
                 'flex items-center justify-center',
-                team.team_color?.trim()
-                    ? 'text-white'
-                    : 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main',
+                team.team_color?.trim() ? 'text-white' : HIGHLIGHT_SOLID_CLASSES,
                 className,
             )}
             style={getAdvancingStyle(team)}

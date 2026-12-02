@@ -1,6 +1,7 @@
 'use client';
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { SELECTED_CHIP_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useCallback, useEffect, useLayoutEffect, useRef } from 'react';
@@ -71,9 +72,7 @@ export const PredictionBracketRoundTabs = memo(function PredictionBracketRoundTa
                         onClick={() => onSelect(roundId)}
                         className={cn(
                             'whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-bold transition-colors',
-                            active
-                                ? 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main'
-                                : 'bg-bg text-second',
+                            active ? SELECTED_CHIP_CLASSES : 'bg-bg text-second',
                         )}
                     >
                         {ROUND_LABELS[roundId]}

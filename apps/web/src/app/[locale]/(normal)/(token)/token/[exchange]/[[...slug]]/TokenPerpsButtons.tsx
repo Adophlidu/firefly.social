@@ -43,14 +43,14 @@ export const TokenPerpsButtons = memo(function TokenPerpsButtons({ token, classN
     return (
         <div className={cn('flex items-center gap-1', className)}>
             <ClickableButton
-                className={cn(buttonClassName, 'bg-success')}
+                className={cn(buttonClassName, 'bg-successSolid')}
                 disabled={loading}
                 onClick={() => handleOpen('buy')}
             >
                 <Trans>Long</Trans>
             </ClickableButton>
             <ClickableButton
-                className={cn(buttonClassName, 'bg-fail')}
+                className={cn(buttonClassName, 'bg-dangerSolid')}
                 disabled={loading}
                 onClick={() => handleOpen('sell')}
             >
