@@ -2729,6 +2729,9 @@ msgstr "积分"
 msgid "Insufficient funds"
 msgstr "金额不足"
 
+msgid "Photo by @{handle}"
+msgstr "@{handle} 的照片"
+
 msgid "ETH Staked"
 msgstr "ETH 质押量"
 
@@ -8734,6 +8737,9 @@ msgstr "打赏"
 msgid "Previous media"
 msgstr "上一个媒体"
 
+msgid "Photo {n}"
+msgstr "照片 {n}"
+
 msgid "Back to home"
 msgstr "返回首页"
 
@@ -9533,9 +9539,3 @@ msgstr "点赞"
 
 msgid "Please confirm the login with Farcaster."
 msgstr "请使用 Farcaster 确认登录。"
-
-msgid "Photo by @{handle}"
-msgstr "@{handle} 的照片"
-
-msgid "Photo {n}"
-msgstr "照片 {n}"

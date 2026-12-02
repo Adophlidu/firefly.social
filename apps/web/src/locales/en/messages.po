@@ -2740,6 +2740,9 @@ msgstr "Points"
 msgid "Insufficient funds"
 msgstr "Insufficient funds"
 
+msgid "Photo by @{handle}"
+msgstr "Photo by @{handle}"
+
 msgid "ETH Staked"
 msgstr "ETH Staked"
 
@@ -8778,6 +8781,9 @@ msgstr "Tips"
 msgid "Previous media"
 msgstr "Previous media"
 
+msgid "Photo {n}"
+msgstr "Photo {n}"
+
 msgid "Back to home"
 msgstr "Back to home"
 
@@ -9580,9 +9586,3 @@ msgstr "Likes"
 
 msgid "Please confirm the login with Farcaster."
 msgstr "Please confirm the login with Farcaster."
-
-msgid "Photo by @{handle}"
-msgstr "Photo by @{handle}"
-
-msgid "Photo {n}"
-msgstr "Photo {n}"

@@ -2729,6 +2729,9 @@ msgstr "ポイント"
 msgid "Insufficient funds"
 msgstr "残高不足"
 
+msgid "Photo by @{handle}"
+msgstr "@{handle} の写真"
+
 msgid "ETH Staked"
 msgstr "ETH ステーキング量"
 
@@ -8734,6 +8737,9 @@ msgstr "チップ"
 msgid "Previous media"
 msgstr "前のメディア"
 
+msgid "Photo {n}"
+msgstr "写真 {n}"
+
 msgid "Back to home"
 msgstr "ホームに戻る"
 
@@ -9533,9 +9539,3 @@ msgstr "いいね"
 
 msgid "Please confirm the login with Farcaster."
 msgstr "Farcaster でログインを確認してください。"
-
-msgid "Photo by @{handle}"
-msgstr "@{handle} の写真"
-
-msgid "Photo {n}"
-msgstr "写真 {n}"
