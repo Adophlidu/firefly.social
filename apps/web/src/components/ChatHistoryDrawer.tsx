@@ -46,6 +46,8 @@ interface ChatHistoryDrawerProps {
     onRename?: (sessionId: string, title: string) => void;
     /** Opens the full list at `/chat/recents`; the Chats tab then stops at 20 rows. */
     onViewAll?: () => void;
+    /** The frame shows a blank chat with no server row yet. */
+    isBlankChatActive?: boolean;
 }
 
 /**
@@ -66,6 +68,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     onArchive,
     onRename,
     onViewAll,
+    isBlankChatActive,
 }: ChatHistoryDrawerProps) {
     const { patchSessions, archiveSession, deleteSession } = useChatSessionActions({
         activeSessionId,
@@ -127,6 +130,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                 if (hasNextPage && !isFetchingNextPage) void fetchNextPage();
             }}
             activeSessionId={activeSessionId}
+            isBlankChatActive={isBlankChatActive}
             streamingSessionId={streamingSessionId}
             onSelect={handleSelect}
             onRename={handleRename}

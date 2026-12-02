@@ -169,6 +169,7 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
                 isLoadingMore={isLoadingMore}
                 onLoadMore={handleLoadMore}
                 activeSessionId={activeSessionId}
+                isBlankChatActive={activeSessionId === null}
                 streamingSessionId={streamingSessionId}
                 onSelect={openSession}
                 onRename={handleRename}

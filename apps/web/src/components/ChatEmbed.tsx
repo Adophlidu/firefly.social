@@ -647,6 +647,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 <ChatHistoryDrawer
                     open={isHistoryOpen}
                     activeSessionId={frameSessionId}
+                    isBlankChatActive={!view && !isIncognito && !frameSessionId}
                     streamingSessionId={streamingSessionId}
                     onClose={() => setIsHistoryOpen(false)}
                     onExited={focusComposerIfPending}

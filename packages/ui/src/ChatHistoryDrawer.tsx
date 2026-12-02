@@ -194,6 +194,8 @@ export interface ChatHistoryDrawerProps extends ChatHistorySessionsProps {
     telegramEmpty?: { message: ReactNode; description?: ReactNode; action?: ReactNode };
     /** Caps the Chats tab at CHAT_HISTORY_DRAWER_LIMIT rows and ends it with a View all link to the full list. */
     onViewAll?: () => void;
+    /** The open thread is a blank chat the server has no row for yet; the Chats tab pins a local one, marked active. */
+    isBlankChatActive?: boolean;
 }
 
 export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
@@ -218,6 +220,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     telegramTab = false,
     telegramEmpty,
     onViewAll,
+    isBlankChatActive = false,
 }: ChatHistoryDrawerProps) {
     const { t } = useLingui();
     const { setRef } = useDisableScrollPassive();
@@ -362,24 +365,38 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                         }
                                     />
                                 ) : (
-                                    <ChatHistorySessionList
-                                        sessions={chatSessions}
-                                        error={error}
-                                        onRetry={onRetry}
-                                        hasMore={hasMore}
-                                        isLoadingMore={isLoadingMore}
-                                        onLoadMore={onLoadMore}
-                                        loadMoreKey={telegramTab ? sessions?.length : undefined}
-                                        onViewAll={onViewAll}
-                                        {...rowHandlers}
-                                        empty={
-                                            <NoResultsFallback
-                                                size="md"
-                                                illustration={ChatHistoryEmptyIcon}
-                                                message={t`No chats yet`}
-                                            />
-                                        }
-                                    />
+                                    <>
+                                        {isBlankChatActive ? (
+                                            <div className="px-2 pt-2">
+                                                <button
+                                                    type="button"
+                                                    aria-current="true"
+                                                    className="bg-lightBg text-main flex min-h-12 w-full items-center rounded-xl px-3 py-2.5 text-left text-sm leading-5"
+                                                    onClick={onClose}
+                                                >
+                                                    <Trans>New chat</Trans>
+                                                </button>
+                                            </div>
+                                        ) : null}
+                                        <ChatHistorySessionList
+                                            sessions={chatSessions}
+                                            error={error}
+                                            onRetry={onRetry}
+                                            hasMore={hasMore}
+                                            isLoadingMore={isLoadingMore}
+                                            onLoadMore={onLoadMore}
+                                            loadMoreKey={telegramTab ? sessions?.length : undefined}
+                                            onViewAll={onViewAll}
+                                            {...rowHandlers}
+                                            empty={
+                                                <NoResultsFallback
+                                                    size="md"
+                                                    illustration={ChatHistoryEmptyIcon}
+                                                    message={t`No chats yet`}
+                                                />
+                                            }
+                                        />
+                                    </>
                                 )}
                             </div>
                         </Dialog.Panel>
