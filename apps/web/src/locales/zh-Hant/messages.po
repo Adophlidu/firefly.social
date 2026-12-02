@@ -9539,3 +9539,6 @@ msgstr "讚"
 
 msgid "Please confirm the login with Farcaster."
 msgstr "請透過 Farcaster 確認登入。"
+
+msgid "No assets yet"
+msgstr "暫無資產"

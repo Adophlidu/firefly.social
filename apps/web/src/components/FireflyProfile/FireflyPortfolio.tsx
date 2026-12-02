@@ -6,6 +6,7 @@ import { CardIcon } from '@dimensiondev/icons/CardIcon';
 import { PerpetualsIcon } from '@dimensiondev/icons/PerpetualsIcon';
 import { PredictionsIcon } from '@dimensiondev/icons/PredictionsIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { WalletAddressesHoverCard } from '@dimensiondev/ui/WalletAddressesHoverCard';
@@ -129,6 +130,11 @@ export const FireflyPortfolio = memo(function FireflyPortfolio() {
 
     const { proxy: predictionsProxy } = useFireflyProfilePredictionsProxy();
 
+    // Nothing held now and nothing in this range: a flat $0.00 line says less than an empty state.
+    // The range tabs stay, so a wallet emptied long ago can still open its older history.
+    const isEmpty =
+        !loading && !!chart && Number(values.total) === 0 && chart.points.every((point) => Number(point.value) === 0);
+
     return (
         <div className="flex flex-col gap-4 px-6 py-4">
             <div className="flex flex-col gap-1">
@@ -143,7 +149,11 @@ export const FireflyPortfolio = memo(function FireflyPortfolio() {
                 )}
             </div>
 
-            {chart?.points.length ? (
+            {isEmpty ? (
+                <div className="flex h-[184px] w-full rounded-xl bg-bg">
+                    <NoResultsFallback size="md" fill message={<Trans>No assets yet</Trans>} />
+                </div>
+            ) : chart?.points.length ? (
                 <PortfolioChart points={chart.points} positive={Number(chart.pnl_percent) >= 0} />
             ) : isChartLoading ? (
                 <Skeleton className="h-[184px] w-full rounded-xl" />

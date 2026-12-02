@@ -2,7 +2,6 @@
 
 import DarkLogo from '@dimensiondev/assets/logo.dark.svg';
 import LightLogo from '@dimensiondev/assets/logo.light.svg';
-import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Dialog, Transition } from '@headlessui/react';
 import { Fragment, memo } from 'react';
@@ -12,7 +11,6 @@ import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
 
 export const SideBarForMobile = memo(function SideBarForMobile() {
-    const { setRef } = useDisableScrollPassive();
     const isDarkMode = useIsDarkMode();
 
     const { sidebarOpen, updateSidebarOpen } = useNavigatorState();
@@ -32,12 +30,10 @@ export const SideBarForMobile = memo(function SideBarForMobile() {
                     <div className="fixed inset-0 bg-main/25 bg-opacity-30" />
                 </Transition.Child>
 
-                <div
-                    className="fixed inset-0 flex"
-                    ref={(ref) => {
-                        setRef(ref);
-                    }}
-                >
+                <div className="fixed inset-0 flex">
+                    {/* The drawer scrolls on its own: on short phones the menu runs past the fold, and the
+                        rows below it (Firefly AI, Profile, Settings, the account footer) must stay reachable.
+                        The Dialog already locks the page behind it. */}
                     <Dialog.Panel className="relative mr-16 flex w-full max-w-[280px] flex-1">
                         <Transition.Child
                             as={Fragment}
@@ -48,7 +44,7 @@ export const SideBarForMobile = memo(function SideBarForMobile() {
                             leaveFrom="translate-x-0"
                             leaveTo="-translate-x-full"
                         >
-                            <div className="relative z-50 flex w-[280px] flex-col bg-white dark:bg-black">
+                            <div className="relative z-50 flex w-[280px] flex-col overflow-y-auto overscroll-contain bg-white dark:bg-black">
                                 <div className="flex grow flex-col gap-y-4 border-r border-line px-3">
                                     <div className="-ml-2 flex h-16 shrink-0 items-center">
                                         {isDarkMode ? (

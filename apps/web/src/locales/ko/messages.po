@@ -9539,3 +9539,6 @@ msgstr "좋아요"
 
 msgid "Please confirm the login with Farcaster."
 msgstr "Farcaster로 로그인을 확인해 주세요."
+
+msgid "No assets yet"
+msgstr "아직 자산이 없습니다"

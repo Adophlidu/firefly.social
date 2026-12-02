@@ -9587,3 +9587,6 @@ msgstr "Me gusta"
 
 msgid "Please confirm the login with Farcaster."
 msgstr "Por favor confirma el inicio de sesión con Farcaster."
+
+msgid "No assets yet"
+msgstr "Aún no hay activos"
