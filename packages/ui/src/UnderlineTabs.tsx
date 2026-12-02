@@ -179,6 +179,7 @@ export function getUnderlineTabClassName({ active, branded = true, size = 'lg' }
     const tone = branded ? 'branded' : 'neutral';
     return cn(
         'active:bg-main/10 shrink-0 cursor-pointer whitespace-nowrap border-b-4 px-3 text-center font-bold',
+        'focus-visible:ring-highlight outline-none focus-visible:ring-2',
         size === 'lg' ? 'h-[43px] leading-[43px] md:h-[60px] md:py-[18px] md:leading-6' : 'h-12 leading-[48px]',
         branded ? 'md:hover:text-highlight' : 'md:hover:text-main',
         active === true ? ACTIVE_CLASS_NAME[tone] : INACTIVE_CLASS_NAME,

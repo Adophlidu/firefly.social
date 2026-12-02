@@ -12,8 +12,8 @@ import { tooltipFocusPlugin } from '#/tooltipFocusPlugin.js';
 
 const IS_MOBILE_DEVICE = getMobileDevice() !== 'unknown';
 
-/** The default skin: hidden below the `sm` breakpoint, dark rounded box, small wide-tracked text. */
-const DEFAULT_BOX_CLASS = 'hidden !rounded-lg !text-xs !leading-6 tracking-wide sm:block';
+/** The default skin: hidden on touch/no-hover devices, dark rounded box, small wide-tracked text. */
+const DEFAULT_BOX_CLASS = '[@media(hover:none)]:hidden !rounded-lg !text-xs !leading-6 tracking-wide';
 
 export interface TooltipProps extends Omit<TippyProps, 'children'> {
     content: ReactNode;

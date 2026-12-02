@@ -125,7 +125,7 @@ export const overlaysCategory: CatalogCategory = {
             slug: 'tooltip',
             title: 'Tooltip',
             description:
-                'Live @dimensiondev/ui/Tooltip component, forced open via the visible prop — rounded-lg text-xs bg-gray-800, shown on hover with a delay in production. alwaysVisible drops the built-in skin (the hidden … sm:block gate plus the !important box rules) so a narrow embed can style the box itself, and enableOnMobile keeps it mounted on touch devices.',
+                'Live @dimensiondev/ui/Tooltip component, forced open via the visible prop — rounded-lg text-xs bg-gray-800, shown on hover with a delay in production. alwaysVisible drops the built-in skin (the touch-device gate plus the !important box rules) so a narrow embed can style the box itself, and enableOnMobile keeps it mounted on touch devices. The default skin hides tooltips on touch/no-hover devices (via @media(hover:none)) rather than by viewport width, so tooltips remain visible in narrow containers like chat panels on desktop.',
             examples: [
                 {
                     render: (

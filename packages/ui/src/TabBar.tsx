@@ -1,5 +1,6 @@
 'use client';
 
+import { cn } from '@dimensiondev/utils/cn';
 import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import {
     type ComponentPropsWithoutRef,
@@ -236,7 +237,10 @@ export function TabBarItem<E extends ElementType = 'button'>({
             disabled={as ? undefined : disabled}
             aria-disabled={as && disabled ? true : undefined}
             tabIndex={selected ? 0 : -1}
-            className={className}
+            className={cn(
+                'focus-visible:ring-highlight outline-none focus-visible:ring-2',
+                className,
+            )}
             onMouseDown={(event: MouseEvent<HTMLElement>) => {
                 props.onMouseDown?.(event as MouseEvent<HTMLButtonElement>);
                 selectedOnMouseDownRef.current = selected;
