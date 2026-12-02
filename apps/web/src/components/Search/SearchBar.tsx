@@ -23,6 +23,7 @@ import {
 import { SearchRecommendation } from '#/components/Search/SearchRecommendation.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { usePathname } from '#/esm/navigation.js';
+import { resolveExploreSearchType } from '#/helpers/resolveExploreSearchType.js';
 import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
 import { resolveSearchTypeFromQuery } from '#/helpers/resolveSearchTypeFromQuery.js';
 import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
@@ -181,7 +182,11 @@ export function SearchBar({ slot, className, ...rest }: SearchBarProps) {
                                 : isTokenAddress
                                   ? SearchType.Tokens
                                   : !isSearchPage
-                                    ? resolveSearchTypeFromQuery(inputText, isTokenAddress)
+                                    ? resolveSearchTypeFromQuery(
+                                          inputText,
+                                          isTokenAddress,
+                                          resolveExploreSearchType(pathname),
+                                      )
                                     : undefined);
 
                         handleInputSubmit({

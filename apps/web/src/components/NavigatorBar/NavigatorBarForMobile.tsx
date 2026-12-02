@@ -21,6 +21,7 @@ import { IS_FIREFOX } from '#/constants/browser.js';
 import { usePathname } from '#/esm/navigation.js';
 import { parseDiscoverPageUrl } from '#/helpers/parseDiscoverPageUrl.js';
 import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
+import { resolveExploreSearchType } from '#/helpers/resolveExploreSearchType.js';
 import { resolveNavigatorTitle } from '#/helpers/resolveNavigatorTitle.js';
 import { resolveSearchTypeFromQuery } from '#/helpers/resolveSearchTypeFromQuery.js';
 import { useCurrentProfiles } from '#/hooks/useCurrentProfile.js';
@@ -165,8 +166,15 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
                                 handleInputSubmit({
                                     q: inputText,
                                     // Resolve the query type on non-search pages (e.g. "$mask" -> tokens);
-                                    // keep the current tab on the search page.
-                                    type: isSearchPage ? undefined : resolveSearchTypeFromQuery(inputText),
+                                    // keep the current tab on the search page; a plain keyword on an
+                                    // Explore tab searches that tab.
+                                    type: isSearchPage
+                                        ? undefined
+                                        : resolveSearchTypeFromQuery(
+                                              inputText,
+                                              false,
+                                              resolveExploreSearchType(pathname),
+                                          ),
                                 });
                             }}
                         >

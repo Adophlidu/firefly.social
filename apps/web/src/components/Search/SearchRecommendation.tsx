@@ -16,6 +16,7 @@ import { Link } from '#/components/Link.js';
 import { SuggestProfileList } from '#/components/Search/SuggestProfileList.js';
 import { SuggestTokenList } from '#/components/Search/SuggestTokenList.js';
 import { usePathname } from '#/esm/navigation.js';
+import { resolveExploreSearchType } from '#/helpers/resolveExploreSearchType.js';
 import { resolveSearchTypeFromQuery } from '#/helpers/resolveSearchTypeFromQuery.js';
 import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
 import { resolveSearchUrlType, SearchUrlKind } from '#/helpers/resolveSearchUrlType.js';
@@ -62,6 +63,7 @@ function fixSearchUrl(
 function getSearchUrlForRecord(
     record: string,
     isSearchPage: boolean,
+    exploreSearchType: SearchType | undefined,
     searchType: SearchType,
     source: Source,
     eventsStatus?: SearchPredictionEventStatus,
@@ -82,7 +84,7 @@ function getSearchUrlForRecord(
     // the suggestion always lands on the expected search tab regardless of the
     // current search type in the store.
     if (!isSearchPage) {
-        return resolveSearchUrl(record, resolveSearchTypeFromQuery(record));
+        return resolveSearchUrl(record, resolveSearchTypeFromQuery(record, false, exploreSearchType));
     }
 
     return fixSearchUrl(isSearchPage, record, searchType, source, eventsStatus);
@@ -92,6 +94,7 @@ export function SearchRecommendation(props: SearchRecommendationProps) {
     const { keyword, fullScreen = false, onSearch, onSelect, onClear } = props;
     const pathname = usePathname();
     const isSearchPage = isRoutePathname(pathname, PageRoute.Search);
+    const exploreSearchType = resolveExploreSearchType(pathname);
     const { searchType, source } = useSearchStateStore();
     const [eventStatus] = useSearchPredictionEventStatus();
     const predictionEventsStatus =
@@ -120,7 +123,7 @@ export function SearchRecommendation(props: SearchRecommendationProps) {
                     onClick={() =>
                         onSearch?.({
                             q: keyword,
-                            type: resolveSearchTypeFromQuery(keyword),
+                            type: resolveSearchTypeFromQuery(keyword, false, exploreSearchType),
                         })
                     }
                 >
@@ -249,6 +252,7 @@ export function SearchRecommendation(props: SearchRecommendationProps) {
                                 href={getSearchUrlForRecord(
                                     record,
                                     isSearchPage,
+                                    exploreSearchType,
                                     searchType,
                                     source,
                                     predictionEventsStatus,
