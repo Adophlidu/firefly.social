@@ -536,6 +536,9 @@ msgstr "{teamName} 2H Totals"
 msgid "No redeemed codes yet"
 msgstr "No redeemed codes yet"
 
+msgid "Receive alerts for significant movements in token prices"
+msgstr "Receive alerts for significant movements in token prices"
+
 msgid "Save Skill"
 msgstr "Save Skill"
 
@@ -2878,6 +2881,9 @@ msgstr "Making {count} wallet lookups"
 msgid "Port {port}"
 msgstr "Port {port}"
 
+msgid "Get notified when someone likes your Article, NFT or DAO activities."
+msgstr "Get notified when someone likes your Article, NFT or DAO activities."
+
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "Mobile QR login is interrupted. Please try again."
 
@@ -2939,6 +2945,9 @@ msgstr "Confirmation"
 
 msgid "Delete Firefly account?"
 msgstr "Delete Firefly account?"
+
+msgid "Take Profit or Stop Loss order executes"
+msgstr "Take Profit or Stop Loss order executes"
 
 msgid "Search user"
 msgstr "Search user"
@@ -3137,6 +3146,9 @@ msgstr "Failed to add to favorites"
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
+
+msgid "Web3 activities"
+msgstr "Web3 activities"
 
 msgid "Corners Odd/Even"
 msgstr "Corners Odd/Even"
@@ -3603,6 +3615,9 @@ msgstr "Chats you share will appear here."
 msgid "Zoom out"
 msgstr "Zoom out"
 
+msgid "Open order filled"
+msgstr "Open order filled"
+
 msgid "Failed to load archived chats"
 msgstr "Failed to load archived chats"
 
@@ -3947,6 +3962,9 @@ msgstr[1] "# files for {pattern}"
 msgid "All your chats, pinned ones included, move to Archived chats. You can still open them there."
 msgstr "All your chats, pinned ones included, move to Archived chats. You can still open them there."
 
+msgid "Get notified when you receive a tip."
+msgstr "Get notified when you receive a tip."
+
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "New password cannot be the same as the old one. Please try again."
 
@@ -4061,6 +4079,9 @@ msgstr "REPLY to<0><1>@{0}</1></0>"
 
 msgid "Total Losses"
 msgstr "Total Losses"
+
+msgid "Quote your tip"
+msgstr "Quote your tip"
 
 msgid "This service can't be configured here."
 msgstr "This service can't be configured here."
@@ -4701,6 +4722,9 @@ msgstr "Failed to open the X post. Please try again."
 msgid "Media post"
 msgstr "Media post"
 
+msgid "Liquidation warning"
+msgstr "Liquidation warning"
+
 msgid "Failed to load this skill"
 msgstr "Failed to load this skill"
 
@@ -4903,6 +4927,9 @@ msgstr "Uncensored"
 
 msgid "Denied"
 msgstr "Denied"
+
+msgid "Like your prediction"
+msgstr "Like your prediction"
 
 msgid "Trading History"
 msgstr "Trading History"
@@ -5147,6 +5174,9 @@ msgstr "Replies are restricted for this post."
 
 msgid "Credits from your redeemed codes and grants."
 msgstr "Credits from your redeemed codes and grants."
+
+msgid "Get notified when users you follow make swap transactions."
+msgstr "Get notified when users you follow make swap transactions."
 
 msgid "GTA 6 Featured Prediction Markets"
 msgstr "GTA 6 Featured Prediction Markets"
@@ -5600,6 +5630,9 @@ msgstr "Switch"
 
 msgid "Drafts"
 msgstr "Drafts"
+
+msgid "Liquidated"
+msgstr "Liquidated"
 
 msgid "Sign Message"
 msgstr "Sign Message"
@@ -6130,6 +6163,9 @@ msgstr "Transfer {formatted} {0} to {who}"
 msgid "Email"
 msgstr "Email"
 
+msgid "Quote your swap"
+msgstr "Quote your swap"
+
 msgid "Disconnected from your social graph"
 msgstr "Disconnected from your social graph"
 
@@ -6218,6 +6254,9 @@ msgstr "No holders"
 msgid "Group {0}"
 msgstr "Group {0}"
 
+msgid "Stay updated on position risks, order fills, and liquidations."
+msgstr "Stay updated on position risks, order fills, and liquidations."
+
 msgid "Like / Repost / Comment"
 msgstr "Like / Repost / Comment"
 
@@ -6246,6 +6285,9 @@ msgstr "Buy Tax: {0}%"
 
 msgid "Post was deleted"
 msgstr "Post was deleted"
+
+msgid "Get notified when users you follow place predictions on Polymarket."
+msgstr "Get notified when users you follow place predictions on Polymarket."
 
 msgid "Follow this device."
 msgstr "Follow this device."
@@ -7706,6 +7748,9 @@ msgstr "Updating memory"
 msgid "Failed to load top traders"
 msgstr "Failed to load top traders"
 
+msgid "Copy trade your swap"
+msgstr "Copy trade your swap"
+
 msgid "Delete all chats"
 msgstr "Delete all chats"
 
@@ -8253,6 +8298,9 @@ msgstr "Exporting data is still in the works. Stay tuned."
 
 msgid "Oracle Price"
 msgstr "Oracle Price"
+
+msgid "Like your tip"
+msgstr "Like your tip"
 
 msgid "Collect"
 msgstr "Collect"
@@ -9426,6 +9474,9 @@ msgstr "Reactions"
 
 msgid "Order Filled"
 msgstr "Order Filled"
+
+msgid "Like your swap"
+msgstr "Like your swap"
 
 msgid "Menu"
 msgstr "Menu"

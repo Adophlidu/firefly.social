@@ -533,6 +533,9 @@ msgstr "{teamName} 後半合計"
 msgid "No redeemed codes yet"
 msgstr "引き換え済みのコードはまだありません"
 
+msgid "Receive alerts for significant movements in token prices"
+msgstr "トークン価格が大きく変動したときに通知を受け取る"
+
 msgid "Save Skill"
 msgstr "スキルを保存"
 
@@ -2866,6 +2869,9 @@ msgstr "ウォレット照会を {count} 件実行中"
 msgid "Port {port}"
 msgstr "ポート {port}"
 
+msgid "Get notified when someone likes your Article, NFT or DAO activities."
+msgstr "あなたの記事、NFT、DAO のアクティビティにいいねされたときに通知します。"
+
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "モバイル QR ログインが中断されました。もう一度お試しください。"
 
@@ -2927,6 +2933,9 @@ msgstr "確認"
 
 msgid "Delete Firefly account?"
 msgstr "Firefly アカウントを削除しますか？"
+
+msgid "Take Profit or Stop Loss order executes"
+msgstr "利確または損切り注文の約定"
 
 msgid "Search user"
 msgstr "ユーザーを検索"
@@ -3125,6 +3134,9 @@ msgstr "ブックマークに追加できませんでした"
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "ポジションを決済した際に確定した損益のみを含みます。取引手数料は含まれません。"
+
+msgid "Web3 activities"
+msgstr "Web3 アクティビティ"
 
 msgid "Corners Odd/Even"
 msgstr "コーナーキック 奇数/偶数"
@@ -3588,6 +3600,9 @@ msgstr "共有したチャットがここに表示されます。"
 msgid "Zoom out"
 msgstr "ズームアウト"
 
+msgid "Open order filled"
+msgstr "指値注文の約定"
+
 msgid "Failed to load archived chats"
 msgstr "アーカイブしたチャットを読み込めませんでした"
 
@@ -3929,6 +3944,9 @@ msgstr[0] "{pattern} に # 件のファイル"
 msgid "All your chats, pinned ones included, move to Archived chats. You can still open them there."
 msgstr "ピン留めを含むすべてのチャットがアーカイブされたチャットに移動します。そこから引き続き開けます。"
 
+msgid "Get notified when you receive a tip."
+msgstr "チップを受け取ったときに通知します。"
+
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "新しいパスワードは古いパスワードと同じにできません。もう一度お試しください。"
 
@@ -4042,6 +4060,9 @@ msgstr "<0><1>@{0}</1></0> に返信"
 
 msgid "Total Losses"
 msgstr "総損失"
+
+msgid "Quote your tip"
+msgstr "あなたのチップを引用"
 
 msgid "This service can't be configured here."
 msgstr "このサービスはここでは設定できません。"
@@ -4677,6 +4698,9 @@ msgstr "X の投稿を開けませんでした。もう一度お試しくださ�
 msgid "Media post"
 msgstr "メディア投稿"
 
+msgid "Liquidation warning"
+msgstr "清算警告"
+
 msgid "Failed to load this skill"
 msgstr "このスキルを読み込めませんでした"
 
@@ -4878,6 +4902,9 @@ msgstr "無検閲"
 
 msgid "Denied"
 msgstr "拒否されました"
+
+msgid "Like your prediction"
+msgstr "あなたの予測にいいね"
 
 msgid "Trading History"
 msgstr "取引履歴"
@@ -5119,6 +5146,9 @@ msgstr "この投稿への返信は制限されています。"
 
 msgid "Credits from your redeemed codes and grants."
 msgstr "引き換えたコードと付与によるクレジットです。"
+
+msgid "Get notified when users you follow make swap transactions."
+msgstr "フォロー中のユーザーがスワップ取引をしたときに通知します。"
 
 msgid "GTA 6 Featured Prediction Markets"
 msgstr "GTA 6 注目の予測マーケット"
@@ -5568,6 +5598,9 @@ msgstr "切り替え"
 
 msgid "Drafts"
 msgstr "下書き"
+
+msgid "Liquidated"
+msgstr "清算済み"
 
 msgid "Sign Message"
 msgstr "メッセージに署名"
@@ -6097,6 +6130,9 @@ msgstr "{formatted} {0} を {who} に送金"
 msgid "Email"
 msgstr "Email"
 
+msgid "Quote your swap"
+msgstr "あなたのスワップを引用"
+
 msgid "Disconnected from your social graph"
 msgstr "ソーシャルグラフから切断されました"
 
@@ -6184,6 +6220,9 @@ msgstr "ホルダーはいません"
 msgid "Group {0}"
 msgstr "グループ {0}"
 
+msgid "Stay updated on position risks, order fills, and liquidations."
+msgstr "ポジションのリスク、注文の約定、清算の最新情報を受け取ります。"
+
 msgid "Like / Repost / Comment"
 msgstr "いいね / リポスト / コメント"
 
@@ -6211,6 +6250,9 @@ msgstr "購入税: {0}%"
 
 msgid "Post was deleted"
 msgstr "投稿は削除されました"
+
+msgid "Get notified when users you follow place predictions on Polymarket."
+msgstr "フォロー中のユーザーが Polymarket で予測したときに通知します。"
 
 msgid "Follow this device."
 msgstr "このデバイスに合わせます。"
@@ -7665,6 +7707,9 @@ msgstr "メモリを更新中"
 msgid "Failed to load top traders"
 msgstr "トップトレーダーを読み込めませんでした"
 
+msgid "Copy trade your swap"
+msgstr "あなたのスワップをコピートレード"
+
 msgid "Delete all chats"
 msgstr "すべてのチャットを削除"
 
@@ -8212,6 +8257,9 @@ msgstr "データのエクスポートは現在準備中です。もうしばら
 
 msgid "Oracle Price"
 msgstr "オラクル価格"
+
+msgid "Like your tip"
+msgstr "あなたのチップにいいね"
 
 msgid "Collect"
 msgstr "収集"
@@ -9380,6 +9428,9 @@ msgstr "リアクション"
 
 msgid "Order Filled"
 msgstr "注文が約定しました"
+
+msgid "Like your swap"
+msgstr "あなたのスワップにいいね"
 
 msgid "Menu"
 msgstr "メニュー"

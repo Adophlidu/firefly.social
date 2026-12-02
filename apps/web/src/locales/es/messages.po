@@ -537,6 +537,9 @@ msgstr "Totales 2H de {teamName}"
 msgid "No redeemed codes yet"
 msgstr "Aún no hay códigos canjeados"
 
+msgid "Receive alerts for significant movements in token prices"
+msgstr "Recibe alertas sobre movimientos significativos en los precios de los tokens"
+
 msgid "Save Skill"
 msgstr "Guardar habilidad"
 
@@ -2879,6 +2882,9 @@ msgstr "Consultando {count} wallets"
 msgid "Port {port}"
 msgstr "Puerto {port}"
 
+msgid "Get notified when someone likes your Article, NFT or DAO activities."
+msgstr "Recibe una notificación cuando a alguien le guste tu artículo, NFT o actividad DAO."
+
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "El inicio de sesión con QR móvil se ha interrumpido. Por favor inténtelo de nuevo."
 
@@ -2940,6 +2946,9 @@ msgstr "Confirmación"
 
 msgid "Delete Firefly account?"
 msgstr "¿Eliminar cuenta de Firefly?"
+
+msgid "Take Profit or Stop Loss order executes"
+msgstr "Se ejecuta una orden de toma de ganancias o límite de pérdidas"
 
 msgid "Search user"
 msgstr "Buscar usuario"
@@ -3138,6 +3147,9 @@ msgstr "No se pudo añadir a tus marcadores"
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "Solo incluye las ganancias o pérdidas realizadas al cerrar una posición. No incluye las comisiones de trading."
+
+msgid "Web3 activities"
+msgstr "Actividades Web3"
 
 msgid "Corners Odd/Even"
 msgstr "Córners par/impar"
@@ -3604,6 +3616,9 @@ msgstr "Los chats que compartas aparecerán aquí."
 msgid "Zoom out"
 msgstr "Alejar"
 
+msgid "Open order filled"
+msgstr "Orden abierta ejecutada"
+
 msgid "Failed to load archived chats"
 msgstr "No se pudieron cargar los chats archivados"
 
@@ -3948,6 +3963,9 @@ msgstr[1] "# archivos para {pattern}"
 msgid "All your chats, pinned ones included, move to Archived chats. You can still open them there."
 msgstr "Todos tus chats, incluidos los fijados, se moverán a Chats archivados. Podrás seguir abriéndolos allí."
 
+msgid "Get notified when you receive a tip."
+msgstr "Recibe una notificación cuando recibas una propina."
+
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "La nueva contraseña no puede ser igual a la anterior. Por favor, inténtelo de nuevo."
 
@@ -4062,6 +4080,9 @@ msgstr "RESPONDER a<0><1>@{0}</1></0>"
 
 msgid "Total Losses"
 msgstr "Pérdidas Totales"
+
+msgid "Quote your tip"
+msgstr "Citan tu propina"
 
 msgid "This service can't be configured here."
 msgstr "Este servicio no se puede configurar aquí."
@@ -4702,6 +4723,9 @@ msgstr "No se pudo abrir la publicación de X. Inténtalo de nuevo."
 msgid "Media post"
 msgstr "Publicación multimedia"
 
+msgid "Liquidation warning"
+msgstr "Aviso de liquidación"
+
 msgid "Failed to load this skill"
 msgstr "No se pudo cargar esta habilidad"
 
@@ -4904,6 +4928,9 @@ msgstr "Sin censura"
 
 msgid "Denied"
 msgstr "Denegado"
+
+msgid "Like your prediction"
+msgstr "Les gusta tu predicción"
 
 msgid "Trading History"
 msgstr "Historial de operaciones"
@@ -5148,6 +5175,9 @@ msgstr "Las respuestas están restringidas para esta publicación."
 
 msgid "Credits from your redeemed codes and grants."
 msgstr "Créditos de tus códigos canjeados y asignaciones."
+
+msgid "Get notified when users you follow make swap transactions."
+msgstr "Recibe una notificación cuando los usuarios que sigues hagan intercambios."
 
 msgid "GTA 6 Featured Prediction Markets"
 msgstr "Mercados de predicción destacados de GTA 6"
@@ -5601,6 +5631,9 @@ msgstr "Cambiar"
 
 msgid "Drafts"
 msgstr "Borradores"
+
+msgid "Liquidated"
+msgstr "Liquidado"
 
 msgid "Sign Message"
 msgstr "Firmar mensaje"
@@ -6131,6 +6164,9 @@ msgstr "Transferir {formatted} {0} a {who}"
 msgid "Email"
 msgstr "Correo electrónico"
 
+msgid "Quote your swap"
+msgstr "Citan tu intercambio"
+
 msgid "Disconnected from your social graph"
 msgstr "Desconectado de tu grafo social"
 
@@ -6219,6 +6255,9 @@ msgstr "Sin titulares"
 msgid "Group {0}"
 msgstr "Grupo {0}"
 
+msgid "Stay updated on position risks, order fills, and liquidations."
+msgstr "Mantente al día sobre riesgos de posición, órdenes ejecutadas y liquidaciones."
+
 msgid "Like / Repost / Comment"
 msgstr "Me gusta / Repostear / Comentar"
 
@@ -6247,6 +6286,9 @@ msgstr "Impuesto de compra: {0}%"
 
 msgid "Post was deleted"
 msgstr "La publicación fue eliminada"
+
+msgid "Get notified when users you follow place predictions on Polymarket."
+msgstr "Recibe una notificación cuando los usuarios que sigues hagan predicciones en Polymarket."
 
 msgid "Follow this device."
 msgstr "Seguir este dispositivo."
@@ -7707,6 +7749,9 @@ msgstr "Actualizando memoria"
 msgid "Failed to load top traders"
 msgstr "No se pudieron cargar los mejores traders"
 
+msgid "Copy trade your swap"
+msgstr "Copian tu intercambio"
+
 msgid "Delete all chats"
 msgstr "Eliminar todos los chats"
 
@@ -8254,6 +8299,9 @@ msgstr "La exportación de datos aún está en desarrollo. Estate atento."
 
 msgid "Oracle Price"
 msgstr "Precio del oráculo"
+
+msgid "Like your tip"
+msgstr "Les gusta tu propina"
 
 msgid "Collect"
 msgstr "Coleccionar"
@@ -9427,6 +9475,9 @@ msgstr "Reacciones"
 
 msgid "Order Filled"
 msgstr "Orden ejecutada"
+
+msgid "Like your swap"
+msgstr "Les gusta tu intercambio"
 
 msgid "Menu"
 msgstr "Menú"

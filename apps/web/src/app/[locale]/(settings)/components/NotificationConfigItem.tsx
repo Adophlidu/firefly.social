@@ -55,6 +55,19 @@ const notificationLabelMap: Record<string, ReactNode> = {
     Tokens: <Trans>Tokens</Trans>,
     'Hide small transactions(<$100)': <Trans>Hide small transactions(&lt;$100)</Trans>,
     Swaps: <Trans>Swaps</Trans>,
+    'Quote your swap': <Trans>Quote your swap</Trans>,
+    'Copy trade your swap': <Trans>Copy trade your swap</Trans>,
+    'Like your swap': <Trans>Like your swap</Trans>,
+    'Quote your tip': <Trans>Quote your tip</Trans>,
+    'Like your tip': <Trans>Like your tip</Trans>,
+    Prediction: <Trans>Prediction</Trans>,
+    'Like your prediction': <Trans>Like your prediction</Trans>,
+    'Web3 activities': <Trans>Web3 activities</Trans>,
+    Perpetuals: <Trans>Perpetuals</Trans>,
+    'Liquidation warning': <Trans>Liquidation warning</Trans>,
+    Liquidated: <Trans>Liquidated</Trans>,
+    'Take Profit or Stop Loss order executes': <Trans>Take Profit or Stop Loss order executes</Trans>,
+    'Open order filled': <Trans>Open order filled</Trans>,
 };
 const notificationDescriptionMap: Record<string, ReactNode> = {
     'firefly.eth tipped you 100 USDC': <Trans>firefly.eth tipped you 100 USDC</Trans>,
@@ -64,6 +77,22 @@ const notificationDescriptionMap: Record<string, ReactNode> = {
     'Block transactions under $100': <Trans>Block transactions under $100</Trans>,
     'firefly.eth liked your transaction': <Trans>firefly.eth liked your transaction</Trans>,
     'firefly.eth swapped 1850 USDC for 0.5 ETH': <Trans>firefly.eth swapped 1850 USDC for 0.5 ETH</Trans>,
+    'Get notified when users you follow make swap transactions.': (
+        <Trans>Get notified when users you follow make swap transactions.</Trans>
+    ),
+    'Get notified when you receive a tip.': <Trans>Get notified when you receive a tip.</Trans>,
+    'Get notified when users you follow place predictions on Polymarket.': (
+        <Trans>Get notified when users you follow place predictions on Polymarket.</Trans>
+    ),
+    'Receive alerts for significant movements in token prices': (
+        <Trans>Receive alerts for significant movements in token prices</Trans>
+    ),
+    'Get notified when someone likes your Article, NFT or DAO activities.': (
+        <Trans>Get notified when someone likes your Article, NFT or DAO activities.</Trans>
+    ),
+    'Stay updated on position risks, order fills, and liquidations.': (
+        <Trans>Stay updated on position risks, order fills, and liquidations.</Trans>
+    ),
 };
 
 export function NotificationConfigItem({

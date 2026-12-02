@@ -533,6 +533,9 @@ msgstr "{teamName} 후반 합계"
 msgid "No redeemed codes yet"
 msgstr "아직 사용한 코드가 없어요"
 
+msgid "Receive alerts for significant movements in token prices"
+msgstr "토큰 가격이 크게 변동할 때 알림 받기"
+
 msgid "Save Skill"
 msgstr "스킬 저장"
 
@@ -2866,6 +2869,9 @@ msgstr "지갑 조회 {count}회 진행 중"
 msgid "Port {port}"
 msgstr "포트 {port}"
 
+msgid "Get notified when someone likes your Article, NFT or DAO activities."
+msgstr "누군가 회원님의 아티클, NFT 또는 DAO 활동에 좋아요를 누르면 알려드립니다."
+
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "모바일 QR 로그인이 중단되었습니다. 다시 시도해 주세요."
 
@@ -2927,6 +2933,9 @@ msgstr "확인"
 
 msgid "Delete Firefly account?"
 msgstr "Firefly 계정을 삭제하시겠습니까?"
+
+msgid "Take Profit or Stop Loss order executes"
+msgstr "익절 또는 손절 주문 체결"
 
 msgid "Search user"
 msgstr "사용자 검색"
@@ -3125,6 +3134,9 @@ msgstr "북마크에 추가하지 못했습니다"
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "포지션을 종료할 때 확정된 손익만 포함합니다. 거래 수수료는 포함되지 않습니다."
+
+msgid "Web3 activities"
+msgstr "Web3 활동"
 
 msgid "Corners Odd/Even"
 msgstr "코너킥 홀짝"
@@ -3588,6 +3600,9 @@ msgstr "공유한 채팅이 여기에 표시됩니다."
 msgid "Zoom out"
 msgstr "축소"
 
+msgid "Open order filled"
+msgstr "미체결 주문 체결"
+
 msgid "Failed to load archived chats"
 msgstr "보관된 채팅을 불러오지 못했습니다"
 
@@ -3929,6 +3944,9 @@ msgstr[0] "{pattern}에 파일 #개"
 msgid "All your chats, pinned ones included, move to Archived chats. You can still open them there."
 msgstr "고정된 채팅을 포함한 모든 채팅이 보관된 채팅으로 이동합니다. 그곳에서 계속 열 수 있습니다."
 
+msgid "Get notified when you receive a tip."
+msgstr "팁을 받으면 알려드립니다."
+
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "새 비밀번호는 이전 비밀번호와 같을 수 없습니다. 다시 시도해 주세요."
 
@@ -4042,6 +4060,9 @@ msgstr "<0><1>@{0}</1></0>에게 답글"
 
 msgid "Total Losses"
 msgstr "총 손실"
+
+msgid "Quote your tip"
+msgstr "회원님의 팁 인용"
 
 msgid "This service can't be configured here."
 msgstr "이 서비스는 여기에서 설정할 수 없습니다."
@@ -4677,6 +4698,9 @@ msgstr "X 게시물을 열지 못했습니다. 다시 시도해 주세요."
 msgid "Media post"
 msgstr "미디어 게시물"
 
+msgid "Liquidation warning"
+msgstr "청산 경고"
+
 msgid "Failed to load this skill"
 msgstr "이 스킬을 불러오지 못했습니다"
 
@@ -4878,6 +4902,9 @@ msgstr "무검열"
 
 msgid "Denied"
 msgstr "거부됨"
+
+msgid "Like your prediction"
+msgstr "회원님의 예측에 좋아요"
 
 msgid "Trading History"
 msgstr "거래 내역"
@@ -5119,6 +5146,9 @@ msgstr "이 게시물의 답글이 제한되어 있습니다."
 
 msgid "Credits from your redeemed codes and grants."
 msgstr "사용한 코드와 지급으로 받은 크레딧입니다."
+
+msgid "Get notified when users you follow make swap transactions."
+msgstr "팔로우하는 사용자가 스왑 거래를 하면 알려드립니다."
 
 msgid "GTA 6 Featured Prediction Markets"
 msgstr "GTA 6 주요 예측 마켓"
@@ -5568,6 +5598,9 @@ msgstr "전환"
 
 msgid "Drafts"
 msgstr "임시 저장"
+
+msgid "Liquidated"
+msgstr "청산됨"
 
 msgid "Sign Message"
 msgstr "메시지 서명"
@@ -6097,6 +6130,9 @@ msgstr "{formatted} {0}을(를) {who}에게 전송"
 msgid "Email"
 msgstr "이메일"
 
+msgid "Quote your swap"
+msgstr "회원님의 스왑 인용"
+
 msgid "Disconnected from your social graph"
 msgstr "소셜 그래프에서 연결 해제되었습니다"
 
@@ -6184,6 +6220,9 @@ msgstr "보유자 없음"
 msgid "Group {0}"
 msgstr "{0} 그룹"
 
+msgid "Stay updated on position risks, order fills, and liquidations."
+msgstr "포지션 위험, 주문 체결 및 청산 소식을 받아보세요."
+
 msgid "Like / Repost / Comment"
 msgstr "좋아요 / 리포스트 / 댓글"
 
@@ -6211,6 +6250,9 @@ msgstr "매수세: {0}%"
 
 msgid "Post was deleted"
 msgstr "게시물이 삭제되었습니다"
+
+msgid "Get notified when users you follow place predictions on Polymarket."
+msgstr "팔로우하는 사용자가 Polymarket에서 예측하면 알려드립니다."
 
 msgid "Follow this device."
 msgstr "이 기기를 따릅니다."
@@ -7665,6 +7707,9 @@ msgstr "메모리 업데이트 중"
 msgid "Failed to load top traders"
 msgstr "상위 트레이더를 불러오지 못했습니다"
 
+msgid "Copy trade your swap"
+msgstr "회원님의 스왑 카피 트레이드"
+
 msgid "Delete all chats"
 msgstr "모든 채팅 삭제"
 
@@ -8212,6 +8257,9 @@ msgstr "데이터 내보내기는 아직 준비 중입니다. 조금만 기다�
 
 msgid "Oracle Price"
 msgstr "오라클 가격"
+
+msgid "Like your tip"
+msgstr "회원님의 팁에 좋아요"
 
 msgid "Collect"
 msgstr "수집"
@@ -9380,6 +9428,9 @@ msgstr "리액션"
 
 msgid "Order Filled"
 msgstr "주문 체결 완료"
+
+msgid "Like your swap"
+msgstr "회원님의 스왑에 좋아요"
 
 msgid "Menu"
 msgstr "메뉴"

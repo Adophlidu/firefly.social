@@ -533,6 +533,9 @@ msgstr "{teamName} 下半场总分"
 msgid "No redeemed codes yet"
 msgstr "暂无已兑换的兑换码"
 
+msgid "Receive alerts for significant movements in token prices"
+msgstr "代币价格大幅波动时接收提醒"
+
 msgid "Save Skill"
 msgstr "保存技能"
 
@@ -2866,6 +2869,9 @@ msgstr "正在查询 {count} 个钱包"
 msgid "Port {port}"
 msgstr "端口 {port}"
 
+msgid "Get notified when someone likes your Article, NFT or DAO activities."
+msgstr "有人点赞你的文章、NFT 或 DAO 动态时通知你。"
+
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "移动端二维码登录已中断。请重试。"
 
@@ -2927,6 +2933,9 @@ msgstr "确认"
 
 msgid "Delete Firefly account?"
 msgstr "删除 Firefly 账户？"
+
+msgid "Take Profit or Stop Loss order executes"
+msgstr "止盈或止损订单执行"
 
 msgid "Search user"
 msgstr "搜索用户"
@@ -3125,6 +3134,9 @@ msgstr "添加到收藏夹失败"
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "仅计算平仓产生的盈亏，不包含交易手续费。"
+
+msgid "Web3 activities"
+msgstr "Web3 动态"
 
 msgid "Corners Odd/Even"
 msgstr "角球单双"
@@ -3588,6 +3600,9 @@ msgstr "你分享的对话会显示在这里。"
 msgid "Zoom out"
 msgstr "缩小"
 
+msgid "Open order filled"
+msgstr "挂单已成交"
+
 msgid "Failed to load archived chats"
 msgstr "加载已归档对话失败"
 
@@ -3929,6 +3944,9 @@ msgstr[0] "# 个文件匹配 {pattern}"
 msgid "All your chats, pinned ones included, move to Archived chats. You can still open them there."
 msgstr "所有聊天（包括置顶的）都将移至已归档的聊天，你仍可以在那里打开它们。"
 
+msgid "Get notified when you receive a tip."
+msgstr "收到打赏时通知你。"
+
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "新密码不能与旧密码相同。请重试。"
 
@@ -4042,6 +4060,9 @@ msgstr "回复<0><1>@{0}</1></0>"
 
 msgid "Total Losses"
 msgstr "总损失"
+
+msgid "Quote your tip"
+msgstr "引用你的打赏"
 
 msgid "This service can't be configured here."
 msgstr "该服务无法在此处配置。"
@@ -4677,6 +4698,9 @@ msgstr "无法打开该 X 帖子，请重试。"
 msgid "Media post"
 msgstr "媒体帖子"
 
+msgid "Liquidation warning"
+msgstr "强平预警"
+
 msgid "Failed to load this skill"
 msgstr "加载这个技能失败"
 
@@ -4878,6 +4902,9 @@ msgstr "无审查"
 
 msgid "Denied"
 msgstr "已拒绝"
+
+msgid "Like your prediction"
+msgstr "点赞你的预测"
 
 msgid "Trading History"
 msgstr "交易记录"
@@ -5119,6 +5146,9 @@ msgstr "此帖子的回复已受限。"
 
 msgid "Credits from your redeemed codes and grants."
 msgstr "来自已兑换的兑换码和平台发放的额度。"
+
+msgid "Get notified when users you follow make swap transactions."
+msgstr "你关注的用户进行兑换交易时通知你。"
 
 msgid "GTA 6 Featured Prediction Markets"
 msgstr "GTA 6 焦点预测市场"
@@ -5568,6 +5598,9 @@ msgstr "切换"
 
 msgid "Drafts"
 msgstr "草稿"
+
+msgid "Liquidated"
+msgstr "已强平"
 
 msgid "Sign Message"
 msgstr "签名消息"
@@ -6097,6 +6130,9 @@ msgstr "将 {formatted} {0} 转给 {who}"
 msgid "Email"
 msgstr "Email"
 
+msgid "Quote your swap"
+msgstr "引用你的兑换"
+
 msgid "Disconnected from your social graph"
 msgstr "已从你的社交图谱中断开绑定"
 
@@ -6184,6 +6220,9 @@ msgstr "暂无持有者"
 msgid "Group {0}"
 msgstr "{0} 组"
 
+msgid "Stay updated on position risks, order fills, and liquidations."
+msgstr "及时了解仓位风险、订单成交和强平情况。"
+
 msgid "Like / Repost / Comment"
 msgstr "点赞/转发/评论"
 
@@ -6211,6 +6250,9 @@ msgstr "购买税率: {0}%"
 
 msgid "Post was deleted"
 msgstr "帖子已被删除"
+
+msgid "Get notified when users you follow place predictions on Polymarket."
+msgstr "你关注的用户在 Polymarket 上进行预测时通知你。"
 
 msgid "Follow this device."
 msgstr "跟随此设备。"
@@ -7665,6 +7707,9 @@ msgstr "正在更新记忆"
 msgid "Failed to load top traders"
 msgstr "加载顶尖交易者失败"
 
+msgid "Copy trade your swap"
+msgstr "跟单你的兑换"
+
 msgid "Delete all chats"
 msgstr "删除全部聊天"
 
@@ -8212,6 +8257,9 @@ msgstr "导出数据功能还在开发中，敬请期待。"
 
 msgid "Oracle Price"
 msgstr "预言机价格"
+
+msgid "Like your tip"
+msgstr "点赞你的打赏"
 
 msgid "Collect"
 msgstr "收集"
@@ -9380,6 +9428,9 @@ msgstr "互动"
 
 msgid "Order Filled"
 msgstr "订单已成交"
+
+msgid "Like your swap"
+msgstr "点赞你的兑换"
 
 msgid "Menu"
 msgstr "菜单"
