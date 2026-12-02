@@ -13,6 +13,7 @@ import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { cn } from '@dimensiondev/utils/cn';
+import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { type CSSProperties, memo, type MouseEvent, type ReactNode } from 'react';
@@ -32,7 +33,6 @@ import { getPenaltyScore } from '#/helpers/prediction/penaltyShootout.js';
 import { isPenaltyPeriod } from '#/helpers/prediction/sportScoreUtils.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSportsTeamName.js';
-import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 
 interface Props {
     model: PredictionSportsCellViewModel;
@@ -388,7 +388,7 @@ const OutcomePriceButton = memo<{
 }>(function OutcomePriceButton({ team, className }) {
     const abbreviation = team.abbreviation?.toUpperCase();
     const resolveTeamName = useLocalizedSportsTeamName();
-    const hasValidColor = isValidHexColor(team.color);
+    const validColor = isValidHexColor(team.color) ? team.color : undefined;
 
     return (
         <TextOverflowTooltip
@@ -401,14 +401,14 @@ const OutcomePriceButton = memo<{
                         outcomeIndex={team.outcomeIndex}
                         className={cn(
                             'flex items-center justify-center gap-1 rounded-lg px-2 text-sm',
-                            hasValidColor
+                            validColor
                                 ? ''
                                 : 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main',
                             className,
                         )}
                         style={
-                            hasValidColor
-                                ? { backgroundColor: team.color, color: getReadableTextColor(team.color) }
+                            validColor
+                                ? { backgroundColor: validColor, color: getReadableTextColor(validColor) }
                                 : undefined
                         }
                     >

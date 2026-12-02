@@ -36,7 +36,7 @@ interface SportTeamDataDisplayProps {
     event: BetsEventDataForUI;
 }
 
-function isValidHexColor(color: string | undefined): boolean {
+function isValidHexColor(color: string | undefined): color is string {
     if (!color) return false;
     const hex = color.trim();
     return /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(hex);

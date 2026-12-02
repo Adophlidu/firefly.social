@@ -3,6 +3,7 @@
 import { BetsPriceTimeRange } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -20,7 +21,6 @@ import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSport
 import { formatPolymarketTimeRange } from '#/providers/prediction/getBetsMarketPriceHistory.js';
 import { getPriceHistory } from '#/providers/prediction/polymarket/getPriceHistory.js';
 import type { BetsMarketDataForUI, BetsMarketOutcome, SportTeam } from '#/types/prediction.js';
-import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 
 export interface SportChartConfig {
     moneylineMarkets?: BetsMarketDataForUI[];
@@ -152,7 +152,7 @@ const topMargin = 0;
 const bottomMargin = 0;
 const minDistance = labelHeight + labelMinGap;
 
-function isValidHexColor(color: string | undefined): boolean {
+function isValidHexColor(color: string | undefined): color is string {
     if (!color) return false;
     const hex = color.trim();
     return /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(hex);
@@ -421,8 +421,8 @@ export const SportPriceLineChart = memo(function SportPriceLineChart({
     const [width, setWidth] = useState(0);
     const [tooltip, setTooltip] = useState<TooltipState | null>(null);
 
-    const homeColor = isValidHexColor(homeTeam.color) ? homeTeam.color : '#BB761B';
-    const awayColor = isValidHexColor(awayTeam.color) ? awayTeam.color : '#87BFFF';
+    const homeColor: string = isValidHexColor(homeTeam.color) ? homeTeam.color : '#BB761B';
+    const awayColor: string = isValidHexColor(awayTeam.color) ? awayTeam.color : '#87BFFF';
     const drawColor = '#8B5CF6';
 
     // Use the underlying home leg for the time window when passed a merged
