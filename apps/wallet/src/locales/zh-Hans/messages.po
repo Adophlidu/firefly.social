@@ -254,6 +254,9 @@ msgstr "FDV"
 msgid "Crypto Quotes"
 msgstr "加密行情"
 
+msgid "Mute video"
+msgstr ""
+
 msgid "Ended"
 msgstr "已结束"
 
@@ -625,6 +628,9 @@ msgstr "您的所有仓位将按市价平仓。独立的当前委托不受影响
 
 msgid "{platform} post"
 msgstr "{platform} 帖子"
+
+msgid "Play video"
+msgstr ""
 
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "最低保证金金额为 0.01 USDC。"
@@ -1074,6 +1080,9 @@ msgstr "最近"
 
 msgid "Making 1 wallet lookup"
 msgstr "正在查询 1 个钱包"
+
+msgid "Pause video"
+msgstr ""
 
 msgid "Cross"
 msgstr "全仓"
@@ -1741,6 +1750,9 @@ msgstr "无法从该市场移除保证金。"
 
 msgid "Replaces the current stop loss at {price}"
 msgstr "将替换当前止损价 {price}"
+
+msgid "Exit full screen"
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
@@ -2443,6 +2455,9 @@ msgstr "指令"
 msgid "🎉 Auto Redeem enabled. All pending positions settled."
 msgstr "🎉 自动兑付已开启。所有待结算仓位已结算。"
 
+msgid "Video volume"
+msgstr ""
+
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "请输入有效的邮箱地址。如果您想重置 PIN 码，验证码将发送到此邮箱。"
 
@@ -2560,6 +2575,9 @@ msgstr "交易在执行过程中失败。"
 
 msgid "BTC Futures Open Interest"
 msgstr "BTC 期货持仓量"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Continue with Google"
 msgstr "使用 Google 继续"
@@ -2872,6 +2890,9 @@ msgstr "使用邮箱继续"
 
 msgid "Failed to download image. Please try again later."
 msgstr "下载图片失败。请稍后重试。"
+
+msgid "Video progress"
+msgstr ""
 
 msgid "Skill Files"
 msgstr "技能文件"
@@ -3431,6 +3452,9 @@ msgstr "信息"
 msgid "Running command"
 msgstr "正在运行命令"
 
+msgid "Play GIF"
+msgstr ""
+
 msgid "Text"
 msgstr "文本"
 
@@ -3617,6 +3641,9 @@ msgstr "Hyperliquid 上的永续合约"
 msgid "You lost"
 msgstr "亏损"
 
+msgid "Pause GIF"
+msgstr ""
+
 msgid "There are no positions to close."
 msgstr "当前没有可平仓的仓位。"
 
@@ -3666,6 +3693,9 @@ msgstr "当前设置"
 
 msgid "Show results"
 msgstr "查看结果"
+
+msgid "Unmute video"
+msgstr ""
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

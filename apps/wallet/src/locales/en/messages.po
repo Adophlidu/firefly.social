@@ -256,6 +256,9 @@ msgstr "FDV"
 msgid "Crypto Quotes"
 msgstr "Crypto Quotes"
 
+msgid "Mute video"
+msgstr "Mute video"
+
 msgid "Ended"
 msgstr "Ended"
 
@@ -629,6 +632,9 @@ msgstr "Your positions will all be closed at market price. Independent open orde
 
 msgid "{platform} post"
 msgstr "{platform} post"
+
+msgid "Play video"
+msgstr "Play video"
 
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "The minimum margin amount is 0.01 USDC."
@@ -1078,6 +1084,9 @@ msgstr "Recent"
 
 msgid "Making 1 wallet lookup"
 msgstr "Making 1 wallet lookup"
+
+msgid "Pause video"
+msgstr "Pause video"
 
 msgid "Cross"
 msgstr "Cross"
@@ -1751,6 +1760,9 @@ msgstr "Margin cannot be removed from this market."
 
 msgid "Replaces the current stop loss at {price}"
 msgstr "Replaces the current stop loss at {price}"
+
+msgid "Exit full screen"
+msgstr "Exit full screen"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
@@ -2456,6 +2468,9 @@ msgstr "Instructions"
 msgid "🎉 Auto Redeem enabled. All pending positions settled."
 msgstr "🎉 Auto Redeem enabled. All pending positions settled."
 
+msgid "Video volume"
+msgstr "Video volume"
+
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 
@@ -2574,6 +2589,9 @@ msgstr "Transaction failed during execution."
 
 msgid "BTC Futures Open Interest"
 msgstr "BTC Futures Open Interest"
+
+msgid "Full screen"
+msgstr "Full screen"
 
 msgid "Continue with Google"
 msgstr "Continue with Google"
@@ -2887,6 +2905,9 @@ msgstr "Continue with Email"
 
 msgid "Failed to download image. Please try again later."
 msgstr "Failed to download image. Please try again later."
+
+msgid "Video progress"
+msgstr "Video progress"
 
 msgid "Skill Files"
 msgstr "Skill Files"
@@ -3447,6 +3468,9 @@ msgstr "Message"
 msgid "Running command"
 msgstr "Running command"
 
+msgid "Play GIF"
+msgstr "Play GIF"
+
 msgid "Text"
 msgstr "Text"
 
@@ -3633,6 +3657,9 @@ msgstr "Perpetuals on Hyperliquid"
 msgid "You lost"
 msgstr "You lost"
 
+msgid "Pause GIF"
+msgstr "Pause GIF"
+
 msgid "There are no positions to close."
 msgstr "There are no positions to close."
 
@@ -3683,6 +3710,9 @@ msgstr "Current settings"
 
 msgid "Show results"
 msgstr "Show results"
+
+msgid "Unmute video"
+msgstr "Unmute video"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

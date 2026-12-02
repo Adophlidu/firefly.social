@@ -254,6 +254,9 @@ msgstr "FDV"
 msgid "Crypto Quotes"
 msgstr "暗号資産相場"
 
+msgid "Mute video"
+msgstr ""
+
 msgid "Ended"
 msgstr "終了"
 
@@ -625,6 +628,9 @@ msgstr "すべてのポジションが成行価格で決済されます。独立
 
 msgid "{platform} post"
 msgstr "{platform} の投稿"
+
+msgid "Play video"
+msgstr ""
 
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "最低証拠金額は 0.01 USDC です。"
@@ -1074,6 +1080,9 @@ msgstr "最近"
 
 msgid "Making 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行中"
+
+msgid "Pause video"
+msgstr ""
 
 msgid "Cross"
 msgstr "クロス"
@@ -1741,6 +1750,9 @@ msgstr "この市場から証拠金を引き出せません。"
 
 msgid "Replaces the current stop loss at {price}"
 msgstr "現在の損切り価格 {price} を置き換えます"
+
+msgid "Exit full screen"
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
@@ -2443,6 +2455,9 @@ msgstr "インストラクション"
 msgid "🎉 Auto Redeem enabled. All pending positions settled."
 msgstr "🎉 自動清算が有効になりました。保留中のポジションはすべて清算されました。"
 
+msgid "Video volume"
+msgstr ""
+
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "有効なメールアドレスを入力してください。PIN コードをリセットする場合は、確認コードがこのメールに送信されます。"
 
@@ -2560,6 +2575,9 @@ msgstr "実行中にトランザクションが失敗しました。"
 
 msgid "BTC Futures Open Interest"
 msgstr "BTC 先物の建玉"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Continue with Google"
 msgstr "Googleで続ける"
@@ -2872,6 +2890,9 @@ msgstr "メールで続ける"
 
 msgid "Failed to download image. Please try again later."
 msgstr "画像をダウンロードできませんでした。後でもう一度お試しください。"
+
+msgid "Video progress"
+msgstr ""
 
 msgid "Skill Files"
 msgstr "スキルのファイル"
@@ -3431,6 +3452,9 @@ msgstr "メッセージ"
 msgid "Running command"
 msgstr "コマンドを実行中"
 
+msgid "Play GIF"
+msgstr ""
+
 msgid "Text"
 msgstr "テキスト"
 
@@ -3617,6 +3641,9 @@ msgstr "Hyperliquidの無期限契約"
 msgid "You lost"
 msgstr "損失"
 
+msgid "Pause GIF"
+msgstr ""
+
 msgid "There are no positions to close."
 msgstr "決済するポジションはありません。"
 
@@ -3666,6 +3693,9 @@ msgstr "現在の設定"
 
 msgid "Show results"
 msgstr "結果を表示"
+
+msgid "Unmute video"
+msgstr ""
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

@@ -254,6 +254,9 @@ msgstr "FDV"
 msgid "Crypto Quotes"
 msgstr "加密行情"
 
+msgid "Mute video"
+msgstr ""
+
 msgid "Ended"
 msgstr "已結束"
 
@@ -625,6 +628,9 @@ msgstr "您的所有倉位將按市價平倉。獨立的未成交訂單不受影
 
 msgid "{platform} post"
 msgstr "{platform} 貼文"
+
+msgid "Play video"
+msgstr ""
 
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "最低保證金金額為 0.01 USDC。"
@@ -1074,6 +1080,9 @@ msgstr "最近"
 
 msgid "Making 1 wallet lookup"
 msgstr "正在查詢 1 個錢包"
+
+msgid "Pause video"
+msgstr ""
 
 msgid "Cross"
 msgstr "全倉"
@@ -1741,6 +1750,9 @@ msgstr "無法從該市場移除保證金。"
 
 msgid "Replaces the current stop loss at {price}"
 msgstr "將取代目前止損價 {price}"
+
+msgid "Exit full screen"
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
@@ -2443,6 +2455,9 @@ msgstr "指令"
 msgid "🎉 Auto Redeem enabled. All pending positions settled."
 msgstr "🎉 自動兌付已開啟。所有待結算倉位已結算。"
 
+msgid "Video volume"
+msgstr ""
+
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "請輸入有效的信箱地址。如果您想重設 PIN 碼，驗證碼將發送到此信箱。"
 
@@ -2560,6 +2575,9 @@ msgstr "交易在執行過程中失敗。"
 
 msgid "BTC Futures Open Interest"
 msgstr "BTC 期貨持倉量"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Continue with Google"
 msgstr "使用 Google 繼續"
@@ -2872,6 +2890,9 @@ msgstr "使用電子郵件繼續"
 
 msgid "Failed to download image. Please try again later."
 msgstr "下載圖片失敗。請稍後重試。"
+
+msgid "Video progress"
+msgstr ""
 
 msgid "Skill Files"
 msgstr "技能檔案"
@@ -3431,6 +3452,9 @@ msgstr "訊息"
 msgid "Running command"
 msgstr "正在執行命令"
 
+msgid "Play GIF"
+msgstr ""
+
 msgid "Text"
 msgstr "純文字"
 
@@ -3617,6 +3641,9 @@ msgstr "Hyperliquid 上的永續合約"
 msgid "You lost"
 msgstr "虧損"
 
+msgid "Pause GIF"
+msgstr ""
+
 msgid "There are no positions to close."
 msgstr "目前沒有可平倉的倉位。"
 
@@ -3666,6 +3693,9 @@ msgstr "當前設置"
 
 msgid "Show results"
 msgstr "查看結果"
+
+msgid "Unmute video"
+msgstr ""
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

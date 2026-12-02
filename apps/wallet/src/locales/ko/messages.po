@@ -254,6 +254,9 @@ msgstr "FDV"
 msgid "Crypto Quotes"
 msgstr "암호화폐 시세"
 
+msgid "Mute video"
+msgstr ""
+
 msgid "Ended"
 msgstr "종료됨"
 
@@ -625,6 +628,9 @@ msgstr "모든 포지션이 시장가로 청산됩니다. 독립적인 미체결
 
 msgid "{platform} post"
 msgstr "{platform} 게시물"
+
+msgid "Play video"
+msgstr ""
 
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "최소 증거금 금액은 0.01 USDC입니다."
@@ -1074,6 +1080,9 @@ msgstr "최근"
 
 msgid "Making 1 wallet lookup"
 msgstr "지갑 조회 1회 진행 중"
+
+msgid "Pause video"
+msgstr ""
 
 msgid "Cross"
 msgstr "교차"
@@ -1741,6 +1750,9 @@ msgstr "이 시장에서는 증거금을 제거할 수 없습니다."
 
 msgid "Replaces the current stop loss at {price}"
 msgstr "현재 손절가 {price}을(를) 대체합니다"
+
+msgid "Exit full screen"
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
@@ -2443,6 +2455,9 @@ msgstr "명령어"
 msgid "🎉 Auto Redeem enabled. All pending positions settled."
 msgstr "🎉 자동 상환이 활성화되었습니다. 보류 중인 포지션이 모두 정산되었습니다."
 
+msgid "Video volume"
+msgstr ""
+
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "유효한 이메일 주소를 입력해 주세요. PIN 코드를 재설정하려면 인증 코드가 이 이메일로 전송됩니다."
 
@@ -2560,6 +2575,9 @@ msgstr "트랜잭션 실행 중 실패했습니다."
 
 msgid "BTC Futures Open Interest"
 msgstr "BTC 선물 미결제약정"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Continue with Google"
 msgstr "Google로 계속하기"
@@ -2872,6 +2890,9 @@ msgstr "이메일로 계속하기"
 
 msgid "Failed to download image. Please try again later."
 msgstr "이미지를 다운로드하지 못했습니다. 나중에 다시 시도해 주세요."
+
+msgid "Video progress"
+msgstr ""
 
 msgid "Skill Files"
 msgstr "스킬 파일"
@@ -3431,6 +3452,9 @@ msgstr "메시지"
 msgid "Running command"
 msgstr "명령 실행 중"
 
+msgid "Play GIF"
+msgstr ""
+
 msgid "Text"
 msgstr "텍스트"
 
@@ -3617,6 +3641,9 @@ msgstr "Hyperliquid의 무기한 계약"
 msgid "You lost"
 msgstr "손실"
 
+msgid "Pause GIF"
+msgstr ""
+
 msgid "There are no positions to close."
 msgstr "청산할 포지션이 없습니다."
 
@@ -3666,6 +3693,9 @@ msgstr "현재 설정"
 
 msgid "Show results"
 msgstr "결과 보기"
+
+msgid "Unmute video"
+msgstr ""
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
