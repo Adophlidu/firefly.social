@@ -10,6 +10,12 @@
  *
  * Block order is load-bearing: the explicit .light / .dark classes come after
  * the prefers-color-scheme fallback so a user's saved theme choice always wins.
+ *
+ * Contrast (WCAG 2 AA, #12513): the light text tokens (second, secondary, third,
+ * success, danger, warn, link) hold at least 4.5:1 on white, bg
+ * #f9f9f9 and lightBg #f5f5f9, which also covers white text on danger, success
+ * and warn fills. firefly-brand (#9250ff) is a fixed brand color and is not
+ * adjusted for contrast. Check a new value against those surfaces before changing one.
  */
 
 :root {
@@ -18,14 +24,14 @@
     --background-end-rgb: 255, 255, 255; /* #ffffff */
     --color-main: 7 16 27; /* #07101b */
     --color-main-light: 7 16 27; /* #07101b */
-    --color-link: 142 150 255; /* #8e96ff */
+    --color-link: 97 100 200; /* #6164c8 */
     --color-bottom: 255 255 255; /* #ffffff */
     --color-dark-bottom: #181818;
     --color-third-bottom: #fff;
     --color-secondary-success: 24 195 123; /* #18C37B */
-    --color-second: #767676;
-    --color-danger: 255 53 69; /* #ff3545 */
-    --color-warn: 255 177 0; /* #ffb100 */
+    --color-second: #666666;
+    --color-danger: 223 2 46; /* #df022e */
+    --color-warn: 149 102 0; /* #956600 */
     /* Prediction up/down pair (Figma 85151:45725), deliberately apart from success / fail. */
     --color-prediction-success: 72 173 60; /* #48ad3c */
     --color-prediction-fail: 255 86 77; /* #ff564d */
@@ -33,7 +39,7 @@
     --color-farcaster-primary: 133 93 205; /* #855dcd */
     --color-twitter-primary: 29 161 243; /* #1da1f3 */
     --color-bsky-primary: 10 122 255; /* #0a7aff */
-    --color-secondary: rgba(118, 127, 141, 1); /* #767f8d */
+    --color-secondary: rgba(103, 111, 125, 1); /* #676f7d */
     --color-collected: 24 195 123; /* #18c37b */
     --color-bottom80: rgba(255, 255, 255, 0.8); /* #ffffffcc */
     --color-bg: rgba(249, 249, 249, 1); /* #f9f9f9 */
@@ -53,7 +59,7 @@
     --color-main3: rgba(243, 243, 243, 1); /* #f3f3f3 */
     --color-main4: rgba(24, 24, 24, 1); /* #181818 */
     --color-tooltip-bg: rgba(24, 24, 24, 0.9); /* #181818e6 */
-    --color-third: rgba(177, 177, 177, 1); /* #b1b1b1 */
+    --color-third: rgba(110, 110, 110, 1); /* #6e6e6e */
     /* Illustration ink is opaque and faded once by --illustration-opacity, so overlapping strokes don't stack alpha. */
     --color-illustration: #b1b1b1;
     --illustration-opacity: 1;
@@ -78,9 +84,9 @@
     --plyr-range-fill-background: rgba(118, 118, 118, 1); /* #767676 */
     --plyr-audio-progress-buffered-background: rgba(207, 207, 207, 1); /* #cfcfcf */
     --plyr-control-icon-size: 16px;
-    --color-success: 61 194 51; /* #3dc233 */
-    /* Solid success fill under white text (perps Buy); 3.2:1 where `success` is 2.3:1. */
-    --color-success-solid: 63 163 54; /* #3fa336 */
+    --color-success: 14 129 4; /* #0e8104 */
+    /* Solid success fill under white text (perps Buy). Same as light `success`, which now clears 4.5:1; dark mode inherits it because dark `success` is a lighter text green. */
+    --color-success-solid: 14 129 4; /* #0e8104 */
     --color-fail: 255 53 69; /* #ff3545 */
     --color-light-warn: 255 122 85; /* #ff7a55 */
     --color-light-highlight: 172 157 246; /* #ac9df6 */
@@ -136,6 +142,8 @@
         --color-secondary-success: 24 195 123; /* #18c37b */
         --color-danger: 255 53 69; /* #ff3545 */
         --color-warn: 255 177 0; /* #ffb100 */
+        /* Light `success` is darkened for 4.5:1 on white; dark text keeps the brighter green. */
+        --color-success: 61 194 51; /* #3dc233 */
         --color-lens-primary: 154 227 42; /* #9ae32a */
         --color-twitter-primary: 29 161 243; /* #1da1f3 */
         --color-farcaster-primary: 146 80 255; /* #9250ff */
@@ -146,7 +154,7 @@
         --color-main3: rgba(255, 255, 255, 0.11); /* #ffffff1c */
         --color-main4: rgba(245, 245, 245, 1); /* #f5f5f5 */
         --color-tooltip-bg: rgba(255, 255, 255, 0.9); /* #ffffffe6 */
-        --color-third: rgba(255, 255, 255, 0.44); /* #ffffff70 */
+        --color-third: rgba(255, 255, 255, 0.5); /* #ffffff80 */
         /* Illustration ink is opaque and faded once by --illustration-opacity, so overlapping strokes don't stack alpha. */
         --color-illustration: #fff;
         --illustration-opacity: 0.44;
@@ -210,14 +218,14 @@
     --background-end-rgb: 255, 255, 255; /* #ffffff */
     --color-main: 7 16 27; /* #07101b */
     --color-main-light: 7 16 27; /* #07101b */
-    --color-link: 142 150 255; /* #8e96ff */
+    --color-link: 97 100 200; /* #6164c8 */
     --color-bottom: 255 255 255; /* #ffffff */
     --color-dark-bottom: #181818;
     --color-third-bottom: #fff;
     --color-secondary-success: 24 195 123; /* #18c37b */
-    --color-second: #767676;
-    --color-danger: 255 53 69; /* #ff3545 */
-    --color-warn: 255 177 0; /* #ffb100 */
+    --color-second: #666666;
+    --color-danger: 223 2 46; /* #df022e */
+    --color-warn: 149 102 0; /* #956600 */
     /* Prediction up/down pair (Figma 85151:45725), deliberately apart from success / fail. */
     --color-prediction-success: 72 173 60; /* #48ad3c */
     --color-prediction-fail: 255 86 77; /* #ff564d */
@@ -225,7 +233,7 @@
     --color-farcaster-primary: 133 93 205; /* #855dcd */
     --color-twitter-primary: 29 161 243; /* #1da1f3 */
     --color-bsky-primary: 10 122 255; /* #0a7aff */
-    --color-secondary: rgba(118, 127, 141, 1); /* #767f8d */
+    --color-secondary: rgba(103, 111, 125, 1); /* #676f7d */
     --color-collected: 24 195 123; /* #18c37b */
     --color-bottom80: rgba(255, 255, 255, 0.8); /* #ffffffcc */
     --color-bg: rgba(249, 249, 249, 1); /* #f9f9f9 */
@@ -245,7 +253,7 @@
     --color-main3: rgba(243, 243, 243, 1); /* #f3f3f3 */
     --color-main4: rgba(24, 24, 24, 1); /* #181818 */
     --color-tooltip-bg: rgba(24, 24, 24, 0.9); /* #181818e6 */
-    --color-third: rgba(177, 177, 177, 1); /* #b1b1b1 */
+    --color-third: rgba(110, 110, 110, 1); /* #6e6e6e */
     /* Illustration ink is opaque and faded once by --illustration-opacity, so overlapping strokes don't stack alpha. */
     --color-illustration: #b1b1b1;
     --illustration-opacity: 1;
@@ -270,9 +278,9 @@
     --plyr-range-fill-background: rgba(118, 118, 118, 1); /* #767676 */
     --plyr-audio-progress-buffered-background: rgba(207, 207, 207, 1); /* #cfcfcf */
     --plyr-control-icon-size: 16px;
-    --color-success: 61 194 51; /* #3dc233 */
-    /* Solid success fill under white text (perps Buy); 3.2:1 where `success` is 2.3:1. */
-    --color-success-solid: 63 163 54; /* #3fa336 */
+    --color-success: 14 129 4; /* #0e8104 */
+    /* Solid success fill under white text (perps Buy). Same as light `success`, which now clears 4.5:1; dark mode inherits it because dark `success` is a lighter text green. */
+    --color-success-solid: 14 129 4; /* #0e8104 */
     --color-fail: 255 53 69; /* #ff3545 */
     --color-light-warn: 255 122 85; /* #ff7a55 */
     --color-light-highlight: 172 157 246; /* #ac9df6 */
@@ -316,6 +324,8 @@
     --color-secondary-success: 24 195 123; /* #18c37b */
     --color-danger: 255 53 69; /* #ff3545 */
     --color-warn: 255 177 0; /* #ffb100 */
+    /* Light `success` is darkened for 4.5:1 on white; dark text keeps the brighter green. */
+    --color-success: 61 194 51; /* #3dc233 */
     --color-lens-primary: 154 227 42; /* #9ae32a */
     --color-twitter-primary: 29 161 243; /* #1da1f3 */
     --color-farcaster-primary: 146 80 255; /* #9250ff */
@@ -326,7 +336,7 @@
     --color-main3: rgba(255, 255, 255, 0.11); /* #ffffff1c */
     --color-main4: rgba(245, 245, 245, 1); /* #f5f5f5 */
     --color-tooltip-bg: rgba(255, 255, 255, 0.9); /* #ffffffe6 */
-    --color-third: rgba(255, 255, 255, 0.44); /* #ffffff70 */
+    --color-third: rgba(255, 255, 255, 0.5); /* #ffffff80 */
     /* Illustration ink is opaque and faded once by --illustration-opacity, so overlapping strokes don't stack alpha. */
     --color-illustration: #fff;
     --illustration-opacity: 0.44;

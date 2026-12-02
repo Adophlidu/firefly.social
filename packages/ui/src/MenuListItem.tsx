@@ -25,7 +25,7 @@ export function MenuListItem({ ref, icon, title, description, trailing, classNam
             ref={ref}
             {...rest}
             className={cn(
-                'hover:bg-bg data-[focus]:bg-bg flex min-h-8 cursor-pointer items-center gap-2 px-3 py-1',
+                'hover:bg-bg data-[focus]:bg-bg group-focus-visible/menu:data-[focus]:ring-2 group-focus-visible/menu:data-[focus]:ring-inset group-focus-visible/menu:data-[focus]:ring-highlight flex min-h-8 cursor-pointer items-center gap-2 px-3 py-1',
                 className,
             )}
         >

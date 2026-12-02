@@ -15,12 +15,17 @@ function stopEvent(event: MouseEvent | TouchEvent) {
     event.preventDefault();
 }
 
+/**
+ * `group/menu` lets items draw a keyboard focus ring: headless keeps DOM focus on this panel
+ * (aria-activedescendant), so the panel matches :focus-visible only when it was opened or
+ * driven from the keyboard, and the active item is the one with `data-focus`.
+ */
 export function MenuGroup({ className, children, ref, dense, onClick = stopEvent, ...rest }: MenuGroupProps) {
     return (
         <MenuItems
             ref={ref}
             className={cn(
-                'z-menu border-line bg-primaryBottom text-main flex w-max flex-col gap-2 overflow-hidden whitespace-nowrap rounded-2xl border py-3 text-base outline-none',
+                'group/menu z-menu border-line bg-primaryBottom text-main flex w-max flex-col gap-2 overflow-hidden whitespace-nowrap rounded-2xl border py-3 text-base outline-none',
                 { 'gap-0 py-1.5': !!dense },
                 typeof className === 'string' ? className : '',
             )}
