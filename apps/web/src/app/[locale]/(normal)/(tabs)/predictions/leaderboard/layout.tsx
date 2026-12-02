@@ -1,11 +1,24 @@
-'use client';
-
 import type { LayoutProps } from '@dimensiondev/types';
+import { msg } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 
 import { DetailHeader } from '#/components/DetailHeader.js';
+import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { setupLocaleFromParams } from '#/i18n/static.js';
 
-export default function BetsLeaderboardLayout(props: LayoutProps<{ locale: string }>) {
+interface Props extends LayoutProps<{ locale: string }> {}
+
+export async function generateMetadata() {
+    return createSiteMetadata('/predictions/leaderboard', {
+        title: await createPageTitleSSR(msg`Global Leaderboard`),
+    });
+}
+
+export default async function BetsLeaderboardLayout(props: Props) {
+    const { locale } = await props.params;
+    setupLocaleFromParams(locale);
+
     return (
         <div>
             <DetailHeader className="z-30" title={<Trans>Global Leaderboard</Trans>} />

@@ -95,7 +95,7 @@ export const ChatInviteCodeForm = memo(function ChatInviteCodeForm({
                     aria-label={inputLabel ?? t`Invite code`}
                     placeholder={placeholder ?? t`Enter invite code here`}
                     className={cn(
-                        'min-w-0 flex-1 border-none bg-transparent px-0 text-sm tracking-[0.7px] text-main outline-none placeholder:text-third focus:ring-0',
+                        'min-w-0 flex-1 border-none bg-transparent px-0 text-base tracking-[0.7px] text-main outline-none placeholder:text-third focus:ring-0 md:text-sm',
                         inline ? 'py-0' : 'py-[11px]',
                     )}
                     onChange={(event) => setCode(event.target.value)}

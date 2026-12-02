@@ -365,7 +365,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                                 }}
                             >
                                 <input
-                                    className="border-line text-main placeholder:text-second focus:border-line flex-1 rounded-full border bg-transparent px-3 py-1.5 text-sm outline-none focus:outline-none focus:ring-0"
+                                    className="border-line text-main placeholder:text-second focus:border-line flex-1 rounded-full border bg-transparent px-3 py-1.5 text-base outline-none focus:outline-none focus:ring-0 md:text-sm"
                                     value={freeformText}
                                     onChange={(event) => setFreeformText(event.target.value)}
                                     placeholder={t`Reply`}

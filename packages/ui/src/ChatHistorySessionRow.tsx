@@ -96,7 +96,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                         type="text"
                         value={draftTitle}
                         maxLength={100}
-                        className="text-main h-5 min-w-0 flex-1 border-0 bg-transparent p-0 text-sm leading-5 outline-none focus:ring-0"
+                        className="text-main h-5 min-w-0 flex-1 border-0 bg-transparent p-0 text-base leading-5 outline-none focus:ring-0 md:text-sm"
                         onChange={(event) => setDraftTitle(event.target.value)}
                         onBlur={commitRename}
                         onKeyDown={(event) => {

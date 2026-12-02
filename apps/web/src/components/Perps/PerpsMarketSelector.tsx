@@ -485,7 +485,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                 aria-label={t`Search markets`}
                                 value={query}
                                 placeholder={t`Search`}
-                                className="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-sm leading-[18px] text-main outline-none placeholder:text-second focus:border-0 focus:ring-0"
+                                className="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-base leading-[18px] text-main outline-none placeholder:text-second focus:border-0 focus:ring-0 md:text-sm"
                                 onChange={(event) => setQuery(event.target.value)}
                             />
                         </label>

@@ -1,9 +1,18 @@
 import { Loading } from '@dimensiondev/ui/Loading';
+import { msg } from '@lingui/core/macro';
 import { notFound } from 'next/navigation.js';
 import { Suspense } from 'react';
 
 import { DmEmbed } from '#/components/DmEmbed.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
+import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+
+export async function generateMetadata() {
+    return createSiteMetadata('/messages', {
+        title: await createPageTitleSSR(msg`Messages`),
+    });
+}
 
 const fallback = (
     <div className="flex h-dvh min-h-0 w-full items-center justify-center overflow-hidden bg-primaryBottom">

@@ -1,9 +1,18 @@
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { msg } from '@lingui/core/macro';
 import { notFound, redirect, RedirectType } from 'next/navigation.js';
 
 import { ChatSettingsRoute } from '#/components/ChatSettingsPage.js';
 import { buildChatSettingsPath, parseChatSettingsSection } from '#/helpers/chatSettingsSection.js';
+import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+
+export async function generateMetadata() {
+    return createSiteMetadata('/chat/settings', {
+        title: await createPageTitleSSR(msg`Settings`),
+    });
+}
 
 // This page awaits its params before rendering, so it is allowed to block
 // instead of suspending the whole application.

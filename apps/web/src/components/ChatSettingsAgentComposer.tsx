@@ -80,7 +80,7 @@ export const ChatSettingsAgentComposer = memo(function ChatSettingsAgentComposer
                         event.preventDefault();
                         if (canSend) onSend();
                     }}
-                    className="max-h-28 min-h-6 flex-1 resize-none border-0 bg-transparent px-0 py-1.5 text-sm text-main outline-none placeholder:text-third focus:ring-0 disabled:cursor-not-allowed"
+                    className="max-h-28 min-h-6 flex-1 resize-none border-0 bg-transparent px-0 py-1.5 text-base text-main outline-none placeholder:text-third focus:ring-0 disabled:cursor-not-allowed md:text-sm"
                 />
                 <IconButton
                     icon={ArrowUpIcon}

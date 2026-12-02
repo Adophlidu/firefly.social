@@ -31,7 +31,7 @@ import { type ChatSkill, createChatSkill } from '#/providers/firefly/agent/ChatS
 type SkillsView = { kind: 'list' } | { kind: 'create' } | { kind: 'skill'; name: string };
 
 const fieldClassName =
-    'rounded-lg border border-main border-opacity-40 bg-primaryBottom px-3 py-2 text-sm text-main outline-none focus:border-main';
+    'rounded-lg border border-main border-opacity-40 bg-primaryBottom px-3 py-2 text-base text-main outline-none focus:border-main md:text-sm';
 
 function Field({ label, hint, children }: { label: ReactNode; hint?: ReactNode; children: ReactNode }) {
     return (
@@ -135,7 +135,7 @@ const SkillForm = memo(function SkillForm({
                         rows={10}
                         placeholder={t`What Firefly AI should do, step by step. Markdown works.`}
                         onChange={(event) => setInstructions(event.target.value)}
-                        className={cn(fieldClassName, 'resize-y font-mono text-xs leading-5')}
+                        className={cn(fieldClassName, 'resize-y font-mono text-base leading-5 md:text-xs')}
                     />
                 </Field>
                 {error ? <p className="text-xs text-danger">{error}</p> : null}
