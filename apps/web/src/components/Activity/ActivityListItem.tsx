@@ -11,6 +11,7 @@ import { useEffect, useState } from 'react';
 import { ActivityEndedDialog } from '#/components/Activity/ActivityEndedDialog.js';
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
+import { ACTIVITY_COVER_FALLBACK } from '#/constants/activity.js';
 import { formatEventTimestamp } from '#/helpers/formatTimestamp.js';
 import { isActivityOfflineExpired } from '#/helpers/isActivityOfflineExpired.js';
 import { resolveActivityHref } from '#/helpers/normalizeActivityUrl.js';
@@ -74,6 +75,7 @@ function ActivityListItem({ data }: { data: TypeActivityListItem; index?: number
                 </div>
                 <Image
                     src={data.cover_url || data.banner_url}
+                    fallback={ACTIVITY_COVER_FALLBACK}
                     alt={data.title}
                     className={cn('aspect-[343/140] w-full rounded-t-2xl object-cover', {
                         'opacity-80': data.status === ActivityStatus.Ended,

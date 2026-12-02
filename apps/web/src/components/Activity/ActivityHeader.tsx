@@ -3,6 +3,7 @@ import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
 import { cn } from '@dimensiondev/utils/cn';
 
 import { Image } from '#/components/Image.js';
+import { ACTIVITY_COVER_FALLBACK } from '#/constants/activity.js';
 import { formatEventTimestamp } from '#/helpers/formatTimestamp.js';
 import type { ActivityInfoResponse } from '#/providers/types/Firefly.js';
 
@@ -27,6 +28,7 @@ export function ActivityHeader({
         <div className="flex w-full flex-col">
             <Image
                 src={data.cover_url || data.banner_url}
+                fallback={ACTIVITY_COVER_FALLBACK}
                 alt={data.title}
                 className={cn('w-full object-cover')}
                 width={343}
