@@ -78,7 +78,7 @@ import type { Profile } from '#/providers/types/SocialMedia.js';
 import { ensureSessionIsValid } from '#/services/ensureSessionIsValid.js';
 import { downloadAccounts } from '#/services/metrics.js';
 import { restoreFireflySession } from '#/services/restoreFireflySession.js';
-import { revokeRemoteSession } from '#/services/revokeRemoteSession.js';
+import { revokeFireflySession, revokeRemoteSession } from '#/services/revokeRemoteSession.js';
 import { verifyAndGetPassword } from '#/services/verifyAndGetPassword.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
@@ -596,6 +596,7 @@ async function revokeLocalFireflyAccessIfNeeded() {
 
 function removeFireflySessionIfNeeded() {
     if (hasAnyProfile()) return;
+    revokeFireflySession(fireflySessionHolder.session);
     fireflySessionHolder.removeSession();
 }
 

@@ -17,7 +17,8 @@ vi.mock('#/libs/Logger.js', () => ({ logger: { warn: mocks.warn } }));
 import { BskySession } from '#/providers/bsky/Session.js';
 import { LensSession } from '#/providers/lens/Session.js';
 import type { Account } from '#/providers/types/Account.js';
-import { revokeRemoteSession } from '#/services/revokeRemoteSession.js';
+import type { FireflySession } from '#/providers/firefly/Session.js';
+import { revokeFireflySession, revokeRemoteSession } from '#/services/revokeRemoteSession.js';
 
 const lensSession = new LensSession('0xabc', 'access', 0, 0, 'refresh', '0xabc', 'id');
 const bskySession = new BskySession('did:plc:abc', 0, 0, 'https://bsky.social', {
@@ -86,5 +87,49 @@ describe('revokeRemoteSession', () => {
         expect(mocks.revokeLensAuthentication).not.toHaveBeenCalled();
         expect(mocks.deleteSession).not.toHaveBeenCalled();
         expect(mocks.warn).not.toHaveBeenCalled();
+    });
+});
+
+describe('revokeFireflySession', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        vi.unstubAllGlobals();
+    });
+
+    it('asks the backend to revoke the session of the access token, without waiting', async () => {
+        const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 200 }));
+        vi.stubGlobal('fetch', fetchMock);
+
+        expect(
+            revokeFireflySession({ jwtPayload: { accessToken: 'v3-access' } } as unknown as FireflySession),
+        ).toBeUndefined();
+
+        expect(fetchMock).toHaveBeenCalledOnce();
+        const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+        expect(url).toMatch(/\/v3\/auth\/logout$/);
+        expect(init).toMatchObject({
+            method: 'POST',
+            headers: { Authorization: 'Bearer v3-access' },
+            keepalive: true,
+        });
+    });
+
+    it('does nothing without a v3 access token', () => {
+        const fetchMock = vi.fn();
+        vi.stubGlobal('fetch', fetchMock);
+
+        revokeFireflySession(null);
+        revokeFireflySession({ jwtPayload: null } as unknown as FireflySession);
+
+        expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('swallows a failed request', async () => {
+        vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+
+        revokeFireflySession({ jwtPayload: { accessToken: 'v3-access' } } as unknown as FireflySession);
+        await flush();
+
+        expect(mocks.warn).toHaveBeenCalledOnce();
     });
 });
