@@ -114,7 +114,7 @@ export const FireflyPortfolio = memo(function FireflyPortfolio() {
         staleTime: STALE_TIMES.MINUTE_1,
         queryFn: () => getWalletPortfolioSummary(address!),
     });
-    const { data: chart } = useQuery({
+    const { data: chart, isLoading: isChartLoading } = useQuery({
         queryKey: ['wallet-portfolio-chart', address?.toLowerCase(), 'total', range],
         enabled: !!address,
         staleTime: range === '1D' ? STALE_TIMES.MINUTE_1 : STALE_TIMES.MINUTE_5,
@@ -145,6 +145,8 @@ export const FireflyPortfolio = memo(function FireflyPortfolio() {
 
             {chart?.points.length ? (
                 <PortfolioChart points={chart.points} positive={Number(chart.pnl_percent) >= 0} />
+            ) : isChartLoading ? (
+                <Skeleton className="h-[184px] w-full rounded-xl" />
             ) : (
                 <div className="h-[184px] w-full rounded-xl bg-bg" />
             )}

@@ -80,7 +80,8 @@ export function SuggestedChannelsCard() {
     const { data, isLoading, isError } = useQuery({
         queryKey: ['suggest-channels', seed],
         staleTime: STALE_TIMES.MINUTE_5,
-
+        // One retry: a failing request hides the card instead of holding the skeleton (#12578 L2).
+        retry: 1,
         queryFn: () => getTrendingChannels(seed),
     });
     const { containerRef, rows } = usePackedRows(data);

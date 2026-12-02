@@ -20,6 +20,8 @@ export function HomeAdvertisement() {
         queryKey: ['home-advertisements'],
         queryFn: ({ signal }) => fetchJson<Advertisement[]>('/api/advertisements', { signal }),
         staleTime: STALE_TIMES.HOUR_1,
+        // One retry: a failing API falls back to the download ad instead of holding the skeleton (#12578 L2).
+        retry: 1,
     });
     const origin = parseUrl(envs.external.NEXT_PUBLIC_SITE_URL)?.origin ?? '';
     const items = isError ? [FALLBACK_ADVERTISEMENT] : ads;

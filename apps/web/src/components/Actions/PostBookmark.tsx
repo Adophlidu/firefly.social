@@ -41,8 +41,8 @@ export const PostBookmark = memo(function PostBookmark({
                 hasBookmarked={hasBookmarked ?? data}
                 onClick={onToggle}
                 count={post.stats?.bookmarks}
-                disabled={disabled}
-                loading={isLoading}
+                // Status still loading: keep the icon (dimmed, inert) instead of a spinner per row (#12578 L14).
+                disabled={disabled || isLoading}
                 hiddenCount
             />
         );
