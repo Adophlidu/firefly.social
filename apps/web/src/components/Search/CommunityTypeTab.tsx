@@ -4,7 +4,7 @@ import { ClubType, SearchType } from '@dimensiondev/enums';
 import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import type { HTMLProps } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -12,12 +12,13 @@ import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
 import { useSearchStateStore } from '#/store/useSearchStore.js';
 
 export function ClubTypeTab(props: HTMLProps<HTMLDivElement>) {
+    const { t } = useLingui();
     const { clubType, searchKeyword, source, searchType } = useSearchStateStore();
 
     if (searchType !== SearchType.Clubs) return null;
 
     return (
-        <nav {...props} className={cn('flex gap-x-2 space-x-2 px-4 pb-1.5 pt-3', props.className)} aria-label="Tabs">
+        <nav {...props} className={cn('flex gap-x-2 space-x-2 px-4 pb-1.5 pt-3', props.className)} aria-label={t`Tabs`}>
             {getEnumAsArray(ClubType).map(({ value }, index) => (
                 <Link
                     key={index}

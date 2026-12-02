@@ -68,6 +68,7 @@ function FrameCardInput({ input, inputRef }: FrameCardInputProps) {
             autoComplete="off"
             spellCheck="false"
             placeholder={input.label || t`Type something here...`}
+            aria-label={input.label || t`Type something here...`}
         />
     );
 }

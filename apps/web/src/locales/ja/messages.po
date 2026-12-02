@@ -843,6 +843,9 @@ msgstr "価格 {0}"
 msgid "Scroll tabs right"
 msgstr "タブを右にスクロール"
 
+msgid "Tabs"
+msgstr "タブ"
+
 #. placeholder {0}: post.mirrors.length - 1
 msgid "<0>You</0> and {0} others recasted"
 msgstr "<0>あなた</0> と他 {0} 人がリポストしました"
@@ -2805,6 +2808,9 @@ msgstr "レビュー"
 msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain prediction markets with your social feed! We welcome you to join as an early contributor, starting with our <2>content bounty tasks</2>!</0><3>💰 Users who produce high-quality content can each earn <4>100 USDC</4>.</3><5>🧩 Create a post on Firefly to share your Polymarket trading story. You can talk about your predictions, trading strategies, insights, successes, or even failures on Polymarket. Submissions will be evaluated based on content quality, creativity, depth, readability, and reach. Winners will be announced on <6>@thefireflyapp</6> and contacted via DM.</5><7>📌 How to participate:</7><8><9><10>Create</10> an article or long thread sharing your <11>Polymarket trading story</11>, and publish it on any social platform supported by Firefly.</9><12><13>Follow & Mention</13> <14>@thefireflyapp</14>.</12><15><16>Register</16> your submission by filling out this form.</15></8>"
 msgstr "<0>Firefly は <1>Polymarket 取引</1>を開始し、オンチェーンの予測市場をソーシャルフィードとつなぎます！<2>コンテンツバウンティタスク</2>から、早期コントリビューターとしての参加を歓迎します！</0><3>💰 高品質なコンテンツを制作したユーザーは、それぞれ <4>100 USDC</4> を獲得できます。</3><5>🧩 Firefly で投稿を作成し、Polymarket での取引ストーリーを共有してください。予測、取引戦略、洞察、成功、失敗などについて語ることができます。投稿はコンテンツの質、創造性、深さ、読みやすさ、リーチに基づいて評価されます。受賞者は <6>@thefireflyapp</6> で発表され、DM で連絡します。</5><7>📌 参加方法:</7><8><9><10>作成</10> Firefly がサポートする任意のソーシャルプラットフォームで、<11>Polymarket 取引ストーリー</11>を共有する記事または長いスレッドを公開する。</9><12><13>フォロー＆メンション</13> <14>@thefireflyapp</14>。</12><15><16>登録</16> このフォームに記入して投稿を登録する。</15></8>"
 
+msgid "Add one vote for {label}"
+msgstr "{label} に1票追加"
+
 msgid "The post-only order would execute immediately."
 msgstr "ポストオンリー注文が即座に約定してしまいます。"
 
@@ -4251,6 +4257,12 @@ msgstr "ラッキードロップが正常に作成されました"
 msgid "Data"
 msgstr "データ"
 
+msgid "Refresh QR code"
+msgstr "QRコードを更新"
+
+msgid "Gasless"
+msgstr "ガス代無料"
+
 msgid "New order size"
 msgstr "新しい注文数量"
 
@@ -4768,6 +4780,9 @@ msgstr "トレンドのプロジェクトはありません"
 
 msgid "GIF count limit reached"
 msgstr "GIF 数の上限に達しました"
+
+msgid "Opening Firefly Wallet"
+msgstr "Firefly ウォレットを開いています"
 
 msgid "Spreadsheet"
 msgstr "スプレッドシート"
@@ -6868,6 +6883,9 @@ msgstr "すべてキャンセル"
 
 msgid "Verified by Farcaster"
 msgstr "Farcaster による認証済み"
+
+msgid "Remove one vote for {label}"
+msgstr "{label} から1票減らす"
 
 msgid "Export data"
 msgstr "データをエクスポート"

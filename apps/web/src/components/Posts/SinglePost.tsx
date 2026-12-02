@@ -234,14 +234,13 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
                 {footer}
 
                 {show ? (
-                    <div
+                    <button
+                        type="button"
                         onClick={onClick(true)}
-                        className="mt-2 w-full cursor-pointer text-center text-medium font-bold text-highlight"
+                        className="mt-2 w-full cursor-pointer rounded text-center text-medium font-bold text-highlight outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                     >
-                        <div>
-                            <Trans>Show More</Trans>
-                        </div>
-                    </div>
+                        <Trans>Show More</Trans>
+                    </button>
                 ) : null}
             </ShareButtonWithAnimationContext.Provider>
         </motion.article>

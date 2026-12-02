@@ -230,6 +230,9 @@ msgstr[0] "メンバー"
 msgid "Scroll tabs right"
 msgstr "タブを右にスクロール"
 
+msgid "Tabs"
+msgstr "タブ"
+
 msgid "{displayName} authorization completed."
 msgstr "{displayName} の認証が完了しました。"
 
@@ -786,6 +789,9 @@ msgstr "過去7日間"
 
 msgid "Connect Wallet"
 msgstr "ウォレットを接続"
+
+msgid "Add one vote for {label}"
+msgstr "{label} に1票追加"
 
 msgid "Where USDC lives"
 msgstr "USDC の分布"
@@ -1832,6 +1838,9 @@ msgstr "ステーキング中"
 
 msgid "Previous 30 Days"
 msgstr "過去30日間"
+
+msgid "Remove one vote for {label}"
+msgstr "{label} から1票減らす"
 
 msgid "How total stablecoin market cap changed over the past month."
 msgstr "過去 1 か月のステーブルコイン総時価総額の変化。"

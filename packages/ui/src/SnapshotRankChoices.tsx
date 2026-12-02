@@ -58,10 +58,12 @@ export const SnapshotRankChoices = memo<SnapshotRankChoicesProps>(function Snaps
                 {choices
                     .filter((x) => !selectedChoices.includes(x))
                     .map((choice) => (
-                        <div
+                        <button
+                            type="button"
                             key={choice}
+                            disabled={disabled}
                             className={cn(
-                                'text-main border-secondaryLine flex min-h-9 w-full cursor-pointer items-center justify-between rounded-lg border px-3 py-1.5 transition-colors',
+                                'text-main border-secondaryLine focus-visible:ring-highlight flex min-h-9 w-full cursor-pointer items-center justify-between rounded-lg border px-3 py-1.5 text-left outline-none transition-colors focus-visible:ring-2 disabled:cursor-default',
                                 {
                                     'hover:border-highlight hover:text-highlight': !disabled,
                                     'opacity-40': disabled,
@@ -72,7 +74,7 @@ export const SnapshotRankChoices = memo<SnapshotRankChoicesProps>(function Snaps
                             }}
                         >
                             <span className="flex-1 truncate text-sm font-bold leading-[18px]">{choice}</span>
-                        </div>
+                        </button>
                     ))}
             </div>
         </div>

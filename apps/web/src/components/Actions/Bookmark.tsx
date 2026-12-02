@@ -6,7 +6,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
 
@@ -27,6 +27,7 @@ export const Bookmark = memo<BookmarkProps>(function Bookmark({
     loading = false,
     onClick,
 }) {
+    const { t } = useLingui();
     const content = hasBookmarked ? <Trans>Remove from Bookmarks</Trans> : <Trans>Bookmark</Trans>;
 
     const isDisabled = disabled || loading;
@@ -42,7 +43,8 @@ export const Bookmark = memo<BookmarkProps>(function Bookmark({
                     disabled={isDisabled}
                     whileTap={{ scale: 0.9 }}
                     className="inline-flex size-7 items-center justify-center rounded-full hover:bg-warn/[.20] hover:text-warn"
-                    aria-label="Bookmark"
+                    aria-label={t`Bookmark`}
+                    aria-pressed={hasBookmarked}
                 >
                     {loading ? (
                         <LoadingIcon width={20} height={20} />

@@ -230,6 +230,9 @@ msgstr[0] "成员"
 msgid "Scroll tabs right"
 msgstr "向右滚动标签"
 
+msgid "Tabs"
+msgstr "标签页"
+
 msgid "{displayName} authorization completed."
 msgstr "{displayName} 授权已完成。"
 
@@ -786,6 +789,9 @@ msgstr "过去 7 天"
 
 msgid "Connect Wallet"
 msgstr "连接钱包"
+
+msgid "Add one vote for {label}"
+msgstr "为 {label} 增加一票"
 
 msgid "Where USDC lives"
 msgstr "USDC 在哪些链上"
@@ -1832,6 +1838,9 @@ msgstr "已质押"
 
 msgid "Previous 30 Days"
 msgstr "过去 30 天"
+
+msgid "Remove one vote for {label}"
+msgstr "为 {label} 减少一票"
 
 msgid "How total stablecoin market cap changed over the past month."
 msgstr "稳定币总市值最近一个月的变化。"

@@ -5,7 +5,7 @@ import { ClickableArea, type ClickableAreaProps } from '@dimensiondev/ui/Clickab
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
 
@@ -26,6 +26,7 @@ export const TokenBookmarkButton = memo<Props>(function TokenBookmarkButton({
     className,
     ...props
 }) {
+    const { t } = useLingui();
     const isLogin = useIsLogin();
 
     const { bookmarked, isPending, toggleBookmark } = useToggleTokenBookmark(
@@ -48,7 +49,8 @@ export const TokenBookmarkButton = memo<Props>(function TokenBookmarkButton({
                     disabled={disabled}
                     whileTap={{ scale: 0.9 }}
                     className="inline-flex size-5 items-center justify-center rounded-full hover:bg-warn/[.20] hover:text-warn"
-                    aria-label="Bookmark"
+                    aria-label={t`Bookmark`}
+                    aria-pressed={bookmarked}
                     onClick={toggleBookmark}
                 >
                     {isPending ? <LoadingIcon width={20} height={20} /> : <BookmarkIcon width={20} height={20} />}

@@ -25,7 +25,7 @@ interface TimeColumnProps {
 const TimeColumn = memo(function TimeColumn({ value, onChange, min, max, className }: TimeColumnProps) {
     const numbers = Array.from({ length: max - min + 1 }, (_, i) => min + i);
     const containerRef = useRef<HTMLDivElement>(null);
-    const selectedItemRef = useRef<HTMLDivElement>(null);
+    const selectedItemRef = useRef<HTMLButtonElement>(null);
 
     useMount(() => {
         if (containerRef.current && selectedItemRef.current) {
@@ -56,11 +56,13 @@ const TimeColumn = memo(function TimeColumn({ value, onChange, min, max, classNa
             onWheel={(e) => e.stopPropagation()}
         >
             {numbers.map((num) => (
-                <div
+                <button
+                    type="button"
                     key={num}
                     ref={num === value ? selectedItemRef : null}
+                    aria-pressed={num === value}
                     className={cn(
-                        'flex h-8 w-12 cursor-pointer items-center justify-center text-sm transition-all duration-200',
+                        'focus-visible:ring-highlight flex h-8 w-12 shrink-0 cursor-pointer items-center justify-center rounded text-sm outline-none transition-all duration-200 focus-visible:ring-2',
                         {
                             'bg-lightHighlight rounded text-white': num === value,
                             'text-second': num !== value,
@@ -69,7 +71,7 @@ const TimeColumn = memo(function TimeColumn({ value, onChange, min, max, classNa
                     onClick={() => onChange(num)}
                 >
                     {num.toString().padStart(2, '0')}
-                </div>
+                </button>
             ))}
         </div>
     );

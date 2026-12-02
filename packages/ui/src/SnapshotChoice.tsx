@@ -18,8 +18,12 @@ export const SnapshotChoice = memo<SnapshotChoiceProps>(function SnapshotChoice(
 }) {
     return (
         <ClickableArea
+            as="button"
+            type="button"
+            aria-pressed={selected}
+            disabled={disabled}
             className={cn(
-                'flex min-h-9 w-full cursor-pointer items-center justify-between rounded-lg border px-3 py-1.5 transition-colors',
+                'focus-visible:ring-highlight flex min-h-9 w-full cursor-pointer items-center justify-between rounded-lg border px-3 py-1.5 outline-none transition-colors focus-visible:ring-2',
                 {
                     'hover:border-highlight hover:text-highlight': !disabled,
                     'border-secondaryLine text-main': !selected,

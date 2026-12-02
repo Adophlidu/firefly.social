@@ -114,13 +114,15 @@ export const SchedulePostSettings = memo<SchedulePostSettingsProps>(function Sch
             </div>
             <div className="flex gap-2 pt-3 md:gap-4">
                 <div ref={datePickerRef} className="flex w-full flex-1 items-center justify-center">
-                    <div
-                        className="flex w-full cursor-pointer gap-3 rounded-2xl bg-bg px-4 py-3 text-main"
+                    <button
+                        type="button"
+                        aria-expanded={datePickerOpen}
+                        className="flex w-full cursor-pointer gap-3 rounded-2xl bg-bg px-4 py-3 text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                         onClick={() => setDatePickerOpen(!datePickerOpen)}
                     >
                         <CalendarIcon width={24} height={24} />
                         <span className="max-md:text-sm">{dayjs(value).format('MMM D')}</span>
-                    </div>
+                    </button>
                     <DatePicker
                         className="max-md:top-[-120px]"
                         open={datePickerOpen}
@@ -140,13 +142,15 @@ export const SchedulePostSettings = memo<SchedulePostSettingsProps>(function Sch
                 </div>
 
                 <div ref={timePickerRef} className="flex w-full flex-1 items-center justify-center">
-                    <div
-                        className="flex w-full cursor-pointer gap-3 rounded-2xl bg-bg px-4 py-3 text-main"
+                    <button
+                        type="button"
+                        aria-expanded={timePickerOpen}
+                        className="flex w-full cursor-pointer gap-3 rounded-2xl bg-bg px-4 py-3 text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                         onClick={() => setTimePickerOpen(!timePickerOpen)}
                     >
                         <TimerIcon width={24} height={24} />
                         <span className="max-md:text-sm">{dayjs(value).format('hh:mm A')}</span>
-                    </div>
+                    </button>
                     <TimePicker open={timePickerOpen} onToggle={setTimePickerOpen} value={value} onChange={setValue} />
                 </div>
             </div>

@@ -2,6 +2,7 @@ import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { SubtractIcon } from '@dimensiondev/icons/SubtractIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { cn } from '@dimensiondev/utils/cn';
+import { useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
 
 export interface SnapshotQuadraticChoiceProps {
@@ -19,6 +20,7 @@ export const SnapshotQuadraticChoice = memo<SnapshotQuadraticChoiceProps>(functi
     total,
     onChange,
 }) {
+    const { t } = useLingui();
     const percentage = total ? (quantity / total) * 100 : 0;
 
     return (
@@ -42,30 +44,41 @@ export const SnapshotQuadraticChoice = memo<SnapshotQuadraticChoiceProps>(functi
                         'bg-highlight bg-opacity-20': !!quantity,
                     })}
                 >
-                    <div
-                        className={cn('flex size-6 items-center justify-center rounded-full', {
-                            'bg-[#acacae] opacity-40': !quantity,
-                            'bg-highlight bg-opacity-20': !!quantity,
-                        })}
+                    <button
+                        type="button"
+                        aria-label={t`Remove one vote for ${label}`}
+                        disabled={!quantity}
+                        className={cn(
+                            'focus-visible:ring-highlight flex size-6 items-center justify-center rounded-full outline-none focus-visible:ring-2',
+                            {
+                                'bg-[#acacae] opacity-40': !quantity,
+                                'bg-highlight bg-opacity-20': !!quantity,
+                            },
+                        )}
                         onClick={() => {
                             if (!quantity) return;
                             onChange(quantity - 1);
                         }}
                     >
                         <SubtractIcon width={10} height={10} />
-                    </div>
+                    </button>
                     <span className="font-bold">{quantity}</span>
-                    <div
-                        className={cn('flex size-6 items-center justify-center rounded-full', {
-                            'bg-[#acacae]': !quantity,
-                            'bg-highlight bg-opacity-20': !!quantity,
-                        })}
+                    <button
+                        type="button"
+                        aria-label={t`Add one vote for ${label}`}
+                        className={cn(
+                            'focus-visible:ring-highlight flex size-6 items-center justify-center rounded-full outline-none focus-visible:ring-2',
+                            {
+                                'bg-[#acacae]': !quantity,
+                                'bg-highlight bg-opacity-20': !!quantity,
+                            },
+                        )}
                         onClick={() => {
                             onChange(quantity + 1);
                         }}
                     >
                         <AddIcon width={10} height={10} />
-                    </div>
+                    </button>
                 </div>
                 <div className="w-10 text-right text-sm font-bold leading-[18px]">{Math.round(percentage)}%</div>
             </div>

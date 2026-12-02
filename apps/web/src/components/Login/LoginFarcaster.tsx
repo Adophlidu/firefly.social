@@ -13,7 +13,7 @@ import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import { cn } from '@dimensiondev/utils/cn';
 import { AbortError, ForbiddenError, NotAllowedError, TimeoutError } from '@dimensiondev/utils/error';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 import { ConnectorNotConnectedError } from '@wagmi/core';
 import { useEffect, useState } from 'react';
@@ -131,6 +131,7 @@ interface LoginFarcasterProps {
 }
 
 export function LoginFarcaster({ signType }: LoginFarcasterProps) {
+    const { t } = useLingui();
     const controller = useAbortController();
     const { setAsyncStatus } = useGlobalState();
 
@@ -316,7 +317,6 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
                                 onClick(FarcasterSignType.FireflySponsorship);
                                 closeDraggablePopover();
                             }}
-                            aria-label="New Connect"
                         >
                             <Trans>New Connect</Trans>
                         </ActionButton>
@@ -327,7 +327,6 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
                                 closeDraggablePopover();
                             }}
                             className="w-full flex-none"
-                            aria-label="Reconnect"
                         >
                             <Trans>Reconnect</Trans>
                         </ActionButton>
@@ -383,11 +382,7 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
                             <div className="text-center text-sm leading-[16px] text-second">
                                 <Trans>The connection has timed out. Please try again later.</Trans>
                             </div>
-                            <ActionButton
-                                className="w-full"
-                                onClick={() => onClick(activeSignType)}
-                                aria-label="Try again"
-                            >
+                            <ActionButton className="w-full" onClick={() => onClick(activeSignType)}>
                                 <Trans>Try again</Trans>
                             </ActionButton>
                         </>
@@ -401,15 +396,20 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
                                 onClick={() => {
                                     location.href = url;
                                 }}
-                                aria-label="Open Warpcast"
                             >
                                 <Trans>Open Warpcast</Trans>
                             </ActionButton>
                             {showQr ? (
-                                <div
-                                    className={cn('relative flex items-center justify-center', {
-                                        'cursor-pointer': !scanned,
-                                    })}
+                                <button
+                                    type="button"
+                                    aria-label={t`Refresh QR code`}
+                                    disabled={scanned}
+                                    className={cn(
+                                        'relative flex items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-highlight',
+                                        {
+                                            'cursor-pointer': !scanned,
+                                        },
+                                    )}
                                     onClick={() => {
                                         if (scanned) return;
                                         controller.current.abort();
@@ -424,7 +424,7 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
                                             <LoadingIcon />
                                         </div>
                                     ) : null}
-                                </div>
+                                </button>
                             ) : (
                                 <button
                                     className="text-xs text-highlight hover:underline"

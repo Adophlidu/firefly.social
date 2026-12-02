@@ -135,12 +135,7 @@ export function RecoveryPhraseModal({ ref }: Props) {
                         </div>
 
                         <div className="flex w-full">
-                            <ActionButton
-                                variant="danger"
-                                onClick={handleConfirm}
-                                loading={loading}
-                                aria-label="I understand"
-                            >
+                            <ActionButton variant="danger" onClick={handleConfirm} loading={loading}>
                                 <Trans>I understand</Trans>
                             </ActionButton>
                         </div>

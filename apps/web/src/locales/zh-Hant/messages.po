@@ -843,6 +843,9 @@ msgstr "價格 {0}"
 msgid "Scroll tabs right"
 msgstr "向右捲動標籤"
 
+msgid "Tabs"
+msgstr "分頁"
+
 #. placeholder {0}: post.mirrors.length - 1
 msgid "<0>You</0> and {0} others recasted"
 msgstr "<0>您</0>與 {0} 人重新轉發"
@@ -2805,6 +2808,9 @@ msgstr "媒體口碑"
 msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain prediction markets with your social feed! We welcome you to join as an early contributor, starting with our <2>content bounty tasks</2>!</0><3>💰 Users who produce high-quality content can each earn <4>100 USDC</4>.</3><5>🧩 Create a post on Firefly to share your Polymarket trading story. You can talk about your predictions, trading strategies, insights, successes, or even failures on Polymarket. Submissions will be evaluated based on content quality, creativity, depth, readability, and reach. Winners will be announced on <6>@thefireflyapp</6> and contacted via DM.</5><7>📌 How to participate:</7><8><9><10>Create</10> an article or long thread sharing your <11>Polymarket trading story</11>, and publish it on any social platform supported by Firefly.</9><12><13>Follow & Mention</13> <14>@thefireflyapp</14>.</12><15><16>Register</16> your submission by filling out this form.</15></8>"
 msgstr "<0>Firefly 正式推出 <1>Polymarket 交易功能</1>，將鏈上預測市場與您的社交動態完美結合！我們誠邀您作為早期貢獻者加入，從參與我們的 <2>內容賞金任務</2>開始！</0><3>💰 創作高品質內容的用戶，每人可獲得 <4>100 USDC</4> 獎勵。</3><5>🧩 在 Firefly 上發佈貼文，分享您的 Polymarket 交易故事。您可以聊聊您的預測、交易策略、見解、成功的經驗，甚至是失敗的教訓。我們將根據內容品質、創意、深度、可讀性和影響力進行評選。獲獎名單將在 <6>@thefireflyapp</6> 公佈，並透過私訊聯繫。</5><7>📌 如何參與：</7><8><9><10>撰寫</10>一篇文章或長推文，分享您的 <11>Polymarket 交易故事</11>，並發佈在 Firefly 支援的任何社交平台上。</9><12><13>關注並標記</13> <14>@thefireflyapp</14>。</12><15><16>填寫</16>此表單以登記您的參賽作品。</15></8>"
 
+msgid "Add one vote for {label}"
+msgstr "為 {label} 增加一票"
+
 msgid "The post-only order would execute immediately."
 msgstr "只做掛單委託會立即成交。"
 
@@ -4251,6 +4257,12 @@ msgstr "紅包創建成功"
 msgid "Data"
 msgstr "資料"
 
+msgid "Refresh QR code"
+msgstr "重新整理 QR 碼"
+
+msgid "Gasless"
+msgstr "免 Gas"
+
 msgid "New order size"
 msgstr "新委託數量"
 
@@ -4768,6 +4780,9 @@ msgstr "暫無熱門項目"
 
 msgid "GIF count limit reached"
 msgstr "達到 GIF 數量上限"
+
+msgid "Opening Firefly Wallet"
+msgstr "正在開啟 Firefly 錢包"
 
 msgid "Spreadsheet"
 msgstr "試算表"
@@ -6868,6 +6883,9 @@ msgstr "全部取消"
 
 msgid "Verified by Farcaster"
 msgstr "由 Farcaster 驗證"
+
+msgid "Remove one vote for {label}"
+msgstr "為 {label} 減少一票"
 
 msgid "Export data"
 msgstr "匯出資料"

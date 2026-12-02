@@ -188,6 +188,9 @@ msgstr[0] "멤버"
 msgid "Scroll tabs right"
 msgstr "탭 오른쪽으로 스크롤"
 
+msgid "Tabs"
+msgstr "탭"
+
 msgid "{displayName} authorization completed."
 msgstr "{displayName} 인증이 완료되었습니다."
 
@@ -653,6 +656,9 @@ msgstr "지갑 연결"
 
 msgid "Preview image"
 msgstr "이미지 미리보기"
+
+msgid "Add one vote for {label}"
+msgstr "{label}에 1표 추가"
 
 msgid "Failed to unfollow {displayHandle}."
 msgstr "{displayHandle}님 팔로우를 취소하지 못했습니다."
@@ -1488,6 +1494,9 @@ msgstr "스테이킹됨"
 
 msgid "Previous 30 Days"
 msgstr "지난 30일"
+
+msgid "Remove one vote for {label}"
+msgstr "{label}에서 1표 빼기"
 
 msgid "Loading 1 skill"
 msgstr "스킬 1개 불러오는 중"

@@ -2,7 +2,7 @@
 
 import { cn } from '@dimensiondev/utils/cn';
 import type { SnapAccentColor, SnapSliderProps } from '@dimensiondev/workers-snap';
-import { useLayoutEffect } from 'react';
+import { useId, useLayoutEffect } from 'react';
 
 import { ACCENT_COLOR_MAP, useSnapContext } from '#/post-links/snap/SnapContext.js';
 
@@ -16,6 +16,7 @@ export function SnapSlider({
     accent,
 }: Props) {
     const { fields, setSlider } = useSnapContext();
+    const id = useId();
     const clamp = (n: number) => Math.min(max, Math.max(min, n));
     const clampedInitial = clamp(defaultValue ?? min);
     const stored = fields.sliders[name];
@@ -34,16 +35,25 @@ export function SnapSlider({
         <div className="w-full" onClick={(e) => e.stopPropagation()}>
             {label || showValue ? (
                 <div className="mb-1 flex justify-between">
-                    {label ? <label className="text-secondary text-xs font-medium">{label}</label> : <span />}
+                    {label ? (
+                        <label htmlFor={id} className="text-secondary text-xs font-medium">
+                            {label}
+                        </label>
+                    ) : (
+                        <span />
+                    )}
                     {showValue ? <span className="text-secondary text-xs">{value}</span> : null}
                 </div>
             ) : null}
-            <div className="relative flex items-center">
+            {/* The native range input is transparent, so its focus ring is drawn on the track. */}
+            <div className="has-[:focus-visible]:ring-highlight relative flex items-center rounded-full has-[:focus-visible]:ring-2">
                 <div className="bg-bg relative h-2 w-full overflow-hidden rounded-full">
                     <div className={cn('h-full rounded-full', ACCENT_COLOR_MAP[accent])} style={{ width: `${pct}%` }} />
                 </div>
                 <input
+                    id={id}
                     type="range"
+                    aria-label={label ? undefined : name}
                     className="absolute inset-0 size-full cursor-pointer opacity-0"
                     min={min}
                     max={max}

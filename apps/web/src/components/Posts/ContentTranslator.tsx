@@ -75,11 +75,7 @@ export const ContentTranslator = memo<ContentWithTranslatorProps>(function Conte
     if (collapsed) {
         return (
             <div className="my-1.5 text-sm">
-                <ClickableButton
-                    className="text-highlight"
-                    onClick={() => setCollapsed(false)}
-                    aria-label="Translate post"
-                >
+                <ClickableButton className="text-highlight" onClick={() => setCollapsed(false)}>
                     <Trans>Translate post</Trans>
                 </ClickableButton>
             </div>

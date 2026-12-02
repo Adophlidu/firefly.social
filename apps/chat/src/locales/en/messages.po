@@ -233,6 +233,9 @@ msgstr[1] "Members"
 msgid "Scroll tabs right"
 msgstr "Scroll tabs right"
 
+msgid "Tabs"
+msgstr "Tabs"
+
 msgid "{displayName} authorization completed."
 msgstr "{displayName} authorization completed."
 
@@ -790,6 +793,9 @@ msgstr "Last 7 days"
 
 msgid "Connect Wallet"
 msgstr "Connect Wallet"
+
+msgid "Add one vote for {label}"
+msgstr "Add one vote for {label}"
 
 msgid "Where USDC lives"
 msgstr "Where USDC lives"
@@ -1846,6 +1852,9 @@ msgstr "Staked"
 
 msgid "Previous 30 Days"
 msgstr "Previous 30 Days"
+
+msgid "Remove one vote for {label}"
+msgstr "Remove one vote for {label}"
 
 msgid "How total stablecoin market cap changed over the past month."
 msgstr "How total stablecoin market cap changed over the past month."

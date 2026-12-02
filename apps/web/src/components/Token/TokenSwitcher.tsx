@@ -65,19 +65,20 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
             <div className="flex gap-2">
                 {tabs.map((tab) => {
                     return (
-                        <span
+                        <button
+                            type="button"
                             key={tab.platformType}
                             className={cn(
-                                'flex h-6 cursor-pointer list-none justify-center rounded-md px-1.5 text-xs leading-6 lg:flex-initial lg:justify-start',
+                                'flex h-6 cursor-pointer list-none justify-center rounded-md px-1.5 text-xs leading-6 outline-none focus-visible:ring-2 focus-visible:ring-highlight lg:flex-initial lg:justify-start',
                                 platform === tab.platformType
                                     ? 'bg-highlight text-white'
                                     : 'bg-thirdMain text-second hover:text-highlight',
                             )}
                             onClick={() => setPlatform(tab.platformType)}
-                            aria-current={platform === tab.platformType ? 'page' : undefined}
+                            aria-pressed={platform === tab.platformType}
                         >
                             {tab.label}
-                        </span>
+                        </button>
                     );
                 })}
             </div>

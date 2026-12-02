@@ -6,7 +6,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { delay } from '@dimensiondev/utils/delay';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 
 import { AccountConnectButton } from '#/components/AccountConnectButton.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
@@ -18,6 +18,7 @@ import { useNavigatorState } from '#/store/useNavigatorStore.js';
 import { useFarcasterProfileStore } from '#/store/useProfileStore/useFarcasterProfileStore.js';
 
 export function Footer({ collapsed = false }: { collapsed?: boolean }) {
+    const { t } = useLingui();
     const isLogin = useIsLogin();
     const isLoginFirefly = useIsLoginFirefly();
     const isLoading = useAsyncStatusAll();
@@ -64,7 +65,7 @@ export function Footer({ collapsed = false }: { collapsed?: boolean }) {
                                 await delay(300);
                                 openLoginModalWithGuard();
                             }}
-                            aria-label="Sign In"
+                            aria-label={t`Sign In`}
                         >
                             {isLoading ? <LoadingIcon size="md" /> : <UsersIcon className="size-5 shrink-0" />}
                             <span className="sidebar-collapsible">

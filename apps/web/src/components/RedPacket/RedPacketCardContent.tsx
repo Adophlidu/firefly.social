@@ -189,8 +189,7 @@ export function RedPacketCardContent({ payload, post }: Props) {
                     >
                         {isSponsorable ? (
                             <Image
-                                alt="gasless"
-                                aria-label="gasless"
+                                alt={t`Gasless`}
                                 src="/image/gasless.png"
                                 className="pointer-events-none absolute left-0 top-0 size-[100px] overflow-hidden rounded-tl-[18px]"
                                 width={100}

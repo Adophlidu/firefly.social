@@ -230,6 +230,9 @@ msgstr[0] "멤버"
 msgid "Scroll tabs right"
 msgstr "탭 오른쪽으로 스크롤"
 
+msgid "Tabs"
+msgstr "탭"
+
 msgid "{displayName} authorization completed."
 msgstr "{displayName} 인증이 완료되었습니다."
 
@@ -786,6 +789,9 @@ msgstr "최근 7일"
 
 msgid "Connect Wallet"
 msgstr "지갑 연결"
+
+msgid "Add one vote for {label}"
+msgstr "{label}에 1표 추가"
 
 msgid "Where USDC lives"
 msgstr "USDC 분포"
@@ -1832,6 +1838,9 @@ msgstr "스테이킹됨"
 
 msgid "Previous 30 Days"
 msgstr "지난 30일"
+
+msgid "Remove one vote for {label}"
+msgstr "{label}에서 1표 빼기"
 
 msgid "How total stablecoin market cap changed over the past month."
 msgstr "지난 한 달간 스테이블코인 총 시가총액의 변화."

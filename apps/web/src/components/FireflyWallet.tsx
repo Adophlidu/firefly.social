@@ -396,7 +396,7 @@ export function FireflyWallet() {
             {isOpen ? (
                 <button
                     type="button"
-                    aria-label="Close Firefly Wallet"
+                    aria-label={t`Close Firefly Wallet`}
                     className="fixed inset-0 z-40 hidden cursor-default bg-main/25 backdrop-blur-sm max-md:block"
                     onClick={() => updateFireflyWalletIsOpen(false)}
                 />
@@ -572,7 +572,7 @@ export function FireflyWallet() {
                 </div>
                 <button
                     type="button"
-                    aria-label="Open Firefly Wallet"
+                    aria-label={t`Open Firefly Wallet`}
                     className={cn(
                         'absolute right-4 z-50 flex size-12 origin-bottom-right items-center justify-center rounded-2xl bg-lightBg text-main shadow-lg duration-150 lg:right-0',
                         // Above a page's fixed bottom action bar, if it has one (useMobileBottomBarInset).

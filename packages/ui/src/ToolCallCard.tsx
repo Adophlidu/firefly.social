@@ -369,6 +369,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                                     value={freeformText}
                                     onChange={(event) => setFreeformText(event.target.value)}
                                     placeholder={t`Reply`}
+                                    aria-label={t`Reply`}
                                 />
                                 <button
                                     type="submit"

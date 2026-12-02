@@ -188,6 +188,9 @@ msgstr[0] "メンバー"
 msgid "Scroll tabs right"
 msgstr "タブを右にスクロール"
 
+msgid "Tabs"
+msgstr "タブ"
+
 msgid "{displayName} authorization completed."
 msgstr "{displayName} の認証が完了しました。"
 
@@ -653,6 +656,9 @@ msgstr "ウォレットを接続"
 
 msgid "Preview image"
 msgstr "画像をプレビュー"
+
+msgid "Add one vote for {label}"
+msgstr "{label} に1票追加"
 
 msgid "Failed to unfollow {displayHandle}."
 msgstr "{displayHandle} のフォローを解除できませんでした。"
@@ -1488,6 +1494,9 @@ msgstr "ステーキング中"
 
 msgid "Previous 30 Days"
 msgstr "過去30日間"
+
+msgid "Remove one vote for {label}"
+msgstr "{label} から1票減らす"
 
 msgid "Loading 1 skill"
 msgstr "スキルを 1 件読み込み中"

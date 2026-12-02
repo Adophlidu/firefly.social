@@ -9,7 +9,7 @@ import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { memo, useEffect, useState } from 'react';
 import QRCode from 'react-qr-code';
@@ -71,6 +71,7 @@ export const FireflyAppQrLogin = memo(function FireflyAppQrLogin({
     onCancel,
     onLeave,
 }: FireflyAppQrLoginProps) {
+    const { t } = useLingui();
     const queryClient = useQueryClient();
     // the device is only known on the client; keep the server markup for the first render
     const isMobile = useMounted() && IS_MOBILE_DEVICE;
@@ -159,7 +160,7 @@ export const FireflyAppQrLogin = memo(function FireflyAppQrLogin({
                         bare ? '' : 'rounded-2xl border border-line bg-white text-black dark:bg-black dark:text-white',
                     )}
                     style={{ width: frameSize, height: frameSize }}
-                    aria-label="Refresh QR code"
+                    aria-label={t`Refresh QR code`}
                     onClick={async () => {
                         await refetchDesktopLinkInfo();
                         await refetchOTP();

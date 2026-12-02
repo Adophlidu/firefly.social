@@ -191,6 +191,9 @@ msgstr[1] "Members"
 msgid "Scroll tabs right"
 msgstr "Scroll tabs right"
 
+msgid "Tabs"
+msgstr "Tabs"
+
 msgid "{displayName} authorization completed."
 msgstr "{displayName} authorization completed."
 
@@ -657,6 +660,9 @@ msgstr "Connect Wallet"
 
 msgid "Preview image"
 msgstr "Preview image"
+
+msgid "Add one vote for {label}"
+msgstr "Add one vote for {label}"
 
 msgid "Failed to unfollow {displayHandle}."
 msgstr "Failed to unfollow {displayHandle}."
@@ -1502,6 +1508,9 @@ msgstr "Staked"
 
 msgid "Previous 30 Days"
 msgstr "Previous 30 Days"
+
+msgid "Remove one vote for {label}"
+msgstr "Remove one vote for {label}"
 
 msgid "Loading 1 skill"
 msgstr "Loading 1 skill"

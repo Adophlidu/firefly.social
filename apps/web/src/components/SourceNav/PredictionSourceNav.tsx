@@ -4,7 +4,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { first } from 'lodash-es';
 import { useParams } from 'next/navigation.js';
@@ -68,6 +68,7 @@ function SlugLabel({ slug, label }: SlugLabelProps) {
 }
 
 export const PredictionSourceNav = memo<Props>(function PredictionSourceNav({ className }) {
+    const { t } = useLingui();
     const { source } = useParams<{ source: string }>();
 
     const { data } = useQuery({
@@ -123,7 +124,7 @@ export const PredictionSourceNav = memo<Props>(function PredictionSourceNav({ cl
                     className,
                 )}
             >
-                <nav className="flex space-x-2" aria-label="Tabs">
+                <nav className="flex space-x-2" aria-label={t`Tabs`}>
                     {tags.map((slug) => {
                         const isActive = source === slug.slug;
                         const href = slug.url || RouteResolver.explorePrediction({ slug: slug.slug });

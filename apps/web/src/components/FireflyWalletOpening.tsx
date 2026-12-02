@@ -2,7 +2,7 @@
 
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
 
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
@@ -14,11 +14,12 @@ import { useGlobalState } from '#/store/useGlobalStore.js';
  * instead of nothing. Kept free of wallet imports: it renders before the wallet chunk loads.
  */
 export const FireflyWalletOpening = memo(function FireflyWalletOpening() {
+    const { t } = useLingui();
     return (
         <div className="fixed bottom-0 left-1/2 z-50 h-0 w-full max-w-[1265px] -translate-x-1/2">
             <div
                 role="status"
-                aria-label="Opening Firefly Wallet"
+                aria-label={t`Opening Firefly Wallet`}
                 className="absolute bottom-0 right-4 z-50 h-[600px] w-[calc(100%-32px)] max-w-[385px] overflow-hidden rounded-xl border border-line bg-lightBottom pt-14 text-main shadow-lg dark:bg-darkBottom max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:w-full max-md:max-w-none max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 lg:right-0"
             >
                 <div className="absolute left-0 top-0 flex h-14 w-full items-center whitespace-nowrap border-b border-b-line px-5 text-medium font-medium">

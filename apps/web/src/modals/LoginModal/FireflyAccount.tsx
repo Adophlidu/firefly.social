@@ -102,7 +102,6 @@ export const FireflyAccount = memo<FireflyAccountProps>(function FireflyAccount(
                                 connections,
                             });
                         }}
-                        aria-label="Edit Profile"
                     >
                         <Trans>Edit Profile</Trans>
                     </ClickableButton>

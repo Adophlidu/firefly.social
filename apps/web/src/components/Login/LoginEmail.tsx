@@ -125,6 +125,7 @@ export function LoginEmail() {
                         autoCapitalize="off"
                         spellCheck="false"
                         placeholder={t`Your email address`}
+                        aria-label={t`Your email address`}
                         className="w-full border-0 bg-transparent py-2 pl-9 pr-10 text-base leading-6 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input md:text-sm"
                         value={email}
                         onChange={(ev) => setEmail(ev.currentTarget.value)}
@@ -158,6 +159,7 @@ export function LoginEmail() {
                             autoComplete="one-time-code"
                             spellCheck="false"
                             placeholder={t`One-time passcode`}
+                            aria-label={t`One-time passcode`}
                             className="w-full border-0 bg-transparent py-2 pl-9 pr-10 text-base leading-6 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input md:text-sm"
                             value={passcode}
                             onChange={(ev) => setPasscode(ev.currentTarget.value)}
@@ -191,7 +193,6 @@ export function LoginEmail() {
                     className="flex-none"
                     disabled={loading || !email || !passcode || !isValidEmail || !isValidPasscode}
                     onClick={() => login()}
-                    aria-label="Connect email"
                 >
                     {loading ? (
                         <>

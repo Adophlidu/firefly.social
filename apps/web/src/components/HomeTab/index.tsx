@@ -11,7 +11,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { MenuButton, MenuItem } from '@headlessui/react';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { Suspense, useEffect, useMemo, useRef } from 'react';
 
 import { ActivitiesFilter } from '#/components/HomeTab/ActivitiesFilter.js';
@@ -84,6 +84,7 @@ export function HomeTabs({
     buttonClass?: string;
     containerClass?: string;
 }) {
+    const { t } = useLingui();
     const stablePathname = usePhotoPreviewAwarePathname();
 
     const { hasOpenSwap, setHasOpenSwap } = useTransactionsStateStore(NetworkType.Ethereum);
@@ -247,7 +248,7 @@ export function HomeTabs({
                             // pr-6 + the right-edge fade: a clipped pill reads as "more to scroll",
                             // and at the end of the row the fade only covers the padding.
                             className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 self-stretch overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)]"
-                            aria-label="Tabs"
+                            aria-label={t`Tabs`}
                         >
                             {types[currentTab].map((x) => {
                                 const isActive = x === source;

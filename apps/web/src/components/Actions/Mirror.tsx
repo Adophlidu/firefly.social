@@ -12,7 +12,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { humanize } from '@dimensiondev/utils/nFormatter';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
-import { Plural, Trans } from '@lingui/react/macro';
+import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
@@ -89,6 +89,7 @@ const MirrorUI = memo<MirrorUIProps>(function Mirror({
     shares,
     source,
 }) {
+    const { t } = useLingui();
     const mirrorActionText = useMemo(() => {
         switch (source) {
             case Source.Lens:
@@ -123,7 +124,7 @@ const MirrorUI = memo<MirrorUIProps>(function Mirror({
                             'text-secondarySuccess': hasMirrored,
                         },
                     )}
-                    aria-label="Repost"
+                    aria-label={t`Repost`}
                     onClick={onClick}
                 >
                     <Tooltip
@@ -230,6 +231,7 @@ interface MirrorProps {
 }
 
 export const Mirror = memo<MirrorProps>(function Mirror({ shares = 0, source, disabled = false, post }) {
+    const { t } = useLingui();
     const profile = useCurrentProfile(source);
 
     const isLogin = !!profile?.profileId;
@@ -283,7 +285,7 @@ export const Mirror = memo<MirrorProps>(function Mirror({ shares = 0, source, di
         return (
             <Tooltip placement="top" content={<Trans>Reposts are restricted for this post.</Trans>}>
                 <button
-                    aria-label="Repost"
+                    aria-label={t`Repost`}
                     className="inline-flex size-7 cursor-not-allowed items-center justify-center rounded-full text-second opacity-50 hover:bg-secondarySuccess/[.20]"
                     onClick={(event) => {
                         event.stopPropagation();

@@ -126,7 +126,6 @@ const SignupForm = memo<Props>(function SignupModalContent({ source, onClose, on
                     enablePropagate
                     loading={isSubmitting}
                     disabled={!isDirty || !isValid || isSubmitting}
-                    aria-label="Sign Up"
                 >
                     <Trans>Sign Up</Trans>
                 </ActionButton>

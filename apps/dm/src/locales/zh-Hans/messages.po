@@ -188,6 +188,9 @@ msgstr[0] "成员"
 msgid "Scroll tabs right"
 msgstr "向右滚动标签"
 
+msgid "Tabs"
+msgstr "标签页"
+
 msgid "{displayName} authorization completed."
 msgstr "{displayName} 授权已完成。"
 
@@ -653,6 +656,9 @@ msgstr "连接钱包"
 
 msgid "Preview image"
 msgstr "预览图片"
+
+msgid "Add one vote for {label}"
+msgstr "为 {label} 增加一票"
 
 msgid "Failed to unfollow {displayHandle}."
 msgstr "取消关注 {displayHandle} 失败。"
@@ -1488,6 +1494,9 @@ msgstr "已质押"
 
 msgid "Previous 30 Days"
 msgstr "过去 30 天"
+
+msgid "Remove one vote for {label}"
+msgstr "为 {label} 减少一票"
 
 msgid "Loading 1 skill"
 msgstr "正在加载 1 个技能"

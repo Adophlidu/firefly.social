@@ -188,6 +188,9 @@ msgstr[0] "成員"
 msgid "Scroll tabs right"
 msgstr "向右捲動標籤"
 
+msgid "Tabs"
+msgstr "分頁"
+
 msgid "{displayName} authorization completed."
 msgstr "{displayName} 授權已完成。"
 
@@ -653,6 +656,9 @@ msgstr "連接錢包"
 
 msgid "Preview image"
 msgstr "預覽圖片"
+
+msgid "Add one vote for {label}"
+msgstr "為 {label} 增加一票"
 
 msgid "Failed to unfollow {displayHandle}."
 msgstr "取消追蹤 {displayHandle} 失敗。"
@@ -1488,6 +1494,9 @@ msgstr "已質押"
 
 msgid "Previous 30 Days"
 msgstr "過去 30 天"
+
+msgid "Remove one vote for {label}"
+msgstr "為 {label} 減少一票"
 
 msgid "Loading 1 skill"
 msgstr "正在載入 1 個技能"

@@ -155,8 +155,9 @@ export const LensView = memo(function LensView() {
 
     return (
         <div className="flex flex-col p-6 pt-0 md:w-[400px]">
-            <div
-                className="flex cursor-pointer items-center gap-2 rounded-lg border border-lightHighlight p-2 max-md:hidden"
+            <button
+                type="button"
+                className="flex cursor-pointer items-center gap-2 rounded-lg border border-lightHighlight p-2 outline-none focus-visible:ring-2 focus-visible:ring-highlight max-md:hidden"
                 onClick={() => {
                     history.replace('/orb');
                     TelemetryProvider.captureEvent(EventId.ORB_LOGIN_IN_CLICK, {});
@@ -172,19 +173,20 @@ export const LensView = memo(function LensView() {
                     </span>
                 </div>
                 <ScanIcon className="size-[20px]" />
-            </div>
+            </button>
             <div className="my-3 px-2 text-center text-[14px] leading-[14px] max-md:hidden">
                 {isConnected ? (
                     <Trans>
                         Or select an account from your
-                        <span
-                            className="ml-1 cursor-pointer text-highlight"
+                        <button
+                            type="button"
+                            className="ml-1 cursor-pointer rounded text-highlight outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                             onClick={() => {
                                 openWalletConnectModal({ networkType: NetworkType.Ethereum });
                             }}
                         >
                             current wallet
-                        </span>
+                        </button>
                     </Trans>
                 ) : (
                     <Trans>OR</Trans>
@@ -193,11 +195,17 @@ export const LensView = memo(function LensView() {
 
             {address ? (
                 profiles.length > 0 ? (
-                    <div className="no-scrollbar flex max-h-[278px] flex-col gap-2 overflow-auto max-md:max-h-[calc(100vh_-_136px)]">
+                    <div
+                        role="radiogroup"
+                        className="no-scrollbar flex max-h-[278px] flex-col gap-2 overflow-auto max-md:max-h-[calc(100vh_-_136px)]"
+                    >
                         {profiles.map((profile) => {
                             return (
-                                <div
-                                    className="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-secondaryLine p-2"
+                                <button
+                                    type="button"
+                                    role="radio"
+                                    aria-checked={isSameProfile(currentProfile, profile)}
+                                    className="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-secondaryLine p-2 outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                                     key={profile.profileId}
                                     onClick={() => {
                                         setSelectedProfile(profile);
@@ -223,7 +231,7 @@ export const LensView = memo(function LensView() {
                                         className="shrink-0"
                                         checked={isSameProfile(currentProfile, profile)}
                                     />
-                                </div>
+                                </button>
                             );
                         })}
                     </div>
@@ -246,7 +254,6 @@ export const LensView = memo(function LensView() {
                                             onClick={() => {
                                                 openWalletConnectModal({ networkType: NetworkType.Ethereum });
                                             }}
-                                            aria-label="Change wallet"
                                         >
                                             change
                                         </ClickableButton>{' '}
@@ -271,7 +278,6 @@ export const LensView = memo(function LensView() {
                                                 onClick={() => {
                                                     openWalletConnectModal({ networkType: NetworkType.Ethereum });
                                                 }}
-                                                aria-label="Change wallet"
                                             >
                                                 change
                                             </ClickableButton>{' '}
@@ -291,7 +297,6 @@ export const LensView = memo(function LensView() {
                     loading={loading}
                     onClick={() => login()}
                     className="mt-2 flex-none"
-                    aria-label="Sign to Confirm"
                 >
                     {loading ? <Trans>Signing to confirm</Trans> : <Trans>Sign to Confirm</Trans>}
                 </ActionButton>
@@ -301,7 +306,6 @@ export const LensView = memo(function LensView() {
                     onClick={() => {
                         openWalletConnectModal({ networkType: NetworkType.Ethereum });
                     }}
-                    aria-label="Connect Wallet"
                 >
                     <Trans>Connect Wallet</Trans>
                 </ActionButton>

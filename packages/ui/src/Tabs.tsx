@@ -5,6 +5,7 @@ import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
+import { useLingui } from '@lingui/react/macro';
 import {
     createContext,
     type HTMLProps,
@@ -68,6 +69,7 @@ const TabContext = createContext<TabContextProps>({
 });
 
 export function Tabs<T = string>(props: TabsProps<T>) {
+    const { t } = useLingui();
     const { value, onChange, children, variant = 'solid' } = props;
     const [hiddenLeft, setHiddenLeft] = useState(true);
     const [hiddenRight, setHiddenRight] = useState(true);
@@ -173,7 +175,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
                         'hover:text-highlight absolute left-0 z-10 flex h-full transform-gpu cursor-pointer items-center pl-4 duration-100',
                         hiddenLeft ? 'pointer-events-none opacity-0' : '',
                     )}
-                    aria-label="Scroll tabs left"
+                    aria-label={t`Scroll tabs left`}
                     onClick={() => onScrollTo('left')}
                 >
                     <span className="to-primaryBottom absolute left-0 top-0 h-full w-14 bg-gradient-to-l from-transparent to-55%" />
@@ -187,7 +189,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
                         'hover:text-highlight absolute right-0 z-10 flex h-full transform-gpu cursor-pointer items-center pr-4 duration-100',
                         hiddenRight ? 'pointer-events-none opacity-0' : '',
                     )}
-                    aria-label="Scroll tabs right"
+                    aria-label={t`Scroll tabs right`}
                     onClick={() => onScrollTo('right')}
                 >
                     <span className="to-primaryBottom absolute right-0 top-0 h-full w-14 bg-gradient-to-r from-transparent to-55%" />
@@ -197,7 +199,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
                 </button>
                 <nav
                     className={cn('no-scrollbar flex overflow-x-auto', variantClassName, props.className)}
-                    aria-label="Tabs"
+                    aria-label={t`Tabs`}
                     ref={navRef}
                     onScroll={(event) => throttledUpdateArrows(event.currentTarget)}
                 >

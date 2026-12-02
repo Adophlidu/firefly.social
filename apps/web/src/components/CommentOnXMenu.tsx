@@ -7,7 +7,7 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { humanize } from '@dimensiondev/utils/nFormatter';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
@@ -35,6 +35,7 @@ interface CommentOnXMenuProps {
  *   - "Comment on X always": persist the choice so future clicks skip the menu.
  */
 export const CommentOnXMenu = memo<CommentOnXMenuProps>(function CommentOnXMenu({ post, count = 0 }) {
+    const { t } = useLingui();
     const commentOnX = useCallback(
         (always: boolean) => {
             if (always) usePreferencesState.getState().setPreference('ALWAYS_COMMENT_ON_X', true);
@@ -61,7 +62,7 @@ export const CommentOnXMenu = memo<CommentOnXMenuProps>(function CommentOnXMenu(
             menuButton={
                 <HeadlessMenuButton
                     className="relative flex w-min cursor-pointer items-center text-second hover:text-link md:space-x-2"
-                    aria-label="Comment"
+                    aria-label={t`Comment`}
                     onClick={stopEvent}
                 >
                     <Tooltip

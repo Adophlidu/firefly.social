@@ -234,6 +234,9 @@ msgstr[1] "Miembros"
 msgid "Scroll tabs right"
 msgstr "Desplazar pestañas a la derecha"
 
+msgid "Tabs"
+msgstr "Pestañas"
+
 msgid "{displayName} authorization completed."
 msgstr "Autorización de {displayName} completada."
 
@@ -791,6 +794,9 @@ msgstr "Últimos 7 días"
 
 msgid "Connect Wallet"
 msgstr "Conectar billetera"
+
+msgid "Add one vote for {label}"
+msgstr "Añadir un voto a {label}"
 
 msgid "Where USDC lives"
 msgstr "Dónde está USDC"
@@ -1848,6 +1854,9 @@ msgstr "En staking"
 
 msgid "Previous 30 Days"
 msgstr "Últimos 30 días"
+
+msgid "Remove one vote for {label}"
+msgstr "Quitar un voto a {label}"
 
 msgid "How total stablecoin market cap changed over the past month."
 msgstr "Cómo cambió la capitalización total de stablecoins en el último mes."

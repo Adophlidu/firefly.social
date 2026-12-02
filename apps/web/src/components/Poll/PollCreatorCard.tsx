@@ -85,6 +85,7 @@ export const PollCreatorCard = memo<PollCreatorCardProps>(function PollCreatorCa
                                 className="size-full border-0 bg-transparent placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0"
                                 value={option.label}
                                 placeholder={t`Choice ${index + 1}`}
+                                aria-label={t`Choice ${index + 1}`}
                                 onChange={(e) => onOptionChange(option, e.target.value)}
                                 readOnly={readonly}
                                 maxLength={POLL_PEER_OPTION_MAX_CHARS}

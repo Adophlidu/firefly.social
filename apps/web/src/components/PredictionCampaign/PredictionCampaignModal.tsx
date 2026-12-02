@@ -9,10 +9,12 @@ import urlcat from 'urlcat';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { useComeBack } from '#/hooks/useComeback.js';
+import { useLingui } from '@lingui/react/macro';
 
 const IFRAME_URL = urlcat(SITE_URL, '/prophet-iframe');
 
 export const PredictionCampaignModal = memo(function PredictionCampaignModal() {
+    const { t } = useLingui();
     const onClose = useComeBack();
     const [showIframe, setShowIframe] = useState(false);
     const frameRef = useBridgeFrameRef('activity');
@@ -32,7 +34,7 @@ export const PredictionCampaignModal = memo(function PredictionCampaignModal() {
                     className="mr-2 cursor-pointer text-white hover:opacity-80"
                     size="lg"
                     onClick={() => onClose()}
-                    aria-label="Close"
+                    aria-label={t`Close`}
                 />
             </div>
             <div className="relative flex-1 bg-white md:rounded-t-[32px]">

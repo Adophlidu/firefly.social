@@ -9,6 +9,7 @@ import { memo, useEffect, useState } from 'react';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { useComeBack } from '#/hooks/useComeback.js';
+import { useLingui } from '@lingui/react/macro';
 
 interface ActivityIframeModalProps {
     /** Site-relative url of the activity page to embed. */
@@ -31,6 +32,7 @@ export const ActivityIframeModal = memo(function ActivityIframeModal({
     title,
     dark = false,
 }: ActivityIframeModalProps) {
+    const { t } = useLingui();
     const [isLoaded, setIsLoaded] = useState(false);
     const [showIframe, setShowIframe] = useState(false);
     const frameRef = useBridgeFrameRef('activity');
@@ -55,7 +57,7 @@ export const ActivityIframeModal = memo(function ActivityIframeModal({
                     className="mr-2 cursor-pointer text-white hover:opacity-80"
                     size="lg"
                     onClick={onClose}
-                    aria-label="Close"
+                    aria-label={t`Close`}
                 />
             </div>
             <div className={cn('relative flex-1 overflow-hidden md:rounded-t-[32px]', dark ? undefined : 'bg-white')}>

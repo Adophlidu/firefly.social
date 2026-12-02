@@ -843,6 +843,9 @@ msgstr "가격 {0}"
 msgid "Scroll tabs right"
 msgstr "탭 오른쪽으로 스크롤"
 
+msgid "Tabs"
+msgstr "탭"
+
 #. placeholder {0}: post.mirrors.length - 1
 msgid "<0>You</0> and {0} others recasted"
 msgstr "<0>회원님</0>과 {0}명이 리포스트했습니다"
@@ -2805,6 +2808,9 @@ msgstr "리뷰"
 msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain prediction markets with your social feed! We welcome you to join as an early contributor, starting with our <2>content bounty tasks</2>!</0><3>💰 Users who produce high-quality content can each earn <4>100 USDC</4>.</3><5>🧩 Create a post on Firefly to share your Polymarket trading story. You can talk about your predictions, trading strategies, insights, successes, or even failures on Polymarket. Submissions will be evaluated based on content quality, creativity, depth, readability, and reach. Winners will be announced on <6>@thefireflyapp</6> and contacted via DM.</5><7>📌 How to participate:</7><8><9><10>Create</10> an article or long thread sharing your <11>Polymarket trading story</11>, and publish it on any social platform supported by Firefly.</9><12><13>Follow & Mention</13> <14>@thefireflyapp</14>.</12><15><16>Register</16> your submission by filling out this form.</15></8>"
 msgstr "<0>Firefly가 <1>Polymarket 거래</1>를 출시하여 온체인 예측 시장을 소셜 피드와 연결합니다! <2>콘텐츠 바운티 작업</2>부터 시작해 초기 기여자로 참여해 주세요!</0><3>💰 고품질 콘텐츠를 제작한 사용자는 각각 <4>100 USDC</4>를 받을 수 있습니다.</3><5>🧩 Firefly에 Polymarket 거래 이야기를 공유하는 게시물을 작성하세요. 예측, 거래 전략, 인사이트, 성공 또는 실패를 이야기할 수 있습니다. 제출물은 콘텐츠 품질, 창의성, 깊이, 가독성 및 도달 범위를 기준으로 평가됩니다. 수상자는 <6>@thefireflyapp</6>에서 발표되며 DM으로 연락드립니다.</5><7>📌 참여 방법:</7><8><9><10>작성</10> Firefly가 지원하는 소셜 플랫폼에 <11>Polymarket 거래 이야기</11>를 담은 아티클 또는 긴 스레드를 게시하세요.</9><12><13>팔로우 및 멘션</13> <14>@thefireflyapp</14>.</12><15><16>등록</16> 이 양식을 작성하여 제출물을 등록하세요.</15></8>"
 
+msgid "Add one vote for {label}"
+msgstr "{label}에 1표 추가"
+
 msgid "The post-only order would execute immediately."
 msgstr "포스트온리 주문이 즉시 체결됩니다."
 
@@ -4251,6 +4257,12 @@ msgstr "럭키 드롭이 생성되었습니다"
 msgid "Data"
 msgstr "데이터"
 
+msgid "Refresh QR code"
+msgstr "QR 코드 새로고침"
+
+msgid "Gasless"
+msgstr "가스비 무료"
+
 msgid "New order size"
 msgstr "새 주문 수량"
 
@@ -4768,6 +4780,9 @@ msgstr "트렌딩 프로젝트가 없어요"
 
 msgid "GIF count limit reached"
 msgstr "GIF 개수 한도에 도달했습니다"
+
+msgid "Opening Firefly Wallet"
+msgstr "Firefly 지갑 여는 중"
 
 msgid "Spreadsheet"
 msgstr "스프레드시트"
@@ -6868,6 +6883,9 @@ msgstr "모두 취소"
 
 msgid "Verified by Farcaster"
 msgstr "Farcaster 인증"
+
+msgid "Remove one vote for {label}"
+msgstr "{label}에서 1표 빼기"
 
 msgid "Export data"
 msgstr "데이터 내보내기"

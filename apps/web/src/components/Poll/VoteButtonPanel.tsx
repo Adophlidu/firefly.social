@@ -118,12 +118,7 @@ export const VoteButtonPanel = memo<VoteButtonPanelProps>(function VoteButtonPan
                 </ClickableButton>
             ))}
             {isMultiple && selectedOptions.length ? (
-                <ActionButton
-                    className="mt-3 flex-none"
-                    loading={loading}
-                    onClick={() => handleVote()}
-                    aria-label="Submit vote"
-                >
+                <ActionButton className="mt-3 flex-none" loading={loading} onClick={() => handleVote()}>
                     <Trans>Vote</Trans>
                 </ActionButton>
             ) : null}

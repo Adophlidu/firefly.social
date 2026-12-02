@@ -5,7 +5,7 @@ import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { humanize, nFormatter } from '@dimensiondev/utils/nFormatter';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
 
@@ -28,6 +28,7 @@ export const Comment = memo<CommentProps>(function Comment({
     hiddenCount = false,
     commentComposeOptions,
 }) {
+    const { t } = useLingui();
     const count = post.stats?.comments ?? 0;
 
     const {
@@ -76,7 +77,7 @@ export const Comment = memo<CommentProps>(function Comment({
                         'inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-link/[0.2] hover:text-link focus:outline-none focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
                         commentDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
                     )}
-                    aria-label="Comment"
+                    aria-label={t`Comment`}
                     onClick={() => {
                         // `toast` (continue on X), `restricted` (Lens rule gate), and
                         // `tooltip` (legacy reply rules) still route through onComment
