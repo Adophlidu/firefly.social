@@ -39,7 +39,8 @@ export interface OpenGraphCardProps {
  * `og.isLarge` switches between the hero layout and the compact side-thumbnail
  * layout; `minimized` squeezes a large OG into a horizontal card (image left,
  * text right) when the post surfaces its own media or other rich embeds;
- * without an image it degrades to `PureLink`. The app owns the isLarge and
+ * without an image it degrades to `PureLink`, or renders nothing when
+ * neither a title nor a description was parsed. The app owns the isLarge and
  * minimized decisions and the oembed fetch — see apps/web
  * `components/Oembed/Embed.tsx`.
  */
@@ -53,6 +54,8 @@ export const OpenGraphCard = memo<OpenGraphCardProps>(function OpenGraphCard({
     if (!parsed) return null;
 
     if (!og.image) {
+        // Nothing parsed beyond the url: skip the card.
+        if (!og.title && !og.description) return null;
         return (
             <PureLink
                 url={og.url}

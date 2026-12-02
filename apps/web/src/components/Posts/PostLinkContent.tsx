@@ -13,7 +13,6 @@ import { OembedLayout } from '#/components/Oembed/index.js';
 import { checkIfHasRedPacket } from '#/components/Posts/PostBodyContent.js';
 import { PredictionEventCard } from '#/components/Posts/PredictionEventCard.js';
 import { PredictionProfileCard } from '#/components/Posts/PredictionProfileCard.js';
-import { PureLink } from '#/components/Posts/PureLink.js';
 import { Quote } from '#/components/Posts/Quote.js';
 import { TweetSpace } from '#/components/Posts/TweetSpace.js';
 import { SnapLayout } from '#/components/Snap/Layout.js';
@@ -72,10 +71,8 @@ export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkConte
         [collapseFrames, data?.frame, url],
     );
 
-    // If the url occurs in the content, it might be rendered as an embed card as well.
-    const isInContent = !!post.metadata.content?.content?.includes(url);
     const isTwitterArticleUrl = TWITTER_ARTICLE_REGEX.test(url);
-    // Images already carry the post visually; skip the OG and plain link cards.
+    // Images already carry the post visually; skip the OG card.
     const hasImages = hasPostImageAttachments(post);
 
     // TwitterArticleBody already renders the article this tweet publishes.
@@ -85,10 +82,8 @@ export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkConte
         return <TokenCard className="mt-2" address={farcasterToken.address} />;
     }
 
-    if (!data) {
-        if (isInContent && !hasImages) return <PureLink url={url} className="mt-2" />;
-        return null;
-    }
+    // No parsed OG: a bare domain card adds nothing, the link is already in the text.
+    if (!data) return null;
 
     return (
         <>
