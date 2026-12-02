@@ -82,6 +82,9 @@ msgstr "Opera con cripto y acciones"
 msgid "AHR999 Indicator"
 msgstr "Indicador AHR999"
 
+msgid "Edit & publish"
+msgstr ""
+
 msgid "Get the app"
 msgstr "Descargar la app"
 
@@ -1344,6 +1347,9 @@ msgstr "Error al colocar la orden de compra. "
 msgid "Sign Transaction"
 msgstr "Firmar transacción"
 
+msgid "Draft"
+msgstr ""
+
 msgid "Domain"
 msgstr "Dominio"
 
@@ -2112,6 +2118,10 @@ msgstr "Confirmando su transacción..."
 
 msgid "exit {exitCode}"
 msgstr "salida {exitCode}"
+
+#. placeholder {0}: PLATFORM_NAME[platform]
+msgid "Over the {0} limit"
+msgstr ""
 
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"

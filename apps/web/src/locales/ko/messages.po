@@ -180,6 +180,9 @@ msgstr "Telegram을 연결하면 Telegram에서 Firefly AI와 채팅할 수 있�
 msgid "Followed @{0} on {sourceName}"
 msgstr "{sourceName}에서 @{0}을(를) 팔로우했습니다"
 
+msgid "Edit & publish"
+msgstr ""
+
 msgid "Unpin {marketDisplayName}"
 msgstr "{marketDisplayName} 고정 해제"
 
@@ -5275,6 +5278,10 @@ msgstr "EVM"
 
 msgid "exit {exitCode}"
 msgstr "종료 {exitCode}"
+
+#. placeholder {0}: PLATFORM_NAME[platform]
+msgid "Over the {0} limit"
+msgstr ""
 
 msgid "This Email is already linked"
 msgstr "이 이메일은 이미 연결되어 있습니다"

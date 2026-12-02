@@ -180,6 +180,9 @@ msgstr "Telegram を接続すると、Telegram 上で Firefly AI とチャット
 msgid "Followed @{0} on {sourceName}"
 msgstr "{sourceName} で @{0} をフォローしました"
 
+msgid "Edit & publish"
+msgstr ""
+
 msgid "Unpin {marketDisplayName}"
 msgstr "{marketDisplayName} のピン留めを解除"
 
@@ -5275,6 +5278,10 @@ msgstr "EVM"
 
 msgid "exit {exitCode}"
 msgstr "終了 {exitCode}"
+
+#. placeholder {0}: PLATFORM_NAME[platform]
+msgid "Over the {0} limit"
+msgstr ""
 
 msgid "This Email is already linked"
 msgstr "このメールは既にリンクされています"

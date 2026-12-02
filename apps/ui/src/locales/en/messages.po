@@ -49,6 +49,9 @@ msgstr "BTC Funding Rate"
 msgid "AHR999 Indicator"
 msgstr "AHR999 Indicator"
 
+msgid "Edit & publish"
+msgstr "Edit & publish"
+
 msgid "Get the app"
 msgstr "Get the app"
 
@@ -653,6 +656,9 @@ msgstr "Rejected"
 msgid "Sign Transaction"
 msgstr "Sign Transaction"
 
+msgid "Draft"
+msgstr "Draft"
+
 msgid "Domain"
 msgstr "Domain"
 
@@ -1020,6 +1026,10 @@ msgstr "Executed"
 
 msgid "exit {exitCode}"
 msgstr "exit {exitCode}"
+
+#. placeholder {0}: PLATFORM_NAME[platform]
+msgid "Over the {0} limit"
+msgstr "Over the {0} limit"
 
 msgid "Hide results"
 msgstr "Hide results"

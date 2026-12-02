@@ -180,6 +180,9 @@ msgstr "連接 Telegram，即可在 Telegram 裡和 Firefly AI 聊天。"
 msgid "Followed @{0} on {sourceName}"
 msgstr "已在 {sourceName} 上追蹤 @{0}"
 
+msgid "Edit & publish"
+msgstr ""
+
 msgid "Unpin {marketDisplayName}"
 msgstr "取消釘選 {marketDisplayName}"
 
@@ -5275,6 +5278,10 @@ msgstr "EVM"
 
 msgid "exit {exitCode}"
 msgstr "結束 {exitCode}"
+
+#. placeholder {0}: PLATFORM_NAME[platform]
+msgid "Over the {0} limit"
+msgstr ""
 
 msgid "This Email is already linked"
 msgstr "此電子郵件已綁定"

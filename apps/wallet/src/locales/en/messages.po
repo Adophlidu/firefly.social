@@ -82,6 +82,9 @@ msgstr "Trading crypto and stock assets"
 msgid "AHR999 Indicator"
 msgstr "AHR999 Indicator"
 
+msgid "Edit & publish"
+msgstr "Edit & publish"
+
 msgid "Get the app"
 msgstr "Get the app"
 
@@ -1344,6 +1347,9 @@ msgstr "Failed to place buy order. "
 msgid "Sign Transaction"
 msgstr "Sign Transaction"
 
+msgid "Draft"
+msgstr "Draft"
+
 msgid "Domain"
 msgstr "Domain"
 
@@ -2112,6 +2118,10 @@ msgstr "Confirming your transaction..."
 
 msgid "exit {exitCode}"
 msgstr "exit {exitCode}"
+
+#. placeholder {0}: PLATFORM_NAME[platform]
+msgid "Over the {0} limit"
+msgstr "Over the {0} limit"
 
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"

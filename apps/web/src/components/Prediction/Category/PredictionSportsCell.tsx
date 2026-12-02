@@ -401,9 +401,7 @@ const OutcomePriceButton = memo<{
                         outcomeIndex={team.outcomeIndex}
                         className={cn(
                             'flex items-center justify-center gap-1 rounded-lg px-2 text-sm',
-                            validColor
-                                ? ''
-                                : 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main',
+                            validColor ? '' : 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main',
                             className,
                         )}
                         style={

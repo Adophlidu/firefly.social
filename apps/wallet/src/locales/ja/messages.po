@@ -81,6 +81,9 @@ msgstr "暗号資産と株式を取引"
 msgid "AHR999 Indicator"
 msgstr "AHR999 指標"
 
+msgid "Edit & publish"
+msgstr ""
+
 msgid "Get the app"
 msgstr "アプリを入手"
 
@@ -1339,6 +1342,9 @@ msgstr "買い注文の発注に失敗しました。"
 msgid "Sign Transaction"
 msgstr "トランザクションに署名"
 
+msgid "Draft"
+msgstr ""
+
 msgid "Domain"
 msgstr "ドメイン"
 
@@ -2101,6 +2107,10 @@ msgstr "トランザクションを確認中..."
 
 msgid "exit {exitCode}"
 msgstr "終了 {exitCode}"
+
+#. placeholder {0}: PLATFORM_NAME[platform]
+msgid "Over the {0} limit"
+msgstr ""
 
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"

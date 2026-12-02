@@ -81,6 +81,9 @@ msgstr "交易加密與股票資產"
 msgid "AHR999 Indicator"
 msgstr "AHR999 指標"
 
+msgid "Edit & publish"
+msgstr ""
+
 msgid "Get the app"
 msgstr "下載 App"
 
@@ -1339,6 +1342,9 @@ msgstr "下單買入失敗。"
 msgid "Sign Transaction"
 msgstr "簽署交易"
 
+msgid "Draft"
+msgstr ""
+
 msgid "Domain"
 msgstr "網域"
 
@@ -2101,6 +2107,10 @@ msgstr "正在確認交易..."
 
 msgid "exit {exitCode}"
 msgstr "結束 {exitCode}"
+
+#. placeholder {0}: PLATFORM_NAME[platform]
+msgid "Over the {0} limit"
+msgstr ""
 
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"

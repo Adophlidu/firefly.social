@@ -81,6 +81,9 @@ msgstr "암호화폐와 주식 자산 거래"
 msgid "AHR999 Indicator"
 msgstr "AHR999 지표"
 
+msgid "Edit & publish"
+msgstr ""
+
 msgid "Get the app"
 msgstr "앱 받기"
 
@@ -1339,6 +1342,9 @@ msgstr "매수 주문 실패. "
 msgid "Sign Transaction"
 msgstr "트랜잭션 서명"
 
+msgid "Draft"
+msgstr ""
+
 msgid "Domain"
 msgstr "도메인"
 
@@ -2101,6 +2107,10 @@ msgstr "트랜잭션 확인 중..."
 
 msgid "exit {exitCode}"
 msgstr "종료 {exitCode}"
+
+#. placeholder {0}: PLATFORM_NAME[platform]
+msgid "Over the {0} limit"
+msgstr ""
 
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
