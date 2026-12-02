@@ -98,7 +98,8 @@ export function TopProfileMenuItem({ profile, identity }: { profile: FireflyProf
                         'bg-lensPrimary text-lensText': source === Source.Lens,
                         'bg-mainLight text-white': source === Source.Twitter,
                         'bg-bskyPrimary text-white': source === Source.Bsky,
-                        'bg-highlight text-white': isWalletProfile && (isWalletMix || (!isHacked && !isRisky)),
+                        'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main':
+                            isWalletProfile && (isWalletMix || (!isHacked && !isRisky)),
                         'outline outline-[0.5px] outline-current': isCurrentSource,
                     })}
                 >

@@ -75,7 +75,7 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
                             className={cn(
                                 'flex h-6 cursor-pointer list-none justify-center rounded-md px-1.5 text-xs leading-6 outline-none focus-visible:ring-2 focus-visible:ring-highlight lg:flex-initial lg:justify-start',
                                 platform === tab.platformType
-                                    ? 'bg-highlight text-white'
+                                    ? 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main'
                                     : 'bg-thirdMain text-second hover:text-highlight',
                             )}
                             onClick={() => setPlatform(tab.platformType)}

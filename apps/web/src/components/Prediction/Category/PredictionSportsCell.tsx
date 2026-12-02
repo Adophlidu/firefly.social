@@ -32,12 +32,19 @@ import { getPenaltyScore } from '#/helpers/prediction/penaltyShootout.js';
 import { isPenaltyPeriod } from '#/helpers/prediction/sportScoreUtils.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSportsTeamName.js';
+import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 
 interface Props {
     model: PredictionSportsCellViewModel;
     className?: string;
     onLinkClick?: () => void;
     prefetch?: boolean;
+}
+
+function isValidHexColor(color: string | undefined): color is string {
+    if (!color) return false;
+    const hex = color.replace('#', '').trim();
+    return /^[0-9A-Fa-f]{3}$|^[0-9A-Fa-f]{6}$/.test(hex);
 }
 
 export const PredictionSportsCell = memo<Props>(function PredictionSportsCell({
@@ -381,6 +388,7 @@ const OutcomePriceButton = memo<{
 }>(function OutcomePriceButton({ team, className }) {
     const abbreviation = team.abbreviation?.toUpperCase();
     const resolveTeamName = useLocalizedSportsTeamName();
+    const hasValidColor = isValidHexColor(team.color);
 
     return (
         <TextOverflowTooltip
@@ -393,15 +401,17 @@ const OutcomePriceButton = memo<{
                         outcomeIndex={team.outcomeIndex}
                         className={cn(
                             'flex items-center justify-center gap-1 rounded-lg px-2 text-sm',
-                            team.color
-                                ? 'text-white'
-                                : 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main',
+                            hasValidColor ? '' : 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main',
                             className,
                         )}
-                        style={team.color ? { backgroundColor: team.color } : undefined}
+                        style={
+                            hasValidColor
+                                ? { backgroundColor: team.color, color: getReadableTextColor(team.color) }
+                                : undefined
+                        }
                     >
                         {abbreviation ? (
-                            <span className="min-w-0 truncate font-medium opacity-80" ref={ref}>
+                            <span className="min-w-0 truncate font-medium" ref={ref}>
                                 {abbreviation}
                             </span>
                         ) : null}

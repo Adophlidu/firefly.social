@@ -33,7 +33,7 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                     type="button"
                     aria-pressed={category === 'rwa'}
                     className={cn('h-6 rounded-lg px-1.5 text-sm font-medium leading-6', {
-                        'bg-highlight text-white': category === 'rwa',
+                        'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main': category === 'rwa',
                         'bg-lightBg text-second': category !== 'rwa',
                     })}
                     onClick={() => setCategory('rwa')}
@@ -44,7 +44,7 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                     type="button"
                     aria-pressed={category === 'coins'}
                     className={cn('h-6 rounded-lg px-1.5 text-sm font-medium leading-6', {
-                        'bg-highlight text-white': category === 'coins',
+                        'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main': category === 'coins',
                         'bg-lightBg text-second': category !== 'coins',
                     })}
                     onClick={() => setCategory('coins')}
@@ -55,7 +55,7 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                     type="button"
                     aria-pressed={category === 'dex'}
                     className={cn('h-6 rounded-lg px-1.5 text-sm font-medium leading-6', {
-                        'bg-highlight text-white': category === 'dex',
+                        'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main': category === 'dex',
                         'bg-lightBg text-second': category !== 'dex',
                     })}
                     onClick={() => setCategory('dex')}

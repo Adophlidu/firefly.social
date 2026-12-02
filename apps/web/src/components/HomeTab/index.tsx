@@ -265,7 +265,7 @@ export function HomeTabs({
                                             // scroller is stretched to the row so it does not clip the target
                                             "max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']",
                                             isActive
-                                                ? 'bg-highlight text-white'
+                                                ? 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main'
                                                 : 'bg-thirdMain text-second hover:text-highlight',
                                         )}
                                         onClick={(event) => {
