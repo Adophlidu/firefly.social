@@ -119,6 +119,9 @@ function InlineComposeUI({
 }: Pick<InlineComposeProps, 'placeholder' | 'className' | 'onSent'> & { openProps: ComposeModalOpenProps }) {
     const owner = `inline:${useId()}`;
     const active = useComposeSessionStore((state) => state.owner === owner);
+    const modalOwns = useComposeSessionStore((state) => state.owner === COMPOSE_MODAL_OWNER);
+    // The composer as it looked when the modal took the stores, shown unchanged until they come back.
+    const [frozenHtml, setFrozenHtml] = useState<string | null>(null);
     const [router] = useState(createInlineComposeRouter);
     const [editor] = useLexicalComposerContext();
     const setEditorContent = useSetEditorContent();
@@ -153,7 +156,11 @@ function InlineComposeUI({
     // alive by cacheComponents run this cleanup when hidden, which parks the unsent content.
     useLayoutEffect(() => {
         claim(false);
-        const unsubscribe = useComposeSessionStore.subscribe((state) => {
+        const unsubscribe = useComposeSessionStore.subscribe((state, prev) => {
+            // The modal takes the stores before React re-renders, so the editing view is still in the DOM.
+            if (state.owner === COMPOSE_MODAL_OWNER && prev.owner !== COMPOSE_MODAL_OWNER) {
+                setFrozenHtml(prev.owner === owner ? (containerRef.current?.innerHTML ?? null) : null);
+            }
             if (state.owner === null) claim(false);
         });
         return () => {
@@ -258,6 +265,8 @@ function InlineComposeUI({
                 <ComposeModalContext.Provider value={context}>
                     <RouterProvider router={router} />
                 </ComposeModalContext.Provider>
+            ) : modalOwns && frozenHtml ? (
+                <div className="contents" inert dangerouslySetInnerHTML={{ __html: frozenHtml }} />
             ) : (
                 <div className="flex gap-3">
                     <InlineComposeAvatar fireflyLens={openProps.useFireflyLensAccount} />
