@@ -9580,3 +9580,9 @@ msgstr "Likes"
 
 msgid "Please confirm the login with Farcaster."
 msgstr "Please confirm the login with Farcaster."
+
+msgid "Photo by @{handle}"
+msgstr "Photo by @{handle}"
+
+msgid "Photo {n}"
+msgstr "Photo {n}"

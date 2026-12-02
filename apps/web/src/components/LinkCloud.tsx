@@ -48,7 +48,7 @@ export function LinkCloud() {
 
     return (
         <nav className="flex flex-wrap gap-x-[12px] gap-y-2 px-3 pb-20 text-xs text-second lg:px-0">
-            <span className="font-bold text-gray-500">© {2026} Firefly</span>
+            <span className="font-bold text-gray-500 dark:text-gray-400">© {2026} Firefly</span>
             {compact(links)
                 .filter((item) => item.visible)
                 .map(({ name, link, self }, index) =>

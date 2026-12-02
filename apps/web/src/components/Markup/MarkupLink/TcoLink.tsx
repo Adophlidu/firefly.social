@@ -22,7 +22,7 @@ export function TcoLink({ title, post }: { title: string; post?: Post }) {
     return (
         <Link
             href={href}
-            className="text-highlight hover:underline"
+            className="text-highlight underline"
             onClick={stopPropagation}
             target="_blank"
             rel="noreferrer noopener"

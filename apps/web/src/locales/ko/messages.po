@@ -9533,3 +9533,9 @@ msgstr "좋아요"
 
 msgid "Please confirm the login with Farcaster."
 msgstr "Farcaster로 로그인을 확인해 주세요."
+
+msgid "Photo by @{handle}"
+msgstr "@{handle}님의 사진"
+
+msgid "Photo {n}"
+msgstr "사진 {n}"

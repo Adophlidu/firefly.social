@@ -56,12 +56,16 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
                 e.stopPropagation();
             }}
         >
-            <div className="grid grid-cols-[20px_auto_20px] grid-rows-1 text-main" onClick={onClose}>
-                <div className="col-start-2 text-center text-sm font-bold leading-[18px] text-main">
+            <button
+                type="button"
+                className="grid w-full cursor-pointer grid-cols-[20px_auto_20px] grid-rows-1 rounded-md text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight"
+                onClick={onClose}
+            >
+                <span className="col-start-2 block text-center text-sm font-bold leading-[18px] text-main">
                     <Trans>View similar symbols</Trans>
-                </div>
-                <ChevronUpIcon className="cursor-pointer" width={20} height={20} />
-            </div>
+                </span>
+                <ChevronUpIcon width={20} height={20} />
+            </button>
             <div className="flex gap-2">
                 {tabs.map((tab) => {
                     return (

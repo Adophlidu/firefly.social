@@ -135,14 +135,14 @@ export const dataDisplayCategory: CatalogCategory = {
                                 <strong className="text-2xl font-bold">120.5</strong>
                                 <span className="bg-secondary/30 size-6 rounded-full" aria-hidden />
                             </div>
-                            <div className="text-sm text-gray-500">≈ $240.32</div>
+                            <div className="text-sm text-gray-500 dark:text-gray-400">≈ $240.32</div>
                         </div>
                     ),
                     usage: `<div className="flex items-center gap-1">
   <strong className="text-2xl font-bold">120.5</strong>
   <TokenIcon className="size-6" />
 </div>
-<div className="text-sm text-gray-500">≈ $240.32</div>`,
+<div className="text-sm text-gray-500 dark:text-gray-400">≈ $240.32</div>`,
                 },
             ],
         },

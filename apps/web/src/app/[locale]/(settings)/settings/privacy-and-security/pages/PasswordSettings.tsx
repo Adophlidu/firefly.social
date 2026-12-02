@@ -89,6 +89,7 @@ function ToggleSyncSessionSwitch({
             checked={checked}
             onChange={onSwitch}
             size="md"
+            aria-label={t`Multi-device login`}
         />
     );
 }

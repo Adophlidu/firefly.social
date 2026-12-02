@@ -37,7 +37,9 @@ export function TokenValue({ className, token, amount, chainId: overrideChainId,
                 <strong className="text-2xl font-bold">{amount}</strong>
                 <TokenIcon token={formatFungibleTokenToDebankToken(token)} tokenSize={24} disableChainIcon />
             </div>
-            {priceUSD ? <div className="text-sm text-gray-500">{`\u2248 ${priceUSD ?? '0'}`}</div> : null}
+            {priceUSD ? (
+                <div className="text-sm text-gray-500 dark:text-gray-400">{`\u2248 ${priceUSD ?? '0'}`}</div>
+            ) : null}
         </div>
     ) : null;
 }

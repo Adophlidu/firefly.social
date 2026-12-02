@@ -9,6 +9,7 @@ import { MusicIcon } from '@dimensiondev/icons/MusicIcon';
 import { PlayIcon } from '@dimensiondev/icons/PlayIcon';
 import { ImageCarousel } from '@dimensiondev/ui/ImageCarousel';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { memo, type SyntheticEvent, useCallback, useMemo } from 'react';
@@ -63,6 +64,15 @@ const getClass = (size: number) => {
         row: '',
     };
 };
+
+// A photo link takes its name from the image's alt text; without one it needs a fallback name.
+function getPhotoLinkLabel(post: Post, attachment: Attachment, index: number) {
+    if (attachment.type !== AttachmentType.Image || attachment.alt?.trim()) return;
+    const handle = post.author.handle;
+    if (handle) return t`Photo by @${handle}`;
+    const n = index + 1;
+    return t`Photo ${n}`;
+}
 
 interface AttachmentsProps {
     post: Post;
@@ -134,6 +144,7 @@ const AttachmentGridItem = memo<AttachmentGridItemProps>(function AttachmentGrid
             post={post}
             index={index}
             disablePreview={!SUPPORTED_PREVIEW_MEDIA_TYPES.includes(attachment.type)}
+            ariaLabel={getPhotoLinkLabel(post, attachment, index)}
         >
             {media}
         </WithPreviewLink>
@@ -275,6 +286,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                     post={post}
                     index={0}
                     disablePreview={!SUPPORTED_PREVIEW_MEDIA_TYPES.includes(asset.type)}
+                    ariaLabel={getPhotoLinkLabel(post, asset, 0)}
                 >
                     {singleAttachmentMedia}
                 </WithPreviewLink>
@@ -289,6 +301,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                             ? { id: `${index}-${item.url}`, src: '' }
                             : {
                                   id: `${index}-${item.attachment.uri}`,
+                                  alt: item.attachment.alt,
                                   src:
                                       item.attachment.type === AttachmentType.Image
                                           ? formatImageUrl(item.attachment.uri, IMAGE_KIT_ATTACHMENT)
@@ -310,7 +323,11 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                             );
                         }
                         return (
-                            <WithPreviewLink post={post} index={item.index}>
+                            <WithPreviewLink
+                                post={post}
+                                index={item.index}
+                                ariaLabel={getPhotoLinkLabel(post, item.attachment, item.index)}
+                            >
                                 {img}
                             </WithPreviewLink>
                         );

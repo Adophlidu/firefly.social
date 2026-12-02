@@ -46,7 +46,7 @@ function FireflyMarkupLink({ href, title, className, children }: MarkupLinkCompo
         <Link
             href={href}
             title={title ?? undefined}
-            className={cn('text-highlight hover:underline', className)}
+            className={cn('text-highlight underline', className)}
             target="_blank"
             rel="noreferrer noopener"
             onClick={stopPropagation}

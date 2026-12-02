@@ -14,6 +14,8 @@ interface WithPreviewLinkProps {
     children: ReactNode;
     useModal?: boolean;
     prefetch?: boolean;
+    /** Accessible name for the link when the media inside has no alt text of its own. */
+    ariaLabel?: string;
 }
 
 export const WithPreviewLink = memo<WithPreviewLinkProps>(function WithPreviewLink({
@@ -23,6 +25,7 @@ export const WithPreviewLink = memo<WithPreviewLinkProps>(function WithPreviewLi
     index,
     useModal = false,
     prefetch = false,
+    ariaLabel,
 }) {
     const isPostPage = useIsPostDetailPage();
 
@@ -41,6 +44,7 @@ export const WithPreviewLink = memo<WithPreviewLinkProps>(function WithPreviewLi
             href={getPostImageUrl(post, index, isPostPage)}
             scroll={false}
             onClick={stopPropagation}
+            aria-label={ariaLabel}
         >
             {children}
         </Link>
