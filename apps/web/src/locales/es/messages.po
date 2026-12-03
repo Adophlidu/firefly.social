@@ -7379,6 +7379,9 @@ msgstr "Fuentes"
 msgid "Price History"
 msgstr "Historial de precios"
 
+msgid "Failed to read avatar file, please try again."
+msgstr ""
+
 msgid "My Accounts"
 msgstr "Mis Cuentas"
 
