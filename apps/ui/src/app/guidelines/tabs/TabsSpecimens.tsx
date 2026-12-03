@@ -52,14 +52,14 @@ export const FilterChipSpecimen = memo(function FilterChipSpecimen() {
 export const HandRolledUnderlineSpecimen = memo(function HandRolledUnderlineSpecimen() {
     const [active, setActive] = useState(TABS[0]);
     return (
-        <nav className="border-line flex w-72 gap-4 border-b">
+        <nav className="flex w-72 gap-4 border-b border-line">
             {TABS.map((tab) => (
                 <button
                     key={tab}
                     type="button"
                     className={cn(
                         'h-10 border-b-2 text-sm font-bold',
-                        active === tab ? 'border-highlight text-highlight' : 'text-third border-transparent',
+                        active === tab ? 'border-highlight text-highlight' : 'border-transparent text-third',
                     )}
                     onClick={() => setActive(tab)}
                 >

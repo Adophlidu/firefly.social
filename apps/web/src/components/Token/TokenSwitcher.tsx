@@ -50,7 +50,7 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
         <div
             {...rest}
             className={cn(
-                'border-line bg-primaryBottom flex cursor-default flex-col gap-2 rounded-2xl border px-3 py-[7px]',
+                'flex cursor-default flex-col gap-2 rounded-2xl border border-line bg-primaryBottom px-3 py-[7px]',
                 rest.className,
             )}
             onClick={(e) => {
@@ -59,10 +59,10 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
         >
             <button
                 type="button"
-                className="text-main focus-visible:ring-highlight grid w-full cursor-pointer grid-cols-[20px_auto_20px] grid-rows-1 rounded-md outline-none focus-visible:ring-2"
+                className="grid w-full cursor-pointer grid-cols-[20px_auto_20px] grid-rows-1 rounded-md text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                 onClick={onClose}
             >
-                <span className="text-main col-start-2 block text-center text-sm font-bold leading-[18px]">
+                <span className="col-start-2 block text-center text-sm font-bold leading-[18px] text-main">
                     <Trans>View similar symbols</Trans>
                 </span>
                 <ChevronUpIcon width={20} height={20} />
@@ -106,22 +106,22 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
                                 size={32}
                             />
                             <div className="flex flex-col">
-                                <div className="text-main text-base font-bold leading-4">{tokenInfo.name}</div>
-                                <div className="text-small text-secondary font-bold uppercase leading-4">
+                                <div className="text-base font-bold leading-4 text-main">{tokenInfo.name}</div>
+                                <div className="text-small font-bold uppercase leading-4 text-secondary">
                                     {tokenInfo.symbol}
                                 </div>
                             </div>
                             <div className="ml-auto flex flex-col items-end">
-                                <div className="text-main text-base font-bold leading-4">
+                                <div className="text-base font-bold leading-4 text-main">
                                     ${renderShrankPrice(formatPrice(market_data?.token_price_usd) ?? '-')}
                                 </div>
                                 {isNumber(market_data?.price_change_percentage_24h) ? (
-                                    <div className="text-small text-secondary flex items-center font-bold uppercase leading-4">
+                                    <div className="flex items-center text-small font-bold uppercase leading-4 text-secondary">
                                         <ChevronUpIcon
                                             width={16}
                                             height={16}
                                             className={
-                                                isUp ? 'text-success shrink-0' : 'text-danger shrink-0 rotate-180'
+                                                isUp ? 'shrink-0 text-success' : 'shrink-0 rotate-180 text-danger'
                                             }
                                         />
                                         <span className={isUp ? 'text-success' : 'text-danger'}>
@@ -129,7 +129,7 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
                                         </span>
                                     </div>
                                 ) : (
-                                    <div className="text-small text-secondary flex items-center font-bold uppercase leading-4">
+                                    <div className="flex items-center text-small font-bold uppercase leading-4 text-secondary">
                                         <span>-</span>
                                     </div>
                                 )}

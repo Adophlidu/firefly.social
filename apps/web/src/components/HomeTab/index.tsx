@@ -188,13 +188,13 @@ export function HomeTabs({
                                             <MenuItem key={tab}>
                                                 <TabLink
                                                     href={resolveHomeUrl(tab, type)}
-                                                    className="data-[focus]:bg-bg block min-w-[160px]"
+                                                    className="block min-w-[160px] data-[focus]:bg-bg"
                                                 >
                                                     <MenuListItem
                                                         title={tabLabels[tab]}
                                                         trailing={
                                                             tab === currentTab ? (
-                                                                <CheckIcon className="text-highlight size-4 shrink-0" />
+                                                                <CheckIcon className="size-4 shrink-0 text-highlight" />
                                                             ) : null
                                                         }
                                                     />
@@ -227,10 +227,10 @@ export function HomeTabs({
                                         href={resolveHomeUrl(tab, nextSource)}
                                         aria-current={isActive ? 'page' : undefined}
                                         className={cn(
-                                            'active:bg-main/10 md:hover:text-highlight h-[43px] cursor-pointer whitespace-nowrap border-b-4 !px-2 text-center text-base font-bold leading-[43px] md:!h-[45px] md:!px-4 md:!py-2.5 md:leading-6',
+                                            'h-[43px] cursor-pointer whitespace-nowrap border-b-4 !px-2 text-center text-base font-bold leading-[43px] active:bg-main/10 md:!h-[45px] md:!px-4 md:!py-2.5 md:leading-6 md:hover:text-highlight',
                                             isActive
                                                 ? 'border-highlight text-highlight'
-                                                : 'text-third border-transparent',
+                                                : 'border-transparent text-third',
                                         )}
                                         onClick={isActive ? (event) => handleTabReselect(event) : undefined}
                                     >
@@ -286,7 +286,7 @@ export function HomeTabs({
                                         {x === Source.Swap && !hasOpenSwap ? (
                                             <span className="relative">
                                                 {resolveSourceUIName(x)}
-                                                <span className="bg-dangerSolid absolute -top-2 right-[-18px] rounded-full px-1 py-0.5 text-[9px] leading-[9px] text-white">
+                                                <span className="absolute -top-2 right-[-18px] rounded-full bg-dangerSolid px-1 py-0.5 text-[9px] leading-[9px] text-white">
                                                     <Trans>New</Trans>
                                                 </span>
                                             </span>

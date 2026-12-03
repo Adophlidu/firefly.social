@@ -53,8 +53,7 @@ function getNextHorizontalScrollLeft(metrics: HorizontalScrollMetrics, direction
 type Variant = 'solid' | 'subtle' | 'filled';
 
 export interface TabsProps<T = string>
-    extends PropsWithChildren,
-        Omit<HTMLProps<HTMLDivElement>, 'onChange' | 'value'> {
+    extends PropsWithChildren, Omit<HTMLProps<HTMLDivElement>, 'onChange' | 'value'> {
     value: T;
     onChange: (value: T) => void;
     variant?: Variant;

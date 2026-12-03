@@ -71,7 +71,7 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                     groups.coins.map((token) => (
                         <SearchableTokenItem
                             key={`${token.id}-${token.address}`}
-                            className="border-line border-b !p-4"
+                            className="border-b border-line !p-4"
                             showMarketCap
                             showRank={false}
                             showSymbolInTitle={false}
@@ -90,7 +90,7 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                     groups.dex.map((token) => (
                         <SearchableTokenItem
                             key={`${token.id}-${token.address}`}
-                            className="border-line border-b !p-4"
+                            className="border-b border-line !p-4"
                             showMarketCap
                             showRank={false}
                             showSymbolInTitle={false}

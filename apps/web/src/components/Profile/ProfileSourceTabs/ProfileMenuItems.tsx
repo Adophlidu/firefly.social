@@ -48,19 +48,19 @@ function ProfileMenuLink({
                     captureProfileChangeAccountClick(source, profile.identity.id);
                     captureProfileAccountClickSimple(source, profile.identity.id, profile.displayName || '');
                 }}
-                className={cn('hover:bg-bg flex h-8 min-w-[180px] max-w-[280px] items-center space-x-2 px-3 py-1', {
+                className={cn('flex h-8 min-w-[180px] max-w-[280px] items-center space-x-2 px-3 py-1 hover:bg-bg', {
                     'pointer-events-none': isCurrentPage,
                 })}
             >
                 {icon}
-                <span className="text-main min-w-0 truncate font-bold leading-[22px]">{children}</span>
+                <span className="min-w-0 truncate font-bold leading-[22px] text-main">{children}</span>
                 {isPrimary ? (
                     <Badge tone="highlight">
                         <Trans>Primary</Trans>
                     </Badge>
                 ) : null}
                 {isCurrentPage ? (
-                    <CheckCircleIcon variant="filled" width={20} height={20} className="text-main !ml-auto shrink-0" />
+                    <CheckCircleIcon variant="filled" width={20} height={20} className="!ml-auto shrink-0 text-main" />
                 ) : null}
             </Link>
         </MenuItem>
@@ -99,7 +99,7 @@ export function TopProfileMenuItem({ profile, identity }: { profile: FireflyProf
                         'bg-mainLight text-white': source === Source.Twitter,
                         'bg-bskyPrimary text-white': source === Source.Bsky,
                         // Badge tone="highlight" variant="solid" colour pair
-                        'bg-highlightSelected dark:bg-lightHighlight dark:text-main text-white':
+                        'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main':
                             isWalletProfile && (isWalletMix || (!isHacked && !isRisky)),
                         'outline outline-[0.5px] outline-current': isCurrentSource,
                     })}

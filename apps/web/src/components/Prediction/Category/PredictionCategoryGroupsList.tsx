@@ -50,7 +50,7 @@ function TeamFlag({ team }: { team: FifaGroupScoreTeam }) {
     }
 
     return (
-        <span className="bg-bg text-second flex h-5 w-[30px] shrink-0 items-center justify-center rounded text-[9px] font-bold">
+        <span className="flex h-5 w-[30px] shrink-0 items-center justify-center rounded bg-bg text-[9px] font-bold text-second">
             {getTeamFallbackLabel(team)}
         </span>
     );
@@ -102,16 +102,16 @@ function MobileGroupTeamRow({ team }: { team: FifaGroupScoreTeam }) {
         <div className={cn(MOBILE_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px]')}>
             <div className="flex min-w-0 items-center gap-1 pr-1">
                 <TeamFlag team={team} />
-                <span className="text-main min-w-0 whitespace-normal break-words">{team.country}</span>
+                <span className="min-w-0 whitespace-normal break-words text-main">{team.country}</span>
             </div>
             {MOBILE_STAT_COLUMNS.map(({ key }) => (
-                <span key={key} className="text-second text-center">
+                <span key={key} className="text-center text-second">
                     {team[key]}
                 </span>
             ))}
             <AdvanceProbabilityButton
                 team={team}
-                className="text-small h-8 w-14 rounded-lg px-1 text-center font-medium leading-[17px]"
+                className="h-8 w-14 rounded-lg px-1 text-center text-small font-medium leading-[17px]"
             />
         </div>
     );
@@ -122,16 +122,16 @@ function DesktopGroupTeamRow({ team }: { team: FifaGroupScoreTeam }) {
         <div className={cn(DESKTOP_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px]')}>
             <div className="flex min-w-0 items-center gap-1 pr-3">
                 <TeamFlag team={team} />
-                <span className="text-main min-w-0 whitespace-normal break-words">{team.country}</span>
+                <span className="min-w-0 whitespace-normal break-words text-main">{team.country}</span>
             </div>
             {DESKTOP_STAT_COLUMNS.map(({ key }) => (
-                <span key={key} className="text-second text-center">
+                <span key={key} className="text-center text-second">
                     {team[key]}
                 </span>
             ))}
             <AdvanceProbabilityButton
                 team={team}
-                className="text-small h-8 w-[66px] rounded-lg px-2 text-center font-medium leading-[17px]"
+                className="h-8 w-[66px] rounded-lg px-2 text-center text-small font-medium leading-[17px]"
             />
         </div>
     );
@@ -139,10 +139,10 @@ function DesktopGroupTeamRow({ team }: { team: FifaGroupScoreTeam }) {
 
 function MobileGroupCard({ group }: { group: FifaGroupScoreGroup }) {
     return (
-        <section className="border-secondaryLine bg-lightBottom dark:bg-darkBottom overflow-hidden rounded-2xl border p-3 md:hidden">
+        <section className="overflow-hidden rounded-2xl border border-secondaryLine bg-lightBottom p-3 dark:bg-darkBottom md:hidden">
             <div className="flex w-full flex-col gap-3">
-                <div className={cn(MOBILE_GROUP_GRID_CLASS, 'text-second text-xs font-medium leading-[14px]')}>
-                    <h2 className="text-small text-main font-semibold leading-[17px]">
+                <div className={cn(MOBILE_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px] text-second')}>
+                    <h2 className="text-small font-semibold leading-[17px] text-main">
                         <Trans>Group {group.group_letter}</Trans>
                     </h2>
                     {MOBILE_STAT_COLUMNS.map(({ key, label }) => (
@@ -164,10 +164,10 @@ function MobileGroupCard({ group }: { group: FifaGroupScoreGroup }) {
 
 function DesktopGroupCard({ group }: { group: FifaGroupScoreGroup }) {
     return (
-        <section className="border-secondaryLine bg-lightBottom dark:bg-darkBottom hidden overflow-hidden rounded-2xl border p-4 md:block">
+        <section className="hidden overflow-hidden rounded-2xl border border-secondaryLine bg-lightBottom p-4 dark:bg-darkBottom md:block">
             <div className="flex w-full flex-col gap-3">
-                <div className={cn(DESKTOP_GROUP_GRID_CLASS, 'text-second text-xs font-medium leading-[14px]')}>
-                    <h2 className="text-small text-main font-semibold leading-[17px]">
+                <div className={cn(DESKTOP_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px] text-second')}>
+                    <h2 className="text-small font-semibold leading-[17px] text-main">
                         <Trans>Group {group.group_letter}</Trans>
                     </h2>
                     {DESKTOP_STAT_COLUMNS.map(({ key, label }) => (
