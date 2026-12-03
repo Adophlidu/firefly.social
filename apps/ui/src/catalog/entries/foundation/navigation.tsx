@@ -79,11 +79,12 @@ const comeback = useComeBack();
             slug: 'filter-chips',
             title: 'Filter Chips',
             description:
-                'Live @dimensiondev/ui/FilterChips + FilterChip — toggle chips that narrow a list (search prediction status, bracket rounds). Selected: bg-highlight text-white; unselected: bg-thirdMain text-second. Not a tab strip: use aria-pressed (or aria-current on a link). Rules: /ui/navigation/tabs#guidelines.',
+                'Live @dimensiondev/ui/FilterChips + FilterChip — toggle chips that narrow a list (search prediction status, bracket rounds). Default matches SourceNav: h-8 px-3 text-xs; selected bg-highlight text-white font-bold; unselected bg-thirdMain text-second. Not a tab strip: use aria-pressed (or aria-current on a link). Rules: /ui/navigation/tabs#guidelines.',
             examples: [
                 {
                     label: 'Default',
-                    description: 'h-8 px-3 text-base rounded-md. Click a chip to select it.',
+                    description:
+                        'h-8 px-3 text-xs rounded-md; selected is font-bold (SourceNav / HomeTab look). Click a chip to select it.',
                     render: <FilterChipsDemo />,
                     usage: `import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 

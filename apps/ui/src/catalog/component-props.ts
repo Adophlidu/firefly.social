@@ -68,7 +68,7 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
             type: '"default" | "pill"',
             default: '"default"',
             description:
-                'default is h-8 rounded-md px-3 text-base; pill is a 28px fully-rounded chip (h-7 rounded-full)',
+                'default is h-8 rounded-md px-3 text-xs (selected adds font-bold); pill is a 28px fully-rounded chip (h-7 rounded-full)',
         },
         {
             name: 'touchTarget',
