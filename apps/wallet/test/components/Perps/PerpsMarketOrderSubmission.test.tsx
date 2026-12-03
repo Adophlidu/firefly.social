@@ -62,6 +62,9 @@ vi.mock('#/components/Perps/usePerpsMarketData.js', () => ({
 vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
     useCachedEvmAddress: () => '0x0000000000000000000000000000000000000001',
 }));
+vi.mock('#/hooks/useTotalBalance.js', () => ({
+    useTotalBalance: () => ({ data: '100' }),
+}));
 vi.mock('#/hooks/useGeoblock.js', () => ({ useIsPerpsBlocked: () => ({ isBlocked: false, isLoading: false }) }));
 vi.mock('#/helpers/withSkipPinCodeCheck.js', () => ({
     withSkipPinCodeCheck: (callback: () => Promise<unknown>) => callback(),

@@ -2,13 +2,16 @@ import { SwapFromPage } from '@dimensiondev/enums';
 import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
+import { QrcodeIcon } from '@dimensiondev/icons/QrcodeIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { isLessThan } from '@dimensiondev/web3/numbers';
 import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { BetLoadFailed } from '#/components/Bet/BetLoadFailed.js';
@@ -17,7 +20,7 @@ import { DepositFormFooter } from '#/components/Deposit/DepositFormFooter.js';
 import { DepositPayTokenRow } from '#/components/Deposit/DepositPayTokenRow.js';
 import { DepositReceiveRow } from '#/components/Deposit/DepositReceiveRow.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
-import { NavigationBar } from '#/components/NavigationBar.js';
+import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
 import { PerpsAccountModeGuard } from '#/components/Perps/PerpsAccountModeGuard.js';
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from '#/components/ui/drawer.js';
 import {
@@ -29,7 +32,11 @@ import {
 } from '#/constants/hyperliquid.js';
 import { closeSnackbar } from '#/helpers/enqueueMessage.js';
 import { getPerpsDepositQuickAmount, getPerpsDepositQuickInputValue } from '#/helpers/getPerpsDepositQuickAmount.js';
-import { capturePerpsWalletEventAndWait, createPerpsDepositTelemetryParameters } from '#/helpers/perpsTelemetry.js';
+import {
+    capturePerpsWalletEvent,
+    capturePerpsWalletEventAndWait,
+    createPerpsDepositTelemetryParameters,
+} from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useCheckGasForDeposit } from '#/hooks/bet/useCheckGasForDeposit.js';
 import { DepositAmountInputType } from '#/hooks/deposit/depositAmountInputType.js';
@@ -52,11 +59,27 @@ export const Route = createFileRoute('/perps/deposit')({
 const TOAST_ID = 'perps-hyperliquid-deposit';
 
 function PerpsDepositPage() {
+    const navigate = useNavigate();
+
+    const handleOpenDepositViaCrypto = () => {
+        capturePerpsWalletEvent(WalletTelemetryEventId.PERPS_DEPOSIT_VIA_CRYPTO_CLICK, {});
+        navigate({ to: '/deposit', search: { account: 'perps' } });
+    };
+
     return (
         <PerpsAccountModeGuard allowAccessWithoutUnified>
             <div className="flex min-h-0 w-full flex-1 flex-col">
                 <NavigationBar>
                     <Trans>Fund via Firefly Wallet</Trans>
+                    <NavigationBarRight>
+                        <IconButton
+                            icon={QrcodeIcon}
+                            label={t`Deposit via QR code`}
+                            size="lg"
+                            className="text-main"
+                            onClick={handleOpenDepositViaCrypto}
+                        />
+                    </NavigationBarRight>
                 </NavigationBar>
                 <PerpsDepositClient />
             </div>

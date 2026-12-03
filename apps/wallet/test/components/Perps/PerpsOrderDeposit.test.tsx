@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
     available: { value: ['0.0', '0.0'] as [string, string] },
     client: { createExchangeClient: () => ({ order: vi.fn() }) },
     navigate: vi.fn(),
+    totalBalance: '100' as string | undefined,
 }));
 
 vi.mock('@dimensiondev/constants/static', () => ({ PRIVY_CONNECTOR_ID: 'privy' }));
@@ -47,6 +48,9 @@ vi.mock('#/components/Perps/usePerpsMarketData.js', () => ({
 }));
 vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
     useCachedEvmAddress: () => '0x0000000000000000000000000000000000000001',
+}));
+vi.mock('#/hooks/useTotalBalance.js', () => ({
+    useTotalBalance: () => ({ data: mocks.totalBalance }),
 }));
 vi.mock('#/hooks/useGeoblock.js', () => ({ useIsPerpsBlocked: () => ({ isBlocked: false, isLoading: false }) }));
 vi.mock('#/helpers/closeFireflyWallet.js', () => ({ closeFireflyWallet: vi.fn().mockResolvedValue(false) }));
@@ -150,6 +154,7 @@ beforeEach(() => {
     window.sessionStorage.clear();
     i18n.loadAndActivate({ locale: 'en', messages: {} });
     mocks.available.value = ['0.0', '0.0'];
+    mocks.totalBalance = '100';
     container = document.createElement('div');
     document.body.append(container);
     root = createRoot(container);
@@ -176,6 +181,21 @@ describe('Perpetuals order form for an account short on funds', () => {
         await act(async () => submitButton().click());
 
         expect(mocks.navigate).toHaveBeenCalledWith({ to: '/perps/deposit' });
+    });
+
+    it('routes straight to crypto QR deposit and keeps the draft when the Firefly wallet is empty', async () => {
+        mocks.totalBalance = '0';
+        await renderOrder();
+        enterSize('100');
+
+        await act(async () => submitButton().click());
+
+        expect(mocks.navigate).toHaveBeenCalledWith({ to: '/deposit', search: { account: 'perps' } });
+
+        remount();
+        await renderOrder();
+
+        expect(sizeInput().value).toBe('100');
     });
 
     it('leaves the size alone when the percentage slider has no balance to work from', async () => {

@@ -87,6 +87,7 @@ import {
 } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
+import { useOpenPerpsDeposit } from '#/hooks/perps/useOpenPerpsDeposit.js';
 import { usePerpsWalletClient } from '#/hooks/perps/usePerpsWalletClient.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
 import { useIsPerpsBlocked } from '#/hooks/useGeoblock.js';
@@ -122,6 +123,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const { isChecking: isAccountChecking, pendingBuilderFee } = usePerpsAccountMode();
     const { data: feeConfig } = useQuery(perpsFeeConfigQueryOptions());
     const navigate = useNavigate();
+    const openPerpsDeposit = useOpenPerpsDeposit();
     const address = useCachedEvmAddress();
     const perpsAddress = address as PerpsAddress | undefined;
     usePerpsAccountValueStream(perpsAddress);
@@ -172,15 +174,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
             available,
         );
 
-        try {
-            if (perpsAddress) {
-                await capturePerpsWalletEventAndWait(WalletTelemetryEventId.PERPS_ADD_FUNDS_OPEN_SUCCESS, {
-                    firefly_wallet_address: perpsAddress,
-                });
-            }
-        } finally {
-            await navigate({ to: '/perps/deposit' });
-        }
+        await openPerpsDeposit(perpsAddress);
     };
     const queryAddress = (perpsAddress ?? '0x0000000000000000000000000000000000000000') as PerpsAddress;
     const account = useQuery({

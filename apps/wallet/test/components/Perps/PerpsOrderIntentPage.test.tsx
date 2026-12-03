@@ -70,6 +70,9 @@ vi.mock('#/helpers/withSkipPinCodeCheck.js', () => ({ withSkipPinCodeCheck: vi.f
 vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
     useCachedEvmAddress: () => '0x1111111111111111111111111111111111111111',
 }));
+vi.mock('#/hooks/useTotalBalance.js', () => ({
+    useTotalBalance: () => ({ data: '100' }),
+}));
 vi.mock('#/hooks/useGeoblock.js', () => ({ useIsPerpsBlocked: () => ({ isBlocked: false, isLoading: false }) }));
 vi.mock('#/store/fireflyEndpoint.js', () => ({ getFireflyEndpoint: vi.fn() }));
 vi.mock('#/helpers/enqueueMessage.js', () => ({

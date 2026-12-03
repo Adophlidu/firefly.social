@@ -44,6 +44,7 @@ import { canBindPerpsReferral } from '#/helpers/perpsFeeConfig.js';
 import { capturePerpsWalletEvent, capturePerpsWalletEventAndWait } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
+import { useOpenPerpsDeposit } from '#/hooks/perps/useOpenPerpsDeposit.js';
 import { usePerpsWalletClient } from '#/hooks/perps/usePerpsWalletClient.js';
 import { usePrefetchPerpsAccountGate } from '#/hooks/perps/usePrefetchPerpsAccountGate.js';
 import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';
@@ -200,17 +201,8 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
     const handleBackToWallet = useCallback(() => {
         navigate({ to: '/', replace: true });
     }, [navigate]);
-    const handleFundPerps = useCallback(async () => {
-        try {
-            if (perpsAddress) {
-                await capturePerpsWalletEventAndWait(WalletTelemetryEventId.PERPS_ADD_FUNDS_OPEN_SUCCESS, {
-                    firefly_wallet_address: perpsAddress,
-                });
-            }
-        } finally {
-            await navigate({ to: '/perps/deposit' });
-        }
-    }, [navigate, perpsAddress]);
+    const openPerpsDeposit = useOpenPerpsDeposit();
+    const handleFundPerps = useCallback(() => openPerpsDeposit(perpsAddress), [openPerpsDeposit, perpsAddress]);
     const handleDepositViaCrypto = useCallback(() => {
         // Explicit QR entry, so telemetry fires (the Quick Actions picker stays silent).
         capturePerpsWalletEvent(WalletTelemetryEventId.PERPS_DEPOSIT_VIA_CRYPTO_CLICK, {});

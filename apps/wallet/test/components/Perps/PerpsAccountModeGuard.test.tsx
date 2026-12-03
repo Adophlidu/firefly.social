@@ -55,6 +55,9 @@ vi.mock('#/hooks/perps/usePrefetchPerpsAccountGate.js', () => ({ usePrefetchPerp
 vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
     useEmbeddedEvmWalletContext: () => ({ address: '0x0000000000000000000000000000000000000001', isLoading: false }),
 }));
+vi.mock('#/hooks/useTotalBalance.js', () => ({
+    useTotalBalance: () => ({ data: '100' }),
+}));
 // No builder in the config unless a test sets one: the builder-fee check stays off by default.
 vi.mock('#/queries/perpsFeeConfigQueryOptions.js', () => ({
     perpsFeeConfigQueryOptions: () => ({
