@@ -3,10 +3,9 @@ import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 
 import { type GuidelineRule, RuleList, Specimen } from '#/app/guidelines/RuleList.js';
 import { LoadErrorFallbackDemo } from '#/components/catalog/foundation/feedback/LoadErrorFallbackDemo.js';
-import { PageHeading } from '#/components/chrome/PageHeading.js';
 import { Section } from '#/components/chrome/Section.js';
 
-const RULES: readonly GuidelineRule[] = [
+export const EMPTY_STATE_RULES: readonly GuidelineRule[] = [
     {
         title: 'Empty lists and panels are NoResultsFallback',
         detail: (
@@ -94,14 +93,10 @@ const RULES: readonly GuidelineRule[] = [
     },
 ];
 
-export default function EmptyStateGuidelinePage() {
+export function EmptyStateGuidelines() {
     return (
-        <main className="mx-auto max-w-5xl px-6 py-16">
-            <PageHeading
-                title="Empty state"
-                description="What to show when a list or panel has no data, or when its request failed. Live components: /ui/feedback/load-error-fallback and /ui/feedback/no-results-fallback. Every placeholder picture is listed on /ui/guidelines/placeholders."
-            />
-            <RuleList rules={RULES} />
+        <>
+            <RuleList rules={EMPTY_STATE_RULES} />
             <Section title="Do and don't" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
                 <Specimen verdict="do" caption="The default: the picture, then one message under it.">
                     <NoResultsFallback message="No wallets" />
@@ -151,6 +146,6 @@ export default function EmptyStateGuidelinePage() {
                     <NoResultsFallback size="sm" message="No holders yet" />
                 </Specimen>
             </Section>
-        </main>
+        </>
     );
 }

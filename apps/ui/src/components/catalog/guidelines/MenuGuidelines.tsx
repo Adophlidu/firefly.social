@@ -2,10 +2,9 @@ import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
 
 import { type GuidelineRule, RuleList, Specimen } from '#/app/guidelines/RuleList.js';
-import { PageHeading } from '#/components/chrome/PageHeading.js';
 import { Section } from '#/components/chrome/Section.js';
 
-const RULES: readonly GuidelineRule[] = [
+export const MENU_RULES: readonly GuidelineRule[] = [
     {
         title: 'Every dropdown menu is MoreActionMenu + MenuGroup',
         detail: (
@@ -99,14 +98,10 @@ const RULES: readonly GuidelineRule[] = [
 
 const CHAINS = ['All chains', 'Ethereum', 'Base', 'Arbitrum One'];
 
-export default function MenuGuidelinePage() {
+export function MenuGuidelines() {
     return (
-        <main className="mx-auto max-w-5xl px-6 py-16">
-            <PageHeading
-                title="Menu"
-                description="How Firefly builds dropdown menus in every app: action menus and dense list menus. Live components: /ui/overlays/menu-group, /ui/overlays/menu-list-item and /ui/overlays/more-action-menu."
-            />
-            <RuleList rules={RULES} />
+        <>
+            <RuleList rules={MENU_RULES} />
             <Section title="Usage">
                 <pre className="w-full overflow-x-auto rounded-xl border border-secondaryLine bg-bgModal p-4 font-mono text-xs text-main">
                     {`<MoreActionMenu menuButton={<HeadlessMenuButton>{current.title}</HeadlessMenuButton>}>
@@ -159,6 +154,6 @@ export default function MenuGuidelinePage() {
                     </div>
                 </Specimen>
             </Section>
-        </main>
+        </>
     );
 }

@@ -32,7 +32,7 @@ export const buttonsCategory: CatalogCategory = {
             slug: 'action-button',
             title: 'Action Button',
             description:
-                'Live @dimensiondev/ui/ActionButton — every text button that commits an action: modal and sheet footers, form submits, empty-state CTAs. Rules: /ui/guidelines/button.',
+                'Live @dimensiondev/ui/ActionButton — every text button that commits an action: modal and sheet footers, form submits, empty-state CTAs. Rules: /ui/buttons/action-button#guidelines.',
             examples: [
                 {
                     label: 'Variants',
@@ -215,10 +215,13 @@ export const buttonsCategory: CatalogCategory = {
                         'A navigation that should look like an ActionButton stays a link: put actionButtonClassName on the Link instead of wrapping a button in it.',
                     render: (
                         <div className="flex w-full max-w-sm flex-col gap-3">
-                            <Link href="/guidelines/button" className={actionButtonClassName()}>
+                            <Link href="/buttons/action-button#guidelines" className={actionButtonClassName()}>
                                 Read the button guidelines
                             </Link>
-                            <Link href="/guidelines/button" className={actionButtonClassName({ variant: 'secondary' })}>
+                            <Link
+                                href="/buttons/action-button#guidelines"
+                                className={actionButtonClassName({ variant: 'secondary' })}
+                            >
                                 Secondary link
                             </Link>
                         </div>
@@ -234,7 +237,7 @@ export const buttonsCategory: CatalogCategory = {
             slug: 'icon-button',
             title: 'Icon Button',
             description:
-                'Live @dimensiondev/ui/IconButton — a Firefly icon in a button with a required label (tooltip and accessible name), a hover background, and a fixed size scale. Rules: /ui/guidelines/icon-button.',
+                'Live @dimensiondev/ui/IconButton — a Firefly icon in a button with a required label (tooltip and accessible name), a hover background, and a fixed size scale. Rules: /ui/buttons/icon-button#guidelines.',
             examples: [
                 {
                     label: 'Sizes',

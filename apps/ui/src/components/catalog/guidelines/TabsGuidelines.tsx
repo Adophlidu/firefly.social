@@ -4,11 +4,10 @@ import {
     HandRolledUnderlineSpecimen,
     SegmentedSpecimen,
     UnderlineSpecimen,
-} from '#/app/guidelines/tabs/TabsSpecimens.js';
-import { PageHeading } from '#/components/chrome/PageHeading.js';
+} from '#/components/catalog/guidelines/TabsSpecimens.js';
 import { Section } from '#/components/chrome/Section.js';
 
-const RULES: readonly GuidelineRule[] = [
+export const TABS_RULES: readonly GuidelineRule[] = [
     {
         title: 'Underline tabs are UnderlineTabs',
         detail: (
@@ -72,14 +71,10 @@ const RULES: readonly GuidelineRule[] = [
     },
 ];
 
-export default function TabsGuidelinePage() {
+export function TabsGuidelines() {
     return (
-        <main className="mx-auto max-w-5xl px-6 py-16">
-            <PageHeading
-                title="Tabs"
-                description="One underline tab bar, one segmented control, one pill switcher. Live components: /ui/navigation/underline-tabs and /ui/navigation/tabs."
-            />
-            <RuleList rules={RULES} />
+        <>
+            <RuleList rules={TABS_RULES} />
             <Section title="The three looks" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
                 <Specimen verdict="do" caption="UnderlineTabs, branded: page and content navigation.">
                     <UnderlineSpecimen branded />
@@ -120,6 +115,6 @@ export default function TabsGuidelinePage() {
                     <HandRolledUnderlineSpecimen />
                 </Specimen>
             </Section>
-        </main>
+        </>
     );
 }

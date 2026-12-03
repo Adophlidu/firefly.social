@@ -79,7 +79,7 @@ const comeback = useComeBack();
             slug: 'filter-chips',
             title: 'Filter Chips',
             description:
-                'Live @dimensiondev/ui/FilterChips + FilterChip — toggle chips that narrow a list (search prediction status, bracket rounds, token Feeds). Selected: bg-highlight text-white; unselected: bg-thirdMain text-second. Not a tab strip: use aria-pressed (or aria-current on a link). Rules: /ui/guidelines/tabs.',
+                'Live @dimensiondev/ui/FilterChips + FilterChip — toggle chips that narrow a list (search prediction status, bracket rounds, token Feeds). Selected: bg-highlight text-white; unselected: bg-thirdMain text-second. Not a tab strip: use aria-pressed (or aria-current on a link). Rules: /ui/navigation/underline-tabs#guidelines.',
             examples: [
                 {
                     label: 'Default (md)',
@@ -164,7 +164,11 @@ const comeback = useComeBack();
                                 <FilterChip component={Link} href="/navigation/filter-chips" selected>
                                     Active
                                 </FilterChip>
-                                <FilterChip component={Link} href="/guidelines/tabs" selected={false}>
+                                <FilterChip
+                                    component={Link}
+                                    href="/navigation/underline-tabs#guidelines"
+                                    selected={false}
+                                >
                                     Guidelines
                                 </FilterChip>
                             </FilterChips>

@@ -34,7 +34,7 @@ export const dataDisplayCategory: CatalogCategory = {
             slug: 'badge',
             title: 'Badge',
             description:
-                'Live @dimensiondev/ui/Badge — a small non-interactive label: a status, a category, a leverage or a rank. Five tones, soft (default) or solid, md 20px or sm 14px. Rules: /ui/guidelines/badge.',
+                'Live @dimensiondev/ui/Badge — a small non-interactive label: a status, a category, a leverage or a rank. Five tones, soft (default) or solid, md 20px or sm 14px. Rules: /ui/data-display/badge#guidelines.',
             examples: [
                 {
                     label: 'Tones',
@@ -134,7 +134,7 @@ export const dataDisplayCategory: CatalogCategory = {
             slug: 'count-badge',
             title: 'Count Badge',
             description:
-                'Live @dimensiondev/ui/CountBadge — an unread count on the brand color. Renders nothing at 0 and caps at 99+. Rules: /ui/guidelines/badge.',
+                'Live @dimensiondev/ui/CountBadge — an unread count on the brand color. Renders nothing at 0 and caps at 99+. Rules: /ui/data-display/badge#guidelines.',
             examples: [
                 {
                     render: (

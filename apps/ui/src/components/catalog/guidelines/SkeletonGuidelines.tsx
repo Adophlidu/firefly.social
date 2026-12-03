@@ -1,17 +1,16 @@
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 
 import { type GuidelineRule, RuleList, Specimen } from '#/app/guidelines/RuleList.js';
-import { PageHeading } from '#/components/chrome/PageHeading.js';
 import { Section } from '#/components/chrome/Section.js';
 
-const RULES: readonly GuidelineRule[] = [
+export const SKELETON_RULES: readonly GuidelineRule[] = [
     {
         title: 'Build placeholders from Skeleton',
         detail: (
             <>
                 Every placeholder block is <code>@dimensiondev/ui/Skeleton</code>. No local <code>SkeletonLine</code> or{' '}
                 <code>Block</code> helpers and no <code>&lt;div className=&quot;animate-pulse bg-…&quot; /&gt;</code>.
-                Whether to show a skeleton at all is decided in /ui/guidelines/loading.
+                Whether to show a skeleton at all is decided in /ui/feedback/loading#guidelines.
             </>
         ),
     },
@@ -70,7 +69,7 @@ const RULES: readonly GuidelineRule[] = [
         detail: (
             <>
                 The backdrop an image shows while it loads, a pulsing brand logo on a splash screen, and the spinner
-                inside a button. Those follow their own components and /ui/guidelines/loading.
+                inside a button. Those follow their own components and /ui/feedback/loading#guidelines.
             </>
         ),
     },
@@ -88,14 +87,10 @@ function RowSkeleton() {
     );
 }
 
-export default function SkeletonGuidelinePage() {
+export function SkeletonGuidelines() {
     return (
-        <main className="mx-auto max-w-5xl px-6 py-16">
-            <PageHeading
-                title="Skeleton"
-                description="How to build a loading placeholder that matches the content it stands in for. Live component: /ui/feedback/skeleton."
-            />
-            <RuleList rules={RULES} />
+        <>
+            <RuleList rules={SKELETON_RULES} />
             <Section title="Anatomy" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
                 <Specimen verdict="do" caption="A post: avatar, name and handle, two text lines, then the media.">
                     <div className="flex w-full flex-col gap-3">
@@ -157,6 +152,6 @@ export default function SkeletonGuidelinePage() {
                     </div>
                 </Specimen>
             </Section>
-        </main>
+        </>
     );
 }

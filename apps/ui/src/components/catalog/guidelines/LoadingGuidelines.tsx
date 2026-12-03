@@ -2,10 +2,9 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 
 import { type GuidelineRule, RuleList, Specimen } from '#/app/guidelines/RuleList.js';
-import { PageHeading } from '#/components/chrome/PageHeading.js';
 import { Section } from '#/components/chrome/Section.js';
 
-const RULES: readonly GuidelineRule[] = [
+export const LOADING_RULES: readonly GuidelineRule[] = [
     {
         title: 'Skeleton when the layout is known, spinner when it is not',
         detail: (
@@ -47,20 +46,16 @@ const RULES: readonly GuidelineRule[] = [
             <>
                 <code>Skeleton</code> or <code>bg-skeleton animate-pulse motion-reduce:animate-none</code>: #ececef in
                 light, 14% white in dark, visible on both primaryBottom and bg. Not <code>bg-bg</code>, which is nearly
-                invisible on white. How to build one: /ui/guidelines/skeleton.
+                invisible on white. How to build one: /ui/feedback/skeleton#guidelines.
             </>
         ),
     },
 ];
 
-export default function LoadingGuidelinePage() {
+export function LoadingGuidelines() {
     return (
-        <main className="mx-auto max-w-5xl px-6 py-16">
-            <PageHeading
-                title="Loading"
-                description="How Firefly shows that something is loading, in every app. Live components: /ui/feedback/loading and /ui/feedback/skeleton."
-            />
-            <RuleList rules={RULES} />
+        <>
+            <RuleList rules={LOADING_RULES} />
             <Section title="Spinner scale">
                 {(['sm', 'md', 'lg', 'xl'] as const).map((size) => (
                     <div key={size} className="flex w-20 flex-col items-center gap-2">
@@ -93,6 +88,6 @@ export default function LoadingGuidelinePage() {
                     </div>
                 </Specimen>
             </Section>
-        </main>
+        </>
     );
 }

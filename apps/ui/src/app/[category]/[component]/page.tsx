@@ -1,3 +1,4 @@
+import { cn } from '@dimensiondev/utils/cn';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation.js';
 
@@ -5,6 +6,8 @@ import { COMPONENT_ACCESSIBILITY } from '#/catalog/component-accessibility.js';
 import { COMPONENT_ANATOMY } from '#/catalog/component-anatomy.js';
 import { COMPONENT_GUIDELINES } from '#/catalog/component-guidelines.js';
 import { COMPONENT_PROPS } from '#/catalog/component-props.js';
+import { GUIDELINE_BODIES } from '#/catalog/guideline-bodies.js';
+import { MERGED_GUIDELINES } from '#/catalog/merged-guidelines.js';
 import { FLAT_CATALOG, getAdjacentEntries, getCategory, getEntry, getFlatEntry } from '#/catalog/registry.js';
 import { AccessibilitySection } from '#/components/chrome/AccessibilitySection.js';
 import { AnatomySection } from '#/components/chrome/AnatomySection.js';
@@ -51,11 +54,16 @@ export default async function ComponentPage({ params }: Props) {
 
     const guideline = COMPONENT_GUIDELINES[componentSlug];
     const props = COMPONENT_PROPS[componentSlug];
+    // The component page that owns a merged guideline renders it; the others link to that page.
+    const guidelineBody =
+        guideline && MERGED_GUIDELINES[guideline.slug]?.component === componentSlug
+            ? GUIDELINE_BODIES[guideline.slug]
+            : undefined;
     const anatomy = COMPONENT_ANATOMY[componentSlug];
     const accessibility = COMPONENT_ACCESSIBILITY[componentSlug];
 
     return (
-        <main className="mx-auto max-w-3xl px-6 py-16">
+        <main className={cn('mx-auto px-6 py-16', guidelineBody ? 'max-w-5xl' : 'max-w-3xl')}>
             <Breadcrumb
                 categoryLabel={category.label}
                 categorySlug={category.slug}
@@ -109,6 +117,13 @@ export default async function ComponentPage({ params }: Props) {
             {props ? <PropsTable props={props} /> : null}
 
             {accessibility ? <AccessibilitySection accessibility={accessibility} /> : null}
+
+            {guidelineBody ? (
+                <section id="guidelines" className="mt-14 scroll-mt-20">
+                    <h2 className="mb-6 text-2xl font-bold text-main">Guidelines</h2>
+                    <guidelineBody.Body />
+                </section>
+            ) : null}
 
             <ComponentFooterNav prev={prev} next={next} />
         </main>

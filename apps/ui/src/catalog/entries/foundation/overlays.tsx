@@ -448,7 +448,7 @@ import { TokenCard } from '@dimensiondev/ui/TokenCard';
             slug: 'menu-group',
             title: 'Menu Group',
             description:
-                'Live @dimensiondev/ui/MenuGroup — the dropdown panel. Default spacing for action menus of MenuButton rows; dense for lists of MenuListItem rows. Rules: /ui/guidelines/menu.',
+                'Live @dimensiondev/ui/MenuGroup — the dropdown panel. Default spacing for action menus of MenuButton rows; dense for lists of MenuListItem rows. Rules: /ui/overlays/menu-group#guidelines.',
             examples: [
                 {
                     render: (
@@ -508,7 +508,7 @@ import { Menu, MenuItem } from '@headlessui/react';
             slug: 'menu-list-item',
             title: 'Menu List Item',
             description:
-                'Live @dimensiondev/ui/MenuListItem — a MenuGroup row with an icon, a bold title, an optional secondary line and a trailing action. Pair it with <MenuGroup dense> for a gapless, compact list. Rules: /ui/guidelines/menu.',
+                'Live @dimensiondev/ui/MenuListItem — a MenuGroup row with an icon, a bold title, an optional secondary line and a trailing action. Pair it with <MenuGroup dense> for a gapless, compact list. Rules: /ui/overlays/menu-group#guidelines.',
             examples: [
                 {
                     render: <MenuListItemDemo />,

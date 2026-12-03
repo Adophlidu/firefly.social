@@ -4,7 +4,7 @@ Survey of every "nothing to show" placeholder in apps/web, apps/wallet, apps/cha
 
 ## 1. What exists today
 
-`@dimensiondev/ui/NoResultsFallback` is already the shared component (guideline: `/ui/guidelines/empty-state`), and `ListInPage` / `GridListInPage` render it through `NoResultsFallbackProps`. About 125 call sites use it, 30 more hand-roll their own block. The component only fixes the illustration; spacing and colors are left to each caller, so they drift.
+`@dimensiondev/ui/NoResultsFallback` is already the shared component (guideline: `/ui/feedback/no-results-fallback#guidelines`), and `ListInPage` / `GridListInPage` render it through `NoResultsFallbackProps`. About 125 call sites use it, 30 more hand-roll their own block. The component only fixes the illustration; spacing and colors are left to each caller, so they drift.
 
 Current rendering (`packages/ui/src/NoResultsFallback.tsx`):
 

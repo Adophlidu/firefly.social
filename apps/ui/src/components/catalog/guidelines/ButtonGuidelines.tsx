@@ -1,10 +1,9 @@
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 
 import { type GuidelineRule, RuleList, Specimen } from '#/app/guidelines/RuleList.js';
-import { PageHeading } from '#/components/chrome/PageHeading.js';
 import { Section } from '#/components/chrome/Section.js';
 
-const RULES: readonly GuidelineRule[] = [
+export const BUTTON_RULES: readonly GuidelineRule[] = [
     {
         title: 'Every text button that commits an action is ActionButton',
         detail: (
@@ -93,14 +92,10 @@ const RULES: readonly GuidelineRule[] = [
     },
 ];
 
-export default function ButtonGuidelinePage() {
+export function ButtonGuidelines() {
     return (
-        <main className="mx-auto max-w-5xl px-6 py-16">
-            <PageHeading
-                title="Button"
-                description="Text buttons that commit an action. Live component: /ui/buttons/action-button."
-            />
-            <RuleList rules={RULES} />
+        <>
+            <RuleList rules={BUTTON_RULES} />
             <Section title="Sizes" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 <Specimen verdict="do" caption="sm, 32px: an inline action in a header or status row.">
                     <ActionButton size="sm">Deposit</ActionButton>
@@ -173,6 +168,6 @@ export default function ButtonGuidelinePage() {
                     </div>
                 </Specimen>
             </Section>
-        </main>
+        </>
     );
 }

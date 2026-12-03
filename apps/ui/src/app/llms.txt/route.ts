@@ -80,6 +80,10 @@ export async function GET() {
     lines.push('');
     lines.push('## Guidelines');
     lines.push('');
+    lines.push(
+        'Rules for button, icon button, badge, loading, skeleton, snackbar, empty state, menu and tabs are the "Guidelines" section of the matching component page above. These pages stand alone:',
+    );
+    lines.push('');
 
     const guidelinesGroup = DESIGN_NAV.find((group) => group.slug === 'guidelines');
     if (guidelinesGroup) {
@@ -95,6 +99,7 @@ export async function GET() {
 
     for (const group of DESIGN_NAV) {
         if (group.slug === 'guidelines') continue;
+
         for (const entry of group.entries) {
             const url = `https://staging.firefly.social/ui${entry.href}`;
             lines.push(`- [${entry.title}](${url}) — ${entry.description}`);

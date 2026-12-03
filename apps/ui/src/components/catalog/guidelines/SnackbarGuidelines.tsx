@@ -2,10 +2,9 @@ import { SNACKBAR_ACTION_CLASS, SnackbarContent } from '@dimensiondev/ui/Snackba
 import { SnackbarErrorMessage } from '@dimensiondev/ui/SnackbarErrorMessage';
 
 import { type GuidelineRule, RuleList, Specimen } from '#/app/guidelines/RuleList.js';
-import { PageHeading } from '#/components/chrome/PageHeading.js';
 import { Section } from '#/components/chrome/Section.js';
 
-const RULES: readonly GuidelineRule[] = [
+export const SNACKBAR_RULES: readonly GuidelineRule[] = [
     {
         title: 'One surface for every variant',
         detail: (
@@ -73,14 +72,10 @@ const RULES: readonly GuidelineRule[] = [
     },
 ];
 
-export default function SnackbarGuidelinePage() {
+export function SnackbarGuidelines() {
     return (
-        <main className="mx-auto max-w-5xl px-6 py-16">
-            <PageHeading
-                title="Snackbar"
-                description="Transient status messages on one neutral surface, told apart by their icon. Live components: /ui/feedback/snackbar."
-            />
-            <RuleList rules={RULES} />
+        <>
+            <RuleList rules={SNACKBAR_RULES} />
             <Section title="Variants" contentClassName="flex flex-col items-start gap-2">
                 <SnackbarContent variant="success">Changes saved</SnackbarContent>
                 <SnackbarContent variant="error">Something went wrong</SnackbarContent>
@@ -141,6 +136,6 @@ export default function SnackbarGuidelinePage() {
                     </SnackbarContent>
                 </Specimen>
             </Section>
-        </main>
+        </>
     );
 }

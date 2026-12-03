@@ -5,10 +5,9 @@ import { ColorInitial } from '@dimensiondev/ui/ColorInitial';
 import { CountBadge } from '@dimensiondev/ui/CountBadge';
 
 import { type GuidelineRule, RuleList, Specimen } from '#/app/guidelines/RuleList.js';
-import { PageHeading } from '#/components/chrome/PageHeading.js';
 import { Section } from '#/components/chrome/Section.js';
 
-const RULES: readonly GuidelineRule[] = [
+export const BADGE_RULES: readonly GuidelineRule[] = [
     {
         title: 'Small labels are Badge',
         detail: (
@@ -80,14 +79,10 @@ const RULES: readonly GuidelineRule[] = [
     },
 ];
 
-export default function BadgeGuidelinePage() {
+export function BadgeGuidelines() {
     return (
-        <main className="mx-auto max-w-5xl px-6 py-16">
-            <PageHeading
-                title="Badge"
-                description="Small non-interactive labels and unread counts. Live components: /ui/data-display/badge and /ui/data-display/count-badge."
-            />
-            <RuleList rules={RULES} />
+        <>
+            <RuleList rules={BADGE_RULES} />
             <Section title="Tones" contentClassName="flex flex-wrap items-center gap-3">
                 <Badge>Neutral</Badge>
                 <Badge tone="highlight">Highlight</Badge>
@@ -165,6 +160,6 @@ export default function BadgeGuidelinePage() {
                     <ChartOddsPill name="Lakers" odds="62%" color="#E74C3C" />
                 </Specimen>
             </Section>
-        </main>
+        </>
     );
 }

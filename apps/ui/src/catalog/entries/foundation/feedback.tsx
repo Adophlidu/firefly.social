@@ -40,7 +40,7 @@ export const feedbackCategory: CatalogCategory = {
             slug: 'loading',
             title: 'Loading',
             description:
-                'Live @dimensiondev/ui/LoadingIcon, Loading, and FootballLoading — the loading-indicator family, from bare spinner to full panel to FIFA-branded variant. The rules (spinner vs skeleton, which size where) are on /ui/guidelines/loading.',
+                'Live @dimensiondev/ui/LoadingIcon, Loading, and FootballLoading — the loading-indicator family, from bare spinner to full panel to FIFA-branded variant. The rules (spinner vs skeleton, which size where) are on /ui/feedback/loading#guidelines.',
             examples: [
                 {
                     label: 'LoadingIcon',
@@ -170,7 +170,7 @@ import '@dimensiondev/ui/FootballLoading.css';
             slug: 'snackbar',
             title: 'Snackbar',
             description:
-                'Live @dimensiondev/ui/Snackbar — one neutral surface for every variant, told apart by the icon (only error is tinted). SnackbarContent variants, a description line, LinkActionSnackbar, plus enqueue triggers via SnackbarProvider. Rules: /ui/guidelines/snackbar.',
+                'Live @dimensiondev/ui/Snackbar — one neutral surface for every variant, told apart by the icon (only error is tinted). SnackbarContent variants, a description line, LinkActionSnackbar, plus enqueue triggers via SnackbarProvider. Rules: /ui/feedback/snackbar#guidelines.',
             examples: [
                 {
                     render: <SnackbarDemo />,
@@ -241,7 +241,7 @@ import { Link } from '#/components/Link.js';
                     slug: 'no-results-fallback',
                     title: 'No Results Fallback',
                     description:
-                        'Live @dimensiondev/ui/NoResultsFallback — the one empty state for a list or panel: illustration, message, optional description and action. The rules are on /ui/guidelines/empty-state.',
+                        'Live @dimensiondev/ui/NoResultsFallback — the one empty state for a list or panel: illustration, message, optional description and action. The rules are on /ui/feedback/no-results-fallback#guidelines.',
                     examples: [
                         {
                             label: 'Default',
@@ -297,7 +297,7 @@ import { Link } from '#/components/Link.js';
                     slug: 'load-error-fallback',
                     title: 'Load Error Fallback',
                     description:
-                        'Live @dimensiondev/ui/LoadErrorFallback — the one placeholder for a list, panel or page whose request failed: the page-error illustration, message, optional description and a Retry button. Same sizes, spacing and fill as NoResultsFallback. ListInPage and GridListInPage render it when queryResult.isError is set and the list is empty. The rules are on /ui/guidelines/empty-state.',
+                        'Live @dimensiondev/ui/LoadErrorFallback — the one placeholder for a list, panel or page whose request failed: the page-error illustration, message, optional description and a Retry button. Same sizes, spacing and fill as NoResultsFallback. ListInPage and GridListInPage render it when queryResult.isError is set and the list is empty. The rules are on /ui/feedback/no-results-fallback#guidelines.',
                     examples: [
                         {
                             label: 'Default',
@@ -462,7 +462,7 @@ import { ProtectedPostsDescription, ProtectedPostsMessage } from '@dimensiondev/
                     slug: 'skeleton',
                     title: 'Skeleton',
                     description:
-                        'Live @dimensiondev/ui/Skeleton — one pulsing block on the skeleton fill (#ececef light, 14% white dark), visible on both primaryBottom and bg surfaces. Compose placeholders from it, or use bg-skeleton animate-pulse directly. Pass isLoading to swap in the real content when it arrives. Rules: /ui/guidelines/skeleton.',
+                        'Live @dimensiondev/ui/Skeleton — one pulsing block on the skeleton fill (#ececef light, 14% white dark), visible on both primaryBottom and bg surfaces. Compose placeholders from it, or use bg-skeleton animate-pulse directly. Pass isLoading to swap in the real content when it arrives. Rules: /ui/feedback/skeleton#guidelines.',
                     examples: [
                         {
                             render: (
@@ -487,7 +487,7 @@ import { ProtectedPostsDescription, ProtectedPostsMessage } from '@dimensiondev/
                     slug: 'feed-skeleton',
                     title: 'Feed Skeleton',
                     description:
-                        "Live @dimensiondev/ui/FeedSkeleton — the first load of a feed: rows shaped like a post (40px avatar, name and handle, three text lines, the six-dot action row) on the skeleton fill. A feed's layout is known, so it loads behind this instead of a spinner (/ui/guidelines/loading). apps/web ListInPage uses it for the post, prediction and activity feeds, and FollowingFeedSkeleton renders it.",
+                        "Live @dimensiondev/ui/FeedSkeleton — the first load of a feed: rows shaped like a post (40px avatar, name and handle, three text lines, the six-dot action row) on the skeleton fill. A feed's layout is known, so it loads behind this instead of a spinner (/ui/feedback/loading#guidelines). apps/web ListInPage uses it for the post, prediction and activity feeds, and FollowingFeedSkeleton renders it.",
                     examples: [
                         {
                             render: (

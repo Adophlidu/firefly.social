@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 
+import { MERGED_GUIDELINES, mergedGuidelinePath } from './src/catalog/merged-guidelines';
 import { svgrOptions } from './.next-config/svgrOptions';
 
 const UI_BASE_PATH = '/ui';
@@ -78,6 +79,12 @@ const config: NextConfig = {
     // `article` category. basePath (/ui) is prepended automatically.
     async redirects() {
         return [
+            // Guidelines merged into their component page ("Guidelines" section).
+            ...Object.keys(MERGED_GUIDELINES).map((slug) => ({
+                source: `/guidelines/${slug}`,
+                destination: mergedGuidelinePath(slug)!,
+                permanent: true,
+            })),
             {
                 source: '/markdown/article-excerpt-preview',
                 destination: '/article/article-excerpt-preview',

@@ -35,66 +35,10 @@ export const DESIGN_NAV: readonly DesignNavGroup[] = [
                     'Call sites use @dimensiondev/ui only: no hardcoded appearance, fix look in the component or token.',
             },
             {
-                slug: 'guideline-tabs',
-                title: 'Tabs',
-                href: '/guidelines/tabs',
-                description: 'Underline tabs, the segmented control and pills: which one, which tone, which size.',
-            },
-            {
-                slug: 'guideline-loading',
-                title: 'Loading',
-                href: '/guidelines/loading',
-                description: 'Spinner or skeleton, the spinner scale and the skeleton fill.',
-            },
-            {
-                slug: 'guideline-button',
-                title: 'Button',
-                href: '/guidelines/button',
-                description: 'ActionButton for every committing text button: variants, sizes by surface, width.',
-            },
-            {
-                slug: 'guideline-skeleton',
-                title: 'Skeleton',
-                href: '/guidelines/skeleton',
-                description:
-                    'Building placeholders: one Skeleton per block, the shared fill, mirroring the real layout.',
-            },
-            {
-                slug: 'guideline-badge',
-                title: 'Badge',
-                href: '/guidelines/badge',
-                description: 'Small non-interactive labels and unread counts: tones, soft or solid, two sizes.',
-            },
-            {
-                slug: 'guideline-snackbar',
-                title: 'Snackbar',
-                href: '/guidelines/snackbar',
-                description: 'One neutral surface for every variant, the icon as the only signal, outline actions.',
-            },
-            {
-                slug: 'guideline-empty-state',
-                title: 'Empty state',
-                href: '/guidelines/empty-state',
-                description:
-                    'NoResultsFallback for empty lists and panels: illustration or none, one message, one action.',
-            },
-            {
                 slug: 'guideline-placeholders',
                 title: 'Placeholders',
                 href: '/guidelines/placeholders',
                 description: 'Every picture the product shows when an image or a screen has nothing to display.',
-            },
-            {
-                slug: 'guideline-icon-button',
-                title: 'Icon button',
-                href: '/guidelines/icon-button',
-                description: 'Sizes, Firefly icons, required tooltips, hover backgrounds and shapes.',
-            },
-            {
-                slug: 'guideline-menu',
-                title: 'Menu',
-                href: '/guidelines/menu',
-                description: 'Action menus and dense list menus: MenuGroup, MenuButton, MenuListItem and selection.',
             },
             {
                 slug: 'guideline-modal',

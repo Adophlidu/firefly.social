@@ -1,9 +1,8 @@
-import { IconButtonDosAndDonts, IconButtonScale } from '#/app/guidelines/icon-button/IconButtonSpecimens.js';
 import { type GuidelineRule, RuleList } from '#/app/guidelines/RuleList.js';
-import { PageHeading } from '#/components/chrome/PageHeading.js';
+import { IconButtonDosAndDonts, IconButtonScale } from '#/components/catalog/guidelines/IconButtonSpecimens.js';
 import { Section } from '#/components/chrome/Section.js';
 
-const RULES: readonly GuidelineRule[] = [
+export const ICON_BUTTON_RULES: readonly GuidelineRule[] = [
     {
         title: 'Use IconButton for every icon-only control',
         detail: (
@@ -90,14 +89,10 @@ const RULES: readonly GuidelineRule[] = [
     },
 ];
 
-export default function IconButtonGuidelinePage() {
+export function IconButtonGuidelines() {
     return (
-        <main className="mx-auto max-w-5xl px-6 py-16">
-            <PageHeading
-                title="Icon button"
-                description="How Firefly builds icon-only controls in every app. IconButton enforces most of these rules in its types; the rest are for review."
-            />
-            <RuleList rules={RULES} />
+        <>
+            <RuleList rules={ICON_BUTTON_RULES} />
             <Section
                 title="Size scale"
                 description="Dashed outline = the button box. Hover each one for the background and tooltip."
@@ -107,6 +102,6 @@ export default function IconButtonGuidelinePage() {
             <Section title="Do and don't" contentClassName="flex w-full">
                 <IconButtonDosAndDonts />
             </Section>
-        </main>
+        </>
     );
 }
