@@ -1,7 +1,6 @@
 import { SITE_URL } from '@dimensiondev/envs/web';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation.js';
-import { Suspense } from 'react';
 import urlcat from 'urlcat';
 
 import {
@@ -11,13 +10,12 @@ import {
     toRawPerpsMarketName,
 } from '#/components/Perps/marketSelection.js';
 import { PerpetualsPage } from '#/components/Perps/PerpetualsPage.js';
-import { PerpetualsSkeleton } from '#/components/Perps/PerpetualsSkeleton.js';
-import { PerpsClientProvider } from '#/components/Perps/PerpsClientProvider.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 
-// This page awaits its params before rendering, so it is allowed to block
-// instead of suspending the whole application.
+// Intentionally suspend to the parent `perpetuals/layout.tsx` Suspense boundary so switching
+// between sibling `[coin]` markets keeps the current page visible with the top progress bar
+// instead of flashing PerpetualsSkeleton.
 export const instant = false;
 
 interface Props {
@@ -50,11 +48,5 @@ export default async function Page({ params }: Props) {
     const coin = resolvePerpsMarketRouteParam(routeCoin);
     if (!coin) notFound();
 
-    return (
-        <PerpsClientProvider>
-            <Suspense fallback={<PerpetualsSkeleton />}>
-                <PerpetualsPage coin={coin} />
-            </Suspense>
-        </PerpsClientProvider>
-    );
+    return <PerpetualsPage coin={coin} />;
 }

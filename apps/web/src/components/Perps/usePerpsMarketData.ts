@@ -17,11 +17,17 @@ import { fetchPerpsMarketSnapshot } from '#/components/Perps/perpsMarketSnapshot
 import { capturePerpsEvent, formatPerpsTelemetryToken } from '#/providers/telemetry/capturePerpsEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 
+// Keep the latest all-dex asset contexts per live PerpsClient so switching `[coin]` markets
+// renders prices on the first frame instead of flashing metric skeletons while waiting for the next tick.
+const latestContextsByClient = new WeakMap<object, Array<[string, PerpAssetContext[]]>>();
+
 export function usePerpsMarketData(selectedCoin: string) {
     const client = usePerpsClient();
     const queryClient = useQueryClient();
     const marketsQuery = usePerpsMarkets();
-    const [contexts, setContexts] = useState<Array<[string, PerpAssetContext[]]>>([]);
+    const [contexts, setContexts] = useState<Array<[string, PerpAssetContext[]]>>(
+        () => latestContextsByClient.get(client) ?? [],
+    );
     const [subscriptionError, setSubscriptionError] = useState<Error | null>(null);
     // Bumped on every live frame, so a late snapshot that lost the race never rolls prices back.
     const streamVersion = useRef(0);
@@ -37,6 +43,7 @@ export function usePerpsMarketData(selectedCoin: string) {
                     if (!disposed) {
                         streamVersion.current += 1;
                         contextsSource.current = 'stream';
+                        latestContextsByClient.set(client, event.ctxs);
                         setContexts(event.ctxs);
                     }
                 })
@@ -63,6 +70,7 @@ export function usePerpsMarketData(selectedCoin: string) {
 
     // The snapshot seeds the markets cache and the first price while the stream connects (#11611).
     useEffect(() => {
+        if (latestContextsByClient.has(client) && queryClient.getQueryData(perpsQueryKeys.markets())) return;
         let disposed = false;
         const version = streamVersion.current;
         void fetchPerpsMarketSnapshot()
@@ -70,8 +78,9 @@ export function usePerpsMarketData(selectedCoin: string) {
                 if (disposed) return;
                 // Metadata is not price data: seed the markets cache even when the stream already won.
                 queryClient.setQueryData(perpsQueryKeys.markets(), snapshot.metas);
-                if (version !== streamVersion.current) return;
+                if (version !== streamVersion.current || latestContextsByClient.has(client)) return;
                 contextsSource.current = 'snapshot';
+                latestContextsByClient.set(client, snapshot.contexts);
                 setContexts(snapshot.contexts);
             })
             .catch(() => {
@@ -80,7 +89,7 @@ export function usePerpsMarketData(selectedCoin: string) {
         return () => {
             disposed = true;
         };
-    }, [queryClient]);
+    }, [client, queryClient]);
 
     const marketStaticParts = useMemo(() => {
         if (!marketsQuery.data) return [];

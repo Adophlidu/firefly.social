@@ -1,7 +1,7 @@
-import { isFollowCategory, REQUIRE_LOGIN_FOLLOWING_CATEGORY } from '@dimensiondev/constants/computed';
-import type { FollowCategory, SocialSource } from '@dimensiondev/enums';
+import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
 import type { Metadata } from 'next';
 import { cacheLife } from 'next/cache.js';
@@ -12,7 +12,6 @@ import { FollowPageLayout } from '#/app/[locale]/(normal)/(detail)/profile/pages
 import { ProfileRelationContextProvider } from '#/app/[locale]/(normal)/(detail)/profile/pages/ProfileRelationContextProvider.js';
 import { RelationLoadingFallback } from '#/app/[locale]/(normal)/(detail)/profile/pages/RelationLoadingFallback.js';
 import { DetailHeader } from '#/components/DetailHeader.js';
-import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { isSocialSource } from '#/helpers/isSource.js';
 import { resolveProfilePagePathname } from '#/helpers/resolveProfilePagePathname.js';
@@ -21,7 +20,7 @@ import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
 import { setupLocaleFromParams } from '#/i18n/static.js';
 import { getProfilePageMetadata } from '#/providers/firefly/metadata/getProfilePageMetadata.js';
 
-interface Props extends LayoutProps<{ id: string; category: string; source: string; locale: string }> {}
+interface Props extends LayoutProps<{ id: string; source: string; locale: string }> {}
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
     const { source, id } = await props.params;
@@ -35,31 +34,32 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     };
 }
 
-export default async function Layout(props: Props) {
-    const params = await props.params;
-    setupLocaleFromParams(params.locale);
-    if (!isFollowCategory(params.category)) notFound();
-    const category = params.category as FollowCategory;
-
-    const source = resolveSourceFromUrlNoFallback(params.source);
-    if (!source || !isSocialSource(source) || source === Source.Twitter) notFound();
-
-    // Stream a fallback while the profile loads instead of blocking this segment's render.
+// Keep the header, relation tabs, and list Suspense boundary above `[category]` so switching
+// between Followers / Following / Mutuals preserves the header, tabs, and current list with
+// only the top progress bar instead of flashing loading fallbacks.
+export default function Layout(props: Props) {
     return (
         <Suspense fallback={<RelationLoadingFallback />}>
-            <RelationLayoutChrome id={params.id} source={source} category={category}>
-                {props.children}
-            </RelationLayoutChrome>
+            <RelationLayoutContent params={props.params}>{props.children}</RelationLayoutContent>
         </Suspense>
     );
 }
 
-async function RelationLayoutChrome({
-    id,
-    source,
-    category,
-    children,
-}: PropsWithChildren<{ id: string; source: SocialSource; category: FollowCategory }>) {
+async function RelationLayoutContent({ params, children }: PropsWithChildren<{ params: Props['params'] }>) {
+    const resolved = await params;
+    setupLocaleFromParams(resolved.locale);
+
+    const source = resolveSourceFromUrlNoFallback(resolved.source);
+    if (!source || !isSocialSource(source) || source === Source.Twitter) notFound();
+
+    return (
+        <RelationLayoutChrome id={resolved.id} source={source}>
+            {children}
+        </RelationLayoutChrome>
+    );
+}
+
+async function RelationLayoutChrome({ id, source, children }: PropsWithChildren<{ id: string; source: SocialSource }>) {
     'use cache';
     cacheLife({ revalidate: 300 });
     const profile = await resolveSocialMediaProvider(source)
@@ -78,15 +78,12 @@ async function RelationLayoutChrome({
     return (
         <>
             <DetailHeader title={displayName} />
-            <FollowPageLayout profile={profile} category={category}>
-                <LoginRequiredGuard
-                    source={profile.source}
-                    required={REQUIRE_LOGIN_FOLLOWING_CATEGORY.includes(category)}
-                >
-                    <NoSSR mode="mounted">
-                        <ProfileRelationContextProvider profile={profile}>{children}</ProfileRelationContextProvider>
-                    </NoSSR>
-                </LoginRequiredGuard>
+            <FollowPageLayout profile={profile}>
+                <NoSSR mode="mounted">
+                    <ProfileRelationContextProvider profile={profile}>
+                        <Suspense fallback={<Loading />}>{children}</Suspense>
+                    </ProfileRelationContextProvider>
+                </NoSSR>
             </FollowPageLayout>
         </>
     );

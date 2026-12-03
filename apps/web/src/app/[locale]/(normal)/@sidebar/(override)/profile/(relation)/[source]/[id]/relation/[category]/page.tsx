@@ -1,22 +1,9 @@
-import { RelevantPeopleCardSkeleton } from '@dimensiondev/ui/signed-out/RelevantPeopleCard';
-import { Suspense } from 'react';
+// Opt this parallel `[category]` page out of instant-navigation validation alongside the main
+// `relation/[category]/page.tsx`; otherwise Next.js validates the combined `[category]` boundary.
+export const instant = false;
 
-import { ProfileRelevantPeople } from '#/components/ProfileRightSidebar/ProfileRelevantPeople.js';
-import { ProfileRightSidebar } from '#/components/ProfileRightSidebar/ProfileRightSidebar.js';
-
-interface Props {
-    params: Promise<{ source: string; id: string; category: string }>;
-}
-
-// The followers/following lists of a profile get the same visitor aside as the profile itself.
-export default function Page({ params }: Props) {
-    return (
-        <ProfileRightSidebar
-            relevantPeople={
-                <Suspense fallback={<RelevantPeopleCardSkeleton />}>
-                    <ProfileRelevantPeople params={params} />
-                </Suspense>
-            }
-        />
-    );
+// The aside renders in the parent `relation/layout.tsx` so switching relation tabs
+// does not remount it. Keep this page so `@sidebar/(override)` matches `/relation/[category]`.
+export default function RelationSidebarPage() {
+    return null;
 }

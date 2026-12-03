@@ -4,6 +4,7 @@ import { FollowCategory } from '@dimensiondev/enums';
 import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
+import { useSelectedLayoutSegment } from 'next/navigation.js';
 import { type PropsWithChildren, useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -17,7 +18,9 @@ export function FollowPageLayout({
     children,
     category,
     profile,
-}: PropsWithChildren<{ category: FollowCategory; profile: Profile }>) {
+}: PropsWithChildren<{ category?: FollowCategory; profile: Profile }>) {
+    const segmentCategory = useSelectedLayoutSegment() as FollowCategory | null;
+    const activeCategory = category ?? segmentCategory;
     const source = narrowToSocialSource(profile.source);
     const myProfile = useCurrentProfile(source);
 
@@ -54,7 +57,7 @@ export function FollowPageLayout({
                         replace
                         key={tab.link}
                         href={tab.link}
-                        active={tab.value === category}
+                        active={tab.value === activeCategory}
                     >
                         {tab.title}
                     </UnderlineTab>
