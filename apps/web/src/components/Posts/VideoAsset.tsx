@@ -12,6 +12,9 @@ import type { Attachment } from '#/providers/types/SocialMedia.js';
 
 const HlsPlayer = dynamic(() => import('@dimensiondev/ui/HlsPlayer').then((m) => m.HlsPlayer), { ssr: false });
 
+/** Floor for standalone players; matches the mixed-media carousel tile width. */
+const MIN_VIDEO_WIDTH = 230;
+
 interface VideoAssetProps {
     asset: Attachment;
     source: Source;
@@ -29,12 +32,14 @@ export const VideoAsset = memo<VideoAssetProps>(function VideoAsset({
 }) {
     const isGif = asset.type === AttachmentType.AnimatedGif;
     const { width, height } = asset;
-    const [renderWidth] = computeSize(width || 1000, height || 1000, {
-        minWidth: 50,
+    const [computedWidth] = computeSize(width || 1000, height || 1000, {
+        minWidth: MIN_VIDEO_WIDTH,
         minHeight: 50,
         maxWidth: 550,
         maxHeight: 450,
     });
+    // computeSize can shrink below minWidth after the height clamp (tall portrait); enforce the floor.
+    const renderWidth = Math.max(computedWidth, MIN_VIDEO_WIDTH);
 
     return minimal ? (
         <div className="relative size-full">

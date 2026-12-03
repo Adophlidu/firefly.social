@@ -190,7 +190,8 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
     });
     const asset = imageAttachments[0];
 
-    // Videos, GIFs and video links count as images: up to MAX_GRID_IMAGES share the grid, more scroll in a row
+    // Videos, GIFs and video-player links join the media row with images. They keep a fixed tile
+    // width in a horizontal carousel — the image grid compresses cells and is too tight for players.
     const galleryAttachments = attachments.filter((x) => GALLERY_MEDIA_TYPES.includes(x.type));
     const linkUrls = minimal ? EMPTY_LIST : (mediaLinks?.mediaUrls ?? EMPTY_LIST);
     const isMixedMedia =
@@ -198,11 +199,11 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
         galleryAttachments.length + linkUrls.length > 1 &&
         (linkUrls.length > 0 || galleryAttachments.some((x) => x.type !== AttachmentType.Image));
 
-    const showCarousel = isMixedMedia
-        ? galleryAttachments.length + linkUrls.length > MAX_GRID_IMAGES
-        : !minimal &&
-          imageAttachments.length > MAX_GRID_IMAGES &&
-          imageAttachments.every((x) => x.type === AttachmentType.Image);
+    const showCarousel =
+        isMixedMedia ||
+        (!minimal &&
+            imageAttachments.length > MAX_GRID_IMAGES &&
+            imageAttachments.every((x) => x.type === AttachmentType.Image));
 
     const attachmentsSnapshot =
         isDetail || showCarousel ? imageAttachments : imageAttachments.slice(0, minimal ? 4 : 9);
