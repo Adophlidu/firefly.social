@@ -3,10 +3,10 @@ import {
     type ComponentPropsWithoutRef,
     type ElementType,
     type HTMLProps,
+    memo,
     type PropsWithChildren,
     type ReactNode,
     type Ref,
-    memo,
 } from 'react';
 
 export interface FilterChipsProps extends PropsWithChildren, HTMLProps<HTMLDivElement> {}
@@ -76,8 +76,9 @@ export function FilterChip<E extends ElementType = 'button'>({
                       : 'h-8 rounded-md px-3 text-base',
                 selected ? 'bg-highlight text-white' : 'bg-thirdMain text-second',
                 // 32px to the eye, the row's full 44px to a thumb (#11829 M4).
-                touchTarget &&
-                    "max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']",
+                touchTarget
+                    ? "max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']"
+                    : undefined,
                 className,
             )}
         >

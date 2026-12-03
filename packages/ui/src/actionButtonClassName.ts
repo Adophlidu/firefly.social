@@ -33,14 +33,16 @@ export function actionButtonClassName({
             'text-medium h-10': size === 'md',
             'h-12 text-base': size === 'lg',
         },
-        useTone && {
-            'bg-main text-primaryBottom': variant === 'primary',
-            'border-main text-fourMain border border-opacity-40': variant === 'secondary',
-            'bg-dangerSolid text-white': variant === 'danger',
-            'bg-successSolid text-white': variant === 'success',
-            'bg-success/20 text-success': variant === 'successSoft',
-            'bg-danger/20 text-danger': variant === 'dangerSoft',
-        },
+        useTone
+            ? {
+                  'bg-main text-primaryBottom': variant === 'primary',
+                  'border-main text-fourMain border border-opacity-40': variant === 'secondary',
+                  'bg-dangerSolid text-white': variant === 'danger',
+                  'bg-successSolid text-white': variant === 'success',
+                  'bg-success/20 text-success': variant === 'successSoft',
+                  'bg-danger/20 text-danger': variant === 'dangerSoft',
+              }
+            : undefined,
         {
             'text-medium h-8 w-auto min-w-[112px] flex-none whitespace-nowrap rounded-lg px-5 font-semibold leading-normal':
                 size === 'sm',
