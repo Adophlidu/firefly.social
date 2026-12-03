@@ -16,13 +16,20 @@ function connection(overrides: Partial<FireflyConnection>): FireflyConnection {
 }
 
 describe('hasFireflyAccount', () => {
-    test('a display name is enough', () => {
+    test('needs both a display name and an avatar', () => {
         expect(hasFireflyAccount([connection({ displayName: 'dudu', avatar: 'https://cdn/a.png' })])).toBe(true);
-        expect(hasFireflyAccount([connection({ displayName: 'dudu' })])).toBe(true);
+    });
+
+    test('a display name alone is an unfinished signup', () => {
+        expect(hasFireflyAccount([connection({ displayName: 'dudu' })])).toBe(false);
     });
 
     test('an avatar alone is an unfinished signup', () => {
         expect(hasFireflyAccount([connection({ avatar: 'https://cdn/a.png' })])).toBe(false);
+    });
+
+    test('never counts the stamp avatar a formatter would fill in', () => {
+        expect(hasFireflyAccount([connection({ displayName: 'dudu', avatar: undefined })])).toBe(false);
     });
 
     test('ignores connections that are not connected or carry no uid', () => {
