@@ -1,4 +1,4 @@
-import { cn } from '@dimensiondev/utils/cn';
+import { cva } from '#/cva.js';
 
 // Kept out of ActionButton.tsx: that module is 'use client', so a server component could not call this.
 
@@ -54,6 +54,51 @@ export function actionButtonUsesTeamColor(variant: ActionButtonVariant = 'primar
     );
 }
 
+const actionButton = cva('flex w-full flex-1 items-center justify-center gap-1 rounded-full px-4 font-bold', {
+    variants: {
+        size: {
+            // `sm` utilities (rounded-lg, px-5, font-semibold, w-auto) replace the base via cn().
+            sm: 'text-medium h-8 w-auto min-w-[112px] flex-none whitespace-nowrap rounded-lg px-5 font-semibold leading-normal',
+            md: 'text-medium h-10',
+            lg: 'h-12 text-base',
+            // PredictionMarketBuyButtons small: h-9 rounded-lg px-3 text-sm font-bold (pre-#12653).
+            buy: 'h-9 min-w-0 flex-1 shrink-0 truncate rounded-lg px-3 text-sm font-bold',
+            // PredictionMarketBuyButtons large: h-12 rounded-full px-3 text-base (pre-#12653).
+            buyLg: 'h-12 min-w-0 flex-1 shrink-0 truncate rounded-full px-3 text-base font-bold',
+            // SportBuyButtons: h-auto … px-2 py-1.5 text-sm font-bold leading-6 (pre-#12653).
+            sport: 'h-auto w-auto min-w-0 overflow-hidden rounded-lg px-2 py-1.5 text-sm font-bold leading-6',
+            // SportTimelineActivityCard buy: same shrink behaviour as sport, normal weight (pre-#12653).
+            sportChip: 'h-9 w-auto min-w-0 overflow-hidden rounded-lg px-2 text-xs font-normal leading-6 md:text-sm',
+            // PredictionSportsCell team outcome: rounded-lg px-2 text-sm (pre-#12653).
+            outcome: 'h-auto w-auto min-w-0 overflow-hidden rounded-lg px-2 text-sm font-normal',
+            // PredictionPositionAction Claim/Sell: text-xs py-2, no horizontal padding / min-w (pre-#12653).
+            compact:
+                'box-border h-8 w-auto flex-none whitespace-nowrap rounded-lg px-0 py-2 text-xs font-normal leading-normal',
+            // TokenPerpsButtons: content-width pill (pre-#12653).
+            pill: 'text-medium w-auto flex-none rounded-full px-3 py-2 font-bold leading-4 md:px-4',
+            // PredictionSourceNav "View More": h-[30px] rounded-full px-3 (pre-#12653).
+            nav: 'h-[30px] w-auto flex-none rounded-full px-3 font-normal',
+        },
+        variant: {
+            primary: 'bg-main text-primaryBottom',
+            secondary: 'border-main text-fourMain border border-opacity-40',
+            danger: 'bg-dangerSolid text-white',
+            success: 'bg-successSolid text-white',
+            successSoft: 'bg-success/20 text-success',
+            dangerSoft: 'bg-danger/20 text-danger',
+            // `soft` has no built-in fill; ActionButton applies teamColorSoftStyle when `color` is set.
+            soft: '',
+            // Draw / neutral chips: light bg03, dark bg02 (old sport buy softColor / drawStyle).
+            neutral: 'bg-bg03 text-lightMain dark:bg-bg02',
+            draw: 'bg-bg03 text-lightMain dark:bg-bg02',
+        },
+    },
+    defaultVariants: {
+        size: 'md',
+        variant: 'primary',
+    },
+});
+
 /** The ActionButton classes, for an element that must look like one without being a button, such as a link. */
 export function actionButtonClassName({
     variant = 'primary',
@@ -62,48 +107,10 @@ export function actionButtonClassName({
     className,
 }: ActionButtonStyle & { className?: string } = {}) {
     const useTone = !actionButtonUsesTeamColor(variant, color);
-
-    return cn(
-        'flex w-full flex-1 items-center justify-center gap-1 rounded-full px-4 font-bold',
-        {
-            'text-medium h-10': size === 'md',
-            'h-12 text-base': size === 'lg',
-            // PredictionMarketBuyButtons small: h-9 rounded-lg px-3 text-sm font-bold (pre-#12653).
-            'h-9 min-w-0 flex-1 shrink-0 truncate rounded-lg px-3 text-sm font-bold': size === 'buy',
-            // PredictionMarketBuyButtons large: h-12 rounded-full px-3 text-base (pre-#12653).
-            'h-12 min-w-0 flex-1 shrink-0 truncate rounded-full px-3 text-base font-bold': size === 'buyLg',
-            // SportBuyButtons: h-auto … px-2 py-1.5 text-sm font-bold leading-6 (pre-#12653).
-            'h-auto w-auto min-w-0 overflow-hidden rounded-lg px-2 py-1.5 text-sm font-bold leading-6':
-                size === 'sport',
-            // SportTimelineActivityCard buy: same shrink behaviour as sport, normal weight (pre-#12653).
-            'h-9 w-auto min-w-0 overflow-hidden rounded-lg px-2 text-xs font-normal leading-6 md:text-sm':
-                size === 'sportChip',
-            // PredictionSportsCell team outcome: rounded-lg px-2 text-sm (pre-#12653).
-            'h-auto w-auto min-w-0 overflow-hidden rounded-lg px-2 text-sm font-normal': size === 'outcome',
-            // PredictionPositionAction Claim/Sell: text-xs py-2, no horizontal padding / min-w (pre-#12653).
-            'box-border h-8 w-auto flex-none whitespace-nowrap rounded-lg px-0 py-2 text-xs font-normal leading-normal':
-                size === 'compact',
-            // TokenPerpsButtons: content-width pill (pre-#12653).
-            'text-medium w-auto flex-none rounded-full px-3 py-2 font-bold leading-4 md:px-4': size === 'pill',
-            // PredictionSourceNav "View More": h-[30px] rounded-full px-3 (pre-#12653).
-            'h-[30px] w-auto flex-none rounded-full px-3 font-normal': size === 'nav',
-        },
-        useTone
-            ? {
-                  'bg-main text-primaryBottom': variant === 'primary',
-                  'border-main text-fourMain border border-opacity-40': variant === 'secondary',
-                  'bg-dangerSolid text-white': variant === 'danger',
-                  'bg-successSolid text-white': variant === 'success',
-                  'bg-success/20 text-success': variant === 'successSoft',
-                  'bg-danger/20 text-danger': variant === 'dangerSoft',
-                  // Draw / neutral chips: light bg03, dark bg02 (old sport buy softColor / drawStyle).
-                  'bg-bg03 text-lightMain dark:bg-bg02': variant === 'neutral' || variant === 'draw',
-              }
-            : undefined,
-        {
-            'text-medium h-8 w-auto min-w-[112px] flex-none whitespace-nowrap rounded-lg px-5 font-semibold leading-normal':
-                size === 'sm',
-        },
+    return actionButton({
+        size,
+        // Team colour replaces the tone classes; `null` skips the variant axis (including the default).
+        variant: useTone ? variant : null,
         className,
-    );
+    });
 }

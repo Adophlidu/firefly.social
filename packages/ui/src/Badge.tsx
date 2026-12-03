@@ -1,6 +1,7 @@
 import { teamColorStyle } from '@dimensiondev/ui/teamColorStyle';
-import { cn } from '@dimensiondev/utils/cn';
 import { type HTMLAttributes, memo, type Ref } from 'react';
+
+import { cva } from '#/cva.js';
 
 export type BadgeTone = 'neutral' | 'highlight' | 'success' | 'danger' | 'warn';
 
@@ -51,6 +52,48 @@ const SIZE: Record<BadgeSize, string> = {
     label: 'h-4 px-1.5 text-xs font-bold leading-[14px]',
 };
 
+const badgeClassName = cva('inline-flex shrink-0 items-center gap-1 whitespace-nowrap', {
+    variants: {
+        font: {
+            medium: 'font-medium leading-none',
+        },
+        rounded: {
+            default: 'rounded',
+        },
+        size: SIZE,
+        variant: {
+            soft: '',
+            solid: '',
+        },
+        tone: {
+            neutral: '',
+            highlight: '',
+            success: '',
+            danger: '',
+            warn: '',
+        },
+    },
+    defaultVariants: {
+        font: 'medium',
+        rounded: 'default',
+        size: 'md',
+        variant: 'soft',
+        tone: 'neutral',
+    },
+    compoundVariants: [
+        ...(Object.keys(SOFT) as BadgeTone[]).map((tone) => ({
+            variant: 'soft' as const,
+            tone,
+            class: SOFT[tone],
+        })),
+        ...(Object.keys(SOLID) as BadgeTone[]).map((tone) => ({
+            variant: 'solid' as const,
+            tone,
+            class: SOLID[tone],
+        })),
+    ],
+});
+
 /** A small non-interactive label: a status, a category, a leverage or a rank. See /ui/guidelines/badge. */
 export const Badge = memo(function Badge({
     tone = 'neutral',
@@ -71,14 +114,15 @@ export const Badge = memo(function Badge({
             {...rest}
             ref={ref}
             style={colorStyle ? { ...colorStyle, ...style } : style}
-            className={cn(
-                'inline-flex shrink-0 items-center gap-1 whitespace-nowrap',
-                skipFontMedium ? null : 'font-medium leading-none',
-                skipRounded ? null : 'rounded',
-                SIZE[size],
-                color ? null : variant === 'soft' ? SOFT[tone] : SOLID[tone],
+            className={badgeClassName({
+                size,
+                font: skipFontMedium ? null : 'medium',
+                rounded: skipRounded ? null : 'default',
+                // A team colour replaces the tone fills; `null` skips those compound classes.
+                variant: color ? null : variant,
+                tone: color ? null : tone,
                 className,
-            )}
+            })}
         />
     );
 });

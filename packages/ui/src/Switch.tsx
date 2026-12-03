@@ -1,7 +1,8 @@
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { cn } from '@dimensiondev/utils/cn';
 import { Switch as HeadlessSwitch, type SwitchProps as HeadlessSwitchProps } from '@headlessui/react';
 import { memo } from 'react';
+
+import { cva } from '#/cva.js';
 
 export interface SwitchProps extends Omit<HeadlessSwitchProps, 'className'> {
     loading?: boolean;
@@ -19,6 +20,37 @@ export interface SwitchProps extends Omit<HeadlessSwitchProps, 'className'> {
     thumbClassName?: string;
 }
 
+const switchClassName = cva('group inline-flex shrink-0 items-center rounded-full transition', {
+    variants: {
+        tone: {
+            default: 'bg-second data-[checked]:bg-highlight dark:bg-bg data-[checked]:dark:bg-highlight',
+            none: '',
+        },
+        size: {
+            sm: 'h-[18px] w-[32px]',
+            md: 'h-[22px] w-11',
+            lg: 'h-[31px] w-[51px]',
+        },
+    },
+    defaultVariants: {
+        tone: 'default',
+        size: 'md',
+    },
+});
+
+const switchThumbClassName = cva('flex items-center justify-center rounded-full bg-white transition', {
+    variants: {
+        size: {
+            sm: 'size-[14px] translate-x-[2px] group-data-[checked]:translate-x-[16px]',
+            md: 'size-4 translate-x-1 group-data-[checked]:translate-x-6',
+            lg: 'size-[27px] translate-x-[2px] group-data-[checked]:translate-x-[22px]',
+        },
+    },
+    defaultVariants: {
+        size: 'md',
+    },
+});
+
 export const Switch = memo<SwitchProps>(function Switch({
     className,
     loading,
@@ -28,32 +60,8 @@ export const Switch = memo<SwitchProps>(function Switch({
     ...rest
 }) {
     return (
-        <HeadlessSwitch
-            {...rest}
-            className={cn(
-                'group inline-flex shrink-0 items-center rounded-full transition',
-                tone === 'default'
-                    ? 'bg-second data-[checked]:bg-highlight dark:bg-bg data-[checked]:dark:bg-highlight'
-                    : undefined,
-                {
-                    'h-[18px] w-[32px]': size === 'sm',
-                    'h-[22px] w-11': size === 'md',
-                    'h-[31px] w-[51px]': size === 'lg',
-                },
-                className,
-            )}
-        >
-            <span
-                className={cn(
-                    'flex items-center justify-center rounded-full bg-white transition',
-                    {
-                        'size-[14px] translate-x-[2px] group-data-[checked]:translate-x-[16px]': size === 'sm',
-                        'size-4 translate-x-1 group-data-[checked]:translate-x-6': size === 'md',
-                        'size-[27px] translate-x-[2px] group-data-[checked]:translate-x-[22px]': size === 'lg',
-                    },
-                    thumbClassName,
-                )}
-            >
+        <HeadlessSwitch {...rest} className={switchClassName({ tone, size, className })}>
+            <span className={switchThumbClassName({ size, className: thumbClassName })}>
                 {loading ? <LoadingIcon className="text-darkBottom" size={12} /> : null}
             </span>
         </HeadlessSwitch>
