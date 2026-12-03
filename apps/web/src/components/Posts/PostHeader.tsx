@@ -83,6 +83,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
                 href={profileLink}
                 className={cn('shrink-0 truncate text-medium leading-5 text-secondary', className)}
                 onClick={stopPropagation}
+                prefetch={false}
             >
                 @{getProfileDisplayHandle(author)}
             </Link>
@@ -99,6 +100,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
                         event.stopPropagation();
                         onClickProfileLink?.();
                     }}
+                    prefetch={false}
                 >
                     <Avatar
                         className={cn({
@@ -134,6 +136,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
                                 'max-w-full shrink-0 min-[620px]:max-w-[60%]': !!badge,
                             })}
                             onClick={stopPropagation}
+                            prefetch={false}
                         >
                             {author.displayName}
                         </Link>

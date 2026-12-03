@@ -12,6 +12,7 @@ import { ChatMiniPanelHost } from '#/components/ChatMiniPanelHost.js';
 import { DirectMessagePanelHost } from '#/components/DirectMessagePanelHost.js';
 import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { HomeSessionCoordinator } from '#/components/HomeSessionCoordinator.js';
+import { PageVisibilityHandler } from '#/components/PageVisibilityHandler.js';
 import { Providers } from '#/components/Providers.js';
 import { RouteProgressBar } from '#/components/RouteProgressBar.js';
 import { SessionUnauthorizedBoundaryTrigger } from '#/components/SessionUnauthorizedBoundaryTrigger.js';
@@ -62,6 +63,7 @@ export function LayoutBody({ locale, children }: LayoutBodyProps) {
                 disableDifferentOrigin
             >
                 <Providers locale={locale}>
+                    <PageVisibilityHandler />
                     <SkipToContent />
                     <HomeSessionCoordinator>
                         <div className="relative z-10">

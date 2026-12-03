@@ -245,7 +245,19 @@ export const PredictionCategoryBracketList = memo(function PredictionCategoryBra
     );
 
     useEffect(() => {
+        const handleVisibilityChange = () => {
+            if (document.hidden && rafRef.current) {
+                cancelAnimationFrame(rafRef.current);
+                rafRef.current = 0;
+                animatingRef.current = false;
+                const container = scrollRef.current;
+                if (container) container.style.scrollSnapType = '';
+            }
+        };
+
+        document.addEventListener('visibilitychange', handleVisibilityChange);
         return () => {
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
             cancelAnimationFrame(rafRef.current);
             if (urlSyncTimerRef.current !== null) window.clearTimeout(urlSyncTimerRef.current);
             if (remeasureTimerRef.current !== null) window.clearTimeout(remeasureTimerRef.current);

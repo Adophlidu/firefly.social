@@ -92,8 +92,27 @@ const PerpsFundingMetric = memo(function PerpsFundingMetric({
     useEffect(() => {
         const updateCountdown = () => setCountdown(formatFundingCountdown(Date.now()));
         updateCountdown();
-        const timer = setInterval(updateCountdown, 1_000);
-        return () => clearInterval(timer);
+        let timer: number | null = setInterval(updateCountdown, 1_000);
+
+        const handleVisibilityChange = () => {
+            if (document.hidden) {
+                if (timer !== null) {
+                    clearInterval(timer);
+                    timer = null;
+                }
+            } else {
+                if (timer === null) {
+                    updateCountdown();
+                    timer = setInterval(updateCountdown, 1_000);
+                }
+            }
+        };
+
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+        return () => {
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
+            if (timer !== null) clearInterval(timer);
+        };
     }, []);
 
     const rate = new BigNumber(funding ?? '');
@@ -146,8 +165,27 @@ const PerpsMarketDetails = memo(function PerpsMarketDetails({
     useEffect(() => {
         const updateCountdown = () => setCountdown(formatFundingCountdown(Date.now()));
         updateCountdown();
-        const timer = setInterval(updateCountdown, 1_000);
-        return () => clearInterval(timer);
+        let timer: number | null = setInterval(updateCountdown, 1_000);
+
+        const handleVisibilityChange = () => {
+            if (document.hidden) {
+                if (timer !== null) {
+                    clearInterval(timer);
+                    timer = null;
+                }
+            } else {
+                if (timer === null) {
+                    updateCountdown();
+                    timer = setInterval(updateCountdown, 1_000);
+                }
+            }
+        };
+
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+        return () => {
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
+            if (timer !== null) clearInterval(timer);
+        };
     }, []);
 
     const rate = new BigNumber(funding ?? '');

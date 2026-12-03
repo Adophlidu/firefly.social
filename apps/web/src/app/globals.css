@@ -4,6 +4,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Pause all CSS animations and transitions when the page is hidden to reduce CPU usage */
+html[data-hidden] * {
+    animation-play-state: paused !important;
+}
+
 html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
