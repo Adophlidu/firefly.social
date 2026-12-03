@@ -73,14 +73,14 @@ describe('checkFireflyAccount', () => {
         expect(usePreferencesState.getState().preferences.FIREFLY_ACCOUNT_CHECKED_MAP).toEqual({ 'uid-1': true });
     });
 
-    test('a profile with a display name but no avatar is an account', async () => {
+    test('a profile with a display name but no avatar is not an account and is not remembered', async () => {
         getAllConnections.mockResolvedValue(connections({ displayName: 'dudu' }));
         await expect(checkFireflyAccount('uid-1')).resolves.toEqual({
-            hasFireflyAccount: true,
+            hasFireflyAccount: false,
             displayName: 'dudu',
             avatar: undefined,
         });
-        expect(usePreferencesState.getState().preferences.FIREFLY_ACCOUNT_CHECKED_MAP).toEqual({ 'uid-1': true });
+        expect(usePreferencesState.getState().preferences.FIREFLY_ACCOUNT_CHECKED_MAP).toEqual({});
     });
 
     test('a profile missing its display name is not an account and is not remembered', async () => {
