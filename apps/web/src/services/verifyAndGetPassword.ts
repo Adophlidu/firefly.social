@@ -4,6 +4,7 @@ import { FireflyResponseCode } from '#/constants/responseCode.js';
 import { openAndWaitForClosePasswordModal } from '#/controllers/openPasswordModal.js';
 import { checkPasscode } from '#/providers/firefly/metrics/checkPasscode.js';
 import { getMetricsStatus } from '#/providers/firefly/metrics/getMetricsStatus.js';
+import { trackUserPrompt } from '#/services/userPrompts.js';
 import { useTokenPasswordStore } from '#/store/useTokenPasswordStore.js';
 import type { StepDescriptions } from '#/types/password.js';
 
@@ -20,11 +21,13 @@ export async function verifyAndGetPassword(config?: VerifyAndGetPasswordOptions)
     const status = await getMetricsStatus();
     if (!status.hasSetPasscode) {
         if (!requireSetPassword) return null;
-        const result = await openAndWaitForClosePasswordModal({
-            workflow: PasswordWorkflow.Set,
-            autoUploadMetrics,
-            descriptions,
-        });
+        const result = await trackUserPrompt(
+            openAndWaitForClosePasswordModal({
+                workflow: PasswordWorkflow.Set,
+                autoUploadMetrics,
+                descriptions,
+            }),
+        );
         if (!result) return null;
         return useTokenPasswordStore.getState().password;
     }
@@ -34,11 +37,13 @@ export async function verifyAndGetPassword(config?: VerifyAndGetPasswordOptions)
             return localPassword;
         }
     }
-    const result = await openAndWaitForClosePasswordModal({
-        workflow: PasswordWorkflow.Verify,
-        autoUploadMetrics,
-        descriptions,
-    });
+    const result = await trackUserPrompt(
+        openAndWaitForClosePasswordModal({
+            workflow: PasswordWorkflow.Verify,
+            autoUploadMetrics,
+            descriptions,
+        }),
+    );
     if (!result) return null;
     return useTokenPasswordStore.getState().password;
 }

@@ -22,6 +22,7 @@ const { useGlobalState } = vi.hoisted(() => {
 
 vi.mock('#/store/useGlobalStore.js', () => ({ useGlobalState }));
 
+import { trackUserPrompt } from '#/services/userPrompts.js';
 import { waitForMetricsSynced } from '#/services/waitForMetricsSynced.js';
 
 describe('waitForMetricsSynced', () => {
@@ -65,5 +66,72 @@ describe('waitForMetricsSynced', () => {
         await vi.advanceTimersByTimeAsync(1);
         await task;
         expect(settled).toBe(true);
+    });
+
+    test('stops the clock while the sync waits on the user, and restarts it when they answer', async () => {
+        useGlobalState.setState({ isSyncingMetrics: true });
+        let settled = false;
+        const task = waitForMetricsSynced(500).then(() => {
+            settled = true;
+        });
+
+        let answer: (value: boolean) => void = () => {};
+        void trackUserPrompt(
+            new Promise<boolean>((resolve) => {
+                answer = resolve;
+            }),
+        );
+
+        // far past the timeout with the prompt still open
+        await vi.advanceTimersByTimeAsync(5000);
+        expect(settled).toBe(false);
+
+        answer(true);
+        await vi.advanceTimersByTimeAsync(499);
+        expect(settled).toBe(false);
+        await vi.advanceTimersByTimeAsync(1);
+        await task;
+        expect(settled).toBe(true);
+    });
+
+    test('gives the sync a full timeout after a prompt that closed before the first deadline', async () => {
+        useGlobalState.setState({ isSyncingMetrics: true });
+        let settled = false;
+        const task = waitForMetricsSynced(500).then(() => {
+            settled = true;
+        });
+
+        let answer: (value: boolean) => void = () => {};
+        void trackUserPrompt(
+            new Promise<boolean>((resolve) => {
+                answer = resolve;
+            }),
+        );
+        await vi.advanceTimersByTimeAsync(400);
+        answer(true);
+
+        await vi.advanceTimersByTimeAsync(499);
+        expect(settled).toBe(false);
+        await vi.advanceTimersByTimeAsync(1);
+        await task;
+        expect(settled).toBe(true);
+    });
+
+    test('still resolves as soon as the sync finishes while a prompt is open', async () => {
+        useGlobalState.setState({ isSyncingMetrics: true });
+        const task = waitForMetricsSynced(500);
+        let answer: (value: boolean) => void = () => {};
+        void trackUserPrompt(
+            new Promise<boolean>((resolve) => {
+                answer = resolve;
+            }),
+        );
+
+        await vi.advanceTimersByTimeAsync(1000);
+        useGlobalState.setState({ isSyncingMetrics: false });
+        await expect(task).resolves.toBeUndefined();
+
+        // close it so no open prompt leaks into another test through the module state
+        answer(false);
     });
 });

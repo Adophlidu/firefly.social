@@ -17,6 +17,7 @@ import type { Account } from '#/providers/types/Account.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 import { downloadAccounts, mergeMetrics, uploadLocalMetrics } from '#/services/metrics.js';
 import { uploadMetricsToFirefly } from '#/services/uploadMetrics.js';
+import { trackUserPrompt } from '#/services/userPrompts.js';
 import { verifyAndGetPassword } from '#/services/verifyAndGetPassword.js';
 
 interface Options {
@@ -106,9 +107,11 @@ async function syncMetrics(account: Account, options?: Options) {
     let metricsPassword: string | null = null;
     if (profilesToSync.length > 0) {
         closeLoginModal();
-        const confirmed = await openAndWaitForCloseConfirmSyncSessionModal({
-            profiles: profilesToSync.filter((x) => !isSameProfile(x, account?.profile)),
-        });
+        const confirmed = await trackUserPrompt(
+            openAndWaitForCloseConfirmSyncSessionModal({
+                profiles: profilesToSync.filter((x) => !isSameProfile(x, account?.profile)),
+            }),
+        );
 
         if (confirmed) {
             metricsPassword = await verifyAndGetPassword({
