@@ -48,7 +48,7 @@ export type FilterChipProps<E extends ElementType = 'button'> = {
     /**
      * Size variants match pre-#12653 call-site classes (colours live on selected/unselected):
      * `md` h-8 px-3 text-base; `sm` h-6 px-1.5 text-xs leading-6;
-     * `source` h-8 px-3 text-xs (HomeTab); `category` h-[30px] px-1.5 text-xs;
+     * `source` h-8 px-3 text-xs (HomeTab/SourceNav; selected adds font-bold); `category` h-[30px] px-1.5 text-xs;
      * `token` h-6 rounded-lg px-1.5 text-sm font-medium leading-6;
      * `bracket` rounded-lg px-3 py-1.5 text-sm font-bold (32px). Ignored when `shape="pill"`.
      */
@@ -81,7 +81,7 @@ const PILL = 'h-7 min-w-10 shrink-0 justify-center gap-1.5 rounded-full px-3 tex
 
 /**
  * A toggle chip that narrows a list. Renders a button by default, or any link through `component`.
- * Selected: bg-highlight text-white; unselected: bg-thirdMain text-second.
+ * Selected: bg-highlight text-white (source size also font-bold); unselected: bg-thirdMain text-second.
  */
 export function FilterChip<E extends ElementType = 'button'>({
     selected,
@@ -108,7 +108,9 @@ export function FilterChip<E extends ElementType = 'button'>({
             className={cn(
                 'flex items-center transition-colors',
                 isPill ? PILL : SIZE[size],
-                selected ? 'bg-highlight text-white' : 'bg-thirdMain text-second',
+                selected
+                    ? cn('bg-highlight text-white', !isPill && size === 'source' ? 'font-bold' : undefined)
+                    : 'bg-thirdMain text-second',
                 // 32px to the eye, the row's full 44px to a thumb (#11829 M4).
                 touchTarget
                     ? "max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']"
