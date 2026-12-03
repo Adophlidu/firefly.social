@@ -92,7 +92,7 @@ const PerpsFundingMetric = memo(function PerpsFundingMetric({
     useEffect(() => {
         const updateCountdown = () => setCountdown(formatFundingCountdown(Date.now()));
         updateCountdown();
-        let timer: number | null = setInterval(updateCountdown, 1_000);
+        let timer: ReturnType<typeof setInterval> | null = setInterval(updateCountdown, 1_000);
 
         const handleVisibilityChange = () => {
             if (document.hidden) {
@@ -165,7 +165,7 @@ const PerpsMarketDetails = memo(function PerpsMarketDetails({
     useEffect(() => {
         const updateCountdown = () => setCountdown(formatFundingCountdown(Date.now()));
         updateCountdown();
-        let timer: number | null = setInterval(updateCountdown, 1_000);
+        let timer: ReturnType<typeof setInterval> | null = setInterval(updateCountdown, 1_000);
 
         const handleVisibilityChange = () => {
             if (document.hidden) {

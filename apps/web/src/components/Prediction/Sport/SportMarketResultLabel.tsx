@@ -105,16 +105,14 @@ export const SportMarketResultLabel = memo(function SportMarketResultLabel({
             <TextOverflowTooltip content={<span className="text-sm font-bold">{label}</span>}>
                 {(ref) =>
                     teamColor ? (
-                        <Badge
-                            ref={ref}
-                            color={teamColor}
-                            className={cn(
-                                'h-auto max-w-[160px] truncate px-1.5 text-base font-bold leading-6',
-                                bedStead.className,
-                            )}
-                        >
-                            {label}
-                        </Badge>
+                        <span ref={ref} className="inline-block max-w-[160px] truncate">
+                            <Badge
+                                color={teamColor}
+                                className={cn('h-auto px-1.5 text-base font-bold leading-6', bedStead.className)}
+                            >
+                                {label}
+                            </Badge>
+                        </span>
                     ) : (
                         <span
                             ref={ref}

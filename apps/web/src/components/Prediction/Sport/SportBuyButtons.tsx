@@ -6,7 +6,7 @@ import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
-import { memo, type CSSProperties, type ReactNode } from 'react';
+import { type CSSProperties, memo, type ReactNode } from 'react';
 
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import { abbreviateOutcomeLabel, formatLine, isSportWinnerMarket } from '#/helpers/prediction/sportScoreUtils.js';

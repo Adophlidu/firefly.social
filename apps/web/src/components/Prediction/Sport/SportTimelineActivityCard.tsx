@@ -14,7 +14,7 @@ import { parseJson } from '@dimensiondev/utils/parseJson';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
-import { memo, type CSSProperties, type ReactNode } from 'react';
+import { type CSSProperties, memo, type ReactNode } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';

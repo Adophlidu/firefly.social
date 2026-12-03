@@ -5,7 +5,7 @@ import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { CircleIcon } from '@dimensiondev/icons/CircleIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
-import { type ComponentPropsWithoutRef, type ElementRef, type HTMLAttributes, forwardRef, memo } from 'react';
+import { type ComponentPropsWithoutRef, type ElementRef, forwardRef, type HTMLAttributes, memo } from 'react';
 
 export const DropdownMenuRoot = DropdownMenuPrimitive.Root;
 export const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
