@@ -100,7 +100,7 @@ export function SuggestedChannelsCard() {
                     </Link>
                 }
             />
-            <div className="rounded-xl bg-lightBg p-3">
+            <div className="rounded-xl bg-bg p-3">
                 <div ref={containerRef} className={cn('flex gap-2.5', rows ? 'flex-col' : 'flex-wrap')}>
                     {rows
                         ? rows.map((row) => (
