@@ -10,6 +10,12 @@ export interface SearchInputProps extends HTMLProps<HTMLInputElement> {
     iconClassName?: string;
 }
 
+/**
+ * A chrome-less search field: transparent, no border, no own focus ring.
+ * Call sites wrap it in a rounded shell and show focus with `focus-within`
+ * (e.g. `focus-within:border-highlight`). A ring on this input would ignore
+ * the shell's radius and draw a square purple outline inside it.
+ */
 export const SearchInput = memo(function SearchInput({
     onClear,
     ref,
@@ -30,7 +36,7 @@ export const SearchInput = memo(function SearchInput({
                 {...rest}
                 className={cn(
                     'placeholder:text-secondary dark:text-input w-full border-0 bg-transparent py-2 text-base md:text-sm md:leading-6',
-                    'focus-visible:ring-highlight outline-none focus-visible:ring-2',
+                    'outline-none focus:border-0 focus:outline-0 focus:ring-0',
                     rest.className,
                 )}
             />
