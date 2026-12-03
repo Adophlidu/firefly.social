@@ -107,6 +107,7 @@ export function EditFireflyProfileForm() {
                     <Trans>Nickname</Trans>
                 </label>
                 <FormInput
+                    id="display-name-input"
                     name="displayName"
                     className="w-full text-center"
                     placeholder={t`Enter your nickname on Firefly`}

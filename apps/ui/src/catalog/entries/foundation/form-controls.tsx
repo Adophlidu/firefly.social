@@ -17,6 +17,10 @@ import {
     FieldErrorDemo,
     FieldSelectDemo,
 } from '#/components/catalog/foundation/form-controls/FieldDemo.js';
+import {
+    FormFieldInputDemo,
+    FormFieldTextareaDemo,
+} from '#/components/catalog/foundation/form-controls/FormFieldDemo.js';
 import { FormInputDemo } from '#/components/catalog/foundation/form-controls/FormInputDemo.js';
 import { FormTextareaDemo } from '#/components/catalog/foundation/form-controls/FormTextareaDemo.js';
 import { GifPickerDemo } from '#/components/catalog/foundation/form-controls/GifPickerDemo.js';
@@ -234,7 +238,7 @@ const parentChecked = checkedCount === 2 ? true : checkedCount === 0 ? false : '
             slug: 'field',
             title: 'Field',
             description:
-                'Live @dimensiondev/ui/Field — a label, a control, a description and an error wired together. Field generates one id with useId and shares it through context: FieldLabel points htmlFor at it, and useField() hands { id, descriptionId, errorId, invalid } to the control so it can set id, aria-describedby and aria-invalid. FieldError renders role="alert" and nothing when it has no children. No react-hook-form dependency — pass invalid yourself, or derive it from a form library.',
+                'Live @dimensiondev/ui/Field — a label, a control, a description and an error wired together. Field generates one id with useId and shares it through context: FieldLabel points htmlFor at it, and useField() hands { id, descriptionId, errorId, invalid } to the control so it can set id, aria-describedby and aria-invalid. FieldError renders role="alert" and nothing when it has no children. No react-hook-form dependency — pass invalid yourself, or use FormField (see Form Input) to derive it from react-hook-form.',
             examples: [
                 {
                     render: (
@@ -347,7 +351,7 @@ function LanguageTrigger() {
             slug: 'form-input',
             title: 'Form Input',
             description:
-                'Live @dimensiondev/ui/FormInput + FormInputContainer — react-hook-form bound; FormInputContainer shows a maxLength counter once exceeded.',
+                'Live @dimensiondev/ui/FormInput + FormInputContainer — react-hook-form bound; FormInputContainer shows a maxLength counter once exceeded. Inside a Field (use FormField for the react-hook-form adapter) FormInput takes the Field id, adds the description and error ids to aria-describedby, and sets aria-invalid, so FieldLabel needs no htmlFor.',
             examples: [
                 {
                     render: <FormInputDemo />,
@@ -363,13 +367,36 @@ const methods = useForm({ defaultValues: { displayName: '' } });
   </FormInputContainer>
 </FormProvider>`,
                 },
+                {
+                    render: (
+                        <Swatch label="FormField + FormInput (error shows until 3+ characters)">
+                            <FormFieldInputDemo />
+                        </Swatch>
+                    ),
+                    usage: `import { FormField } from '@dimensiondev/ui/FormField';
+import { FormInput } from '@dimensiondev/ui/FormInput';
+import { FormProvider, useForm } from 'react-hook-form';
+
+const methods = useForm({ mode: 'onChange', defaultValues: { username: '' } });
+
+// FormField reads the form state of \`name\`: it sets invalid and renders the error message.
+// FormInput picks up id, aria-describedby and aria-invalid from the Field, FieldLabel points htmlFor at it.
+<FormProvider {...methods}>
+  <FormField name="username" label="Username" description="Shown on your profile.">
+    <FormInput
+      name="username"
+      options={{ minLength: { value: 3, message: 'Username must be at least 3 characters.' } }}
+    />
+  </FormField>
+</FormProvider>`,
+                },
             ],
         },
         {
             slug: 'form-textarea',
             title: 'Form Textarea',
             description:
-                'Live @dimensiondev/ui/FormTextarea — react-hook-form bound, placeholder hides once a value is entered.',
+                'Live @dimensiondev/ui/FormTextarea — react-hook-form bound, placeholder hides once a value is entered. Wired into a Field exactly like FormInput (see Form Input).',
             examples: [
                 {
                     render: <FormTextareaDemo />,
@@ -380,6 +407,28 @@ const methods = useForm({ defaultValues: { bio: '' } });
 
 <FormProvider {...methods}>
   <FormTextarea name="bio" placeholder="Bio" rows={3} />
+</FormProvider>`,
+                },
+                {
+                    render: (
+                        <Swatch label="FormField + FormTextarea">
+                            <FormFieldTextareaDemo />
+                        </Swatch>
+                    ),
+                    usage: `import { FormField } from '@dimensiondev/ui/FormField';
+import { FormTextarea } from '@dimensiondev/ui/FormTextarea';
+import { FormProvider, useForm } from 'react-hook-form';
+
+const methods = useForm({ mode: 'onChange', defaultValues: { bio: '' } });
+
+<FormProvider {...methods}>
+  <FormField name="bio" label="Bio" description="Up to 80 characters.">
+    <FormTextarea
+      name="bio"
+      rows={3}
+      options={{ maxLength: { value: 80, message: 'Bio should not exceed 80 characters.' } }}
+    />
+  </FormField>
 </FormProvider>`,
                 },
             ],

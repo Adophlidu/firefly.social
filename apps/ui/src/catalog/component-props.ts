@@ -223,25 +223,81 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
     ],
     'form-input': [
         {
-            name: 'label',
-            type: 'ReactNode',
-            description: 'Input label',
+            name: 'name',
+            type: 'FieldPath<TFieldValues>',
+            description: 'Name of the react-hook-form field; registered on the surrounding FormProvider',
         },
         {
-            name: 'error',
+            name: 'options',
+            type: 'RegisterOptions',
+            description: 'Validation and transform options passed to register(name, options)',
+        },
+        {
+            name: 'id',
             type: 'string',
-            description: 'Error message shown below the input',
+            default: 'Field id',
+            description: 'Control id. Inside a Field it defaults to the Field id so FieldLabel htmlFor matches',
         },
         {
-            name: 'helperText',
-            type: 'ReactNode',
-            description: 'Helper text shown below the input when no error',
+            name: 'aria-describedby',
+            type: 'string',
+            description:
+                'Your own ids, kept as given; inside a Field the description id, and the error id while invalid, are appended',
         },
         {
-            name: 'required',
+            name: 'aria-invalid',
             type: 'boolean',
-            default: 'false',
-            description: 'Shows required indicator',
+            description: 'Set automatically while the field has an error or the surrounding Field is invalid',
+        },
+        {
+            name: 'className',
+            type: 'string',
+            description: 'Merged onto the input skin; the border turns danger while invalid',
+        },
+        {
+            name: 'FormField',
+            type: '{ name, label?, labelClassName?, description?, error?, ...FieldProps }',
+            description:
+                'react-hook-form adapter for Field: derives invalid and the error message from the form state of name. Pass error to replace the default FieldError, for example with ErrorMessage',
+        },
+        {
+            name: 'FormInputContainer',
+            type: '{ name, maxLength?, isLoading? }',
+            description: 'Wrapper that shows a length counter once the value exceeds maxLength, or a loading icon',
+        },
+    ],
+    'form-textarea': [
+        {
+            name: 'name',
+            type: 'FieldPath<TFieldValues>',
+            description: 'Name of the react-hook-form field; registered on the surrounding FormProvider',
+        },
+        {
+            name: 'options',
+            type: 'RegisterOptions',
+            description: 'Validation and transform options passed to register(name, options)',
+        },
+        {
+            name: 'placeholder',
+            type: 'ReactNode',
+            description: 'Rendered as an overlay that hides once a value is entered, so it can hold markup',
+        },
+        {
+            name: 'id',
+            type: 'string',
+            default: 'Field id',
+            description: 'Control id. Inside a Field it defaults to the Field id so FieldLabel htmlFor matches',
+        },
+        {
+            name: 'aria-describedby',
+            type: 'string',
+            description:
+                'Your own ids, kept as given; inside a Field the description id, and the error id while invalid, are appended',
+        },
+        {
+            name: 'className',
+            type: 'string',
+            description: 'Merged onto the textarea skin; the border turns danger while invalid',
         },
     ],
     'tab-bar': [

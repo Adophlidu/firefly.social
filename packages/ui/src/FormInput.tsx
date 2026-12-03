@@ -1,6 +1,8 @@
 import { cn } from '@dimensiondev/utils/cn';
 import type { HTMLProps } from 'react';
-import { type FieldPath, type FieldValues, type RegisterOptions, useFormContext, useFormState } from 'react-hook-form';
+import { type FieldPath, type FieldValues, type RegisterOptions, useFormContext } from 'react-hook-form';
+
+import { useFormControlA11y } from '#/formControlA11y.js';
 
 function inputClassName({
     error,
@@ -27,16 +29,15 @@ interface InputProps<
 export function FormInput<
     TFieldValues extends FieldValues = FieldValues,
     TFieldName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
->({ name, options, className, ...props }: InputProps<TFieldValues, TFieldName>) {
-    const { register, control } = useFormContext<TFieldValues>();
-    const { errors } = useFormState({ control });
-    const error = errors[name];
+>({ name, options, className, id, 'aria-describedby': describedBy, ...props }: InputProps<TFieldValues, TFieldName>) {
+    const { register } = useFormContext<TFieldValues>();
+    const { invalid, props: a11y } = useFormControlA11y<TFieldValues>(name, { id, 'aria-describedby': describedBy });
     return (
         <input
-            className={inputClassName({ error: !!error, className })}
+            className={inputClassName({ error: invalid, className })}
             autoComplete="off"
             spellCheck="false"
-            aria-invalid={error ? true : undefined}
+            {...a11y}
             {...props}
             {...register(name, options)}
         />

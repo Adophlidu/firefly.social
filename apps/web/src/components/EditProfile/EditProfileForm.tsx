@@ -4,6 +4,7 @@ import { ALLOWED_IMAGES_MIMES, EDIT_PROFILE_FIELDS } from '@dimensiondev/constan
 import { ProfileEditableField } from '@dimensiondev/enums';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ErrorMessage } from '@dimensiondev/ui/ErrorMessage';
+import { FormField } from '@dimensiondev/ui/FormField';
 import { FormInput } from '@dimensiondev/ui/FormInput';
 import { FormInputContainer } from '@dimensiondev/ui/FormInputContainer';
 import { FormTextarea } from '@dimensiondev/ui/FormTextarea';
@@ -32,19 +33,22 @@ import { resolveLengthCalculator } from '#/services/resolveLengthCalculator.js';
 import { updateProfile } from '#/services/updateProfile.js';
 import { uploadProfileAvatar } from '#/services/uploadProfileAvatar.js';
 
-function FormField({ field, profile }: { field: ProfileEditableField; profile: Profile }) {
+function EditProfileField({ field, profile }: { field: ProfileEditableField; profile: Profile }) {
     const resolveLengthCalculatorFn = resolveLengthCalculator(profile.source);
     switch (field) {
         case ProfileEditableField.DisplayName:
             const maxDisplayNameSize = MAX_PROFILE_DISPLAY_NAME_SIZE[profile.source] ?? 0;
             return (
-                <div className="flex flex-col gap-1.5">
-                    <label htmlFor="edit-profile-displayName" className="text-sm font-bold text-main">
-                        <Trans>Display Name</Trans>
-                    </label>
+                <FormField
+                    labelClassName="font-bold"
+                    name="displayName"
+                    id="edit-profile-displayName"
+                    label={<Trans>Display Name</Trans>}
+                    className="gap-1.5"
+                    error={<ErrorMessage name="displayName" />}
+                >
                     <FormInputContainer name="displayName">
                         <FormInput
-                            id="edit-profile-displayName"
                             className="px-4"
                             name="displayName"
                             options={{
@@ -62,19 +66,21 @@ function FormField({ field, profile }: { field: ProfileEditableField; profile: P
                             }}
                         />
                     </FormInputContainer>
-                    <ErrorMessage name="displayName" />
-                </div>
+                </FormField>
             );
         case ProfileEditableField.Website:
             const maxWebsiteSize = MAX_PROFILE_WEBSITE_SIZE[profile.source] ?? 0;
             return (
-                <div className="flex flex-col gap-1.5">
-                    <label htmlFor="edit-profile-website" className="text-sm font-bold text-main">
-                        <Trans>Website</Trans>
-                    </label>
+                <FormField
+                    labelClassName="font-bold"
+                    name="website"
+                    id="edit-profile-website"
+                    label={<Trans>Website</Trans>}
+                    className="gap-1.5"
+                    error={<ErrorMessage name="website" />}
+                >
                     <FormInputContainer name="website">
                         <FormInput<{ website: string }>
-                            id="edit-profile-website"
                             className="px-4"
                             name="website"
                             options={{
@@ -93,19 +99,21 @@ function FormField({ field, profile }: { field: ProfileEditableField; profile: P
                             }}
                         />
                     </FormInputContainer>
-                    <ErrorMessage name="website" />
-                </div>
+                </FormField>
             );
         case ProfileEditableField.Location:
             const maxLocationSize = MAX_PROFILE_LOCATION_SIZE[profile.source] ?? 0;
             return (
-                <div className="flex flex-col gap-1.5">
-                    <label htmlFor="edit-profile-location" className="text-sm font-bold text-main">
-                        <Trans>Location</Trans>
-                    </label>
+                <FormField
+                    labelClassName="font-bold"
+                    name="location"
+                    id="edit-profile-location"
+                    label={<Trans>Location</Trans>}
+                    className="gap-1.5"
+                    error={<ErrorMessage name="location" />}
+                >
                     <FormInputContainer name="location">
                         <FormInput
-                            id="edit-profile-location"
                             className="px-4"
                             name="location"
                             options={{
@@ -118,20 +126,22 @@ function FormField({ field, profile }: { field: ProfileEditableField; profile: P
                             }}
                         />
                     </FormInputContainer>
-                    <ErrorMessage name="location" />
-                </div>
+                </FormField>
             );
         case ProfileEditableField.Bio:
             const maxBioSize = MAX_PROFILE_BIO_SIZE[profile.source] ?? 0;
             const minBioSize = MIN_PROFILE_BIO_SIZE[profile.source] ?? 0;
             return (
-                <div className="flex flex-col gap-1.5">
-                    <label htmlFor="edit-profile-bio" className="text-sm font-bold text-main">
-                        <Trans>Bio</Trans>
-                    </label>
+                <FormField
+                    labelClassName="font-bold"
+                    name="bio"
+                    id="edit-profile-bio"
+                    label={<Trans>Bio</Trans>}
+                    className="gap-1.5"
+                    error={<ErrorMessage name="bio" />}
+                >
                     <FormInputContainer name="bio" className="h-[100px]">
                         <FormTextarea
-                            id="edit-profile-bio"
                             name="bio"
                             className="no-scrollbar h-[100px] resize-none px-4 py-3"
                             options={{
@@ -148,8 +158,7 @@ function FormField({ field, profile }: { field: ProfileEditableField; profile: P
                             }}
                         />
                     </FormInputContainer>
-                    <ErrorMessage name="bio" />
-                </div>
+                </FormField>
             );
         default:
             safeUnreachable(field);
@@ -223,7 +232,7 @@ export const EditProfileForm = memo<EditProfileFormProps>(function EditProfileFo
                     </div>
                 </div>
                 {fields.map((field) => (
-                    <FormField key={field} field={field} profile={profile} />
+                    <EditProfileField key={field} field={field} profile={profile} />
                 ))}
             </div>
             <div className="flex w-full shrink-0 justify-end px-4 pb-safe-offset-4">

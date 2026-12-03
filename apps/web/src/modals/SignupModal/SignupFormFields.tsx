@@ -1,6 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { ErrorMessage, ValidationErrorCode } from '@dimensiondev/ui/ErrorMessage';
+import { FormField } from '@dimensiondev/ui/FormField';
 import { FormInput } from '@dimensiondev/ui/FormInput';
 import { FormTextarea } from '@dimensiondev/ui/FormTextarea';
 import { autoWithSignal } from '@dimensiondev/utils/autoWithSignal';
@@ -170,7 +171,6 @@ export const SignupFormFields = memo<SignupFormFieldsProps>(function SignupFormF
             {fields.map((field) => {
                 const fieldId = `signup-${field.name}`;
                 const inputOptions = {
-                    id: fieldId,
                     name: field.name,
                     readOnly: disabled,
                     options: field.options,
@@ -178,10 +178,15 @@ export const SignupFormFields = memo<SignupFormFieldsProps>(function SignupFormF
                 };
 
                 return (
-                    <div key={field.name} className="text-left">
-                        <label className="text-sm font-bold text-main" htmlFor={fieldId}>
-                            {field.label}
-                        </label>
+                    <FormField
+                        key={field.name}
+                        name={field.name}
+                        id={fieldId}
+                        label={field.label}
+                        labelClassName="font-bold"
+                        className="gap-0 text-left"
+                        error={<ErrorMessage className="mt-1.5" name={field.name} />}
+                    >
                         <div className="relative mt-1.5">
                             {field.prefix ? (
                                 <span className="absolute left-0 top-0 h-12 pl-3 text-center text-medium leading-[48px] text-main">
@@ -201,8 +206,7 @@ export const SignupFormFields = memo<SignupFormFieldsProps>(function SignupFormF
                                 />
                             ) : null}
                         </div>
-                        <ErrorMessage className="mt-1.5" name={field.name} />
-                    </div>
+                    </FormField>
                 );
             })}
         </>
