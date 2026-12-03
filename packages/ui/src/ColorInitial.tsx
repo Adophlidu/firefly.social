@@ -25,6 +25,8 @@ export interface ColorInitialProps extends Omit<HTMLAttributes<HTMLSpanElement>,
     tintLogoBackground?: boolean;
     /** Optional image element (e.g. Next Image with `fallback="square"`). */
     ImageComponent?: ComponentType<ColorInitialImageProps>;
+    /** When true, uppercases the visible initial(s). Default false so raw characters show. */
+    uppercase?: boolean;
 }
 
 /**
@@ -40,12 +42,14 @@ export const ColorInitial = memo(function ColorInitial({
     logoScale = 1,
     tintLogoBackground = false,
     ImageComponent,
+    uppercase = false,
     className,
     style,
     ...rest
 }: ColorInitialProps) {
     const trimmed = label.trim();
-    const initial = (trimmed.slice(0, Math.max(1, initialLength)) || '?').toUpperCase();
+    const rawInitial = trimmed.slice(0, Math.max(1, initialLength)) || '?';
+    const initial = uppercase ? rawInitial.toUpperCase() : rawInitial;
     const hasColor = isValidHexColor(color);
     const fill = hasColor ? color.trim() : fallbackColor;
     // With a logo + tint: team colour at ~8% opacity; missing colour uses the solid fallback (SportTeamDisplay).

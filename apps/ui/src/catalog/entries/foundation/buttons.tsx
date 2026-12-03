@@ -64,15 +64,15 @@ export const buttonsCategory: CatalogCategory = {
                                     LAL 62¢
                                 </ActionButton>
                             </Swatch>
-                            <Swatch label="draw / neutral" className="w-full">
-                                <div className="flex w-full gap-2">
-                                    <ActionButton variant="draw" size="sm" className="min-w-0 flex-1">
-                                        Draw
-                                    </ActionButton>
-                                    <ActionButton variant="neutral" size="sm" className="min-w-0 flex-1">
-                                        Neutral
-                                    </ActionButton>
-                                </div>
+                            <Swatch label="draw" className="w-full">
+                                <ActionButton variant="draw" size="sport" className="min-w-0 flex-1">
+                                    Draw
+                                </ActionButton>
+                            </Swatch>
+                            <Swatch label="neutral" className="w-full">
+                                <ActionButton variant="neutral" size="sport" className="min-w-0 flex-1">
+                                    Neutral
+                                </ActionButton>
                             </Swatch>
                             <Swatch label="disabled" className="w-full">
                                 <ActionButton variant="primary" disabled>
@@ -102,7 +102,8 @@ export const buttonsCategory: CatalogCategory = {
 <ActionButton variant="dangerSoft">Buy No</ActionButton>
 <ActionButton color="#E74C3C">LAL 62¢</ActionButton>
 <ActionButton variant="soft" color="#E74C3C">LAL 62¢</ActionButton>
-<ActionButton variant="draw">Draw</ActionButton>
+<ActionButton variant="draw" size="sport">Draw</ActionButton>
+<ActionButton variant="neutral" size="sport">Neutral</ActionButton>
 <ActionButton disabled>Continue</ActionButton>
 <ActionButton loading>Submitting</ActionButton>
 
@@ -114,7 +115,7 @@ export const buttonsCategory: CatalogCategory = {
                 {
                     label: 'Sizes',
                     description:
-                        'md 40px (default) for modals, forms and cards; lg 48px for bottom sheets and drawers; sm 32px for an inline action in a header or status row; buy 36px bold for prediction buy chips.',
+                        'md 40px (default); lg 48px sheets; sm 32px inline; buy / buyLg prediction buys; sport / sportChip / outcome sport chips; compact claim/sell; pill token perps; nav View More.',
                     render: (
                         <div className="flex w-full max-w-sm flex-col gap-3">
                             <Swatch label="sm" className="w-full">
@@ -138,6 +139,56 @@ export const buttonsCategory: CatalogCategory = {
                                     </ActionButton>
                                 </div>
                             </Swatch>
+                            <Swatch label="buyLg" className="w-full">
+                                <div className="flex gap-2">
+                                    <ActionButton variant="success" size="buyLg">
+                                        Buy Yes
+                                    </ActionButton>
+                                    <ActionButton variant="danger" size="buyLg">
+                                        Buy No
+                                    </ActionButton>
+                                </div>
+                            </Swatch>
+                            <Swatch label="sport" className="w-full">
+                                <div className="flex gap-2">
+                                    <ActionButton size="sport" color="#E74C3C" className="min-w-0 flex-1">
+                                        LAL 62¢
+                                    </ActionButton>
+                                    <ActionButton size="sport" variant="draw" className="min-w-0 flex-1">
+                                        Draw
+                                    </ActionButton>
+                                </div>
+                            </Swatch>
+                            <Swatch label="sportChip" className="w-full">
+                                <ActionButton size="sportChip" color="#8B5CF6" className="w-full">
+                                    HOME 48¢
+                                </ActionButton>
+                            </Swatch>
+                            <Swatch label="outcome" className="w-full">
+                                <ActionButton size="outcome" color="#E74C3C" className="h-9 flex-1">
+                                    LAL 62¢
+                                </ActionButton>
+                            </Swatch>
+                            <Swatch label="compact" className="w-full">
+                                <ActionButton variant="success" size="compact" className="w-[128px]">
+                                    Claim winnings
+                                </ActionButton>
+                            </Swatch>
+                            <Swatch label="pill" className="w-full">
+                                <div className="flex gap-1">
+                                    <ActionButton variant="success" size="pill">
+                                        Long
+                                    </ActionButton>
+                                    <ActionButton variant="danger" size="pill">
+                                        Short
+                                    </ActionButton>
+                                </div>
+                            </Swatch>
+                            <Swatch label="nav" className="w-full">
+                                <ActionButton size="nav" className="w-auto flex-none">
+                                    View More
+                                </ActionButton>
+                            </Swatch>
                             <Swatch label="md (default)" className="w-full">
                                 <ActionButton>Continue</ActionButton>
                             </Swatch>
@@ -148,6 +199,13 @@ export const buttonsCategory: CatalogCategory = {
                     ),
                     usage: `<ActionButton size="sm">Deposit</ActionButton>
 <ActionButton size="buy" variant="successSoft">Buy Yes</ActionButton>
+<ActionButton size="buyLg" variant="success">Buy Yes</ActionButton>
+<ActionButton size="sport" color="#E74C3C">LAL 62¢</ActionButton>
+<ActionButton size="sportChip" color="#8B5CF6">HOME 48¢</ActionButton>
+<ActionButton size="outcome" color="#E74C3C">LAL 62¢</ActionButton>
+<ActionButton size="compact" variant="success">Claim winnings</ActionButton>
+<ActionButton size="pill" variant="success">Long</ActionButton>
+<ActionButton size="nav">View More</ActionButton>
 <ActionButton>Continue</ActionButton>
 <ActionButton size="lg">Confirm</ActionButton>`,
                 },

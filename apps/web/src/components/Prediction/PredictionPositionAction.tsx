@@ -22,7 +22,7 @@ export const PredictionPositionAction = memo<Props>(function PredictionPositionA
             {position.isClaimable && position.isWin ? (
                 <ActionButton
                     variant="success"
-                    size="sm"
+                    size="compact"
                     className="w-[128px]"
                     onClick={() => {
                         // Only identifiers travel in the URL; the wallet re-fetches the
@@ -44,7 +44,7 @@ export const PredictionPositionAction = memo<Props>(function PredictionPositionA
                 </ActionButton>
             ) : !position.isClaimable && position.shares && position.shares >= MIN_SELLABLE_SHARES ? (
                 <ActionButton
-                    size="sm"
+                    size="compact"
                     className="w-full md:w-[128px]"
                     onClick={() => {
                         const outcomeIndex = position.outcomeIndex ?? 0;

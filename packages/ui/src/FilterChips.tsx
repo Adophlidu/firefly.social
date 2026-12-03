@@ -9,18 +9,36 @@ import {
     type Ref,
 } from 'react';
 
-export interface FilterChipsProps extends PropsWithChildren, HTMLProps<HTMLDivElement> {}
+export type FilterChipsGap = 'default' | 'loose';
+
+export interface FilterChipsProps extends PropsWithChildren, HTMLProps<HTMLDivElement> {
+    /**
+     * `default` is `gap-2` (8px). `loose` is pre-#12653 CommunityTypeTab spacing
+     * (`gap-x-2 space-x-2` → 16px between chips).
+     */
+    gap?: FilterChipsGap;
+}
+
+const GAP: Record<FilterChipsGap, string> = {
+    default: 'gap-2',
+    loose: 'gap-x-2 space-x-2',
+};
 
 /** Horizontal strip of filter chips. See /ui/guidelines/tabs. */
-export const FilterChips = memo(function FilterChips({ className, children, ...rest }: FilterChipsProps) {
+export const FilterChips = memo(function FilterChips({
+    className,
+    children,
+    gap = 'default',
+    ...rest
+}: FilterChipsProps) {
     return (
-        <div className={cn('flex gap-2', className)} {...rest}>
+        <div className={cn('flex', GAP[gap], className)} {...rest}>
             {children}
         </div>
     );
 });
 
-export type FilterChipSize = 'md' | 'sm' | 'source' | 'category' | 'token';
+export type FilterChipSize = 'md' | 'sm' | 'source' | 'category' | 'token' | 'bracket';
 export type FilterChipShape = 'default' | 'pill';
 
 export type FilterChipProps<E extends ElementType = 'button'> = {
@@ -31,7 +49,8 @@ export type FilterChipProps<E extends ElementType = 'button'> = {
      * Size variants match pre-#12653 call-site classes (colours live on selected/unselected):
      * `md` h-8 px-3 text-base; `sm` h-6 px-1.5 text-xs leading-6;
      * `source` h-8 px-3 text-xs (HomeTab); `category` h-[30px] px-1.5 text-xs;
-     * `token` h-6 px-1.5 text-sm font-medium leading-6. Ignored when `shape="pill"`.
+     * `token` h-6 rounded-lg px-1.5 text-sm font-medium leading-6;
+     * `bracket` rounded-lg px-3 py-1.5 text-sm font-bold (32px). Ignored when `shape="pill"`.
      */
     size?: FilterChipSize;
     /** `pill` is the token Feeds/Holders/Transactions chip (h-7 rounded-full …). */
@@ -52,7 +71,10 @@ const SIZE: Record<FilterChipSize, string> = {
     sm: 'h-6 rounded-md px-1.5 text-xs leading-6',
     source: 'h-8 rounded-md px-3 text-xs',
     category: 'h-[30px] rounded-md px-1.5 text-xs',
-    token: 'h-6 rounded-md px-1.5 text-sm font-medium leading-6',
+    // SearchTokenResults: rounded-lg (pre-#12653), not rounded-md.
+    token: 'h-6 rounded-lg px-1.5 text-sm font-medium leading-6',
+    // PredictionBracketRoundTabs: rounded-lg px-3 py-1.5 text-sm font-bold (pre-#12653).
+    bracket: 'rounded-lg px-3 py-1.5 text-sm font-bold',
 };
 
 const PILL = 'h-7 min-w-10 shrink-0 justify-center gap-1.5 rounded-full px-3 text-xs font-medium leading-none';
@@ -89,7 +111,7 @@ export function FilterChip<E extends ElementType = 'button'>({
                 selected ? 'bg-highlight text-white' : 'bg-thirdMain text-second',
                 // 32px to the eye, the row's full 44px to a thumb (#11829 M4).
                 touchTarget
-                    ? "max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']"
+                    ? "max-md:relative max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-1.5 max-md:after:content-['']"
                     : undefined,
                 className,
             )}

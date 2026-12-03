@@ -13,14 +13,26 @@ export type ActionButtonVariant =
     | 'neutral'
     | 'draw';
 
-export type ActionButtonSize = 'sm' | 'md' | 'lg' | 'buy';
+export type ActionButtonSize =
+    | 'sm'
+    | 'md'
+    | 'lg'
+    | 'buy'
+    | 'buyLg'
+    | 'sport'
+    | 'sportChip'
+    | 'compact'
+    | 'pill'
+    | 'nav'
+    | 'outcome';
 
 export interface ActionButtonStyle {
     variant?: ActionButtonVariant;
     /**
-     * `md` (40px) fills the row for modal and form actions; `lg` (48px) is for bottom sheets and drawers;
-     * `sm` is an inline 32px button for profile/status rows; `buy` is a 36px bold prediction buy chip.
-     * See /ui/guidelines/button.
+     * Size variants match pre-#12653 call-site classes (colours live on variant/color):
+     * `md` (40px) modals/forms; `lg` (48px) sheets; `sm` (32px) inline profile/status;
+     * `buy` / `buyLg` prediction buys; `sport` / `sportChip` / `outcome` sport chips;
+     * `compact` claim/sell; `pill` token perps; `nav` View More. See /ui/guidelines/button.
      */
     size?: ActionButtonSize;
     /**
@@ -58,11 +70,28 @@ export function actionButtonClassName({
             'h-12 text-base': size === 'lg',
             // PredictionMarketBuyButtons small: h-9 rounded-lg px-3 text-sm font-bold (pre-#12653).
             'h-9 min-w-0 flex-1 shrink-0 truncate rounded-lg px-3 text-sm font-bold': size === 'buy',
+            // PredictionMarketBuyButtons large: h-12 rounded-full px-3 text-base (pre-#12653).
+            'h-12 min-w-0 flex-1 shrink-0 truncate rounded-full px-3 text-base font-bold': size === 'buyLg',
+            // SportBuyButtons: h-auto … px-2 py-1.5 text-sm font-bold leading-6 (pre-#12653).
+            'h-auto w-auto min-w-0 overflow-hidden rounded-lg px-2 py-1.5 text-sm leading-6 font-bold':
+                size === 'sport',
+            // SportTimelineActivityCard buy: same shrink behaviour as sport, normal weight (pre-#12653).
+            'h-9 w-auto min-w-0 overflow-hidden rounded-lg px-2 text-xs leading-6 font-normal md:text-sm':
+                size === 'sportChip',
+            // PredictionSportsCell team outcome: rounded-lg px-2 text-sm (pre-#12653).
+            'h-auto w-auto min-w-0 overflow-hidden rounded-lg px-2 text-sm font-normal': size === 'outcome',
+            // PredictionPositionAction Claim/Sell: text-xs py-2, no horizontal padding / min-w (pre-#12653).
+            'box-border h-8 w-auto flex-none rounded-lg px-0 py-2 text-xs leading-normal font-normal whitespace-nowrap':
+                size === 'compact',
+            // TokenPerpsButtons: content-width pill (pre-#12653).
+            'text-medium w-auto flex-none rounded-full px-3 py-2 leading-4 font-bold md:px-4': size === 'pill',
+            // PredictionSourceNav "View More": h-[30px] rounded-full px-3 (pre-#12653).
+            'h-[30px] w-auto flex-none rounded-full px-3 font-normal': size === 'nav',
         },
         useTone
             ? {
                   'bg-main text-primaryBottom': variant === 'primary',
-                  'border-main text-fourMain border border-opacity-40': variant === 'secondary',
+                  'border-main text-fourMain border-opacity-40 border': variant === 'secondary',
                   'bg-dangerSolid text-white': variant === 'danger',
                   'bg-successSolid text-white': variant === 'success',
                   'bg-success/20 text-success': variant === 'successSoft',
@@ -72,7 +101,7 @@ export function actionButtonClassName({
               }
             : undefined,
         {
-            'text-medium h-8 w-auto min-w-[112px] flex-none whitespace-nowrap rounded-lg px-5 font-semibold leading-normal':
+            'text-medium h-8 w-auto min-w-[112px] flex-none rounded-lg px-5 leading-normal font-semibold whitespace-nowrap':
                 size === 'sm',
         },
         className,

@@ -508,10 +508,10 @@ function SportTimelineOutcomeButton({ slug, outcome }: { slug?: string; outcome:
 
     return (
         <ActionButton
-            size="sm"
+            size="sportChip"
             variant={outcome.draw ? 'draw' : 'primary'}
             color={outcome.draw ? undefined : outcome.color || '#8B5CF6'}
-            className="h-9 w-full min-w-0 overflow-hidden rounded-lg px-2 text-xs leading-6 disabled:opacity-60 md:text-sm"
+            className="w-full disabled:opacity-60"
             data-prevent-progress
             disabled={!canOpen}
             loading={loading}

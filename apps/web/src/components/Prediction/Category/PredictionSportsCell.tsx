@@ -327,7 +327,7 @@ const SportsOutcomePriceButton = memo<SportsOutcomePriceButtonProps>(function Sp
     return (
         <ActionButton
             type="button"
-            size="sm"
+            size="outcome"
             color={color}
             className={cn('pointer-events-auto relative z-20 min-w-0', className)}
             data-prevent-progress

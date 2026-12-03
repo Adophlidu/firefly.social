@@ -86,7 +86,7 @@ export const PredictionMarketBuyButtons = memo<PredictionMarketBuyButtonsProps>(
                     <ActionButton
                         key={`${outcome.id}-${i}`}
                         variant={isYes ? (isLarge ? 'success' : 'successSoft') : isLarge ? 'danger' : 'dangerSoft'}
-                        size={isLarge ? 'lg' : 'buy'}
+                        size={isLarge ? 'buyLg' : 'buy'}
                         className="hover:opacity-80"
                         data-prevent-progress
                         onClick={() => {

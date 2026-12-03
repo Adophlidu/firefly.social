@@ -189,11 +189,10 @@ const SportBuyButton = memo(function SportBuyButton({
         <TextOverflowTooltip content={<span className="text-sm font-bold uppercase">{label}</span>}>
             {(ref) => (
                 <ActionButton
-                    size="sm"
+                    size="sport"
                     variant={actionVariant}
                     color={actionColor}
                     className={cn(
-                        'h-auto min-w-0 overflow-hidden rounded-lg px-2 py-1.5 text-sm font-bold leading-6',
                         variant === 'solid'
                             ? compact
                                 ? cn('w-[120px] flex-none', { 'max-md:w-auto max-md:flex-1': !!responsiveFullWidth })

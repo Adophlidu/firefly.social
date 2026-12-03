@@ -43,11 +43,20 @@ export const sportsCategory: CatalogCategory = {
                                     className="size-8 rounded-full text-xs font-bold"
                                 />
                             </Swatch>
-                            <Swatch label="3-letter">
+                            <Swatch label="3-letter (raw)">
                                 <ColorInitial
                                     color="#3498DB"
-                                    label="NYK"
+                                    label="nyk"
                                     initialLength={3}
+                                    className="size-12 rounded-lg text-sm font-bold"
+                                />
+                            </Swatch>
+                            <Swatch label="uppercase">
+                                <ColorInitial
+                                    color="#3498DB"
+                                    label="nyk"
+                                    initialLength={3}
+                                    uppercase
                                     className="size-12 rounded-lg text-sm font-bold"
                                 />
                             </Swatch>
@@ -60,7 +69,8 @@ export const sportsCategory: CatalogCategory = {
 
 <ColorInitial color={team.color} label={team.name} logo={team.logo} className="size-12 rounded-lg text-xl font-bold" />
 <ColorInitial color={team.color} label={team.name} logo={team.logo} logoScale={0.6} tintLogoBackground />
-<ColorInitial color={team.color} label={team.name} initialLength={3} />`,
+<ColorInitial color={team.color} label={team.name} initialLength={3} />
+<ColorInitial color={team.color} label={team.name} initialLength={3} uppercase />`,
                 },
             ],
         },

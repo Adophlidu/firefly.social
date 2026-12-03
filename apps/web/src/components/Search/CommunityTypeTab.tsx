@@ -21,6 +21,7 @@ export function ClubTypeTab(props: HTMLProps<HTMLDivElement>) {
     return (
         <FilterChips
             {...props}
+            gap="loose"
             className={cn('px-4 pb-1.5 pt-3', props.className)}
             role="navigation"
             aria-label={t`Tabs`}

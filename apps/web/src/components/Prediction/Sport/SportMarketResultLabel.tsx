@@ -106,23 +106,24 @@ export const SportMarketResultLabel = memo(function SportMarketResultLabel({
                 {(ref) =>
                     teamColor ? (
                         <Badge
-                            ref={ref}
                             color={teamColor}
                             className={cn(
                                 'h-auto max-w-[160px] px-1.5 text-base font-bold leading-6',
                                 bedStead.className,
                             )}
                         >
-                            <span className="truncate">{label}</span>
+                            <span className="truncate" ref={ref}>
+                                {label}
+                            </span>
                         </Badge>
                     ) : (
                         <span
-                            ref={ref}
                             className={cn(
                                 'max-w-[160px] truncate text-base font-bold leading-6',
                                 bedStead.className,
                                 colorClassName,
                             )}
+                            ref={ref}
                         >
                             {label}
                         </span>

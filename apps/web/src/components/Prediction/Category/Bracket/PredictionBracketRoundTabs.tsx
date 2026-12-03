@@ -68,8 +68,9 @@ export const PredictionBracketRoundTabs = memo(function PredictionBracketRoundTa
                         key={roundId}
                         ref={active ? activePillRef : undefined}
                         selected={active}
+                        size="bracket"
                         onClick={() => onSelect(roundId)}
-                        className="whitespace-nowrap font-bold"
+                        className="whitespace-nowrap"
                     >
                         {ROUND_LABELS[roundId]}
                     </FilterChip>

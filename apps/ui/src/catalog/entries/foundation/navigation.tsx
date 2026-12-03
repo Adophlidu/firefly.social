@@ -118,9 +118,25 @@ const comeback = useComeBack();
                 },
                 {
                     label: 'size="token"',
-                    description: 'h-6 px-1.5 text-sm font-medium — SearchTokenResults.',
+                    description: 'h-6 rounded-lg px-1.5 text-sm font-medium — SearchTokenResults.',
                     render: <FilterChipsDemo size="token" />,
                     usage: `<FilterChip size="token" selected={selected} onClick={onSelect}>Coins</FilterChip>`,
+                },
+                {
+                    label: 'size="bracket"',
+                    description: 'rounded-lg px-3 py-1.5 text-sm font-bold (32px) — PredictionBracketRoundTabs.',
+                    render: <FilterChipsDemo size="bracket" />,
+                    usage: `<FilterChip size="bracket" selected={selected} onClick={onSelect}>
+  Semifinals
+</FilterChip>`,
+                },
+                {
+                    label: 'gap="loose"',
+                    description: 'gap-x-2 space-x-2 (16px) — CommunityTypeTab. Default gap is 8px.',
+                    render: <FilterChipsDemo size="sm" gap="loose" />,
+                    usage: `<FilterChips gap="loose">
+  <FilterChip size="sm" selected={selected} onClick={onSelect}>Bluesky</FilterChip>
+</FilterChips>`,
                 },
                 {
                     label: 'touchTarget',

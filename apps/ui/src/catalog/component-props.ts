@@ -21,10 +21,10 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
         },
         {
             name: 'size',
-            type: '"sm" | "md" | "lg" | "buy"',
+            type: '"sm" | "md" | "lg" | "buy" | "buyLg" | "sport" | "sportChip" | "compact" | "pill" | "nav" | "outcome"',
             default: '"md"',
             description:
-                'Button size: sm (32px) for inline, md (40px) for modals/forms, lg (48px) for sheets, buy (36px bold) for prediction buy chips',
+                'sm (32px inline); md (40px); lg (48px); buy / buyLg prediction buys; sport / sportChip / outcome sport chips; compact claim/sell; pill token perps; nav View More',
         },
         {
             name: 'color',
@@ -52,16 +52,23 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
     ],
     'filter-chips': [
         {
+            name: 'gap',
+            type: '"default" | "loose"',
+            default: '"default"',
+            description:
+                'FilterChips strip spacing: default gap-2 (8px); loose gap-x-2 space-x-2 (16px, CommunityTypeTab)',
+        },
+        {
             name: 'selected',
             type: 'boolean',
             description: 'Whether the chip is selected (bg-highlight when true)',
         },
         {
             name: 'size',
-            type: '"md" | "sm" | "source" | "category" | "token"',
+            type: '"md" | "sm" | "source" | "category" | "token" | "bracket"',
             default: '"md"',
             description:
-                'md (h-8 px-3 text-base); sm (h-6 px-1.5 text-xs leading-6); source (h-8 px-3 text-xs HomeTab); category (h-[30px] px-1.5 text-xs); token (h-6 px-1.5 text-sm font-medium leading-6)',
+                'md (h-8 px-3 text-base); sm (h-6 px-1.5 text-xs leading-6); source (h-8 px-3 text-xs HomeTab); category (h-[30px] px-1.5 text-xs); token (h-6 rounded-lg px-1.5 text-sm font-medium leading-6); bracket (rounded-lg px-3 py-1.5 text-sm font-bold)',
         },
         {
             name: 'shape',
@@ -120,6 +127,12 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
             type: 'boolean',
             default: 'false',
             description: 'When a logo is shown, tint the box with the team colour at low opacity',
+        },
+        {
+            name: 'uppercase',
+            type: 'boolean',
+            default: 'false',
+            description: 'When true, uppercases the visible initial(s); default keeps raw characters',
         },
         {
             name: 'ImageComponent',

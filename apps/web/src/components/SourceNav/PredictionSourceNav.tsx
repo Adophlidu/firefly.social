@@ -153,7 +153,7 @@ export const PredictionSourceNav = memo<Props>(function PredictionSourceNav({ cl
                 </FilterChips>
             </div>
             <Link
-                className={actionButtonClassName({ variant: 'primary', size: 'sm' })}
+                className={actionButtonClassName({ variant: 'primary', size: 'nav' })}
                 href={RouteResolver.predictionCategory({
                     slugs: first(tags)?.slug || '',
                 })}

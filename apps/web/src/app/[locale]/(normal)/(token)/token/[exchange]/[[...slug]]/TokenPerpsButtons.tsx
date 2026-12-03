@@ -41,10 +41,10 @@ export const TokenPerpsButtons = memo(function TokenPerpsButtons({ token, classN
 
     return (
         <div className={cn('flex items-center gap-1', className)}>
-            <ActionButton variant="success" size="sm" disabled={loading} onClick={() => handleOpen('buy')}>
+            <ActionButton variant="success" size="pill" disabled={loading} onClick={() => handleOpen('buy')}>
                 <Trans>Long</Trans>
             </ActionButton>
-            <ActionButton variant="danger" size="sm" disabled={loading} onClick={() => handleOpen('sell')}>
+            <ActionButton variant="danger" size="pill" disabled={loading} onClick={() => handleOpen('sell')}>
                 <Trans>Short</Trans>
             </ActionButton>
         </div>
