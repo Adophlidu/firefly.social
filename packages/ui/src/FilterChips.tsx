@@ -111,7 +111,7 @@ export function FilterChip<E extends ElementType = 'button'>({
                 selected ? 'bg-highlight text-white' : 'bg-thirdMain text-second',
                 // 32px to the eye, the row's full 44px to a thumb (#11829 M4).
                 touchTarget
-                    ? "max-md:relative max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-1.5 max-md:after:content-['']"
+                    ? "max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']"
                     : undefined,
                 className,
             )}

@@ -73,25 +73,25 @@ export function actionButtonClassName({
             // PredictionMarketBuyButtons large: h-12 rounded-full px-3 text-base (pre-#12653).
             'h-12 min-w-0 flex-1 shrink-0 truncate rounded-full px-3 text-base font-bold': size === 'buyLg',
             // SportBuyButtons: h-auto … px-2 py-1.5 text-sm font-bold leading-6 (pre-#12653).
-            'h-auto w-auto min-w-0 overflow-hidden rounded-lg px-2 py-1.5 text-sm leading-6 font-bold':
+            'h-auto w-auto min-w-0 overflow-hidden rounded-lg px-2 py-1.5 text-sm font-bold leading-6':
                 size === 'sport',
             // SportTimelineActivityCard buy: same shrink behaviour as sport, normal weight (pre-#12653).
-            'h-9 w-auto min-w-0 overflow-hidden rounded-lg px-2 text-xs leading-6 font-normal md:text-sm':
+            'h-9 w-auto min-w-0 overflow-hidden rounded-lg px-2 text-xs font-normal leading-6 md:text-sm':
                 size === 'sportChip',
             // PredictionSportsCell team outcome: rounded-lg px-2 text-sm (pre-#12653).
             'h-auto w-auto min-w-0 overflow-hidden rounded-lg px-2 text-sm font-normal': size === 'outcome',
             // PredictionPositionAction Claim/Sell: text-xs py-2, no horizontal padding / min-w (pre-#12653).
-            'box-border h-8 w-auto flex-none rounded-lg px-0 py-2 text-xs leading-normal font-normal whitespace-nowrap':
+            'box-border h-8 w-auto flex-none whitespace-nowrap rounded-lg px-0 py-2 text-xs font-normal leading-normal':
                 size === 'compact',
             // TokenPerpsButtons: content-width pill (pre-#12653).
-            'text-medium w-auto flex-none rounded-full px-3 py-2 leading-4 font-bold md:px-4': size === 'pill',
+            'text-medium w-auto flex-none rounded-full px-3 py-2 font-bold leading-4 md:px-4': size === 'pill',
             // PredictionSourceNav "View More": h-[30px] rounded-full px-3 (pre-#12653).
             'h-[30px] w-auto flex-none rounded-full px-3 font-normal': size === 'nav',
         },
         useTone
             ? {
                   'bg-main text-primaryBottom': variant === 'primary',
-                  'border-main text-fourMain border-opacity-40 border': variant === 'secondary',
+                  'border-main text-fourMain border border-opacity-40': variant === 'secondary',
                   'bg-dangerSolid text-white': variant === 'danger',
                   'bg-successSolid text-white': variant === 'success',
                   'bg-success/20 text-success': variant === 'successSoft',
@@ -101,7 +101,7 @@ export function actionButtonClassName({
               }
             : undefined,
         {
-            'text-medium h-8 w-auto min-w-[112px] flex-none rounded-lg px-5 leading-normal font-semibold whitespace-nowrap':
+            'text-medium h-8 w-auto min-w-[112px] flex-none whitespace-nowrap rounded-lg px-5 font-semibold leading-normal':
                 size === 'sm',
         },
         className,
