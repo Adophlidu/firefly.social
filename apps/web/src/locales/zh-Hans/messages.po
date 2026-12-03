@@ -66,9 +66,6 @@ msgstr[0] "转发或引用"
 msgid "Updated todos"
 msgstr "已更新待办"
 
-msgid "Content is not suitable for all audiences"
-msgstr "内容并非老少皆宜"
-
 msgid "Older"
 msgstr "更早"
 
@@ -2789,6 +2786,9 @@ msgstr "赛事状态"
 #. placeholder {3}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>{2} others</2> on {3}"
 msgstr "在{3}回复 <0>@{0}</0>，<1>@{1}</1> 和 <2>其他{2} 人</2>"
+
+msgid "Firefly labeled this post as containing Adult Content."
+msgstr "Firefly 已将此帖子标记为包含成人内容。"
 
 msgid "Download your memory as a .zip of Markdown files."
 msgstr "将你的记忆下载为 Markdown 文件的 .zip 压缩包。"
@@ -8091,9 +8091,6 @@ msgstr "已查询 1 次链上数据"
 msgid "Follow accounts"
 msgstr "关注账号"
 
-msgid "Adult content"
-msgstr "成人内容"
-
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "剩余{remainTryTimes}次尝试机会，失败将触发安全重置。"
 
@@ -8309,10 +8306,6 @@ msgstr "在网站上查看"
 
 msgid "No files yet"
 msgstr "还没有文件"
-
-#. placeholder {0}: post.moderator?.displayName
-msgid "Labeled by <0>{0}</0>."
-msgstr "由 <0>{0}</0> 标记。"
 
 msgid "Only mentioned profiles can comment on this post."
 msgstr "只有被提及的账号才能评论此帖子。"
@@ -8642,6 +8635,9 @@ msgstr "代币"
 
 msgid "Failed to disconnect."
 msgstr "断开绑定失败。"
+
+msgid "Content warning: Adult Content"
+msgstr "内容警告：成人内容"
 
 msgid "<0/> and <1/> liked your <2>transaction</2>"
 msgstr "<0/> 和 <1/> 点赞了你的<2>交易</2>"

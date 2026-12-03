@@ -69,9 +69,6 @@ msgstr[1] "Reenvíos o Citas"
 msgid "Updated todos"
 msgstr "Tareas actualizadas"
 
-msgid "Content is not suitable for all audiences"
-msgstr "Contenido no apto para todo el público"
-
 msgid "Older"
 msgstr "Anteriores"
 
@@ -2801,6 +2798,9 @@ msgstr "Estado del evento"
 #. placeholder {3}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>{2} others</2> on {3}"
 msgstr "Respondiendo a <0>@{0}</0>, <1>@{1}</1> y <2>{2} más</2> en {3}"
+
+msgid "Firefly labeled this post as containing Adult Content."
+msgstr "Firefly etiquetó esta publicación como contenido para adultos."
 
 msgid "Download your memory as a .zip of Markdown files."
 msgstr "Descarga tu memoria como un .zip de archivos Markdown."
@@ -8133,9 +8133,6 @@ msgstr "Consultó 1 dato on-chain"
 msgid "Follow accounts"
 msgstr "Seguir cuentas"
 
-msgid "Adult content"
-msgstr "Contenido para adultos"
-
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "{remainTryTimes} intentos de contraseña incorrectos más eliminarán todas tus sesiones de inicio de sesión cifradas."
 
@@ -8351,10 +8348,6 @@ msgstr "Ver en el sitio web"
 
 msgid "No files yet"
 msgstr "Aún no hay archivos"
-
-#. placeholder {0}: post.moderator?.displayName
-msgid "Labeled by <0>{0}</0>."
-msgstr "Etiquetado por <0>{0}</0>."
 
 msgid "Only mentioned profiles can comment on this post."
 msgstr "Solo los perfiles mencionados pueden comentar esta publicación."
@@ -8686,6 +8679,9 @@ msgstr "tokens"
 
 msgid "Failed to disconnect."
 msgstr "Error al desconectar."
+
+msgid "Content warning: Adult Content"
+msgstr "Advertencia de contenido: contenido para adultos"
 
 msgid "<0/> and <1/> liked your <2>transaction</2>"
 msgstr "A <0/> y <1/> les gustó tu <2>transacción</2>"

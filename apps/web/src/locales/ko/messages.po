@@ -66,9 +66,6 @@ msgstr[0] "리포스트 또는 인용"
 msgid "Updated todos"
 msgstr "할 일을 업데이트함"
 
-msgid "Content is not suitable for all audiences"
-msgstr "모든 연령에 적합하지 않은 콘텐츠입니다"
-
 msgid "Older"
 msgstr "이전"
 
@@ -2789,6 +2786,9 @@ msgstr "이벤트 상태"
 #. placeholder {3}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>{2} others</2> on {3}"
 msgstr "{3}에서 <0>@{0}</0>, <1>@{1}</1> 및 <2>외 {2}명</2>에게 답글 중"
+
+msgid "Firefly labeled this post as containing Adult Content."
+msgstr "Firefly에서 이 게시물을 성인 콘텐츠가 포함된 것으로 표시했습니다."
 
 msgid "Download your memory as a .zip of Markdown files."
 msgstr "메모리를 Markdown 파일 .zip으로 다운로드합니다."
@@ -8091,9 +8091,6 @@ msgstr "온체인 조회 1회를 완료함"
 msgid "Follow accounts"
 msgstr "계정 팔로우"
 
-msgid "Adult content"
-msgstr "성인 콘텐츠"
-
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "비밀번호를 {remainTryTimes}번 더 잘못 입력하면 암호화된 로그인 세션이 모두 삭제됩니다."
 
@@ -8309,10 +8306,6 @@ msgstr "웹사이트에서 보기"
 
 msgid "No files yet"
 msgstr "아직 파일이 없습니다"
-
-#. placeholder {0}: post.moderator?.displayName
-msgid "Labeled by <0>{0}</0>."
-msgstr "<0>{0}</0>이(가) 라벨을 지정했습니다."
 
 msgid "Only mentioned profiles can comment on this post."
 msgstr "멘션된 프로필만 이 게시물에 댓글을 달 수 있습니다."
@@ -8642,6 +8635,9 @@ msgstr "토큰"
 
 msgid "Failed to disconnect."
 msgstr "연결 해제에 실패했습니다."
+
+msgid "Content warning: Adult Content"
+msgstr "콘텐츠 경고: 성인 콘텐츠"
 
 msgid "<0/> and <1/> liked your <2>transaction</2>"
 msgstr "<0/>님과 <1/>님이 회원님의 <2>거래</2>에 좋아요를 눌렀습니다"

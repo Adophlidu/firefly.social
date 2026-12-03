@@ -66,9 +66,6 @@ msgstr[0] "リポストまたは引用"
 msgid "Updated todos"
 msgstr "To-do を更新しました"
 
-msgid "Content is not suitable for all audiences"
-msgstr "このコンテンツは全ての方に適切ではありません"
-
 msgid "Older"
 msgstr "それ以前"
 
@@ -2789,6 +2786,9 @@ msgstr "イベントステータス"
 #. placeholder {3}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>{2} others</2> on {3}"
 msgstr "{3} で <0>@{0}</0>、<1>@{1}</1>、<2>他 {2} 人</2> に返信中"
+
+msgid "Firefly labeled this post as containing Adult Content."
+msgstr "Firefly はこの投稿を成人向けコンテンツを含むものとしてラベル付けしました。"
 
 msgid "Download your memory as a .zip of Markdown files."
 msgstr "メモリを Markdown ファイルの .zip としてダウンロードします。"
@@ -8091,9 +8091,6 @@ msgstr "オンチェーン照会を 1 件実行しました"
 msgid "Follow accounts"
 msgstr "アカウントをフォロー"
 
-msgid "Adult content"
-msgstr "アダルトコンテンツ"
-
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "あと {remainTryTimes} 回パスワードを間違えると、暗号化されたログインセッションがすべてクリアされます。"
 
@@ -8309,10 +8306,6 @@ msgstr "ウェブサイトで表示"
 
 msgid "No files yet"
 msgstr "ファイルはまだありません"
-
-#. placeholder {0}: post.moderator?.displayName
-msgid "Labeled by <0>{0}</0>."
-msgstr "<0>{0}</0> によってラベル付けされました。"
 
 msgid "Only mentioned profiles can comment on this post."
 msgstr "メンションされたプロフィールのみがこの投稿にコメントできます。"
@@ -8642,6 +8635,9 @@ msgstr "トークン"
 
 msgid "Failed to disconnect."
 msgstr "切断に失敗しました。"
+
+msgid "Content warning: Adult Content"
+msgstr "コンテンツの警告：成人向けコンテンツ"
 
 msgid "<0/> and <1/> liked your <2>transaction</2>"
 msgstr "<0/> と <1/> があなたの<2>取引</2>にいいねしました"
