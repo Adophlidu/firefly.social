@@ -3,9 +3,9 @@
 import {
     FilterChip,
     FilterChips,
+    type FilterChipsGap,
     type FilterChipShape,
     type FilterChipSize,
-    type FilterChipsGap,
 } from '@dimensiondev/ui/FilterChips';
 import { memo, useState } from 'react';
 
