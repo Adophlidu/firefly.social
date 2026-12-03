@@ -1,6 +1,7 @@
 'use client';
 
 import { ExploreSwitchType, ScrollListKey, SocialProfileCategory, Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -11,7 +12,13 @@ import { useExploreDataSwitchConfig } from '#/hooks/useExploreDataSwitchConfig.j
 import { getTrumpTruthSocialPosts } from '#/providers/firefly/endpoint/getTrumpTruthSocialPosts.js';
 
 export function TrumpTruthSocialPosts() {
-    const { status } = useExploreDataSwitchConfig(ExploreSwitchType.TruthSocial);
+    const { status, settled } = useExploreDataSwitchConfig(ExploreSwitchType.TruthSocial);
+    // Querying before the switch config settles caches an empty page under `false`, which shows "No posts yet" first.
+    if (!settled) return <Loading />;
+    return <TrumpTruthSocialPostList status={status} />;
+}
+
+function TrumpTruthSocialPostList({ status }: { status: boolean }) {
     const queryResult = useSuspenseInfiniteQuery({
         queryKey: ['truth-social', 'posts', status],
 

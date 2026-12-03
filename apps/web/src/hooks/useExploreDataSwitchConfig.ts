@@ -1,9 +1,10 @@
-import { ExploreSwitchType } from '@dimensiondev/enums';
+import { AsyncStatus, ExploreSwitchType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useQuery } from '@tanstack/react-query';
 
 import { queryClient } from '#/configs/queryClient.js';
 import { STALE_TIMES } from '#/constants/query.js';
+import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
 import { getExploreSwitchConfigList } from '#/providers/firefly/endpoint/getExploreSwitchConfigList.js';
 import { setExploreSwitchConfig } from '#/providers/firefly/endpoint/setExploreSwitchConfig.js';
 import type { GetExploreSwitchConfigResponse } from '#/providers/types/Firefly.js';
@@ -34,10 +35,11 @@ function updateQuery(accountId: string | number, switchType: ExploreSwitchType, 
 }
 
 export function useExploreDataSwitchConfig(switchType: ExploreSwitchType, updateStateBeforeApi = false) {
-    const { currentProfileSession } = useFireflyProfileStore();
+    const { currentProfileSession, status: profileStatus } = useFireflyProfileStore();
+    const hydrated = usePersistHydrated(useFireflyProfileStore);
     const accountId = currentProfileSession?.profileId;
 
-    const { isLoading, data } = useQuery({
+    const { isLoading, isPending, data } = useQuery({
         queryKey: ['explore-switch', accountId],
         enabled: !!accountId,
         staleTime: STALE_TIMES.HOUR_1,
@@ -71,6 +73,8 @@ export function useExploreDataSwitchConfig(switchType: ExploreSwitchType, update
 
     return {
         loading: isLoading || loading,
+        // False until the session is restored and its config fetched, so `status` is not a premature false.
+        settled: hydrated && profileStatus === AsyncStatus.Idle && (!accountId || !isPending),
         status: exploreConfig?.list.find((x) => x.explore_type === switchType)?.state ?? false,
         toggleSwitch,
     };
