@@ -12,10 +12,10 @@ const RULES: readonly GuidelineRule[] = [
         detail: (
             <>
                 Import <code>ActionButton</code>, <code>Badge</code>, <code>FilterChip</code> and the rest from{' '}
-                <code>@dimensiondev/ui</code>. Do not hardcode appearance at the call site: no{' '}
-                <code>bg-*</code>/<code>text-*</code> colour utilities, hex values, ring/shadow, or size/radius
-                overrides for look, and no private class constants or helpers in <code>apps/*</code>. Layout-only
-                classes (<code>flex</code>, <code>gap</code>, margin, width in a layout) are fine.
+                <code>@dimensiondev/ui</code>. Do not hardcode appearance at the call site: no <code>bg-*</code>/
+                <code>text-*</code> colour utilities, hex values, ring/shadow, or size/radius overrides for look, and no
+                private class constants or helpers in <code>apps/*</code>. Layout-only classes (<code>flex</code>,{' '}
+                <code>gap</code>, margin, width in a layout) are fine.
             </>
         ),
     },
@@ -46,8 +46,8 @@ const RULES: readonly GuidelineRule[] = [
         title: 'Catalog and guidelines are the source of truth',
         detail: (
             <>
-                Use the live catalog at <code>/ui</code> and the rules at <code>/ui/guidelines</code> for the
-                configured look. Prefer a documented variant over inventing a one-off style in an app.
+                Use the live catalog at <code>/ui</code> and the rules at <code>/ui/guidelines</code> for the configured
+                look. Prefer a documented variant over inventing a one-off style in an app.
             </>
         ),
     },
