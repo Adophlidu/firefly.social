@@ -24,7 +24,7 @@ export const GifEntryButton = memo(function GifEntryButton({ disabled = false }:
                 icon={GifIcon}
                 label={t`GIF`}
                 size="md"
-                className="-m-1.5 text-main"
+                className="-m-1.5 text-second"
                 disabled={disabled}
                 onClick={() => {
                     setOpen(true);

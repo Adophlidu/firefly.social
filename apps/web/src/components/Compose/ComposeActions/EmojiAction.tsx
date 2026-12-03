@@ -41,7 +41,7 @@ export const EmojiAction = memo(function EmojiAction() {
             }}
         >
             <Tooltip content={<Trans>Emoji</Trans>} placement="top">
-                <FaceSmileIcon className="size-5 cursor-pointer text-main" />
+                <FaceSmileIcon className="size-5 cursor-pointer text-second" />
             </Tooltip>
         </EmojiPicker>
     );

@@ -40,7 +40,7 @@ export const MediaAction = memo(function MediaAction() {
     const tooltip = <Trans>Media</Trans>;
     const icon = (
         <ImageIcon
-            className={cn('size-5 text-main', mediaDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer')}
+            className={cn('size-5 text-second', mediaDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer')}
         />
     );
     if (isMedium)
@@ -49,7 +49,7 @@ export const MediaAction = memo(function MediaAction() {
                 {({ close }) => (
                     <>
                         <Tooltip content={tooltip} placement="top" disabled={mediaDisabled}>
-                            <Popover.Button className="flex cursor-pointer gap-1 rounded text-main focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight">
+                            <Popover.Button className="flex cursor-pointer gap-1 rounded text-second focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight">
                                 {icon}
                             </Popover.Button>
                         </Tooltip>

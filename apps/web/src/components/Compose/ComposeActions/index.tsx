@@ -221,7 +221,7 @@ export function ComposeActions({ className }: ComposeActionsProps) {
                     ) : null}
 
                     {!isAnonymous && !disableSchedule && !lockThread ? (
-                        <SchedulePostEntryButton className="text-main" disabled={!!rpPayload} />
+                        <SchedulePostEntryButton disabled={!!rpPayload} />
                     ) : null}
 
                     {!scheduleTime && !mediaDisabled && isMedium && !isAnonymous && !lockThread ? (

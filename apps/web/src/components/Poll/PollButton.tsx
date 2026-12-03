@@ -35,7 +35,7 @@ export const PollButton = memo(function PollButton() {
                 ) : undefined
             }
             tooltipProps={{ disabled: !isPollSupported ? false : hasConflictContent }}
-            className={cn('-m-1.5 text-main', disabled ? 'cursor-not-allowed opacity-50' : '')}
+            className={cn('-m-1.5 text-second', disabled ? 'cursor-not-allowed opacity-50' : '')}
             onClick={() => {
                 if (disabled) return;
                 createPoll();
