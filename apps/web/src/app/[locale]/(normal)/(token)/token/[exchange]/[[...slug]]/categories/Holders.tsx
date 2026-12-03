@@ -1,9 +1,9 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
-import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
 import { Trans } from '@lingui/react/macro';
@@ -110,31 +110,30 @@ export const Holders = memo<Props>(function Holders({ chainId, address, ...props
 
     return (
         <div {...props} onClickCapture={onClickCapture} className={cn('flex grow flex-col gap-2', props.className)}>
-            <FilterChips className="no-scrollbar shrink-0 overflow-x-auto">
-                {ranges.map((x) => {
-                    const selected = x.value === active;
-                    return (
-                        <FilterChip
-                            key={x.value}
-                            component={Link}
-                            shape="pill"
-                            href={resolveTab(pathname, params, x.value)}
-                            selected={selected}
-                            onClick={(e) => {
-                                e.preventDefault();
-                                captureTokenDetailHoldersClickEvent();
-                                setPendingTab(x.value);
-                                startTransition(() => {
-                                    router.replace(resolveTab(pathname, params, x.value), { showProgress: false });
-                                });
-                            }}
-                        >
-                            {x.label}
-                            {percentages[x.value] ? <span className="opacity-70">{percentages[x.value]}</span> : null}
-                        </FilterChip>
-                    );
-                })}
-            </FilterChips>
+            <Tabs value={active} onChange={() => {}} variant="filled" className="shrink-0">
+                {ranges.map((x) => (
+                    <Tab
+                        key={x.value}
+                        component={Link}
+                        value={x.value}
+                        href={resolveTab(pathname, params, x.value)}
+                        replace
+                        prefetch={false}
+                        shallow
+                        onClick={(e) => {
+                            e.preventDefault();
+                            captureTokenDetailHoldersClickEvent();
+                            setPendingTab(x.value);
+                            startTransition(() => {
+                                router.replace(resolveTab(pathname, params, x.value), { showProgress: false });
+                            });
+                        }}
+                    >
+                        {x.label}
+                        {percentages[x.value] ? <span className="opacity-70">{percentages[x.value]}</span> : null}
+                    </Tab>
+                ))}
+            </Tabs>
             {isPending ? (
                 <TokenPageLoading />
             ) : isError ? (

@@ -3,7 +3,7 @@ import { SORTED_TOKEN_FEEDS_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { SearchType, Source } from '@dimensiondev/enums';
 import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollRestore';
-import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
+import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { compact } from 'lodash-es';
 import { type ReadonlyURLSearchParams, useSearchParams } from 'next/navigation.js';
@@ -58,14 +58,16 @@ export const Feeds = memo<Props>(function Feeds({ address, symbol, name, ...prop
 
     return (
         <div {...props} onClickCapture={onClickCapture} className={cn('flex grow flex-col gap-2', props.className)}>
-            <FilterChips className="shrink-0">
+            <Tabs value={source} onChange={() => {}} variant="filled" className="shrink-0">
                 {sources.map((x) => (
-                    <FilterChip
+                    <Tab
                         key={x}
                         component={Link}
-                        shape="pill"
+                        value={x}
                         href={resolveTab(pathname, params, x)}
-                        selected={source === x}
+                        replace
+                        prefetch={false}
+                        shallow
                         onClick={(e) => {
                             e.preventDefault();
                             setPendingSource(x);
@@ -75,9 +77,9 @@ export const Feeds = memo<Props>(function Feeds({ address, symbol, name, ...prop
                         }}
                     >
                         {resolveSourceName(x)}
-                    </FilterChip>
+                    </Tab>
                 ))}
-            </FilterChips>
+            </Tabs>
             <Suspense
                 fallback={
                     <div className="flex grow flex-col">

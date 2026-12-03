@@ -53,7 +53,7 @@ export type FilterChipProps<E extends ElementType = 'button'> = {
      * `bracket` rounded-lg px-3 py-1.5 text-sm font-bold (32px). Ignored when `shape="pill"`.
      */
     size?: FilterChipSize;
-    /** `pill` is the token Feeds/Holders/Transactions chip (h-7 rounded-full …). */
+    /** `pill` is a 28px fully-rounded chip (h-7 rounded-full …). */
     shape?: FilterChipShape;
     /**
      * Stretch the hit area to 44px tall without changing the visible chip

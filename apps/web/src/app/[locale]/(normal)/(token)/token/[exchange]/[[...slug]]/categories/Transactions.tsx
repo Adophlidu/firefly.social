@@ -5,7 +5,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollRestore';
-import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
+import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
@@ -99,36 +99,35 @@ export const Transactions = memo<Props>(function Transactions({
 
     return (
         <div {...props} onClickCapture={onClickCapture} className={cn('flex grow flex-col gap-2', props.className)}>
-            <FilterChips className="shrink-0">
-                {subcategories.map((x) => {
-                    const selected = x.value === subcategory;
-                    return (
-                        <FilterChip
-                            key={x.value}
-                            component={Link}
-                            shape="pill"
-                            href={resolveTab(pathname, params, x.value)}
-                            selected={selected}
-                            onClick={(e) => {
-                                e.preventDefault();
-                                setPendingCategory(x.value);
-                                startTransition(() => {
-                                    router.replace(resolveTab(pathname, params, x.value), { showProgress: false });
-                                });
-                            }}
-                        >
-                            {x.value === 'trader' && trader ? (
-                                <Avatar
-                                    size={15}
-                                    alt={trader}
-                                    src={traderAvatar || getStampAvatarByProfileId(Source.Wallet, trader)}
-                                />
-                            ) : null}
-                            {x.label}
-                        </FilterChip>
-                    );
-                })}
-            </FilterChips>
+            <Tabs value={subcategory} onChange={() => {}} variant="filled" className="shrink-0">
+                {subcategories.map((x) => (
+                    <Tab
+                        key={x.value}
+                        component={Link}
+                        value={x.value}
+                        href={resolveTab(pathname, params, x.value)}
+                        replace
+                        prefetch={false}
+                        shallow
+                        onClick={(e) => {
+                            e.preventDefault();
+                            setPendingCategory(x.value);
+                            startTransition(() => {
+                                router.replace(resolveTab(pathname, params, x.value), { showProgress: false });
+                            });
+                        }}
+                    >
+                        {x.value === 'trader' && trader ? (
+                            <Avatar
+                                size={15}
+                                alt={trader}
+                                src={traderAvatar || getStampAvatarByProfileId(Source.Wallet, trader)}
+                            />
+                        ) : null}
+                        {x.label}
+                    </Tab>
+                ))}
+            </Tabs>
             {/*
                 The transactions feed is viewer/login-dependent (Following/Mine) and is never
                 prefetched by the token layout. SwapTimeline drives a useSuspenseInfiniteQuery

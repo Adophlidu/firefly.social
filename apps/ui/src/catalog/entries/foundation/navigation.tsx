@@ -79,7 +79,7 @@ const comeback = useComeBack();
             slug: 'filter-chips',
             title: 'Filter Chips',
             description:
-                'Live @dimensiondev/ui/FilterChips + FilterChip — toggle chips that narrow a list (search prediction status, bracket rounds, token Feeds). Selected: bg-highlight text-white; unselected: bg-thirdMain text-second. Not a tab strip: use aria-pressed (or aria-current on a link). Rules: /ui/navigation/underline-tabs#guidelines.',
+                'Live @dimensiondev/ui/FilterChips + FilterChip — toggle chips that narrow a list (search prediction status, bracket rounds). Selected: bg-highlight text-white; unselected: bg-thirdMain text-second. Not a tab strip: use aria-pressed (or aria-current on a link). Rules: /ui/navigation/underline-tabs#guidelines.',
             examples: [
                 {
                     label: 'Default (md)',
@@ -149,7 +149,7 @@ const comeback = useComeBack();
                 },
                 {
                     label: 'shape="pill"',
-                    description: 'h-7 min-w-10 rounded-full — token Feeds / Holders / Transactions.',
+                    description: 'h-7 min-w-10 rounded-full — 28px fully-rounded chip.',
                     render: <FilterChipsDemo shape="pill" />,
                     usage: `<FilterChip shape="pill" selected={selected} component={Link} href={href}>
   Posts
@@ -212,7 +212,7 @@ const [value, setValue] = useState('posts');
                 {
                     label: 'Filled',
                     description:
-                        'Filled pill switcher: the selected pill is solid (bg-main), with no track. Used on Profile assets and the token category strip.',
+                        'Filled pill switcher: the selected pill is solid (bg-main), with no track. Used on Profile assets, the token category strip, and token Feeds / Holders / Transactions sub-filters.',
                     render: <TabsDemo variant="filled" />,
                     usage: `<Tabs value={value} onChange={setValue} variant="filled">
   <Tab value="posts">Posts</Tab>

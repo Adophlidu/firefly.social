@@ -102,7 +102,7 @@ export function TabsGuidelines() {
                 </Specimen>
                 <Specimen
                     verdict="do"
-                    caption='Tabs variant="filled": solid selected pill, no track (Profile assets, token categories, prediction event info).'
+                    caption='Tabs variant="filled": solid selected pill, no track (Profile assets, token categories, token Feeds / Holders / Transactions, prediction event info).'
                 >
                     <SegmentedSpecimen variant="filled" />
                 </Specimen>
@@ -126,7 +126,7 @@ export function TabsGuidelines() {
                 <Specimen verdict="do" caption='FilterChip size="token": SearchTokenResults.'>
                     <FilterChipSpecimen size="token" />
                 </Specimen>
-                <Specimen verdict="do" caption='FilterChip shape="pill": token Feeds / Holders / Transactions.'>
+                <Specimen verdict="do" caption='FilterChip shape="pill": 28px fully-rounded chip.'>
                     <FilterChipSpecimen shape="pill" />
                 </Specimen>
                 <Specimen verdict="dont" caption="A hand-rolled underline row: use UnderlineTabs.">

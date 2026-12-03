@@ -74,7 +74,7 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
             name: 'shape',
             type: '"default" | "pill"',
             default: '"default"',
-            description: 'pill is a 28px fully-rounded chip for token Feeds/Holders/Transactions',
+            description: 'pill is a 28px fully-rounded chip (h-7 rounded-full)',
         },
         {
             name: 'touchTarget',
