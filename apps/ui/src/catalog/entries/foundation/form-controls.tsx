@@ -12,6 +12,9 @@ import { ErrorMessageDemo } from '#/components/catalog/foundation/form-controls/
 import { FormInputDemo } from '#/components/catalog/foundation/form-controls/FormInputDemo.js';
 import { FormTextareaDemo } from '#/components/catalog/foundation/form-controls/FormTextareaDemo.js';
 import { GifPickerDemo } from '#/components/catalog/foundation/form-controls/GifPickerDemo.js';
+import { SelectDemo } from '#/components/catalog/foundation/form-controls/SelectDemo.js';
+import { RadioGroupDemo } from '#/components/catalog/foundation/form-controls/RadioGroupDemo.js';
+import { CheckboxDemo } from '#/components/catalog/foundation/form-controls/CheckboxDemo.js';
 import { InputDemo } from '#/components/catalog/foundation/form-controls/InputDemo.js';
 import { NumberSelectorDemo } from '#/components/catalog/foundation/form-controls/NumberSelectorDemo.js';
 import { SwitchDemo } from '#/components/catalog/foundation/form-controls/SwitchDemo.js';
@@ -122,6 +125,80 @@ export const formControlsCategory: CatalogCategory = {
   description={<Trans>firefly.eth liked your tips</Trans>}
   control={<Switch checked={checked} onChange={setChecked} />}
 />`,
+                },
+            ],
+        },
+        {
+            slug: 'select',
+            title: 'Select',
+            description:
+                'Live @dimensiondev/ui/Select — dropdown select control built on Radix UI. Keyboard accessible with arrow keys and type-ahead search.',
+            examples: [
+                {
+                    render: <SelectDemo />,
+                    usage: `import {
+  SelectRoot,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectGroup,
+  SelectLabel,
+  SelectItem,
+  SelectSeparator,
+} from '@dimensiondev/ui/Select';
+
+<SelectRoot>
+  <SelectTrigger className="w-[180px]">
+    <SelectValue placeholder="Select a fruit" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectGroup>
+      <SelectLabel>Fruits</SelectLabel>
+      <SelectItem value="apple">Apple</SelectItem>
+      <SelectItem value="banana">Banana</SelectItem>
+    </SelectGroup>
+  </SelectContent>
+</SelectRoot>`,
+                },
+            ],
+        },
+        {
+            slug: 'radio-group',
+            title: 'Radio Group',
+            description:
+                'Live @dimensiondev/ui/RadioGroup — radio button group built on Radix UI. Single-selection with keyboard navigation using arrow keys.',
+            examples: [
+                {
+                    render: <RadioGroupDemo />,
+                    usage: `import { RadioGroup, RadioGroupItem } from '@dimensiondev/ui/RadioGroup';
+
+<RadioGroup defaultValue="comfortable">
+  <div className="flex items-center space-x-2">
+    <RadioGroupItem value="default" id="r1" />
+    <label htmlFor="r1">Default</label>
+  </div>
+  <div className="flex items-center space-x-2">
+    <RadioGroupItem value="comfortable" id="r2" />
+    <label htmlFor="r2">Comfortable</label>
+  </div>
+</RadioGroup>`,
+                },
+            ],
+        },
+        {
+            slug: 'checkbox',
+            title: 'Checkbox',
+            description:
+                'Live @dimensiondev/ui/Checkbox — square checkbox control built on Radix UI. Supports checked, unchecked, and indeterminate states with keyboard interaction (Space to toggle).',
+            examples: [
+                {
+                    render: <CheckboxDemo />,
+                    usage: `import { Checkbox } from '@dimensiondev/ui/Checkbox';
+
+<div className="flex items-center space-x-2">
+  <Checkbox id="terms" />
+  <label htmlFor="terms">Accept terms and conditions</label>
+</div>`,
                 },
             ],
         },

@@ -22,6 +22,8 @@ import {
 import { InteractiveTippyDemo } from '#/components/catalog/foundation/overlays/InteractiveTippyDemo.js';
 import { MenuListItemDemo } from '#/components/catalog/foundation/overlays/MenuListItemDemo.js';
 import { ModalDemo } from '#/components/catalog/foundation/overlays/ModalDemo.js';
+import { PopoverDemo } from '#/components/catalog/foundation/overlays/PopoverDemo.js';
+import { DropdownMenuDemo } from '#/components/catalog/foundation/overlays/DropdownMenuDemo.js';
 import { ModalTitleDemo } from '#/components/catalog/foundation/overlays/ModalTitleDemo.js';
 import { MoreActionMenuDemo } from '#/components/catalog/foundation/overlays/MoreActionMenuDemo.js';
 import { PerpsMarketHoverDemo } from '#/components/catalog/foundation/overlays/PerpsMarketHoverDemo.js';
@@ -37,6 +39,77 @@ export const overlaysCategory: CatalogCategory = {
     label: 'Overlays',
     description: 'Modals, popovers, tooltips, and menus.',
     entries: [
+        {
+            slug: 'popover',
+            title: 'Popover',
+            description:
+                'Live @dimensiondev/ui/Popover — anchored overlay panel built on Radix UI. Keyboard accessible with arrow keys and Escape. Click to toggle.',
+            examples: [
+                {
+                    render: <PopoverDemo />,
+                    usage: `import { PopoverRoot, PopoverTrigger, PopoverContent } from '@dimensiondev/ui/Popover';
+
+<PopoverRoot open={open} onOpenChange={setOpen}>
+  <PopoverTrigger asChild>
+    <button>Open popover</button>
+  </PopoverTrigger>
+  <PopoverContent className="w-80">
+    <div className="grid gap-4">
+      <h4 className="font-medium">Dimensions</h4>
+      <p className="text-sm text-second">Set the dimensions for the layer.</p>
+    </div>
+  </PopoverContent>
+</PopoverRoot>`,
+                },
+            ],
+        },
+        {
+            slug: 'dropdown-menu',
+            title: 'Dropdown Menu',
+            description:
+                'Live @dimensiondev/ui/DropdownMenu — composable menu with items, checkboxes, radio groups, separators, labels, shortcuts and nested submenus. Built on Radix UI with full keyboard navigation.',
+            examples: [
+                {
+                    render: <DropdownMenuDemo />,
+                    usage: `import {
+  DropdownMenuRoot,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuCheckboxItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+} from '@dimensiondev/ui/DropdownMenu';
+
+<DropdownMenuRoot>
+  <DropdownMenuTrigger asChild>
+    <button>Open menu</button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent className="w-56">
+    <DropdownMenuLabel>My Account</DropdownMenuLabel>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem>
+      Profile
+      <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
+    </DropdownMenuItem>
+    <DropdownMenuCheckboxItem checked={checked} onCheckedChange={setChecked}>
+      Status Bar
+    </DropdownMenuCheckboxItem>
+    <DropdownMenuRadioGroup value={position} onValueChange={setPosition}>
+      <DropdownMenuRadioItem value="top">Top</DropdownMenuRadioItem>
+      <DropdownMenuRadioItem value="bottom">Bottom</DropdownMenuRadioItem>
+    </DropdownMenuRadioGroup>
+  </DropdownMenuContent>
+</DropdownMenuRoot>`,
+                },
+            ],
+        },
         {
             slug: 'modal',
             title: 'Modal',
