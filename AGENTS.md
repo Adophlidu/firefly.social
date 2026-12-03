@@ -51,7 +51,7 @@ Read the one your task needs, not all of them.
 
 - `docs/architecture.md` when adding an import across layers or packages, when ESLint reports a layer violation, when creating a package, or when opening a modal from a non-component layer.
 - `docs/i18n.md` when adding or changing user-visible strings or translating catalogs.
-- `apps/ui/src/app/guidelines/` (served at `/ui/guidelines/*`) before building a button, an icon button, tabs, a badge, a loading state or skeleton, an empty state, a snackbar, a modal or a dropdown menu: the rules each must follow.
+- `apps/ui/src/app/guidelines/using-components` (served at `/ui/guidelines/using-components`) before styling anything in an app: call sites use `@dimensiondev/ui` only. Other pages under `apps/ui/src/app/guidelines/` cover button, icon button, tabs, badge, loading, skeleton, empty state, snackbar, modal and menu.
 - `docs/adr/` before changing an area an ADR covers: X session handling (0001, 0002), the Firefly Lens account (0003), `@dimensiondev/ui` and which apps may import it (0004, 0005, 0007, 0008, 0009), apps/ui category URLs (0006), package layer assignment (0010), the icon set (0011), Takes on the Lens Tag Protocol (0012).
 - `docs/domain.md` for what the product is: sources, sessions, wallet, betting, perps, DMs, the request path, releases.
 - `docs/github-issues.md` when opening a GitHub issue (which template, title prefix, parent/child rules).
@@ -82,6 +82,10 @@ Read the one your task needs, not all of them.
 - No `as any`. `@ts-expect-error` needs a trailing comment saying why.
 - Code comments and committed docs are in English.
 - Adding an npm dependency needs the user's approval.
+
+## Use standard components
+
+Call sites in `apps/*` use `@dimensiondev/ui` components and their variants/props only. No hardcoded appearance (`bg-*`/`text-*` colours, hex, ring/shadow, size/radius overrides for look) and no private class constants in apps; layout-only classes (`flex`, `gap`, margin, width) are fine. Fix wrong look or a11y inside the standard component or the design token so every usage inherits it — never override at the call site. When something needed does not exist, add a variant/prop/component in `packages/ui`, export it in `packages/ui/package.json` (check the `.ts` vs `.tsx` mapping), and in the same PR add an `apps/ui` catalog entry, a guidelines specimen and a `component-guidelines.ts` mapping. Source of truth: `/ui` catalog and `/ui/guidelines` (start at `/ui/guidelines/using-components`).
 
 ## Git and PRs
 

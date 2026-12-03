@@ -9,6 +9,10 @@ The main site. The root `AGENTS.md` describes its conventions; this is the map.
 - i18n catalogs in `src/locales/<locale>/messages.po`; `pnpm --filter @dimensiondev/firefly-web lingui`.
 - The wallet (`apps/wallet`) and DM (`apps/dm`) apps are embedded through iframes; the message contracts live in `@dimensiondev/iframe-bridge`. Change both sides together.
 
+## Use standard components
+
+Call sites use `@dimensiondev/ui` components and their variants/props only. No hardcoded appearance (`bg-*`/`text-*` colours, hex, ring/shadow, size/radius for look) and no private class helpers in this app; layout-only classes are fine. Fix wrong look or a11y in `packages/ui` or the design token, not at the call site. Missing UI: add it in `packages/ui` (export in `package.json`, check `.ts` vs `.tsx`), plus an `apps/ui` catalog entry, guidelines specimen and `component-guidelines.ts` mapping in the same PR. Rules: `/ui/guidelines/using-components`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

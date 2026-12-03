@@ -71,11 +71,12 @@ workers/*/types/
 *.har
 profiling-data.*.json
 .codex/config.toml
-# Shared Cursor rule. The rest of .cursor/ stays local.
+# Shared Cursor rules. The rest of .cursor/ stays local.
 .cursor/*
 !.cursor/rules/
 .cursor/rules/*
 !.cursor/rules/no-self-verification.mdc
+!.cursor/rules/use-standard-components.mdc
 .gstack/
 .claude/settings.local.json
 .claude/worktrees/

@@ -28,6 +28,13 @@ export const DESIGN_NAV: readonly DesignNavGroup[] = [
         label: 'Guidelines',
         entries: [
             {
+                slug: 'guideline-using-components',
+                title: 'Using components',
+                href: '/guidelines/using-components',
+                description:
+                    'Call sites use @dimensiondev/ui only: no hardcoded appearance, fix look in the component or token.',
+            },
+            {
                 slug: 'guideline-tabs',
                 title: 'Tabs',
                 href: '/guidelines/tabs',
