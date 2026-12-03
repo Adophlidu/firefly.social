@@ -23,7 +23,7 @@ export const SelectTrigger = memo(
                 ref={ref}
                 {...rest}
                 className={cn(
-                    'flex h-10 w-full items-center justify-between gap-3 rounded-xl border border-line bg-bgModal px-3 py-2 text-sm',
+                    'border-line bg-bgModal flex h-10 w-full items-center justify-between gap-3 rounded-xl border px-3 py-2 text-sm',
                     'ring-highlight/40 placeholder:text-third',
                     'focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-50',
                     "[&>span]:line-clamp-1 [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
@@ -57,8 +57,9 @@ export const SelectScrollUpButton = memo(
     ),
 );
 
-export interface SelectScrollDownButtonProps
-    extends ComponentPropsWithoutRef<typeof SelectPrimitive.ScrollDownButton> {}
+export interface SelectScrollDownButtonProps extends ComponentPropsWithoutRef<
+    typeof SelectPrimitive.ScrollDownButton
+> {}
 
 export const SelectScrollDownButton = memo(
     forwardRef<ElementRef<typeof SelectPrimitive.ScrollDownButton>, SelectScrollDownButtonProps>(
@@ -90,7 +91,7 @@ export const SelectContent = memo(
                     position={position}
                     {...rest}
                     className={cn(
-                        'bg-bgModal text-main relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-xl border border-secondaryLine shadow-popover',
+                        'bg-bgModal text-main border-secondaryLine shadow-popover relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-xl border',
                         'data-[state=open]:animate-in data-[state=closed]:animate-out',
                         'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
                         'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
@@ -168,8 +169,6 @@ export const SelectSeparator = memo(
         ElementRef<typeof SelectPrimitive.Separator>,
         ComponentPropsWithoutRef<typeof SelectPrimitive.Separator>
     >(function SelectSeparator({ className, ...rest }, ref) {
-        return (
-            <SelectPrimitive.Separator ref={ref} {...rest} className={cn('bg-line -mx-1 my-1 h-px', className)} />
-        );
+        return <SelectPrimitive.Separator ref={ref} {...rest} className={cn('bg-line -mx-1 my-1 h-px', className)} />;
     }),
 );

@@ -40,8 +40,9 @@ export const DropdownMenuSubTrigger = memo(
     ),
 );
 
-export interface DropdownMenuSubContentProps
-    extends ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubContent> {}
+export interface DropdownMenuSubContentProps extends ComponentPropsWithoutRef<
+    typeof DropdownMenuPrimitive.SubContent
+> {}
 
 export const DropdownMenuSubContent = memo(
     forwardRef<ElementRef<typeof DropdownMenuPrimitive.SubContent>, DropdownMenuSubContentProps>(
@@ -51,7 +52,7 @@ export const DropdownMenuSubContent = memo(
                     ref={ref}
                     {...rest}
                     className={cn(
-                        'bg-bgModal text-main z-50 min-w-[8rem] overflow-hidden rounded-xl border border-secondaryLine p-1 shadow-popover',
+                        'bg-bgModal text-main border-secondaryLine shadow-popover z-50 min-w-[8rem] overflow-hidden rounded-xl border p-1',
                         'data-[state=open]:animate-in data-[state=closed]:animate-out',
                         'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
                         'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
@@ -68,28 +69,29 @@ export const DropdownMenuSubContent = memo(
 export interface DropdownMenuContentProps extends ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content> {}
 
 export const DropdownMenuContent = memo(
-    forwardRef<ElementRef<typeof DropdownMenuPrimitive.Content>, DropdownMenuContentProps>(
-        function DropdownMenuContent({ className, sideOffset = 4, ...rest }, ref) {
-            return (
-                <DropdownMenuPrimitive.Portal>
-                    <DropdownMenuPrimitive.Content
-                        ref={ref}
-                        sideOffset={sideOffset}
-                        {...rest}
-                        className={cn(
-                            'bg-bgModal text-main z-50 min-w-[8rem] overflow-hidden rounded-xl border border-secondaryLine p-1 shadow-popover',
-                            'data-[state=open]:animate-in data-[state=closed]:animate-out',
-                            'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
-                            'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
-                            'data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2',
-                            'data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
-                            className,
-                        )}
-                    />
-                </DropdownMenuPrimitive.Portal>
-            );
-        },
-    ),
+    forwardRef<ElementRef<typeof DropdownMenuPrimitive.Content>, DropdownMenuContentProps>(function DropdownMenuContent(
+        { className, sideOffset = 4, ...rest },
+        ref,
+    ) {
+        return (
+            <DropdownMenuPrimitive.Portal>
+                <DropdownMenuPrimitive.Content
+                    ref={ref}
+                    sideOffset={sideOffset}
+                    {...rest}
+                    className={cn(
+                        'bg-bgModal text-main border-secondaryLine shadow-popover z-50 min-w-[8rem] overflow-hidden rounded-xl border p-1',
+                        'data-[state=open]:animate-in data-[state=closed]:animate-out',
+                        'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
+                        'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
+                        'data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2',
+                        'data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
+                        className,
+                    )}
+                />
+            </DropdownMenuPrimitive.Portal>
+        );
+    }),
 );
 
 export interface DropdownMenuItemProps extends ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> {
@@ -117,8 +119,9 @@ export const DropdownMenuItem = memo(
     }),
 );
 
-export interface DropdownMenuCheckboxItemProps
-    extends ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.CheckboxItem> {}
+export interface DropdownMenuCheckboxItemProps extends ComponentPropsWithoutRef<
+    typeof DropdownMenuPrimitive.CheckboxItem
+> {}
 
 export const DropdownMenuCheckboxItem = memo(
     forwardRef<ElementRef<typeof DropdownMenuPrimitive.CheckboxItem>, DropdownMenuCheckboxItemProps>(
@@ -194,11 +197,7 @@ export const DropdownMenuSeparator = memo(
         ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Separator>
     >(function DropdownMenuSeparator({ className, ...rest }, ref) {
         return (
-            <DropdownMenuPrimitive.Separator
-                ref={ref}
-                {...rest}
-                className={cn('bg-line -mx-1 my-1 h-px', className)}
-            />
+            <DropdownMenuPrimitive.Separator ref={ref} {...rest} className={cn('bg-line -mx-1 my-1 h-px', className)} />
         );
     }),
 );

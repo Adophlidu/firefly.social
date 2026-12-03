@@ -18,7 +18,7 @@ export const PopoverDemo = memo(function PopoverDemo() {
                 <div className="grid gap-4">
                     <div className="space-y-2">
                         <h4 className="font-medium leading-none">Dimensions</h4>
-                        <p className="text-second text-sm">Set the dimensions for the layer.</p>
+                        <p className="text-sm text-second">Set the dimensions for the layer.</p>
                     </div>
                     <div className="grid gap-2">
                         <div className="grid grid-cols-3 items-center gap-4">

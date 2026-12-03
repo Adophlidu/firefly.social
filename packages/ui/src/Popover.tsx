@@ -23,7 +23,7 @@ export const PopoverContent = memo(
                     sideOffset={sideOffset}
                     {...rest}
                     className={cn(
-                        'bg-bgModal text-main z-50 w-72 rounded-xl border border-secondaryLine p-4 shadow-popover outline-none',
+                        'bg-bgModal text-main border-secondaryLine shadow-popover z-50 w-72 rounded-xl border p-4 outline-none',
                         'data-[state=open]:animate-in data-[state=closed]:animate-out',
                         'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
                         'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
