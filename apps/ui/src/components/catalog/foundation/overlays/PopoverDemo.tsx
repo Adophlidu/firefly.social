@@ -10,6 +10,7 @@ export const PopoverDemo = memo(function PopoverDemo() {
     return (
         <PopoverRoot open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
+                {/* ClickableButton-based buttons need enableDefault, or Radix never sees the click */}
                 <ActionButton variant="secondary" size="md" className="inline-flex w-auto flex-none" enableDefault>
                     Open popover
                 </ActionButton>

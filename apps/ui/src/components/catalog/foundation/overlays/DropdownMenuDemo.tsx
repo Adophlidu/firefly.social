@@ -27,6 +27,7 @@ export const DropdownMenuDemo = memo(function DropdownMenuDemo() {
     return (
         <DropdownMenuRoot>
             <DropdownMenuTrigger asChild>
+                {/* ActionButton is display:flex w-full; inline-flex w-auto flex-none gives it intrinsic width */}
                 <ActionButton variant="secondary" size="md" className="inline-flex w-auto flex-none" enableDefault>
                     Open menu
                 </ActionButton>

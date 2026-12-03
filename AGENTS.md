@@ -51,6 +51,7 @@ Read the one your task needs, not all of them.
 
 - `docs/architecture.md` when adding an import across layers or packages, when ESLint reports a layer violation, when creating a package, or when opening a modal from a non-component layer.
 - `docs/i18n.md` when adding or changing user-visible strings or translating catalogs.
+- `/ui/llms.txt` (`https://staging.firefly.social/ui/llms.txt`; source `apps/ui/src/app/llms.txt/route.ts`) first when you need a UI component: it indexes every `@dimensiondev/ui` component with its import path, and links each one as Markdown (`/ui/<category>/<component>.md`) with usage, anatomy, props and accessibility notes.
 - `apps/ui/src/app/guidelines/using-components` (served at `/ui/guidelines/using-components`) before styling anything in an app: call sites use `@dimensiondev/ui` only. Other pages under `apps/ui/src/app/guidelines/` cover button, icon button, tabs, badge, loading, skeleton, empty state, snackbar, modal and menu.
 - `docs/adr/` before changing an area an ADR covers: X session handling (0001, 0002), the Firefly Lens account (0003), `@dimensiondev/ui` and which apps may import it (0004, 0005, 0007, 0008, 0009), apps/ui category URLs (0006), package layer assignment (0010), the icon set (0011), Takes on the Lens Tag Protocol (0012).
 - `docs/domain.md` for what the product is: sources, sessions, wallet, betting, perps, DMs, the request path, releases.

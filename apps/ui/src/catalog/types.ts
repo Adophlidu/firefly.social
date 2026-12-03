@@ -1,12 +1,31 @@
 import type { ReactNode } from 'react';
 
+/**
+ * A usage snippet taken from a demo file under `src/components/catalog/` at build time, so it
+ * cannot drift from the example rendered beside it. Build one with `usageFromDemo`.
+ */
+export interface DemoUsage {
+    /** Path under `src/components/catalog/`, e.g. `foundation/form-controls/FieldDemo.tsx`. */
+    file: string;
+    /** Exported demo components to show. Same-file helpers they use come along; unrelated code does not. */
+    exports: string[];
+}
+
+/** Show the source of one or more demo components as the usage snippet (see `DemoUsage`). */
+export function usageFromDemo(file: string, ...exports: string[]): DemoUsage {
+    return { file, exports };
+}
+
 interface CatalogExample {
     /** Card header. Omit for a single-example entry — no header is shown. */
     label?: string;
     description?: string;
     render: ReactNode;
-    /** Copy-pasteable snippet shown in this example's Usage block. */
-    usage: string;
+    /**
+     * Copy-pasteable snippet shown in this example's Usage block: a literal string, or
+     * `usageFromDemo(...)` to take it from the demo's own source.
+     */
+    usage: string | DemoUsage;
 }
 
 export interface CatalogEntry {

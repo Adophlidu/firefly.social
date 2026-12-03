@@ -5,7 +5,7 @@ import { FormErrorText } from '@dimensiondev/ui/FormErrorText';
 import { inputFieldClassName } from '@dimensiondev/ui/Input';
 import { SettingRow } from '@dimensiondev/ui/SettingRow';
 
-import type { CatalogCategory } from '#/catalog/types.js';
+import { type CatalogCategory, usageFromDemo } from '#/catalog/types.js';
 import { CheckboxDemo, CheckboxIndeterminateDemo } from '#/components/catalog/foundation/form-controls/CheckboxDemo.js';
 import { DatePickerDemo } from '#/components/catalog/foundation/form-controls/DatePickerDemo.js';
 import { EmojiPickerDemo } from '#/components/catalog/foundation/form-controls/EmojiPickerDemo.js';
@@ -147,29 +147,7 @@ export const formControlsCategory: CatalogCategory = {
             examples: [
                 {
                     render: <SelectDemo />,
-                    usage: `import {
-  SelectRoot,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectGroup,
-  SelectLabel,
-  SelectItem,
-  SelectSeparator,
-} from '@dimensiondev/ui/Select';
-
-<SelectRoot>
-  <SelectTrigger className="w-[180px]">
-    <SelectValue placeholder="Select a fruit" />
-  </SelectTrigger>
-  <SelectContent>
-    <SelectGroup>
-      <SelectLabel>Fruits</SelectLabel>
-      <SelectItem value="apple">Apple</SelectItem>
-      <SelectItem value="banana">Banana</SelectItem>
-    </SelectGroup>
-  </SelectContent>
-</SelectRoot>`,
+                    usage: usageFromDemo('foundation/form-controls/SelectDemo.tsx', 'SelectDemo'),
                 },
             ],
         },
@@ -181,18 +159,7 @@ export const formControlsCategory: CatalogCategory = {
             examples: [
                 {
                     render: <RadioGroupDemo />,
-                    usage: `import { RadioGroup, RadioGroupItem } from '@dimensiondev/ui/RadioGroup';
-
-<RadioGroup defaultValue="comfortable">
-  <div className="flex items-center space-x-2">
-    <RadioGroupItem value="default" id="r1" />
-    <label htmlFor="r1">Default</label>
-  </div>
-  <div className="flex items-center space-x-2">
-    <RadioGroupItem value="comfortable" id="r2" />
-    <label htmlFor="r2">Comfortable</label>
-  </div>
-</RadioGroup>`,
+                    usage: usageFromDemo('foundation/form-controls/RadioGroupDemo.tsx', 'RadioGroupDemo'),
                 },
             ],
         },
@@ -204,33 +171,11 @@ export const formControlsCategory: CatalogCategory = {
             examples: [
                 {
                     render: <CheckboxDemo />,
-                    usage: `import { Checkbox } from '@dimensiondev/ui/Checkbox';
-
-<div className="flex items-center space-x-2">
-  <Checkbox id="terms" />
-  <label htmlFor="terms">Accept terms and conditions</label>
-</div>`,
+                    usage: usageFromDemo('foundation/form-controls/CheckboxDemo.tsx', 'CheckboxDemo'),
                 },
                 {
                     render: <CheckboxIndeterminateDemo />,
-                    usage: `import { Checkbox } from '@dimensiondev/ui/Checkbox';
-
-// A parent checkbox that mirrors its children: checked={true | false | 'indeterminate'}
-const checkedCount = Object.values(items).filter(Boolean).length;
-const parentChecked = checkedCount === 2 ? true : checkedCount === 0 ? false : 'indeterminate';
-
-<Checkbox
-  id="select-all"
-  checked={parentChecked}
-  onCheckedChange={(checked) => setItems({ email: checked === true, push: checked === true })}
-/>
-<label htmlFor="select-all">Select all</label>
-<Checkbox
-  id="notify-email"
-  checked={items.email}
-  onCheckedChange={(checked) => setItems((prev) => ({ ...prev, email: checked === true }))}
-/>
-<label htmlFor="notify-email">Email notifications</label>`,
+                    usage: usageFromDemo('foundation/form-controls/CheckboxDemo.tsx', 'CheckboxIndeterminateDemo'),
                 },
             ],
         },
@@ -254,28 +199,7 @@ const parentChecked = checkedCount === 2 ? true : checkedCount === 0 ? false : '
                             </Swatch>
                         </>
                     ),
-                    usage: `import { Field, FieldDescription, FieldError, FieldLabel, useField } from '@dimensiondev/ui/Field';
-import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
-
-// The control reads the ids from the surrounding Field.
-function UsernameInput({ hasError }: { hasError: boolean }) {
-  const { id, descriptionId, errorId, invalid } = useField();
-  return (
-    <Input
-      id={id}
-      aria-describedby={[descriptionId, hasError ? errorId : undefined].filter(Boolean).join(' ')}
-      aria-invalid={invalid || undefined}
-      className={inputFieldClassName}
-    />
-  );
-}
-
-<Field invalid={!!error}>
-  <FieldLabel>Username</FieldLabel>
-  <UsernameInput hasError={!!error} />
-  <FieldDescription>Shown on your profile.</FieldDescription>
-  <FieldError>{error}</FieldError>
-</Field>`,
+                    usage: usageFromDemo('foundation/form-controls/FieldDemo.tsx', 'FieldErrorDemo'),
                 },
                 {
                     render: (
@@ -288,30 +212,11 @@ function UsernameInput({ hasError }: { hasError: boolean }) {
                             </Swatch>
                         </>
                     ),
-                    usage: `import { Checkbox } from '@dimensiondev/ui/Checkbox';
-import { Field, FieldDescription, FieldError, FieldLabel, useField } from '@dimensiondev/ui/Field';
-import { SelectTrigger } from '@dimensiondev/ui/Select';
-
-// Radix controls take the same three attributes: id, aria-describedby, aria-invalid.
-function LanguageTrigger() {
-  const { id, descriptionId, errorId, invalid } = useField();
-  return (
-    <SelectTrigger
-      id={id}
-      aria-describedby={[descriptionId, errorId].join(' ')}
-      aria-invalid={invalid || undefined}
-    >
-      <SelectValue placeholder="Select a language" />
-    </SelectTrigger>
-  );
-}
-
-<Field invalid>
-  <FieldLabel>Language</FieldLabel>
-  <SelectRoot><LanguageTrigger /><SelectContent>{/* items */}</SelectContent></SelectRoot>
-  <FieldDescription>Used for the interface and notifications.</FieldDescription>
-  <FieldError>Choose a language to continue.</FieldError>
-</Field>`,
+                    usage: usageFromDemo(
+                        'foundation/form-controls/FieldDemo.tsx',
+                        'FieldSelectDemo',
+                        'FieldCheckboxDemo',
+                    ),
                 },
             ],
         },

@@ -10,6 +10,10 @@ export async function GET() {
     lines.push('');
     lines.push('> Live documentation for reusable UI components from @dimensiondev/ui');
     lines.push('');
+    lines.push(
+        'Every component link below is the page as Markdown (usage, anatomy, props, accessibility). Drop the `.md` suffix for the live page with its rendered examples.',
+    );
+    lines.push('');
 
     lines.push('## Foundation Components');
     lines.push('');
@@ -32,7 +36,7 @@ export async function GET() {
     });
 
     for (const entry of foundationComponents) {
-        const url = `https://staging.firefly.social/ui/${entry.category}/${entry.slug}`;
+        const url = `https://staging.firefly.social/ui/${entry.category}/${entry.slug}.md`;
         const importPath = `@dimensiondev/ui/${
             entry.slug
                 .split('-')
@@ -69,7 +73,7 @@ export async function GET() {
     });
 
     for (const entry of productComponents) {
-        const url = `https://staging.firefly.social/ui/${entry.category}/${entry.slug}`;
+        const url = `https://staging.firefly.social/ui/${entry.category}/${entry.slug}.md`;
         lines.push(`- [${entry.title}](${url}) — ${entry.description}`);
     }
 

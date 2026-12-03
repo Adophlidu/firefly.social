@@ -7,7 +7,7 @@ import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { ModalBody } from '@dimensiondev/ui/ModalBody';
 import { Menu, MenuItem } from '@headlessui/react';
 
-import type { CatalogCategory } from '#/catalog/types.js';
+import { type CatalogCategory, usageFromDemo } from '#/catalog/types.js';
 import { BottomSheetDemo } from '#/components/catalog/foundation/overlays/BottomSheetDemo.js';
 import { ComposeErrorHoverDemo } from '#/components/catalog/foundation/overlays/ComposeErrorHoverDemo.js';
 import { DropdownMenuDemo } from '#/components/catalog/foundation/overlays/DropdownMenuDemo.js';
@@ -49,23 +49,7 @@ export const overlaysCategory: CatalogCategory = {
             examples: [
                 {
                     render: <PopoverDemo />,
-                    usage: `import { ActionButton } from '@dimensiondev/ui/ActionButton';
-import { PopoverRoot, PopoverTrigger, PopoverContent } from '@dimensiondev/ui/Popover';
-
-<PopoverRoot open={open} onOpenChange={setOpen}>
-  <PopoverTrigger asChild>
-    {/* ClickableButton-based buttons need enableDefault, or Radix never sees the click */}
-    <ActionButton variant="secondary" className="inline-flex w-auto flex-none" enableDefault>
-      Open popover
-    </ActionButton>
-  </PopoverTrigger>
-  <PopoverContent className="w-80">
-    <div className="grid gap-4">
-      <h4 className="font-medium">Dimensions</h4>
-      <p className="text-sm text-second">Set the dimensions for the layer.</p>
-    </div>
-  </PopoverContent>
-</PopoverRoot>`,
+                    usage: usageFromDemo('foundation/overlays/PopoverDemo.tsx', 'PopoverDemo'),
                 },
             ],
         },
@@ -77,46 +61,7 @@ import { PopoverRoot, PopoverTrigger, PopoverContent } from '@dimensiondev/ui/Po
             examples: [
                 {
                     render: <DropdownMenuDemo />,
-                    usage: `import { ActionButton } from '@dimensiondev/ui/ActionButton';
-import {
-  DropdownMenuRoot,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuCheckboxItem,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubTrigger,
-  DropdownMenuSubContent,
-} from '@dimensiondev/ui/DropdownMenu';
-
-<DropdownMenuRoot>
-  <DropdownMenuTrigger asChild>
-    {/* ActionButton is display:flex w-full; inline-flex w-auto flex-none gives it intrinsic width */}
-    <ActionButton variant="secondary" className="inline-flex w-auto flex-none" enableDefault>
-      Open menu
-    </ActionButton>
-  </DropdownMenuTrigger>
-  <DropdownMenuContent className="w-56">
-    <DropdownMenuLabel>My Account</DropdownMenuLabel>
-    <DropdownMenuSeparator />
-    <DropdownMenuItem>
-      Profile
-      <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
-    </DropdownMenuItem>
-    <DropdownMenuCheckboxItem checked={checked} onCheckedChange={setChecked}>
-      Status Bar
-    </DropdownMenuCheckboxItem>
-    <DropdownMenuRadioGroup value={position} onValueChange={setPosition}>
-      <DropdownMenuRadioItem value="top">Top</DropdownMenuRadioItem>
-      <DropdownMenuRadioItem value="bottom">Bottom</DropdownMenuRadioItem>
-    </DropdownMenuRadioGroup>
-  </DropdownMenuContent>
-</DropdownMenuRoot>`,
+                    usage: usageFromDemo('foundation/overlays/DropdownMenuDemo.tsx', 'DropdownMenuDemo'),
                 },
             ],
         },

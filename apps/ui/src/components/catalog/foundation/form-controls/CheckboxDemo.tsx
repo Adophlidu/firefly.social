@@ -21,6 +21,7 @@ export const CheckboxIndeterminateDemo = memo(function CheckboxIndeterminateDemo
     const [items, setItems] = useState({ email: true, push: false });
     const values = Object.values(items);
     const checkedCount = values.filter(Boolean).length;
+    // A parent checkbox that mirrors its children: checked={true | false | 'indeterminate'}
     const parentChecked = checkedCount === values.length ? true : checkedCount === 0 ? false : 'indeterminate';
 
     return (

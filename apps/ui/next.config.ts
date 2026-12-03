@@ -65,6 +65,15 @@ const config: NextConfig = {
             },
         },
     },
+    // `/<category>/<component>.md` serves the page as Markdown. beforeFiles, because the
+    // `[category]/[component]` page would otherwise match `<component>.md` first.
+    async rewrites() {
+        return {
+            beforeFiles: [{ source: '/:category/:component.md', destination: '/md/:category/:component' }],
+            afterFiles: [],
+            fallback: [],
+        };
+    },
     // article-excerpt-preview moved out of the `markdown` category into its own
     // `article` category. basePath (/ui) is prepended automatically.
     async redirects() {
