@@ -1,5 +1,4 @@
 import { AttachmentType, PostType, Source } from '@dimensiondev/enums';
-import { envs } from '@dimensiondev/envs/web';
 import { compact, last } from 'lodash-es';
 
 import { TRUMP_TWITTER_PROFILE } from '#/constants/mentions.js';
@@ -8,15 +7,13 @@ import { getEmbedUrls } from '#/helpers/getEmbedUrls.js';
 import type { TruthSocialPost } from '#/providers/types/Firefly.js';
 import { type Attachment, type Post, type Profile, ProfileStatus } from '#/providers/types/SocialMedia.js';
 
-function formatAuthor(account: TruthSocialPost['account']): Profile {
-    const pfp =
-        account.avatar && account.avatar === envs.external.NEXT_PUBLIC_TRUTH_SOCIAL_AVATAR_ORIGINAL
-            ? envs.external.NEXT_PUBLIC_TRUTH_SOCIAL_AVATAR_PROXY || account.avatar
-            : account.avatar;
+// The avatar ships with the app instead of loading from Truth Social's asset host.
+const TRUMP_AVATAR = '/image/trump-truth-social-avatar.jpg';
 
+function formatAuthor(account: TruthSocialPost['account']): Profile {
     return {
         source: Source.Twitter,
-        pfp,
+        pfp: TRUMP_AVATAR,
         handle: TRUMP_TWITTER_PROFILE.handle,
         displayName: account.display_name,
         profileId: TRUMP_TWITTER_PROFILE.platform_id,

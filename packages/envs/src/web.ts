@@ -66,10 +66,6 @@ const ExternalEnvSchema = z.object({
     // urls
     NEXT_PUBLIC_SITE_URL: z.string().default('https://firefly.social'),
 
-    /** truth social trump proxy avatar url */
-    NEXT_PUBLIC_TRUTH_SOCIAL_AVATAR_PROXY: z.string().optional(),
-    NEXT_PUBLIC_TRUTH_SOCIAL_AVATAR_ORIGINAL: z.string().optional(),
-
     // features
     /** Master switch for the first-session activation guide (right-rail card, signup seeding and events). */
     NEXT_PUBLIC_ACTIVATION_GUIDE: z.nativeEnum(STATUS).default(STATUS.Disabled),
@@ -163,8 +159,6 @@ export const envs = {
 
         // urls
         NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
-        NEXT_PUBLIC_TRUTH_SOCIAL_AVATAR_PROXY: process.env.NEXT_PUBLIC_TRUTH_SOCIAL_AVATAR_PROXY,
-        NEXT_PUBLIC_TRUTH_SOCIAL_AVATAR_ORIGINAL: process.env.NEXT_PUBLIC_TRUTH_SOCIAL_AVATAR_ORIGINAL,
 
         // features
         NEXT_PUBLIC_ACTIVATION_GUIDE: process.env.NEXT_PUBLIC_ACTIVATION_GUIDE,
