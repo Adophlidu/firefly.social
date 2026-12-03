@@ -44,8 +44,8 @@ export const TABS_RULES: readonly GuidelineRule[] = [
             <>
                 Peer filters such as a time range use <code>Tabs variant=&quot;solid&quot;</code>; a short bordered pill
                 switcher uses <code>variant=&quot;subtle&quot;</code>; a filled pill switcher (solid selected pill, no
-                track) uses <code>variant=&quot;filled&quot;</code> — Profile assets and the token category strip. Do
-                not build another tab strip.
+                track) uses <code>variant=&quot;filled&quot;</code> — Profile assets, the token category strip, and
+                prediction event info tabs. Do not build another tab strip.
             </>
         ),
     },
@@ -54,8 +54,8 @@ export const TABS_RULES: readonly GuidelineRule[] = [
         detail: (
             <>
                 <code>variant=&quot;filled&quot;</code> is for short category strips where the active item is a solid
-                pill and inactive items stay quiet. Prefer it over hand-rolled rounded pills or overrides on{' '}
-                <code>UnderlineTabs</code>.
+                pill and inactive items stay quiet — Profile assets, token categories, and prediction event info tabs.
+                Prefer it over hand-rolled rounded pills or overrides on <code>UnderlineTabs</code>.
             </>
         ),
     },
@@ -102,7 +102,7 @@ export function TabsGuidelines() {
                 </Specimen>
                 <Specimen
                     verdict="do"
-                    caption='Tabs variant="filled": solid selected pill, no track (Profile assets, token categories).'
+                    caption='Tabs variant="filled": solid selected pill, no track (Profile assets, token categories, prediction event info).'
                 >
                     <SegmentedSpecimen variant="filled" />
                 </Specimen>
