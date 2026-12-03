@@ -262,6 +262,7 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
                                         className="size-4 rounded-full"
                                         width={16}
                                         height={16}
+                                        fallback="square"
                                     />
                                 ) : null}
                             </div>

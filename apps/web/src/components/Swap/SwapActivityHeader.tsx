@@ -98,6 +98,7 @@ function SwapPlatformTag({ activity }: { activity: SwapSentenceActivity }) {
                     className="size-4 rounded-full"
                     width={16}
                     height={16}
+                    fallback="square"
                 />
             ) : null}
             {platformName}
