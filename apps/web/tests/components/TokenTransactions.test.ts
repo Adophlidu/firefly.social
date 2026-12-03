@@ -11,7 +11,7 @@
 
 import { cleanup, render } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { createTestIdComponent } from '@tests/fixtures/components.js';
 import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
@@ -99,6 +99,15 @@ function renderTransactions(props: { trader?: string; traderName?: string; chain
         }),
     );
 }
+
+beforeEach(() => {
+    // The sub-filter Tabs use ResizeObserver; jsdom does not provide it.
+    globalThis.ResizeObserver = class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+    } as unknown as typeof ResizeObserver;
+});
 
 afterEach(() => {
     cleanup();

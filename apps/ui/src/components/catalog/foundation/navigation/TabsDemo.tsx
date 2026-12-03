@@ -3,13 +3,19 @@
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { memo, useState } from 'react';
 
-const ITEMS = [
+interface DemoTabItem {
+    value: string;
+    label: string;
+    suffix?: string;
+}
+
+const ITEMS: DemoTabItem[] = [
     { value: 'posts', label: 'Posts' },
     { value: 'replies', label: 'Replies' },
     { value: 'media', label: 'Media' },
 ];
 
-const FILLED_WITH_SUFFIX = [
+const FILLED_WITH_SUFFIX: DemoTabItem[] = [
     { value: 'top-10', label: 'Top 10', suffix: '61.57%' },
     { value: 'top-11-30', label: 'Top 11-30', suffix: '23.37%' },
     { value: 'top-31-50', label: 'Top 31-50', suffix: '8.12%' },
@@ -29,7 +35,7 @@ export const TabsDemo = memo(function TabsDemo({
             {items.map((item) => (
                 <Tab key={item.value} value={item.value}>
                     {item.label}
-                    {'suffix' in item && item.suffix ? <span className="opacity-70">{item.suffix}</span> : null}
+                    {item.suffix ? <span className="opacity-70">{item.suffix}</span> : null}
                 </Tab>
             ))}
         </Tabs>
