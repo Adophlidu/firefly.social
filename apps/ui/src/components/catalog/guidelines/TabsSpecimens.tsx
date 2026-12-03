@@ -25,10 +25,30 @@ export const UnderlineSpecimen = memo(function UnderlineSpecimen({ branded }: { 
 
 export const SegmentedSpecimen = memo(function SegmentedSpecimen({
     variant,
+    withSuffix = false,
 }: {
     variant: 'solid' | 'subtle' | 'filled';
+    withSuffix?: boolean;
 }) {
-    const [value, setValue] = useState('day');
+    const [value, setValue] = useState(withSuffix ? 'top-10' : 'day');
+    if (withSuffix) {
+        return (
+            <Tabs value={value} onChange={setValue} variant={variant}>
+                <Tab value="top-10">
+                    Top 10
+                    <span className="opacity-70">61.57%</span>
+                </Tab>
+                <Tab value="top-11-30">
+                    Top 11-30
+                    <span className="opacity-70">23.37%</span>
+                </Tab>
+                <Tab value="top-31-50">
+                    Top 31-50
+                    <span className="opacity-70">8.12%</span>
+                </Tab>
+            </Tabs>
+        );
+    }
     return (
         <Tabs value={value} onChange={setValue} variant={variant}>
             <Tab value="day">Day</Tab>

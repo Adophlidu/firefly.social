@@ -44,8 +44,9 @@ export const TABS_RULES: readonly GuidelineRule[] = [
             <>
                 Peer filters such as a time range use <code>Tabs variant=&quot;solid&quot;</code>; a short bordered pill
                 switcher uses <code>variant=&quot;subtle&quot;</code>; a filled pill switcher (solid selected pill, no
-                track) uses <code>variant=&quot;filled&quot;</code> — Profile assets, the token category strip, and
-                prediction event info tabs. Do not build another tab strip.
+                track) uses <code>variant=&quot;filled&quot;</code> — Profile assets; token category tabs plus the token
+                sub-filters (Holders / Transactions / Feeds); and the prediction/sport event info tabs (
+                <code>PredictionBaseInfoTabs</code>). Do not build another tab strip.
             </>
         ),
     },
@@ -54,8 +55,10 @@ export const TABS_RULES: readonly GuidelineRule[] = [
         detail: (
             <>
                 <code>variant=&quot;filled&quot;</code> is for short category strips where the active item is a solid
-                pill and inactive items stay quiet — Profile assets, token categories, and prediction event info tabs.
-                Prefer it over hand-rolled rounded pills or overrides on <code>UnderlineTabs</code>.
+                pill and inactive items stay quiet — Profile assets; token category tabs plus the token sub-filters
+                (Holders / Transactions / Feeds); and the prediction/sport event info tabs (
+                <code>PredictionBaseInfoTabs</code>). Prefer it over hand-rolled rounded pills or overrides on{' '}
+                <code>UnderlineTabs</code>.
             </>
         ),
     },
@@ -102,9 +105,9 @@ export function TabsGuidelines() {
                 </Specimen>
                 <Specimen
                     verdict="do"
-                    caption='Tabs variant="filled": solid selected pill, no track (Profile assets, token categories, token Feeds / Holders / Transactions, prediction event info).'
+                    caption='Tabs variant="filled": solid selected pill, no track (Profile assets; token categories + Holders / Transactions / Feeds; PredictionBaseInfoTabs). Internal gap-1.5 spaces icon/suffix children.'
                 >
-                    <SegmentedSpecimen variant="filled" />
+                    <SegmentedSpecimen variant="filled" withSuffix />
                 </Specimen>
             </Section>
             <Section title="What is not a tab strip" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">

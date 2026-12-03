@@ -183,7 +183,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
                     aria-label={t`Scroll tabs left`}
                     onClick={() => onScrollTo('left')}
                 >
-                    <span className="to-primaryBottom absolute left-0 top-0 h-full w-14 bg-gradient-to-l from-transparent to-55%" />
+                    <span className="to-primaryBottom absolute top-0 left-0 h-full w-14 bg-gradient-to-l from-transparent to-55%" />
                     <span className="shadow-action border-line bg-primaryBottom relative flex size-5 shrink-0 items-center justify-center rounded-full border">
                         <ChevronLeftIcon className="relative h-2 w-auto shrink-0" />
                     </span>
@@ -197,7 +197,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
                     aria-label={t`Scroll tabs right`}
                     onClick={() => onScrollTo('right')}
                 >
-                    <span className="to-primaryBottom absolute right-0 top-0 h-full w-14 bg-gradient-to-r from-transparent to-55%" />
+                    <span className="to-primaryBottom absolute top-0 right-0 h-full w-14 bg-gradient-to-r from-transparent to-55%" />
                     <span className="shadow-action border-line bg-primaryBottom relative flex size-5 shrink-0 items-center justify-center rounded-full border">
                         <ChevronRightIcon className="relative h-2 w-auto shrink-0" />
                     </span>
@@ -263,7 +263,7 @@ export function Tab<E extends ElementType = 'a'>({
                 currentTab === value ? 'border-secondaryLine bg-bg' : 'text-third border-transparent',
             ),
             filled: cn(
-                'flex h-9 items-center rounded-full px-3 transition-colors',
+                'inline-flex h-9 items-center gap-1.5 rounded-full px-3 transition-colors',
                 currentTab === value
                     ? 'bg-main text-primaryBottom font-semibold'
                     : 'text-main/75 hover:bg-lightBg font-medium',

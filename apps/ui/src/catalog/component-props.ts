@@ -357,7 +357,7 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
             type: '"solid" | "subtle" | "filled"',
             default: '"solid"',
             description:
-                'solid: segmented control with a track; subtle: bordered pills; filled: solid selected pill with no track',
+                'solid: segmented control with a track; subtle: bordered pills; filled: solid selected pill with no track (h-9 px-3 text-sm, inline-flex gap-1.5 for icon/suffix children)',
         },
         {
             name: 'Tab.value',
