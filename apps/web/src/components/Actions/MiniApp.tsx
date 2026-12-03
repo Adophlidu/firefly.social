@@ -67,12 +67,7 @@ const MiniAppLaunchButton = memo(function MiniAppLaunchButton({
     const app = useMemo(() => getMiniAppInfo(entry), [entry]);
 
     return (
-        <Tooltip
-            placement="top"
-            disabled={disabled}
-            content={<MiniAppPreview app={app} />}
-            {...HOVER_CARD_TOOLTIP}
-        >
+        <Tooltip placement="top" disabled={disabled} content={<MiniAppPreview app={app} />} {...HOVER_CARD_TOOLTIP}>
             <motion.button
                 type="button"
                 whileTap={{ scale: 0.9 }}
