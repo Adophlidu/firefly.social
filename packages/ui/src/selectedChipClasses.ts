@@ -1,9 +1,8 @@
 /**
  * WCAG-compliant selected chip classes with sufficient contrast in both light and dark modes.
- * Includes a ring in dark mode for non-color visual differentiation (WCAG 1.4.11).
+ * Dark mode matches Tabs variant="solid" selected style (bg-main / text-primaryBottom).
  */
-export const SELECTED_CHIP_CLASSES =
-    'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main dark:ring-1 dark:ring-inset dark:ring-main';
+export const SELECTED_CHIP_CLASSES = 'bg-highlightSelected text-white dark:bg-main dark:text-primaryBottom';
 
 /**
  * WCAG-compliant highlight solid classes without the ring, for badges and buttons
