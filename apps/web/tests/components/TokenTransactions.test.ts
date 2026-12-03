@@ -80,7 +80,10 @@ vi.mock('#/helpers/swapActivityToTradeRecord.js', () => ({
 }));
 
 vi.mock('@lingui/core/macro', () => ({ t: (strings: TemplateStringsArray) => strings[0] }));
-vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
+vi.mock('@lingui/react/macro', () => ({
+    ...createLinguiMacroMock(),
+    useLingui: () => ({ t: (strings: TemplateStringsArray, ...values: unknown[]) => String.raw(strings, ...values) }),
+}));
 
 function setSearchParam(tx: string | null) {
     searchParamsMock.mockReturnValue(new URLSearchParams(tx ? `tx=${tx}` : ''));
