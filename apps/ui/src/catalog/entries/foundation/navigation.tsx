@@ -13,7 +13,6 @@ import { MentionLinkDemo } from '#/components/catalog/foundation/navigation/Ment
 import { MobileTabBarDemo } from '#/components/catalog/foundation/navigation/MobileTabBarDemo.js';
 import { PureLinkDemo } from '#/components/catalog/foundation/navigation/PureLinkDemo.js';
 import { SidebarMenuDemo } from '#/components/catalog/foundation/navigation/SidebarMenuDemo.js';
-import { SourceNavDemo } from '#/components/catalog/foundation/navigation/SourceNavDemo.js';
 import { TabBarDemo } from '#/components/catalog/foundation/navigation/TabBarDemo.js';
 import { TabsDemo } from '#/components/catalog/foundation/navigation/TabsDemo.js';
 import { UnderlineTabsDemo } from '#/components/catalog/foundation/navigation/UnderlineTabsDemo.js';
@@ -339,27 +338,6 @@ import { Link } from '#/components/Link.js';
 import { Link } from '#/components/Link.js';
 
 <PureLink url="https://firefly.social" title="Firefly" description="..." LinkComponent={Link} />`,
-                },
-            ],
-        },
-        {
-            slug: 'source-nav',
-            title: 'Source Nav',
-            description:
-                'Live @dimensiondev/ui/SourceNav — a generic pill-style source switcher (e.g. platform tabs in search results). Same LinkComponent-injection decoupling. Click a pill to switch.',
-            examples: [
-                {
-                    render: <SourceNavDemo />,
-                    usage: `import { SourceNav } from '@dimensiondev/ui/SourceNav';
-import { Link } from '#/components/Link.js';
-
-<SourceNav
-  source={source}
-  sources={sources}
-  urlResolver={(s) => resolveUrl(s)}
-  nameResolver={(s) => s.label}
-  LinkComponent={Link}
-/>`,
                 },
             ],
         },

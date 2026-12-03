@@ -9,7 +9,6 @@ import { type CatalogCategory, usageFromDemo } from '#/catalog/types.js';
 import { CheckboxDemo, CheckboxIndeterminateDemo } from '#/components/catalog/foundation/form-controls/CheckboxDemo.js';
 import { DatePickerDemo } from '#/components/catalog/foundation/form-controls/DatePickerDemo.js';
 import { EmojiPickerDemo } from '#/components/catalog/foundation/form-controls/EmojiPickerDemo.js';
-import { ErrorMessageDemo } from '#/components/catalog/foundation/form-controls/ErrorMessageDemo.js';
 import {
     FieldCheckboxDemo,
     FieldDefaultDemo,
@@ -350,24 +349,6 @@ const methods = useForm({ mode: 'onChange', defaultValues: { bio: '' } });
 import { inputFieldClassName } from '@dimensiondev/ui/Input';
 
 <FormErrorText>User Name is not available</FormErrorText>`,
-                },
-            ],
-        },
-        {
-            slug: 'form-error-message',
-            title: 'Form Error Message',
-            description:
-                "Live @dimensiondev/ui/ErrorMessage — reads a react-hook-form field's error via useFormState (matched by `name` against a `ValidationErrorCode`, split on ':' for the min/max-size codes' numeric suffix) and renders the localized message through FormErrorText.",
-            examples: [
-                {
-                    render: <ErrorMessageDemo />,
-                    usage: `import { ErrorMessage, ValidationErrorCode } from '@dimensiondev/ui/ErrorMessage';
-
-useEffect(() => {
-  setError('handle', { message: ValidationErrorCode.HANDLE_NOT_AVAILABLE_ERROR });
-}, [setError]);
-
-<ErrorMessage name="handle" control={control} />`,
                 },
             ],
         },
