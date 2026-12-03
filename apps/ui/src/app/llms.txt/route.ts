@@ -1,5 +1,5 @@
-import { FLAT_CATALOG } from '#/catalog/registry.js';
 import { DESIGN_NAV } from '#/catalog/design-nav.js';
+import { FLAT_CATALOG } from '#/catalog/registry.js';
 
 export const dynamic = 'force-static';
 
