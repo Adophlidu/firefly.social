@@ -1,8 +1,7 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
-import { cn } from '@dimensiondev/utils/cn';
+import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { Trans } from '@lingui/react/macro';
 import { memo, useContext } from 'react';
 
@@ -73,28 +72,21 @@ export const PredictionBaseInfoTabs = memo<PredictionBaseInfoTabsProps>(function
         if (!showTakes && item.value === BetsEventInfoTab.Takes) return false;
         return true;
     });
+    const isStickyOffset = IS_APPLE && IS_SAFARI;
+    const showTakesFilter = showTakes && tab === BetsEventInfoTab.Takes;
 
     return (
-        <div
-            className={cn(
-                'sticky z-30 mt-4 flex w-full items-center justify-between gap-2 border-b border-line bg-primaryBottom px-3 py-2',
-                IS_APPLE && IS_SAFARI
-                    ? 'top-[calc(var(--mobile-header-offset,54px)-1px)]'
-                    : 'top-[var(--mobile-header-offset,54px)]',
-            )}
+        <UnderlineTabs
+            size="md"
+            isStickyOffset={isStickyOffset}
+            className="mt-4"
+            trailing={showTakesFilter ? <TakesFilterButton surface="prediction" /> : null}
         >
-            <Tabs value={tab} onChange={handleTabChange} variant="filled">
-                {filteredTabs.map((item) => (
-                    <Tab key={item.value} value={item.value}>
-                        {item.label}
-                    </Tab>
-                ))}
-            </Tabs>
-            {showTakes && tab === BetsEventInfoTab.Takes ? (
-                <div className="flex shrink-0 items-center">
-                    <TakesFilterButton surface="prediction" />
-                </div>
-            ) : null}
-        </div>
+            {filteredTabs.map((item) => (
+                <UnderlineTab key={item.value} active={tab === item.value} onClick={() => handleTabChange(item.value)}>
+                    {item.label}
+                </UnderlineTab>
+            ))}
+        </UnderlineTabs>
     );
 });

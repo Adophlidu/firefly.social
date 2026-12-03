@@ -172,7 +172,7 @@ const [value, setValue] = useState('posts');
                 {
                     label: 'Filled',
                     description:
-                        'Filled pill switcher: the selected pill is solid (bg-main), with no track. Internal gap-1.5 spaces avatar/icon and suffix children. Used on Profile assets; the token sub-filters (Holders / Transactions / Feeds); and the prediction/sport event info tabs (PredictionBaseInfoTabs).',
+                        'Filled pill switcher: the selected pill is solid (bg-main), with no track. Internal gap-1.5 spaces avatar/icon and suffix children. Used on Profile assets and the token sub-filters (Holders / Transactions / Feeds).',
                     render: <TabsDemo variant="filled" withSuffix />,
                     usage: `<Tabs value={value} onChange={setValue} variant="filled">
   <Tab value="top-10">
