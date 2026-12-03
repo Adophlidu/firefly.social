@@ -10,7 +10,7 @@ export const PopoverDemo = memo(function PopoverDemo() {
     return (
         <PopoverRoot open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
-                <ActionButton variant="secondary" size="md" className="w-auto">
+                <ActionButton variant="secondary" size="md" className="w-auto" enableDefault>
                     Open popover
                 </ActionButton>
             </PopoverTrigger>

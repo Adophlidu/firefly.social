@@ -5,6 +5,12 @@ import * as PopoverPrimitive from '@radix-ui/react-popover';
 import { type ComponentPropsWithoutRef, type ElementRef, forwardRef, memo } from 'react';
 
 export const PopoverRoot = PopoverPrimitive.Root;
+/**
+ * Radix ignores clicks whose default was prevented. ClickableButton-based
+ * buttons (ActionButton, IconButton, ...) call preventDefault() unless
+ * `enableDefault` is set, so pass `enableDefault` when using one as
+ * `<PopoverTrigger asChild>`.
+ */
 export const PopoverTrigger = PopoverPrimitive.Trigger;
 export const PopoverAnchor = PopoverPrimitive.Anchor;
 
