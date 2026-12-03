@@ -17,7 +17,7 @@ export const Checkbox = memo(
                 ref={ref}
                 {...rest}
                 className={cn(
-                    'border-line ring-highlight group peer size-4 shrink-0 rounded border',
+                    'border-fieldBorder ring-highlight group peer size-4 shrink-0 rounded border',
                     'focus-visible:outline-none focus-visible:ring-2',
                     'disabled:cursor-not-allowed disabled:opacity-50',
                     'data-[state=checked]:border-highlight data-[state=checked]:bg-highlight data-[state=checked]:text-white',

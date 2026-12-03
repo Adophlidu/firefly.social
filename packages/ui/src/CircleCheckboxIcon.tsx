@@ -28,7 +28,7 @@ export function CircleCheckboxIcon({ size = 20, checked, className, ...props }: 
                 height: size,
             }}
         >
-            <CircleIcon className="text-secondaryLine" width={size} height={size} {...props} />
+            <CircleIcon className="text-fieldBorder" width={size} height={size} {...props} />
         </div>
     );
 }
