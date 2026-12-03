@@ -71,22 +71,22 @@ export const COMPONENT_GUIDELINES: Record<string, { slug: string; title: string;
     'underline-tabs': {
         slug: 'tabs',
         title: 'Tabs',
-        href: '/navigation/underline-tabs#guidelines',
+        href: '/navigation/tabs#guidelines',
     },
     tabs: {
         slug: 'tabs',
         title: 'Tabs',
-        href: '/navigation/underline-tabs#guidelines',
+        href: '/navigation/tabs#guidelines',
     },
     'tab-bar': {
         slug: 'tabs',
         title: 'Tabs',
-        href: '/navigation/underline-tabs#guidelines',
+        href: '/navigation/tabs#guidelines',
     },
     'filter-chips': {
         slug: 'tabs',
         title: 'Tabs',
-        href: '/navigation/underline-tabs#guidelines',
+        href: '/navigation/tabs#guidelines',
     },
     'color-initial': {
         slug: 'badge',

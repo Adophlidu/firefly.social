@@ -38,7 +38,7 @@ export const FilterChips = memo(function FilterChips({
     );
 });
 
-export type FilterChipSize = 'md' | 'sm' | 'source' | 'category' | 'token' | 'bracket';
+export type FilterChipSize = 'md' | 'sm' | 'source' | 'category' | 'bracket';
 export type FilterChipShape = 'default' | 'pill';
 
 export type FilterChipProps<E extends ElementType = 'button'> = {
@@ -48,8 +48,8 @@ export type FilterChipProps<E extends ElementType = 'button'> = {
     /**
      * Size variants match pre-#12653 call-site classes (colours live on selected/unselected):
      * `md` h-8 px-3 text-base; `sm` h-6 px-1.5 text-xs leading-6;
-     * `source` h-8 px-3 text-xs (HomeTab/SourceNav; selected adds font-bold); `category` h-[30px] px-1.5 text-xs;
-     * `token` h-6 rounded-lg px-1.5 text-sm font-medium leading-6;
+     * `source` h-8 px-3 text-xs (HomeTab/SourceNav/SearchTokenResults; selected adds font-bold);
+     * `category` h-[30px] px-1.5 text-xs;
      * `bracket` rounded-lg px-3 py-1.5 text-sm font-bold (32px). Ignored when `shape="pill"`.
      */
     size?: FilterChipSize;
@@ -71,8 +71,6 @@ const SIZE: Record<FilterChipSize, string> = {
     sm: 'h-6 rounded-md px-1.5 text-xs leading-6',
     source: 'h-8 rounded-md px-3 text-xs',
     category: 'h-[30px] rounded-md px-1.5 text-xs',
-    // SearchTokenResults: rounded-lg (pre-#12653), not rounded-md.
-    token: 'h-6 rounded-lg px-1.5 text-sm font-medium leading-6',
     // PredictionBracketRoundTabs: rounded-lg px-3 py-1.5 text-sm font-bold (pre-#12653).
     bracket: 'rounded-lg px-3 py-1.5 text-sm font-bold',
 };

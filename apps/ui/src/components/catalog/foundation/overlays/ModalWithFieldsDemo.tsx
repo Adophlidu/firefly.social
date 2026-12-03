@@ -38,7 +38,7 @@ export const ModalWithFieldsDemo = memo(function ModalWithFieldsDemo() {
                         <span className="text-sm font-bold">Bio</span>
                         <FormTextarea name="bio" placeholder="Bio" rows={3} />
                     </label>
-                    <div className="flex h-12 items-center gap-x-2 rounded-2xl border border-transparent bg-bg px-4 focus-within:outline-1 focus-within:ring-2 focus-within:ring-highlight">
+                    <div className="flex h-12 items-center gap-x-2 rounded-2xl border border-transparent bg-bg px-4 focus-within:ring-2 focus-within:ring-highlight">
                         <Input
                             placeholder="0.00"
                             inputMode="decimal"

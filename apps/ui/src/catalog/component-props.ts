@@ -65,10 +65,10 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
         },
         {
             name: 'size',
-            type: '"md" | "sm" | "source" | "category" | "token" | "bracket"',
+            type: '"md" | "sm" | "source" | "category" | "bracket"',
             default: '"md"',
             description:
-                'md (h-8 px-3 text-base); sm (h-6 px-1.5 text-xs leading-6); source (h-8 px-3 text-xs HomeTab/SourceNav/TokenSwitcher/CommunityTypeTab; selected adds font-bold); category (h-[30px] px-1.5 text-xs); token (h-6 rounded-lg px-1.5 text-sm font-medium leading-6); bracket (rounded-lg px-3 py-1.5 text-sm font-bold)',
+                'md (h-8 px-3 text-base); sm (h-6 px-1.5 text-xs leading-6); source (h-8 px-3 text-xs HomeTab/SourceNav/TokenSwitcher/CommunityTypeTab/SearchTokenResults; selected adds font-bold); category (h-[30px] px-1.5 text-xs); bracket (rounded-lg px-3 py-1.5 text-sm font-bold)',
         },
         {
             name: 'shape',

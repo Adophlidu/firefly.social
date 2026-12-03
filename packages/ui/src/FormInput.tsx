@@ -18,7 +18,7 @@ export function formInputClassName({
     className?: string;
 } = {}) {
     return cn(
-        'bg-bg text-main placeholder:text-secondary leading-12 focus-visible:ring-highlight h-12 w-full rounded-2xl border border-transparent px-4 text-base !outline-offset-0 ring-0 duration-100 focus:bg-transparent focus:outline-1 focus-visible:ring-2',
+        'bg-bg text-main placeholder:text-secondary leading-12 focus-visible:ring-highlight h-12 w-full rounded-2xl border border-transparent px-4 text-base outline-none ring-0 duration-100 focus:bg-transparent focus-visible:ring-2',
         error ? 'border-danger focus:shadow-inputDanger focus:ring-fail/50' : 'focus:ring-highlight/50',
         className,
     );

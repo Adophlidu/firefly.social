@@ -79,8 +79,7 @@ export function EditCrossAtModal({ ref }: Props) {
                             <SocialSourceIcon square source={source} size={18} className="size-[18px]" />
                             <div
                                 className={formInputClassName({
-                                    className:
-                                        'flex items-center focus-within:outline-1 focus-within:ring-2 focus-within:ring-highlight',
+                                    className: 'flex items-center focus-within:ring-2 focus-within:ring-highlight',
                                 })}
                             >
                                 <span className="text-base text-main">@</span>

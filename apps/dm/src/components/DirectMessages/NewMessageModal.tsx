@@ -200,7 +200,7 @@ export const NewMessageModal = memo(function NewMessageModal({
                 <label
                     className={formInputClassName({
                         className:
-                            'flex items-center gap-2 text-second focus-within:outline-1 focus-within:ring-2 focus-within:ring-highlight',
+                            'flex items-center gap-2 text-second focus-within:ring-2 focus-within:ring-highlight',
                     })}
                 >
                     <SearchIcon width={16} height={16} className="shrink-0" />

@@ -118,15 +118,15 @@ export function TabsGuidelines() {
                 </Specimen>
                 <Specimen
                     verdict="do"
-                    caption='FilterChip size="source": HomeTab, SourceNav, TokenSwitcher, CommunityTypeTab (HomeTab adds touchTarget).'
+                    caption='FilterChip size="source": HomeTab, SourceNav, TokenSwitcher, CommunityTypeTab, SearchTokenResults (HomeTab adds touchTarget).'
                 >
                     <FilterChipSpecimen size="source" />
                 </Specimen>
                 <Specimen verdict="do" caption='FilterChip size="category": PredictionSourceNav.'>
                     <FilterChipSpecimen size="category" />
                 </Specimen>
-                <Specimen verdict="do" caption='FilterChip size="token": SearchTokenResults.'>
-                    <FilterChipSpecimen size="token" />
+                <Specimen verdict="do" caption='FilterChip size="bracket": PredictionBracketRoundTabs.'>
+                    <FilterChipSpecimen size="bracket" />
                 </Specimen>
                 <Specimen verdict="do" caption='FilterChip shape="pill": 28px fully-rounded chip.'>
                     <FilterChipSpecimen shape="pill" />

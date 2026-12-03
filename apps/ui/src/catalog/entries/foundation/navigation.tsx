@@ -79,7 +79,7 @@ const comeback = useComeBack();
             slug: 'filter-chips',
             title: 'Filter Chips',
             description:
-                'Live @dimensiondev/ui/FilterChips + FilterChip — toggle chips that narrow a list (search prediction status, bracket rounds). Selected: bg-highlight text-white; unselected: bg-thirdMain text-second. Not a tab strip: use aria-pressed (or aria-current on a link). Rules: /ui/navigation/underline-tabs#guidelines.',
+                'Live @dimensiondev/ui/FilterChips + FilterChip — toggle chips that narrow a list (search prediction status, bracket rounds). Selected: bg-highlight text-white; unselected: bg-thirdMain text-second. Not a tab strip: use aria-pressed (or aria-current on a link). Rules: /ui/navigation/tabs#guidelines.',
             examples: [
                 {
                     label: 'Default (md)',
@@ -105,7 +105,7 @@ const comeback = useComeBack();
                 {
                     label: 'size="source"',
                     description:
-                        'h-8 px-3 text-xs — HomeTab, SourceNav, TokenSwitcher, CommunityTypeTab. HomeTab also passes touchTarget.',
+                        'h-8 px-3 text-xs — HomeTab, SourceNav, TokenSwitcher, CommunityTypeTab, SearchTokenResults. HomeTab also passes touchTarget.',
                     render: <FilterChipsDemo size="source" />,
                     usage: `<FilterChip size="source" selected={selected} onClick={onSelect}>
   Farcaster
@@ -116,12 +116,6 @@ const comeback = useComeBack();
                     description: 'h-[30px] px-1.5 text-xs — PredictionSourceNav categories.',
                     render: <FilterChipsDemo size="category" />,
                     usage: `<FilterChip size="category" selected={selected} onClick={onSelect}>Trending</FilterChip>`,
-                },
-                {
-                    label: 'size="token"',
-                    description: 'h-6 rounded-lg px-1.5 text-sm font-medium — SearchTokenResults.',
-                    render: <FilterChipsDemo size="token" />,
-                    usage: `<FilterChip size="token" selected={selected} onClick={onSelect}>Coins</FilterChip>`,
                 },
                 {
                     label: 'size="bracket"',
@@ -164,11 +158,7 @@ const comeback = useComeBack();
                                 <FilterChip component={Link} href="/navigation/filter-chips" selected>
                                     Active
                                 </FilterChip>
-                                <FilterChip
-                                    component={Link}
-                                    href="/navigation/underline-tabs#guidelines"
-                                    selected={false}
-                                >
+                                <FilterChip component={Link} href="/navigation/tabs#guidelines" selected={false}>
                                     Guidelines
                                 </FilterChip>
                             </FilterChips>
