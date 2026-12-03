@@ -40,6 +40,7 @@ vi.mock('#/components/Actions/Comment.js', () => ({
         <button data-options={JSON.stringify(commentComposeOptions ?? null)}>comment</button>
     ),
 }));
+vi.mock('#/components/Compose/InlineCompose.js', () => ({ InlineCompose: () => <i>inline-compose</i> }));
 vi.mock('#/components/Actions/Mirror.js', () => ({ Mirror: () => <button>mirror</button> }));
 vi.mock('#/components/Actions/Collect.js', () => ({ Collect: () => <button>collect</button> }));
 vi.mock('#/components/Actions/Like.js', () => ({ Like: () => <button>like</button> }));

@@ -284,7 +284,14 @@ function InlineComposeUI({
                 <div className="contents" inert ref={mountFrozen} />
             ) : (
                 <div className="flex gap-3">
-                    <InlineComposeAvatar fireflyLens={openProps.useFireflyLensAccount} />
+                    <InlineComposeAvatar
+                        fireflyLens={openProps.useFireflyLensAccount}
+                        source={
+                            openProps.type === 'reply' && typeof openProps.source === 'string'
+                                ? openProps.source
+                                : undefined
+                        }
+                    />
                     <span className="min-w-0 flex-1 truncate py-2 text-[16px] leading-6 text-secondary">
                         {placeholder}
                     </span>

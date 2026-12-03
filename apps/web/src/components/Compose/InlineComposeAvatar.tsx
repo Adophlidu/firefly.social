@@ -1,6 +1,6 @@
 'use client';
 
-import { Source } from '@dimensiondev/enums';
+import { type SocialSource, Source } from '@dimensiondev/enums';
 import { memo } from 'react';
 
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
@@ -12,13 +12,26 @@ interface InlineComposeAvatarProps {
     fireflyLens?: boolean;
     /** Shows the user's current Lens account, for a Take they publish from it. */
     lens?: boolean;
+    /** Shows the user's account on this platform, for a reply to one of its posts. */
+    source?: SocialSource;
 }
 
-export const InlineComposeAvatar = memo(function InlineComposeAvatar({ fireflyLens, lens }: InlineComposeAvatarProps) {
+export const InlineComposeAvatar = memo(function InlineComposeAvatar({
+    fireflyLens,
+    lens,
+    source,
+}: InlineComposeAvatarProps) {
     const firstProfile = useCurrentProfileFirstAvailable();
     const fireflyLensProfile = useFireflyLensProfileStore.use.currentProfile();
     const lensProfile = useCurrentProfile(Source.Lens);
-    const profile = fireflyLens ? fireflyLensProfile : lens ? lensProfile : firstProfile;
+    const sourceProfile = useCurrentProfile(source ?? Source.Lens);
+    const profile = fireflyLens
+        ? fireflyLensProfile
+        : lens
+          ? lensProfile
+          : source
+            ? (sourceProfile ?? firstProfile)
+            : firstProfile;
     if (!profile) return null;
     return (
         <div className="shrink-0">

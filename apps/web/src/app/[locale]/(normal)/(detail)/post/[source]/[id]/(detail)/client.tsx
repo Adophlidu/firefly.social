@@ -212,6 +212,7 @@ export function PageDetail({ id: postId, source, initialPost, clientOnly }: Prop
                                 <TakeInlineReply post={post} commentComposeOptions={detailMeta.commentComposeOptions} />
                             ) : (
                                 <QuickReply
+                                    inline
                                     source={source}
                                     post={post}
                                     commentComposeOptions={detailMeta.commentComposeOptions}

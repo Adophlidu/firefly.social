@@ -65,6 +65,7 @@ export const InlineComposeBody = memo(function InlineComposeBody() {
                     <InlineComposeAvatar
                         fireflyLens={compositePost.useFireflyLensAccount}
                         lens={!!compositePost.composeKind}
+                        source={parentPost?.source}
                     />
                 )}
                 <div className="min-w-0 flex-1">

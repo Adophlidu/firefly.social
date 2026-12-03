@@ -7,13 +7,15 @@ import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 
+import { InlineCompose } from '#/components/Compose/InlineCompose.js';
 import { type CommentComposeOptions, useCommentPost } from '#/hooks/useCommentPost.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import { useDetailPostForActions } from '#/hooks/useDetailPostForActions.js';
 import { useFireflyAccountAvatar } from '#/hooks/useFireflyAccountAvatar.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import type { ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface QuickReplyProps {
@@ -21,12 +23,15 @@ interface QuickReplyProps {
     post: Post;
     /** Reply-compose overrides; replies through the Firefly Lens account need only a Firefly login. */
     commentComposeOptions?: CommentComposeOptions;
+    /** Edit the reply in place, as on a Take's detail page, when the user can reply from their own account. */
+    inline?: boolean;
 }
 
 export const QuickReply = memo<QuickReplyProps>(function QuickReply({
     source,
     post: initialPost,
     commentComposeOptions,
+    inline,
 }) {
     const currentProfile = useCurrentProfile(source);
     const isLoginFirefly = useIsLoginFirefly();
@@ -39,7 +44,17 @@ export const QuickReply = memo<QuickReplyProps>(function QuickReply({
 
     const { visuallyDisabled: commentDisabled, onComment } = useCommentPost(post, !canReply, commentComposeOptions);
 
+    const openProps = useMemo<ComposeModalOpenProps>(
+        () => ({ type: 'reply', post, source: post.source, channel: post.channel, ...commentComposeOptions }),
+        [post, commentComposeOptions],
+    );
+
     if (!canReply) return null;
+
+    // Restricted replies keep the panel below, which explains the restriction on press.
+    if (inline && !viaFireflyAccount && !commentDisabled) {
+        return <InlineCompose isLogin openProps={openProps} placeholder={<Trans>Post your reply</Trans>} />;
+    }
 
     return (
         <ClickableArea
