@@ -792,6 +792,11 @@ export async function addAccount(account: Account, options?: AccountOptions) {
         },
     );
 
+    const willSyncMetrics = !skipSyncAccounts && !!fireflySession;
+    // Raised before the Lens manager prompt: the prompt closes the login modal, and the signup
+    // page must find the sync already pending when the prompt closes, not a gap before it starts.
+    if (willSyncMetrics) useGlobalState.getState().setIsSyncingMetrics(true);
+
     if (account.profile.profileSource === Source.Lens && bindLensManager && setAsCurrent && belongsTo) {
         await runInSafeAsync(() => setPrivyAsLensManager(account), {
             onError: (error) =>
@@ -805,8 +810,9 @@ export async function addAccount(account: Account, options?: AccountOptions) {
     }
     if (account.fireflySession?.payload?.isNew) captureAccountCreateSuccessEvent(account);
 
-    if (!skipSyncAccounts && fireflySession) {
-        // no need to wait, and we use another status to record
+    if (willSyncMetrics) {
+        // no need to wait, and we use another status to record. Raised again here: an earlier
+        // sync finishing while the prompt was open has released the flag.
         useGlobalState.getState().setIsSyncingMetrics(true);
         checkAndSyncMetrics(account, { bindLensManager, forceUploadMetrics })
             .finally(async () => {

@@ -34,7 +34,7 @@ vi.mock('#/providers/lens/getProfilesByAddress.js', () => ({
     getProfilesByAddress: mocks.getProfilesByAddress,
 }));
 
-const { setPrivyAsLensManager } = await import('#/providers/lens/setPrivyAsLensManager.js');
+const { setPrivyAsLensManager, waitForLensManagerPrompt } = await import('#/providers/lens/setPrivyAsLensManager.js');
 
 // isSameEthereumAddress only matches valid 20-byte addresses, so the profile id is address-shaped.
 const PROFILE_ID = '0x1111111111111111111111111111111111111111';
@@ -80,5 +80,35 @@ describe('setPrivyAsLensManager', () => {
             profile: account.profile,
             manager: PRIVY_ADDRESS,
         });
+    });
+
+    it('holds waitForLensManagerPrompt until the user answers the prompt', async () => {
+        mocks.getProfilesByAddress.mockResolvedValue([{ profileId: OTHER_PROFILE_ID }]);
+        mocks.getLensProfileOwner.mockResolvedValue(OWNER_ADDRESS);
+        mocks.loadWagmiClient.mockResolvedValue({ wagmiConfig: 'wagmi-config' });
+        mocks.getWalletClientRequired.mockResolvedValue({ account: { address: OWNER_ADDRESS } });
+        let answer: (value: boolean) => void = () => {};
+        mocks.openAndWaitForCloseAddLensManagerModal.mockReturnValue(
+            new Promise<boolean>((resolve) => {
+                answer = resolve;
+            }),
+        );
+
+        // no prompt open: nothing to wait for
+        await expect(waitForLensManagerPrompt()).resolves.toBeUndefined();
+
+        const binding = setPrivyAsLensManager(account);
+        await vi.waitFor(() => expect(mocks.openAndWaitForCloseAddLensManagerModal).toHaveBeenCalled());
+
+        const onSettled = vi.fn();
+        const waiting = waitForLensManagerPrompt().then(onSettled);
+        await Promise.resolve();
+        await Promise.resolve();
+        expect(onSettled).not.toHaveBeenCalled();
+
+        answer(false);
+        await expect(binding).resolves.toBe(false);
+        await waiting;
+        expect(onSettled).toHaveBeenCalled();
     });
 });

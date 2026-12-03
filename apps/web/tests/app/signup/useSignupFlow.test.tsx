@@ -7,6 +7,7 @@ const { mocks, state } = vi.hoisted(() => ({
     mocks: {
         enqueueMessageFromError: vi.fn(),
         getAllConnectionsFormatted: vi.fn(),
+        waitForLensManagerPrompt: vi.fn(),
     },
     state: {
         fireflySession: null as null | { profileId: string; payload?: { isNew?: boolean } },
@@ -44,6 +45,9 @@ vi.mock('#/providers/firefly/endpoint/getAllConnectionsFormatted.js', () => ({
     getAllConnectionsFormatted: mocks.getAllConnectionsFormatted,
 }));
 vi.mock('#/providers/telemetry/captureSignupFlowEvent.js', () => ({ captureSignupFlowCompleteEvent: vi.fn() }));
+vi.mock('#/providers/lens/setPrivyAsLensManager.js', () => ({
+    waitForLensManagerPrompt: mocks.waitForLensManagerPrompt,
+}));
 vi.mock('#/services/account.js', () => ({ resumeFireflySession: vi.fn() }));
 vi.mock('#/services/checkFireflyAccount.js', () => ({
     markFireflyAccountCreated: vi.fn(),
@@ -88,6 +92,7 @@ import { cancelAndRemoveFollowingQueries } from '#/helpers/followingQueryKeys.js
 describe('useSignupFlow post-login checks', () => {
     beforeEach(() => {
         state.fireflySession = { profileId: 'firefly-b' };
+        mocks.waitForLensManagerPrompt.mockResolvedValue(undefined);
         // the connections request stays in flight until the session transition cancels it
         mocks.getAllConnectionsFormatted.mockImplementation(() => new Promise(() => {}));
     });
@@ -136,6 +141,22 @@ describe('useSignupFlow post-login checks', () => {
         await waitFor(() => expect(mocks.getAllConnectionsFormatted).toHaveBeenCalledTimes(2));
         expect(mocks.enqueueMessageFromError).not.toHaveBeenCalled();
         expect(result.current.busy).toBe(true);
+    });
+
+    it('waits for the Lens manager prompt before running the checks', async () => {
+        let closePrompt: () => void = () => {};
+        mocks.waitForLensManagerPrompt.mockReturnValue(
+            new Promise<void>((resolve) => {
+                closePrompt = resolve;
+            }),
+        );
+
+        const { result } = renderHook(() => useSignupFlow());
+        await waitFor(() => expect(result.current.busy).toBe(true));
+        expect(mocks.getAllConnectionsFormatted).not.toHaveBeenCalled();
+
+        closePrompt();
+        await waitFor(() => expect(mocks.getAllConnectionsFormatted).toHaveBeenCalledTimes(1));
     });
 
     it('still reports a genuine connections failure', async () => {

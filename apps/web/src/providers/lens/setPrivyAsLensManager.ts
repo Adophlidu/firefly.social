@@ -13,6 +13,18 @@ import { getLensProfileOwner } from '#/providers/lens/getLensProfileOwner.js';
 import { getProfilesByAddress } from '#/providers/lens/getProfilesByAddress.js';
 import type { Account } from '#/providers/types/Account.js';
 
+let pendingPrompt: Promise<unknown> | null = null;
+
+/**
+ * Resolves once no "Lens Auto Login" prompt is waiting on the user. The prompt closes the
+ * login modal before it opens, so a caller that reads "the login modal closed" as "the login
+ * is done" (the /signup flow) has to wait for it before moving on. Resolves at once when no
+ * prompt is open.
+ */
+export async function waitForLensManagerPrompt(): Promise<void> {
+    await pendingPrompt?.catch(() => undefined);
+}
+
 export async function setPrivyAsLensManager(account: Account): Promise<Boolean> {
     if (account.profile.source !== Source.Lens) throw new Error('This function only works for Lens.');
 
@@ -53,10 +65,15 @@ export async function setPrivyAsLensManager(account: Account): Promise<Boolean> 
     closeLoginModal();
 
     // 6. bind manager
-    const result = await openAndWaitForCloseAddLensManagerModal({
+    const prompt = openAndWaitForCloseAddLensManagerModal({
         profile: account.profile,
         manager: privyEvmAddress,
     });
+    pendingPrompt = prompt;
 
-    return result === true;
+    try {
+        return (await prompt) === true;
+    } finally {
+        if (pendingPrompt === prompt) pendingPrompt = null;
+    }
 }

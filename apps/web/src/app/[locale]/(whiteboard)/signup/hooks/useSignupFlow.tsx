@@ -28,6 +28,7 @@ import { getSignupSeenChecks, markSignupCheckSeen } from '#/helpers/signupSeenCh
 import { useAllConnections } from '#/hooks/useAllConnections.js';
 import { logger } from '#/libs/Logger.js';
 import type { FireflySession } from '#/providers/firefly/Session.js';
+import { waitForLensManagerPrompt } from '#/providers/lens/setPrivyAsLensManager.js';
 import { captureSignupFlowCompleteEvent } from '#/providers/telemetry/captureSignupFlowEvent.js';
 import { resumeFireflySession } from '#/services/account.js';
 import {
@@ -224,6 +225,8 @@ export function useSignupFlow() {
                 setResolving(true);
                 setResolveError(false);
                 try {
+                    // a Lens login may still be asking the user to bind the manager
+                    await waitForLensManagerPrompt();
                     await waitForMetricsSynced();
                     const session = useFireflyProfileStore.getState().currentProfileSession as FireflySession | null;
                     const accountId = session?.profileId;
