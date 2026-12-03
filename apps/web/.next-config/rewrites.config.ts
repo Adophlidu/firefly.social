@@ -80,5 +80,13 @@ export const rewritesConfig: NonNullable<NextConfig['rewrites']> = async () => {
         rules.push({ source: path, destination }, { source: `${path}/:path*`, destination: `${base}/:path*` });
     }
 
-    return rules;
+    // beforeFiles, not the default afterFiles array: apps/web's [locale] segment
+    // matches any first path part, including `ui`. On Vercel, App Router RSC
+    // prefetches (`?_rsc=…`, next-router-segment-prefetch) for those proxied
+    // paths were 404ing on staging.firefly.social even though the same URL
+    // returned 200 on the UI host and a full document navigation worked.
+    // afterFiles runs after the filesystem check and can lose to that
+    // dynamic match / the segment-prefetch router; beforeFiles rewrites
+    // /ui, /chat-iframe, and the other rewrite.config.json prefixes first.
+    return { beforeFiles: rules };
 };

@@ -3,15 +3,16 @@ import { resolve } from 'node:path';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 type Rewrite = { source: string; destination: string };
+type Rewrites = { beforeFiles: Rewrite[] };
 
 const { rewritesConfig } = (await import(
     pathToFileURL(resolve(process.cwd(), '.next-config/rewrites.config.ts')).href
-)) as { rewritesConfig: () => Promise<Rewrite[]> };
+)) as { rewritesConfig: () => Promise<Rewrites> };
 
 const BRANCH_WALLET = 'https://firefly-social-wallet-git-feat-x-dimension-dev.vercel.app';
 
-function destinationOf(rewrites: Rewrite[], source: string) {
-    return rewrites.find((x) => x.source === source)?.destination;
+function destinationOf(rewrites: Rewrites, source: string) {
+    return rewrites.beforeFiles.find((x) => x.source === source)?.destination;
 }
 
 describe('rewritesConfig PREVIEW_WALLET_ORIGIN', () => {
@@ -56,6 +57,20 @@ describe('rewritesConfig PREVIEW_WALLET_ORIGIN', () => {
         const rewrites = await rewritesConfig();
 
         expect(destinationOf(rewrites, '/wallet-iframe')).not.toContain(BRANCH_WALLET);
+    });
+
+    test('exposes proxy routes as beforeFiles so RSC prefetches are not captured by [locale]', async () => {
+        vi.stubEnv('VERCEL_ENV', 'preview');
+        vi.stubEnv('VERCEL_GIT_COMMIT_REF', 'feat/x');
+        vi.stubEnv('PREVIEW_WALLET_ORIGIN', '');
+
+        const rewrites = await rewritesConfig();
+
+        expect(rewrites).toEqual({ beforeFiles: expect.any(Array) });
+        expect(destinationOf(rewrites, '/ui')).toBe('https://firefly-social-ui-staging.firefly.social/ui');
+        expect(destinationOf(rewrites, '/ui/:path*')).toBe(
+            'https://firefly-social-ui-staging.firefly.social/ui/:path*',
+        );
     });
 
     test.each(['not a url', 'http://firefly-social-wallet-git-x.vercel.app', 'https://evil.example.com'])(
