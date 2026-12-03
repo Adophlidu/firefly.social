@@ -4,7 +4,7 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { PredictionMarketResolution } from '@dimensiondev/ui/PredictionMarketResolution';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { type ReactNode, use, useCallback, useLayoutEffect, useMemo, useRef } from 'react';
+import { type ReactNode, use, useCallback, useMemo, useRef } from 'react';
 
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
@@ -59,22 +59,6 @@ export function PredictionBaseInfoTabContent({
     );
 
     const containerRef = useRef<HTMLDivElement>(null);
-    const isFirstTabRef = useRef(true);
-
-    // When the sticky tab bar is pinned, start the new tab's content right under it
-    // instead of leaving the page scrolled into the middle of a shorter panel.
-    useLayoutEffect(() => {
-        if (isFirstTabRef.current) {
-            isFirstTabRef.current = false;
-            return;
-        }
-        const container = containerRef.current;
-        if (!container) return;
-        const stickyBottom = parseFloat(getComputedStyle(container).scrollMarginTop) || 0;
-        if (container.getBoundingClientRect().top < stickyBottom) {
-            container.scrollIntoView({ block: 'start', behavior: 'instant' });
-        }
-    }, [tab]);
 
     // After a Take is posted, bring the list (where it lands) up under the sticky tab bar.
     const scrollToTabs = useCallback(() => {
@@ -92,6 +76,7 @@ export function PredictionBaseInfoTabContent({
 
     function renderTab(): ReactNode {
         if (!detail || !marketIds) return null;
+
         switch (tab) {
             case BetsEventInfoTab.Takes:
                 if (!showTakes || !eventSlug) return null;
