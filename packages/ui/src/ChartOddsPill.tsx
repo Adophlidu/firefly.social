@@ -13,7 +13,7 @@ export interface ChartOddsPillProps extends Omit<HTMLAttributes<HTMLDivElement>,
 
 /**
  * Stacked name + odds pill used on the sports price chart (SideOddsLabel).
- * min-h 48px, max-w 6.5rem; colour contrast lives here.
+ * Dimensions match the pre-#12653 SideOddsLabel markup; only the fill colour is computed inside.
  */
 export const ChartOddsPill = memo(function ChartOddsPill({
     name,
@@ -29,7 +29,7 @@ export const ChartOddsPill = memo(function ChartOddsPill({
         <div
             {...rest}
             style={{ ...colorStyle, ...style }}
-            className={cn('flex min-h-12 max-w-[6.5rem] flex-col rounded-lg px-2 py-0.5', className)}
+            className={cn('flex flex-col rounded-lg px-2 py-0.5', className)}
         >
             <span className="max-w-[6.5rem] truncate text-xs font-medium leading-4">{name}</span>
             <span className="whitespace-nowrap text-lg font-semibold leading-7">{odds}</span>

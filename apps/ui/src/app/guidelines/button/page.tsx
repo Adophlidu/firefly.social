@@ -22,8 +22,9 @@ const RULES: readonly GuidelineRule[] = [
                 <code>primary</code> for the action the user came to do, at most one per group; <code>secondary</code>{' '}
                 for Cancel, Back or Skip, placed before the primary; <code>danger</code> / <code>success</code> for
                 destructive or confirm-buy actions; <code>dangerSoft</code> / <code>successSoft</code> for the tinted
-                prediction buy pair. Pass <code>color</code> for a team-coloured fill — readable text is computed inside
-                the component.
+                prediction buy pair; <code>soft</code> for a team-tint sport chip; <code>draw</code> /{' '}
+                <code>neutral</code> for gray sport chips. Pass <code>color</code> for a team-coloured fill — readable
+                text is computed inside the component.
             </>
         ),
     },
@@ -33,7 +34,8 @@ const RULES: readonly GuidelineRule[] = [
             <>
                 <code>md</code> (40px, the default) in modals, forms and cards; <code>lg</code> (48px) in bottom sheets
                 and drawers; <code>sm</code> (32px) for an inline action in a header or status row, such as Deposit or
-                Follow. Do not override the height or the font size with classes.
+                Follow; <code>buy</code> (36px, bold) for prediction market buy chips. Do not override the height or the
+                font size with classes.
             </>
         ),
     },
@@ -99,9 +101,14 @@ export default function ButtonGuidelinePage() {
                 description="Text buttons that commit an action. Live component: /ui/buttons/action-button."
             />
             <RuleList rules={RULES} />
-            <Section title="Sizes" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-3">
+            <Section title="Sizes" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 <Specimen verdict="do" caption="sm, 32px: an inline action in a header or status row.">
                     <ActionButton size="sm">Deposit</ActionButton>
+                </Specimen>
+                <Specimen verdict="do" caption="buy, 36px bold: prediction market buy chips.">
+                    <ActionButton size="buy" variant="successSoft">
+                        Buy Yes
+                    </ActionButton>
                 </Specimen>
                 <Specimen verdict="do" caption="md, 40px: the default for modals, forms and cards.">
                     <ActionButton>Continue</ActionButton>
@@ -145,6 +152,16 @@ export default function ButtonGuidelinePage() {
                     <ActionButton color="#E74C3C" size="sm" className="min-w-0 flex-1">
                         LAL 62¢
                     </ActionButton>
+                </Specimen>
+                <Specimen verdict="do" caption="soft / draw: team tint and gray sport chips.">
+                    <div className="flex w-full gap-2">
+                        <ActionButton variant="soft" color="#E74C3C" size="sm" className="min-w-0 flex-1">
+                            LAL
+                        </ActionButton>
+                        <ActionButton variant="draw" size="sm" className="min-w-0 flex-1">
+                            Draw
+                        </ActionButton>
+                    </div>
                 </Specimen>
                 <Specimen
                     verdict="dont"

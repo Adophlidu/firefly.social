@@ -6,11 +6,10 @@ import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
-import { type CSSProperties, memo, type ReactNode } from 'react';
+import { memo, type ReactNode } from 'react';
 
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import { abbreviateOutcomeLabel, formatLine, isSportWinnerMarket } from '#/helpers/prediction/sportScoreUtils.js';
-import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';
 import { SportMarketGroupType } from '#/types/prediction.js';
 
@@ -178,27 +177,21 @@ const SportBuyButton = memo(function SportBuyButton({
     responsiveFullWidth,
     isDraw,
 }: SportBuyButtonProps) {
-    const isDarkMode = useIsDarkMode();
     const [{ loading }, handleOpen] = useAsyncFn(async () => {
         if (!slug) return;
         await openPredictionPage(slug, { outcome, conditionId, eventSlug });
     }, [slug, outcome, conditionId, eventSlug]);
 
-    const softStyle: CSSProperties | undefined = softColor
-        ? {
-              backgroundColor: isDarkMode ? 'rgb(38 42 52)' : 'rgb(230 230 237)',
-              color: 'var(--color-light-main, #181818)',
-          }
-        : variant === 'soft'
-          ? { backgroundColor: `${color}20`, color: 'var(--color-light-main, #181818)' }
-          : undefined;
+    const actionVariant = softColor ? 'draw' : variant === 'soft' ? 'soft' : 'primary';
+    const actionColor = softColor ? undefined : color;
 
     return (
         <TextOverflowTooltip content={<span className="text-sm font-bold uppercase">{label}</span>}>
             {(ref) => (
                 <ActionButton
                     size="sm"
-                    color={variant === 'solid' && !softColor ? color : undefined}
+                    variant={actionVariant}
+                    color={actionColor}
                     className={cn(
                         'h-auto min-w-0 overflow-hidden rounded-lg px-2 py-1.5 text-sm font-bold leading-6',
                         variant === 'solid'
@@ -211,7 +204,6 @@ const SportBuyButton = memo(function SportBuyButton({
                             : '',
                         variant === 'soft' ? (compact ? 'max-w-[120px] flex-none' : 'flex-1') : '',
                     )}
-                    style={softStyle}
                     data-prevent-progress
                     type="button"
                     loading={loading}

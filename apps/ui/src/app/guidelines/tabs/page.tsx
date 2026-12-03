@@ -101,6 +101,15 @@ export default function TabsGuidelinePage() {
                 <Specimen verdict="do" caption='FilterChip size="sm": SourceNav and token switchers.'>
                     <FilterChipSpecimen size="sm" />
                 </Specimen>
+                <Specimen verdict="do" caption='FilterChip size="source" + touchTarget: HomeTab (44px hit area).'>
+                    <FilterChipSpecimen size="source" touchTarget />
+                </Specimen>
+                <Specimen verdict="do" caption='FilterChip size="category": PredictionSourceNav.'>
+                    <FilterChipSpecimen size="category" />
+                </Specimen>
+                <Specimen verdict="do" caption='FilterChip size="token": SearchTokenResults.'>
+                    <FilterChipSpecimen size="token" />
+                </Specimen>
                 <Specimen verdict="do" caption='FilterChip shape="pill": token Feeds / Holders / Transactions.'>
                     <FilterChipSpecimen shape="pill" />
                 </Specimen>

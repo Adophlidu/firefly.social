@@ -107,7 +107,6 @@ export const Transactions = memo<Props>(function Transactions({
                             key={x.value}
                             component={Link}
                             shape="pill"
-                            className="shrink-0 gap-1.5"
                             href={resolveTab(pathname, params, x.value)}
                             selected={selected}
                             onClick={(e) => {

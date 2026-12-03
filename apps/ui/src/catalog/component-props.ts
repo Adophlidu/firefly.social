@@ -14,21 +14,23 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
     'action-button': [
         {
             name: 'variant',
-            type: '"primary" | "secondary" | "danger" | "success" | "successSoft" | "dangerSoft"',
+            type: '"primary" | "secondary" | "danger" | "success" | "successSoft" | "dangerSoft" | "soft" | "neutral" | "draw"',
             default: '"primary"',
             description:
-                'Button variant: primary for the main action, secondary for cancel/back, danger/success for solid outcomes, *Soft for tinted prediction buys',
+                'Button variant: primary for the main action, secondary for cancel/back, danger/success for solid outcomes, *Soft for tinted prediction buys, soft for team-tint chips, draw/neutral for gray sport chips',
         },
         {
             name: 'size',
-            type: '"sm" | "md" | "lg"',
+            type: '"sm" | "md" | "lg" | "buy"',
             default: '"md"',
-            description: 'Button size: sm (32px) for inline, md (40px) for modals/forms, lg (48px) for sheets',
+            description:
+                'Button size: sm (32px) for inline, md (40px) for modals/forms, lg (48px) for sheets, buy (36px bold) for prediction buy chips',
         },
         {
             name: 'color',
             type: 'string',
-            description: 'Optional team/outcome hex fill; readable text colour is computed inside',
+            description:
+                'Optional team/outcome hex fill; with soft, a tint is applied. Readable text colour is computed inside',
         },
         {
             name: 'loading',
@@ -56,9 +58,10 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
         },
         {
             name: 'size',
-            type: '"md" | "sm"',
+            type: '"md" | "sm" | "source" | "category" | "token"',
             default: '"md"',
-            description: 'md (32px) default; sm (24px) for SourceNav and token switchers',
+            description:
+                'md (h-8 px-3 text-base); sm (h-6 px-1.5 text-xs leading-6); source (h-8 px-3 text-xs HomeTab); category (h-[30px] px-1.5 text-xs); token (h-6 px-1.5 text-sm font-medium leading-6)',
         },
         {
             name: 'shape',
@@ -76,6 +79,69 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
             name: 'component',
             type: 'ElementType',
             description: 'Render as a link (or other element) instead of a button',
+        },
+    ],
+    'color-initial': [
+        {
+            name: 'label',
+            type: 'string',
+            description: 'Logo alt text and source of the visible initial',
+        },
+        {
+            name: 'color',
+            type: 'string',
+            description: 'Team/brand hex fill when there is no logo',
+        },
+        {
+            name: 'logo',
+            type: 'string | null',
+            description: 'Optional logo URL; when set, the initial is hidden',
+        },
+        {
+            name: 'fallbackColor',
+            type: 'string',
+            default: '"#666666"',
+            description: 'Fallback fill when color is missing or not a hex',
+        },
+        {
+            name: 'initialLength',
+            type: 'number',
+            default: '1',
+            description: 'How many characters of label to show when there is no logo',
+        },
+        {
+            name: 'logoScale',
+            type: 'number',
+            default: '1',
+            description: 'Logo scale relative to the box (0–1); 0.6 for SportTeamDisplay',
+        },
+        {
+            name: 'tintLogoBackground',
+            type: 'boolean',
+            default: 'false',
+            description: 'When a logo is shown, tint the box with the team colour at low opacity',
+        },
+        {
+            name: 'ImageComponent',
+            type: 'ComponentType<{ src; alt; className? }>',
+            description: 'Optional image element (e.g. Next Image with fallback="square")',
+        },
+    ],
+    'chart-odds-pill': [
+        {
+            name: 'name',
+            type: 'string',
+            description: 'Outcome / team name (truncated at 6.5rem)',
+        },
+        {
+            name: 'odds',
+            type: 'string',
+            description: 'Odds / percent line under the name',
+        },
+        {
+            name: 'color',
+            type: 'string',
+            description: 'Team / outcome hex fill; readable text colour is computed inside',
         },
     ],
     'icon-button': [
@@ -274,9 +340,10 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
         },
         {
             name: 'size',
-            type: '"sm" | "md" | "circle" | "new" | "percent"',
+            type: '"sm" | "md" | "circle" | "new" | "percent" | "label"',
             default: '"md"',
-            description: 'Badge size: sm/md text labels, circle icon, new pill, percent cell',
+            description:
+                'Badge size: sm/md text labels, circle icon, new HomeTab pill, percent cell, label (16px PredictionMarketMeta NEW)',
         },
         {
             name: 'color',

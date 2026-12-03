@@ -98,9 +98,37 @@ const comeback = useComeBack();
                 },
                 {
                     label: 'size="sm"',
-                    description: 'h-6 px-1.5 text-xs — SourceNav, TokenSwitcher, CommunityTypeTab.',
+                    description: 'h-6 px-1.5 text-xs leading-6 — SourceNav, TokenSwitcher, CommunityTypeTab.',
                     render: <FilterChipsDemo size="sm" />,
                     usage: `<FilterChip size="sm" selected={selected} onClick={onSelect}>Coins</FilterChip>`,
+                },
+                {
+                    label: 'size="source"',
+                    description: 'h-8 px-3 text-xs — HomeTab source pills.',
+                    render: <FilterChipsDemo size="source" />,
+                    usage: `<FilterChip size="source" touchTarget selected={selected} onClick={onSelect}>
+  Farcaster
+</FilterChip>`,
+                },
+                {
+                    label: 'size="category"',
+                    description: 'h-[30px] px-1.5 text-xs — PredictionSourceNav categories.',
+                    render: <FilterChipsDemo size="category" />,
+                    usage: `<FilterChip size="category" selected={selected} onClick={onSelect}>Trending</FilterChip>`,
+                },
+                {
+                    label: 'size="token"',
+                    description: 'h-6 px-1.5 text-sm font-medium — SearchTokenResults.',
+                    render: <FilterChipsDemo size="token" />,
+                    usage: `<FilterChip size="token" selected={selected} onClick={onSelect}>Coins</FilterChip>`,
+                },
+                {
+                    label: 'touchTarget',
+                    description: 'Keeps the visible chip height; stretches the hit area to 44px on mobile (HomeTab).',
+                    render: <FilterChipsDemo size="source" touchTarget />,
+                    usage: `<FilterChip size="source" touchTarget selected={selected} onClick={onSelect}>
+  Farcaster
+</FilterChip>`,
                 },
                 {
                     label: 'shape="pill"',

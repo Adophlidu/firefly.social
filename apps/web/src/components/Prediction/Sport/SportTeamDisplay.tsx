@@ -19,6 +19,8 @@ function TeamLogo({ team, size = 32 }: { team: SportTeam; size?: number }) {
             label={team.name || team.abbreviation || '?'}
             logo={team.logo}
             fallbackColor="#f0f0f0"
+            logoScale={0.6}
+            tintLogoBackground
             className="shrink-0 rounded-full text-xs font-bold"
             style={{ width: size, height: size }}
         />

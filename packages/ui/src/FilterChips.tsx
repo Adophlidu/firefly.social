@@ -20,16 +20,21 @@ export const FilterChips = memo(function FilterChips({ className, children, ...r
     );
 });
 
-export type FilterChipSize = 'md' | 'sm';
+export type FilterChipSize = 'md' | 'sm' | 'source' | 'category' | 'token';
 export type FilterChipShape = 'default' | 'pill';
 
 export type FilterChipProps<E extends ElementType = 'button'> = {
     selected: boolean;
     /** Element to render as, such as an app's Link component. Not `as`, which Next's Link already uses. */
     component?: E;
-    /** `md` (default) is 32px; `sm` is 24px. Ignored when `shape="pill"`. */
+    /**
+     * Size variants match pre-#12653 call-site classes (colours live on selected/unselected):
+     * `md` h-8 px-3 text-base; `sm` h-6 px-1.5 text-xs leading-6;
+     * `source` h-8 px-3 text-xs (HomeTab); `category` h-[30px] px-1.5 text-xs;
+     * `token` h-6 px-1.5 text-sm font-medium leading-6. Ignored when `shape="pill"`.
+     */
     size?: FilterChipSize;
-    /** `pill` is a 28px fully-rounded chip (token Feeds / Holders / Transactions). */
+    /** `pill` is the token Feeds/Holders/Transactions chip (h-7 rounded-full …). */
     shape?: FilterChipShape;
     /**
      * Stretch the hit area to 44px tall without changing the visible chip
@@ -40,6 +45,17 @@ export type FilterChipProps<E extends ElementType = 'button'> = {
     children?: ReactNode;
     ref?: Ref<HTMLElement>;
 } & Omit<ComponentPropsWithoutRef<E>, 'component' | 'className' | 'children' | 'ref'>;
+
+/** Exact pre-#12653 size/shape class sets (colours are separate). */
+const SIZE: Record<FilterChipSize, string> = {
+    md: 'h-8 rounded-md px-3 text-base',
+    sm: 'h-6 rounded-md px-1.5 text-xs leading-6',
+    source: 'h-8 rounded-md px-3 text-xs',
+    category: 'h-[30px] rounded-md px-1.5 text-xs',
+    token: 'h-6 rounded-md px-1.5 text-sm font-medium leading-6',
+};
+
+const PILL = 'h-7 min-w-10 shrink-0 justify-center gap-1.5 rounded-full px-3 text-xs font-medium leading-none';
 
 /**
  * A toggle chip that narrows a list. Renders a button by default, or any link through `component`.
@@ -69,11 +85,7 @@ export function FilterChip<E extends ElementType = 'button'>({
             aria-current={isLink && selected ? 'page' : undefined}
             className={cn(
                 'flex items-center transition-colors',
-                isPill
-                    ? 'h-7 min-w-10 justify-center rounded-full px-3 text-xs font-medium leading-none'
-                    : size === 'sm'
-                      ? 'h-6 rounded-md px-1.5 text-xs'
-                      : 'h-8 rounded-md px-3 text-base',
+                isPill ? PILL : SIZE[size],
                 selected ? 'bg-highlight text-white' : 'bg-thirdMain text-second',
                 // 32px to the eye, the row's full 44px to a thumb (#11829 M4).
                 touchTarget

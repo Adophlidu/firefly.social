@@ -29,28 +29,13 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
     return (
         <>
             <FilterChips className="px-4 py-3">
-                <FilterChip
-                    selected={category === 'rwa'}
-                    size="sm"
-                    className="font-medium"
-                    onClick={() => setCategory('rwa')}
-                >
+                <FilterChip selected={category === 'rwa'} size="token" onClick={() => setCategory('rwa')}>
                     <Trans>Tokenized Stock</Trans>
                 </FilterChip>
-                <FilterChip
-                    selected={category === 'coins'}
-                    size="sm"
-                    className="font-medium"
-                    onClick={() => setCategory('coins')}
-                >
+                <FilterChip selected={category === 'coins'} size="token" onClick={() => setCategory('coins')}>
                     <Trans>Coins</Trans>
                 </FilterChip>
-                <FilterChip
-                    selected={category === 'dex'}
-                    size="sm"
-                    className="font-medium"
-                    onClick={() => setCategory('dex')}
-                >
+                <FilterChip selected={category === 'dex'} size="token" onClick={() => setCategory('dex')}>
                     <Trans>Dex</Trans>
                 </FilterChip>
             </FilterChips>

@@ -14,7 +14,7 @@ import { parseJson } from '@dimensiondev/utils/parseJson';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
-import { type CSSProperties, memo, type ReactNode } from 'react';
+import { memo, type ReactNode } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
@@ -306,6 +306,7 @@ function TeamLogo({ team }: { team: TeamViewModel }) {
             color={team.color}
             label={team.name || team.abbreviation || '?'}
             logo={team.logo}
+            initialLength={3}
             className="size-12 rounded-lg text-sm font-bold leading-5"
         />
     );
@@ -499,26 +500,18 @@ function CenterColumn({
 }
 
 function SportTimelineOutcomeButton({ slug, outcome }: { slug?: string; outcome: OutcomeViewModel }) {
-    const isDarkMode = useIsDarkMode();
     const canOpen = !!slug && outcome.outcomeIndex !== undefined;
     const [{ loading }, handleOpenPredictionPage] = useAsyncFn(async () => {
         if (!slug || outcome.outcomeIndex === undefined) return;
         await openPredictionPage(slug, { outcome: outcome.outcomeIndex });
     }, [slug, outcome.outcomeIndex]);
 
-    const drawStyle: CSSProperties | undefined = outcome.draw
-        ? {
-              backgroundColor: isDarkMode ? 'rgb(38 42 52)' : 'rgb(230 230 237)',
-              color: 'var(--color-light-main, #181818)',
-          }
-        : undefined;
-
     return (
         <ActionButton
             size="sm"
+            variant={outcome.draw ? 'draw' : 'primary'}
             color={outcome.draw ? undefined : outcome.color || '#8B5CF6'}
             className="h-9 w-full min-w-0 overflow-hidden rounded-lg px-2 text-xs leading-6 disabled:opacity-60 md:text-sm"
-            style={drawStyle}
             data-prevent-progress
             disabled={!canOpen}
             loading={loading}

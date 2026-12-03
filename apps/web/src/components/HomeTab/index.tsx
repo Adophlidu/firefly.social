@@ -263,7 +263,7 @@ export function HomeTabs({
                                         component={TabLink}
                                         href={resolveHomeUrl(currentTab, x)}
                                         selected={isActive}
-                                        size="sm"
+                                        size="source"
                                         touchTarget
                                         className="shrink-0 justify-center whitespace-nowrap"
                                         onClick={(event) => {

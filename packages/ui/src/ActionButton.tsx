@@ -1,8 +1,12 @@
 'use client';
 
-import { actionButtonClassName, type ActionButtonStyle } from '@dimensiondev/ui/actionButtonClassName';
+import {
+    actionButtonClassName,
+    actionButtonUsesTeamColor,
+    type ActionButtonStyle,
+} from '@dimensiondev/ui/actionButtonClassName';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { teamColorStyle } from '@dimensiondev/ui/teamColorStyle';
+import { teamColorSoftStyle, teamColorStyle } from '@dimensiondev/ui/teamColorStyle';
 import { memo } from 'react';
 
 export interface ActionButtonProps extends ClickableButtonProps, ActionButtonStyle {}
@@ -16,7 +20,11 @@ export const ActionButton = memo<ActionButtonProps>(function ActionButton({
     ref,
     ...props
 }) {
-    const colorStyle = color ? teamColorStyle(color) : undefined;
+    const colorStyle = actionButtonUsesTeamColor(variant, color)
+        ? variant === 'soft'
+            ? teamColorSoftStyle(color)
+            : teamColorStyle(color)
+        : undefined;
 
     return (
         <ClickableButton

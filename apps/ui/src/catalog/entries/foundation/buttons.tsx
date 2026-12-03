@@ -59,6 +59,21 @@ export const buttonsCategory: CatalogCategory = {
                             <Swatch label="team color" className="w-full">
                                 <ActionButton color="#E74C3C">LAL 62¢</ActionButton>
                             </Swatch>
+                            <Swatch label="soft (team tint)" className="w-full">
+                                <ActionButton variant="soft" color="#E74C3C" size="sm" className="min-w-0 flex-1">
+                                    LAL 62¢
+                                </ActionButton>
+                            </Swatch>
+                            <Swatch label="draw / neutral" className="w-full">
+                                <div className="flex w-full gap-2">
+                                    <ActionButton variant="draw" size="sm" className="min-w-0 flex-1">
+                                        Draw
+                                    </ActionButton>
+                                    <ActionButton variant="neutral" size="sm" className="min-w-0 flex-1">
+                                        Neutral
+                                    </ActionButton>
+                                </div>
+                            </Swatch>
                             <Swatch label="disabled" className="w-full">
                                 <ActionButton variant="primary" disabled>
                                     Continue
@@ -86,6 +101,8 @@ export const buttonsCategory: CatalogCategory = {
 <ActionButton variant="successSoft">Buy Yes</ActionButton>
 <ActionButton variant="dangerSoft">Buy No</ActionButton>
 <ActionButton color="#E74C3C">LAL 62¢</ActionButton>
+<ActionButton variant="soft" color="#E74C3C">LAL 62¢</ActionButton>
+<ActionButton variant="draw">Draw</ActionButton>
 <ActionButton disabled>Continue</ActionButton>
 <ActionButton loading>Submitting</ActionButton>
 
@@ -97,7 +114,7 @@ export const buttonsCategory: CatalogCategory = {
                 {
                     label: 'Sizes',
                     description:
-                        'md 40px (default) for modals, forms and cards; lg 48px for bottom sheets and drawers; sm 32px for an inline action in a header or status row.',
+                        'md 40px (default) for modals, forms and cards; lg 48px for bottom sheets and drawers; sm 32px for an inline action in a header or status row; buy 36px bold for prediction buy chips.',
                     render: (
                         <div className="flex w-full max-w-sm flex-col gap-3">
                             <Swatch label="sm" className="w-full">
@@ -111,6 +128,16 @@ export const buttonsCategory: CatalogCategory = {
                                     </ActionButton>
                                 </div>
                             </Swatch>
+                            <Swatch label="buy" className="w-full">
+                                <div className="flex gap-2">
+                                    <ActionButton variant="successSoft" size="buy">
+                                        Buy Yes
+                                    </ActionButton>
+                                    <ActionButton variant="dangerSoft" size="buy">
+                                        Buy No
+                                    </ActionButton>
+                                </div>
+                            </Swatch>
                             <Swatch label="md (default)" className="w-full">
                                 <ActionButton>Continue</ActionButton>
                             </Swatch>
@@ -120,6 +147,7 @@ export const buttonsCategory: CatalogCategory = {
                         </div>
                     ),
                     usage: `<ActionButton size="sm">Deposit</ActionButton>
+<ActionButton size="buy" variant="successSoft">Buy Yes</ActionButton>
 <ActionButton>Continue</ActionButton>
 <ActionButton size="lg">Confirm</ActionButton>`,
                 },

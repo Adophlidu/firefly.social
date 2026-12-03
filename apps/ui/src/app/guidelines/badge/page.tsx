@@ -52,9 +52,10 @@ const RULES: readonly GuidelineRule[] = [
         detail: (
             <>
                 <code>md</code> (20px, default) in rows; <code>sm</code> (14px) for a rank; <code>circle</code> for a
-                15px outcome icon; <code>new</code> for the HomeTab pill; <code>percent</code> for bracket win rates.
-                Pass <code>color</code> for a team fill — readable text is computed inside. Do not override height,
-                radius, font size or colors with classes; spacing such as <code>ml-2.5</code> is fine.
+                15px outcome icon; <code>new</code> for the HomeTab pill; <code>label</code> (16px) for
+                PredictionMarketMeta NEW; <code>percent</code> for bracket win rates. Pass <code>color</code> for a team
+                fill — readable text is computed inside. Do not override height, radius, font size or colors with
+                classes; spacing such as <code>ml-2.5</code> is fine.
             </>
         ),
     },
@@ -102,6 +103,9 @@ export default function BadgeGuidelinePage() {
                 </Badge>
                 <Badge tone="danger" variant="solid" size="new">
                     New
+                </Badge>
+                <Badge tone="warn" size="label">
+                    NEW
                 </Badge>
                 <Badge color="#2ECC71" size="percent">
                     68%

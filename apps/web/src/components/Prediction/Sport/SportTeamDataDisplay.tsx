@@ -3,7 +3,7 @@
 import { Locale } from '@dimensiondev/enums';
 import type { PenaltyKickOutcome, PenaltyShootout } from '@dimensiondev/polymarket/types';
 import { Badge } from '@dimensiondev/ui/Badge';
-import { ColorInitial } from '@dimensiondev/ui/ColorInitial';
+import { ColorInitial, type ColorInitialImageProps } from '@dimensiondev/ui/ColorInitial';
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
 import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
@@ -14,6 +14,7 @@ import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { memo, useMemo } from 'react';
 
+import { Image } from '#/components/Image.js';
 import { getPenaltyScore } from '#/helpers/prediction/penaltyShootout.js';
 import {
     compareScorePair,
@@ -33,6 +34,19 @@ import { SportScoreType } from '#/types/prediction.js';
 interface SportTeamDataDisplayProps {
     sportData: SportEventData;
     event: BetsEventDataForUI;
+}
+
+function TeamDataLogoImage({ src, alt, className }: ColorInitialImageProps) {
+    return (
+        <Image
+            src={src}
+            alt={alt}
+            width={48}
+            height={48}
+            className={cn(className, 'rounded-lg object-contain')}
+            fallback="square"
+        />
+    );
 }
 
 function TeamColumn({
@@ -61,6 +75,7 @@ function TeamColumn({
                     color={team.color}
                     label={label}
                     logo={team.logo}
+                    ImageComponent={TeamDataLogoImage}
                     className="size-12 rounded-lg text-xl font-bold"
                 />
                 <p

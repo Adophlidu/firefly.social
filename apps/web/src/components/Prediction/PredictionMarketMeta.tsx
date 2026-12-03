@@ -83,7 +83,7 @@ export const PredictionMarketMeta = memo(function PredictionMarketMeta({
             {time}
             {recurrence ? <span>{capitalize(recurrence)}</span> : null}
             {isNew ? (
-                <Badge tone="warn" className={cn(bedStead.className, 'font-bold')}>
+                <Badge tone="warn" size="label" className={bedStead.className}>
                     <Trans>NEW</Trans>
                 </Badge>
             ) : null}

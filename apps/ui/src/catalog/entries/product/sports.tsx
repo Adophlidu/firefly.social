@@ -24,7 +24,7 @@ export const sportsCategory: CatalogCategory = {
             slug: 'color-initial',
             title: 'Color Initial',
             description:
-                'Live @dimensiondev/ui/ColorInitial — a team mark: logo when available, otherwise the first letter of label on the team colour with readable text computed inside. Size and shape come from className.',
+                'Live @dimensiondev/ui/ColorInitial — a team mark: logo when available, otherwise initials from label on the team colour with readable text computed inside. Size and shape come from className.',
             examples: [
                 {
                     render: (
@@ -43,6 +43,14 @@ export const sportsCategory: CatalogCategory = {
                                     className="size-8 rounded-full text-xs font-bold"
                                 />
                             </Swatch>
+                            <Swatch label="3-letter">
+                                <ColorInitial
+                                    color="#3498DB"
+                                    label="NYK"
+                                    initialLength={3}
+                                    className="size-12 rounded-lg text-sm font-bold"
+                                />
+                            </Swatch>
                             <Swatch label="fallback">
                                 <ColorInitial label="TBD" className="size-12 rounded-lg text-xl font-bold" />
                             </Swatch>
@@ -50,7 +58,9 @@ export const sportsCategory: CatalogCategory = {
                     ),
                     usage: `import { ColorInitial } from '@dimensiondev/ui/ColorInitial';
 
-<ColorInitial color={team.color} label={team.name} logo={team.logo} className="size-12 rounded-lg text-xl font-bold" />`,
+<ColorInitial color={team.color} label={team.name} logo={team.logo} className="size-12 rounded-lg text-xl font-bold" />
+<ColorInitial color={team.color} label={team.name} logo={team.logo} logoScale={0.6} tintLogoBackground />
+<ColorInitial color={team.color} label={team.name} initialLength={3} />`,
                 },
             ],
         },
@@ -58,13 +68,14 @@ export const sportsCategory: CatalogCategory = {
             slug: 'chart-odds-pill',
             title: 'Chart Odds Pill',
             description:
-                'Live @dimensiondev/ui/ChartOddsPill — stacked name + odds for the sports price chart SideOddsLabel. Team colour fill with readable text computed inside; min-h 48px, max-w 6.5rem.',
+                'Live @dimensiondev/ui/ChartOddsPill — stacked name + odds for the sports price chart SideOddsLabel. Team colour fill with readable text computed inside; the name truncates at 6.5rem.',
             examples: [
                 {
                     render: (
                         <div className="flex gap-3">
                             <ChartOddsPill name="Lakers" odds="62%" color="#E74C3C" />
                             <ChartOddsPill name="Celtics" odds="38%" color="#2ECC71" />
+                            <ChartOddsPill name="Very Long Team Name" odds="12%" color="#3498DB" />
                         </div>
                     ),
                     usage: `import { ChartOddsPill } from '@dimensiondev/ui/ChartOddsPill';

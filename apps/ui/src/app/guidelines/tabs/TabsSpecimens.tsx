@@ -39,9 +39,11 @@ const FILTERS = ['Active', 'Resolved'];
 export const FilterChipSpecimen = memo(function FilterChipSpecimen({
     size,
     shape,
+    touchTarget,
 }: {
     size?: FilterChipSize;
     shape?: FilterChipShape;
+    touchTarget?: boolean;
 }) {
     const [selected, setSelected] = useState(FILTERS[0]);
     return (
@@ -51,6 +53,7 @@ export const FilterChipSpecimen = memo(function FilterChipSpecimen({
                     key={filter}
                     size={size}
                     shape={shape}
+                    touchTarget={touchTarget}
                     selected={selected === filter}
                     onClick={() => setSelected(filter)}
                 >

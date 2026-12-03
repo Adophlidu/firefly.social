@@ -108,6 +108,11 @@ export const dataDisplayCategory: CatalogCategory = {
                                     New
                                 </Badge>
                             </Swatch>
+                            <Swatch label="label">
+                                <Badge tone="warn" size="label">
+                                    NEW
+                                </Badge>
+                            </Swatch>
                             <Swatch label="percent">
                                 <Badge color="#E74C3C" size="percent">
                                     62%
@@ -120,6 +125,7 @@ export const dataDisplayCategory: CatalogCategory = {
 <Badge size="sm">Rank #12</Badge>
 <Badge tone="success" variant="solid" size="circle">↑</Badge>
 <Badge tone="danger" variant="solid" size="new">New</Badge>
+<Badge tone="warn" size="label">NEW</Badge>
 <Badge color="#E74C3C" size="percent">62%</Badge>`,
                 },
             ],
