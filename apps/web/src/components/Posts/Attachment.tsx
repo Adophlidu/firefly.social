@@ -318,7 +318,8 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
             {showCarousel ? (
                 <ImageCarousel
                     onClick={stopPropagation}
-                    tileClassName="h-[288px] w-[230px]"
+                    // Mixed media (videos / player links) needs a wide tile; image-only 5+ keeps the same size.
+                    tileClassName={isMixedMedia ? 'h-[288px] w-[460px]' : 'h-[288px] w-[230px]'}
                     images={mediaItems.map((item, index) =>
                         item.type === 'link'
                             ? { id: `${index}-${item.url}`, src: '' }
