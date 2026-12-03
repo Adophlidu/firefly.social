@@ -4,7 +4,6 @@ import { TimelineTitle } from '@dimensiondev/ui/TimelineTitle';
 import type { CatalogCategory } from '#/catalog/types.js';
 import { AddressLinkDemo } from '#/components/catalog/foundation/navigation/AddressLinkDemo.js';
 import { BaseMenuItemDemo } from '#/components/catalog/foundation/navigation/BaseMenuItemDemo.js';
-import { ChannelTabsDemo } from '#/components/catalog/foundation/navigation/ChannelTabsDemo.js';
 import { ConditionalLinkDemo } from '#/components/catalog/foundation/navigation/ConditionalLinkDemo.js';
 import { DetailPageHeaderDemo } from '#/components/catalog/foundation/navigation/DetailPageHeaderDemo.js';
 import { ExternalLinkDemo } from '#/components/catalog/foundation/navigation/ExternalLinkDemo.js';
@@ -359,27 +358,6 @@ import { Link } from '#/components/Link.js';
   sources={sources}
   urlResolver={(s) => resolveUrl(s)}
   nameResolver={(s) => s.label}
-  LinkComponent={Link}
-/>`,
-                },
-            ],
-        },
-        {
-            slug: 'channel-tabs',
-            title: 'Channel Tabs',
-            description:
-                "Live @dimensiondev/ui/ChannelTabs — tab bar for a channel's Feed/Members/Followers sub-pages, hidden entirely when a source only has one tab. Tab labels are built in via <Trans>; urlResolver/LinkComponent are required props (real routing coupling). apps/web's wrapper injects the raw esm Link shim (not the business Link — this one never had trusted-URL coupling to begin with).",
-            examples: [
-                {
-                    render: <ChannelTabsDemo />,
-                    usage: `import { ChannelTabs } from '@dimensiondev/ui/ChannelTabs';
-import { Link } from '#/esm/Link.js';
-
-<ChannelTabs
-  channelId={channelId}
-  source={source}
-  currentTab={currentTab}
-  urlResolver={resolveChannelUrl}
   LinkComponent={Link}
 />`,
                 },
