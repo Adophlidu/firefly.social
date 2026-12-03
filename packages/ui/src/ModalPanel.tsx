@@ -1,3 +1,7 @@
+'use client';
+
+'use client';
+
 import { cn } from '@dimensiondev/utils/cn';
 import { type HTMLAttributes, memo, type MouseEvent } from 'react';
 
