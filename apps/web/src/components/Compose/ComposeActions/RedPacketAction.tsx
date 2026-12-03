@@ -142,16 +142,18 @@ export const RedPacketAction = memo<RedPacketActionProps>(function RedPacketActi
         </ClickableButton>
     );
 
-    if (invalidSources.length) {
-        return (
-            <Tooltip
-                placement="top"
-                content={<Trans>Lucky drop for {resolveSourcesName(invalidSources)} is coming soon.</Trans>}
-            >
-                {content}
-            </Tooltip>
-        );
-    }
-
-    return content;
+    return (
+        <Tooltip
+            placement="top"
+            content={
+                invalidSources.length ? (
+                    <Trans>Lucky drop for {resolveSourcesName(invalidSources)} is coming soon.</Trans>
+                ) : (
+                    <Trans>Lucky Drop</Trans>
+                )
+            }
+        >
+            {content}
+        </Tooltip>
+    );
 });
