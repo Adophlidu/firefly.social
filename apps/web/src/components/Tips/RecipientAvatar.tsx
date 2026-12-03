@@ -4,7 +4,7 @@ import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { getChainIcon } from '@dimensiondev/web3/chains/getChainIcon';
 import { solana } from '@dimensiondev/web3/chains/sol';
-import { memo } from 'react';
+import { memo, useState } from 'react';
 
 import { Image } from '#/components/Image.js';
 import type { FireflyTipsProfile } from '#/providers/types/Firefly.js';
@@ -16,7 +16,10 @@ interface RecipientAvatarProps {
 }
 
 export const RecipientAvatar = memo<RecipientAvatarProps>(function RecipientAvatar({ recipient }) {
-    const ensAvatar = recipient.ens ? recipient.avatar : null;
+    const ensAvatar = recipient.ens ? recipient.avatar : undefined;
+    // Image's default rectangle placeholder looks odd in a tip address list; fall back to the wallet glyph instead.
+    const [failedAvatar, setFailedAvatar] = useState<string | null>(null);
+    const showAvatar = !!ensAvatar && ensAvatar !== failedAvatar;
     const isEvm = recipient.networkType === NetworkType.Ethereum;
 
     return (
@@ -24,16 +27,18 @@ export const RecipientAvatar = memo<RecipientAvatarProps>(function RecipientAvat
             <div
                 className={cn(
                     'flex size-full items-center justify-center overflow-hidden rounded-full',
-                    !ensAvatar ? 'bg-highlight/10 text-highlight' : '',
+                    !showAvatar ? 'bg-highlight/10 text-highlight' : '',
                 )}
             >
-                {ensAvatar ? (
+                {showAvatar && ensAvatar ? (
                     <Image
                         width={40}
                         height={40}
                         alt={recipient.displayName || 'Tip'}
                         src={ensAvatar}
+                        fallback={false}
                         className="size-full object-cover"
+                        onError={() => setFailedAvatar(ensAvatar)}
                     />
                 ) : (
                     <WalletIcon variant="filled" width={22} height={22} />
