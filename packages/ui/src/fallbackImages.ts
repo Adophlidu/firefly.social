@@ -21,11 +21,12 @@ function wrapGlyph(width: number, height: number, transform: string, theme: Them
     );
 }
 
-function pictureFrameGlyph(ink: string) {
+/** Monochrome Firefly mark from packages/assets/firefly-monochrome.svg, scaled into the 48 glyph grid. */
+function fireflyMarkGlyph(ink: string) {
     return (
-        `<rect x="4" y="8" width="40" height="32" rx="6" fill="${ink}" fill-opacity="0.12" stroke="${ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` +
-        `<circle cx="32" cy="18" r="3.5" fill="${ink}" fill-opacity="0.35"/>` +
-        `<path d="M4 33l11.3-10.3a2 2 0 0 1 2.7 0L27 31l4-3.7a2 2 0 0 1 2.7 0L44 33" stroke="${ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
+        `<g transform="translate(4 4) scale(2.666667)">` +
+        `<path fill="${ink}" fill-rule="evenodd" clip-rule="evenodd" d="M4.2793 2.56641H5.0918V3.37891H4.2793V2.56641ZM9.9668 3.37891V4.19141H10.7793L10.7793 5.81641H11.5918V7.44141H12.4043V11.5039H11.5918V12.3164H10.7793L10.7793 13.1289H9.9668V13.9414H5.0918V13.1289H4.2793V12.3164H3.4668V10.6914H2.6543V6.62891H3.4668V3.37891L4.2793 3.37891V4.19115H5.09171V4.19141H5.0918V5.00391L5.90429 5.00391V3.37891H6.71679V2.56641H5.90429V0.941406H6.71679V1.75391H8.3418V2.56641H9.1543V3.37891H9.9668ZM9.9668 3.37891V2.56641H10.7793V3.37891L9.9668 3.37891ZM4.2793 0.941406H3.4668V1.75391H4.2793V0.941406ZM7.52963 6.62979H8.34213V7.44229H7.52963V6.62979ZM5.90463 9.06729V8.25479H9.15463V9.06729H9.96713V12.3173H9.15463V13.1298H5.90463V12.3173H5.09213V9.06729H5.90463ZM6.71713 9.87979H5.90463V11.5048H6.71713V9.87979ZM9.15463 9.87979V11.5048H8.34213V9.87979H9.15463Z"/>` +
+        `</g>`
     );
 }
 
@@ -53,18 +54,18 @@ export const FALLBACK_RECTANGLE_LIGHT = wrapGlyph(
     880,
     'translate(552 352) scale(3.666667)',
     'light',
-    pictureFrameGlyph,
+    fireflyMarkGlyph,
 );
 export const FALLBACK_RECTANGLE_DARK = wrapGlyph(
     1280,
     880,
     'translate(552 352) scale(3.666667)',
     'dark',
-    pictureFrameGlyph,
+    fireflyMarkGlyph,
 );
 
-export const FALLBACK_SQUARE_LIGHT = wrapGlyph(360, 360, 'translate(108 108) scale(3)', 'light', pictureFrameGlyph);
-export const FALLBACK_SQUARE_DARK = wrapGlyph(360, 360, 'translate(108 108) scale(3)', 'dark', pictureFrameGlyph);
+export const FALLBACK_SQUARE_LIGHT = wrapGlyph(360, 360, 'translate(108 108) scale(3)', 'light', fireflyMarkGlyph);
+export const FALLBACK_SQUARE_DARK = wrapGlyph(360, 360, 'translate(108 108) scale(3)', 'dark', fireflyMarkGlyph);
 
 export const FALLBACK_MINIAPP_LIGHT = wrapGlyph(1080, 720, 'translate(468 288) scale(3)', 'light', miniAppTilesGlyph);
 export const FALLBACK_MINIAPP_DARK = wrapGlyph(1080, 720, 'translate(468 288) scale(3)', 'dark', miniAppTilesGlyph);

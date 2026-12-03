@@ -104,7 +104,7 @@ const CONSTRUCTION = [
 const RULES = [
     {
         title: 'Show the job',
-        body: 'Draw the object that is missing or broken, the way a user would name it: a picture frame, an inbox, a wallet, a bet slip, a microphone, a browser window. No mascot, no landscape, no characters.',
+        body: 'Draw the object that is missing or broken, the way a user would name it: an inbox, a wallet, a bet slip, a microphone, a browser window. No landscape or characters. Failed pictures are the exception: they use the monochrome Firefly mark, not a picture of a picture.',
     },
     {
         title: 'Gray, from currentColor',
@@ -120,14 +120,14 @@ const RULES = [
     },
     {
         title: 'Flat',
-        body: 'No gradients, shadows, blur, 3D, textures or pixel art.',
+        body: 'No gradients, shadows, blur, 3D or textures. The Firefly mark used for failed pictures is the one allowed pixel drawing.',
     },
 ] as const;
 
 const PROPORTIONS = [
     {
         title: 'Glyph',
-        body: 'Drawn on a 48 grid with the art inside 4–44 and a 2px stroke at 48. The stroke scales with the glyph. The picture frame is 40×32 with radius 6; app tiles are 18×18 with a 4px gap.',
+        body: 'Drawn on a 48 grid with the art inside 4–44 and a 2px stroke at 48. The stroke scales with the glyph. Failed pictures centre the 15×15 Firefly mark (packages/assets/firefly-monochrome.svg) scaled to 40; app tiles are 18×18 with a 4px gap.',
     },
     {
         title: 'Avatar',
