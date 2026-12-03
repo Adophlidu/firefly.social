@@ -2,12 +2,43 @@
 
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import type { IconProps } from '@dimensiondev/icons/createIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { ModalEscapeContext } from '@dimensiondev/ui/ModalEscapeContext';
 import { cn } from '@dimensiondev/utils/cn';
 import { DialogTitle } from '@headlessui/react';
 import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, use, useLayoutEffect } from 'react';
+
+const LEADING_GLYPH_CLASS_NAME =
+    'absolute inset-0 size-full transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none';
+
+/**
+ * Close and back drawn in one box, so the button turns from one into the other when a modal
+ * moves between its first step and a later one. The button's `data-leading` picks the glyph.
+ */
+function LeadingIcon({ className, ...props }: IconProps) {
+    return (
+        <span className={cn('relative block', className)}>
+            <CloseIcon
+                {...props}
+                className={cn(
+                    LEADING_GLYPH_CLASS_NAME,
+                    'group-data-[leading=back]/leading:-rotate-90 group-data-[leading=back]/leading:scale-75 group-data-[leading=back]/leading:opacity-0',
+                )}
+            />
+            <ArrowLeftIcon
+                {...props}
+                className={cn(
+                    LEADING_GLYPH_CLASS_NAME,
+                    'rotate-90 scale-75 opacity-0 group-data-[leading=back]/leading:rotate-0 group-data-[leading=back]/leading:scale-100 group-data-[leading=back]/leading:opacity-100',
+                )}
+            />
+        </span>
+    );
+}
+
+LeadingIcon.displayName = 'LeadingIcon';
 
 export interface ModalTitleProps {
     className?: string;
@@ -55,23 +86,16 @@ export const ModalTitle = memo(function ModalTitle({
             data-slot="modal-title"
             className={cn('flex w-full items-center justify-center gap-2 rounded-t-xl p-4', className)}
         >
-            {enableClose ? (
+            {/* One button for both roles: swapping two buttons would drop keyboard focus on every step. */}
+            {enableClose || enableBack ? (
                 <IconButton
-                    icon={CloseIcon}
-                    label={t`Close`}
+                    icon={LeadingIcon}
+                    label={enableClose ? t`Close` : t`Back`}
                     size="lg"
                     disabled={buttonDisabled}
-                    onClick={() => onClose?.()}
-                    className="text-main"
-                />
-            ) : enableBack ? (
-                <IconButton
-                    icon={ArrowLeftIcon}
-                    label={t`Back`}
-                    size="lg"
-                    disabled={buttonDisabled}
-                    onClick={() => onBack?.()}
-                    className="text-main"
+                    data-leading={enableClose ? 'close' : 'back'}
+                    onClick={() => (enableClose ? onClose?.() : onBack?.())}
+                    className="group/leading text-main"
                 />
             ) : null}
             <div className="text-main h-6 min-w-0 shrink grow basis-0 text-center text-lg font-bold leading-snug">

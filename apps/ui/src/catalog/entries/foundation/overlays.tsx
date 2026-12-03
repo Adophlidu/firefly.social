@@ -157,6 +157,9 @@ import { ModalPanel } from '@dimensiondev/ui/ModalPanel';
                             <Swatch label="back">
                                 <ModalTitleDemo variant="back" />
                             </Swatch>
+                            <Swatch label="close to back">
+                                <ModalTitleDemo variant="steps" />
+                            </Swatch>
                         </>
                     ),
                     usage: `import { ModalTitle } from '@dimensiondev/ui/ModalTitle';

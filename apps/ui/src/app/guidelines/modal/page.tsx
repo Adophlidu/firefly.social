@@ -43,9 +43,10 @@ const RULES: readonly GuidelineRule[] = [
         detail: (
             <>
                 The top-left button is close (<code>enableClose</code>) or back (<code>enableBack</code> with{' '}
-                <code>onBack</code>), never both. Back is for a step inside the modal; the first step closes. One header
-                action goes in <code>titleActions</code> as an <code>IconButton size=&quot;lg&quot;</code> with a{' '}
-                <code>label</code>; never a bare clickable icon.
+                <code>onBack</code>), never both. Back is for a step inside the modal; the first step closes. It is one
+                button that turns from close into back, so keep the same title bar mounted across steps and switch the
+                two props instead of rendering a second header. One header action goes in <code>titleActions</code> as
+                an <code>IconButton size=&quot;lg&quot;</code> with a <code>label</code>; never a bare clickable icon.
             </>
         ),
     },
