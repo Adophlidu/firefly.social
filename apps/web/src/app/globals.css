@@ -424,7 +424,9 @@ body {
 }
 
 .tippy-card {
+    /* Content supplies the surface (e.g. HoverCardShell); drop Tippy's dark skin. */
     background: none !important;
+    color: inherit;
 }
 
 [data-hide-scrollbar] {

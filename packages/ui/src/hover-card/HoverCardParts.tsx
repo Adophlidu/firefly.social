@@ -21,8 +21,9 @@ export interface HoverCardLinkProps {
 export type HoverCardLinkComponent = ComponentType<HoverCardLinkProps>;
 
 // A border instead of a shadow separates the card from the page in both themes.
+// text-lightMain beats Tippy's default white text when the shell sits in a tippy-card.
 export const HOVER_CARD_SHELL_CLASS =
-    'flex w-[350px] flex-col gap-3 rounded-2xl border border-secondaryLine bg-primaryBottom p-4';
+    'text-lightMain flex w-[350px] flex-col gap-3 rounded-2xl border border-secondaryLine bg-primaryBottom p-4';
 
 /** Clicks inside the card must not reach the post link that hosts the trigger. */
 export function HoverCardShell({ className, children }: { className?: string; children: ReactNode }) {
