@@ -126,6 +126,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                     },
                 )}
                 aria-busy={isStreaming}
+                aria-current={isActive ? 'true' : undefined}
                 onClick={() => onSelect(session.sessionId)}
                 onKeyDown={(event) => {
                     if (event.key !== 'Enter' && event.key !== ' ') return;

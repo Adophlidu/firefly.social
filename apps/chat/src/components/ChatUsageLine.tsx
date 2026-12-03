@@ -1,8 +1,8 @@
 'use client';
 
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import { ChatReadOnlyTip } from '@dimensiondev/ui/ChatReadOnlyTip';
 import { IconButton } from '@dimensiondev/ui/IconButton';
-import { cn } from '@dimensiondev/utils/cn';
 import { formatCompactCount } from '@dimensiondev/utils/nFormatter';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -37,7 +37,7 @@ const UsageWarningText = memo(function UsageWarningText({
         return onRedeem ? (
             <Trans>
                 Only {remaining} credits left.{' '}
-                <button type="button" className="underline" onClick={onRedeem}>
+                <button type="button" className="text-highlight hover:underline" onClick={onRedeem}>
                     Redeem a code
                 </button>{' '}
                 to keep chatting.
@@ -50,7 +50,7 @@ const UsageWarningText = memo(function UsageWarningText({
     return onRedeem ? (
         <Trans>
             You've used {usageWarningPercent}% of your usage limit.{' '}
-            <button type="button" className="underline" onClick={onRedeem}>
+            <button type="button" className="text-highlight hover:underline" onClick={onRedeem}>
                 Redeem a code
             </button>{' '}
             to claim more.
@@ -74,13 +74,15 @@ export const ChatUsageLine = memo(function ChatUsageLine({
     // Only a critical reminder stays up, so only it gets a close button.
     const isDismissible = !usageCommandNotice && usageWarning?.level === 'critical';
 
-    const line = (
-        <p
-            className={cn(
-                'max-w-2xl text-center text-caption transition-colors',
-                isDismissible ? null : 'mb-2',
-                isWarning ? 'text-warn' : 'text-second',
-            )}
+    return (
+        <ChatReadOnlyTip
+            tone={isWarning ? 'warn' : 'default'}
+            className="mb-2"
+            action={
+                isDismissible ? (
+                    <IconButton icon={CloseIcon} size="sm" label={t`Dismiss`} onClick={onDismissUsageWarning} />
+                ) : undefined
+            }
         >
             {usageCommandNotice ? (
                 usageCommandNotice.kind === 'error' ? (
@@ -97,15 +99,6 @@ export const ChatUsageLine = memo(function ChatUsageLine({
             ) : (
                 <Trans>No history, memory, or wallet.</Trans>
             )}
-        </p>
-    );
-
-    if (!isDismissible) return line;
-
-    return (
-        <div className="mb-2 flex max-w-2xl items-center justify-center gap-1">
-            {line}
-            <IconButton icon={CloseIcon} size="sm" label={t`Dismiss`} onClick={onDismissUsageWarning} />
-        </div>
+        </ChatReadOnlyTip>
     );
 });

@@ -1160,6 +1160,25 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
                     render: <ChatHistoryDrawerDemo empty />,
                     usage: `<ChatHistoryDrawer open={open} onClose={onClose} onNewChat={onNewChat} sessions={[]} telegramTab />`,
                 },
+                {
+                    label: 'blank chat',
+                    description:
+                        'The open thread is a blank chat the server has no row for yet. The Chats tab pins a local New chat row above the list, marked active; selecting it closes the drawer. Pick another thread and reopen to see it go away.',
+                    render: <ChatHistoryDrawerDemo blank />,
+                    usage: `<ChatHistoryDrawer
+  open={open}
+  onClose={onClose}
+  onNewChat={onNewChat}
+  sessions={sessions}
+  activeSessionId={activeId}
+  isBlankChatActive={activeId === null}
+  onSelect={onSelect}
+  onRename={onRename}
+  onPin={onPin}
+  onArchive={onArchive}
+  onDelete={onDelete}
+/>`,
+                },
             ],
         },
         {
@@ -1370,7 +1389,7 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
             slug: 'chat-read-only-tip',
             title: 'Chat Read-Only Tip',
             description:
-                'Live @dimensiondev/ui/ChatReadOnlyTip — one-line tip under a read-only chat thread (archived, Telegram, shared snapshots). Not a card; the host supplies the copy and optional icon.',
+                'Live @dimensiondev/ui/ChatReadOnlyTip — one-line notice next to the chat composer: the tip under a read-only thread (archived, Telegram, shared snapshots), and also the usage reminder above the composer (`tone="warn"`, with an optional trailing `action` such as a dismiss button). Not a card; the host supplies the copy, optional icon and action.',
             examples: [
                 {
                     render: <ChatReadOnlyTipDemo />,
@@ -1379,6 +1398,31 @@ import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
 
 <ChatReadOnlyTip icon={<ArchiveIcon width={16} height={16} className="text-second" />}>
   This conversation is archived.
+</ChatReadOnlyTip>`,
+                },
+                {
+                    label: 'usage reminder',
+                    description:
+                        'The usage reminder apps/chat shows above the composer: `tone="warn"` colours the copy, the inline Redeem link uses `text-highlight hover:underline`, and the critical reminder (which does not hide by itself) gets a dismiss IconButton through `action`.',
+                    render: <ChatReadOnlyTipDemo usage />,
+                    usage: `import { ChatReadOnlyTip } from '@dimensiondev/ui/ChatReadOnlyTip';
+import { IconButton } from '@dimensiondev/ui/IconButton';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+
+<ChatReadOnlyTip tone="warn" className="mb-2">
+  You've used 85% of your usage limit.{' '}
+  <button type="button" className="text-highlight hover:underline" onClick={onRedeem}>
+    Redeem a code
+  </button>{' '}
+  to claim more.
+</ChatReadOnlyTip>
+
+<ChatReadOnlyTip
+  tone="warn"
+  className="mb-2"
+  action={<IconButton icon={CloseIcon} size="sm" label="Dismiss" onClick={onDismiss} />}
+>
+  Only 120 credits left. Redeem a code to keep chatting.
 </ChatReadOnlyTip>`,
                 },
             ],

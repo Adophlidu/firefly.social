@@ -14,7 +14,7 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { Dialog, Transition } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Fragment, memo, type ReactNode, useState } from 'react';
+import { Fragment, memo, type ReactNode, useMemo, useState } from 'react';
 
 import { IconButton } from '#/IconButton.js';
 
@@ -36,6 +36,11 @@ function ChatHistoryGroupLabel({ group }: { group: ChatHistoryTimeGroup }) {
 }
 
 type ChatHistoryTab = 'chats' | 'bookmarks' | 'telegram';
+
+/** Id of the local row the Chats tab pins for a blank chat; never sent to the server. */
+const BLANK_CHAT_SESSION_ID = '__blank_chat__';
+
+function noop() {}
 
 /** Rows the Chats tab shows when it links to a full list through `onViewAll`. */
 export const CHAT_HISTORY_DRAWER_LIMIT = 20;
@@ -225,6 +230,17 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     const { t } = useLingui();
     const { setRef } = useDisableScrollPassive();
     const [tab, setTab] = useState<ChatHistoryTab>('chats');
+    const blankChatTitle = t`New chat`;
+    const blankChatSession = useMemo<ChatHistorySession>(
+        () => ({
+            sessionId: BLANK_CHAT_SESSION_ID,
+            title: blankChatTitle,
+            isPinned: false,
+            pinnedAt: null,
+            updatedAt: new Date().toISOString(),
+        }),
+        [blankChatTitle],
+    );
     const rowHandlers: ChatHistoryRowHandlers = {
         activeSessionId,
         streamingSessionId,
@@ -367,16 +383,15 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                 ) : (
                                     <>
                                         {isBlankChatActive ? (
-                                            <div className="px-2 pt-2">
-                                                <button
-                                                    type="button"
-                                                    aria-current="true"
-                                                    className="bg-lightBg text-main flex min-h-12 w-full items-center rounded-xl px-3 py-2.5 text-left text-sm leading-5"
-                                                    onClick={onClose}
-                                                >
-                                                    <Trans>New chat</Trans>
-                                                </button>
-                                            </div>
+                                            <ul className="px-2 pt-2">
+                                                <ChatHistorySessionRow
+                                                    session={blankChatSession}
+                                                    isActive
+                                                    onSelect={onClose}
+                                                    onRename={noop}
+                                                    onDelete={noop}
+                                                />
+                                            </ul>
                                         ) : null}
                                         <ChatHistorySessionList
                                             sessions={chatSessions}

@@ -287,7 +287,7 @@ collectSavedArtifacts(message.parts).map((artifact) => <SavedArtifactCard key={a
             slug: 'post-draft',
             title: 'Post Draft',
             description:
-                'Live @dimensiondev/ui/PostDraftCard — @firefly/post-draft. An unsent post the agent wrote: a Draft badge, an optional version title and network, the text with its line breaks, and a character count that turns red past the network limit. Copy copies only the text. In the Firefly app the host adds "Edit & publish", which opens the composer with the text filled in; the card itself never publishes. One card per version; the payload carries the text, so there is nothing to fetch. It never rides in a user message.',
+                'Live @dimensiondev/ui/PostDraftCard — @firefly/post-draft. An unsent post the agent wrote: a ClientCardHeader with the version title (or Draft) over the network, a Draft badge when a title is shown, the text with its line breaks, and a character count that turns red past the network limit. Copy copies only the text. In the Firefly app the host adds "Edit & publish", which opens the composer with the text filled in; the card itself never publishes. One card per version; the payload carries the text, so there is nothing to fetch. It never rides in a user message.',
             examples: [
                 {
                     label: 'html comment',

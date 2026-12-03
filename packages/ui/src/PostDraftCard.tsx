@@ -11,7 +11,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { CLIENT_CARD_SHELL, ClientCardBadge } from '#/ClientCard.js';
+import { CLIENT_CARD_SHELL, ClientCardBadge, ClientCardHeader } from '#/ClientCard.js';
 import { countPostDraft, type PostDraftCardData, type PostDraftPlatform } from '#/postDraftCardData.js';
 
 export type { PostDraftCardData, PostDraftPlatform } from '#/postDraftCardData.js';
@@ -39,18 +39,24 @@ export const PostDraftCard = memo(function PostDraftCard({ data, onOpenComposer,
 
     return (
         <CardSurface className={cn(CLIENT_CARD_SHELL, className)}>
-            <div className="flex min-w-0 items-center gap-2">
-                <ClientCardBadge>
-                    <Trans>Draft</Trans>
-                </ClientCardBadge>
-                {title ? <span className="text-main min-w-0 truncate text-sm font-bold leading-5">{title}</span> : null}
-                {platform ? (
-                    <span className="text-second ms-auto flex shrink-0 items-center gap-1 text-xs leading-4">
-                        <SocialEntitySourceIcon source={platform} />
-                        {PLATFORM_NAME[platform]}
-                    </span>
-                ) : null}
-            </div>
+            <ClientCardHeader
+                title={title ?? <Trans>Draft</Trans>}
+                subtitle={
+                    platform ? (
+                        <span className="inline-flex items-center gap-1">
+                            <SocialEntitySourceIcon source={platform} />
+                            {PLATFORM_NAME[platform]}
+                        </span>
+                    ) : undefined
+                }
+                trailing={
+                    title ? (
+                        <ClientCardBadge>
+                            <Trans>Draft</Trans>
+                        </ClientCardBadge>
+                    ) : undefined
+                }
+            />
 
             <div className="text-main mt-2 whitespace-pre-wrap break-words text-sm leading-5">{text}</div>
 
