@@ -1,4 +1,5 @@
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { cn } from '@dimensiondev/utils/cn';
 import { first } from 'lodash-es';
 
@@ -19,14 +20,8 @@ export function EventResult({ event, className }: EventResultProps) {
     if (!outcome) return null;
 
     return (
-        <div
-            className={cn(
-                'flex size-[15px] items-center justify-center rounded-full text-white',
-                isUp ? 'bg-successSolid' : 'bg-dangerSolid',
-                className,
-            )}
-        >
+        <Badge tone={isUp ? 'success' : 'danger'} variant="solid" size="circle" className={className}>
             <ChevronDownIcon width={15} height={15} className={cn(isUp ? 'rotate-180' : '')} />
-        </div>
+        </Badge>
     );
 }

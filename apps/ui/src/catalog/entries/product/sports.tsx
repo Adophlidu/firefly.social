@@ -1,3 +1,5 @@
+import { ChartOddsPill } from '@dimensiondev/ui/ChartOddsPill';
+import { ColorInitial } from '@dimensiondev/ui/ColorInitial';
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportEventDetailSkeleton } from '@dimensiondev/ui/SportEventDetailSkeleton';
 import { SportFinalScore } from '@dimensiondev/ui/SportFinalScore';
@@ -9,6 +11,8 @@ import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
 import type { CatalogCategory } from '#/catalog/types.js';
 import { SportCellFooterDemo } from '#/components/catalog/product/sports/SportCellFooterDemo.js';
 import { SportLineSelectorDemo } from '#/components/catalog/product/sports/SportLineSelectorDemo.js';
+import { Swatch } from '#/components/catalog/shared/Swatch.js';
+import { SwatchGrid } from '#/components/catalog/shared/SwatchGrid.js';
 
 export const sportsCategory: CatalogCategory = {
     slug: 'sports',
@@ -16,6 +20,59 @@ export const sportsCategory: CatalogCategory = {
     label: 'Sports',
     description: 'Live-sports widgets — score displays, penalty shootouts, line selectors, and loading skeletons.',
     entries: [
+        {
+            slug: 'color-initial',
+            title: 'Color Initial',
+            description:
+                'Live @dimensiondev/ui/ColorInitial — a team mark: logo when available, otherwise the first letter of label on the team colour with readable text computed inside. Size and shape come from className.',
+            examples: [
+                {
+                    render: (
+                        <SwatchGrid>
+                            <Swatch label="initial">
+                                <ColorInitial
+                                    color="#E74C3C"
+                                    label="Lakers"
+                                    className="size-12 rounded-lg text-xl font-bold"
+                                />
+                            </Swatch>
+                            <Swatch label="circle">
+                                <ColorInitial
+                                    color="#2ECC71"
+                                    label="Celtics"
+                                    className="size-8 rounded-full text-xs font-bold"
+                                />
+                            </Swatch>
+                            <Swatch label="fallback">
+                                <ColorInitial label="TBD" className="size-12 rounded-lg text-xl font-bold" />
+                            </Swatch>
+                        </SwatchGrid>
+                    ),
+                    usage: `import { ColorInitial } from '@dimensiondev/ui/ColorInitial';
+
+<ColorInitial color={team.color} label={team.name} logo={team.logo} className="size-12 rounded-lg text-xl font-bold" />`,
+                },
+            ],
+        },
+        {
+            slug: 'chart-odds-pill',
+            title: 'Chart Odds Pill',
+            description:
+                'Live @dimensiondev/ui/ChartOddsPill — stacked name + odds for the sports price chart SideOddsLabel. Team colour fill with readable text computed inside; min-h 48px, max-w 6.5rem.',
+            examples: [
+                {
+                    render: (
+                        <div className="flex gap-3">
+                            <ChartOddsPill name="Lakers" odds="62%" color="#E74C3C" />
+                            <ChartOddsPill name="Celtics" odds="38%" color="#2ECC71" />
+                        </div>
+                    ),
+                    usage: `import { ChartOddsPill } from '@dimensiondev/ui/ChartOddsPill';
+
+<ChartOddsPill name={team.name} odds={pct} color={team.color} />`,
+                },
+            ],
+        },
         {
             slug: 'penalty-shootout-dots',
             title: 'Penalty Shootout Dots',

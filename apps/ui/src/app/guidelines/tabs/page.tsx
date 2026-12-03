@@ -62,11 +62,11 @@ const RULES: readonly GuidelineRule[] = [
         title: 'What is not a tab strip',
         detail: (
             <>
-                Two looks stay outside these components. Filter chips, filled with the highlight color when selected,
-                narrow the content below: the search prediction status and the bracket rounds. They are toggle buttons
-                with <code>aria-pressed</code>, not navigation. An icon switch, two icon-only squares that pick an
-                alternative inside a form, follows its Figma frame: the signup QR app picker. Anything else that
-                switches views is one of the three looks above.
+                Two looks stay outside these components. <code>FilterChip</code> / <code>FilterChips</code>, filled with
+                the highlight color when selected, narrow the content below: the search prediction status and the
+                bracket rounds. They are toggle buttons with <code>aria-pressed</code>, not navigation. An icon switch,
+                two icon-only squares that pick an alternative inside a form, follows its Figma frame: the signup QR app
+                picker. Anything else that switches views is one of the three looks above.
             </>
         ),
     },
@@ -95,8 +95,14 @@ export default function TabsGuidelinePage() {
                 </Specimen>
             </Section>
             <Section title="What is not a tab strip" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
-                <Specimen verdict="do" caption="Filter chips: toggle buttons that narrow the list below.">
+                <Specimen verdict="do" caption="FilterChip (md): toggle buttons that narrow the list below.">
                     <FilterChipSpecimen />
+                </Specimen>
+                <Specimen verdict="do" caption='FilterChip size="sm": SourceNav and token switchers.'>
+                    <FilterChipSpecimen size="sm" />
+                </Specimen>
+                <Specimen verdict="do" caption='FilterChip shape="pill": token Feeds / Holders / Transactions.'>
+                    <FilterChipSpecimen shape="pill" />
                 </Specimen>
                 <Specimen verdict="dont" caption="A hand-rolled underline row: use UnderlineTabs.">
                     <HandRolledUnderlineSpecimen />

@@ -78,4 +78,19 @@ export const COMPONENT_GUIDELINES: Record<string, { slug: string; title: string;
         title: 'Tabs',
         href: '/guidelines/tabs',
     },
+    'filter-chips': {
+        slug: 'tabs',
+        title: 'Tabs',
+        href: '/guidelines/tabs',
+    },
+    'color-initial': {
+        slug: 'badge',
+        title: 'Badge',
+        href: '/guidelines/badge',
+    },
+    'chart-odds-pill': {
+        slug: 'badge',
+        title: 'Badge',
+        href: '/guidelines/badge',
+    },
 };

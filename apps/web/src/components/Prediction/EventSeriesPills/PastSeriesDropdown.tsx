@@ -2,6 +2,7 @@
 
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { HistoryIcon } from '@dimensiondev/icons/HistoryIcon';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { cn } from '@dimensiondev/utils/cn';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
@@ -137,14 +138,8 @@ function PastOutcomeIcon({ outcome, className }: { outcome: PastOutcome; classNa
     const isUp = outcome === 'up';
 
     return (
-        <span
-            className={cn(
-                'flex shrink-0 items-center justify-center rounded-full text-white',
-                isUp ? 'bg-successSolid' : 'bg-dangerSolid',
-                className,
-            )}
-        >
+        <Badge tone={isUp ? 'success' : 'danger'} variant="solid" size="circle" className={cn('shrink-0', className)}>
             <ChevronDownIcon width={15} height={15} className={cn(isUp ? 'rotate-180' : '')} />
-        </span>
+        </Badge>
     );
 }

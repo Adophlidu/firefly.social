@@ -2,6 +2,7 @@
 
 import { actionButtonClassName, type ActionButtonStyle } from '@dimensiondev/ui/actionButtonClassName';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
+import { teamColorStyle } from '@dimensiondev/ui/teamColorStyle';
 import { memo } from 'react';
 
 export interface ActionButtonProps extends ClickableButtonProps, ActionButtonStyle {}
@@ -10,14 +11,19 @@ export const ActionButton = memo<ActionButtonProps>(function ActionButton({
     children,
     variant = 'primary',
     size = 'md',
+    color,
+    style,
     ref,
     ...props
 }) {
+    const colorStyle = color ? teamColorStyle(color) : undefined;
+
     return (
         <ClickableButton
             {...props}
             ref={ref}
-            className={actionButtonClassName({ variant, size, className: props.className })}
+            style={colorStyle ? { ...colorStyle, ...style } : style}
+            className={actionButtonClassName({ variant, size, color, className: props.className })}
         >
             {children}
         </ClickableButton>

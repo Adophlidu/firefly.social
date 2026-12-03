@@ -89,7 +89,7 @@ export const TakeTradeAction = memo(function TakeTradeAction({
         </>
     );
     const className =
-        'flex shrink-0 items-center gap-0.5 rounded-lg py-1 pl-1 pr-1.5 text-xs leading-[14px] text-[#875600] dark:text-commonWarn hover:bg-commonWarn/10';
+        'flex shrink-0 items-center gap-0.5 rounded-lg py-1 pl-1 pr-1.5 text-xs leading-[14px] text-warn hover:bg-commonWarn/10';
 
     if (href) {
         return (

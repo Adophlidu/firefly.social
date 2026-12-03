@@ -41,7 +41,7 @@ export function SourceNav<T>({
                     href={urlResolver(x)}
                     replace
                     selected={source === x}
-                    className="h-6 px-1.5 text-xs leading-6"
+                    size="sm"
                     onClick={
                         source === x ? (event: MouseEvent<HTMLAnchorElement>) => handleTabReselect(event) : undefined
                     }

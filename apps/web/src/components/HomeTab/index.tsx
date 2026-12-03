@@ -4,6 +4,7 @@ import { HomeTab, NetworkType, Source } from '@dimensiondev/enums';
 import { useIntersectionObserver } from '@dimensiondev/hooks/useIntersectionObserver';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ChevronCircleDownIcon } from '@dimensiondev/icons/ChevronCircleDownIcon';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
@@ -262,12 +263,9 @@ export function HomeTabs({
                                         component={TabLink}
                                         href={resolveHomeUrl(currentTab, x)}
                                         selected={isActive}
-                                        className={cn(
-                                            'shrink-0 justify-center whitespace-nowrap text-xs',
-                                            // 32px to the eye, the row's full 44px to a thumb (#11829 M4); the
-                                            // scroller is stretched to the row so it does not clip the target
-                                            "max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']",
-                                        )}
+                                        size="sm"
+                                        touchTarget
+                                        className="shrink-0 justify-center whitespace-nowrap"
                                         onClick={(event) => {
                                             if (isActive) {
                                                 handleTabReselect(event);
@@ -286,9 +284,14 @@ export function HomeTabs({
                                         {x === Source.Swap && !hasOpenSwap ? (
                                             <span className="relative">
                                                 {resolveSourceUIName(x)}
-                                                <span className="absolute -top-2 right-[-18px] rounded-full bg-dangerSolid px-1 py-0.5 text-[9px] leading-[9px] text-white">
+                                                <Badge
+                                                    tone="danger"
+                                                    variant="solid"
+                                                    size="new"
+                                                    className="absolute -top-2 right-[-18px]"
+                                                >
                                                     <Trans>New</Trans>
-                                                </span>
+                                                </Badge>
                                             </span>
                                         ) : (
                                             resolveSourceUIName(x)

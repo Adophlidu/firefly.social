@@ -4,9 +4,8 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
-import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { Trans } from '@lingui/react/macro';
-import { type CSSProperties, memo, type ReactNode, useMemo } from 'react';
+import { memo, type ReactNode, useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
@@ -33,16 +32,8 @@ const LIVE_COLOR = '#ff564d';
 /** Win-rate badge filled with the team's national color; non-interactive (the card wraps it). */
 function PercentBadge({ team, percent }: { team: FifaBracketTeam | null; percent: number }) {
     const color = team?.teamColor.trim();
-    const style: CSSProperties | undefined = color
-        ? { backgroundColor: color, color: getReadableTextColor(color) }
-        : undefined;
     return (
-        <Badge
-            tone="highlight"
-            variant="solid"
-            className="h-6 w-12 justify-center rounded-lg md:h-8 md:w-[66px] md:text-small"
-            style={style}
-        >
+        <Badge tone="highlight" variant="solid" size="percent" color={color || undefined}>
             {formatPercent(percent)}
         </Badge>
     );

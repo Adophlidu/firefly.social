@@ -63,7 +63,8 @@ export const Feeds = memo<Props>(function Feeds({ address, symbol, name, ...prop
                     <FilterChip
                         key={x}
                         component={Link}
-                        className="h-7 min-w-10 shrink-0 justify-center gap-1.5 rounded-full px-3 text-xs font-medium leading-none"
+                        shape="pill"
+                        className="shrink-0 gap-1.5"
                         href={resolveTab(pathname, params, x)}
                         selected={source === x}
                         onClick={(e) => {

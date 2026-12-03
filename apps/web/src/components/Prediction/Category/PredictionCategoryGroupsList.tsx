@@ -3,15 +3,13 @@
 import '@dimensiondev/ui/FootballLoading.css';
 
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
-import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
-import { type CSSProperties, memo } from 'react';
+import { memo } from 'react';
 
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import { formatFifaAdvancePercent } from '#/helpers/prediction/category/fifaGroups.js';
@@ -56,42 +54,27 @@ function TeamFlag({ team }: { team: FifaGroupScoreTeam }) {
     );
 }
 
-function getAdvancingStyle(team: FifaGroupScoreTeam): CSSProperties | undefined {
-    const color = team.team_color?.trim();
-    if (!color) return undefined;
-    return { backgroundColor: color, color: getReadableTextColor(color) };
-}
-
 const AdvanceProbabilityButton = memo<{
     team: FifaGroupScoreTeam;
     className: string;
 }>(function AdvanceProbabilityButton({ team, className }) {
     const marketSlug = team.advance_market_slug?.trim();
     const teamColor = team.team_color?.trim();
-    const sharedProps = {
-        'data-prevent-progress': true as const,
-        disabled: !marketSlug,
-        onClick: () => {
-            if (!marketSlug) return;
-            void openPredictionPage(marketSlug, { outcome: 0 });
-        },
-    };
-
-    if (teamColor) {
-        return (
-            <ClickableButton
-                type="button"
-                className={cn('flex items-center justify-center text-white', className)}
-                style={getAdvancingStyle(team)}
-                {...sharedProps}
-            >
-                {formatFifaAdvancePercent(team)}
-            </ClickableButton>
-        );
-    }
 
     return (
-        <ActionButton variant="primary" size="sm" className={cn('min-w-0', className)} {...sharedProps}>
+        <ActionButton
+            type="button"
+            variant="primary"
+            size="sm"
+            color={teamColor || undefined}
+            className={cn('min-w-0', className)}
+            data-prevent-progress
+            disabled={!marketSlug}
+            onClick={() => {
+                if (!marketSlug) return;
+                void openPredictionPage(marketSlug, { outcome: 0 });
+            }}
+        >
             {formatFifaAdvancePercent(team)}
         </ActionButton>
     );

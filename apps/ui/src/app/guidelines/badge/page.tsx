@@ -1,5 +1,7 @@
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Badge } from '@dimensiondev/ui/Badge';
+import { ChartOddsPill } from '@dimensiondev/ui/ChartOddsPill';
+import { ColorInitial } from '@dimensiondev/ui/ColorInitial';
 import { CountBadge } from '@dimensiondev/ui/CountBadge';
 
 import { type GuidelineRule, RuleList, Specimen } from '#/app/guidelines/RuleList.js';
@@ -46,12 +48,13 @@ const RULES: readonly GuidelineRule[] = [
         ),
     },
     {
-        title: 'Two sizes',
+        title: 'Sizes and team colour',
         detail: (
             <>
-                <code>md</code> (20px, 12px text, the default) in rows, lists and headers; <code>sm</code> (14px, 10px
-                text) for a rank next to a token name. Do not override the height, radius, font size or colors with
-                classes; spacing such as <code>ml-2.5</code> is fine.
+                <code>md</code> (20px, default) in rows; <code>sm</code> (14px) for a rank; <code>circle</code> for a
+                15px outcome icon; <code>new</code> for the HomeTab pill; <code>percent</code> for bracket win rates.
+                Pass <code>color</code> for a team fill — readable text is computed inside. Do not override height,
+                radius, font size or colors with classes; spacing such as <code>ml-2.5</code> is fine.
             </>
         ),
     },
@@ -91,8 +94,17 @@ export default function BadgeGuidelinePage() {
                 <Badge tone="danger">Danger</Badge>
                 <Badge tone="warn">Warn</Badge>
                 <Badge variant="solid">Solid</Badge>
+                <Badge tone="success" variant="solid">
+                    Won
+                </Badge>
                 <Badge tone="highlight" variant="solid" size="sm">
                     Rank #1
+                </Badge>
+                <Badge tone="danger" variant="solid" size="new">
+                    New
+                </Badge>
+                <Badge color="#2ECC71" size="percent">
+                    68%
                 </Badge>
                 <CountBadge count={8} />
             </Section>
@@ -129,6 +141,24 @@ export default function BadgeGuidelinePage() {
                 </Specimen>
                 <Specimen verdict="dont" caption="Tone as decoration: warn on a plain fact.">
                     <Badge tone="warn">Multichain</Badge>
+                </Specimen>
+            </Section>
+            <Section title="Team colour marks" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
+                <Specimen
+                    verdict="do"
+                    caption="ColorInitial: logo or initial on the team colour; contrast is computed inside."
+                >
+                    <div className="flex items-center gap-3">
+                        <ColorInitial color="#E74C3C" label="Lakers" className="size-12 rounded-lg text-xl font-bold" />
+                        <ColorInitial
+                            color="#2ECC71"
+                            label="Celtics"
+                            className="size-8 rounded-full text-xs font-bold"
+                        />
+                    </div>
+                </Specimen>
+                <Specimen verdict="do" caption="ChartOddsPill: stacked name + odds for the sports price chart.">
+                    <ChartOddsPill name="Lakers" odds="62%" color="#E74C3C" />
                 </Specimen>
             </Section>
         </main>

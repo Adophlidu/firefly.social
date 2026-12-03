@@ -31,7 +31,7 @@
     --color-secondary-success: 24 195 123; /* #18C37B */
     --color-second: #666666;
     --color-danger: 184 0 38; /* #b80026 */
-    --color-warn: 149 102 0; /* #956600 */
+    --color-warn: 135 86 0; /* #875600 */
     /* Prediction up/down pair (Figma 85151:45725), deliberately apart from success / fail. */
     --color-prediction-success: 72 173 60; /* #48ad3c */
     --color-prediction-fail: 255 86 77; /* #ff564d */
@@ -233,7 +233,7 @@
     --color-secondary-success: 24 195 123; /* #18c37b */
     --color-second: #666666;
     --color-danger: 184 0 38; /* #b80026 */
-    --color-warn: 149 102 0; /* #956600 */
+    --color-warn: 135 86 0; /* #875600 */
     /* Prediction up/down pair (Figma 85151:45725), deliberately apart from success / fail. */
     --color-prediction-success: 72 173 60; /* #48ad3c */
     --color-prediction-fail: 255 86 77; /* #ff564d */

@@ -36,7 +36,7 @@ export const TakeSwapCard = memo(function TakeSwapCard({ context }: { context: T
             <div onClick={stopPropagation}>
                 <SwapButton
                     loginRequired
-                    className="!ml-0 flex items-center gap-0.5 !rounded-lg bg-transparent !p-0 !pr-1.5 !text-xs !font-normal !leading-[14px] !text-[#875600] dark:!text-commonWarn"
+                    className="!ml-0 flex items-center gap-0.5 !rounded-lg bg-transparent !p-0 !pr-1.5 !text-xs !font-normal !leading-[14px] !text-warn"
                     swapProps={{
                         entry: SwapAccessPath.CopyTrade,
                         chainId: fromChainId,

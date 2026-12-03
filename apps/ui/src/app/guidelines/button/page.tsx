@@ -16,12 +16,14 @@ const RULES: readonly GuidelineRule[] = [
         ),
     },
     {
-        title: 'Three variants',
+        title: 'Variants',
         detail: (
             <>
                 <code>primary</code> for the action the user came to do, at most one per group; <code>secondary</code>{' '}
-                for Cancel, Back or Skip, placed before the primary; <code>danger</code> for an action that deletes or
-                disconnects something.
+                for Cancel, Back or Skip, placed before the primary; <code>danger</code> / <code>success</code> for
+                destructive or confirm-buy actions; <code>dangerSoft</code> / <code>successSoft</code> for the tinted
+                prediction buy pair. Pass <code>color</code> for a team-coloured fill — readable text is computed inside
+                the component.
             </>
         ),
     },
@@ -125,6 +127,24 @@ export default function ButtonGuidelinePage() {
                 </Specimen>
                 <Specimen verdict="do" caption="danger for an action that deletes or disconnects something.">
                     <ActionButton variant="danger">Disconnect</ActionButton>
+                </Specimen>
+                <Specimen verdict="do" caption="success / successSoft / dangerSoft for prediction buy pairs.">
+                    <div className="flex w-full flex-col gap-2">
+                        <ActionButton variant="success">Buy Yes</ActionButton>
+                        <div className="flex gap-2">
+                            <ActionButton variant="successSoft" size="sm" className="min-w-0 flex-1">
+                                Buy Yes
+                            </ActionButton>
+                            <ActionButton variant="dangerSoft" size="sm" className="min-w-0 flex-1">
+                                Buy No
+                            </ActionButton>
+                        </div>
+                    </div>
+                </Specimen>
+                <Specimen verdict="do" caption="color fills with the team colour; text contrast is computed inside.">
+                    <ActionButton color="#E74C3C" size="sm" className="min-w-0 flex-1">
+                        LAL 62¢
+                    </ActionButton>
                 </Specimen>
                 <Specimen
                     verdict="dont"

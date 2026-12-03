@@ -1,9 +1,9 @@
 'use client';
 
 import { BetsPriceTimeRange } from '@dimensiondev/enums';
+import { ChartOddsPill } from '@dimensiondev/ui/ChartOddsPill';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -11,7 +11,6 @@ import { scaleLinear, scaleTime } from 'd3-scale';
 import { curveMonotoneX, line } from 'd3-shape';
 import dayjs from 'dayjs';
 import { AnimatePresence, motion } from 'framer-motion';
-import type { CSSProperties } from 'react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { STALE_TIMES } from '#/constants/query.js';
@@ -309,13 +308,6 @@ function SideOddsLabel({
     top: number;
     left: number;
 }) {
-    const validColor = isValidHexColor(color) ? color : '#8B5CF6';
-    const textColor = getReadableTextColor(validColor);
-    const pillStyle: CSSProperties = {
-        backgroundColor: validColor,
-        color: textColor,
-    };
-
     return (
         <motion.div
             className="pointer-events-none absolute left-0 top-0 z-10"
@@ -332,10 +324,7 @@ function SideOddsLabel({
             }}
             exit={{ opacity: 0, transition: { duration: 0.1 } }}
         >
-            <div className="flex flex-col rounded-lg px-2 py-0.5" style={pillStyle}>
-                <span className="max-w-[6.5rem] truncate text-xs font-medium leading-4">{name}</span>
-                <span className="whitespace-nowrap text-lg font-semibold leading-7">{pct}</span>
-            </div>
+            <ChartOddsPill name={name} odds={pct} color={color} />
         </motion.div>
     );
 }

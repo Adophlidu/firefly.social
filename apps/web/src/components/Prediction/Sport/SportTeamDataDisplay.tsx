@@ -3,18 +3,17 @@
 import { Locale } from '@dimensiondev/enums';
 import type { PenaltyKickOutcome, PenaltyShootout } from '@dimensiondev/polymarket/types';
 import { Badge } from '@dimensiondev/ui/Badge';
+import { ColorInitial } from '@dimensiondev/ui/ColorInitial';
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
 import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
 import { cn } from '@dimensiondev/utils/cn';
 import { getDayjsLocaleName } from '@dimensiondev/utils/dayjsLocale';
-import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { memo, useMemo } from 'react';
 
-import { Image } from '#/components/Image.js';
 import { getPenaltyScore } from '#/helpers/prediction/penaltyShootout.js';
 import {
     compareScorePair,
@@ -36,12 +35,6 @@ interface SportTeamDataDisplayProps {
     event: BetsEventDataForUI;
 }
 
-function isValidHexColor(color: string | undefined): color is string {
-    if (!color) return false;
-    const hex = color.trim();
-    return /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(hex);
-}
-
 function TeamColumn({
     team,
     fallbackLabel,
@@ -56,8 +49,6 @@ function TeamColumn({
     const resolveTeamName = useLocalizedSportsTeamName();
     const label = (team.name ? resolveTeamName(team.name) : '') || team.abbreviation || fallbackLabel;
     const hasPenaltyDots = !!penaltyOutcomes && penaltyOutcomes.length > 0;
-    const validColor = isValidHexColor(team.color) ? team.color : '#666666';
-    const textColor = getReadableTextColor(validColor);
 
     return (
         <div
@@ -66,27 +57,12 @@ function TeamColumn({
             )}
         >
             <div className="flex min-h-[81px] w-full max-w-[156px] flex-col items-center justify-center gap-2">
-                <div
-                    className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg"
-                    style={{
-                        backgroundColor: team.logo ? undefined : validColor,
-                    }}
-                >
-                    {team.logo ? (
-                        <Image
-                            src={team.logo}
-                            alt={label}
-                            width={48}
-                            height={48}
-                            className="size-full rounded-lg object-contain"
-                            fallback="square"
-                        />
-                    ) : (
-                        <span className="text-xl font-bold" style={{ color: textColor }} aria-hidden="true">
-                            {label[0] || '?'}
-                        </span>
-                    )}
-                </div>
+                <ColorInitial
+                    color={team.color}
+                    label={label}
+                    logo={team.logo}
+                    className="size-12 rounded-lg text-xl font-bold"
+                />
                 <p
                     className={cn(
                         'w-full max-w-[156px] truncate text-center text-small font-semibold leading-4',

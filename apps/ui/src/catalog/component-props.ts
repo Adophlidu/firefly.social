@@ -14,15 +14,21 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
     'action-button': [
         {
             name: 'variant',
-            type: '"primary" | "secondary" | "danger"',
+            type: '"primary" | "secondary" | "danger" | "success" | "successSoft" | "dangerSoft"',
             default: '"primary"',
-            description: 'Button variant: primary for the main action, secondary for cancel/back, danger for delete',
+            description:
+                'Button variant: primary for the main action, secondary for cancel/back, danger/success for solid outcomes, *Soft for tinted prediction buys',
         },
         {
             name: 'size',
             type: '"sm" | "md" | "lg"',
             default: '"md"',
             description: 'Button size: sm (32px) for inline, md (40px) for modals/forms, lg (48px) for sheets',
+        },
+        {
+            name: 'color',
+            type: 'string',
+            description: 'Optional team/outcome hex fill; readable text colour is computed inside',
         },
         {
             name: 'loading',
@@ -40,6 +46,36 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
             name: 'className',
             type: 'string',
             description: 'Additional CSS classes (e.g., "w-auto flex-none" for content width)',
+        },
+    ],
+    'filter-chips': [
+        {
+            name: 'selected',
+            type: 'boolean',
+            description: 'Whether the chip is selected (bg-highlight when true)',
+        },
+        {
+            name: 'size',
+            type: '"md" | "sm"',
+            default: '"md"',
+            description: 'md (32px) default; sm (24px) for SourceNav and token switchers',
+        },
+        {
+            name: 'shape',
+            type: '"default" | "pill"',
+            default: '"default"',
+            description: 'pill is a 28px fully-rounded chip for token Feeds/Holders/Transactions',
+        },
+        {
+            name: 'touchTarget',
+            type: 'boolean',
+            default: 'false',
+            description: 'Extends the hit area to 44px tall on mobile without changing the visible chip',
+        },
+        {
+            name: 'component',
+            type: 'ElementType',
+            description: 'Render as a link (or other element) instead of a button',
         },
     ],
     'icon-button': [
@@ -226,8 +262,8 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
     badge: [
         {
             name: 'tone',
-            type: '"main" | "highlight" | "success" | "warning" | "danger"',
-            default: '"main"',
+            type: '"neutral" | "highlight" | "success" | "danger" | "warn"',
+            default: '"neutral"',
             description: 'Badge color tone',
         },
         {
@@ -238,9 +274,14 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
         },
         {
             name: 'size',
-            type: '"sm" | "md"',
+            type: '"sm" | "md" | "circle" | "new" | "percent"',
             default: '"md"',
-            description: 'Badge size: sm (14px) or md (20px)',
+            description: 'Badge size: sm/md text labels, circle icon, new pill, percent cell',
+        },
+        {
+            name: 'color',
+            type: 'string',
+            description: 'Optional team/outcome hex fill; readable text colour is computed inside',
         },
     ],
     field: [

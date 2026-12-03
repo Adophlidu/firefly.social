@@ -133,7 +133,7 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
             {showTrade ? (
                 <SwapButton
                     loginRequired
-                    className="!ml-0 flex items-center gap-1 !rounded-lg bg-transparent !p-0 !text-[12px] !font-normal !leading-5 !text-[#875600] dark:!text-commonWarn"
+                    className="!ml-0 flex items-center gap-1 !rounded-lg bg-transparent !p-0 !text-[12px] !font-normal !leading-5 !text-warn"
                     swapProps={{
                         entry: SwapAccessPath.CopyTrade,
                         // Mirror the recorded trade, sells included: from_token is

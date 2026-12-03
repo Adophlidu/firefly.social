@@ -36,6 +36,18 @@
             "types": "./src/FilterChips.tsx",
             "import": "./src/FilterChips.tsx"
         },
+        "./ColorInitial": {
+            "types": "./src/ColorInitial.tsx",
+            "import": "./src/ColorInitial.tsx"
+        },
+        "./ChartOddsPill": {
+            "types": "./src/ChartOddsPill.tsx",
+            "import": "./src/ChartOddsPill.tsx"
+        },
+        "./teamColorStyle": {
+            "types": "./src/teamColorStyle.ts",
+            "import": "./src/teamColorStyle.ts"
+        },
         "./actionButtonClassName": {
             "types": "./src/actionButtonClassName.ts",
             "import": "./src/actionButtonClassName.ts"

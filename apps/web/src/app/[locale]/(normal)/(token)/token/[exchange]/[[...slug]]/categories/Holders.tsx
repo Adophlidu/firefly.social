@@ -117,7 +117,8 @@ export const Holders = memo<Props>(function Holders({ chainId, address, ...props
                         <FilterChip
                             key={x.value}
                             component={Link}
-                            className="h-7 min-w-10 shrink-0 justify-center gap-1.5 rounded-full px-3 text-xs font-medium leading-none"
+                            shape="pill"
+                            className="shrink-0 gap-1.5"
                             href={resolveTab(pathname, params, x.value)}
                             selected={selected}
                             onClick={(e) => {

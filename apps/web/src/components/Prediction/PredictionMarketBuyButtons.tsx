@@ -1,8 +1,8 @@
 'use client';
 
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -81,20 +81,13 @@ export const PredictionMarketBuyButtons = memo<PredictionMarketBuyButtonsProps>(
     return (
         <div className={cn('flex', isLarge ? 'gap-4' : 'gap-2', className)}>
             {outcomes.map((outcome, i) => {
+                const isYes = i === 0;
                 return (
-                    <ClickableButton
+                    <ActionButton
                         key={`${outcome.id}-${i}`}
-                        className={cn(
-                            'flex min-w-0 flex-1 shrink-0 items-center justify-center gap-1 truncate px-3 font-bold hover:opacity-80',
-                            isLarge ? 'h-12 rounded-full text-base text-white' : 'h-9 rounded-lg text-sm',
-                            i === 0
-                                ? isLarge
-                                    ? 'bg-successSolid'
-                                    : 'bg-success/20 text-success'
-                                : isLarge
-                                  ? 'bg-dangerSolid'
-                                  : 'bg-danger/20 text-danger',
-                        )}
+                        variant={isYes ? (isLarge ? 'success' : 'successSoft') : isLarge ? 'danger' : 'dangerSoft'}
+                        size={isLarge ? 'lg' : 'sm'}
+                        className="min-w-0 flex-1 shrink-0 truncate px-3 hover:opacity-80"
                         data-prevent-progress
                         onClick={() => {
                             if (market.slug) {
@@ -111,7 +104,7 @@ export const PredictionMarketBuyButtons = memo<PredictionMarketBuyButtonsProps>(
                         ) : (
                             <Trans>Buy {outcome.label}</Trans>
                         )}
-                    </ClickableButton>
+                    </ActionButton>
                 );
             })}
         </div>

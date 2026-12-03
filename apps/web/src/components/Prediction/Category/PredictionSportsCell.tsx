@@ -5,19 +5,18 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { LiveIcon } from '@dimensiondev/icons/LiveIcon';
 import type { PenaltyKickOutcome } from '@dimensiondev/polymarket/types';
+import { ActionButton, type ActionButtonProps } from '@dimensiondev/ui/ActionButton';
 import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
 import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
-import { actionButtonClassName } from '@dimensiondev/ui/actionButtonClassName';
-import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
+import { isValidHexColor } from '@dimensiondev/ui/teamColorStyle';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { cn } from '@dimensiondev/utils/cn';
-import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { type CSSProperties, memo, type MouseEvent, type ReactNode } from 'react';
+import { memo, type MouseEvent, type ReactNode } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { PredictionBookmarkButton } from '#/components/Prediction/PredictionBookmarkButton.js';
@@ -40,12 +39,6 @@ interface Props {
     className?: string;
     onLinkClick?: () => void;
     prefetch?: boolean;
-}
-
-function isValidHexColor(color: string | undefined): color is string {
-    if (!color) return false;
-    const hex = color.replace('#', '').trim();
-    return /^[0-9A-Fa-f]{3}$|^[0-9A-Fa-f]{6}$/.test(hex);
 }
 
 export const PredictionSportsCell = memo<Props>(function PredictionSportsCell({
@@ -310,11 +303,11 @@ const AnimatedPriceCents = memo<{ priceCents: string; className?: string }>(func
     );
 });
 
-interface SportsOutcomePriceButtonProps extends ClickableButtonProps {
+interface SportsOutcomePriceButtonProps extends Omit<ActionButtonProps, 'color' | 'size'> {
     marketSlug?: string;
     outcomeIndex?: number;
     className: string;
-    style?: CSSProperties;
+    color?: string;
     children: ReactNode;
 }
 
@@ -322,7 +315,7 @@ const SportsOutcomePriceButton = memo<SportsOutcomePriceButtonProps>(function Sp
     marketSlug,
     outcomeIndex = 0,
     className,
-    style,
+    color,
     children,
     ...rest
 }) {
@@ -332,10 +325,11 @@ const SportsOutcomePriceButton = memo<SportsOutcomePriceButtonProps>(function Sp
     }, [marketSlug, outcomeIndex]);
 
     return (
-        <ClickableButton
+        <ActionButton
             type="button"
-            className={cn('pointer-events-auto relative z-20', className)}
-            style={style}
+            size="sm"
+            color={color}
+            className={cn('pointer-events-auto relative z-20 min-w-0', className)}
             data-prevent-progress
             loading={loading}
             onClick={(event) => {
@@ -346,7 +340,7 @@ const SportsOutcomePriceButton = memo<SportsOutcomePriceButtonProps>(function Sp
             {...rest}
         >
             {children}
-        </ClickableButton>
+        </ActionButton>
     );
 });
 
@@ -400,21 +394,8 @@ const OutcomePriceButton = memo<{
                     <SportsOutcomePriceButton
                         marketSlug={team.marketSlug}
                         outcomeIndex={team.outcomeIndex}
-                        className={cn(
-                            validColor
-                                ? 'flex items-center justify-center gap-1 rounded-lg px-2 text-sm'
-                                : actionButtonClassName({
-                                      variant: 'primary',
-                                      size: 'sm',
-                                      className: 'gap-1',
-                                  }),
-                            className,
-                        )}
-                        style={
-                            validColor
-                                ? { backgroundColor: validColor, color: getReadableTextColor(validColor) }
-                                : undefined
-                        }
+                        color={validColor}
+                        className={cn('gap-1 px-2', className)}
                     >
                         {abbreviation ? (
                             <span className="min-w-0 truncate font-medium" ref={ref}>

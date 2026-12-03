@@ -32,7 +32,7 @@ export function ClubTypeTab(props: HTMLProps<HTMLDivElement>) {
                     href={resolveSearchUrl(searchKeyword, searchType, source, value)}
                     replace
                     selected={value === clubType}
-                    className="h-6 px-1.5 text-xs leading-6"
+                    size="sm"
                     onClick={value === clubType ? (event) => handleTabReselect(event) : undefined}
                 >
                     {{

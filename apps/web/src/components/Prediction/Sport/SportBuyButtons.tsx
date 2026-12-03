@@ -1,13 +1,12 @@
 'use client';
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { cn } from '@dimensiondev/utils/cn';
-import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { Trans } from '@lingui/react/macro';
-import { memo, type ReactNode } from 'react';
+import { memo, type CSSProperties, type ReactNode } from 'react';
 
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import { abbreviateOutcomeLabel, formatLine, isSportWinnerMarket } from '#/helpers/prediction/sportScoreUtils.js';
@@ -185,12 +184,23 @@ const SportBuyButton = memo(function SportBuyButton({
         await openPredictionPage(slug, { outcome, conditionId, eventSlug });
     }, [slug, outcome, conditionId, eventSlug]);
 
+    const softStyle: CSSProperties | undefined = softColor
+        ? {
+              backgroundColor: isDarkMode ? 'rgb(38 42 52)' : 'rgb(230 230 237)',
+              color: 'var(--color-light-main, #181818)',
+          }
+        : variant === 'soft'
+          ? { backgroundColor: `${color}20`, color: 'var(--color-light-main, #181818)' }
+          : undefined;
+
     return (
         <TextOverflowTooltip content={<span className="text-sm font-bold uppercase">{label}</span>}>
             {(ref) => (
-                <ClickableButton
+                <ActionButton
+                    size="sm"
+                    color={variant === 'solid' && !softColor ? color : undefined}
                     className={cn(
-                        'flex min-w-0 items-center justify-center gap-1 overflow-hidden rounded-lg px-2 py-1.5 text-sm font-bold leading-6',
+                        'h-auto min-w-0 overflow-hidden rounded-lg px-2 py-1.5 text-sm font-bold leading-6',
                         variant === 'solid'
                             ? compact
                                 ? cn('w-[120px] flex-none', { 'max-md:w-auto max-md:flex-1': !!responsiveFullWidth })
@@ -201,16 +211,7 @@ const SportBuyButton = memo(function SportBuyButton({
                             : '',
                         variant === 'soft' ? (compact ? 'max-w-[120px] flex-none' : 'flex-1') : '',
                     )}
-                    style={
-                        softColor
-                            ? {
-                                  backgroundColor: isDarkMode ? 'rgb(38 42 52)' : 'rgb(230 230 237)',
-                                  color: 'var(--color-light-main, #181818)',
-                              }
-                            : variant === 'soft'
-                              ? { backgroundColor: `${color}20`, color: 'var(--color-light-main, #181818)' }
-                              : { backgroundColor: color, color: getReadableTextColor(color) }
-                    }
+                    style={softStyle}
                     data-prevent-progress
                     type="button"
                     loading={loading}
@@ -226,7 +227,7 @@ const SportBuyButton = memo(function SportBuyButton({
                         // -my-1 cancels AnimatedText's inner py-1 so the button height is unchanged.
                         <AnimatedText className="-my-1 shrink-0" text={formatCents(price)} />
                     ) : null}
-                </ClickableButton>
+                </ActionButton>
             )}
         </TextOverflowTooltip>
     );

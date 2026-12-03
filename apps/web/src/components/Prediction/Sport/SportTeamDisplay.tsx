@@ -1,10 +1,9 @@
 'use client';
 
+import { ColorInitial } from '@dimensiondev/ui/ColorInitial';
 import { cn } from '@dimensiondev/utils/cn';
-import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { memo } from 'react';
 
-import { Image } from '#/esm/Image.js';
 import type { SportTeam } from '#/types/prediction.js';
 
 interface SportTeamDisplayProps {
@@ -13,45 +12,16 @@ interface SportTeamDisplayProps {
     className?: string;
 }
 
-function isValidHexColor(color: string | undefined): color is string {
-    if (!color) return false;
-    const hex = color.trim();
-    return /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(hex);
-}
-
 function TeamLogo({ team, size = 32 }: { team: SportTeam; size?: number }) {
-    const validColor = isValidHexColor(team.color) ? team.color : '#f0f0f0';
-    const bgColor = team.color ? `${validColor}15` : '#f0f0f0';
-    const textColor = getReadableTextColor(validColor);
-
     return (
-        <div
-            className="flex shrink-0 items-center justify-center rounded-full"
-            style={{
-                width: size,
-                height: size,
-                backgroundColor: bgColor,
-            }}
-        >
-            {team.logo ? (
-                <Image
-                    unoptimized
-                    src={team.logo}
-                    alt={team.name || team.abbreviation || ''}
-                    width={size * 0.6}
-                    height={size * 0.6}
-                />
-            ) : (
-                <div
-                    className="flex size-full items-center justify-center rounded-full"
-                    style={{ backgroundColor: validColor }}
-                >
-                    <span className="text-xs font-bold" style={{ color: textColor }} aria-hidden="true">
-                        {(team.name || team.abbreviation || '?')[0]}
-                    </span>
-                </div>
-            )}
-        </div>
+        <ColorInitial
+            color={team.color}
+            label={team.name || team.abbreviation || '?'}
+            logo={team.logo}
+            fallbackColor="#f0f0f0"
+            className="shrink-0 rounded-full text-xs font-bold"
+            style={{ width: size, height: size }}
+        />
     );
 }
 

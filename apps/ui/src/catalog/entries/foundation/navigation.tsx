@@ -1,3 +1,4 @@
+import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 import { TimelineTitle } from '@dimensiondev/ui/TimelineTitle';
 
 import type { CatalogCategory } from '#/catalog/types.js';
@@ -7,6 +8,7 @@ import { ChannelTabsDemo } from '#/components/catalog/foundation/navigation/Chan
 import { ConditionalLinkDemo } from '#/components/catalog/foundation/navigation/ConditionalLinkDemo.js';
 import { DetailPageHeaderDemo } from '#/components/catalog/foundation/navigation/DetailPageHeaderDemo.js';
 import { ExternalLinkDemo } from '#/components/catalog/foundation/navigation/ExternalLinkDemo.js';
+import { FilterChipsDemo } from '#/components/catalog/foundation/navigation/FilterChipsDemo.js';
 import { FootnoteLinkDemo } from '#/components/catalog/foundation/navigation/FootnoteLinkDemo.js';
 import { MentionLinkDemo } from '#/components/catalog/foundation/navigation/MentionLinkDemo.js';
 import { MobileTabBarDemo } from '#/components/catalog/foundation/navigation/MobileTabBarDemo.js';
@@ -16,6 +18,8 @@ import { SourceNavDemo } from '#/components/catalog/foundation/navigation/Source
 import { TabBarDemo } from '#/components/catalog/foundation/navigation/TabBarDemo.js';
 import { TabsDemo } from '#/components/catalog/foundation/navigation/TabsDemo.js';
 import { UnderlineTabsDemo } from '#/components/catalog/foundation/navigation/UnderlineTabsDemo.js';
+import { Swatch } from '#/components/catalog/shared/Swatch.js';
+import { Link } from '#/esm/Link.js';
 
 export const navigationCategory: CatalogCategory = {
     slug: 'navigation',
@@ -68,6 +72,62 @@ const comeback = useComeBack();
                         <DetailPageHeaderDemo title="Will the Federal Reserve cut interest rates by 50 basis points at its December 2026 meeting?" />
                     ),
                     usage: `<DetailPageHeader title={event.title} onBack={comeback} actions={actions} />`,
+                },
+            ],
+        },
+        {
+            slug: 'filter-chips',
+            title: 'Filter Chips',
+            description:
+                'Live @dimensiondev/ui/FilterChips + FilterChip — toggle chips that narrow a list (search prediction status, bracket rounds, token Feeds). Selected: bg-highlight text-white; unselected: bg-thirdMain text-second. Not a tab strip: use aria-pressed (or aria-current on a link). Rules: /ui/guidelines/tabs.',
+            examples: [
+                {
+                    label: 'Default (md)',
+                    description: 'h-8 px-3 text-base rounded-md. Click a chip to select it.',
+                    render: <FilterChipsDemo />,
+                    usage: `import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
+
+<FilterChips>
+  <FilterChip selected={selected === 'active'} onClick={() => setSelected('active')}>
+    Active
+  </FilterChip>
+  <FilterChip selected={selected === 'resolved'} onClick={() => setSelected('resolved')}>
+    Resolved
+  </FilterChip>
+</FilterChips>`,
+                },
+                {
+                    label: 'size="sm"',
+                    description: 'h-6 px-1.5 text-xs — SourceNav, TokenSwitcher, CommunityTypeTab.',
+                    render: <FilterChipsDemo size="sm" />,
+                    usage: `<FilterChip size="sm" selected={selected} onClick={onSelect}>Coins</FilterChip>`,
+                },
+                {
+                    label: 'shape="pill"',
+                    description: 'h-7 min-w-10 rounded-full — token Feeds / Holders / Transactions.',
+                    render: <FilterChipsDemo shape="pill" />,
+                    usage: `<FilterChip shape="pill" selected={selected} component={Link} href={href}>
+  Posts
+</FilterChip>`,
+                },
+                {
+                    label: 'component={Link}',
+                    description: 'Renders as a link with aria-current="page" when selected.',
+                    render: (
+                        <Swatch label="link" className="w-full">
+                            <FilterChips>
+                                <FilterChip component={Link} href="/navigation/filter-chips" selected>
+                                    Active
+                                </FilterChip>
+                                <FilterChip component={Link} href="/guidelines/tabs" selected={false}>
+                                    Guidelines
+                                </FilterChip>
+                            </FilterChips>
+                        </Swatch>
+                    ),
+                    usage: `<FilterChip component={Link} href={href} selected={isActive}>
+  {label}
+</FilterChip>`,
                 },
             ],
         },

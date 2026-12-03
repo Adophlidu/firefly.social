@@ -139,7 +139,8 @@ export const PredictionSourceNav = memo<Props>(function PredictionSourceNav({ cl
                                 prefetch={slug.slug === 'trending' || slug.slug === 'new'}
                                 key={slug.slug}
                                 selected={isActive}
-                                className="h-[30px] shrink-0 justify-center whitespace-nowrap px-1.5 text-xs"
+                                size="sm"
+                                className="shrink-0 justify-center whitespace-nowrap"
                                 onClick={(event) => {
                                     captureExplorePredictionsCategoryClick(slug.slug, slug.label);
                                     if (isActive) handleTabReselect(event);

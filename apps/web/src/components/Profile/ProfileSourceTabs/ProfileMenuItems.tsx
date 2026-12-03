@@ -92,20 +92,29 @@ export function TopProfileMenuItem({ profile, identity }: { profile: FireflyProf
             profile={profile}
             isPrimary={!isWalletMix && profile.isDefault}
             icon={
-                <span
-                    className={cn('inline-flex size-[18px] shrink-0 items-center justify-center rounded', {
-                        'bg-farcasterPrimary text-white': source === Source.Farcaster,
-                        'bg-lensPrimary text-lensText': source === Source.Lens,
-                        'bg-mainLight text-white': source === Source.Twitter,
-                        'bg-bskyPrimary text-white': source === Source.Bsky,
-                        // Badge tone="highlight" variant="solid" colour pair
-                        'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main':
-                            isWalletProfile && (isWalletMix || (!isHacked && !isRisky)),
-                        'outline outline-[0.5px] outline-current': isCurrentSource,
-                    })}
-                >
-                    <SourceIcon source={source} size={14} isMPC={isMPC} />
-                </span>
+                isWalletProfile && (isWalletMix || (!isHacked && !isRisky)) ? (
+                    <Badge
+                        tone="highlight"
+                        variant="solid"
+                        className={cn('size-[18px] justify-center gap-0 rounded p-0', {
+                            'outline outline-[0.5px] outline-current': isCurrentSource,
+                        })}
+                    >
+                        <SourceIcon source={source} size={14} isMPC={isMPC} />
+                    </Badge>
+                ) : (
+                    <span
+                        className={cn('inline-flex size-[18px] shrink-0 items-center justify-center rounded', {
+                            'bg-farcasterPrimary text-white': source === Source.Farcaster,
+                            'bg-lensPrimary text-lensText': source === Source.Lens,
+                            'bg-mainLight text-white': source === Source.Twitter,
+                            'bg-bskyPrimary text-white': source === Source.Bsky,
+                            'outline outline-[0.5px] outline-current': isCurrentSource,
+                        })}
+                    >
+                        <SourceIcon source={source} size={14} isMPC={isMPC} />
+                    </span>
+                )
             }
         >
             {isWalletMix ? <Trans>Wallets</Trans> : `${isWalletProfile ? '' : '@'}${profile.displayName}`}

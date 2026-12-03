@@ -60,6 +60,14 @@ export const dataDisplayCategory: CatalogCategory = {
                             <Swatch label="neutral solid">
                                 <Badge variant="solid">Ended</Badge>
                             </Swatch>
+                            <Swatch label="success solid">
+                                <Badge tone="success" variant="solid">
+                                    Won
+                                </Badge>
+                            </Swatch>
+                            <Swatch label="team color">
+                                <Badge color="#2ECC71">68%</Badge>
+                            </Swatch>
                         </SwatchGrid>
                     ),
                     usage: `import { Badge } from '@dimensiondev/ui/Badge';
@@ -69,11 +77,14 @@ export const dataDisplayCategory: CatalogCategory = {
 <Badge tone="success">Active</Badge>
 <Badge tone="danger">No 32¢</Badge>
 <Badge tone="warn">Live</Badge>
-<Badge variant="solid">Ended</Badge>`,
+<Badge variant="solid">Ended</Badge>
+<Badge tone="success" variant="solid">Won</Badge>
+<Badge color="#2ECC71">68%</Badge>`,
                 },
                 {
                     label: 'Sizes',
-                    description: 'md (20px, default) in rows and lists; sm (14px) for a rank next to a token name.',
+                    description:
+                        'md (20px, default) in rows; sm (14px) for a rank; circle for a 15px outcome icon; new for the HomeTab pill; percent for bracket win rates.',
                     render: (
                         <SwatchGrid>
                             <Swatch label="md">
@@ -87,11 +98,29 @@ export const dataDisplayCategory: CatalogCategory = {
                             <Swatch label="sm">
                                 <Badge size="sm">Rank #12</Badge>
                             </Swatch>
+                            <Swatch label="circle">
+                                <Badge tone="success" variant="solid" size="circle">
+                                    ↑
+                                </Badge>
+                            </Swatch>
+                            <Swatch label="new">
+                                <Badge tone="danger" variant="solid" size="new">
+                                    New
+                                </Badge>
+                            </Swatch>
+                            <Swatch label="percent">
+                                <Badge color="#E74C3C" size="percent">
+                                    62%
+                                </Badge>
+                            </Swatch>
                         </SwatchGrid>
                     ),
                     usage: `<Badge>20x</Badge>
 <Badge tone="highlight" variant="solid" size="sm">Rank #1</Badge>
-<Badge size="sm">Rank #12</Badge>`,
+<Badge size="sm">Rank #12</Badge>
+<Badge tone="success" variant="solid" size="circle">↑</Badge>
+<Badge tone="danger" variant="solid" size="new">New</Badge>
+<Badge color="#E74C3C" size="percent">62%</Badge>`,
                 },
             ],
         },

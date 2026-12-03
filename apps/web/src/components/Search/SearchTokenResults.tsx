@@ -31,21 +31,24 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
             <FilterChips className="px-4 py-3">
                 <FilterChip
                     selected={category === 'rwa'}
-                    className="h-6 px-1.5 text-sm font-medium leading-6"
+                    size="sm"
+                    className="font-medium"
                     onClick={() => setCategory('rwa')}
                 >
                     <Trans>Tokenized Stock</Trans>
                 </FilterChip>
                 <FilterChip
                     selected={category === 'coins'}
-                    className="h-6 px-1.5 text-sm font-medium leading-6"
+                    size="sm"
+                    className="font-medium"
                     onClick={() => setCategory('coins')}
                 >
                     <Trans>Coins</Trans>
                 </FilterChip>
                 <FilterChip
                     selected={category === 'dex'}
-                    className="h-6 px-1.5 text-sm font-medium leading-6"
+                    size="sm"
+                    className="font-medium"
                     onClick={() => setCategory('dex')}
                 >
                     <Trans>Dex</Trans>

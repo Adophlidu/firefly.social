@@ -47,6 +47,18 @@ export const buttonsCategory: CatalogCategory = {
                             <Swatch label="danger" className="w-full">
                                 <ActionButton variant="danger">Delete</ActionButton>
                             </Swatch>
+                            <Swatch label="success" className="w-full">
+                                <ActionButton variant="success">Buy Yes</ActionButton>
+                            </Swatch>
+                            <Swatch label="successSoft" className="w-full">
+                                <ActionButton variant="successSoft">Buy Yes</ActionButton>
+                            </Swatch>
+                            <Swatch label="dangerSoft" className="w-full">
+                                <ActionButton variant="dangerSoft">Buy No</ActionButton>
+                            </Swatch>
+                            <Swatch label="team color" className="w-full">
+                                <ActionButton color="#E74C3C">LAL 62¢</ActionButton>
+                            </Swatch>
                             <Swatch label="disabled" className="w-full">
                                 <ActionButton variant="primary" disabled>
                                     Continue
@@ -70,6 +82,10 @@ export const buttonsCategory: CatalogCategory = {
 <ActionButton variant="primary">Continue</ActionButton>
 <ActionButton variant="secondary">Cancel</ActionButton>
 <ActionButton variant="danger">Delete</ActionButton>
+<ActionButton variant="success">Buy Yes</ActionButton>
+<ActionButton variant="successSoft">Buy Yes</ActionButton>
+<ActionButton variant="dangerSoft">Buy No</ActionButton>
+<ActionButton color="#E74C3C">LAL 62¢</ActionButton>
 <ActionButton disabled>Continue</ActionButton>
 <ActionButton loading>Submitting</ActionButton>
 

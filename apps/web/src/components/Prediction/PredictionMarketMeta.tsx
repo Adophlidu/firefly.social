@@ -2,6 +2,7 @@
 
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
@@ -82,11 +83,9 @@ export const PredictionMarketMeta = memo(function PredictionMarketMeta({
             {time}
             {recurrence ? <span>{capitalize(recurrence)}</span> : null}
             {isNew ? (
-                <span className="flex h-4 shrink-0 items-center rounded bg-[#ffedce] px-1.5">
-                    <span className={cn(bedStead.className, 'text-xs font-bold leading-[14px] text-[#875600]')}>
-                        <Trans>NEW</Trans>
-                    </span>
-                </span>
+                <Badge tone="warn" className={cn(bedStead.className, 'font-bold')}>
+                    <Trans>NEW</Trans>
+                </Badge>
             ) : null}
         </div>
     );
