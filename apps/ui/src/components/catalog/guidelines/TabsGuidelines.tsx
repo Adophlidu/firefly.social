@@ -45,8 +45,8 @@ export const TABS_RULES: readonly GuidelineRule[] = [
                 Peer filters such as a time range use <code>Tabs variant=&quot;solid&quot;</code>; a short bordered pill
                 switcher uses <code>variant=&quot;subtle&quot;</code>; a filled pill switcher (solid selected pill, no
                 track) uses <code>variant=&quot;filled&quot;</code> — Profile assets; the token sub-filters (Holders /
-                Transactions / Feeds); and the prediction/sport event info tabs (
-                <code>PredictionBaseInfoTabs</code>). Do not build another tab strip.
+                Transactions / Feeds); and the prediction/sport event info tabs (<code>PredictionBaseInfoTabs</code>).
+                Do not build another tab strip.
             </>
         ),
     },
