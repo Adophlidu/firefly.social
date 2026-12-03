@@ -1,10 +1,8 @@
 import { cn } from '@dimensiondev/utils/cn';
-import { memo, type PropsWithChildren } from 'react';
+import { type HTMLAttributes, memo } from 'react';
 
-export interface ModalBodyProps extends PropsWithChildren {
-    className?: string;
-}
+export type ModalBodyProps = HTMLAttributes<HTMLDivElement>;
 
-export const ModalBody = memo(function ModalBody({ children, className }: ModalBodyProps) {
-    return <div className={cn('p-6 pt-0', className)}>{children}</div>;
+export const ModalBody = memo<ModalBodyProps>(function ModalBody({ className, ...rest }) {
+    return <div data-slot="modal-body" {...rest} className={cn('p-6 pt-0', className)} />;
 });

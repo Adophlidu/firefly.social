@@ -312,30 +312,181 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
         {
             name: 'onClose',
             type: '() => void',
-            description: 'Called when modal should close',
+            description: 'Called when the modal should close (close button, backdrop click)',
+        },
+        {
+            name: 'onExited',
+            type: '() => void',
+            description: 'Fires once the leave transition has finished and the focus trap has let go',
         },
         {
             name: 'title',
             type: 'ReactNode',
-            description: 'Modal title shown in the header',
+            description:
+                'Renders the standard layout: ModalPanel > ModalHeader (ModalTitle) + ModalBody around children. Leave it out to render children as they are and compose ModalPanel, ModalHeader, ModalBody and ModalFooter yourself',
+        },
+        {
+            name: 'titleActions',
+            type: 'ReactNode',
+            description: 'Rendered at the right end of the title bar',
         },
         {
             name: 'enableClose',
             type: 'boolean',
             default: 'false',
-            description: 'Shows close button in title bar',
+            description: 'Shows close button in title bar; Escape presses it',
         },
         {
             name: 'enableBack',
             type: 'boolean',
             default: 'false',
-            description: 'Shows back button in title bar',
+            description:
+                'Shows back button in title bar (with onBack); Escape presses it when there is no close button',
+        },
+        {
+            name: 'onBack',
+            type: '() => void',
+            description: 'Called by the back button',
         },
         {
             name: 'size',
-            type: '"sm" | "md" | "lg"',
-            default: '"md"',
-            description: 'Modal width',
+            type: '"xs" | "sm" | "md" | "lg"',
+            description: 'Panel width: xs 355px, sm 400px, md 485px, lg 520px; unset keeps the content width',
+        },
+        {
+            name: 'enableBackdrop',
+            type: 'boolean',
+            default: 'true',
+            description: 'Renders the dimmed backdrop',
+        },
+        {
+            name: 'disableBackdropClose',
+            type: 'boolean',
+            default: 'false',
+            description: 'Backdrop clicks no longer call onClose',
+        },
+        {
+            name: 'disableDialogClose',
+            type: 'boolean',
+            default: 'true',
+            description:
+                "Keeps headlessui's own onClose (Escape, clicks outside the panel) disabled; Escape still presses the title's close or back button",
+        },
+        {
+            name: 'hidden',
+            type: 'boolean',
+            default: 'false',
+            description: 'Keeps the modal mounted but invisible even when it is the top of the stack',
+        },
+        {
+            name: 'lockScroll',
+            type: 'boolean',
+            default: 'true',
+            description: 'Locks body scroll while open; turn off over window-scroll virtual lists',
+        },
+        {
+            name: 'className',
+            type: 'string',
+            description: 'Class name for the ModalPanel (only with title)',
+        },
+        {
+            name: 'titleClassName',
+            type: 'string',
+            description: 'Class name for the ModalTitle (only with title)',
+        },
+        {
+            name: 'panelClassName',
+            type: 'string',
+            description: 'Class name for the ModalBody (only with title)',
+        },
+        {
+            name: 'dialogClassName',
+            type: 'string',
+            description: 'Class name for the headlessui Dialog root',
+        },
+        {
+            name: 'dialogPanelClassName',
+            type: 'string',
+            description: 'Class name for the container that centres the panel',
+        },
+    ],
+    'modal-parts': [
+        {
+            name: 'ModalPanel size',
+            type: '"xs" | "sm" | "md" | "lg"',
+            description: 'Panel width: xs 355px, sm 400px, md 485px, lg 520px; unset keeps the content width',
+        },
+        {
+            name: 'ModalPanel onClick',
+            type: 'MouseEventHandler',
+            default: 'stopPropagation',
+            description: 'Clicks stop at the panel so they never reach the backdrop',
+        },
+        {
+            name: 'ModalHeader showHandle',
+            type: 'boolean',
+            default: 'true',
+            description: 'Shows the bottom-sheet drag handle above the content, below md only',
+        },
+        {
+            name: 'className',
+            type: 'string',
+            description:
+                'On ModalPanel, ModalHeader and ModalFooter, merged over the defaults; other div props pass through',
+        },
+    ],
+    'modal-title': [
+        {
+            name: 'title',
+            type: 'ReactNode',
+            description: 'The heading. children work too, for composing it from parts',
+        },
+        {
+            name: 'actions',
+            type: 'ReactNode',
+            description: 'Rendered at the right end of the bar',
+        },
+        {
+            name: 'wideActions',
+            type: 'boolean',
+            default: 'false',
+            description: 'Lets actions grow past the 32px slot, for more than one button',
+        },
+        {
+            name: 'enableClose',
+            type: 'boolean',
+            default: 'true',
+            description: 'Shows the close button; Escape in the enclosing Modal presses it',
+        },
+        {
+            name: 'enableBack',
+            type: 'boolean',
+            default: 'false',
+            description: 'Shows the back button when there is no close button',
+        },
+        {
+            name: 'buttonDisabled',
+            type: 'boolean',
+            default: 'false',
+            description: 'Disables the button and the Escape shortcut',
+        },
+        {
+            name: 'onClose',
+            type: '() => void',
+            description: 'Called by the close button',
+        },
+        {
+            name: 'onBack',
+            type: '() => void',
+            description: 'Called by the back button',
+        },
+    ],
+    'modal-body': [
+        {
+            name: 'className',
+            type: 'string',
+            default: '"p-6 pt-0"',
+            description: 'Merged over the default padding; other div props are passed through',
         },
     ],
     badge: [

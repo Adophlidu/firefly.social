@@ -22,6 +22,8 @@ import {
 } from '#/components/catalog/foundation/overlays/EntityHoverDemo.js';
 import { InteractiveTippyDemo } from '#/components/catalog/foundation/overlays/InteractiveTippyDemo.js';
 import { MenuListItemDemo } from '#/components/catalog/foundation/overlays/MenuListItemDemo.js';
+import { ModalAnatomyDemo } from '#/components/catalog/foundation/overlays/ModalAnatomyDemo.js';
+import { ModalCompositionDemo } from '#/components/catalog/foundation/overlays/ModalCompositionDemo.js';
 import { ModalDemo } from '#/components/catalog/foundation/overlays/ModalDemo.js';
 import { ModalTitleDemo } from '#/components/catalog/foundation/overlays/ModalTitleDemo.js';
 import { MoreActionMenuDemo } from '#/components/catalog/foundation/overlays/MoreActionMenuDemo.js';
@@ -132,13 +134,74 @@ import {
   <div className="p-4 text-sm text-second">Are you sure you want to continue? This cannot be undone.</div>
 </Modal>`,
                 },
+                {
+                    label: 'Anatomy',
+                    description:
+                        'Modal is the root; the surface is split into ModalPanel > ModalHeader (drag handle + ModalTitle), ModalBody and ModalFooter. Each part sets a data-slot, so a parent can style it without extra props. The props API above is a thin wrapper that renders ModalPanel, ModalHeader, ModalTitle and ModalBody for you.',
+                    render: <ModalAnatomyDemo />,
+                    usage: `<Modal>                         {/* Dialog, backdrop, modal stack, Escape */}
+  <ModalPanel>                  {/* data-slot="modal-panel": surface, width, bottom sheet */}
+    <ModalHeader>               {/* data-slot="modal-header": drag handle + title area */}
+      <ModalTitle />            {/* data-slot="modal-title": DialogTitle + close/back button */}
+    </ModalHeader>
+    <ModalBody />               {/* data-slot="modal-body" */}
+    <ModalFooter />             {/* data-slot="modal-footer" */}
+  </ModalPanel>
+</Modal>`,
+                },
+                {
+                    label: 'Composition',
+                    description:
+                        'Leave out the title prop and Modal renders its children untouched, so you place the parts yourself. Use it when a modal needs a footer or a custom header. Existing call sites keep the props API and need no change.',
+                    render: <ModalCompositionDemo />,
+                    usage: `import { Modal } from '@dimensiondev/ui/Modal';
+import { ModalBody } from '@dimensiondev/ui/ModalBody';
+import { ModalFooter } from '@dimensiondev/ui/ModalFooter';
+import { ModalHeader } from '@dimensiondev/ui/ModalHeader';
+import { ModalPanel } from '@dimensiondev/ui/ModalPanel';
+import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
+
+<Modal open={open} onClose={onClose}>
+  <ModalPanel size="sm">
+    <ModalHeader>
+      <ModalTitle enableClose onClose={onClose}>Delete draft</ModalTitle>
+    </ModalHeader>
+    <ModalBody>
+      <p>This draft and its attachments will be removed for good.</p>
+    </ModalBody>
+    <ModalFooter>
+      <ActionButton variant="secondary" onClick={onClose}>Cancel</ActionButton>
+      <ActionButton variant="danger" onClick={onClose}>Delete</ActionButton>
+    </ModalFooter>
+  </ModalPanel>
+</Modal>`,
+                },
+            ],
+        },
+        {
+            slug: 'modal-parts',
+            title: 'Modal Parts',
+            description:
+                'Live @dimensiondev/ui/ModalPanel, ModalHeader and ModalFooter — the layout parts of a composed Modal, next to ModalTitle and ModalBody. ModalPanel is the surface, ModalHeader holds the bottom-sheet drag handle and the title, ModalFooter is the action row. See Modal for the live composition.',
+            examples: [
+                {
+                    render: <ModalAnatomyDemo />,
+                    usage: `import { ModalFooter } from '@dimensiondev/ui/ModalFooter';
+import { ModalHeader } from '@dimensiondev/ui/ModalHeader';
+import { ModalPanel } from '@dimensiondev/ui/ModalPanel';
+
+<ModalPanel size="xs">
+  <ModalHeader showHandle={false}>…</ModalHeader>
+  <ModalFooter>…</ModalFooter>
+</ModalPanel>`,
+                },
             ],
         },
         {
             slug: 'modal-title',
             title: 'Modal Title',
             description:
-                'Live @dimensiondev/ui/ModalTitle — DialogTitle header bar with an optional close or back IconButton. Click to open a real dialog, since ModalTitle requires a Dialog ancestor.',
+                'Live @dimensiondev/ui/ModalTitle — DialogTitle header bar with an optional close or back IconButton; the heading is the title prop or the children. Click to open a real dialog, since ModalTitle requires a Dialog ancestor.',
             examples: [
                 {
                     render: (
@@ -162,7 +225,7 @@ import {
             slug: 'modal-body',
             title: 'Modal Body',
             description:
-                'Live @dimensiondev/ui/ModalBody — padded content container (p-6 pt-0) used as the body under ModalTitle.',
+                'Live @dimensiondev/ui/ModalBody — padded content container (p-6 pt-0) used as the body under ModalTitle. Accepts div props and sets data-slot="modal-body".',
             examples: [
                 {
                     render: (

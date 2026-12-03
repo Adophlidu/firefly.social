@@ -11,7 +11,9 @@ import { memo, type ReactNode, use, useLayoutEffect } from 'react';
 
 export interface ModalTitleProps {
     className?: string;
-    title: ReactNode;
+    /** The heading; `children` works too, for composing it from parts. */
+    title?: ReactNode;
+    children?: ReactNode;
     actions?: ReactNode;
     /** Lets `actions` grow past the 32px slot, for more than one button. */
     wideActions?: boolean;
@@ -25,6 +27,7 @@ export interface ModalTitleProps {
 export const ModalTitle = memo(function ModalTitle({
     className,
     title,
+    children,
     actions,
     wideActions = false,
     enableClose = true,
@@ -49,6 +52,7 @@ export const ModalTitle = memo(function ModalTitle({
     return (
         <DialogTitle
             as="div"
+            data-slot="modal-title"
             className={cn('flex w-full items-center justify-center gap-2 rounded-t-xl p-4', className)}
         >
             {enableClose ? (
@@ -71,7 +75,7 @@ export const ModalTitle = memo(function ModalTitle({
                 />
             ) : null}
             <div className="text-main h-6 min-w-0 shrink grow basis-0 text-center text-lg font-bold leading-snug">
-                {title}
+                {title ?? children}
             </div>
             {actions || enableClose || enableBack ? (
                 <div className={cn('flex shrink-0 items-center justify-end', wideActions ? 'h-8 gap-2' : 'size-8')}>
