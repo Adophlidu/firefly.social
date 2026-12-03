@@ -375,7 +375,7 @@ useEffect(() => {
             slug: 'time-picker',
             title: 'Time Picker',
             description:
-                'Live @dimensiondev/ui/TimePicker — click to open a scrollable hour/minute wheel; selected cell is rounded bg-lightHighlight text-white.',
+                'Live @dimensiondev/ui/TimePicker — click to open a scrollable hour/minute wheel; selected cell is rounded bg-fireflyBrand text-white.',
             examples: [
                 {
                     render: <TimePickerDemo />,

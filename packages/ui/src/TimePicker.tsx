@@ -64,7 +64,7 @@ const TimeColumn = memo(function TimeColumn({ value, onChange, min, max, classNa
                     className={cn(
                         'focus-visible:ring-highlight flex h-8 w-12 shrink-0 cursor-pointer items-center justify-center rounded text-sm outline-none transition-all duration-200 focus-visible:ring-2',
                         {
-                            'bg-lightHighlight rounded text-white': num === value,
+                            'bg-fireflyBrand rounded text-white': num === value,
                             'text-second': num !== value,
                         },
                     )}
