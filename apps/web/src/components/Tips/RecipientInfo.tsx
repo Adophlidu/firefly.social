@@ -2,6 +2,7 @@ import SmallFireflyAvatar from '@dimensiondev/assets/small-firefly.svg';
 import { WalletProfileDataSource } from '@dimensiondev/enums';
 import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { Badge } from '@dimensiondev/ui/Badge';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -9,6 +10,19 @@ import { memo } from 'react';
 
 import { AddressLink } from '#/components/Tips/AddressLink.js';
 import type { FireflyTipsProfile } from '#/providers/types/Firefly.js';
+
+const ADDRESS_TAIL_LENGTH = 6;
+
+/** Shows as much of the address as the row has room for, and cuts the middle (never the end) when it does not fit. */
+function FittedAddress({ address, className }: { address: string; className?: string }) {
+    const full = formatAddress(address);
+    return (
+        <span className={cn('flex min-w-0', className)} title={full}>
+            <span className="truncate">{full.slice(0, -ADDRESS_TAIL_LENGTH)}</span>
+            <span className="shrink-0">{full.slice(-ADDRESS_TAIL_LENGTH)}</span>
+        </span>
+    );
+}
 
 interface RecipientInfoProps {
     recipient: FireflyTipsProfile;
@@ -23,11 +37,13 @@ export const RecipientInfo = memo<RecipientInfoProps>(function RecipientInfo({ r
     return (
         <div className="min-w-0 flex-1 text-left">
             <div className="flex min-w-0 items-center gap-1.5">
-                <span className="truncate text-medium font-bold text-main">
-                    {recipient.ens || formatAddress(recipient.address, 6)}
-                </span>
+                {recipient.ens ? (
+                    <span className="truncate text-medium font-bold text-main">{recipient.ens}</span>
+                ) : (
+                    <FittedAddress address={recipient.address} className="text-medium font-bold text-main" />
+                )}
                 {isPrimary ? (
-                    <Badge tone="highlight" size="sm">
+                    <Badge tone="highlight" size="sm" className="shrink-0">
                         <Trans>Primary</Trans>
                     </Badge>
                 ) : null}
@@ -47,9 +63,7 @@ export const RecipientInfo = memo<RecipientInfoProps>(function RecipientInfo({ r
                 ) : null}
             </div>
             {recipient.ens ? (
-                <p className="mt-0.5 truncate text-small leading-[18px] text-second">
-                    {formatAddress(recipient.address, 4)}
-                </p>
+                <FittedAddress address={recipient.address} className="mt-0.5 text-small leading-[18px] text-second" />
             ) : null}
         </div>
     );

@@ -3,12 +3,12 @@ import { Source } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import type { FireflyIdentity, Profile } from '@dimensiondev/types/firefly';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
-import { dividedBy } from '@dimensiondev/web3/numbers';
 import { assign } from 'lodash-es';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
 import { createSelectors } from '#/helpers/createSelector.js';
+import { resolveTipPresetAmount } from '#/helpers/tipsFlow.js';
 import type { FireflyTipsProfile } from '#/providers/types/Firefly.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { Token } from '#/providers/types/Transfer.js';
@@ -17,8 +17,8 @@ interface TipsBaseState {
     open: boolean;
     recipientList: FireflyTipsProfile[];
     recipient: FireflyTipsProfile | null;
+    /** What the user typed. Empty while a USD preset decides the amount. */
     amount: string;
-    latestCustomAmount: string;
     token: Token | null;
     handle: string | null;
     hash: string | null;
@@ -29,7 +29,13 @@ interface TipsBaseState {
     error: Error | null;
     identity: FireflyIdentity;
     post: Post | null;
+    /** The active USD preset. Cleared as soon as the user types an amount. */
     selectedUsdtValue?: number;
+    /**
+     * Counts modal openings. A send outlives the modal that started it, so it compares this
+     * before writing its outcome and stays out of a tip opened afterwards.
+     */
+    session: number;
 }
 
 interface TipsState extends TipsBaseState {
@@ -43,7 +49,6 @@ function createInitialState(): TipsBaseState {
         open: false,
         recipient: null,
         amount: '',
-        latestCustomAmount: '',
         token: null,
         recipientList: EMPTY_LIST,
         handle: null,
@@ -59,6 +64,7 @@ function createInitialState(): TipsBaseState {
         },
         post: null,
         selectedUsdtValue: 5,
+        session: 0,
     };
 }
 
@@ -73,7 +79,7 @@ const useTipsStoreBase = create<TipsState, [['zustand/immer', unknown]]>(
 
         reset: () =>
             set((state) => {
-                assign(state, createInitialState());
+                assign(state, createInitialState(), { session: state.session + 1 });
             }),
     })),
 );
@@ -86,8 +92,8 @@ export function useTipsStore() {
 
     const computedTokenAmount = (() => {
         if (!state.token || state.amount) return state.amount;
-        if (!state.token.price || !state.selectedUsdtValue) return state.amount;
-        return dividedBy(state.selectedUsdtValue, state.token.price).toString();
+        if (!state.selectedUsdtValue) return state.amount;
+        return resolveTipPresetAmount(state.selectedUsdtValue, state.token.price, state.token.decimals);
     })();
     const tokenAmount = useDebouncedValue(computedTokenAmount, 400);
 
@@ -99,3 +105,5 @@ export function useTipsStore() {
         showFailedView: !state.isSending && state.hasError,
     };
 }
+
+useTipsStore.getState = useTipsStoreBase.getState;

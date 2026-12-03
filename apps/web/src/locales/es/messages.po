@@ -2817,9 +2817,6 @@ msgstr "Direcciones de billetera"
 msgid "Failed to crop the image."
 msgstr "No se pudo recortar la imagen."
 
-msgid "Custom amount"
-msgstr "Cantidad personalizada"
-
 msgid "Reviews"
 msgstr "Reseñas"
 
@@ -6367,9 +6364,6 @@ msgstr "<0>Tú</0> y {0} recompartieron"
 msgid "Stickers"
 msgstr "Pegatinas"
 
-msgid "Estimated cost"
-msgstr "Costo estimado"
-
 msgid "No trade records"
 msgstr "No hay registros de operaciones"
 
@@ -9097,6 +9091,9 @@ msgstr "Algo salió mal, por favor inténtalo de nuevo."
 
 msgid "This Telegram account is already linked"
 msgstr "Esta cuenta de Telegram ya está vinculada"
+
+msgid "Network fee"
+msgstr "Comisión de red"
 
 msgid "Redemption history"
 msgstr "Historial de canjes"

@@ -112,9 +112,14 @@ export const TipsModelRouter = memo<{
 
     useEffect(() => {
         const firstPath = first(initialEntries);
-        const pathname = router.state.location.pathname;
-        if (open && firstPath && pathname !== firstPath) {
+        if (!open || !firstPath) return;
+
+        if (router.state.location.pathname !== firstPath) {
             router.navigate({ to: firstPath, replace: true });
+        } else if (!router.state.matches.length) {
+            // Opening the modal builds a new router, and RouterProvider only loads the one it
+            // mounted with. Without this the new router stays unloaded and the modal renders nothing.
+            void router.load();
         }
     }, [open, initialEntries, router]);
 

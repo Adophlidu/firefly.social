@@ -5,7 +5,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { trimify } from '@dimensiondev/utils/trimify';
-import { isZero, ZERO } from '@dimensiondev/web3/numbers';
+import { isGreaterThan, isZero, ZERO } from '@dimensiondev/web3/numbers';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { isUserRejectErrorInWallet } from '@dimensiondev/web3/utils/isUserRejectErrorInWallet';
 import { Trans } from '@lingui/react/macro';
@@ -15,7 +15,7 @@ import { motion } from 'framer-motion';
 import { memo, useCallback, useContext } from 'react';
 import { useConnection } from 'wagmi';
 
-import { EstimatedCost } from '#/components/Tips/EstimatedCost.js';
+import { NetworkFee } from '#/components/Tips/NetworkFee.js';
 import { CloseTipsOnSuccessContext, TipsSuccessContext } from '#/components/Tips/views/RootView.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
@@ -130,6 +130,14 @@ const SendTipsButton = memo<SendTipsButtonProps>(function SendTipsButton({ conne
             return;
         }
 
+        // The transfer keeps running after the modal closes. Its outcome belongs to the opening
+        // that started it: written to a later one, it would show that tip a result it never had.
+        const session = useTipsStore.getState().session;
+        const isCurrentSession = () => useTipsStore.getState().session === session;
+        const updateSession: typeof update = (state) => {
+            if (isCurrentSession()) update(state);
+        };
+
         try {
             if (!recipient || !token) return;
 
@@ -158,7 +166,7 @@ const SendTipsButton = memo<SendTipsButtonProps>(function SendTipsButton({ conne
                 isCustomAmount,
             } as const;
             await reportAndCaptureTipEvent(reportOptions);
-            update({ hash });
+            updateSession({ hash });
             await transfer.waitForTransaction(hash, token.chainId);
             // skip awaiting for reporting success
             reportAndCaptureTipEvent({
@@ -167,8 +175,8 @@ const SendTipsButton = memo<SendTipsButtonProps>(function SendTipsButton({ conne
             });
 
             if (closeOnSuccess) {
-                update({ isSending: false, hasError: false });
-                context.onClose();
+                updateSession({ isSending: false, hasError: false });
+                if (isCurrentSession()) context.onClose();
                 enqueueSuccessMessage(<Trans>Tip sent successfully!</Trans>);
             }
 
@@ -181,15 +189,16 @@ const SendTipsButton = memo<SendTipsButtonProps>(function SendTipsButton({ conne
             if (closeOnSuccess) return;
 
             enqueueSuccessMessage(<Trans>Tip sent successfully!</Trans>);
+            if (!isCurrentSession()) return;
             router.navigate({ to: TipsRoutePath.SUCCESS });
             update({ isSending: false, hasError: false });
         } catch (error) {
             if (isUserRejectErrorInWallet(error)) {
-                update({ isSending: false });
+                updateSession({ isSending: false });
                 return;
             }
 
-            update({ hasError: true, isSending: false, hash: null, error: error as Error });
+            updateSession({ hasError: true, isSending: false, hash: null, error: error as Error });
             enqueueMessageFromError(error, <Trans>Failed to send tip.</Trans>);
             throw error;
         }
@@ -210,7 +219,15 @@ const SendTipsButton = memo<SendTipsButtonProps>(function SendTipsButton({ conne
 
     // Send transfers the debounced amount, so wait until it matches the amount on screen.
     const isValidating = isLoading || isRefetching || amount !== computedTokenAmount;
-    const disabled = !connected ? false : isValidating || isSending || !!value?.disabled;
+    // Checked against the balance on screen, so an amount above it can never be sent, even when
+    // the on-chain validation below is still running or failed.
+    const exceedsBalance =
+        !!token &&
+        !token.custom &&
+        token.amount !== undefined &&
+        !!computedTokenAmount &&
+        isGreaterThan(computedTokenAmount, token.amount);
+    const disabled = !connected ? false : exceedsBalance || isValidating || isSending || !!value?.disabled;
 
     if (showLoadingView) {
         return (
@@ -242,7 +259,7 @@ const SendTipsButton = memo<SendTipsButtonProps>(function SendTipsButton({ conne
 
     return (
         <>
-            <EstimatedCost gas={value?.gas || ZERO} canFreeGas={value?.canFreeGas} />
+            <NetworkFee gas={value?.gas || ZERO} canFreeGas={value?.canFreeGas} />
             <motion.button
                 className={cn(
                     'mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-main text-medium font-bold text-primaryBottom',
@@ -252,16 +269,20 @@ const SendTipsButton = memo<SendTipsButtonProps>(function SendTipsButton({ conne
                 whileTap={{ scale: 0.98 }}
                 onClick={handleSendTips}
             >
-                {isValidating ? null : !connected ? (
-                    <Trans>Connect Wallet</Trans>
-                ) : isSending ? (
+                {!connected ? (
+                    isValidating ? null : (
+                        <Trans>Connect Wallet</Trans>
+                    )
+                ) : exceedsBalance ? (
+                    <Trans>Insufficient Balance</Trans>
+                ) : isValidating ? null : isSending ? (
                     <Trans>Sending</Trans>
                 ) : error ? (
                     <Trans>Send</Trans>
                 ) : (
                     value?.label
                 )}
-                {isSending || isValidating ? <LoadingIcon size="md" /> : null}
+                {isSending || (isValidating && !(connected && exceedsBalance)) ? <LoadingIcon size="md" /> : null}
             </motion.button>
         </>
     );

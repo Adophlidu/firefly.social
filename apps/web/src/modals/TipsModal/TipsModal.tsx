@@ -66,7 +66,7 @@ interface Props {
 }
 
 export function TipsModal({ ref }: Props) {
-    const { reset, update, open, recipientList, amount } = useTipsStore();
+    const { reset, update, open, recipientList } = useTipsStore();
     const hasHydrated = useTipsPreferenceStore((state) => state.hasHydrated);
     // Held in render state (not a ref) so the success handler is passed down on the same render that opens the modal.
     const [successOptions, setSuccessOptions] = useState<{
@@ -119,10 +119,11 @@ export function TipsModal({ ref }: Props) {
         dispatch?.close();
     }, [dispatch]);
 
+    // The saved preset may hydrate after the modal opened. Apply it once, never over an amount the user typed.
     useEffect(() => {
-        if (!open || !hasHydrated || amount) return;
+        if (!open || !hasHydrated || useTipsStore.getState().amount) return;
         update({ selectedUsdtValue: normalizeTipUsdtPreset(useTipsPreferenceStore.getState().selectedUsdtValue) });
-    }, [open, hasHydrated, amount, update]);
+    }, [open, hasHydrated, update]);
 
     const initialEntries = useMemo(
         () => [tipsPathForStep(resolveInitialTipsRoute(recipientList.length))],

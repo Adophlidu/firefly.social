@@ -42,8 +42,10 @@ export function RootView() {
     };
 
     const isListView = step === 'recipient' || step === 'token';
+    // The form and its two pickers share one height, so moving between them does not resize the modal.
+    const isFormView = !!step && !showLoadingView && !showFailedView;
     const content = (
-        <div className={cn('flex w-full flex-col', { 'max-h-[382px] md:max-h-[512px]': isListView })}>
+        <div className={cn('flex w-full flex-col', { 'h-[400px]': isFormView })}>
             <div
                 className={cn(
                     'no-scrollbar flex min-h-0 flex-1 flex-col',

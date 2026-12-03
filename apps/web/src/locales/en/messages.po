@@ -2816,9 +2816,6 @@ msgstr "Wallet addresses"
 msgid "Failed to crop the image."
 msgstr "Failed to crop the image."
 
-msgid "Custom amount"
-msgstr "Custom amount"
-
 msgid "Reviews"
 msgstr "Reviews"
 
@@ -6366,9 +6363,6 @@ msgstr "<0>You</0> and {0} recasted"
 msgid "Stickers"
 msgstr "Stickers"
 
-msgid "Estimated cost"
-msgstr "Estimated cost"
-
 msgid "No trade records"
 msgstr "No trade records"
 
@@ -9096,6 +9090,9 @@ msgstr "Something went wrong, please try again."
 
 msgid "This Telegram account is already linked"
 msgstr "This Telegram account is already linked"
+
+msgid "Network fee"
+msgstr "Network fee"
 
 msgid "Redemption history"
 msgstr "Redemption history"

@@ -2805,9 +2805,6 @@ msgstr "ウォレットアドレス"
 msgid "Failed to crop the image."
 msgstr "画像の切り抜きに失敗しました。"
 
-msgid "Custom amount"
-msgstr "カスタム金額"
-
 msgid "Reviews"
 msgstr "レビュー"
 
@@ -6331,9 +6328,6 @@ msgstr "<0>あなた</0> と {0} がリキャストしました"
 msgid "Stickers"
 msgstr "ステッカー"
 
-msgid "Estimated cost"
-msgstr "推定コスト"
-
 msgid "No trade records"
 msgstr "取引記録がありません"
 
@@ -9052,6 +9046,9 @@ msgstr "問題が発生しました。もう一度お試しください。"
 
 msgid "This Telegram account is already linked"
 msgstr "この Telegram アカウントは既にリンクされています"
+
+msgid "Network fee"
+msgstr "ネットワーク手数料"
 
 msgid "Redemption history"
 msgstr "引き換え履歴"

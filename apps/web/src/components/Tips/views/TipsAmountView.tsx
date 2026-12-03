@@ -5,14 +5,13 @@ import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
-import { Navigate } from '@tanstack/react-router';
 import { memo } from 'react';
 
+import { useDefaultTipToken } from '#/components/Tips/hooks/useDefaultTipToken.js';
 import { SendWithEVM, SendWithSolana } from '#/components/Tips/SendTipsButton.js';
 import { TipsRecipient } from '#/components/Tips/TipsRecipient.js';
 import { TipsStatus } from '#/components/Tips/TipsStatus.js';
 import { TokenAmountInput } from '#/components/Tips/TokenAmountInput.js';
-import { TipsRoutePath } from '#/helpers/tipsFlow.js';
 import { useTipsStore } from '#/store/useTipsStore.js';
 
 function FailedView() {
@@ -44,10 +43,10 @@ function FailedView() {
 }
 
 export const TipsAmountView = memo(function TipsAmountView() {
-    const { recipient, token, showLoadingView, showFailedView } = useTipsStore();
+    const { recipient, showLoadingView, showFailedView } = useTipsStore();
+    const { isLoading: tokenLoading } = useDefaultTipToken();
 
     if (!recipient) return null;
-    if (!token) return <Navigate to={TipsRoutePath.SELECT_TOKEN} replace />;
 
     const button = recipient.networkType === NetworkType.Ethereum ? <SendWithEVM /> : <SendWithSolana />;
 
@@ -68,9 +67,11 @@ export const TipsAmountView = memo(function TipsAmountView() {
     if (showFailedView) return <FailedView />;
 
     return (
-        <div className="flex flex-col gap-5">
+        <div className="flex min-h-full flex-col gap-5">
             <TipsRecipient />
-            <TokenAmountInput />
+            <div className="flex flex-1 flex-col justify-center">
+                <TokenAmountInput tokenLoading={tokenLoading} />
+            </div>
             <div>{button}</div>
         </div>
     );

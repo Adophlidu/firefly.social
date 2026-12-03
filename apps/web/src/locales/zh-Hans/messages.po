@@ -2805,9 +2805,6 @@ msgstr "钱包地址"
 msgid "Failed to crop the image."
 msgstr "裁剪图片失败。"
 
-msgid "Custom amount"
-msgstr "自定义数额"
-
 msgid "Reviews"
 msgstr "媒体口碑"
 
@@ -6331,9 +6328,6 @@ msgstr "<0> 你 </0> 和 {0} 转发了"
 msgid "Stickers"
 msgstr "贴纸"
 
-msgid "Estimated cost"
-msgstr "预估成本"
-
 msgid "No trade records"
 msgstr "暂无交易记录"
 
@@ -9052,6 +9046,9 @@ msgstr "哎呀！出错了。 请再试一次。"
 
 msgid "This Telegram account is already linked"
 msgstr "此 Telegram 账号已绑定"
+
+msgid "Network fee"
+msgstr "网络费用"
 
 msgid "Redemption history"
 msgstr "兑换记录"
