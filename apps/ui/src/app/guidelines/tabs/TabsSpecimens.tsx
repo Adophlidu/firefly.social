@@ -1,5 +1,6 @@
 'use client';
 
+import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
@@ -38,36 +39,27 @@ const FILTERS = ['Active', 'Resolved'];
 export const FilterChipSpecimen = memo(function FilterChipSpecimen() {
     const [selected, setSelected] = useState(FILTERS[0]);
     return (
-        <div className="flex gap-2">
+        <FilterChips>
             {FILTERS.map((filter) => (
-                <button
-                    key={filter}
-                    type="button"
-                    aria-pressed={selected === filter}
-                    className={cn(
-                        'flex h-8 items-center rounded-md px-3 text-base transition-colors',
-                        selected === filter ? 'bg-highlight text-white' : 'bg-thirdMain text-second',
-                    )}
-                    onClick={() => setSelected(filter)}
-                >
+                <FilterChip key={filter} selected={selected === filter} onClick={() => setSelected(filter)}>
                     {filter}
-                </button>
+                </FilterChip>
             ))}
-        </div>
+        </FilterChips>
     );
 });
 
 export const HandRolledUnderlineSpecimen = memo(function HandRolledUnderlineSpecimen() {
     const [active, setActive] = useState(TABS[0]);
     return (
-        <nav className="flex w-72 gap-4 border-b border-line">
+        <nav className="border-line flex w-72 gap-4 border-b">
             {TABS.map((tab) => (
                 <button
                     key={tab}
                     type="button"
                     className={cn(
                         'h-10 border-b-2 text-sm font-bold',
-                        active === tab ? 'border-highlight text-highlight' : 'border-transparent text-third',
+                        active === tab ? 'border-highlight text-highlight' : 'text-third border-transparent',
                     )}
                     onClick={() => setActive(tab)}
                 >

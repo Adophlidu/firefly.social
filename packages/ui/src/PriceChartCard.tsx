@@ -252,7 +252,7 @@ export const PriceChartCard = memo(function PriceChartCard({
                     className={cn(
                         'text-2xl font-bold transition-colors duration-300',
                         priceTrend ? 'animate-price-flash motion-reduce:animate-none' : null,
-                        priceTrend === 'up' ? 'text-success' : priceTrend === 'down' ? 'text-fail' : null,
+                        priceTrend === 'up' ? 'text-success' : priceTrend === 'down' ? 'text-danger' : null,
                     )}
                 >
                     {displayUsd !== undefined && numericDisplay ? (

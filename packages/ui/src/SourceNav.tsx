@@ -3,7 +3,7 @@ import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { t } from '@lingui/core/macro';
 import type { ComponentType, HTMLProps, JSX, MouseEvent, ReactNode } from 'react';
 
-import { SELECTED_CHIP_CLASSES } from '#/selectedChipClasses.js';
+import { FilterChip, FilterChips } from '#/FilterChips.js';
 
 export interface SourceNavLinkProps {
     href: string;
@@ -33,22 +33,22 @@ export function SourceNav<T>({
 }: SourceNavProps<T>) {
     if (!sources) return null;
     return (
-        <nav className={cn('flex space-x-2 px-1.5 pb-1.5 pt-3', className)} aria-label={t`Tabs`} {...rest}>
+        <FilterChips className={cn('px-1.5 pb-1.5 pt-3', className)} role="navigation" aria-label={t`Tabs`} {...rest}>
             {sources.map((x, index) => (
-                <LinkComponent
+                <FilterChip
                     key={index}
+                    component={LinkComponent}
                     href={urlResolver(x)}
                     replace
-                    className={cn(
-                        'flex h-6 cursor-pointer list-none justify-center rounded-md px-1.5 text-xs leading-6 lg:flex-initial lg:justify-start',
-                        source === x ? SELECTED_CHIP_CLASSES : 'bg-thirdMain text-second hover:text-highlight',
-                    )}
-                    aria-current={source === x ? 'page' : undefined}
-                    onClick={source === x ? (event) => handleTabReselect(event) : undefined}
+                    selected={source === x}
+                    className="h-6 px-1.5 text-xs leading-6"
+                    onClick={
+                        source === x ? (event: MouseEvent<HTMLAnchorElement>) => handleTabReselect(event) : undefined
+                    }
                 >
                     {nameResolver(x)}
-                </LinkComponent>
+                </FilterChip>
             ))}
-        </nav>
+        </FilterChips>
     );
 }

@@ -5,6 +5,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollRestore';
+import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 import { cn } from '@dimensiondev/utils/cn';
 import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
@@ -15,7 +16,6 @@ import { compact } from 'lodash-es';
 import { type ReadonlyURLSearchParams, useSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, Suspense, useCallback, useContext, useMemo, useState, useTransition } from 'react';
 
-import { resolveFilterTabClassName } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/categories/resolveFilterTabClassName.js';
 import TokenPageLoading from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/loading.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
@@ -99,14 +99,16 @@ export const Transactions = memo<Props>(function Transactions({
 
     return (
         <div {...props} onClickCapture={onClickCapture} className={cn('flex grow flex-col gap-2', props.className)}>
-            <div className="flex shrink-0 gap-2">
+            <FilterChips className="shrink-0">
                 {subcategories.map((x) => {
                     const selected = x.value === subcategory;
                     return (
-                        <Link
+                        <FilterChip
                             key={x.value}
-                            className={resolveFilterTabClassName(selected)}
+                            component={Link}
+                            className="h-7 min-w-10 shrink-0 justify-center gap-1.5 rounded-full px-3 text-xs font-medium leading-none"
                             href={resolveTab(pathname, params, x.value)}
+                            selected={selected}
                             onClick={(e) => {
                                 e.preventDefault();
                                 setPendingCategory(x.value);
@@ -114,7 +116,6 @@ export const Transactions = memo<Props>(function Transactions({
                                     router.replace(resolveTab(pathname, params, x.value), { showProgress: false });
                                 });
                             }}
-                            aria-current={selected ? 'page' : undefined}
                         >
                             {x.value === 'trader' && trader ? (
                                 <Avatar
@@ -124,10 +125,10 @@ export const Transactions = memo<Props>(function Transactions({
                                 />
                             ) : null}
                             {x.label}
-                        </Link>
+                        </FilterChip>
                     );
                 })}
-            </div>
+            </FilterChips>
             {/*
                 The transactions feed is viewer/login-dependent (Following/Mine) and is never
                 prefetched by the token layout. SwapTimeline drives a useSuspenseInfiniteQuery

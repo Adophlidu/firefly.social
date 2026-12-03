@@ -3,12 +3,12 @@ import { SORTED_TOKEN_FEEDS_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { SearchType, Source } from '@dimensiondev/enums';
 import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollRestore';
+import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 import { cn } from '@dimensiondev/utils/cn';
 import { compact } from 'lodash-es';
 import { type ReadonlyURLSearchParams, useSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, Suspense, useMemo, useState, useTransition } from 'react';
 
-import { resolveFilterTabClassName } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/categories/resolveFilterTabClassName.js';
 import TokenPageLoading from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/loading.js';
 import { SearchNoResultsMessage } from '#/components/Search/SearchNoResultsMessage.js';
 import { SearchPostList } from '#/components/Search/SearchPostList.js';
@@ -58,12 +58,14 @@ export const Feeds = memo<Props>(function Feeds({ address, symbol, name, ...prop
 
     return (
         <div {...props} onClickCapture={onClickCapture} className={cn('flex grow flex-col gap-2', props.className)}>
-            <div className="flex shrink-0 gap-2">
+            <FilterChips className="shrink-0">
                 {sources.map((x) => (
-                    <Link
+                    <FilterChip
                         key={x}
-                        className={resolveFilterTabClassName(source === x)}
+                        component={Link}
+                        className="h-7 min-w-10 shrink-0 justify-center gap-1.5 rounded-full px-3 text-xs font-medium leading-none"
                         href={resolveTab(pathname, params, x)}
+                        selected={source === x}
                         onClick={(e) => {
                             e.preventDefault();
                             setPendingSource(x);
@@ -71,12 +73,11 @@ export const Feeds = memo<Props>(function Feeds({ address, symbol, name, ...prop
                                 router.replace(resolveTab(pathname, params, x), { showProgress: false });
                             });
                         }}
-                        aria-current={source === x ? 'page' : undefined}
                     >
                         {resolveSourceName(x)}
-                    </Link>
+                    </FilterChip>
                 ))}
-            </div>
+            </FilterChips>
             <Suspense
                 fallback={
                     <div className="flex grow flex-col">

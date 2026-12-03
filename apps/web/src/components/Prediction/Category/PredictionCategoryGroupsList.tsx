@@ -2,11 +2,11 @@
 
 import '@dimensiondev/ui/FootballLoading.css';
 
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { HIGHLIGHT_SOLID_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
 import { cn } from '@dimensiondev/utils/cn';
 import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { Trans } from '@lingui/react/macro';
@@ -50,7 +50,7 @@ function TeamFlag({ team }: { team: FifaGroupScoreTeam }) {
     }
 
     return (
-        <span className="flex h-5 w-[30px] shrink-0 items-center justify-center rounded bg-bg text-[9px] font-bold text-second">
+        <span className="bg-bg text-second flex h-5 w-[30px] shrink-0 items-center justify-center rounded text-[9px] font-bold">
             {getTeamFallbackLabel(team)}
         </span>
     );
@@ -67,25 +67,33 @@ const AdvanceProbabilityButton = memo<{
     className: string;
 }>(function AdvanceProbabilityButton({ team, className }) {
     const marketSlug = team.advance_market_slug?.trim();
+    const teamColor = team.team_color?.trim();
+    const sharedProps = {
+        'data-prevent-progress': true as const,
+        disabled: !marketSlug,
+        onClick: () => {
+            if (!marketSlug) return;
+            void openPredictionPage(marketSlug, { outcome: 0 });
+        },
+    };
+
+    if (teamColor) {
+        return (
+            <ClickableButton
+                type="button"
+                className={cn('flex items-center justify-center text-white', className)}
+                style={getAdvancingStyle(team)}
+                {...sharedProps}
+            >
+                {formatFifaAdvancePercent(team)}
+            </ClickableButton>
+        );
+    }
 
     return (
-        <ClickableButton
-            type="button"
-            className={cn(
-                'flex items-center justify-center',
-                team.team_color?.trim() ? 'text-white' : HIGHLIGHT_SOLID_CLASSES,
-                className,
-            )}
-            style={getAdvancingStyle(team)}
-            data-prevent-progress
-            disabled={!marketSlug}
-            onClick={() => {
-                if (!marketSlug) return;
-                void openPredictionPage(marketSlug, { outcome: 0 });
-            }}
-        >
+        <ActionButton variant="primary" size="sm" className={cn('min-w-0', className)} {...sharedProps}>
             {formatFifaAdvancePercent(team)}
-        </ClickableButton>
+        </ActionButton>
     );
 });
 
@@ -94,16 +102,16 @@ function MobileGroupTeamRow({ team }: { team: FifaGroupScoreTeam }) {
         <div className={cn(MOBILE_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px]')}>
             <div className="flex min-w-0 items-center gap-1 pr-1">
                 <TeamFlag team={team} />
-                <span className="min-w-0 whitespace-normal break-words text-main">{team.country}</span>
+                <span className="text-main min-w-0 whitespace-normal break-words">{team.country}</span>
             </div>
             {MOBILE_STAT_COLUMNS.map(({ key }) => (
-                <span key={key} className="text-center text-second">
+                <span key={key} className="text-second text-center">
                     {team[key]}
                 </span>
             ))}
             <AdvanceProbabilityButton
                 team={team}
-                className="h-8 w-14 rounded-lg px-1 text-center text-small font-medium leading-[17px]"
+                className="text-small h-8 w-14 rounded-lg px-1 text-center font-medium leading-[17px]"
             />
         </div>
     );
@@ -114,16 +122,16 @@ function DesktopGroupTeamRow({ team }: { team: FifaGroupScoreTeam }) {
         <div className={cn(DESKTOP_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px]')}>
             <div className="flex min-w-0 items-center gap-1 pr-3">
                 <TeamFlag team={team} />
-                <span className="min-w-0 whitespace-normal break-words text-main">{team.country}</span>
+                <span className="text-main min-w-0 whitespace-normal break-words">{team.country}</span>
             </div>
             {DESKTOP_STAT_COLUMNS.map(({ key }) => (
-                <span key={key} className="text-center text-second">
+                <span key={key} className="text-second text-center">
                     {team[key]}
                 </span>
             ))}
             <AdvanceProbabilityButton
                 team={team}
-                className="h-8 w-[66px] rounded-lg px-2 text-center text-small font-medium leading-[17px]"
+                className="text-small h-8 w-[66px] rounded-lg px-2 text-center font-medium leading-[17px]"
             />
         </div>
     );
@@ -131,10 +139,10 @@ function DesktopGroupTeamRow({ team }: { team: FifaGroupScoreTeam }) {
 
 function MobileGroupCard({ group }: { group: FifaGroupScoreGroup }) {
     return (
-        <section className="overflow-hidden rounded-2xl border border-secondaryLine bg-lightBottom p-3 dark:bg-darkBottom md:hidden">
+        <section className="border-secondaryLine bg-lightBottom dark:bg-darkBottom overflow-hidden rounded-2xl border p-3 md:hidden">
             <div className="flex w-full flex-col gap-3">
-                <div className={cn(MOBILE_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px] text-second')}>
-                    <h2 className="text-small font-semibold leading-[17px] text-main">
+                <div className={cn(MOBILE_GROUP_GRID_CLASS, 'text-second text-xs font-medium leading-[14px]')}>
+                    <h2 className="text-small text-main font-semibold leading-[17px]">
                         <Trans>Group {group.group_letter}</Trans>
                     </h2>
                     {MOBILE_STAT_COLUMNS.map(({ key, label }) => (
@@ -156,10 +164,10 @@ function MobileGroupCard({ group }: { group: FifaGroupScoreGroup }) {
 
 function DesktopGroupCard({ group }: { group: FifaGroupScoreGroup }) {
     return (
-        <section className="hidden overflow-hidden rounded-2xl border border-secondaryLine bg-lightBottom p-4 dark:bg-darkBottom md:block">
+        <section className="border-secondaryLine bg-lightBottom dark:bg-darkBottom hidden overflow-hidden rounded-2xl border p-4 md:block">
             <div className="flex w-full flex-col gap-3">
-                <div className={cn(DESKTOP_GROUP_GRID_CLASS, 'text-xs font-medium leading-[14px] text-second')}>
-                    <h2 className="text-small font-semibold leading-[17px] text-main">
+                <div className={cn(DESKTOP_GROUP_GRID_CLASS, 'text-second text-xs font-medium leading-[14px]')}>
+                    <h2 className="text-small text-main font-semibold leading-[17px]">
                         <Trans>Group {group.group_letter}</Trans>
                     </h2>
                     {DESKTOP_STAT_COLUMNS.map(({ key, label }) => (

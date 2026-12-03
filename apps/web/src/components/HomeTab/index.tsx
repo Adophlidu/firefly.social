@@ -4,9 +4,9 @@ import { HomeTab, NetworkType, Source } from '@dimensiondev/enums';
 import { useIntersectionObserver } from '@dimensiondev/hooks/useIntersectionObserver';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ChevronCircleDownIcon } from '@dimensiondev/icons/ChevronCircleDownIcon';
+import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
-import { SELECTED_CHIP_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
 import { centerTabInStrip } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
@@ -118,7 +118,7 @@ export function HomeTabs({
     const isStuck = !!sentinelEntry && !sentinelEntry.isIntersecting;
 
     // Keep the active pill in view when the row overflows (narrow phones, long locales).
-    const pillsRef = useRef<HTMLElement>(null);
+    const pillsRef = useRef<HTMLDivElement>(null);
     useEffect(() => {
         const container = pillsRef.current;
         const pill = container?.querySelector<HTMLElement>('[aria-current="page"]');
@@ -188,13 +188,13 @@ export function HomeTabs({
                                             <MenuItem key={tab}>
                                                 <TabLink
                                                     href={resolveHomeUrl(tab, type)}
-                                                    className="block min-w-[160px] data-[focus]:bg-bg"
+                                                    className="data-[focus]:bg-bg block min-w-[160px]"
                                                 >
                                                     <MenuListItem
                                                         title={tabLabels[tab]}
                                                         trailing={
                                                             tab === currentTab ? (
-                                                                <CheckIcon className="size-4 shrink-0 text-highlight" />
+                                                                <CheckIcon className="text-highlight size-4 shrink-0" />
                                                             ) : null
                                                         }
                                                     />
@@ -227,10 +227,10 @@ export function HomeTabs({
                                         href={resolveHomeUrl(tab, nextSource)}
                                         aria-current={isActive ? 'page' : undefined}
                                         className={cn(
-                                            'h-[43px] cursor-pointer whitespace-nowrap border-b-4 !px-2 text-center text-base font-bold leading-[43px] active:bg-main/10 md:!h-[45px] md:!px-4 md:!py-2.5 md:leading-6 md:hover:text-highlight',
+                                            'active:bg-main/10 md:hover:text-highlight h-[43px] cursor-pointer whitespace-nowrap border-b-4 !px-2 text-center text-base font-bold leading-[43px] md:!h-[45px] md:!px-4 md:!py-2.5 md:leading-6',
                                             isActive
                                                 ? 'border-highlight text-highlight'
-                                                : 'border-transparent text-third',
+                                                : 'text-third border-transparent',
                                         )}
                                         onClick={isActive ? (event) => handleTabReselect(event) : undefined}
                                     >
@@ -244,11 +244,12 @@ export function HomeTabs({
 
                 {!onlyFilter ? (
                     <div className="my-2 flex h-11 w-full items-center gap-3 px-4">
-                        <nav
+                        <FilterChips
                             ref={pillsRef}
                             // pr-6 + the right-edge fade: a clipped pill reads as "more to scroll",
                             // and at the end of the row the fade only covers the padding.
-                            className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 self-stretch overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)]"
+                            className="no-scrollbar min-w-0 flex-1 items-center self-stretch overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)]"
+                            role="navigation"
                             aria-label={t`Tabs`}
                         >
                             {types[currentTab].map((x) => {
@@ -256,18 +257,16 @@ export function HomeTabs({
                                 const TabLink = currentTab === HomeTab.Discover ? IntentPrefetchLink : NoPrefetchLink;
 
                                 return (
-                                    <TabLink
+                                    <FilterChip
                                         key={x}
+                                        component={TabLink}
                                         href={resolveHomeUrl(currentTab, x)}
-                                        aria-current={isActive ? 'page' : undefined}
+                                        selected={isActive}
                                         className={cn(
-                                            'flex h-8 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-md px-3 text-xs transition-colors',
+                                            'shrink-0 justify-center whitespace-nowrap text-xs',
                                             // 32px to the eye, the row's full 44px to a thumb (#11829 M4); the
                                             // scroller is stretched to the row so it does not clip the target
                                             "max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']",
-                                            isActive
-                                                ? SELECTED_CHIP_CLASSES
-                                                : 'bg-thirdMain text-second hover:text-highlight',
                                         )}
                                         onClick={(event) => {
                                             if (isActive) {
@@ -287,17 +286,17 @@ export function HomeTabs({
                                         {x === Source.Swap && !hasOpenSwap ? (
                                             <span className="relative">
                                                 {resolveSourceUIName(x)}
-                                                <span className="absolute -top-2 right-[-18px] rounded-full bg-dangerSolid px-1 py-0.5 text-[9px] leading-[9px] text-white">
+                                                <span className="bg-dangerSolid absolute -top-2 right-[-18px] rounded-full px-1 py-0.5 text-[9px] leading-[9px] text-white">
                                                     <Trans>New</Trans>
                                                 </span>
                                             </span>
                                         ) : (
                                             resolveSourceUIName(x)
                                         )}
-                                    </TabLink>
+                                    </FilterChip>
                                 );
                             })}
-                        </nav>
+                        </FilterChips>
                         <div className="flex shrink-0 items-center">
                             {source === Source.Posts ? (
                                 <Suspense fallback={<div className="size-10" aria-hidden />}>

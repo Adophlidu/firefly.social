@@ -1,7 +1,6 @@
 'use client';
 
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { SELECTED_CHIP_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
+import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 import { cn } from '@dimensiondev/utils/cn';
 import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { Trans } from '@lingui/react/macro';
@@ -30,27 +29,24 @@ export function SearchPredictionEventStatusTabs({ className, ...props }: HTMLPro
     const [selectedStatus, setEventStatus] = useSearchPredictionEventStatus();
 
     return (
-        <nav {...props} className={cn('no-scrollbar flex gap-x-2 overflow-x-auto px-4 pb-2 pt-3', className)}>
+        <FilterChips {...props} className={cn('no-scrollbar overflow-x-auto px-4 pb-2 pt-3', className)}>
             {SEARCH_PREDICTION_EVENT_STATUS_OPTIONS.map((option) => {
                 const selected = selectedStatus === option.value;
 
                 return (
-                    <ClickableButton
+                    <FilterChip
                         key={option.value}
-                        className={cn(
-                            'flex h-8 shrink-0 items-center justify-center rounded-md px-3 text-base leading-8 transition-colors',
-                            selected ? SELECTED_CHIP_CLASSES : 'bg-thirdMain text-second hover:text-highlight',
-                        )}
-                        aria-pressed={selected}
+                        selected={selected}
+                        className="shrink-0 justify-center"
                         onClick={(event) => {
                             if (selected) handleTabReselect(event);
                             else void setEventStatus(option.value);
                         }}
                     >
                         {option.label}
-                    </ClickableButton>
+                    </FilterChip>
                 );
             })}
-        </nav>
+        </FilterChips>
     );
 }

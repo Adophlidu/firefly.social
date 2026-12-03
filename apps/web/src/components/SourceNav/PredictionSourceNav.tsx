@@ -2,7 +2,8 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
-import { SELECTED_CHIP_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
+import { actionButtonClassName } from '@dimensiondev/ui/actionButtonClassName';
+import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 import { cn } from '@dimensiondev/utils/cn';
 import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -80,7 +81,7 @@ export const PredictionSourceNav = memo<Props>(function PredictionSourceNav({ cl
         refetchOnWindowFocus: false,
     });
 
-    const activeTabRef = useRef<HTMLAnchorElement>(null);
+    const activeTabRef = useRef<HTMLElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
 
     const tags = useMemo<Array<PolymarketEventSlugListData & { url?: string }>>(() => {
@@ -125,34 +126,33 @@ export const PredictionSourceNav = memo<Props>(function PredictionSourceNav({ cl
                     className,
                 )}
             >
-                <nav className="flex space-x-2" aria-label={t`Tabs`}>
+                <FilterChips role="navigation" aria-label={t`Tabs`}>
                     {tags.map((slug) => {
                         const isActive = source === slug.slug;
                         const href = slug.url || RouteResolver.explorePrediction({ slug: slug.slug });
 
                         return (
-                            <Link
+                            <FilterChip
                                 ref={isActive ? activeTabRef : undefined}
+                                component={Link}
                                 href={href}
                                 prefetch={slug.slug === 'trending' || slug.slug === 'new'}
                                 key={slug.slug}
-                                className={cn(
-                                    'flex h-[30px] shrink-0 cursor-pointer list-none items-center justify-center whitespace-nowrap rounded-md px-1.5 text-xs lg:flex-initial lg:justify-start',
-                                    isActive ? SELECTED_CHIP_CLASSES : 'bg-thirdMain text-second hover:text-highlight',
-                                )}
+                                selected={isActive}
+                                className="h-[30px] shrink-0 justify-center whitespace-nowrap px-1.5 text-xs"
                                 onClick={(event) => {
                                     captureExplorePredictionsCategoryClick(slug.slug, slug.label);
                                     if (isActive) handleTabReselect(event);
                                 }}
                             >
                                 <SlugLabel slug={slug.slug} label={slug.label} />
-                            </Link>
+                            </FilterChip>
                         );
                     })}
-                </nav>
+                </FilterChips>
             </div>
             <Link
-                className={cn('flex h-[30px] items-center gap-1 rounded-full px-3', SELECTED_CHIP_CLASSES)}
+                className={actionButtonClassName({ variant: 'primary', size: 'sm' })}
                 href={RouteResolver.predictionCategory({
                     slugs: first(tags)?.slug || '',
                 })}

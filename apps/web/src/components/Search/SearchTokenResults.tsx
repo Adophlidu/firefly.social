@@ -1,8 +1,7 @@
 'use client';
 
+import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { SELECTED_CHIP_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
-import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
@@ -29,41 +28,29 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
 
     return (
         <>
-            <div className="flex gap-2 px-4 py-3">
-                <button
-                    type="button"
-                    aria-pressed={category === 'rwa'}
-                    className={cn(
-                        'h-6 rounded-lg px-1.5 text-sm font-medium leading-6',
-                        category === 'rwa' ? SELECTED_CHIP_CLASSES : 'bg-lightBg text-second',
-                    )}
+            <FilterChips className="px-4 py-3">
+                <FilterChip
+                    selected={category === 'rwa'}
+                    className="h-6 px-1.5 text-sm font-medium leading-6"
                     onClick={() => setCategory('rwa')}
                 >
                     <Trans>Tokenized Stock</Trans>
-                </button>
-                <button
-                    type="button"
-                    aria-pressed={category === 'coins'}
-                    className={cn(
-                        'h-6 rounded-lg px-1.5 text-sm font-medium leading-6',
-                        category === 'coins' ? SELECTED_CHIP_CLASSES : 'bg-lightBg text-second',
-                    )}
+                </FilterChip>
+                <FilterChip
+                    selected={category === 'coins'}
+                    className="h-6 px-1.5 text-sm font-medium leading-6"
                     onClick={() => setCategory('coins')}
                 >
                     <Trans>Coins</Trans>
-                </button>
-                <button
-                    type="button"
-                    aria-pressed={category === 'dex'}
-                    className={cn(
-                        'h-6 rounded-lg px-1.5 text-sm font-medium leading-6',
-                        category === 'dex' ? SELECTED_CHIP_CLASSES : 'bg-lightBg text-second',
-                    )}
+                </FilterChip>
+                <FilterChip
+                    selected={category === 'dex'}
+                    className="h-6 px-1.5 text-sm font-medium leading-6"
                     onClick={() => setCategory('dex')}
                 >
                     <Trans>Dex</Trans>
-                </button>
-            </div>
+                </FilterChip>
+            </FilterChips>
             {category === 'rwa' ? (
                 groups.rwa.length ? (
                     groups.rwa.map((token) => (
@@ -84,7 +71,7 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                     groups.coins.map((token) => (
                         <SearchableTokenItem
                             key={`${token.id}-${token.address}`}
-                            className="border-b border-line !p-4"
+                            className="border-line border-b !p-4"
                             showMarketCap
                             showRank={false}
                             showSymbolInTitle={false}
@@ -103,7 +90,7 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                     groups.dex.map((token) => (
                         <SearchableTokenItem
                             key={`${token.id}-${token.address}`}
-                            className="border-b border-line !p-4"
+                            className="border-line border-b !p-4"
                             showMarketCap
                             showRank={false}
                             showSymbolInTitle={false}

@@ -32,9 +32,9 @@
             "types": "./src/cjkFriendlyStrong.ts",
             "import": "./src/cjkFriendlyStrong.ts"
         },
-        "./selectedChipClasses": {
-            "types": "./src/selectedChipClasses.ts",
-            "import": "./src/selectedChipClasses.ts"
+        "./FilterChips": {
+            "types": "./src/FilterChips.tsx",
+            "import": "./src/FilterChips.tsx"
         },
         "./actionButtonClassName": {
             "types": "./src/actionButtonClassName.ts",

@@ -1,8 +1,6 @@
 'use client';
 
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { SELECTED_CHIP_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
-import { cn } from '@dimensiondev/utils/cn';
+import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 
@@ -29,7 +27,7 @@ export const PredictionBracketRoundTabs = memo(function PredictionBracketRoundTa
     onSelect,
 }: PredictionBracketRoundTabsProps) {
     const tabBarRef = useRef<HTMLDivElement>(null);
-    const activePillRef = useRef<HTMLButtonElement>(null);
+    const activePillRef = useRef<HTMLElement>(null);
 
     // Center the active pill within the track (clamped so end pills stay at the edges).
     // NOTE: don't add scroll-pl-* here — it shifts scrollTo() coordinates and breaks centering.
@@ -60,25 +58,23 @@ export const PredictionBracketRoundTabs = memo(function PredictionBracketRoundTa
     }, [centerActivePill]);
 
     return (
-        <div ref={tabBarRef} className="no-scrollbar flex shrink-0 gap-2 overflow-x-auto px-4">
+        <FilterChips ref={tabBarRef} className="no-scrollbar shrink-0 overflow-x-auto px-4">
             {ROUND_SEQUENCE.map((roundId) => {
                 // Champion is the Final's right pair — render with Final, not its own tab.
                 if (roundId === 'champion') return null;
                 const active = roundId === activeRound;
                 return (
-                    <ClickableButton
+                    <FilterChip
                         key={roundId}
                         ref={active ? activePillRef : undefined}
+                        selected={active}
                         onClick={() => onSelect(roundId)}
-                        className={cn(
-                            'whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-bold transition-colors',
-                            active ? SELECTED_CHIP_CLASSES : 'bg-bg text-second',
-                        )}
+                        className="whitespace-nowrap font-bold"
                     >
                         {ROUND_LABELS[roundId]}
-                    </ClickableButton>
+                    </FilterChip>
                 );
             })}
-        </div>
+        </FilterChips>
     );
 });

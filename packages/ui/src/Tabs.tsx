@@ -7,9 +7,14 @@ import { cn } from '@dimensiondev/utils/cn';
 import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { useLingui } from '@lingui/react/macro';
 import {
+    type ComponentPropsWithoutRef,
     createContext,
+    type ElementType,
     type HTMLProps,
+    type MouseEvent,
     type PropsWithChildren,
+    type ReactNode,
+    type Ref,
     useCallback,
     useContext,
     useEffect,
@@ -48,7 +53,8 @@ function getNextHorizontalScrollLeft(metrics: HorizontalScrollMetrics, direction
 type Variant = 'solid' | 'subtle' | 'filled';
 
 export interface TabsProps<T = string>
-    extends PropsWithChildren, Omit<HTMLProps<HTMLDivElement>, 'onChange' | 'value'> {
+    extends PropsWithChildren,
+        Omit<HTMLProps<HTMLDivElement>, 'onChange' | 'value'> {
     value: T;
     onChange: (value: T) => void;
     variant?: Variant;
@@ -210,15 +216,30 @@ export function Tabs<T = string>(props: TabsProps<T>) {
     );
 }
 
-interface TabProps extends HTMLProps<HTMLLIElement> {
+export type TabProps<E extends ElementType = 'a'> = {
     value: string;
     disabled?: boolean;
+    /** Element to render as, such as an app's Link component. Not `as`, which Next's Link already uses. */
+    component?: E;
+    className?: string;
+    children?: ReactNode;
+    ref?: Ref<HTMLElement>;
     /** Runs when the active tab is clicked again; defaults to scrolling its list to the top. */
     onReselect?: () => void;
-}
+} & Omit<ComponentPropsWithoutRef<E>, 'component' | 'className' | 'children' | 'ref' | 'value' | 'disabled'>;
 
-export function Tab({ children, value, className, disabled, onReselect, ...props }: TabProps) {
+export function Tab<E extends ElementType = 'a'>({
+    children,
+    value,
+    className,
+    disabled,
+    onReselect,
+    component,
+    ref,
+    ...rest
+}: TabProps<E>) {
     const { value: currentTab, onChange, variant } = useContext(TabContext);
+    const Component = (component ?? 'a') as ElementType;
     const liVariantClassName = (
         {
             solid: 'text-sm leading-5 font-medium',
@@ -254,21 +275,22 @@ export function Tab({ children, value, className, disabled, onReselect, ...props
                     'opacity-40': !!disabled,
                 },
                 liVariantClassName,
-                className,
             )}
-            {...props}
         >
-            <a
-                className={cn(variantClassName, 'whitespace-nowrap')}
+            <Component
+                {...rest}
+                ref={ref}
+                className={cn(variantClassName, 'whitespace-nowrap', className)}
                 aria-current={currentTab === value ? 'page' : undefined}
-                onClick={(event) => {
+                onClick={(event: MouseEvent<HTMLElement>) => {
+                    (rest as { onClick?: (event: MouseEvent<HTMLElement>) => void }).onClick?.(event);
                     if (disabled) return;
                     if (currentTab === value) handleTabReselect(event, onReselect);
                     else onChange?.(value);
                 }}
             >
                 {children}
-            </a>
+            </Component>
         </li>
     );
 }

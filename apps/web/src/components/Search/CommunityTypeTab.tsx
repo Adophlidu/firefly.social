@@ -1,7 +1,7 @@
 'use client';
 
 import { ClubType, SearchType } from '@dimensiondev/enums';
-import { SELECTED_CHIP_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
+import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
@@ -19,17 +19,20 @@ export function ClubTypeTab(props: HTMLProps<HTMLDivElement>) {
     if (searchType !== SearchType.Clubs) return null;
 
     return (
-        <nav {...props} className={cn('flex gap-x-2 space-x-2 px-4 pb-1.5 pt-3', props.className)} aria-label={t`Tabs`}>
+        <FilterChips
+            {...props}
+            className={cn('px-4 pb-1.5 pt-3', props.className)}
+            role="navigation"
+            aria-label={t`Tabs`}
+        >
             {getEnumAsArray(ClubType).map(({ value }, index) => (
-                <Link
+                <FilterChip
                     key={index}
+                    component={Link}
                     href={resolveSearchUrl(searchKeyword, searchType, source, value)}
                     replace
-                    className={cn(
-                        'flex h-6 cursor-pointer list-none justify-center rounded-md px-1.5 text-xs leading-6 lg:flex-initial lg:justify-start',
-                        value === clubType ? SELECTED_CHIP_CLASSES : 'bg-thirdMain text-second hover:text-highlight',
-                    )}
-                    aria-current={value === clubType ? 'page' : undefined}
+                    selected={value === clubType}
+                    className="h-6 px-1.5 text-xs leading-6"
                     onClick={value === clubType ? (event) => handleTabReselect(event) : undefined}
                 >
                     {{
@@ -37,8 +40,8 @@ export function ClubTypeTab(props: HTMLProps<HTMLDivElement>) {
                         [ClubType.FarcasterChannel]: <Trans>Farcaster</Trans>,
                         [ClubType.LensGroup]: <Trans>Lens</Trans>,
                     }[value] ?? value}
-                </Link>
+                </FilterChip>
             ))}
-        </nav>
+        </FilterChips>
     );
 }

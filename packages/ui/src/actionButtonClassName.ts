@@ -3,7 +3,7 @@ import { cn } from '@dimensiondev/utils/cn';
 // Kept out of ActionButton.tsx: that module is 'use client', so a server component could not call this.
 
 export interface ActionButtonStyle {
-    variant?: 'primary' | 'secondary' | 'danger';
+    variant?: 'primary' | 'secondary' | 'danger' | 'success';
     /**
      * `md` (40px) fills the row for modal and form actions; `lg` (48px) is for bottom sheets and drawers;
      * `sm` is an inline 32px button for profile/status rows. See /ui/guidelines/button.
@@ -26,7 +26,8 @@ export function actionButtonClassName({
         {
             'bg-main text-primaryBottom': variant === 'primary',
             'border-main text-fourMain border border-opacity-40': variant === 'secondary',
-            'bg-commonDanger text-white': variant === 'danger',
+            'bg-dangerSolid text-white': variant === 'danger',
+            'bg-successSolid text-white': variant === 'success',
         },
         {
             'text-medium h-8 w-auto min-w-[112px] flex-none whitespace-nowrap rounded-lg px-5 font-semibold leading-normal':

@@ -2,7 +2,7 @@
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import type { PerpsOrderDirection } from '@dimensiondev/iframe-bridge';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { fetchPerpsCard } from '@dimensiondev/ui/perpsCardFetch';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
@@ -39,23 +39,14 @@ export const TokenPerpsButtons = memo(function TokenPerpsButtons({ token, classN
 
     if (!isCandidate || !isTokenPerpsMarket(token, market?.markPriceUsd)) return null;
 
-    const buttonClassName = 'rounded-full px-3 py-2 text-medium font-bold leading-4 text-white md:px-4';
     return (
         <div className={cn('flex items-center gap-1', className)}>
-            <ClickableButton
-                className={cn(buttonClassName, 'bg-successSolid')}
-                disabled={loading}
-                onClick={() => handleOpen('buy')}
-            >
+            <ActionButton variant="success" size="sm" disabled={loading} onClick={() => handleOpen('buy')}>
                 <Trans>Long</Trans>
-            </ClickableButton>
-            <ClickableButton
-                className={cn(buttonClassName, 'bg-dangerSolid')}
-                disabled={loading}
-                onClick={() => handleOpen('sell')}
-            >
+            </ActionButton>
+            <ActionButton variant="danger" size="sm" disabled={loading} onClick={() => handleOpen('sell')}>
                 <Trans>Short</Trans>
-            </ClickableButton>
+            </ActionButton>
         </div>
     );
 });

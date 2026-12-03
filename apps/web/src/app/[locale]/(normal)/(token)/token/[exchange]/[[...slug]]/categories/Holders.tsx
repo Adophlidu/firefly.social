@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
+import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
@@ -9,7 +10,6 @@ import { Trans } from '@lingui/react/macro';
 import { type ReadonlyURLSearchParams, useSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, type ReactNode, useMemo, useState, useTransition } from 'react';
 
-import { resolveFilterTabClassName } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/categories/resolveFilterTabClassName.js';
 import TokenPageLoading from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/loading.js';
 import { TokenHolderRow } from '#/components/TokenProfile/Holders/TokenHolderRow.js';
 import { Link } from '#/esm/Link.js';
@@ -110,14 +110,16 @@ export const Holders = memo<Props>(function Holders({ chainId, address, ...props
 
     return (
         <div {...props} onClickCapture={onClickCapture} className={cn('flex grow flex-col gap-2', props.className)}>
-            <div className="no-scrollbar flex shrink-0 gap-2 overflow-x-auto">
+            <FilterChips className="no-scrollbar shrink-0 overflow-x-auto">
                 {ranges.map((x) => {
                     const selected = x.value === active;
                     return (
-                        <Link
+                        <FilterChip
                             key={x.value}
-                            className={resolveFilterTabClassName(selected)}
+                            component={Link}
+                            className="h-7 min-w-10 shrink-0 justify-center gap-1.5 rounded-full px-3 text-xs font-medium leading-none"
                             href={resolveTab(pathname, params, x.value)}
+                            selected={selected}
                             onClick={(e) => {
                                 e.preventDefault();
                                 captureTokenDetailHoldersClickEvent();
@@ -126,14 +128,13 @@ export const Holders = memo<Props>(function Holders({ chainId, address, ...props
                                     router.replace(resolveTab(pathname, params, x.value), { showProgress: false });
                                 });
                             }}
-                            aria-current={selected ? 'page' : undefined}
                         >
                             {x.label}
                             {percentages[x.value] ? <span className="opacity-70">{percentages[x.value]}</span> : null}
-                        </Link>
+                        </FilterChip>
                     );
                 })}
-            </div>
+            </FilterChips>
             {isPending ? (
                 <TokenPageLoading />
             ) : isError ? (

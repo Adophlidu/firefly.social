@@ -1,7 +1,6 @@
 'use client';
 
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { HIGHLIGHT_SOLID_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 import urlcat from 'urlcat';
@@ -21,8 +20,10 @@ export const PredictionPositionAction = memo<Props>(function PredictionPositionA
     return (
         <div className="flex flex-1 items-center justify-end empty:hidden">
             {position.isClaimable && position.isWin ? (
-                <ClickableButton
-                    className="box-border h-8 w-[128px] whitespace-nowrap rounded-lg bg-successSolid py-2 text-xs text-white"
+                <ActionButton
+                    variant="success"
+                    size="sm"
+                    className="w-[128px]"
                     onClick={() => {
                         // Only identifiers travel in the URL; the wallet re-fetches the
                         // position so a crafted link cannot drive the claim payload.
@@ -40,10 +41,11 @@ export const PredictionPositionAction = memo<Props>(function PredictionPositionA
                     }}
                 >
                     <Trans>Claim winnings</Trans>
-                </ClickableButton>
+                </ActionButton>
             ) : !position.isClaimable && position.shares && position.shares >= MIN_SELLABLE_SHARES ? (
-                <ClickableButton
-                    className={`box-border h-8 w-full whitespace-nowrap rounded-lg py-2 text-xs md:w-[128px] ${HIGHLIGHT_SOLID_CLASSES}`}
+                <ActionButton
+                    size="sm"
+                    className="w-full md:w-[128px]"
                     onClick={() => {
                         const outcomeIndex = position.outcomeIndex ?? 0;
                         const params = new URLSearchParams();
@@ -56,7 +58,7 @@ export const PredictionPositionAction = memo<Props>(function PredictionPositionA
                     }}
                 >
                     <Trans>Sell</Trans>
-                </ClickableButton>
+                </ActionButton>
             ) : null}
         </div>
     );

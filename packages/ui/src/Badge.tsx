@@ -22,7 +22,7 @@ const SOFT: Record<BadgeTone, string> = {
 const SOLID: Record<BadgeTone, string> = {
     neutral: 'bg-secondaryMain text-white',
     highlight: 'bg-highlightSelected text-white dark:bg-lightHighlight dark:text-main',
-    success: 'bg-success text-white',
+    success: 'bg-successSolid text-white',
     danger: 'bg-dangerSolid text-white',
     warn: 'bg-warn text-white',
 };

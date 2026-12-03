@@ -7,10 +7,10 @@ import { LiveIcon } from '@dimensiondev/icons/LiveIcon';
 import type { PenaltyKickOutcome } from '@dimensiondev/polymarket/types';
 import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
 import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
+import { actionButtonClassName } from '@dimensiondev/ui/actionButtonClassName';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
-import { HIGHLIGHT_SOLID_CLASSES } from '@dimensiondev/ui/selectedChipClasses';
 import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { cn } from '@dimensiondev/utils/cn';
@@ -62,7 +62,7 @@ export const PredictionSportsCell = memo<Props>(function PredictionSportsCell({
     return (
         <div
             className={cn(
-                'relative flex flex-col gap-3 rounded-2xl border border-line bg-lightBottom p-4 transition-colors hover:opacity-95 dark:bg-darkBottom',
+                'border-line bg-lightBottom dark:bg-darkBottom relative flex flex-col gap-3 rounded-2xl border p-4 transition-colors hover:opacity-95',
                 className,
             )}
         >
@@ -115,22 +115,22 @@ const SportsCellHeaderInfo = memo<{ model: PredictionSportsCellViewModel }>(func
 const LiveSportsCellHeader = memo<{ model: PredictionSportsCellViewModel }>(function LiveSportsCellHeader({ model }) {
     const isPenalty = isPenaltyPeriod(model.statusLabel) || !!model.penaltyShootout;
     return (
-        <div className="flex min-w-0 flex-1 items-center gap-2 whitespace-nowrap text-small leading-[17px]">
+        <div className="text-small flex min-w-0 flex-1 items-center gap-2 whitespace-nowrap leading-[17px]">
             <div className="flex shrink-0 items-center gap-0.5">
                 <span className="inline-flex overflow-visible p-px">
                     <ActiveTag variant="danger" />
                 </span>
-                <span className="font-medium text-danger">
+                <span className="text-danger font-medium">
                     <Trans>LIVE</Trans>
                 </span>
             </div>
             <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
                 {isPenalty ? (
-                    <span className="shrink-0 font-semibold text-danger">
+                    <span className="text-danger shrink-0 font-semibold">
                         <Trans>PENALTY</Trans>
                     </span>
                 ) : model.statusLabel ? (
-                    <span className="shrink-0 font-semibold text-main">{model.statusLabel}</span>
+                    <span className="text-main shrink-0 font-semibold">{model.statusLabel}</span>
                 ) : null}
                 <HeaderMeta volumeLabel={model.volumeLabel} leagueLabel={model.leagueLabel} />
             </div>
@@ -142,9 +142,9 @@ const ScheduledSportsCellHeader = memo<{ model: PredictionSportsCellViewModel }>
     model,
 }) {
     return (
-        <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden whitespace-nowrap text-small leading-[17px]">
+        <div className="text-small flex min-w-0 flex-1 items-center gap-2 overflow-hidden whitespace-nowrap leading-[17px]">
             {model.scheduledTimeLabel ? (
-                <span className="flex h-7 shrink-0 items-center rounded-lg bg-bg px-2 font-semibold text-main">
+                <span className="bg-bg text-main flex h-7 shrink-0 items-center rounded-lg px-2 font-semibold">
                     {model.scheduledTimeLabel}
                 </span>
             ) : null}
@@ -157,8 +157,8 @@ const FinishedSportsCellHeader = memo<{ model: PredictionSportsCellViewModel }>(
     model,
 }) {
     return (
-        <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden whitespace-nowrap text-small leading-[17px]">
-            <span className="shrink-0 font-semibold text-main">
+        <div className="text-small flex min-w-0 flex-1 items-center gap-2 overflow-hidden whitespace-nowrap leading-[17px]">
+            <span className="text-main shrink-0 font-semibold">
                 <Trans>FINAL</Trans>
             </span>
             <HeaderMeta volumeLabel={model.volumeLabel} leagueLabel={model.leagueLabel} className="font-normal" />
@@ -174,7 +174,7 @@ const HeaderMeta = memo<{
     const metaParts = [volumeLabel, leagueLabel].filter(Boolean);
     if (!metaParts.length) return null;
 
-    return <span className={cn('truncate text-second', className)}>{metaParts.join(' · ')}</span>;
+    return <span className={cn('text-second truncate', className)}>{metaParts.join(' · ')}</span>;
 });
 
 const LivestreamButton = memo<{ eventSlug: string; isFifa: boolean }>(function LivestreamButton({ eventSlug, isFifa }) {
@@ -195,7 +195,7 @@ const LivestreamButton = memo<{ eventSlug: string; isFifa: boolean }>(function L
         <IconButton
             icon={LiveIcon}
             label={isFifa ? t`Watch Stream` : t`Open livestream`}
-            className="pointer-events-auto relative z-20 text-second hover:text-main"
+            className="text-second hover:text-main pointer-events-auto relative z-20"
             onClick={handleClick}
         />
     );
@@ -253,7 +253,7 @@ const TeamInfoRow = memo<{
                     className={cn(
                         'flex h-9 w-10 shrink-0 items-center justify-center rounded-lg text-sm font-bold',
                         team.isWinner
-                            ? 'bg-main text-white dark:bg-bg'
+                            ? 'bg-main dark:bg-bg text-white'
                             : showLoserStyle
                               ? 'bg-bg text-secondary'
                               : 'bg-bg text-main',
@@ -280,7 +280,7 @@ const TeamInfoRow = memo<{
                         {resolveTeamName(team.name)}
                     </span>
                     {team.record ? (
-                        <span className="shrink-0 text-sm font-medium leading-[18px] text-secondary">
+                        <span className="text-secondary shrink-0 text-sm font-medium leading-[18px]">
                             {team.record}
                         </span>
                     ) : null}
@@ -368,7 +368,7 @@ const DrawOutcomePriceButton = memo<{
                         marketSlug={draw.marketSlug}
                         outcomeIndex={draw.outcomeIndex}
                         className={cn(
-                            'flex items-center justify-center gap-1 rounded-lg bg-bg px-4 text-sm text-main',
+                            'bg-bg text-main flex items-center justify-center gap-1 rounded-lg px-4 text-sm',
                             className,
                         )}
                     >
@@ -401,8 +401,13 @@ const OutcomePriceButton = memo<{
                         marketSlug={team.marketSlug}
                         outcomeIndex={team.outcomeIndex}
                         className={cn(
-                            'flex items-center justify-center gap-1 rounded-lg px-2 text-sm',
-                            validColor ? '' : HIGHLIGHT_SOLID_CLASSES,
+                            validColor
+                                ? 'flex items-center justify-center gap-1 rounded-lg px-2 text-sm'
+                                : actionButtonClassName({
+                                      variant: 'primary',
+                                      size: 'sm',
+                                      className: 'gap-1',
+                                  }),
                             className,
                         )}
                         style={
