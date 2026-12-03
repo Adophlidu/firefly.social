@@ -103,7 +103,7 @@ export default function PlaceholdersPage() {
                 <Card
                     title="Wide rectangle"
                     file="@dimensiondev/ui/fallbackImages (FALLBACK_RECTANGLE_LIGHT / DARK)"
-                    used="Default for apps/web Image: post grids, article images, compose uploads, banners, video thumbnails, and Frame V1 cards. The monochrome Firefly mark fills the short side so a centre crop still reads at small sizes."
+                    used="Default for apps/web Image: post grids, article images, compose uploads, banners, video thumbnails, and Frame V1 cards. The monochrome Firefly mark stays small so it reads as a gap, not as content."
                 >
                     <ThemePair
                         light={FALLBACK_RECTANGLE_LIGHT}

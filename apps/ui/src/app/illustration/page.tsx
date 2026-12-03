@@ -44,7 +44,7 @@ const KINDS = [
     {
         kind: 'Glyph',
         canvas: '48×48',
-        sizes: 'Fills the square canvas; fills the short side of a wide rectangle',
+        sizes: 'Fills the square canvas; small and centred in a wide rectangle',
         use: 'Centred in an image box that failed to load.',
     },
     {
@@ -127,7 +127,7 @@ const RULES = [
 const PROPORTIONS = [
     {
         title: 'Glyph',
-        body: 'Drawn on a 48 grid with a 2px stroke at 48. The stroke scales with the glyph. Failed pictures fill that grid with the 15×15 Firefly mark (packages/assets/firefly-monochrome.svg): square maps the grid onto the whole canvas, rectangle onto the short side. App tiles are 18×18 with a 4px gap.',
+        body: 'Drawn on a 48 grid with a 2px stroke at 48. The stroke scales with the glyph. Failed pictures use the 15×15 Firefly mark (packages/assets/firefly-monochrome.svg): square maps the 48 grid onto the whole canvas; rectangle keeps that grid small and centred. App tiles are 18×18 with a 4px gap.',
     },
     {
         title: 'Avatar',

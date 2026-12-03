@@ -49,18 +49,18 @@ function buildAvatarFallback(ground: string, ink: string) {
     );
 }
 
-// Rectangle: fill the short side so a centre crop (or a stretched size-N box) still reads the mark.
+// Rectangle: keep the mark small and centred so a failed banner reads as a gap, not a logo.
 export const FALLBACK_RECTANGLE_LIGHT = wrapGlyph(
     1280,
     880,
-    'translate(200 0) scale(18.333333)',
+    'translate(552 352) scale(3.666667)',
     'light',
     fireflyMarkGlyph,
 );
 export const FALLBACK_RECTANGLE_DARK = wrapGlyph(
     1280,
     880,
-    'translate(200 0) scale(18.333333)',
+    'translate(552 352) scale(3.666667)',
     'dark',
     fireflyMarkGlyph,
 );
