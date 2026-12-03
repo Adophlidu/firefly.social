@@ -25,7 +25,7 @@ export const ModalWithFieldsDemo = memo(function ModalWithFieldsDemo() {
     const methods = useForm({ defaultValues: { displayName: 'catalog demo', bio: '' } });
     return (
         <FormProvider {...methods}>
-            <ModalPanel size="sm" className="max-md:max-h-none max-md:rounded-xl shadow-popover">
+            <ModalPanel size="sm" className="shadow-popover max-md:max-h-none max-md:rounded-xl">
                 <div className="p-4 text-center text-lg font-bold leading-snug">Edit details</div>
                 <ModalBody className="flex flex-col gap-4">
                     <label className="flex flex-col gap-2">
