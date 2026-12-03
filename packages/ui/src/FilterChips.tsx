@@ -38,22 +38,13 @@ export const FilterChips = memo(function FilterChips({
     );
 });
 
-export type FilterChipSize = 'md' | 'sm' | 'source' | 'category' | 'bracket';
 export type FilterChipShape = 'default' | 'pill';
 
 export type FilterChipProps<E extends ElementType = 'button'> = {
     selected: boolean;
     /** Element to render as, such as an app's Link component. Not `as`, which Next's Link already uses. */
     component?: E;
-    /**
-     * Size variants match pre-#12653 call-site classes (colours live on selected/unselected):
-     * `md` h-8 px-3 text-base; `sm` h-6 px-1.5 text-xs leading-6;
-     * `source` h-8 px-3 text-xs (HomeTab/SourceNav/SearchTokenResults; selected adds font-bold);
-     * `category` h-[30px] px-1.5 text-xs;
-     * `bracket` rounded-lg px-3 py-1.5 text-sm font-bold (32px). Ignored when `shape="pill"`.
-     */
-    size?: FilterChipSize;
-    /** `pill` is a 28px fully-rounded chip (h-7 rounded-full …). */
+    /** `pill` is a 28px fully-rounded chip (h-7 rounded-full …). Default is h-8 rounded-md px-3 text-base. */
     shape?: FilterChipShape;
     /**
      * Stretch the hit area to 44px tall without changing the visible chip
@@ -65,26 +56,16 @@ export type FilterChipProps<E extends ElementType = 'button'> = {
     ref?: Ref<HTMLElement>;
 } & Omit<ComponentPropsWithoutRef<E>, 'component' | 'className' | 'children' | 'ref'>;
 
-/** Exact pre-#12653 size/shape class sets (colours are separate). */
-const SIZE: Record<FilterChipSize, string> = {
-    md: 'h-8 rounded-md px-3 text-base',
-    sm: 'h-6 rounded-md px-1.5 text-xs leading-6',
-    source: 'h-8 rounded-md px-3 text-xs',
-    category: 'h-[30px] rounded-md px-1.5 text-xs',
-    // PredictionBracketRoundTabs: rounded-lg px-3 py-1.5 text-sm font-bold (pre-#12653).
-    bracket: 'rounded-lg px-3 py-1.5 text-sm font-bold',
-};
-
+const DEFAULT_SIZE = 'h-8 rounded-md px-3 text-base';
 const PILL = 'h-7 min-w-10 shrink-0 justify-center gap-1.5 rounded-full px-3 text-xs font-medium leading-none';
 
 /**
  * A toggle chip that narrows a list. Renders a button by default, or any link through `component`.
- * Selected: bg-highlight text-white (source size also font-bold); unselected: bg-thirdMain text-second.
+ * Selected: bg-highlight text-white; unselected: bg-thirdMain text-second.
  */
 export function FilterChip<E extends ElementType = 'button'>({
     selected,
     component,
-    size = 'md',
     shape = 'default',
     touchTarget = false,
     className,
@@ -105,10 +86,8 @@ export function FilterChip<E extends ElementType = 'button'>({
             aria-current={isLink && selected ? 'page' : undefined}
             className={cn(
                 'flex items-center transition-colors',
-                isPill ? PILL : SIZE[size],
-                selected
-                    ? cn('bg-highlight text-white', !isPill && size === 'source' ? 'font-bold' : undefined)
-                    : 'bg-thirdMain text-second',
+                isPill ? PILL : DEFAULT_SIZE,
+                selected ? 'bg-highlight text-white' : 'bg-thirdMain text-second',
                 // 32px to the eye, the row's full 44px to a thumb (#11829 M4).
                 touchTarget
                     ? "max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']"

@@ -1,6 +1,6 @@
 'use client';
 
-import { FilterChip, FilterChips, type FilterChipShape, type FilterChipSize } from '@dimensiondev/ui/FilterChips';
+import { FilterChip, FilterChips, type FilterChipShape } from '@dimensiondev/ui/FilterChips';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
@@ -61,11 +61,9 @@ export const SegmentedSpecimen = memo(function SegmentedSpecimen({
 const FILTERS = ['Active', 'Resolved'];
 
 export const FilterChipSpecimen = memo(function FilterChipSpecimen({
-    size,
     shape,
     touchTarget,
 }: {
-    size?: FilterChipSize;
     shape?: FilterChipShape;
     touchTarget?: boolean;
 }) {
@@ -75,7 +73,6 @@ export const FilterChipSpecimen = memo(function FilterChipSpecimen({
             {FILTERS.map((filter) => (
                 <FilterChip
                     key={filter}
-                    size={size}
                     shape={shape}
                     touchTarget={touchTarget}
                     selected={selected === filter}

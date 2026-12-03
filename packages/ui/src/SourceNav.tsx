@@ -41,7 +41,6 @@ export function SourceNav<T>({
                     href={urlResolver(x)}
                     replace
                     selected={source === x}
-                    size="source"
                     onClick={
                         source === x ? (event: MouseEvent<HTMLAnchorElement>) => handleTabReselect(event) : undefined
                     }

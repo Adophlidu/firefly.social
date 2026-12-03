@@ -1,23 +1,15 @@
 'use client';
 
-import {
-    FilterChip,
-    FilterChips,
-    type FilterChipsGap,
-    type FilterChipShape,
-    type FilterChipSize,
-} from '@dimensiondev/ui/FilterChips';
+import { FilterChip, FilterChips, type FilterChipsGap, type FilterChipShape } from '@dimensiondev/ui/FilterChips';
 import { memo, useState } from 'react';
 
 const FILTERS = ['Active', 'Resolved', 'Closed'] as const;
 
 export const FilterChipsDemo = memo(function FilterChipsDemo({
-    size,
     shape,
     touchTarget,
     gap,
 }: {
-    size?: FilterChipSize;
     shape?: FilterChipShape;
     touchTarget?: boolean;
     gap?: FilterChipsGap;
@@ -29,7 +21,6 @@ export const FilterChipsDemo = memo(function FilterChipsDemo({
             {FILTERS.map((filter) => (
                 <FilterChip
                     key={filter}
-                    size={size}
                     shape={shape}
                     touchTarget={touchTarget}
                     selected={selected === filter}

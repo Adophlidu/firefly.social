@@ -73,7 +73,6 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
                         <FilterChip
                             key={tab.platformType}
                             selected={platform === tab.platformType}
-                            size="source"
                             onClick={() => setPlatform(tab.platformType)}
                         >
                             {tab.label}

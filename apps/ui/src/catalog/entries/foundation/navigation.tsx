@@ -82,7 +82,7 @@ const comeback = useComeBack();
                 'Live @dimensiondev/ui/FilterChips + FilterChip — toggle chips that narrow a list (search prediction status, bracket rounds). Selected: bg-highlight text-white; unselected: bg-thirdMain text-second. Not a tab strip: use aria-pressed (or aria-current on a link). Rules: /ui/navigation/tabs#guidelines.',
             examples: [
                 {
-                    label: 'Default (md)',
+                    label: 'Default',
                     description: 'h-8 px-3 text-base rounded-md. Click a chip to select it.',
                     render: <FilterChipsDemo />,
                     usage: `import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
@@ -97,47 +97,18 @@ const comeback = useComeBack();
 </FilterChips>`,
                 },
                 {
-                    label: 'size="sm"',
-                    description: 'h-6 px-1.5 text-xs leading-6 — compact chips.',
-                    render: <FilterChipsDemo size="sm" />,
-                    usage: `<FilterChip size="sm" selected={selected} onClick={onSelect}>Coins</FilterChip>`,
-                },
-                {
-                    label: 'size="source"',
-                    description:
-                        'h-8 px-3 text-xs — HomeTab, SourceNav, TokenSwitcher, CommunityTypeTab, SearchTokenResults. HomeTab also passes touchTarget.',
-                    render: <FilterChipsDemo size="source" />,
-                    usage: `<FilterChip size="source" selected={selected} onClick={onSelect}>
-  Farcaster
-</FilterChip>`,
-                },
-                {
-                    label: 'size="category"',
-                    description: 'h-[30px] px-1.5 text-xs — PredictionSourceNav categories.',
-                    render: <FilterChipsDemo size="category" />,
-                    usage: `<FilterChip size="category" selected={selected} onClick={onSelect}>Trending</FilterChip>`,
-                },
-                {
-                    label: 'size="bracket"',
-                    description: 'rounded-lg px-3 py-1.5 text-sm font-bold (32px) — PredictionBracketRoundTabs.',
-                    render: <FilterChipsDemo size="bracket" />,
-                    usage: `<FilterChip size="bracket" selected={selected} onClick={onSelect}>
-  Semifinals
-</FilterChip>`,
-                },
-                {
                     label: 'gap="loose"',
                     description: 'gap-x-2 space-x-2 (16px) — CommunityTypeTab. Default gap is 8px.',
-                    render: <FilterChipsDemo size="sm" gap="loose" />,
+                    render: <FilterChipsDemo gap="loose" />,
                     usage: `<FilterChips gap="loose">
-  <FilterChip size="sm" selected={selected} onClick={onSelect}>Bluesky</FilterChip>
+  <FilterChip selected={selected} onClick={onSelect}>Bluesky</FilterChip>
 </FilterChips>`,
                 },
                 {
                     label: 'touchTarget',
                     description: 'Keeps the visible chip height; stretches the hit area to 44px on mobile (HomeTab).',
-                    render: <FilterChipsDemo size="source" touchTarget />,
-                    usage: `<FilterChip size="source" touchTarget selected={selected} onClick={onSelect}>
+                    render: <FilterChipsDemo touchTarget />,
+                    usage: `<FilterChip touchTarget selected={selected} onClick={onSelect}>
   Farcaster
 </FilterChip>`,
                 },
