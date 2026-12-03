@@ -23,7 +23,11 @@ export const UnderlineSpecimen = memo(function UnderlineSpecimen({ branded }: { 
     );
 });
 
-export const SegmentedSpecimen = memo(function SegmentedSpecimen({ variant }: { variant: 'solid' | 'subtle' }) {
+export const SegmentedSpecimen = memo(function SegmentedSpecimen({
+    variant,
+}: {
+    variant: 'solid' | 'subtle' | 'filled';
+}) {
     const [value, setValue] = useState('day');
     return (
         <Tabs value={value} onChange={setValue} variant={variant}>

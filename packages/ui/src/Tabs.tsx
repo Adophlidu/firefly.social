@@ -78,7 +78,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
     const { value, onChange, children, variant = 'solid' } = props;
     const [hiddenLeft, setHiddenLeft] = useState(true);
     const [hiddenRight, setHiddenRight] = useState(true);
-    const navRef = useRef<HTMLElement>(null);
+    const listRef = useRef<HTMLUListElement>(null);
 
     const updateArrows = useCallback((target: HTMLElement) => {
         if (target.scrollWidth <= target.clientWidth) {
@@ -93,7 +93,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
     const throttledUpdateArrows = useThrottledCallback(updateArrows);
 
     useEffect(() => {
-        const element = navRef.current;
+        const element = listRef.current;
         if (!element) return;
         const resizeObserver = new ResizeObserver(() => updateArrows(element));
         resizeObserver.observe(element);
@@ -102,13 +102,13 @@ export function Tabs<T = string>(props: TabsProps<T>) {
     }, [updateArrows]);
 
     useEffect(() => {
-        const element = navRef.current;
+        const element = listRef.current;
         if (!element) return;
         updateArrows(element);
     }, [children, updateArrows]);
 
     const onScrollTo = useCallback((direction: 'left' | 'right') => {
-        const element = navRef.current;
+        const element = listRef.current;
         if (!element) return;
         const nextLeft = getNextHorizontalScrollLeft(
             {
@@ -123,7 +123,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
 
     // Scroll the active tab to center when value changes
     useLayoutEffect(() => {
-        const container = navRef.current;
+        const container = listRef.current;
         if (!container) return;
 
         let cancelled = false;
@@ -183,7 +183,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
                     aria-label={t`Scroll tabs left`}
                     onClick={() => onScrollTo('left')}
                 >
-                    <span className="to-primaryBottom absolute left-0 top-0 h-full w-14 bg-gradient-to-l from-transparent to-55%" />
+                    <span className="to-primaryBottom absolute top-0 left-0 h-full w-14 bg-gradient-to-l from-transparent to-55%" />
                     <span className="shadow-action border-line bg-primaryBottom relative flex size-5 shrink-0 items-center justify-center rounded-full border">
                         <ChevronLeftIcon className="relative h-2 w-auto shrink-0" />
                     </span>
@@ -197,18 +197,23 @@ export function Tabs<T = string>(props: TabsProps<T>) {
                     aria-label={t`Scroll tabs right`}
                     onClick={() => onScrollTo('right')}
                 >
-                    <span className="to-primaryBottom absolute right-0 top-0 h-full w-14 bg-gradient-to-r from-transparent to-55%" />
+                    <span className="to-primaryBottom absolute top-0 right-0 h-full w-14 bg-gradient-to-r from-transparent to-55%" />
                     <span className="shadow-action border-line bg-primaryBottom relative flex size-5 shrink-0 items-center justify-center rounded-full border">
                         <ChevronRightIcon className="relative h-2 w-auto shrink-0" />
                     </span>
                 </button>
-                <nav
-                    className={cn('no-scrollbar flex overflow-x-auto', variantClassName, props.className)}
-                    aria-label={t`Tabs`}
-                    ref={navRef}
-                    onScroll={(event) => throttledUpdateArrows(event.currentTarget)}
-                >
-                    {children}
+                <nav aria-label={t`Tabs`}>
+                    <ul
+                        className={cn(
+                            'no-scrollbar m-0 flex list-none overflow-x-auto p-0',
+                            variantClassName,
+                            props.className,
+                        )}
+                        ref={listRef}
+                        onScroll={(event) => throttledUpdateArrows(event.currentTarget)}
+                    >
+                        {children}
+                    </ul>
                 </nav>
             </div>
         </TabContext.Provider>

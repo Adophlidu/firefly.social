@@ -73,6 +73,11 @@ export const COMPONENT_GUIDELINES: Record<string, { slug: string; title: string;
         title: 'Tabs',
         href: '/navigation/underline-tabs#guidelines',
     },
+    tabs: {
+        slug: 'tabs',
+        title: 'Tabs',
+        href: '/navigation/underline-tabs#guidelines',
+    },
     'tab-bar': {
         slug: 'tabs',
         title: 'Tabs',

@@ -184,7 +184,7 @@ const comeback = useComeBack();
             slug: 'tabs',
             title: 'Tabs',
             description:
-                'Live @dimensiondev/ui/Tabs — the segmented control (solid) and the pill switcher (subtle), controlled through value/onChange, with edge arrow buttons once content overflows. The underline strip is UnderlineTabs. Click a tab to switch.',
+                'Live @dimensiondev/ui/Tabs — the segmented control (solid), the bordered pill switcher (subtle), and the filled pill switcher (filled: solid selected pill, no track), controlled through value/onChange, with edge arrow buttons once content overflows. The underline strip is UnderlineTabs. Click a tab to switch.',
             examples: [
                 {
                     label: 'Solid',
@@ -207,6 +207,16 @@ const [value, setValue] = useState('posts');
                     render: <TabsDemo variant="subtle" />,
                     usage: `<Tabs value={value} onChange={setValue} variant="subtle">
   <Tab value="posts">Posts</Tab>
+</Tabs>`,
+                },
+                {
+                    label: 'Filled',
+                    description:
+                        'Filled pill switcher: the selected pill is solid (bg-main), with no track. Used on Profile assets and the token category strip.',
+                    render: <TabsDemo variant="filled" />,
+                    usage: `<Tabs value={value} onChange={setValue} variant="filled">
+  <Tab value="posts">Posts</Tab>
+  <Tab value="holders">Holders</Tab>
 </Tabs>`,
                 },
             ],

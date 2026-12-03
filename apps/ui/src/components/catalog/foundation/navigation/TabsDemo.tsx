@@ -9,7 +9,7 @@ const ITEMS = [
     { value: 'media', label: 'Media' },
 ];
 
-export const TabsDemo = memo(function TabsDemo({ variant }: { variant: 'solid' | 'subtle' }) {
+export const TabsDemo = memo(function TabsDemo({ variant }: { variant: 'solid' | 'subtle' | 'filled' }) {
     const [value, setValue] = useState('posts');
     return (
         <Tabs value={value} onChange={setValue} variant={variant}>

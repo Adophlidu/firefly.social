@@ -42,8 +42,20 @@ export const TABS_RULES: readonly GuidelineRule[] = [
         title: 'Segmented control and pills are Tabs',
         detail: (
             <>
-                Peer filters such as a time range use <code>Tabs variant=&quot;solid&quot;</code>; a short pill switcher
-                uses <code>variant=&quot;subtle&quot;</code>. Do not build another tab strip.
+                Peer filters such as a time range use <code>Tabs variant=&quot;solid&quot;</code>; a short bordered pill
+                switcher uses <code>variant=&quot;subtle&quot;</code>; a filled pill switcher (solid selected pill, no
+                track) uses <code>variant=&quot;filled&quot;</code> — Profile assets and the token category strip. Do
+                not build another tab strip.
+            </>
+        ),
+    },
+    {
+        title: 'Filled is the solid selected pill',
+        detail: (
+            <>
+                <code>variant=&quot;filled&quot;</code> is for short category strips where the active item is a solid
+                pill and inactive items stay quiet. Prefer it over hand-rolled rounded pills or overrides on{' '}
+                <code>UnderlineTabs</code>.
             </>
         ),
     },
@@ -65,7 +77,7 @@ export const TABS_RULES: readonly GuidelineRule[] = [
                 the highlight color when selected, narrow the content below: the search prediction status and the
                 bracket rounds. They are toggle buttons with <code>aria-pressed</code>, not navigation. An icon switch,
                 two icon-only squares that pick an alternative inside a form, follows its Figma frame: the signup QR app
-                picker. Anything else that switches views is one of the three looks above.
+                picker. Anything else that switches views is one of the looks above.
             </>
         ),
     },
@@ -75,7 +87,7 @@ export function TabsGuidelines() {
     return (
         <>
             <RuleList rules={TABS_RULES} />
-            <Section title="The three looks" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
+            <Section title="The looks" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
                 <Specimen verdict="do" caption="UnderlineTabs, branded: page and content navigation.">
                     <UnderlineSpecimen branded />
                 </Specimen>
@@ -85,8 +97,14 @@ export function TabsGuidelines() {
                 <Specimen verdict="do" caption='Tabs variant="solid": a segmented control for peer filters.'>
                     <SegmentedSpecimen variant="solid" />
                 </Specimen>
-                <Specimen verdict="do" caption='Tabs variant="subtle": a pill switcher.'>
+                <Specimen verdict="do" caption='Tabs variant="subtle": a bordered pill switcher.'>
                     <SegmentedSpecimen variant="subtle" />
+                </Specimen>
+                <Specimen
+                    verdict="do"
+                    caption='Tabs variant="filled": solid selected pill, no track (Profile assets, token categories).'
+                >
+                    <SegmentedSpecimen variant="filled" />
                 </Specimen>
             </Section>
             <Section title="What is not a tab strip" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">

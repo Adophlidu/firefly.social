@@ -340,6 +340,47 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
             description: 'Callback when tab is selected',
         },
     ],
+    tabs: [
+        {
+            name: 'value',
+            type: 'T',
+            description: 'Currently selected tab value',
+        },
+        {
+            name: 'onChange',
+            type: '(value: T) => void',
+            description:
+                'Called when a tab is selected; pass a no-op when Tab uses component={Link} and navigation owns the value',
+        },
+        {
+            name: 'variant',
+            type: '"solid" | "subtle" | "filled"',
+            default: '"solid"',
+            description:
+                'solid: segmented control with a track; subtle: bordered pills; filled: solid selected pill with no track',
+        },
+        {
+            name: 'Tab.value',
+            type: 'string',
+            description: 'Value for this tab item; matched against Tabs value',
+        },
+        {
+            name: 'Tab.component',
+            type: 'ElementType',
+            description: 'Element to render as, such as an app Link; defaults to a',
+        },
+        {
+            name: 'Tab.disabled',
+            type: 'boolean',
+            default: 'false',
+            description: 'Dims the tab and ignores selection',
+        },
+        {
+            name: 'Tab.onReselect',
+            type: '() => void',
+            description: 'Runs when the active tab is clicked again; defaults to scrolling its list to the top',
+        },
+    ],
     tooltip: [
         {
             name: 'content',
