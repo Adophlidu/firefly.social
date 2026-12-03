@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation.js';
 
+import { COMPONENT_GUIDELINES } from '#/catalog/component-guidelines.js';
+import { COMPONENT_PROPS } from '#/catalog/component-props.js';
 import { FLAT_CATALOG, getAdjacentEntries, getCategory, getEntry, getFlatEntry } from '#/catalog/registry.js';
 import { Breadcrumb } from '#/components/chrome/Breadcrumb.js';
 import { ComponentFooterNav } from '#/components/chrome/ComponentFooterNav.js';
 import { ExampleCard } from '#/components/chrome/ExampleCard.js';
+import { PropsTable } from '#/components/chrome/PropsTable.js';
+import { Link } from '#/esm/Link.js';
 import { highlightCode } from '#/helpers/highlightCode.js';
 
 interface Props {
@@ -37,6 +41,9 @@ export default async function ComponentPage({ params }: Props) {
         entry.examples.map(async (example) => ({ ...example, usageHtml: await highlightCode(example.usage) })),
     );
 
+    const guideline = COMPONENT_GUIDELINES[componentSlug];
+    const props = COMPONENT_PROPS[componentSlug];
+
     return (
         <main className="mx-auto max-w-3xl px-6 py-16">
             <Breadcrumb
@@ -57,6 +64,25 @@ export default async function ComponentPage({ params }: Props) {
             </div>
             <p className="mt-2 text-second">{entry.description}</p>
 
+            {guideline ? (
+                <div className="mt-4">
+                    <Link
+                        href={guideline.href}
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-fireflyBrand hover:underline"
+                    >
+                        Guidelines: {guideline.title}
+                        <svg className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M13 7l5 5m0 0l-5 5m5-5H6"
+                            />
+                        </svg>
+                    </Link>
+                </div>
+            ) : null}
+
             {examplesWithHtml.map((example, index) => (
                 <ExampleCard
                     key={index}
@@ -67,6 +93,8 @@ export default async function ComponentPage({ params }: Props) {
                     usageHtml={example.usageHtml}
                 />
             ))}
+
+            {props ? <PropsTable props={props} /> : null}
 
             <ComponentFooterNav prev={prev} next={next} />
         </main>
