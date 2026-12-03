@@ -46,10 +46,10 @@ export const ChooseChannelAction = memo(function ChooseChannelAction({
 
     if (isMedium)
         return (
-            <div ref={pillRef} className="py-1 font-bold">
+            <div ref={pillRef} className="font-bold">
                 <button
                     type="button"
-                    className="flex cursor-pointer items-center gap-1 rounded text-highlight focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-highlight transition-colors hover:bg-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight disabled:cursor-not-allowed disabled:opacity-50 aria-expanded:bg-bg"
                     disabled={hasError}
                     aria-haspopup="dialog"
                     aria-expanded={expanded}
@@ -63,10 +63,11 @@ export const ChooseChannelAction = memo(function ChooseChannelAction({
         );
 
     return (
-        <div className="py-1 font-bold">
+        <div className="font-bold">
             <ClickableButton
-                className="flex items-center gap-1 rounded text-highlight focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex items-center gap-1 rounded-full px-2 py-1 text-highlight transition-colors hover:bg-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight disabled:cursor-not-allowed disabled:opacity-50 aria-expanded:bg-bg"
                 onClick={() => setOpen(true)}
+                aria-expanded={open}
             >
                 {renderButtonContent(open)}
             </ClickableButton>

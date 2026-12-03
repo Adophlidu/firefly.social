@@ -63,10 +63,10 @@ export const PlatformAction = memo(function PlatformAction({ hasError, expanded,
 
     if (isMedium)
         return (
-            <div ref={pillRef} className="flex items-center gap-x-1 py-1 font-bold">
+            <div ref={pillRef} className="flex items-center gap-x-1 font-bold">
                 <button
                     type="button"
-                    className="flex cursor-pointer items-center gap-1 rounded text-highlight focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight disabled:cursor-default"
+                    className="flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-highlight transition-colors hover:bg-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight disabled:cursor-default aria-expanded:bg-bg"
                     disabled={disabled}
                     aria-haspopup="dialog"
                     aria-expanded={expanded}
@@ -80,11 +80,12 @@ export const PlatformAction = memo(function PlatformAction({ hasError, expanded,
         );
 
     return (
-        <div className="flex items-center gap-x-1 py-1 font-bold">
+        <div className="flex items-center gap-x-1 font-bold">
             <ClickableButton
-                className="flex items-center gap-1 rounded text-highlight focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex items-center gap-1 rounded-full px-2 py-1 text-highlight transition-colors hover:bg-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight disabled:cursor-not-allowed disabled:opacity-50 aria-expanded:bg-bg"
                 onClick={() => setOpen(true)}
                 disabled={disabled}
+                aria-expanded={open}
             >
                 {renderButtonContent(open)}
             </ClickableButton>
