@@ -5,6 +5,7 @@ import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
+import { SectionErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { FireflyPerpsPositions } from '#/components/FireflyProfile/FireflyPerps.js';
 import { FireflyPillTabs } from '#/components/FireflyProfile/FireflyPillTabs.js';
 import { FireflyPredictions } from '#/components/FireflyProfile/FireflyPredictions.js';
@@ -48,7 +49,10 @@ export const FireflyAssets = memo(function FireflyAssets({ filter: routeFilter }
                 onChange={setFilter}
                 options={FIREFLY_ASSETS_FILTERS.map((value) => ({ value, label: FILTER_LABELS[value] }))}
             />
-            <AssetsContent filter={filter} />
+            {/* A failed list request stays below the sub-tabs; keyed so another sub-tab starts clean. */}
+            <SectionErrorBoundary key={filter}>
+                <AssetsContent filter={filter} />
+            </SectionErrorBoundary>
         </>
     );
 });

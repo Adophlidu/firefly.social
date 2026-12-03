@@ -7,6 +7,7 @@ import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { memo, Suspense } from 'react';
 
+import { SectionErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { FireflyPillTabs } from '#/components/FireflyProfile/FireflyPillTabs.js';
 import { useFireflyProfileFilter } from '#/components/FireflyProfile/hooks/useFireflyProfileFilter.js';
 import { ProfilePredictionTimeline } from '#/components/Prediction/ProfilePredictionTimeline.js';
@@ -75,9 +76,12 @@ export const FireflyTrades = memo(function FireflyTrades({ filter: routeFilter }
             />
             {/* Every sub-tab list suspends on a new query key (sub-tab or chain filter change); without a
                 boundary here the suspension reaches the route's loading.tsx and blanks the whole profile. */}
-            <Suspense fallback={<Loading />}>
-                <TradesContent filter={filter} />
-            </Suspense>
+            {/* A failed list request stays below the sub-tabs; keyed so another sub-tab starts clean. */}
+            <SectionErrorBoundary key={filter}>
+                <Suspense fallback={<Loading />}>
+                    <TradesContent filter={filter} />
+                </Suspense>
+            </SectionErrorBoundary>
         </>
     );
 });

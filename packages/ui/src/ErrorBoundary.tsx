@@ -22,8 +22,8 @@ export interface ErrorBoundaryProps {
     disableAutoReport?: boolean;
     /** Return true to rethrow the error past this boundary instead of rendering the crash UI (e.g. to let an outer boundary own a dedicated screen for it). */
     shouldRethrow?: (error: unknown) => boolean;
-    /** Renders the crash UI once an error is caught. */
-    renderCrash: (props: { error: NormalizedError; onRetry: () => void }) => ReactNode;
+    /** Renders the crash UI once an error is caught. `cause` is the caught error itself, for a fallback that branches on its class. */
+    renderCrash: (props: { error: NormalizedError; cause: Error; onRetry: () => void }) => ReactNode;
 }
 
 interface ErrorBoundaryState {
@@ -84,6 +84,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         if (isChunkLoadError(this.state.error) && !isChunkErrorReloadExhausted(this.state.error)) return null;
         return this.props.renderCrash({
             error: this.normalizedError,
+            cause: this.state.error,
             onRetry: () => this.setState({ error: null, reported: false }),
         });
     }
