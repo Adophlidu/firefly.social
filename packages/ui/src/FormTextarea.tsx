@@ -32,7 +32,7 @@ export function FormTextarea<
         <div className="relative w-full">
             <textarea
                 className={cn(
-                    'bg-bg text-main border-fieldBorder w-full rounded-2xl border !outline-offset-0 ring-0 duration-100 focus:bg-transparent focus:outline-1',
+                    'bg-bg text-main placeholder:text-secondary focus-visible:ring-highlight w-full rounded-2xl border border-transparent px-4 py-3 text-base !outline-offset-0 ring-0 duration-100 focus:bg-transparent focus:outline-1 focus-visible:ring-2',
                     invalid ? 'border-danger focus:shadow-inputDanger focus:ring-fail/50' : 'focus:ring-highlight/50',
                     className,
                 )}
@@ -43,7 +43,9 @@ export function FormTextarea<
                 {...register(name, options)}
             />
             {placeholder && !value ? (
-                <span className="text-secondary pointer-events-none absolute left-0 pl-3 pt-2">{placeholder}</span>
+                <span className="text-secondary pointer-events-none absolute left-0 px-4 pt-3 text-base">
+                    {placeholder}
+                </span>
             ) : null}
         </div>
     );

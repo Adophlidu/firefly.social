@@ -59,6 +59,13 @@ export default function ColorsPage() {
                 />
                 <ColorSwatch name="bg" className="bg-bg" cssVar="--color-bg" usage="Card / surface tint" count={238} />
                 <ColorSwatch
+                    name="bgModal"
+                    className="bg-bgModal"
+                    cssVar="--color-bg-modal"
+                    usage="Modal / dialog / drawer panel; white in light so bg fields show"
+                    count={68}
+                />
+                <ColorSwatch
                     name="lightBg"
                     className="bg-lightBg"
                     cssVar="--color-light-bg"

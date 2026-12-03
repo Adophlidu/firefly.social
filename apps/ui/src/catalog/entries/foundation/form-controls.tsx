@@ -256,7 +256,7 @@ export const formControlsCategory: CatalogCategory = {
             slug: 'form-input',
             title: 'Form Input',
             description:
-                'Live @dimensiondev/ui/FormInput + FormInputContainer — react-hook-form bound; FormInputContainer shows a maxLength counter once exceeded. Inside a Field (use FormField for the react-hook-form adapter) FormInput takes the Field id, adds the description and error ids to aria-describedby, and sets aria-invalid, so FieldLabel needs no htmlFor.',
+                'Live @dimensiondev/ui/FormInput + FormInputContainer — react-hook-form bound; FormInputContainer shows a maxLength counter once exceeded. The skin is a bg-bg fill with no resting border, h-12 px-4 and text-base (export formInputClassName to match it on a custom control). Inside a Field (use FormField for the react-hook-form adapter) FormInput takes the Field id, adds the description and error ids to aria-describedby, and sets aria-invalid, so FieldLabel needs no htmlFor.',
             examples: [
                 {
                     render: <FormInputDemo />,

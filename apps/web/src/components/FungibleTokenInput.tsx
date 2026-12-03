@@ -114,7 +114,7 @@ export const FungibleTokenInput = memo<FungibleTokenInputProps>(function Fungibl
     }, [token, maxAmount, balance, maxAmountShares, onAmountChange]);
 
     return (
-        <div className="rounded-xl border border-transparent bg-bg px-3 py-2.5 focus-within:border-highlight focus-within:bg-lightBottom dark:focus-within:bg-darkBottom">
+        <div className="rounded-2xl border border-transparent bg-bg px-4 py-2.5 focus-within:border-highlight focus-within:bg-lightBottom dark:focus-within:bg-darkBottom">
             <div className="flex items-center justify-end gap-x-1 text-small leading-[18px]">
                 <span className="text-secondary">
                     {isNativeToken ? <Trans>Available Balance</Trans> : <Trans>Balance</Trans>}
@@ -132,7 +132,7 @@ export const FungibleTokenInput = memo<FungibleTokenInputProps>(function Fungibl
                 <Input
                     value={amount}
                     onChange={onChange}
-                    className="min-w-0 flex-1 border-0 bg-transparent px-0 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0"
+                    className="min-w-0 flex-1 border-0 bg-transparent px-0 text-base placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0"
                     autoCorrect="off"
                     spellCheck="false"
                     placeholder={placeholder ?? t`Total amount shared among all winners`}

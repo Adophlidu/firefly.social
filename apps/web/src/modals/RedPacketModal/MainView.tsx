@@ -53,9 +53,9 @@ import { getRedPacketContractAddress } from '#/providers/ethereum/getRedPacketCo
 import { checkFreeGasEligibility } from '#/providers/firefly/freeGas/checkFreeGasEligibility.js';
 
 const fieldClassName =
-    'flex items-center gap-x-1 rounded-xl border border-transparent bg-bg px-3 focus-within:border-highlight focus-within:bg-lightBottom dark:focus-within:bg-darkBottom';
+    'flex h-12 items-center gap-x-1 rounded-2xl border border-transparent bg-bg px-4 focus-within:border-highlight focus-within:bg-lightBottom dark:focus-within:bg-darkBottom';
 const inputClassName =
-    'min-w-0 flex-1 border-0 bg-transparent px-0 py-2 text-left placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0';
+    'min-w-0 flex-1 border-0 bg-transparent px-0 py-2 text-left text-base placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0';
 
 export default function MainView() {
     const { history } = useRouter();
@@ -372,7 +372,7 @@ export default function MainView() {
                 ) : null}
             </div>
             <div className="grow" />
-            <div className="w-full bg-bgModal p-4 shadow-primary backdrop-blur-lg dark:shadow-primaryDark">
+            <div className="w-full p-4">
                 <ChainGuardButton
                     networkType={networkType}
                     targetChainId={chainId}

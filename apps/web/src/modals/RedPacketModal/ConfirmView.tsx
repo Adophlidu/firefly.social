@@ -431,7 +431,7 @@ export default memo(function ConfirmView() {
 
             <div className="grow" />
 
-            <div className="w-full bg-bgModal p-4 shadow-primary backdrop-blur-lg dark:shadow-primaryDark">
+            <div className="w-full p-4">
                 <ActionButton
                     onClick={async () => {
                         const coverImageUrl = await handleCreate();

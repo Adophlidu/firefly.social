@@ -129,7 +129,7 @@ export function EditFireflyProfileForm() {
                 />
                 <ErrorMessage name="displayName" className="mt-2" />
             </div>
-            <div className="mt-auto flex w-full justify-end p-4 shadow-accountCardShadowLight">
+            <div className="mt-auto flex w-full justify-end pt-4">
                 <ActionButton
                     enableDefault
                     enablePropagate

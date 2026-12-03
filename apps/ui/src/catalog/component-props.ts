@@ -252,7 +252,8 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
         {
             name: 'className',
             type: 'string',
-            description: 'Merged onto the input skin; the border turns danger while invalid',
+            description:
+                'Merged onto the input skin: bg-bg fill, no resting border, h-12 px-4 text-base; the border turns danger while invalid',
         },
         {
             name: 'FormField',

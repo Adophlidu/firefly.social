@@ -3,6 +3,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import type { Profile } from '@dimensiondev/types/firefly';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { formInputClassName } from '@dimensiondev/ui/FormInput';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -76,11 +77,15 @@ export function EditCrossAtModal({ ref }: Props) {
                     return (
                         <div key={source} className="flex items-center gap-3">
                             <SocialSourceIcon square source={source} size={18} className="size-[18px]" />
-                            <div className="relative flex w-full items-center rounded-md border border-line bg-transparent p-2 text-xl font-medium text-main outline-none transition duration-150 focus-within:border-lightHighlight">
-                                <span className="text-[14px] leading-[18px] text-main">@</span>
+                            <div
+                                className={formInputClassName({
+                                    className:
+                                        'flex items-center focus-within:outline-1 focus-within:ring-2 focus-within:ring-highlight',
+                                })}
+                            >
+                                <span className="text-base text-main">@</span>
                                 <input
-                                    className="w-full border-none bg-transparent p-0 leading-[18px] outline-none focus:border-none"
-                                    style={{ boxShadow: 'none' }}
+                                    className="leading-12 min-w-0 flex-1 border-none bg-transparent p-0 text-base text-main outline-none placeholder:text-secondary"
                                     value={handles[source] ?? ''}
                                     pattern="[a-zA-Z0-9_.]+"
                                     onChange={(e) => {

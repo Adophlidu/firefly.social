@@ -4,6 +4,7 @@ import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Alert, AlertDescription } from '@dimensiondev/ui/Alert';
+import { formInputClassName } from '@dimensiondev/ui/FormInput';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
@@ -269,7 +270,7 @@ export const CredentialDetail = memo(function CredentialDetail({
                                     onChange={(event) =>
                                         setFields((current) => ({ ...current, [name]: event.target.value }))
                                     }
-                                    className="rounded-lg border border-main border-opacity-40 bg-primaryBottom px-3 py-2 text-base text-main outline-none focus:border-main md:text-sm"
+                                    className={formInputClassName()}
                                 />
                             </label>
                         );

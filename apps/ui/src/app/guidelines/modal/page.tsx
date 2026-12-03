@@ -31,10 +31,25 @@ const RULES: readonly GuidelineRule[] = [
         title: 'Panel background is bgModal',
         detail: (
             <>
-                Every modal, dialog and drawer panel uses <code>bg-bgModal</code>; it already switches for dark mode, so
-                no <code>dark:</code> variant. The shell sets it: do not pass another background through{' '}
+                Every modal, dialog and drawer panel uses <code>bg-bgModal</code>: white in light mode, black in dark,
+                so no <code>dark:</code> variant. The shell sets it: do not pass another background through{' '}
                 <code>className</code>, and a sticky header or loading fill inside the panel uses{' '}
                 <code>bg-bgModal</code> too.
+            </>
+        ),
+    },
+    {
+        title: 'Fields inside a modal fill with bg-bg',
+        detail: (
+            <>
+                Fields inside a modal fill with <code>bg-bg</code> (use <code>FormInput</code>,{' '}
+                <code>FormTextarea</code> or the exported <code>formInputClassName</code>); never{' '}
+                <code>bg-bgModal</code> or <code>bg-white</code>, which disappear into the panel. There is no resting
+                border: the fill is the boundary. Keep a visible focus ring (
+                <code>focus-visible:ring-2 ring-highlight</code>). Text is <code>text-base</code>, including
+                placeholders. Padding is <code>px-4</code> (<code>FormInput</code> is <code>h-12</code>;{' '}
+                <code>FormTextarea</code> uses <code>px-4 py-3</code>). Footers have no shadow or own background: use{' '}
+                <code>ModalFooter</code> or plain padding.
             </>
         ),
     },

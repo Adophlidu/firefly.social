@@ -49,7 +49,6 @@ function EditProfileField({ field, profile }: { field: ProfileEditableField; pro
                 >
                     <FormInputContainer name="displayName">
                         <FormInput
-                            className="px-4"
                             name="displayName"
                             options={{
                                 required: true,
@@ -81,7 +80,6 @@ function EditProfileField({ field, profile }: { field: ProfileEditableField; pro
                 >
                     <FormInputContainer name="website">
                         <FormInput<{ website: string }>
-                            className="px-4"
                             name="website"
                             options={{
                                 setValueAs(value: string) {
@@ -114,7 +112,6 @@ function EditProfileField({ field, profile }: { field: ProfileEditableField; pro
                 >
                     <FormInputContainer name="location">
                         <FormInput
-                            className="px-4"
                             name="location"
                             options={{
                                 validate(value: string) {
@@ -143,7 +140,7 @@ function EditProfileField({ field, profile }: { field: ProfileEditableField; pro
                     <FormInputContainer name="bio" className="h-[100px]">
                         <FormTextarea
                             name="bio"
-                            className="no-scrollbar h-[100px] resize-none px-4 py-3"
+                            className="no-scrollbar h-[100px] resize-none"
                             options={{
                                 validate(value: string) {
                                     const length = resolveLengthCalculatorFn(value);

@@ -4,6 +4,7 @@ import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
+import { formInputClassName } from '@dimensiondev/ui/FormInput';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
@@ -196,7 +197,12 @@ export const NewMessageModal = memo(function NewMessageModal({
     const content = (
         <div className="flex min-h-0 flex-col">
             <div className="px-4 pb-2 pt-1">
-                <label className="flex h-10 items-center gap-2 rounded-xl border border-line px-3 text-second transition-colors focus-within:border-fireflyBrand">
+                <label
+                    className={formInputClassName({
+                        className:
+                            'flex items-center gap-2 text-second focus-within:outline-1 focus-within:ring-2 focus-within:ring-highlight',
+                    })}
+                >
                     <SearchIcon width={16} height={16} className="shrink-0" />
                     <input
                         autoFocus
@@ -205,7 +211,7 @@ export const NewMessageModal = memo(function NewMessageModal({
                         spellCheck="false"
                         value={search}
                         aria-label={t`Search by name, handle, ENS or address`}
-                        className="min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-main outline-none placeholder:text-second focus:ring-0 [&::-webkit-search-cancel-button]:hidden"
+                        className="min-w-0 flex-1 border-0 bg-transparent p-0 text-base text-main outline-none placeholder:text-secondary focus:ring-0 [&::-webkit-search-cancel-button]:hidden"
                         placeholder={t`Search by name, handle, ENS or address`}
                         onChange={(event) => setSearch(event.target.value)}
                     />

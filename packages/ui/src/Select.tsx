@@ -23,7 +23,7 @@ export const SelectTrigger = memo(
                 ref={ref}
                 {...rest}
                 className={cn(
-                    'border-line bg-bgModal flex h-10 w-full items-center justify-between gap-3 rounded-xl border px-3 py-2 text-sm',
+                    'border-line bg-bg flex h-10 w-full items-center justify-between gap-3 rounded-xl border px-3 py-2 text-sm',
                     'ring-highlight placeholder:text-third',
                     'focus:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50',
                     "[&>span]:line-clamp-1 [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",

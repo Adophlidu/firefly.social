@@ -1,6 +1,7 @@
 'use client';
 
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import { formInputClassName } from '@dimensiondev/ui/FormInput';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { memo, useState } from 'react';
@@ -30,7 +31,7 @@ const CredentialForm = memo(function CredentialForm({ onCancel }: { onCancel?: (
                         spellCheck={false}
                         value={fields[name] ?? ''}
                         onChange={(event) => setFields((current) => ({ ...current, [name]: event.target.value }))}
-                        className="rounded-lg border border-secondaryLine bg-primaryBottom px-3 py-2 text-sm text-main outline-none focus:border-main"
+                        className={formInputClassName()}
                     />
                 </label>
             ))}

@@ -85,7 +85,7 @@ export function ImageEditorContent({ file, onSave, AvatarEditorProps }: ImageEdi
                         ))}
                 </div>
             </div>
-            <div className="mt-auto flex w-full p-4 shadow-accountCardShadowLight">
+            <div className="mt-auto flex w-full p-4">
                 <ActionButton enableDefault enablePropagate onClick={handleSave}>
                     <Trans>Confirm</Trans>
                 </ActionButton>

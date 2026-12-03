@@ -26,6 +26,7 @@ import { ModalAnatomyDemo } from '#/components/catalog/foundation/overlays/Modal
 import { ModalCompositionDemo } from '#/components/catalog/foundation/overlays/ModalCompositionDemo.js';
 import { ModalDemo } from '#/components/catalog/foundation/overlays/ModalDemo.js';
 import { ModalTitleDemo } from '#/components/catalog/foundation/overlays/ModalTitleDemo.js';
+import { ModalWithFieldsDemo } from '#/components/catalog/foundation/overlays/ModalWithFieldsDemo.js';
 import { MoreActionMenuDemo } from '#/components/catalog/foundation/overlays/MoreActionMenuDemo.js';
 import { PerpsMarketHoverDemo } from '#/components/catalog/foundation/overlays/PerpsMarketHoverDemo.js';
 import { PopoverDemo } from '#/components/catalog/foundation/overlays/PopoverDemo.js';
@@ -139,6 +140,18 @@ import { ModalPanel } from '@dimensiondev/ui/ModalPanel';
   <ModalHeader showHandle={false}>…</ModalHeader>
   <ModalFooter>…</ModalFooter>
 </ModalPanel>`,
+                },
+            ],
+        },
+        {
+            slug: 'modal-with-fields',
+            title: 'Modal with fields',
+            description:
+                'A bg-bgModal panel holding the standard fields: FormInput, FormTextarea, an amount row with a token selector, and the schedule date and time pickers. The panel is white in light mode and every field fills with bg-bg, with no resting border, text-base type, and px-4 padding, so fields never disappear into the panel or sit on the edge. The footer is a plain ModalFooter: no shadow, no own background. Rules: /ui/guidelines/modal.',
+            examples: [
+                {
+                    render: <ModalWithFieldsDemo />,
+                    usage: usageFromDemo('foundation/overlays/ModalWithFieldsDemo.tsx', 'ModalWithFieldsDemo'),
                 },
             ],
         },

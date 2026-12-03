@@ -38,7 +38,6 @@ export const FormFieldTextareaDemo = memo(function FormFieldTextareaDemo() {
                 <FormTextarea
                     name="bio"
                     rows={3}
-                    className="px-3 py-2"
                     options={{ maxLength: { value: 80, message: 'Bio should not exceed 80 characters.' } }}
                 />
             </FormField>
