@@ -2,7 +2,8 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { SportRecommendationsSkeleton } from '@dimensiondev/ui/SportRecommendationsSkeleton';
-import { skipToken, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, skipToken, useQuery } from '@tanstack/react-query';
+import { useSelectedLayoutSegment } from 'next/navigation.js';
 import { memo, type ReactNode, useMemo } from 'react';
 
 import { SportRecommendationsSidebar } from '#/components/Prediction/Sport/SportRecommendationsSidebar.js';
@@ -15,7 +16,7 @@ import { getEventDetail } from '#/providers/firefly/prediction/getEventDetail.js
 import { getSportRecommendationsResult } from '#/providers/firefly/prediction/getSportRecommendations.js';
 
 interface SportRecommendationsSidebarLoaderProps {
-    id: string;
+    id?: string;
     advertisement?: ReactNode;
     fallback?: ReactNode;
 }
@@ -25,16 +26,21 @@ export const SportRecommendationsSidebarLoader = memo(function SportRecommendati
     advertisement,
     fallback,
 }: SportRecommendationsSidebarLoaderProps) {
+    const segmentId = useSelectedLayoutSegment();
+    const resolvedId = id ?? (segmentId ? decodeURIComponent(segmentId) : '');
     const isLogin = useIsLogin();
     const isLoginFirefly = useIsLoginFirefly();
     const isLoggedIn = isLogin || isLoginFirefly;
     const fireflyAccountId = useFireflyAccountId();
     // fetch event detail to get sport data (league, gameId, tags)
     const { data: detail, isLoading: detailLoading } = useQuery({
-        queryKey: ['prediction', 'sidebar-event-detail', id],
-        enabled: isLoggedIn,
+        queryKey: ['prediction', 'sidebar-event-detail', resolvedId],
+        enabled: isLoggedIn && !!resolvedId,
         staleTime: STALE_TIMES.MINUTE_5,
-        queryFn: () => getEventDetail(PredictionPlatform.Polymarket, { id, isMutil: false }),
+        placeholderData: keepPreviousData,
+        queryFn: resolvedId
+            ? () => getEventDetail(PredictionPlatform.Polymarket, { id: resolvedId, isMutil: false })
+            : skipToken,
     });
 
     const sportData = detail?.sportData;
@@ -52,12 +58,14 @@ export const SportRecommendationsSidebarLoader = memo(function SportRecommendati
 
     // fetch recommendations based on sport data
     const { data: result, isLoading: recommendationsLoading } = useQuery({
-        queryKey: ['prediction', 'sidebar-recommendations', id, leagueSlug, fireflyAccountId],
-        enabled: isLoggedIn && !!sportData?.gameId,
+        queryKey: ['prediction', 'sidebar-recommendations', resolvedId, leagueSlug, fireflyAccountId],
+        enabled: isLoggedIn && !!resolvedId && !!sportData?.gameId,
         staleTime: STALE_TIMES.MINUTE_5,
-        queryFn: sportData?.gameId
-            ? () => getSportRecommendationsResult(leagueSlug, sportData.gameId, sportTagSlugs)
-            : skipToken,
+        placeholderData: keepPreviousData,
+        queryFn:
+            resolvedId && sportData?.gameId
+                ? () => getSportRecommendationsResult(leagueSlug, sportData.gameId, sportTagSlugs)
+                : skipToken,
     });
 
     const recommendations = useMemo(
