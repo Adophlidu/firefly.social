@@ -28,7 +28,7 @@ export const RadioGroupItem = memo(
                 ref={ref}
                 {...rest}
                 className={cn(
-                    'border-line text-main ring-highlight/40 aspect-square size-4 rounded-full border',
+                    'border-line text-main ring-highlight aspect-square size-4 rounded-full border',
                     'focus:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50',
                     className,
                 )}

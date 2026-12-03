@@ -10,6 +10,7 @@ import { Menu, MenuItem } from '@headlessui/react';
 import type { CatalogCategory } from '#/catalog/types.js';
 import { BottomSheetDemo } from '#/components/catalog/foundation/overlays/BottomSheetDemo.js';
 import { ComposeErrorHoverDemo } from '#/components/catalog/foundation/overlays/ComposeErrorHoverDemo.js';
+import { DropdownMenuDemo } from '#/components/catalog/foundation/overlays/DropdownMenuDemo.js';
 import { EnsListHoverDemo } from '#/components/catalog/foundation/overlays/EnsListHoverDemo.js';
 import {
     ChannelHoverDemo,
@@ -22,11 +23,10 @@ import {
 import { InteractiveTippyDemo } from '#/components/catalog/foundation/overlays/InteractiveTippyDemo.js';
 import { MenuListItemDemo } from '#/components/catalog/foundation/overlays/MenuListItemDemo.js';
 import { ModalDemo } from '#/components/catalog/foundation/overlays/ModalDemo.js';
-import { PopoverDemo } from '#/components/catalog/foundation/overlays/PopoverDemo.js';
-import { DropdownMenuDemo } from '#/components/catalog/foundation/overlays/DropdownMenuDemo.js';
 import { ModalTitleDemo } from '#/components/catalog/foundation/overlays/ModalTitleDemo.js';
 import { MoreActionMenuDemo } from '#/components/catalog/foundation/overlays/MoreActionMenuDemo.js';
 import { PerpsMarketHoverDemo } from '#/components/catalog/foundation/overlays/PerpsMarketHoverDemo.js';
+import { PopoverDemo } from '#/components/catalog/foundation/overlays/PopoverDemo.js';
 import { TextOverflowTooltipDemo } from '#/components/catalog/foundation/overlays/TextOverflowTooltipDemo.js';
 import { TokenSecurityHoverDemo } from '#/components/catalog/foundation/overlays/TokenSecurityHoverDemo.js';
 import { TooltipDemo } from '#/components/catalog/foundation/overlays/TooltipDemo.js';
@@ -47,11 +47,15 @@ export const overlaysCategory: CatalogCategory = {
             examples: [
                 {
                     render: <PopoverDemo />,
-                    usage: `import { PopoverRoot, PopoverTrigger, PopoverContent } from '@dimensiondev/ui/Popover';
+                    usage: `import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { PopoverRoot, PopoverTrigger, PopoverContent } from '@dimensiondev/ui/Popover';
 
 <PopoverRoot open={open} onOpenChange={setOpen}>
   <PopoverTrigger asChild>
-    <button>Open popover</button>
+    {/* ClickableButton-based buttons need enableDefault, or Radix never sees the click */}
+    <ActionButton variant="secondary" className="inline-flex w-auto flex-none" enableDefault>
+      Open popover
+    </ActionButton>
   </PopoverTrigger>
   <PopoverContent className="w-80">
     <div className="grid gap-4">
@@ -71,7 +75,8 @@ export const overlaysCategory: CatalogCategory = {
             examples: [
                 {
                     render: <DropdownMenuDemo />,
-                    usage: `import {
+                    usage: `import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import {
   DropdownMenuRoot,
   DropdownMenuTrigger,
   DropdownMenuContent,
@@ -89,7 +94,10 @@ export const overlaysCategory: CatalogCategory = {
 
 <DropdownMenuRoot>
   <DropdownMenuTrigger asChild>
-    <button>Open menu</button>
+    {/* ActionButton is display:flex w-full; inline-flex w-auto flex-none gives it intrinsic width */}
+    <ActionButton variant="secondary" className="inline-flex w-auto flex-none" enableDefault>
+      Open menu
+    </ActionButton>
   </DropdownMenuTrigger>
   <DropdownMenuContent className="w-56">
     <DropdownMenuLabel>My Account</DropdownMenuLabel>

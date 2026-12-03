@@ -243,4 +243,47 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
             description: 'Badge size: sm (14px) or md (20px)',
         },
     ],
+    field: [
+        {
+            name: 'invalid',
+            type: 'boolean',
+            default: 'false',
+            description:
+                'Marks the control invalid; read it with useField().invalid and set aria-invalid on the control',
+        },
+        {
+            name: 'id',
+            type: 'string',
+            default: 'useId()',
+            description:
+                'Base id: the control uses it as its id, and the description and error get the id plus a -description or -error suffix',
+        },
+        {
+            name: 'className',
+            type: 'string',
+            default: '"grid gap-2"',
+            description: 'Classes merged onto the wrapper element',
+        },
+        {
+            name: 'useField()',
+            type: '{ id, descriptionId, errorId, invalid }',
+            description:
+                'Hook for the control. Outside a Field every id is undefined and invalid is false. Add descriptionId and errorId to aria-describedby',
+        },
+        {
+            name: 'FieldLabel',
+            type: 'label props',
+            description: 'htmlFor defaults to the Field id',
+        },
+        {
+            name: 'FieldDescription',
+            type: 'p props',
+            description: 'Helper text in text-second text-sm, carries descriptionId',
+        },
+        {
+            name: 'FieldError',
+            type: 'p props',
+            description: 'role="alert" text in the danger colour, carries errorId; renders nothing without children',
+        },
+    ],
 };

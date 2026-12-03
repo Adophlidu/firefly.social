@@ -27,7 +27,7 @@ export const DropdownMenuDemo = memo(function DropdownMenuDemo() {
     return (
         <DropdownMenuRoot>
             <DropdownMenuTrigger asChild>
-                <ActionButton variant="secondary" size="md" className="w-auto">
+                <ActionButton variant="secondary" size="md" className="inline-flex w-auto flex-none" enableDefault>
                     Open menu
                 </ActionButton>
             </DropdownMenuTrigger>

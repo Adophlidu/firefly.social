@@ -1,7 +1,7 @@
 'use client';
 
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
-import { PopoverAnchor, PopoverContent, PopoverRoot, PopoverTrigger } from '@dimensiondev/ui/Popover';
+import { PopoverContent, PopoverRoot, PopoverTrigger } from '@dimensiondev/ui/Popover';
 import { memo, useState } from 'react';
 
 export const PopoverDemo = memo(function PopoverDemo() {
@@ -10,7 +10,7 @@ export const PopoverDemo = memo(function PopoverDemo() {
     return (
         <PopoverRoot open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
-                <ActionButton variant="secondary" size="md" className="w-auto" enableDefault>
+                <ActionButton variant="secondary" size="md" className="inline-flex w-auto flex-none" enableDefault>
                     Open popover
                 </ActionButton>
             </PopoverTrigger>

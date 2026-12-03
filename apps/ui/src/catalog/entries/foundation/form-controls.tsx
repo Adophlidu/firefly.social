@@ -6,17 +6,24 @@ import { inputFieldClassName } from '@dimensiondev/ui/Input';
 import { SettingRow } from '@dimensiondev/ui/SettingRow';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { CheckboxDemo, CheckboxIndeterminateDemo } from '#/components/catalog/foundation/form-controls/CheckboxDemo.js';
 import { DatePickerDemo } from '#/components/catalog/foundation/form-controls/DatePickerDemo.js';
 import { EmojiPickerDemo } from '#/components/catalog/foundation/form-controls/EmojiPickerDemo.js';
 import { ErrorMessageDemo } from '#/components/catalog/foundation/form-controls/ErrorMessageDemo.js';
+import {
+    FieldCheckboxDemo,
+    FieldDefaultDemo,
+    FieldDescriptionDemo,
+    FieldErrorDemo,
+    FieldSelectDemo,
+} from '#/components/catalog/foundation/form-controls/FieldDemo.js';
 import { FormInputDemo } from '#/components/catalog/foundation/form-controls/FormInputDemo.js';
 import { FormTextareaDemo } from '#/components/catalog/foundation/form-controls/FormTextareaDemo.js';
 import { GifPickerDemo } from '#/components/catalog/foundation/form-controls/GifPickerDemo.js';
-import { SelectDemo } from '#/components/catalog/foundation/form-controls/SelectDemo.js';
-import { RadioGroupDemo } from '#/components/catalog/foundation/form-controls/RadioGroupDemo.js';
-import { CheckboxDemo } from '#/components/catalog/foundation/form-controls/CheckboxDemo.js';
 import { InputDemo } from '#/components/catalog/foundation/form-controls/InputDemo.js';
 import { NumberSelectorDemo } from '#/components/catalog/foundation/form-controls/NumberSelectorDemo.js';
+import { RadioGroupDemo } from '#/components/catalog/foundation/form-controls/RadioGroupDemo.js';
+import { SelectDemo } from '#/components/catalog/foundation/form-controls/SelectDemo.js';
 import { SwitchDemo } from '#/components/catalog/foundation/form-controls/SwitchDemo.js';
 import { ThemeOptionCardDemo } from '#/components/catalog/foundation/form-controls/ThemeOptionCardDemo.js';
 import { TimePickerDemo } from '#/components/catalog/foundation/form-controls/TimePickerDemo.js';
@@ -199,6 +206,108 @@ export const formControlsCategory: CatalogCategory = {
   <Checkbox id="terms" />
   <label htmlFor="terms">Accept terms and conditions</label>
 </div>`,
+                },
+                {
+                    render: <CheckboxIndeterminateDemo />,
+                    usage: `import { Checkbox } from '@dimensiondev/ui/Checkbox';
+
+// A parent checkbox that mirrors its children: checked={true | false | 'indeterminate'}
+const checkedCount = Object.values(items).filter(Boolean).length;
+const parentChecked = checkedCount === 2 ? true : checkedCount === 0 ? false : 'indeterminate';
+
+<Checkbox
+  id="select-all"
+  checked={parentChecked}
+  onCheckedChange={(checked) => setItems({ email: checked === true, push: checked === true })}
+/>
+<label htmlFor="select-all">Select all</label>
+<Checkbox
+  id="notify-email"
+  checked={items.email}
+  onCheckedChange={(checked) => setItems((prev) => ({ ...prev, email: checked === true }))}
+/>
+<label htmlFor="notify-email">Email notifications</label>`,
+                },
+            ],
+        },
+        {
+            slug: 'field',
+            title: 'Field',
+            description:
+                'Live @dimensiondev/ui/Field — a label, a control, a description and an error wired together. Field generates one id with useId and shares it through context: FieldLabel points htmlFor at it, and useField() hands { id, descriptionId, errorId, invalid } to the control so it can set id, aria-describedby and aria-invalid. FieldError renders role="alert" and nothing when it has no children. No react-hook-form dependency — pass invalid yourself, or derive it from a form library.',
+            examples: [
+                {
+                    render: (
+                        <>
+                            <Swatch label="default">
+                                <FieldDefaultDemo />
+                            </Swatch>
+                            <Swatch label="with description">
+                                <FieldDescriptionDemo />
+                            </Swatch>
+                            <Swatch label="with error (type 3+ characters to clear)">
+                                <FieldErrorDemo />
+                            </Swatch>
+                        </>
+                    ),
+                    usage: `import { Field, FieldDescription, FieldError, FieldLabel, useField } from '@dimensiondev/ui/Field';
+import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
+
+// The control reads the ids from the surrounding Field.
+function UsernameInput({ hasError }: { hasError: boolean }) {
+  const { id, descriptionId, errorId, invalid } = useField();
+  return (
+    <Input
+      id={id}
+      aria-describedby={[descriptionId, hasError ? errorId : undefined].filter(Boolean).join(' ')}
+      aria-invalid={invalid || undefined}
+      className={inputFieldClassName}
+    />
+  );
+}
+
+<Field invalid={!!error}>
+  <FieldLabel>Username</FieldLabel>
+  <UsernameInput hasError={!!error} />
+  <FieldDescription>Shown on your profile.</FieldDescription>
+  <FieldError>{error}</FieldError>
+</Field>`,
+                },
+                {
+                    render: (
+                        <>
+                            <Swatch label="Select">
+                                <FieldSelectDemo />
+                            </Swatch>
+                            <Swatch label="Checkbox">
+                                <FieldCheckboxDemo />
+                            </Swatch>
+                        </>
+                    ),
+                    usage: `import { Checkbox } from '@dimensiondev/ui/Checkbox';
+import { Field, FieldDescription, FieldError, FieldLabel, useField } from '@dimensiondev/ui/Field';
+import { SelectTrigger } from '@dimensiondev/ui/Select';
+
+// Radix controls take the same three attributes: id, aria-describedby, aria-invalid.
+function LanguageTrigger() {
+  const { id, descriptionId, errorId, invalid } = useField();
+  return (
+    <SelectTrigger
+      id={id}
+      aria-describedby={[descriptionId, errorId].join(' ')}
+      aria-invalid={invalid || undefined}
+    >
+      <SelectValue placeholder="Select a language" />
+    </SelectTrigger>
+  );
+}
+
+<Field invalid>
+  <FieldLabel>Language</FieldLabel>
+  <SelectRoot><LanguageTrigger /><SelectContent>{/* items */}</SelectContent></SelectRoot>
+  <FieldDescription>Used for the interface and notifications.</FieldDescription>
+  <FieldError>Choose a language to continue.</FieldError>
+</Field>`,
                 },
             ],
         },
