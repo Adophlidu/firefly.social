@@ -98,15 +98,16 @@ const comeback = useComeBack();
                 },
                 {
                     label: 'size="sm"',
-                    description: 'h-6 px-1.5 text-xs leading-6 — SourceNav, TokenSwitcher, CommunityTypeTab.',
+                    description: 'h-6 px-1.5 text-xs leading-6 — compact chips.',
                     render: <FilterChipsDemo size="sm" />,
                     usage: `<FilterChip size="sm" selected={selected} onClick={onSelect}>Coins</FilterChip>`,
                 },
                 {
                     label: 'size="source"',
-                    description: 'h-8 px-3 text-xs — HomeTab source pills.',
+                    description:
+                        'h-8 px-3 text-xs — HomeTab, SourceNav, TokenSwitcher, CommunityTypeTab. HomeTab also passes touchTarget.',
                     render: <FilterChipsDemo size="source" />,
-                    usage: `<FilterChip size="source" touchTarget selected={selected} onClick={onSelect}>
+                    usage: `<FilterChip size="source" selected={selected} onClick={onSelect}>
   Farcaster
 </FilterChip>`,
                 },

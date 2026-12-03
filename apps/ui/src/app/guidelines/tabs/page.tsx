@@ -98,11 +98,14 @@ export default function TabsGuidelinePage() {
                 <Specimen verdict="do" caption="FilterChip (md): toggle buttons that narrow the list below.">
                     <FilterChipSpecimen />
                 </Specimen>
-                <Specimen verdict="do" caption='FilterChip size="sm": SourceNav and token switchers.'>
+                <Specimen verdict="do" caption='FilterChip size="sm": compact chips.'>
                     <FilterChipSpecimen size="sm" />
                 </Specimen>
-                <Specimen verdict="do" caption='FilterChip size="source" + touchTarget: HomeTab (44px hit area).'>
-                    <FilterChipSpecimen size="source" touchTarget />
+                <Specimen
+                    verdict="do"
+                    caption='FilterChip size="source": HomeTab, SourceNav, TokenSwitcher, CommunityTypeTab (HomeTab adds touchTarget).'
+                >
+                    <FilterChipSpecimen size="source" />
                 </Specimen>
                 <Specimen verdict="do" caption='FilterChip size="category": PredictionSourceNav.'>
                     <FilterChipSpecimen size="category" />
