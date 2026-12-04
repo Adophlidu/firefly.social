@@ -8,13 +8,13 @@ import { Badge } from '@dimensiondev/ui/Badge';
 import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
-import { centerTabInStrip } from '@dimensiondev/ui/UnderlineTabs';
+import { centerTabInStrip, getUnderlineTabClassName } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { MenuButton, MenuItem } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { type MouseEvent, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 
 import { ActivitiesFilter } from '#/components/HomeTab/ActivitiesFilter.js';
 import { DiscoverFilter } from '#/components/HomeTab/DiscoverFilter.js';
@@ -48,6 +48,11 @@ const tabLabels = {
 };
 
 const PENDING_SOURCE_TIMEOUT_MS = 8000;
+
+/** A modified click opens the link elsewhere and leaves this page as it is. */
+function isPlainClick(event: MouseEvent) {
+    return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
 
 function resolveHomeTabEventId(tab: HomeTab, source: Source): EventId | null {
     if (tab === HomeTab.Following) {
@@ -114,11 +119,13 @@ export function HomeTabs({
     }, [stablePathname]);
     const isFollowingTab = currentTab === HomeTab.Following;
 
-    // The clicked pill is selected at once, so its indicator moves with the click instead of waiting
-    // for the route. The choice only counts for the page it was made on, and expires if the
+    // The clicked tab or pill is selected at once, so its indicator moves with the click instead of
+    // waiting for the route. The choice only counts for the page it was made on, and expires if the
     // navigation never lands.
-    const [pending, setPending] = useState<{ source: Source; pathname: string } | null>(null);
-    const activeSource = pending && pending.pathname === stablePathname ? pending.source : source;
+    const [pending, setPending] = useState<{ tab: HomeTab; source: Source; pathname: string } | null>(null);
+    const optimistic = pending && pending.pathname === stablePathname ? pending : null;
+    const activeTab = optimistic?.tab ?? currentTab;
+    const activeSource = optimistic?.source ?? source;
     useEffect(() => {
         if (!pending) return;
         const timer = setTimeout(() => setPending(null), PENDING_SOURCE_TIMEOUT_MS);
@@ -231,7 +238,7 @@ export function HomeTabs({
                             )}
                         >
                             {getEnumAsArray(HomeTab).map(({ value: tab }) => {
-                                const isActive = tab === currentTab;
+                                const isActive = tab === activeTab;
                                 const nextSource = types[tab].includes(source) ? source : types[tab][0];
                                 const TabLink = tab === HomeTab.Discover ? IntentPrefetchLink : NoPrefetchLink;
 
@@ -241,12 +248,15 @@ export function HomeTabs({
                                         href={resolveHomeUrl(tab, nextSource)}
                                         aria-current={isActive ? 'page' : undefined}
                                         className={cn(
-                                            'h-[43px] cursor-pointer whitespace-nowrap border-b-4 !px-2 text-center text-base font-bold leading-[43px] active:bg-main/10 md:!h-[45px] md:!px-4 md:!py-2.5 md:leading-6 md:hover:text-highlight',
-                                            isActive
-                                                ? 'border-highlight text-highlight'
-                                                : 'border-transparent text-third',
+                                            getUnderlineTabClassName({ active: isActive }),
+                                            '!px-2 text-base md:!h-[45px] md:!px-4 md:!py-2.5',
                                         )}
-                                        onClick={isActive ? (event) => handleTabReselect(event) : undefined}
+                                        onClick={(event) => {
+                                            if (isActive) handleTabReselect(event);
+                                            else if (isPlainClick(event)) {
+                                                setPending({ tab, source: nextSource, pathname: stablePathname });
+                                            }
+                                        }}
                                     >
                                         {tabLabels[tab]}
                                     </TabLink>
@@ -283,14 +293,9 @@ export function HomeTabs({
                                                 handleTabReselect(event);
                                                 return;
                                             }
-                                            // A modified click opens the link elsewhere and leaves this page as it is.
-                                            const staysHere =
-                                                event.button === 0 &&
-                                                !event.metaKey &&
-                                                !event.ctrlKey &&
-                                                !event.shiftKey &&
-                                                !event.altKey;
-                                            if (staysHere) setPending({ source: x, pathname: stablePathname });
+                                            if (isPlainClick(event)) {
+                                                setPending({ tab: currentTab, source: x, pathname: stablePathname });
+                                            }
                                             const eventId = resolveHomeTabEventId(currentTab, x);
                                             if (eventId) {
                                                 TelemetryProvider.captureEvent(eventId, {} as never);

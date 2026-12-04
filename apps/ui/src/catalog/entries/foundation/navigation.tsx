@@ -370,7 +370,7 @@ import { Link } from '#/components/Link.js';
             slug: 'underline-tabs',
             title: 'Underline Tabs',
             description:
-                'Live @dimensiondev/ui/UnderlineTabs + UnderlineTab — the one underline tab bar. Scroll arrows appear once the tabs overflow. branded (default true) colours the active tab with the brand highlight; false uses the main text colour. size="lg" is page-level navigation, size="md" is tabs inside content. sticky (default true) pins it under the page header; turn it off for in-content tabs. UnderlineTab renders a button by default or any link component through component. getUnderlineTabClassName gives the same look to elements that cannot be an item, such as TabBarItem.',
+                'Live @dimensiondev/ui/UnderlineTabs + UnderlineTab — the one underline tab bar. Scroll arrows appear once the tabs overflow. On a switch the underline shrinks out of the old tab toward the new one, then grows into the new tab from that side (skipped under prefers-reduced-motion); a strip that remounts with the route replays the move. branded (default true) colours the active tab with the brand highlight; false uses the main text colour. size="lg" is page-level navigation, size="md" is tabs inside content. sticky (default true) pins it under the page header; turn it off for in-content tabs. UnderlineTab renders a button by default or any link component through component. getUnderlineTabClassName gives the same look to elements that cannot be an item, such as TabBarItem.',
             examples: [
                 {
                     label: 'Branded, large',

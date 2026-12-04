@@ -39,13 +39,14 @@ export const SearchTabs = memo(function SearchTabs() {
     const predictionEventsStatus =
         searchType === SearchType.Prediction && eventStatus === 'resolved' ? eventStatus : undefined;
 
-    const tabs = useMemo<Array<{ label: JSX.Element; link: string; onClick?: () => void }>>(() => {
+    const tabs = useMemo<Array<{ type: SearchType; label: JSX.Element; link: string; onClick?: () => void }>>(() => {
         const isFromSearch = typeof searchKeyword === 'string' && searchKeyword.trim().startsWith('from:');
 
         if (isFromSearch) {
             return [
                 {
                     label: <Trans>Posts</Trans>,
+                    type: SearchType.Posts,
                     link: fixSearchUrl(searchKeyword, SearchType.Posts, source, clubType, predictionEventsStatus),
                 },
             ];
@@ -54,23 +55,28 @@ export const SearchTabs = memo(function SearchTabs() {
         return [
             {
                 label: <Trans>Posts</Trans>,
+                type: SearchType.Posts,
                 link: fixSearchUrl(searchKeyword, SearchType.Posts, source, clubType, predictionEventsStatus),
             },
             {
                 label: <Trans>Users</Trans>,
+                type: SearchType.Profiles,
                 link: fixSearchUrl(searchKeyword, SearchType.Profiles, source, clubType, predictionEventsStatus),
             },
             {
                 label: <Trans>Tokens</Trans>,
+                type: SearchType.Tokens,
                 link: fixSearchUrl(searchKeyword, SearchType.Tokens, source, clubType, predictionEventsStatus),
             },
             {
                 label: <Trans>Predictions</Trans>,
+                type: SearchType.Prediction,
                 link: fixSearchUrl(searchKeyword, SearchType.Prediction, source, clubType, predictionEventsStatus),
                 onClick: captureSearchPredictionsClick,
             },
             {
                 label: <Trans>Clubs</Trans>,
+                type: SearchType.Clubs,
                 link: fixSearchUrl(searchKeyword, SearchType.Clubs, source, clubType, predictionEventsStatus),
             },
         ];
@@ -80,7 +86,9 @@ export const SearchTabs = memo(function SearchTabs() {
         <UnderlineTabs size="md" sticky={false}>
             {tabs.map((tab) => (
                 <UnderlineTab
-                    key={tab.link}
+                    // Keyed by type, not link: the links follow the search store, and a tab that
+                    // remounts when they change would cut its underline animation short.
+                    key={tab.type}
                     component={Link}
                     active={isRoutePathname(pathname, tab.link.split('?')[0] as `/${string}`)}
                     href={tab.link}

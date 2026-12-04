@@ -50,6 +50,70 @@ const UnderlineTabsContext = createContext<UnderlineTabsContextValue>({ branded:
 // active-tab reveal starts from where the user left off instead of jumping to 0.
 let lastStripScroll: { key: string; left: number } | null = null;
 
+const ACTIVE_TAB_SELECTOR = '[aria-current="page"], [data-state="active"]';
+
+// The same remount also swaps the active tab without a transition: the old strip is gone before the
+// new one paints. Remember which tab was active so the new strip can replay the underline's move.
+let lastStripActive: { key: string; index: number; time: number } | null = null;
+const REPLAY_WINDOW_MS = 1500;
+const UNDERLINE_EXIT_MS = 150;
+const UNDERLINE_ENTER_MS = 200;
+
+/**
+ * Identifies a strip by its labels. Links are no use here: they can follow app state (the search
+ * tabs' links change with the source), which made two renders of one strip look like different strips.
+ */
+function resolveStripLabels(nav: HTMLElement) {
+    return Array.from(nav.children, (child) => child.textContent ?? '').join('|');
+}
+
+function resolveActiveIndex(nav: HTMLElement) {
+    return Array.from(nav.children).findIndex(
+        (child) => child.matches(ACTIVE_TAB_SELECTOR) || !!child.querySelector(ACTIVE_TAB_SELECTOR),
+    );
+}
+
+function resolveTabElement(child: Element | undefined) {
+    if (!child) return null;
+    return child.matches('a, button') ? child : child.querySelector('a, button');
+}
+
+function animateUnderline(tab: Element, keyframes: Keyframe[], options: KeyframeAnimationOptions) {
+    const animation = tab.animate(keyframes, { ...options, pseudoElement: '::after' });
+    // A browser that ignores `pseudoElement` would scale the whole tab instead of its underline.
+    if (!(animation.effect instanceof KeyframeEffect) || animation.effect.pseudoElement !== '::after') {
+        animation.cancel();
+    }
+}
+
+/** Plays on a freshly mounted strip the move its CSS transition shows on a strip that stays mounted. */
+function replayUnderlineMove(nav: HTMLElement, fromIndex: number, toIndex: number) {
+    const from = resolveTabElement(nav.children[fromIndex]);
+    const to = resolveTabElement(nav.children[toIndex]);
+    if (!from || !to || typeof to.animate !== 'function') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const forward = toIndex > fromIndex;
+    const exitOrigin = forward ? 'right' : 'left';
+    const enterOrigin = forward ? 'left' : 'right';
+    animateUnderline(
+        from,
+        [
+            { transform: 'scaleX(1)', transformOrigin: exitOrigin },
+            { transform: 'scaleX(0)', transformOrigin: exitOrigin },
+        ],
+        { duration: UNDERLINE_EXIT_MS, easing: 'ease-in' },
+    );
+    animateUnderline(
+        to,
+        [
+            { transform: 'scaleX(0)', transformOrigin: enterOrigin },
+            { transform: 'scaleX(1)', transformOrigin: enterOrigin },
+        ],
+        { duration: UNDERLINE_ENTER_MS, delay: UNDERLINE_EXIT_MS, easing: 'ease-out', fill: 'backwards' },
+    );
+}
+
 function resolveStripKey(element: HTMLElement | null) {
     return element?.querySelector('a')?.getAttribute('href') ?? '';
 }
@@ -74,9 +138,22 @@ export function UnderlineTabs({
         if (element && lastStripScroll?.key === resolveStripKey(element)) {
             element.scrollLeft = lastStripScroll.left;
         }
+        if (element && lastStripActive?.key === resolveStripLabels(element)) {
+            const index = resolveActiveIndex(element);
+            const isRecent = performance.now() - lastStripActive.time < REPLAY_WINDOW_MS;
+            if (isRecent && index !== -1 && lastStripActive.index !== -1 && index !== lastStripActive.index) {
+                replayUnderlineMove(element, lastStripActive.index, index);
+            }
+        }
         return () => {
             if (element) {
-                lastStripScroll = { key: resolveStripKey(element), left: element.scrollLeft };
+                const key = resolveStripKey(element);
+                lastStripScroll = { key, left: element.scrollLeft };
+                lastStripActive = {
+                    key: resolveStripLabels(element),
+                    index: resolveActiveIndex(element),
+                    time: performance.now(),
+                };
             }
         };
     }, []);
@@ -84,6 +161,32 @@ export function UnderlineTabs({
     useEffect(() => {
         refresh();
     }, [children, refresh]);
+
+    // The underline leaves the old tab toward the new one and enters the new tab from the old one's
+    // side. The tabs only know whether they are active, so the strip publishes which way the
+    // selection moved. A mutation callback runs before the next style pass, in time for the transition.
+    useEffect(() => {
+        const nav = navRef.current;
+        if (!nav) return;
+        const findActive = () => nav.querySelector<HTMLElement>(ACTIVE_TAB_SELECTOR);
+        let previous = findActive();
+        const observer = new MutationObserver(() => {
+            const current = findActive();
+            if (!current || current === previous) return;
+            if (previous?.isConnected) {
+                const backward = current.getBoundingClientRect().left < previous.getBoundingClientRect().left;
+                nav.dataset.direction = backward ? 'backward' : 'forward';
+            }
+            previous = current;
+        });
+        observer.observe(nav, {
+            subtree: true,
+            childList: true,
+            attributes: true,
+            attributeFilter: ['aria-current', 'data-state'],
+        });
+        return () => observer.disconnect();
+    }, []);
 
     return (
         <UnderlineTabsContext.Provider value={contextValue}>
@@ -126,7 +229,7 @@ export function UnderlineTabs({
                     <nav
                         ref={navRef}
                         className={cn(
-                            'no-scrollbar flex min-w-0 grow gap-3 overflow-x-auto',
+                            'group/underline no-scrollbar flex min-w-0 grow gap-3 overflow-x-auto',
                             size === 'lg' ? 'text-xl' : 'text-base',
                         )}
                         aria-label={t`Tabs`}
@@ -165,24 +268,44 @@ export interface UnderlineTabClassNameOptions {
 
 // Literal strings so Tailwind can see every class.
 const ACTIVE_CLASS_NAME = {
-    branded: 'border-highlight text-highlight',
-    neutral: 'border-main text-main',
+    branded: 'text-highlight',
+    neutral: 'text-main',
 };
 const DATA_STATE_ACTIVE_CLASS_NAME = {
-    branded: 'data-[state=active]:border-highlight data-[state=active]:text-highlight',
-    neutral: 'data-[state=active]:border-main data-[state=active]:text-main',
+    branded: 'data-[state=active]:text-highlight',
+    neutral: 'data-[state=active]:text-main',
 };
-const INACTIVE_CLASS_NAME = 'border-transparent text-third';
+const INACTIVE_CLASS_NAME = 'text-third';
+
+/**
+ * The underline is a pseudo-element over the tab's transparent bottom border, so it can be scaled.
+ * On a switch it shrinks out of the old tab toward the new one, then grows into the new tab from the
+ * old one's side: left to right by default, mirrored while the strip says `data-direction="backward"`.
+ */
+const UNDERLINE_CLASS_NAME = {
+    base: "relative border-b-4 border-transparent after:absolute after:inset-x-0 after:-bottom-1 after:h-1 after:transition-transform after:content-[''] motion-reduce:after:transition-none",
+    branded: 'after:bg-highlight',
+    neutral: 'after:bg-main',
+    inactive:
+        'after:origin-right after:scale-x-0 after:duration-150 after:ease-in group-data-[direction=backward]/underline:after:origin-left',
+    active: 'after:origin-left after:scale-x-100 after:delay-150 after:duration-200 after:ease-out group-data-[direction=backward]/underline:after:origin-right',
+    dataStateActive:
+        'data-[state=active]:after:origin-left data-[state=active]:after:scale-x-100 data-[state=active]:after:delay-150 data-[state=active]:after:duration-200 data-[state=active]:after:ease-out group-data-[direction=backward]/underline:data-[state=active]:after:origin-right',
+};
 
 /** The one underline-tab look. For tab elements that cannot be an UnderlineTab, such as TabBarItem. */
 export function getUnderlineTabClassName({ active, branded = true, size = 'lg' }: UnderlineTabClassNameOptions) {
     const tone = branded ? 'branded' : 'neutral';
     return cn(
-        'active:bg-main/10 shrink-0 cursor-pointer whitespace-nowrap border-b-4 px-3 text-center font-bold',
+        'active:bg-main/10 shrink-0 cursor-pointer whitespace-nowrap px-3 text-center font-bold',
         'focus-visible:ring-highlight outline-none focus-visible:ring-2',
         size === 'lg' ? 'h-[43px] leading-[43px] md:h-[60px] md:py-[18px] md:leading-6' : 'h-12 leading-[48px]',
         branded ? 'md:hover:text-highlight' : 'md:hover:text-main',
+        UNDERLINE_CLASS_NAME.base,
+        UNDERLINE_CLASS_NAME[tone],
+        active === true ? UNDERLINE_CLASS_NAME.active : UNDERLINE_CLASS_NAME.inactive,
         active === true ? ACTIVE_CLASS_NAME[tone] : INACTIVE_CLASS_NAME,
+        active === 'data-state' ? UNDERLINE_CLASS_NAME.dataStateActive : null,
         active === 'data-state' ? DATA_STATE_ACTIVE_CLASS_NAME[tone] : null,
     );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
+import { animate, motion, useMotionValue, useReducedMotion } from 'framer-motion';
 import { useLayoutEffect, useRef } from 'react';
 
 const SELECTED_SELECTOR = ':scope > [aria-current="page"], :scope > [aria-pressed="true"]';
@@ -30,7 +30,21 @@ export function FilterChipsIndicator() {
     const height = useMotionValue(0);
     const radius = useMotionValue(0);
     const scaleY = useMotionValue(1);
-    const width = useTransform(() => Math.max(0, right.get() - left.get()));
+    const width = useMotionValue(0);
+
+    // Derived by hand, and recomputed on every (re)subscription: a derived motion value drops the
+    // update that is pending when its effects are torn down and replayed (Strict Mode, a Suspense
+    // reveal), which left the block zero-wide on a chip that was selected from the start.
+    useLayoutEffect(() => {
+        const update = () => width.set(Math.max(0, right.get() - left.get()));
+        update();
+        const stopLeft = left.on('change', update);
+        const stopRight = right.on('change', update);
+        return () => {
+            stopLeft();
+            stopRight();
+        };
+    }, [left, right, width]);
 
     // No dependency list: the selection lives in the chips' attributes, so every render of the strip re-measures.
     useLayoutEffect(() => {
