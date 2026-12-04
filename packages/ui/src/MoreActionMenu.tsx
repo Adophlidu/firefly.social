@@ -5,14 +5,7 @@ import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Tooltip, type TooltipProps } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
-import {
-    Menu,
-    MenuButton,
-    MenuItem,
-    type MenuButtonProps,
-    type MenuItemProps,
-    type MenuProps,
-} from '@headlessui/react';
+import { Menu, MenuButton, type MenuButtonProps, MenuItem, type MenuProps } from '@headlessui/react';
 import { useLingui } from '@lingui/react/macro';
 import {
     Children,
@@ -183,7 +176,7 @@ function sheetMenuItemBag(close: () => void) {
  * the menu, so the sheet never stays open on mobile.
  */
 function toSheetContent(node: ReactNode, close: () => void): ReactNode {
-    if (node == null || typeof node === 'boolean') return null;
+    if (node === null || node === undefined || typeof node === 'boolean') return null;
     if (typeof node === 'string' || typeof node === 'number') return node;
     if (Array.isArray(node)) {
         return Children.map(node, (child) => toSheetContent(child, close));
@@ -208,9 +201,13 @@ function toSheetContent(node: ReactNode, close: () => void): ReactNode {
     }
 
     if (node.type === MenuItem) {
-        const props = node.props as MenuItemProps;
-        const content =
-            typeof props.children === 'function' ? props.children(sheetMenuItemBag(close) as never) : props.children;
+        // Headless `MenuItemProps` defaults to a fragment-like tag with no `className`; call sites
+        // put styling on the child. Read children through a narrow cast for the sheet flatten.
+        const props = node.props as {
+            children?: ReactNode | ((bag: ReturnType<typeof sheetMenuItemBag>) => ReactNode);
+            className?: string;
+        };
+        const content = typeof props.children === 'function' ? props.children(sheetMenuItemBag(close)) : props.children;
         return (
             <div role="menuitem" className={typeof props.className === 'string' ? props.className : undefined}>
                 {content}
@@ -219,7 +216,7 @@ function toSheetContent(node: ReactNode, close: () => void): ReactNode {
     }
 
     const props = node.props as { children?: ReactNode };
-    if (props.children == null) return node;
+    if (props.children === null || props.children === undefined) return node;
     return cloneElement(node, undefined, toSheetContent(props.children, close));
 }
 
