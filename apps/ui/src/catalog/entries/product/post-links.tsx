@@ -41,10 +41,10 @@ import { FrameCard } from '@dimensiondev/ui/FrameCard';
             slug: 'opengraph-card',
             title: 'OpenGraph Card',
             description:
-                'Live @dimensiondev/ui/OpenGraphCard — the oembed link preview. `og.isLarge` picks the 16:9 hero layout or the compact square-thumbnail layout; `minimized` squeezes a large OG into the horizontal 120px card (image left, title/description/domain right) when the post surfaces its own media or other rich embeds; with no image it degrades to PureLink. The app owns the isLarge and minimized decisions and the oembed fetch.',
+                'Live @dimensiondev/ui/OpenGraphCard — the oembed link preview. `og.isLarge` picks the 16:9 hero layout or the compact square-thumbnail layout; `minimized` squeezes a large OG into the horizontal 120px card (image left, title/description/domain right) when the post surfaces its own media or other rich embeds; with no image it renders nothing. The app owns the isLarge and minimized decisions and the oembed fetch.',
             examples: [
                 {
-                    label: 'large / minimized / compact / no image',
+                    label: 'large / minimized / compact',
                     render: <OpenGraphCardDemo />,
                     usage: `import { OpenGraphCard } from '@dimensiondev/ui/OpenGraphCard';
 

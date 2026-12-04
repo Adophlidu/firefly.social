@@ -5,8 +5,6 @@ import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import type { OpenGraph } from '@dimensiondev/workers-oembed';
 import { type ComponentType, memo, type MouseEvent, type ReactNode } from 'react';
 
-import { PureLink, type PureLinkLinkProps } from '#/PureLink.js';
-
 export interface OpenGraphCardLinkProps {
     href: string;
     target?: string;
@@ -27,22 +25,21 @@ export interface OpenGraphCardProps {
      */
     minimized?: boolean;
     /**
-     * Renders the card anchor and, when the OG payload has no image, the
-     * imageless `PureLink` fallback. Injected so this package stays
-     * framework-agnostic; apps/web passes its Next.js link shim.
+     * Renders the card anchor. Injected so this package stays framework-agnostic;
+     * apps/web passes its Next.js link shim.
      */
-    LinkComponent: ComponentType<OpenGraphCardLinkProps & PureLinkLinkProps>;
+    LinkComponent: ComponentType<OpenGraphCardLinkProps>;
 }
 
 /**
  * Presentational OpenGraph link card (a.k.a. oembed card) for a timeline post.
  * `og.isLarge` switches between the hero layout and the compact side-thumbnail
  * layout; `minimized` squeezes a large OG into a horizontal card (image left,
- * text right) when the post surfaces its own media or other rich embeds;
- * without an image it degrades to `PureLink`, or renders nothing when
- * neither a title nor a description was parsed. The app owns the isLarge and
- * minimized decisions and the oembed fetch — see apps/web
- * `components/Oembed/Embed.tsx`.
+ * text right) when the post surfaces its own media or other rich embeds.
+ * Without a usable image the card is omitted — a title/domain-only PureLink
+ * duplicates the URL already in the post text (often from SPA shells that only
+ * expose `<title>`). The app owns the isLarge and minimized decisions and the
+ * oembed fetch — see apps/web `components/Oembed/Embed.tsx`.
  */
 export const OpenGraphCard = memo<OpenGraphCardProps>(function OpenGraphCard({
     og,
@@ -53,19 +50,9 @@ export const OpenGraphCard = memo<OpenGraphCardProps>(function OpenGraphCard({
     const parsed = parseUrl(og.url);
     if (!parsed) return null;
 
-    if (!og.image) {
-        // Nothing parsed beyond the url: skip the card.
-        if (!og.title && !og.description) return null;
-        return (
-            <PureLink
-                url={og.url}
-                title={og.title || og.site}
-                description={og.description}
-                className={cn('mt-2', className)}
-                LinkComponent={LinkComponent}
-            />
-        );
-    }
+    // No usable preview image: skip. Title-only fallbacks (HTML `<title>`, relative
+    // og:image that failed to resolve, etc.) looked like empty PureLink cards.
+    if (!og.image) return null;
 
     const isMinimized = minimized === true && og.isLarge;
 

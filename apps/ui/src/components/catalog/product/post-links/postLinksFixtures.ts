@@ -61,13 +61,6 @@ export const OG_MINIMIZED = makeOpenGraph({
     isLarge: true,
 });
 
-export const OG_NO_IMAGE = makeOpenGraph({
-    url: 'https://firefly.social/blog/what-are-post-links',
-    title: 'What are post links?',
-    description: 'How Firefly classifies every URL in a cast into a rich embed.',
-    site: 'firefly.social',
-});
-
 export const MINI_APP: FrameV2 = {
     x_url: 'https://yoink.party/',
     x_version: 2,

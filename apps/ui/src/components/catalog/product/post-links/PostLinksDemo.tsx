@@ -13,7 +13,6 @@ import {
     SpaceCardShell,
 } from '@dimensiondev/ui/post-links/SpaceCard';
 import { TokenEmbedCard, type TokenEmbedCardLinkProps } from '@dimensiondev/ui/post-links/TokenEmbedCard';
-import type { PureLinkLinkProps } from '@dimensiondev/ui/PureLink';
 import { cn } from '@dimensiondev/utils/cn';
 import { renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { memo, type ReactNode, useState } from 'react';
@@ -24,18 +23,13 @@ import {
     MINI_APP_MANIFEST,
     OG_LARGE,
     OG_MINIMIZED,
-    OG_NO_IMAGE,
     OG_SMALL,
 } from '#/components/catalog/product/post-links/postLinksFixtures.js';
 import { demoAvatarURL } from '#/helpers/demoAvatar.js';
 
 /** A plain anchor standing in for the app's Next.js link shim. */
 function DemoLink(
-    props: OpenGraphCardLinkProps &
-        PureLinkLinkProps &
-        FootnoteLinkLinkProps &
-        SpaceCardLinkProps &
-        TokenEmbedCardLinkProps,
+    props: OpenGraphCardLinkProps & FootnoteLinkLinkProps & SpaceCardLinkProps & TokenEmbedCardLinkProps,
 ) {
     return <a {...props} />;
 }
@@ -124,7 +118,6 @@ export const OpenGraphCardDemo = memo(function OpenGraphCardDemo() {
             <OpenGraphCard og={OG_LARGE} LinkComponent={DemoLink} />
             <OpenGraphCard og={OG_MINIMIZED} minimized LinkComponent={DemoLink} />
             <OpenGraphCard og={OG_SMALL} LinkComponent={DemoLink} />
-            <OpenGraphCard og={OG_NO_IMAGE} LinkComponent={DemoLink} />
         </div>
     );
 });
@@ -369,7 +362,7 @@ export const PostLinksTimelineDemo = memo(function PostLinksTimelineDemo() {
             time: '12h',
             avatar: AV_5,
             text: 'How post-link classification works — full writeup on the blog.',
-            embed: <OpenGraphCard og={OG_NO_IMAGE} LinkComponent={DemoLink} />,
+            embed: <OpenGraphCard og={OG_SMALL} LinkComponent={DemoLink} />,
         },
     ];
 

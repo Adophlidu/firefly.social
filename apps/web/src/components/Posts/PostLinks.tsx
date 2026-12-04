@@ -79,7 +79,8 @@ function PostLinksSingle({ post, isInCompose = false, disableAnimate = false, is
         if (isLoading && hasImages) return;
 
         const og = data?.oembed?.og;
-        const isEmptyOg = !!og && !og.image && !og.title && !og.description;
+        // Imageless OG renders nothing (OpenGraphCard); keep the link in the text.
+        const isEmptyOg = !!og && !og.image;
         // An OG-only result renders nothing when the post has images; keep the link in the text.
         const isHiddenOg = hasImages && !!data?.oembed && !getResultDedupeKey(data) && !data.html;
 
