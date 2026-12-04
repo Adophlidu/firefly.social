@@ -11,8 +11,8 @@ interface MediaQueryStore {
  * `getSnapshot` runs on each render of each consumer, and this hook has dozens of them (per-post
  * feed components among them), so calling `matchMedia` there would re-parse the query string
  * once per subscriber per render pass. Caching the functions also keeps their identity stable,
- * which is what stops `useSyncExternalStore` from tearing its subscription down and setting it up
- * again after every render.
+ * which is what stops `useSyncExternalStore` from tearing its subscription down and setting it
+ * up again after every render.
  *
  * The `MediaQueryList` itself is created on first use rather than up front, so importing this
  * module — and rendering the hook on the server, where only `getServerSnapshot` runs — never
@@ -20,22 +20,30 @@ interface MediaQueryStore {
  */
 const stores = new Map<string, MediaQueryStore>();
 
+function canUseMatchMedia() {
+    return typeof window !== 'undefined' && typeof window.matchMedia === 'function';
+}
+
 function getMediaQueryStore(query: string): MediaQueryStore {
     const cached = stores.get(query);
     if (cached) return cached;
 
     let list: MediaQueryList | undefined;
-    const resolve = () => (list ??= window.matchMedia(query));
+    const resolve = () => {
+        if (!canUseMatchMedia()) return undefined;
+        return (list ??= window.matchMedia(query));
+    };
 
     const store: MediaQueryStore = {
         subscribe(onStoreChange) {
             const mql = resolve();
+            if (!mql) return () => {};
             mql.addEventListener('change', onStoreChange);
             return () => {
                 mql.removeEventListener('change', onStoreChange);
             };
         },
-        getSnapshot: () => resolve().matches,
+        getSnapshot: () => resolve()?.matches ?? false,
     };
     stores.set(query, store);
     return store;
@@ -55,10 +63,18 @@ function getMediaQueryStore(query: string): MediaQueryStore {
  * `data-closed` — an invisible full-screen backdrop that swallows every click on the page.
  *
  * Pass `true` when the first paint should assume the query matches (e.g. desktop-first dialogs).
+ *
+ * When `window.matchMedia` is missing (jsdom in unit tests), the client snapshot falls back to
+ * `defaultValue` instead of throwing — same answer SSR would give, so menus that branch on
+ * `useIsMedium` keep a stable shell in the test environment.
  */
 export function useMediaQuery(query: string, defaultValue = false): boolean {
     const { subscribe, getSnapshot } = getMediaQueryStore(query);
-    return useSyncExternalStore(subscribe, getSnapshot, () => defaultValue);
+    return useSyncExternalStore(
+        subscribe,
+        () => (canUseMatchMedia() ? getSnapshot() : defaultValue),
+        () => defaultValue,
+    );
 }
 
 export function useIsLarge(constraintType: 'min' | 'max' = 'min') {

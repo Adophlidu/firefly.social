@@ -2,19 +2,29 @@
 
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Tooltip, type TooltipProps } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
-import { Menu, MenuButton, type MenuButtonProps, type MenuProps } from '@headlessui/react';
+import {
+    Menu,
+    MenuButton,
+    MenuItem,
+    type MenuButtonProps,
+    type MenuItemProps,
+    type MenuProps,
+} from '@headlessui/react';
 import { useLingui } from '@lingui/react/macro';
 import {
+    Children,
     cloneElement,
     type ElementType,
     isValidElement,
     type MouseEvent,
-    type ReactElement,
     type ReactNode,
+    useCallback,
     useEffect,
     useRef,
+    useState,
 } from 'react';
 
 export interface MoreActionMenuRenderContext {
@@ -52,7 +62,10 @@ export interface MoreActionMenuProps extends Omit<MenuProps<'div' | 'span'>, 'ch
      * Replaces the default `MenuButton`+`button` pattern (e.g. a fully custom `MenuButton`).
      */
     menuButton?: ReactNode;
-    buttonProps?: Omit<MenuButtonProps, 'as' | 'className'> & { as?: ElementType; className?: string };
+    buttonProps?: Omit<MenuButtonProps, 'as' | 'className'> & {
+        as?: ElementType;
+        className?: string;
+    };
     /**
      * Tooltip anchored to the whole default `MenuButton` (its border box), so it sits at the
      * same offset as the tooltips of neighbouring buttons. Wrapping the icon in `button` with
@@ -139,6 +152,8 @@ interface TransitionPanelProps {
     portal?: boolean;
     modal?: boolean;
     anchor?: unknown;
+    dense?: boolean;
+    children?: ReactNode;
 }
 
 /** `data-[closed]` is the enter-from/leave-to state; the base classes are the resting state. */
@@ -148,16 +163,188 @@ const PANEL_TRANSITION_CLASS =
 /** Flatten MenuGroup chrome so it does not double-card inside BottomSheet. */
 const SHEET_PANEL_CLASS = 'relative w-full min-w-0 max-w-none border-0 bg-transparent py-0 shadow-none rounded-none';
 
-function prepareSheetPanel(panel: ReactNode): ReactNode {
-    if (!isValidElement<TransitionPanelProps>(panel)) return panel;
-    return cloneElement(panel as ReactElement<TransitionPanelProps>, {
-        portal: false,
-        modal: false,
-        transition: false,
-        // Disable Floating UI so MenuItems stay inside the sheet.
-        anchor: false,
-        className: cn(panel.props.className, SHEET_PANEL_CLASS),
-    });
+/**
+ * Fake Headless `MenuItem` render-prop bag for sheet rows. Sheet mode does not keep a live
+ * Headless `Menu` (Dialog focus would close it), so items get `close` from the sheet instead.
+ */
+function sheetMenuItemBag(close: () => void) {
+    return {
+        close,
+        focus: false,
+        active: false,
+        disabled: false,
+    };
+}
+
+/**
+ * Turn `MenuGroup` / `MenuItem` trees into plain nodes for the BottomSheet. Nesting Headless
+ * `MenuItems` inside `BottomSheet`'s `Dialog` lets the dialog steal focus and immediately close
+ * the menu, so the sheet never stays open on mobile.
+ */
+function toSheetContent(node: ReactNode, close: () => void): ReactNode {
+    if (node == null || typeof node === 'boolean') return null;
+    if (typeof node === 'string' || typeof node === 'number') return node;
+    if (Array.isArray(node)) {
+        return Children.map(node, (child) => toSheetContent(child, close));
+    }
+    if (!isValidElement(node)) return node;
+
+    if (node.type === MenuGroup) {
+        const props = node.props as TransitionPanelProps;
+        return (
+            <div
+                role="menu"
+                className={cn(
+                    'group/menu text-main flex w-full min-w-0 flex-col gap-2 overflow-hidden whitespace-nowrap text-base outline-none',
+                    props.dense ? 'gap-0 py-1.5' : 'py-3',
+                    typeof props.className === 'string' ? props.className : '',
+                    SHEET_PANEL_CLASS,
+                )}
+            >
+                {Children.map(props.children, (child) => toSheetContent(child, close))}
+            </div>
+        );
+    }
+
+    if (node.type === MenuItem) {
+        const props = node.props as MenuItemProps;
+        const content =
+            typeof props.children === 'function' ? props.children(sheetMenuItemBag(close) as never) : props.children;
+        return (
+            <div role="menuitem" className={typeof props.className === 'string' ? props.className : undefined}>
+                {content}
+            </div>
+        );
+    }
+
+    const props = node.props as { children?: ReactNode };
+    if (props.children == null) return node;
+    return cloneElement(node, undefined, toSheetContent(props.children, close));
+}
+
+/**
+ * Mobile sheet shell: own open state + BottomSheet, no Headless `Menu`. A Headless menu
+ * wrapped around BottomSheet's Dialog loses focus to the dialog and closes before the sheet
+ * can be used; call sites still pass the same `MenuGroup` / `MenuItem` children and we flatten
+ * them for the sheet.
+ */
+function MobileSheetMoreActionMenu({
+    disabled,
+    button,
+    children,
+    className,
+    menuClassName,
+    buttonClassName,
+    onTriggerClick,
+    buttonProps,
+    tooltip,
+    tooltipProps,
+    menuAs = 'div',
+    menuOnClick = stopEvent,
+    menuButton,
+    onMenuOpenChange,
+}: Omit<MoreActionMenuProps, 'hidden' | 'renderMenu' | 'mobilePresentation' | 'useTransition'>) {
+    const { t } = useLingui();
+    const [open, setOpen] = useState(false);
+    const close = useCallback(() => setOpen(false), []);
+    const Root = menuAs;
+
+    const {
+        className: buttonClassFromProps,
+        onClick: buttonOnClickFromProps,
+        as: _as,
+        ...restButtonProps
+    } = buttonProps ?? {};
+    const mergedButtonClass = cn(
+        'text-lightMain flex shrink-0 items-center transition duration-100 active:scale-90',
+        buttonClassFromProps,
+        buttonClassName,
+    );
+
+    const handleTriggerClick = (event: MouseEvent<HTMLElement>) => {
+        event.stopPropagation();
+        onTriggerClick?.(event as MouseEvent<HTMLButtonElement>);
+        if (event.defaultPrevented) return;
+        buttonOnClickFromProps?.(event as MouseEvent<HTMLButtonElement>);
+        if (event.defaultPrevented) return;
+        setOpen((current) => !current);
+    };
+
+    const ctx: MoreActionMenuRenderContext = { open, close };
+    const sheetBody = toSheetContent(renderPanelChildren(children, ctx), close);
+
+    let trigger: ReactNode;
+    if (
+        menuButton &&
+        isValidElement<{
+            onClick?: (event: MouseEvent<HTMLElement>) => void;
+            children?: ReactNode;
+        }>(menuButton)
+    ) {
+        // Headless `MenuButton` needs a live `Menu`; swap it for a plain button that toggles the sheet.
+        if (menuButton.type === MenuButton) {
+            const headlessProps = menuButton.props as {
+                className?: string;
+                disabled?: boolean;
+                children?: ReactNode | ((bag: { open: boolean }) => ReactNode);
+            };
+            const label =
+                typeof headlessProps.children === 'function'
+                    ? headlessProps.children({ open })
+                    : headlessProps.children;
+            trigger = (
+                <button
+                    type="button"
+                    disabled={disabled || headlessProps.disabled}
+                    className={headlessProps.className}
+                    aria-haspopup="dialog"
+                    aria-expanded={open}
+                    onClick={handleTriggerClick}
+                >
+                    {label}
+                </button>
+            );
+        } else {
+            trigger = cloneElement(menuButton, {
+                onClick: (event: MouseEvent<HTMLElement>) => {
+                    handleTriggerClick(event);
+                    menuButton.props.onClick?.(event);
+                },
+            });
+        }
+    } else {
+        const defaultTrigger = (
+            <button
+                type="button"
+                disabled={disabled}
+                className={mergedButtonClass}
+                aria-label={t`More`}
+                aria-haspopup="dialog"
+                aria-expanded={open}
+                onClick={handleTriggerClick}
+                {...restButtonProps}
+            >
+                {button}
+            </button>
+        );
+        trigger = tooltip ? (
+            <Tooltip content={tooltip} placement="top" {...tooltipProps}>
+                {defaultTrigger}
+            </Tooltip>
+        ) : (
+            defaultTrigger
+        );
+    }
+
+    return (
+        <Root className={cn('relative', className, menuClassName)} onClick={menuOnClick}>
+            <MenuOpenSync open={open} onChange={onMenuOpenChange} />
+            {trigger}
+            <BottomSheet open={open} onClose={close}>
+                {sheetBody}
+            </BottomSheet>
+        </Root>
+    );
 }
 
 export function MoreActionMenu({
@@ -197,6 +384,28 @@ export function MoreActionMenu({
                     </>
                 )}
             </Menu>
+        );
+    }
+
+    if (useSheet) {
+        return (
+            <MobileSheetMoreActionMenu
+                disabled={disabled}
+                button={button}
+                className={className}
+                menuClassName={menuClassName}
+                buttonClassName={buttonClassName}
+                onTriggerClick={onTriggerClick}
+                buttonProps={buttonProps}
+                tooltip={tooltip}
+                tooltipProps={tooltipProps}
+                menuAs={menuAs}
+                menuOnClick={menuOnClick}
+                menuButton={menuButton}
+                onMenuOpenChange={onMenuOpenChange}
+            >
+                {children}
+            </MobileSheetMoreActionMenu>
         );
     }
 
@@ -262,7 +471,7 @@ export function MoreActionMenu({
                 return (
                     <>
                         {onMenuOpenChange ? <MenuOpenSync open={open} onChange={onMenuOpenChange} /> : null}
-                        {useSheet ? null : <DismissMenuOnOutsidePointer open={open} close={close} />}
+                        <DismissMenuOnOutsidePointer open={open} close={close} />
                         {resolvedMenuButton ? (
                             resolvedMenuButton
                         ) : tooltip ? (
@@ -272,13 +481,7 @@ export function MoreActionMenu({
                         ) : (
                             trigger
                         )}
-                        {useSheet ? (
-                            <BottomSheet open={open} onClose={close}>
-                                {prepareSheetPanel(panelChildren)}
-                            </BottomSheet>
-                        ) : (
-                            desktopPanel
-                        )}
+                        {desktopPanel}
                     </>
                 );
             }}

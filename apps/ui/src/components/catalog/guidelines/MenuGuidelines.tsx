@@ -98,10 +98,11 @@ export const MENU_RULES: readonly GuidelineRule[] = [
         title: 'Mobile opens a BottomSheet by default',
         detail: (
             <>
-                Below the medium breakpoint, <code>MoreActionMenu</code> puts the same panel in a{' '}
-                <code>BottomSheet</code> instead of the anchored Headless menu. Keep one call site; do not branch on{' '}
-                <code>useIsMedium</code> yourself. Pass <code>mobilePresentation=&quot;menu&quot;</code> only when the
-                panel must stay anchored (for example an inline @-mention chip).
+                Below the medium breakpoint, <code>MoreActionMenu</code> opens a <code>BottomSheet</code> and flattens
+                the same <code>MenuGroup</code> / <code>MenuItem</code> children into plain sheet rows (a Headless menu
+                nested in the sheet&apos;s Dialog would lose focus and close immediately). Keep one call site; do not
+                branch on <code>useIsMedium</code> yourself. Pass <code>mobilePresentation=&quot;menu&quot;</code> only
+                when the panel must stay anchored (for example an inline @-mention chip).
             </>
         ),
     },

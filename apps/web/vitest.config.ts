@@ -45,6 +45,7 @@ export default defineConfig({
         include: ['tests/**/*.{ts,tsx}'],
         // tests/fixtures holds shared mock factories and render helpers, not suites.
         exclude: [...configDefaults.exclude, 'tests/fixtures/**'],
+        setupFiles: ['./tests/setup.ts'],
         // Worker threads instead of the default child processes. The suite's
         // time is almost all per-file fixed cost (module import, jsdom setup,
         // worker start); threads start faster and share the process, so the
