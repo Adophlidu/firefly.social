@@ -47,6 +47,7 @@ import { unblockProfileFor } from '#/providers/firefly/farcaster-account/unblock
 import { formatTweetsPage } from '#/providers/twitter/formatTwitterPost.js';
 import { formatTwitterProfile, formatTwitterProfilePage } from '#/providers/twitter/formatTwitterProfile.js';
 import { formatTwitterProfileFromRootdata } from '#/providers/twitter/formatTwitterProfileFromRootdata.js';
+import { getProfilesByHandlesFromOfficial } from '#/providers/twitter/getProfilesByHandlesFromOfficial.js';
 import { getProfilesByIdsFromOfficial } from '#/providers/twitter/getProfilesByIdsFromOfficial.js';
 import { getTwitterNotifications } from '#/providers/twitter/getTwitterNotifications.js';
 import { getTwitterProfileHandleFromUrl } from '#/providers/twitter/getTwitterProfileHandleFromUrl.js';
@@ -82,6 +83,18 @@ function whenNotV2Cursor(argIndex: number): (...args: unknown[]) => boolean {
         const indicator = args[argIndex] as PageIndicator | undefined;
         return !!indicator?.id && /[A-Z]/.test(indicator.id);
     };
+}
+
+/**
+ * X actions need the numeric user id, but a suggested profile can carry the handle as its
+ * profileId (the recommendation has no X id for signed-out viewers).
+ */
+async function resolveTwitterUserId(profileIdOrHandle: string) {
+    if (isNumericalProfileId(profileIdOrHandle)) return profileIdOrHandle;
+    const response = await twitterSessionHolder.fetch<ResponseJson<UserV2>>(
+        `/api/twitter/username/${profileIdOrHandle}`,
+    );
+    return resolveTwitterResponseData(response).id;
 }
 
 @SetQueryDataForLikePost(Source.Twitter)
@@ -157,15 +170,17 @@ class OfficialSocialMedia implements Provider {
     ): Promise<Pageable<Profile, PageIndicator>> {
         const pageNo = indicator?.id ? Number.parseInt(indicator.id, 10) : 1;
         const res = await getTwitterTopPeople(indicator, locale);
-        const data = res.items.filter((x) => x.people_detail?.x_id).map((x) => formatTwitterProfileFromRootdata(x));
+        const data = res.items
+            .filter((x) => x.people_detail?.people_x_handle)
+            .map((x) => formatTwitterProfileFromRootdata(x));
         const nextIndicator = res.items.length ? createNextIndicator(indicator, `${pageNo + 1}`) : undefined;
         if (twitterSessionHolder.session && data.length) {
-            const profiles = await officialSocialMediaProvider.getProfilesByIds(data.map((x) => x.profileId));
+            // The recommendation carries no X id, and following needs one: swap in the real profiles
+            // by handle, and drop the ones X no longer resolves (renamed or suspended).
+            const profiles = await getProfilesByHandlesFromOfficial(data.map((x) => x.handle));
+            const profileByHandle = new Map(profiles.map((x) => [x.handle.toLowerCase(), x]));
             return createPageable(
-                data.map((x) => {
-                    const profile = profiles.find(({ profileId }) => profileId === x.profileId);
-                    return profile ? profile : x;
-                }),
+                compact(data.map((x) => profileByHandle.get(x.handle.toLowerCase()))),
                 createIndicator(indicator),
                 nextIndicator,
             );
@@ -329,7 +344,8 @@ class OfficialSocialMedia implements Provider {
     }
 
     async follow(profileId: string): Promise<boolean> {
-        const response = await twitterSessionHolder.fetch<ResponseJson<void>>(`/api/twitter/follow/${profileId}`, {
+        const userId = await resolveTwitterUserId(profileId);
+        const response = await twitterSessionHolder.fetch<ResponseJson<void>>(`/api/twitter/follow/${userId}`, {
             method: 'POST',
         });
         const data = resolveTwitterResponseData(response);
@@ -337,7 +353,8 @@ class OfficialSocialMedia implements Provider {
     }
 
     async unfollow(profileId: string): Promise<boolean> {
-        const response = await twitterSessionHolder.fetch<ResponseJson<void>>(`/api/twitter/unfollow/${profileId}`, {
+        const userId = await resolveTwitterUserId(profileId);
+        const response = await twitterSessionHolder.fetch<ResponseJson<void>>(`/api/twitter/unfollow/${userId}`, {
             method: 'POST',
         });
         const data = resolveTwitterResponseData(response);

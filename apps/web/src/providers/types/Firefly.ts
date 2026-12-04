@@ -1223,7 +1223,8 @@ export interface RootdataPeople {
         people_name: string;
         influence_rank: number;
         people_x_handle: string;
-        x_id: string;
+        /** No longer returned by the backend (null since 2026-12). */
+        x_id: string | null;
     } | null;
 }
 
