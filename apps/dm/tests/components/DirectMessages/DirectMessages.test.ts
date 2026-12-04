@@ -8,20 +8,22 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { DirectMessages } from '#/components/DirectMessages/DirectMessages.js';
 import { render } from '#tests/helpers/render.js';
 
-const { enqueueMessageFromError, identity, mutateAsync, requestLogin, rerenderFromInside } = vi.hoisted(() => ({
-    enqueueMessageFromError: vi.fn(),
-    mutateAsync: vi.fn(),
-    requestLogin: vi.fn(),
-    identity: {
-        current: null as { account: string; profileId: string; token: string; profile: null } | null,
-    },
-    // Set by the useLocalStorage mock below. Toggling it re-renders DirectMessages from within,
-    // which is the only way past its `memo` — and is what really happens all day long as queries
-    // settle and realtime invalidations land.
-    rerenderFromInside: { current: (() => undefined) as (update: (value: boolean) => boolean) => void },
-}));
+const { enqueueMessageFromError, identity, isHostAvailable, mutateAsync, requestLogin, rerenderFromInside } =
+    vi.hoisted(() => ({
+        enqueueMessageFromError: vi.fn(),
+        isHostAvailable: vi.fn(() => true),
+        mutateAsync: vi.fn(),
+        requestLogin: vi.fn(),
+        identity: {
+            current: null as { account: string; profileId: string; token: string; profile: null } | null,
+        },
+        // Set by the useLocalStorage mock below. Toggling it re-renders DirectMessages from within,
+        // which is the only way past its `memo` — and is what really happens all day long as queries
+        // settle and realtime invalidations land.
+        rerenderFromInside: { current: (() => undefined) as (update: (value: boolean) => boolean) => void },
+    }));
 
-vi.mock('#/bridge/host.js', () => ({ enqueueMessageFromError, requestLogin }));
+vi.mock('#/bridge/host.js', () => ({ enqueueMessageFromError, isHostAvailable, requestLogin }));
 vi.mock('#/components/DirectMessages/ConversationList.js', () => ({ ConversationList: () => null }));
 vi.mock('#/components/DirectMessages/ConversationListToggle.js', () => ({ ConversationListToggle: () => null }));
 vi.mock('#/components/DirectMessages/MessageThread.js', () => ({ MessageThread: () => null }));

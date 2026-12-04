@@ -187,6 +187,10 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
                     navigate({ to: pathname, search });
                 }
             },
+            [IframeBridgeMethod.OPEN_SIDEBAR]: async () => {
+                // Host-only: the mobile nav drawer lives in apps/web.
+                throw new Error('Not implemented');
+            },
             [IframeBridgeMethod.ENQUEUE_MESSAGE]: async () => {
                 throw new Error('Not implemented');
             },
