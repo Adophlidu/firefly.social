@@ -76,9 +76,10 @@ export function RootView() {
 
     return (
         <BottomSheet open={open} onClose={onClose} dialogPanelClassName="!pt-5">
+            {/* Sheet already has a drag handle + backdrop dismiss; only show back on nested steps. */}
             <ModalTitle
                 title={title}
-                enableClose={!showBack}
+                enableClose={false}
                 enableBack={showBack}
                 onBack={onBack}
                 onClose={onClose}

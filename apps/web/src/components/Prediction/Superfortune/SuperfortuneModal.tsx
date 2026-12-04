@@ -161,7 +161,8 @@ export const SuperfortuneModal = memo(function SuperfortuneModal({ onClose, ...r
 
     return (
         <BottomSheet open={rest.open} onClose={onClose} enableOverflow={false} dialogPanelClassName="!p-0">
-            <ModalTitle title={<Trans>Sign Decoded</Trans>} enableClose onClose={onClose} />
+            {/* Sheet already has a drag handle + backdrop dismiss; no close control. */}
+            <ModalTitle title={<Trans>Sign Decoded</Trans>} enableClose={false} />
             <div className="px-6 pb-6">
                 <SuperfortuneBody {...rest} compact />
             </div>

@@ -20,6 +20,8 @@ interface ShareImageModalContentProps {
     aspectRatio?: string;
     fileName?: string;
     enableCopy?: boolean;
+    /** Desktop dialog needs an explicit close; BottomSheet uses the drag handle instead. */
+    showClose?: boolean;
     onPost?: () => void | Promise<void>;
     onClose: () => void;
 }
@@ -112,7 +114,9 @@ export const ShareImageModalContent = memo(function ShareImageModalContent(props
     return (
         <div>
             <div className="relative flex h-14 items-center justify-center px-4">
-                <CloseButton className="absolute left-4 top-1/2 -translate-y-1/2" onClick={props.onClose} />
+                {props.showClose === false ? null : (
+                    <CloseButton className="absolute left-4 top-1/2 -translate-y-1/2" onClick={props.onClose} />
+                )}
                 <span className="text-lg font-bold leading-[22px] text-main">
                     <Trans>Share image</Trans>
                 </span>

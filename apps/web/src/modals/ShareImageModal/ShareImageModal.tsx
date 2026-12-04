@@ -85,6 +85,7 @@ export function ShareImageModal({ ref }: Props) {
                 aspectRatio={props.aspectRatio}
                 fileName={props.fileName}
                 enableCopy={props.enableCopy}
+                showClose={false}
                 onPost={props.onPost}
                 onClose={onClose}
             />

@@ -380,7 +380,8 @@ function GifPickerInner<T>({
             onClose={onClose}
         >
             <div className="flex h-[min(680px,75dvh)] min-h-0 flex-col overflow-hidden">
-                <ModalTitle title={resolvedTitle} onClose={onClose} />
+                {/* Sheet already has a drag handle + backdrop dismiss; no close control. */}
+                <ModalTitle title={resolvedTitle} enableClose={false} />
                 {content}
             </div>
         </BottomSheet>

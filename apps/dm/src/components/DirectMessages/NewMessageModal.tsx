@@ -285,7 +285,8 @@ export const NewMessageModal = memo(function NewMessageModal({
             onClose={onClose}
         >
             <div className="flex max-h-[75dvh] min-h-0 flex-col overflow-hidden">
-                <ModalTitle title={<Trans>New message</Trans>} onClose={onClose} />
+                {/* Sheet already has a drag handle + backdrop dismiss; no close control. */}
+                <ModalTitle title={<Trans>New message</Trans>} enableClose={false} />
                 {content}
             </div>
         </BottomSheet>
