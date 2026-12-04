@@ -432,7 +432,7 @@ export function FireflyWallet() {
                         drawerMotion ? { ...drawerMotion.shell, pointerEvents: isOpen ? undefined : 'none' } : undefined
                     }
                     className={cn(
-                        'absolute bottom-0 right-4 z-50 size-[calc(100%-32px)] h-[600px] max-w-[385px] origin-bottom-right overflow-hidden rounded-xl border border-line bg-lightBottom bg-bottom pt-14 text-main shadow-lg duration-300 dark:bg-darkBottom max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:max-h-[calc(100dvh-24px)] max-md:w-full max-md:max-w-none max-md:origin-bottom max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pb-[env(safe-area-inset-bottom)] max-md:pt-16 lg:right-0',
+                        'absolute bottom-0 right-4 z-50 size-[calc(100%-32px)] h-[600px] max-w-[385px] origin-bottom-right overflow-hidden rounded-xl border border-line bg-lightBottom bg-bottom pt-14 text-main shadow-lg duration-300 dark:bg-darkBottom max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:max-h-[calc(100dvh-24px)] max-md:w-full max-md:max-w-none max-md:origin-bottom max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pb-[env(safe-area-inset-bottom)] max-md:pt-8 lg:right-0',
                         {
                             // Hidden by translation at every width, never scale(0): iOS WebKit
                             // suspends iframes composited at zero scale (iPad band).
@@ -443,7 +443,8 @@ export function FireflyWallet() {
                     )}
                 >
                     <div
-                        className="absolute left-0 top-0 flex h-14 w-full touch-none items-center justify-between whitespace-nowrap border-b border-b-line bg-lightBottom px-5 dark:bg-darkBottom max-md:h-16 max-md:pt-2"
+                        // Sheet (max-md): handle-only for swipe-dismiss. Docked (md+): full title bar.
+                        className="absolute left-0 top-0 flex h-8 w-full touch-none items-center justify-center bg-lightBottom dark:bg-darkBottom md:h-14 md:justify-between md:whitespace-nowrap md:border-b md:border-b-line md:px-5"
                         onPointerDown={handleDrawerPointerDown}
                         onPointerMove={handleDrawerPointerMove}
                         onPointerUp={handleDrawerPointerUp}
@@ -452,15 +453,12 @@ export function FireflyWallet() {
                             if (!isOpen) void handleOpenWallet();
                         }}
                     >
-                        <span
-                            aria-hidden
-                            className="absolute left-1/2 top-2 hidden h-1 w-10 -translate-x-1/2 rounded-full bg-secondaryLine max-md:block"
-                        />
-                        <div className="flex items-center text-medium font-medium">
+                        <span aria-hidden className="h-1 w-10 rounded-full bg-secondaryLine md:hidden" />
+                        <div className="hidden items-center text-medium font-medium md:flex">
                             <WalletIcon width={21} height={18} className="mr-2" />
                             <Trans>Firefly Wallets</Trans>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="hidden items-center gap-2 md:flex">
                             {isOpen ? (
                                 <MoreActionMenu
                                     loginRequired={false}
@@ -470,7 +468,7 @@ export function FireflyWallet() {
                                         <Tooltip content={<Trans>More</Trans>} placement="top">
                                             <HeadlessMenuButton
                                                 aria-label={t`More`}
-                                                className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-secondaryLine bg-bg text-main max-md:size-10"
+                                                className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-secondaryLine bg-bg text-main"
                                             >
                                                 <MoreIcon width={20} height={20} />
                                             </HeadlessMenuButton>
@@ -550,7 +548,7 @@ export function FireflyWallet() {
                                 size="md"
                                 shape="circle"
                                 iconProps={{ className: cn({ 'rotate-180': !isOpen }) }}
-                                className="border border-secondaryLine bg-bg max-md:size-10"
+                                className="border border-secondaryLine bg-bg"
                                 onClick={() => {
                                     if (isOpen) updateFireflyWalletIsOpen(false);
                                     else void handleOpenWallet();

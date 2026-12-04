@@ -20,12 +20,17 @@ export const FireflyWalletOpening = memo(function FireflyWalletOpening() {
             <div
                 role="status"
                 aria-label={t`Opening Firefly Wallet`}
-                className="absolute bottom-0 right-4 z-50 h-[600px] w-[calc(100%-32px)] max-w-[385px] overflow-hidden rounded-xl border border-line bg-lightBottom pt-14 text-main shadow-lg dark:bg-darkBottom max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:w-full max-md:max-w-none max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 lg:right-0"
+                className="absolute bottom-0 right-4 z-50 h-[600px] w-[calc(100%-32px)] max-w-[385px] overflow-hidden rounded-xl border border-line bg-lightBottom pt-14 text-main shadow-lg dark:bg-darkBottom max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:w-full max-md:max-w-none max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pt-8 lg:right-0"
             >
-                <div className="absolute left-0 top-0 flex h-14 w-full items-center whitespace-nowrap border-b border-b-line px-5 text-medium font-medium">
+                {/* Desktop title bar; mobile sheet is handle-only (matches FireflyWallet). */}
+                <div className="absolute left-0 top-0 hidden h-14 w-full items-center whitespace-nowrap border-b border-b-line px-5 text-medium font-medium md:flex">
                     <WalletIcon width={21} height={18} className="mr-2" />
                     <Trans>Firefly Wallets</Trans>
                 </div>
+                <span
+                    aria-hidden
+                    className="absolute left-1/2 top-3.5 h-1 w-10 -translate-x-1/2 rounded-full bg-secondaryLine md:hidden"
+                />
                 <Loading minHeight="100%" className="h-full" />
             </div>
         </div>
