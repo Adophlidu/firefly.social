@@ -69,7 +69,7 @@ export function BottomSheet({
                             </div>
                         ) : null}
                         <div
-                            className="no-scrollbar flex max-h-[50vh] w-full shrink-0 flex-col overflow-y-auto"
+                            className="no-scrollbar flex max-h-[50vh] w-full shrink-0 flex-col overflow-y-auto pt-3"
                             style={{
                                 overflow: !enableOverflow ? 'unset' : undefined,
                                 maxHeight: !enableOverflow ? 'unset' : undefined,
