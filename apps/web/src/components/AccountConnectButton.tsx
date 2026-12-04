@@ -15,6 +15,8 @@ import { useCurrentProfiles } from '#/hooks/useCurrentProfile.js';
 
 interface Props {
     iconOnly?: boolean;
+    /** Full-width sticky CTA for the mobile drawer footer. */
+    fullWidth?: boolean;
     onClick: () => void;
 }
 
@@ -23,7 +25,11 @@ interface Props {
  * connected sources sit in a collapsible track that closes in the icon-only mode while the
  * profile glyph fades in on the left, and the box shrinks around it (SidebarMode.css).
  */
-export const AccountConnectButton = memo<Props>(function AccountConnectButton({ iconOnly = false, onClick }) {
+export const AccountConnectButton = memo<Props>(function AccountConnectButton({
+    iconOnly = false,
+    fullWidth = false,
+    onClick,
+}) {
     const profiles = useCurrentProfiles();
     const isLoading = useAsyncStatusAll();
     const hasProfiles = profiles.length > 0;
@@ -35,10 +41,14 @@ export const AccountConnectButton = memo<Props>(function AccountConnectButton({ 
                 onClick={onClick}
                 data-sidebar-mode={iconOnly ? 'compact' : 'expanded'}
                 className={cn(
-                    'flex h-10 items-center whitespace-nowrap border bg-lightBg text-lg leading-6 text-main transition-[min-width,padding,border-radius,border-color,box-shadow,gap] duration-300 ease-in-out motion-reduce:transition-none',
-                    iconOnly
-                        ? 'min-w-10 gap-0 rounded-xl border-line px-[9px] shadow-sm hover:bg-bg focus-visible:bg-bg'
-                        : 'min-w-[120px] gap-3 rounded-lg border-transparent px-4',
+                    'flex items-center whitespace-nowrap border bg-lightBg text-main transition-[min-width,padding,border-radius,border-color,box-shadow,gap] duration-300 ease-in-out motion-reduce:transition-none',
+                    fullWidth
+                        ? 'min-h-12 w-full justify-center gap-3 rounded-full border-transparent px-4 text-xl font-bold leading-7'
+                        : 'h-10 text-lg leading-6',
+                    !fullWidth &&
+                        (iconOnly
+                            ? 'min-w-10 gap-0 rounded-xl border-line px-[9px] shadow-sm hover:bg-bg focus-visible:bg-bg'
+                            : 'min-w-[120px] gap-3 rounded-lg border-transparent px-4'),
                 )}
                 aria-label={iconOnly ? 'My Accounts' : undefined}
             >

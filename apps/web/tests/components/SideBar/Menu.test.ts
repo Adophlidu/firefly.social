@@ -65,10 +65,6 @@ vi.mock('#/components/Link.js', () => ({
     Link: ({ children }: { children?: ReactNode }) => createElement('a', null, children),
 }));
 
-vi.mock('#/components/OpenFireflyAppButton.js', () => ({
-    OpenFireflyAppButton: ({ children }: { children?: ReactNode }) => createElement('div', null, children),
-}));
-
 vi.mock('#/components/Perps/marketSelection.js', () => ({
     DEFAULT_PERPS_MARKET: 'BTC-USDC',
     toPerpsMarketPath: (market: string) => `/perpetuals/${market}`,

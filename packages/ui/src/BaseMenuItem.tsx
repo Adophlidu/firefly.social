@@ -59,13 +59,18 @@ export function BaseMenuItem({
             data-sidebar-mode={collapsed ? 'compact' : 'expanded'}
             onPointerEnter={onPointerEnter}
             onAnimationEnd={onAnimationEnd}
-            className={cn('sidebar-nav-link group flex w-full text-lg leading-6 outline-none md:pl-2', {
-                'font-bold': isSelected,
-            })}
+            className={cn(
+                // Mobile mirrors X's drawer: larger type and bold labels for thumb reach; desktop keeps
+                // the denser rail (selected row only bold).
+                'sidebar-nav-link group flex w-full text-xl leading-7 font-bold outline-none md:pl-2 md:text-lg md:leading-6 md:font-normal',
+                {
+                    'md:font-bold': isSelected,
+                },
+            )}
         >
-            {/* min-h keeps the row at the label's 40px once the label has left the layout, so the menu
-                does not shift while the sidebar collapses; the box is then the compact rail's 52x40 hover target. */}
-            <span className="group-focus-visible:ring-highlight flex min-h-10 items-center gap-x-3 rounded-lg p-2 group-focus-visible:ring-2 md:px-4">
+            {/* min-h keeps the row at the label's height once the label has left the layout, so the menu
+                does not shift while the sidebar collapses; the box is then the compact rail's hover target. */}
+            <span className="group-focus-visible:ring-highlight flex min-h-12 items-center gap-x-4 rounded-lg px-2 py-3 group-focus-visible:ring-2 md:min-h-10 md:gap-x-3 md:p-2 md:px-4">
                 <Tooltip content={menuName} placement="right" disabled={!collapsed}>
                     {icon}
                 </Tooltip>

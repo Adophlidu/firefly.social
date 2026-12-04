@@ -4,7 +4,6 @@ import { PageRoute, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
-import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { PerpetualsIcon } from '@dimensiondev/icons/PerpetualsIcon';
 import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
@@ -15,7 +14,6 @@ import { compact } from 'lodash-es';
 import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';
-import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
 import { DEFAULT_PERPS_MARKET, toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
 import { BookmarkMenu } from '#/components/SideBar/BookmarkMenu.js';
 import { ChatMenu } from '#/components/SideBar/ChatMenu.js';
@@ -44,9 +42,14 @@ const Footer = dynamic(() => import('#/components/SideBar/Footer.js').then((x) =
 
 interface MenuProps {
     collapsed?: boolean;
+    /**
+     * `embedded` keeps the account footer inside the nav (desktop rail).
+     * `none` leaves the footer to the mobile drawer's sticky bottom layer.
+     */
+    footer?: 'embedded' | 'none';
 }
 
-export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
+export const Menu = memo(function Menu({ collapsed = false, footer = 'embedded' }: MenuProps) {
     // Locale-stripped by the shim, so the selected item is the same during SSR and hydration.
     const pathname = usePathname();
     const isDesktop = useIsLarge();
@@ -67,7 +70,12 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
     const reservesAccountMenus = sessionState === 'pending';
 
     return (
-        <nav className="relative flex min-h-[658px] flex-1 flex-col">
+        <nav
+            className={cn('relative flex flex-1 flex-col', {
+                // Desktop keeps a tall rail so the absolute footer sits at the viewport bottom.
+                'min-h-[658px]': footer === 'embedded',
+            })}
+        >
             <menu role="list" className="flex flex-1 flex-col gap-y-7">
                 <li className="flex overflow-hidden">
                     <menu role="list" className="w-full overflow-hidden">
@@ -210,19 +218,11 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                             );
                         })}
 
-                        <li className="md:hidden">
-                            <OpenFireflyAppButton className="flex w-full items-center gap-x-3 p-2 text-fireflyBrand">
-                                <ExternalLinkIcon width={20} height={20} />
-                                <span className="text-lg font-bold leading-6">
-                                    <Trans>Mobile App</Trans>
-                                </span>
-                            </OpenFireflyAppButton>
-                        </li>
                         <Post collapsed={collapsed} />
                     </menu>
                 </li>
             </menu>
-            <Footer collapsed={collapsed} />
+            {footer === 'embedded' ? <Footer collapsed={collapsed} /> : null}
         </nav>
     );
 });
