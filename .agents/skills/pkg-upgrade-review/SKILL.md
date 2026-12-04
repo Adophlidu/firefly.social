@@ -59,4 +59,5 @@ Read the diff and every call site the script lists before classifying the change
 
 ## Related Skills
 
+- `batch-dependabot-prs` — fold open Dependabot PRs into one patch PR and close the originals
 - `code-review-pr` — full PR code review (security, code quality, layer rules)
