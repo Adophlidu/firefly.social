@@ -21,7 +21,7 @@ import { notFound, useSearchParams } from 'next/navigation.js';
 import { memo, useRef } from 'react';
 import type { Address } from 'viem';
 
-import { AddressLink, TxLink } from '#/app/[locale]/(normal)/(tabs)/tx/[chain_id]/[hash]/components/TxLink.js';
+import { AddressLink, TxLink } from '#/app/[locale]/(normal)/(detail)/tx/[chain_id]/[hash]/components/TxLink.js';
 import { DETAIL_HEADER_ACTION_CLASS_NAME, DetailHeader } from '#/components/DetailHeader.js';
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';

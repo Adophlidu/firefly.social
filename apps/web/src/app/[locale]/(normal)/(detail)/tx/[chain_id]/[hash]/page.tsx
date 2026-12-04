@@ -2,7 +2,7 @@ import type { LayoutProps, SearchProps } from '@dimensiondev/types';
 import { isValidTxId } from '@dimensiondev/utils/isValidTxId';
 import { notFound } from 'next/navigation.js';
 
-import { TipsDetailWithView } from '#/app/[locale]/(normal)/(tabs)/tx/[chain_id]/[hash]/TipsDetailWithView.js';
+import { TipsDetailWithView } from '#/app/[locale]/(normal)/(detail)/tx/[chain_id]/[hash]/TipsDetailWithView.js';
 import { SwapDetail } from '#/components/Swap/SwapDetail.js';
 import { isIntentSwapDetail } from '#/helpers/isIntentSwapDetail.js';
 import { resolveTxPageUrl } from '#/helpers/resolveTxPageUrl.js';
