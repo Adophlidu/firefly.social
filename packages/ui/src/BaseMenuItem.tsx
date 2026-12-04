@@ -62,7 +62,7 @@ export function BaseMenuItem({
             className={cn(
                 // Mobile mirrors X's drawer: larger type and bold labels for thumb reach; desktop keeps
                 // the denser rail (selected row only bold).
-                'sidebar-nav-link group flex w-full text-xl leading-7 font-bold outline-none md:pl-2 md:text-lg md:leading-6 md:font-normal',
+                'sidebar-nav-link group flex w-full text-xl font-bold leading-7 outline-none md:pl-2 md:text-lg md:font-normal md:leading-6',
                 {
                     'md:font-bold': isSelected,
                 },
