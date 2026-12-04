@@ -19,6 +19,13 @@ async function getProfilesWithFixedTotal(
 
     while (data.length < total && retry > 0) {
         const result = await queryCallback(indicator);
+        // A page with no usable profiles (e.g. X recommendations without x_id) means the source is
+        // not returning anything we can show; stop instead of paging through the whole retry budget,
+        // and drop the cursor so infinite lists don't keep asking for more.
+        if (!result.data.length) {
+            indicator = undefined;
+            break;
+        }
         data = compose(data, result.data);
         retry -= 1;
         indicator = result.nextIndicator as PageIndicator;
