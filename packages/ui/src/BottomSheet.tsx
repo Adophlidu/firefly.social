@@ -13,6 +13,12 @@ export interface BottomSheetProps {
     enableOverflow?: boolean;
     dialogPanelClassName?: string;
     hiddenTopLine?: boolean;
+    /**
+     * When false, skip Headless Dialog inert, body scroll-lock and focus trap.
+     * Menu sheets use this so opening the sheet does not freeze or shift the page
+     * underneath; backdrop click and Escape still dismiss via Dialog.
+     */
+    modal?: boolean;
 }
 
 export function BottomSheet({
@@ -23,12 +29,14 @@ export function BottomSheet({
     enableOverflow = true,
     dialogPanelClassName,
     hiddenTopLine = false,
+    modal = true,
 }: BottomSheetProps) {
     const { setRef } = useDisableScrollPassive();
 
     return (
         <Transition appear show={open} as={Fragment}>
-            <Dialog as="div" onClose={() => onClose?.()}>
+            {/* __demoMode is Headless's switch for non-modal Dialog chrome. */}
+            <Dialog as="div" onClose={() => onClose?.()} __demoMode={!modal}>
                 {enableBackdrop ? (
                     <Transition.Child
                         as={Fragment}

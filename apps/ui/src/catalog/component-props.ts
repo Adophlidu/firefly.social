@@ -509,6 +509,48 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
             description: 'Class name for the container that centres the panel',
         },
     ],
+    'bottom-sheet': [
+        {
+            name: 'open',
+            type: 'boolean',
+            description: 'Controls visibility',
+        },
+        {
+            name: 'onClose',
+            type: '() => void',
+            description: 'Called by backdrop click and Escape',
+        },
+        {
+            name: 'enableBackdrop',
+            type: 'boolean',
+            default: 'true',
+            description: 'Renders the dimmed backdrop',
+        },
+        {
+            name: 'enableOverflow',
+            type: 'boolean',
+            default: 'true',
+            description: 'When false, drops the sheet body max-height / overflow clip',
+        },
+        {
+            name: 'hiddenTopLine',
+            type: 'boolean',
+            default: 'false',
+            description: 'Hides the drag handle',
+        },
+        {
+            name: 'dialogPanelClassName',
+            type: 'string',
+            description: 'Class on the Dialog.Panel surface',
+        },
+        {
+            name: 'modal',
+            type: 'boolean',
+            default: 'true',
+            description:
+                'When false, skips Dialog inert, body scroll-lock and focus trap (menu sheets); backdrop and Escape still dismiss',
+        },
+    ],
     'responsive-modal': [
         {
             name: 'open',

@@ -272,8 +272,8 @@ function KeepHeadlessMenuOpenWithSheet({
 
 /**
  * Mobile sheet shell: one live Headless `Menu` for both the trigger `MenuButton` and the
- * `MenuItem` rows (including those nested in custom wrappers). BottomSheet is the chrome;
- * `__demoMode` skips inert/scroll-lock so the Dialog can hold focus.
+ * `MenuItem` rows (including those nested in custom wrappers). BottomSheet is the chrome
+ * with `modal={false}` so Dialog does not inert/scroll-lock the page under a short menu.
  */
 function MobileSheetMoreActionMenu({
     disabled,
@@ -337,8 +337,7 @@ function MobileSheetMoreActionMenu({
 
     return (
         <Root className={cn('relative', className, menuClassName)} onClick={menuOnClick}>
-            {/* __demoMode: skip inert/scroll-lock so the BottomSheet Dialog can hold focus. */}
-            <Menu as="div" className="contents" __demoMode>
+            <Menu as="div" className="contents">
                 {({ open: menuOpen, close: headlessClose }) => {
                     const dismiss = () => {
                         setOpen(false);
@@ -428,7 +427,7 @@ function MobileSheetMoreActionMenu({
                                 onSheetClose={closeSheet}
                             />
                             {trigger}
-                            <BottomSheet open={open} onClose={dismiss}>
+                            <BottomSheet open={open} onClose={dismiss} modal={false}>
                                 <MenuItems static modal={false} className="contents">
                                     {toSheetContent(renderPanelChildren(children, ctx))}
                                 </MenuItems>

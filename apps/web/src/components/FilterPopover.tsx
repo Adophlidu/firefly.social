@@ -41,7 +41,10 @@ export interface FilterPopoverProps {
      */
     panelChrome?: boolean;
     /** Forwarded to the mobile `BottomSheet` (tall panels, full-bleed sheets, …). */
-    sheetProps?: Pick<BottomSheetProps, 'dialogPanelClassName' | 'enableOverflow' | 'enableBackdrop' | 'hiddenTopLine'>;
+    sheetProps?: Pick<
+        BottomSheetProps,
+        'dialogPanelClassName' | 'enableOverflow' | 'enableBackdrop' | 'hiddenTopLine' | 'modal'
+    >;
     /**
      * Panel body. Receives `close` when the caller needs to dismiss after an
      * action (e.g. open login). Prefer leaving the panel open for multi-select filters.
