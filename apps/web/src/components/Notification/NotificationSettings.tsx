@@ -5,12 +5,11 @@ import { UNIFIED_NOTIFICATION_TYPES } from '@dimensiondev/constants/computed';
 import { NotificationTab as Tab, NotificationType } from '@dimensiondev/enums';
 import { FilterIcon } from '@dimensiondev/icons/FilterIcon';
 import { Switch } from '@dimensiondev/ui/Switch';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useMemo } from 'react';
 
+import { FilterPopover } from '#/components/FilterPopover.js';
 import { TypeFilter } from '#/components/TypeFilter/index.js';
 import {
     captureQualityFilterOffEvent,
@@ -138,57 +137,55 @@ export function NotificationSettings({ tab }: { tab: NotificationSettingsTab }) 
     if (menuItems.length === 0 && !showQualityFilter) return null;
 
     return (
-        <Popover className="relative flex items-center justify-center">
-            <Tooltip content={<Trans>Filter</Trans>} placement="top">
-                <PopoverButton
-                    aria-label={t`Filter`}
-                    className="rounded p-2 outline-none focus-visible:ring-2 focus-visible:ring-highlight"
-                >
-                    <FilterIcon className="size-6 shrink-0 text-secondary" width={24} height={24} />
-                </PopoverButton>
-            </Tooltip>
-            <PopoverPanel className="absolute right-0 top-10 z-50 flex min-w-[320px] flex-col gap-2 rounded-lg bg-lightBottom text-main shadow-lightS3 dark:bg-darkBottom">
-                <div className={'flex flex-col gap-4 p-4'}>
-                    {showQualityFilter ? (
-                        <div className="flex justify-between">
-                            <span className="text-sm font-semibold">
-                                <Trans>Quality filter</Trans>
-                            </span>
-                            <Switch checked={enableQualityFilter} onChange={onSwitch} size="sm" />
-                        </div>
-                    ) : null}
-                    {menuItems.length > 0 ? (
-                        <TypeFilter
-                            multiple
-                            title={
-                                // No ticked type means every type is shown, so say so instead of leaving it implied.
-                                <div className="flex items-center justify-between">
-                                    <Trans>Show only</Trans>
-                                    {selectedTypes.length ? (
-                                        <button
-                                            type="button"
-                                            className="text-highlight outline-none hover:opacity-80 focus-visible:underline"
-                                            onClick={() => {
-                                                setTypes(tab, []);
-                                                captureTypeFilterClickEvent('all');
-                                            }}
-                                        >
-                                            <Trans>Show all</Trans>
-                                        </button>
-                                    ) : (
-                                        <span className="text-third">
-                                            <Trans>Showing all</Trans>
-                                        </span>
-                                    )}
-                                </div>
-                            }
-                            options={filterOptions}
-                            selectedOptions={selectedOptions}
-                            onOptionsChange={handleOptionsChange}
-                        />
-                    ) : null}
-                </div>
-            </PopoverPanel>
-        </Popover>
+        <FilterPopover
+            tooltip={<Trans>Filter</Trans>}
+            buttonProps={{
+                'aria-label': t`Filter`,
+                className: 'rounded p-2 outline-none focus-visible:ring-2 focus-visible:ring-highlight',
+            }}
+            button={<FilterIcon className="size-6 shrink-0 text-secondary" width={24} height={24} />}
+            panelClassName="min-w-[320px] gap-2"
+        >
+            <div className="flex flex-col gap-4 p-4">
+                {showQualityFilter ? (
+                    <div className="flex justify-between">
+                        <span className="text-sm font-semibold">
+                            <Trans>Quality filter</Trans>
+                        </span>
+                        <Switch checked={enableQualityFilter} onChange={onSwitch} size="sm" />
+                    </div>
+                ) : null}
+                {menuItems.length > 0 ? (
+                    <TypeFilter
+                        multiple
+                        title={
+                            // No ticked type means every type is shown, so say so instead of leaving it implied.
+                            <div className="flex items-center justify-between">
+                                <Trans>Show only</Trans>
+                                {selectedTypes.length ? (
+                                    <button
+                                        type="button"
+                                        className="text-highlight outline-none hover:opacity-80 focus-visible:underline"
+                                        onClick={() => {
+                                            setTypes(tab, []);
+                                            captureTypeFilterClickEvent('all');
+                                        }}
+                                    >
+                                        <Trans>Show all</Trans>
+                                    </button>
+                                ) : (
+                                    <span className="text-third">
+                                        <Trans>Showing all</Trans>
+                                    </span>
+                                )}
+                            </div>
+                        }
+                        options={filterOptions}
+                        selectedOptions={selectedOptions}
+                        onOptionsChange={handleOptionsChange}
+                    />
+                ) : null}
+            </div>
+        </FilterPopover>
     );
 }

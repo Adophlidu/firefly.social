@@ -63,11 +63,18 @@ export const WalletMoreAction = memo<MoreProps>(function WalletMoreAction({ prof
                     )}
                 </MenuItem>
                 {!isMyWallet ? (
-                    <MuteAllByWalletMenuItem
-                        identity={identity}
-                        address={profile.address}
-                        ensOrAddress={ensOrAddress}
-                    />
+                    // MenuItem must stay at this level: mobile MoreActionMenu flattens
+                    // headless MenuItem nodes for the sheet and cannot see through a wrapper.
+                    <MenuItem>
+                        {({ close }) => (
+                            <MuteAllByWalletRow
+                                identity={identity}
+                                address={profile.address}
+                                ensOrAddress={ensOrAddress}
+                                onClose={close}
+                            />
+                        )}
+                    </MenuItem>
                 ) : null}
                 {isValidAddressEthereum(profile.address) && !isRisky ? (
                     <MenuItem>
@@ -89,14 +96,16 @@ export const WalletMoreAction = memo<MoreProps>(function WalletMoreAction({ prof
     );
 });
 
-function MuteAllByWalletMenuItem({
+function MuteAllByWalletRow({
     address,
     ensOrAddress,
     identity,
+    onClose,
 }: {
     address: Address;
     ensOrAddress?: string;
     identity: FireflyIdentity;
+    onClose: () => void;
 }) {
     const { data } = useFireflyProfileByIdentity(identity);
     const profileCount = sum(
@@ -113,15 +122,11 @@ function MuteAllByWalletMenuItem({
     const noFireflyAccount =
         !fireflyProfile || (!fireflyProfile?.displayName && !fireflyProfile?.avatar) || !fireflyProfile?.uid;
     return (
-        <MenuItem>
-            {({ close }) => (
-                <MuteAllByWallet
-                    className={cn({ hidden: !noFireflyAccount || profileCount <= 1 })}
-                    address={address}
-                    handle={ensOrAddress}
-                    onClose={close}
-                />
-            )}
-        </MenuItem>
+        <MuteAllByWallet
+            className={cn({ hidden: !noFireflyAccount || profileCount <= 1 })}
+            address={address}
+            handle={ensOrAddress}
+            onClose={onClose}
+        />
     );
 }

@@ -8,13 +8,11 @@ import { LiveIcon } from '@dimensiondev/icons/LiveIcon';
 import { HlsPlayer } from '@dimensiondev/ui/HlsPlayer';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { cn } from '@dimensiondev/utils/cn';
-import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
 import {
     type ComponentType,
-    Fragment,
     memo,
     type ReactNode,
     type SVGProps,
@@ -24,6 +22,7 @@ import {
     useState,
 } from 'react';
 
+import { FilterPopover } from '#/components/FilterPopover.js';
 import { TimeRangeSettings } from '#/components/Prediction/PredictionMarketsPriceLineChart/TimeRangeSettings.js';
 import { FIFA_SLUG } from '#/constants/bets.js';
 import { dynamic } from '#/esm/dynamic.js';
@@ -123,50 +122,42 @@ function StreamToggle({
     }
 
     return (
-        <Popover as="div" className="relative shrink-0">
-            {({ close }) => (
+        <FilterPopover
+            className="shrink-0"
+            panelChrome={false}
+            panelProps={{ portal: false }}
+            buttonProps={{
+                onClick: onOpen,
+                className: cn(toggleButtonClassName(selected), 'pr-1.5'),
+            }}
+            button={
                 <>
-                    <PopoverButton onClick={onOpen} className={cn(toggleButtonClassName(selected), 'pr-1.5')}>
-                        <LiveIcon width={14} height={14} />
-                        <span>{label}</span>
-                        <ChevronDownIcon width={12} height={12} />
-                    </PopoverButton>
-                    <Transition
-                        as={Fragment}
-                        enter="transition ease-out duration-200"
-                        enterFrom="opacity-0 translate-y-1"
-                        enterTo="opacity-100"
-                        leave="transition ease-in duration-150"
-                        leaveFrom="opacity-100"
-                        leaveTo="opacity-0 translate-y-1"
-                    >
-                        <PopoverPanel
-                            portal={false}
-                            className="absolute right-0 top-full z-30 mt-2 flex min-w-[140px] flex-col gap-1 rounded-lg bg-lightBottom p-1 shadow-popover dark:border dark:border-line dark:bg-darkBottom dark:shadow-none"
-                        >
-                            {sources.map((source, index) => (
-                                <button
-                                    key={`${source.url}-${index}`}
-                                    type="button"
-                                    onClick={() => {
-                                        onSelectSource(index);
-                                        close();
-                                    }}
-                                    className={cn(
-                                        'flex h-8 items-center justify-start whitespace-nowrap rounded-md px-3 text-left text-xs font-medium transition-colors',
-                                        index === selectedIndex
-                                            ? 'bg-highlight/10 text-highlight'
-                                            : 'text-main hover:bg-bg',
-                                    )}
-                                >
-                                    {source.label || t`Source ${index + 1}`}
-                                </button>
-                            ))}
-                        </PopoverPanel>
-                    </Transition>
+                    <LiveIcon width={14} height={14} />
+                    <span>{label}</span>
+                    <ChevronDownIcon width={12} height={12} />
                 </>
-            )}
-        </Popover>
+            }
+            panelClassName="absolute right-0 top-full z-30 mt-2 flex min-w-[140px] flex-col gap-1 rounded-lg bg-lightBottom p-1 shadow-popover dark:border dark:border-line dark:bg-darkBottom dark:shadow-none"
+        >
+            {({ close }) =>
+                sources.map((source, index) => (
+                    <button
+                        key={`${source.url}-${index}`}
+                        type="button"
+                        onClick={() => {
+                            onSelectSource(index);
+                            close();
+                        }}
+                        className={cn(
+                            'flex h-8 items-center justify-start whitespace-nowrap rounded-md px-3 text-left text-xs font-medium transition-colors',
+                            index === selectedIndex ? 'bg-highlight/10 text-highlight' : 'text-main hover:bg-bg',
+                        )}
+                    >
+                        {source.label || t`Source ${index + 1}`}
+                    </button>
+                ))
+            }
+        </FilterPopover>
     );
 }
 

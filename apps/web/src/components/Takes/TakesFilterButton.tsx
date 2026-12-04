@@ -7,12 +7,12 @@ import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { Switch } from '@dimensiondev/ui/Switch';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { MenuButton, MenuItem, Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
+import { MenuButton, MenuItem } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useContext, useMemo } from 'react';
 
+import { FilterPopover } from '#/components/FilterPopover.js';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { isTakesFilterActive, listTakeOutcomeOptions } from '#/helpers/takes/takesFilter.js';
 import { type TakesFilterSurface, useTakesFilterStore } from '#/store/useTakesFilterStore.js';
@@ -113,21 +113,19 @@ export const TakesFilterButton = memo(function TakesFilterButton({ surface }: { 
     const setFilter = useTakesFilterStore((state) => state.setFilter);
 
     return (
-        <Popover className="relative flex shrink-0 items-center justify-center">
-            <Tooltip content={<Trans>Filter</Trans>} placement="top">
-                <PopoverButton
-                    aria-label={t`Filter`}
-                    data-active={isTakesFilterActive(filter) || undefined}
-                    className="rounded p-2 text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight data-[active]:text-highlight"
-                >
-                    <FilterIcon width={24} height={24} />
-                </PopoverButton>
-            </Tooltip>
-            <PopoverPanel
-                anchor="bottom end"
-                transition
-                className="z-50 flex w-80 flex-col gap-4 rounded-2xl bg-lightBottom p-4 text-main shadow-lightS3 dark:bg-darkBottom"
-            >
+        <FilterPopover
+            className="shrink-0"
+            tooltip={<Trans>Filter</Trans>}
+            buttonProps={{
+                'aria-label': t`Filter`,
+                'data-active': isTakesFilterActive(filter) || undefined,
+                className:
+                    'rounded p-2 text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight data-[active]:text-highlight',
+            }}
+            button={<FilterIcon width={24} height={24} />}
+            panelClassName="w-80 rounded-2xl"
+        >
+            <div className="flex flex-col gap-4 p-4">
                 <label className="flex cursor-pointer items-center justify-between gap-3">
                     <span className="text-sm font-semibold leading-5">
                         <Trans>Only users with positions</Trans>
@@ -139,7 +137,7 @@ export const TakesFilterButton = memo(function TakesFilterButton({ surface }: { 
                     />
                 </label>
                 {surface === 'prediction' ? <OutcomeSelector /> : null}
-            </PopoverPanel>
-        </Popover>
+            </div>
+        </FilterPopover>
     );
 });

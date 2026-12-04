@@ -14,12 +14,10 @@ import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { MenuButton } from '@dimensiondev/ui/MenuButton';
+import { MenuActionItem } from '@dimensiondev/ui/MenuActionItem';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { cn } from '@dimensiondev/utils/cn';
-import { MenuItem } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { Fragment, type FunctionComponent, memo, type ReactNode, type SVGAttributes, useState } from 'react';
@@ -133,25 +131,6 @@ function RowMenu({ label, children }: { label: string; children: ReactNode }) {
     );
 }
 
-function MenuAction({ danger, onClick, children }: { danger?: boolean; onClick: () => void; children: ReactNode }) {
-    return (
-        <MenuItem>
-            {({ close }) => (
-                <MenuButton
-                    onClick={() => {
-                        close();
-                        onClick();
-                    }}
-                >
-                    <span className={cn('text-medium font-bold', danger ? 'text-danger' : 'text-main')}>
-                        {children}
-                    </span>
-                </MenuButton>
-            )}
-        </MenuItem>
-    );
-}
-
 /**
  * The Telegram binding lives on the Firefly account, not in the agent: once
  * bound, the backend bot forwards the user's messages to the same agent, under
@@ -237,12 +216,12 @@ const CredentialRow = memo(function CredentialRow({
                         <LoadingIcon className="text-second" />
                     ) : (
                         <RowMenu label={t`More actions for ${label}`}>
-                            <MenuAction onClick={onOpen}>
+                            <MenuActionItem onSelect={onOpen}>
                                 <Trans>View key</Trans>
-                            </MenuAction>
-                            <MenuAction danger onClick={disconnect}>
+                            </MenuActionItem>
+                            <MenuActionItem danger onSelect={disconnect}>
                                 <Trans>Disconnect</Trans>
-                            </MenuAction>
+                            </MenuActionItem>
                         </RowMenu>
                     )
                 ) : (
@@ -302,9 +281,9 @@ const ConnectorRow = memo(function ConnectorRow({ connector }: { connector: Chat
                         <LoadingIcon className="text-second" />
                     ) : (
                         <RowMenu label={t`More actions for ${displayName}`}>
-                            <MenuAction danger onClick={disconnect}>
+                            <MenuActionItem danger onSelect={disconnect}>
                                 <Trans>Disconnect</Trans>
-                            </MenuAction>
+                            </MenuActionItem>
                         </RowMenu>
                     )
                 ) : (

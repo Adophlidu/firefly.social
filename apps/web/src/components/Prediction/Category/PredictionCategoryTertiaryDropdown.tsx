@@ -3,9 +3,9 @@
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { secondaryChipClassName } from '@dimensiondev/ui/PredictionCategorySecondaryChip';
 import { cn } from '@dimensiondev/utils/cn';
-import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
-import { Fragment, memo } from 'react';
+import { memo } from 'react';
 
+import { FilterPopover } from '#/components/FilterPopover.js';
 import { Link } from '#/components/Link.js';
 import { PredictionCategorySlugIcon } from '#/components/Prediction/Category/PredictionCategorySlugIcon.js';
 import { buildPredictionCategoryHref } from '#/helpers/prediction/category/buildPredictionCategoryHref.js';
@@ -31,15 +31,18 @@ export const PredictionCategoryTertiaryDropdown = memo<Props>(function Predictio
     const isOpenBySelection = context.depth === 3 && isSecondaryActive;
 
     return (
-        <Popover as="div" className="relative shrink-0" {...{ [PREDICTION_CATEGORY_SCROLL_KEY_ATTR]: item.slug }}>
-            {({ open }) => (
-                <>
-                    <PopoverButton
-                        className={cn(
-                            secondaryChipClassName(isSecondaryActive || open),
-                            'rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight',
-                        )}
-                    >
+        <div className="relative shrink-0" {...{ [PREDICTION_CATEGORY_SCROLL_KEY_ATTR]: item.slug }}>
+            <FilterPopover
+                panelChrome={false}
+                panelProps={{ portal: false, anchor: 'bottom start' }}
+                buttonProps={({ open }) => ({
+                    className: cn(
+                        secondaryChipClassName(isSecondaryActive || open),
+                        'rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight',
+                    ),
+                })}
+                button={({ open }) => (
+                    <>
                         <PredictionCategorySlugIcon item={item} />
                         <span className="whitespace-nowrap">{resolvePredictionCategoryLabel(locale, item.label)}</span>
                         <ChevronDownIcon
@@ -47,49 +50,33 @@ export const PredictionCategoryTertiaryDropdown = memo<Props>(function Predictio
                             height={14}
                             className={cn('shrink-0 transition-transform', open ? 'rotate-180' : '')}
                         />
-                    </PopoverButton>
-                    <Transition
-                        as={Fragment}
-                        enter="transition ease-out duration-150"
-                        enterFrom="opacity-0 translate-y-1"
-                        enterTo="opacity-100 translate-y-0"
-                        leave="transition ease-in duration-100"
-                        leaveFrom="opacity-100 translate-y-0"
-                        leaveTo="opacity-0 translate-y-1"
-                    >
-                        <PopoverPanel
-                            portal={false}
-                            anchor="bottom start"
-                            className="z-30 mt-2 min-w-[200px] max-w-[min(320px,90vw)] rounded-2xl border border-line bg-lightBottom p-2 shadow-popover dark:border dark:border-line dark:bg-darkBottom dark:shadow-none"
-                        >
-                            <div className="flex flex-col gap-0.5">
-                                {tertiaryItems.map((tertiary) => {
-                                    const isActive = isOpenBySelection && context.activeItem.slug === tertiary.slug;
-                                    return (
-                                        <Link
-                                            replace
-                                            key={tertiary.slug}
-                                            href={buildPredictionCategoryHref(tertiary, [context.primaryItem, item])}
-                                            onClick={() =>
-                                                capturePolymarketHomeCategoryClick(tertiary.slug, tertiary.label, 3)
-                                            }
-                                            className={cn(
-                                                'flex items-center gap-2 rounded-xl p-2 text-sm font-medium text-main transition-colors hover:bg-lightBg',
-                                                isActive ? 'bg-bg' : '',
-                                            )}
-                                        >
-                                            <PredictionCategorySlugIcon item={tertiary} />
-                                            <span className="min-w-0 flex-1 truncate">
-                                                {resolvePredictionCategoryLabel(locale, tertiary.label)}
-                                            </span>
-                                        </Link>
-                                    );
-                                })}
-                            </div>
-                        </PopoverPanel>
-                    </Transition>
-                </>
-            )}
-        </Popover>
+                    </>
+                )}
+                panelClassName="z-30 mt-2 min-w-[200px] max-w-[min(320px,90vw)] rounded-2xl border border-line bg-lightBottom p-2 shadow-popover dark:border dark:border-line dark:bg-darkBottom dark:shadow-none"
+            >
+                <div className="flex flex-col gap-0.5">
+                    {tertiaryItems.map((tertiary) => {
+                        const isActive = isOpenBySelection && context.activeItem.slug === tertiary.slug;
+                        return (
+                            <Link
+                                replace
+                                key={tertiary.slug}
+                                href={buildPredictionCategoryHref(tertiary, [context.primaryItem, item])}
+                                onClick={() => capturePolymarketHomeCategoryClick(tertiary.slug, tertiary.label, 3)}
+                                className={cn(
+                                    'flex items-center gap-2 rounded-xl p-2 text-sm font-medium text-main transition-colors hover:bg-lightBg',
+                                    isActive ? 'bg-bg' : '',
+                                )}
+                            >
+                                <PredictionCategorySlugIcon item={tertiary} />
+                                <span className="min-w-0 flex-1 truncate">
+                                    {resolvePredictionCategoryLabel(locale, tertiary.label)}
+                                </span>
+                            </Link>
+                        );
+                    })}
+                </div>
+            </FilterPopover>
+        </div>
     );
 });

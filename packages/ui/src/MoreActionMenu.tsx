@@ -5,7 +5,13 @@ import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Tooltip, type TooltipProps } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
-import { Menu, MenuButton, type MenuButtonProps, MenuItem, type MenuProps } from '@headlessui/react';
+import {
+    Menu,
+    MenuButton,
+    type MenuButtonProps,
+    MenuItems,
+    type MenuProps,
+} from '@headlessui/react';
 import { useLingui } from '@lingui/react/macro';
 import {
     Children,
@@ -158,28 +164,16 @@ const PANEL_TRANSITION_CLASS =
 const SHEET_PANEL_CLASS = 'relative w-full min-w-0 max-w-none border-0 bg-transparent py-0 shadow-none rounded-none';
 
 /**
- * Fake Headless `MenuItem` render-prop bag for sheet rows. Sheet mode does not keep a live
- * Headless `Menu` (Dialog focus would close it), so items get `close` from the sheet instead.
+ * Flatten `MenuGroup` (Headless `MenuItems`) into a plain panel for the BottomSheet.
+ * `MenuItem` nodes are left alone: the sheet wraps them in a live Headless `Menu` /
+ * `MenuItems`, so custom wrappers that render `MenuItem` internally still work without
+ * call-site changes.
  */
-function sheetMenuItemBag(close: () => void) {
-    return {
-        close,
-        focus: false,
-        active: false,
-        disabled: false,
-    };
-}
-
-/**
- * Turn `MenuGroup` / `MenuItem` trees into plain nodes for the BottomSheet. Nesting Headless
- * `MenuItems` inside `BottomSheet`'s `Dialog` lets the dialog steal focus and immediately close
- * the menu, so the sheet never stays open on mobile.
- */
-function toSheetContent(node: ReactNode, close: () => void): ReactNode {
+function toSheetContent(node: ReactNode): ReactNode {
     if (node === null || node === undefined || typeof node === 'boolean') return null;
     if (typeof node === 'string' || typeof node === 'number') return node;
     if (Array.isArray(node)) {
-        return Children.map(node, (child) => toSheetContent(child, close));
+        return Children.map(node, (child) => toSheetContent(child));
     }
     if (!isValidElement(node)) return node;
 
@@ -195,35 +189,20 @@ function toSheetContent(node: ReactNode, close: () => void): ReactNode {
                     SHEET_PANEL_CLASS,
                 )}
             >
-                {Children.map(props.children, (child) => toSheetContent(child, close))}
-            </div>
-        );
-    }
-
-    if (node.type === MenuItem) {
-        // Headless `MenuItemProps` defaults to a fragment-like tag with no `className`; call sites
-        // put styling on the child. Read children through a narrow cast for the sheet flatten.
-        const props = node.props as {
-            children?: ReactNode | ((bag: ReturnType<typeof sheetMenuItemBag>) => ReactNode);
-            className?: string;
-        };
-        const content = typeof props.children === 'function' ? props.children(sheetMenuItemBag(close)) : props.children;
-        return (
-            <div role="menuitem" className={typeof props.className === 'string' ? props.className : undefined}>
-                {content}
+                {Children.map(props.children, (child) => toSheetContent(child))}
             </div>
         );
     }
 
     const props = node.props as { children?: ReactNode };
     if (props.children === null || props.children === undefined) return node;
-    return cloneElement(node, undefined, toSheetContent(props.children, close));
+    return cloneElement(node, undefined, toSheetContent(props.children));
 }
 
 /**
  * Call sites often wrap Headless `MenuButton` in `Tooltip` (or another single-child shell).
- * The mobile sheet path has no Headless `Menu`, so we have to find that `MenuButton`, swap it
- * for a plain button, and rebuild the wrappers around the replacement.
+ * The mobile sheet path has no Headless `Menu` on the trigger, so we have to find that
+ * `MenuButton`, swap it for a plain button, and rebuild the wrappers around the replacement.
  */
 function findHeadlessMenuButton(
     node: ReactNode,
@@ -243,10 +222,10 @@ function findHeadlessMenuButton(
 }
 
 /**
- * Mobile sheet shell: own open state + BottomSheet, no Headless `Menu`. A Headless menu
- * wrapped around BottomSheet's Dialog loses focus to the dialog and closes before the sheet
- * can be used; call sites still pass the same `MenuGroup` / `MenuItem` children and we flatten
- * them for the sheet.
+ * Mobile sheet shell: BottomSheet for the chrome, plus a Headless `Menu` that only exists so
+ * `MenuItem` (including those nested inside custom wrappers) has a parent context. The sheet's
+ * Dialog would steal focus from a normal anchored menu; `__demoMode` + a short reopen window
+ * absorb that, and dismissing Headless (item click / Escape) closes the sheet.
  */
 function MobileSheetMoreActionMenu({
     disabled,
@@ -267,6 +246,8 @@ function MobileSheetMoreActionMenu({
     const { t } = useLingui();
     const [open, setOpen] = useState(false);
     const close = useCallback(() => setOpen(false), []);
+    const openMenuButtonRef = useRef<HTMLButtonElement>(null);
+    const ignoreHeadlessCloseUntilRef = useRef(0);
     const Root = menuAs;
 
     const {
@@ -290,13 +271,20 @@ function MobileSheetMoreActionMenu({
         setOpen((current) => !current);
     };
 
-    const ctx: MoreActionMenuRenderContext = { open, close };
-    const sheetBody = toSheetContent(renderPanelChildren(children, ctx), close);
+    useEffect(() => {
+        if (!open) return;
+        // The BottomSheet Dialog takes focus and can close Headless immediately; ignore that
+        // briefly and reopen so item `close()` / click-to-dismiss keep working.
+        ignoreHeadlessCloseUntilRef.current = Date.now() + 400;
+        const id = requestAnimationFrame(() => openMenuButtonRef.current?.click());
+        return () => cancelAnimationFrame(id);
+    }, [open]);
 
     let trigger: ReactNode;
     const headlessTrigger = menuButton ? findHeadlessMenuButton(menuButton) : null;
     if (headlessTrigger) {
-        // Headless `MenuButton` needs a live `Menu`; swap it for a plain button that toggles the sheet.
+        // Headless `MenuButton` needs a live `Menu` as the *trigger*; swap it for a plain
+        // button that toggles the sheet. Context for items comes from the sheet's Menu wrap.
         const headlessProps = headlessTrigger.menuButton.props as {
             className?: string;
             disabled?: boolean;
@@ -361,11 +349,44 @@ function MobileSheetMoreActionMenu({
 
     return (
         <Root className={cn('relative', className, menuClassName)} onClick={menuOnClick}>
-            <MenuOpenSync open={open} onChange={onMenuOpenChange} />
-            {trigger}
-            <BottomSheet open={open} onClose={close}>
-                {sheetBody}
-            </BottomSheet>
+            {/* __demoMode: skip inert/scroll-lock so the BottomSheet Dialog can hold focus. */}
+            <Menu as="div" className="contents" __demoMode>
+                {({ open: menuOpen, close: headlessClose }) => {
+                    const dismiss = () => {
+                        headlessClose();
+                        close();
+                    };
+                    const ctx: MoreActionMenuRenderContext = { open, close: dismiss };
+                    return (
+                        <>
+                            <MenuButton
+                                ref={openMenuButtonRef}
+                                className="hidden"
+                                tabIndex={-1}
+                                aria-hidden="true"
+                            />
+                            <MenuOpenSync open={open} onChange={onMenuOpenChange} />
+                            <MenuOpenSync
+                                open={menuOpen}
+                                onChange={(next) => {
+                                    if (next || !open) return;
+                                    if (Date.now() < ignoreHeadlessCloseUntilRef.current) {
+                                        openMenuButtonRef.current?.click();
+                                        return;
+                                    }
+                                    close();
+                                }}
+                            />
+                            {trigger}
+                            <BottomSheet open={open} onClose={dismiss}>
+                                <MenuItems static modal={false} className="contents">
+                                    {toSheetContent(renderPanelChildren(children, ctx))}
+                                </MenuItems>
+                            </BottomSheet>
+                        </>
+                    );
+                }}
+            </Menu>
         </Root>
     );
 }

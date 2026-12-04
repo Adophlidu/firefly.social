@@ -172,7 +172,7 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
                                     ) : (
                                         <Link
                                             href={`${PageRoute.Messages}?to=${encodeURIComponent(author.address as string)}`}
-                                            className="box-border flex h-8 cursor-pointer items-center space-x-2 px-3 py-1 hover:bg-bg"
+                                            className="box-border flex h-11 cursor-pointer items-center space-x-2 px-3 py-2 hover:bg-bg"
                                             onClick={(event) => {
                                                 stopPropagation(event);
                                                 close();
@@ -196,7 +196,7 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
                                 <MenuItem>
                                     {({ close }) => (
                                         <ToggleFollowButton
-                                            className="flex h-8 cursor-pointer items-center space-x-2 px-3 py-1 hover:bg-bg"
+                                            className="flex h-11 cursor-pointer items-center space-x-2 px-3 py-2 hover:bg-bg"
                                             onClick={close}
                                             profile={author}
                                             ref={ref}
@@ -248,7 +248,7 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
                         <Link
                             shallow
                             href={resolvePostEngagementUrl(post)}
-                            className="box-border flex h-8 cursor-pointer items-center space-x-2 px-3 py-1 hover:bg-bg"
+                            className="box-border flex h-11 cursor-pointer items-center space-x-2 px-3 py-2 hover:bg-bg"
                             onClick={stopPropagation}
                         >
                             <ChartBarIcon width={18} height={18} />

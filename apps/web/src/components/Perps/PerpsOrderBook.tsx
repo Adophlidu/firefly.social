@@ -6,11 +6,11 @@ import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
-import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 
+import { FilterPopover } from '#/components/FilterPopover.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
 import {
     buildOrderBookPresentation,
@@ -50,40 +50,41 @@ function OrderBookSelectInner<T extends string | number>({ label, options, value
     const selected = options.find((option) => option.value === value);
 
     return (
-        <Popover as="div" className="relative flex-1">
-            {({ open, close }) => (
+        <FilterPopover
+            className="flex-1"
+            panelChrome={false}
+            buttonProps={{
+                'aria-label': label,
+                className:
+                    'flex h-6 w-full items-center justify-between rounded bg-lightBg px-2 text-xs font-medium text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight',
+            }}
+            button={({ open }) => (
                 <>
-                    <PopoverButton
-                        aria-label={label}
-                        className="flex h-6 w-full items-center justify-between rounded bg-lightBg px-2 text-xs font-medium text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight"
-                    >
-                        <span>{selected?.label ?? '--'}</span>
-                        <ChevronDownIcon className={cn('size-4 transition-transform', { 'rotate-180': open })} />
-                    </PopoverButton>
-                    <PopoverPanel
-                        role="listbox"
-                        aria-label={label}
-                        className="absolute left-0 top-7 z-50 w-full overflow-hidden rounded-lg border border-secondaryLine bg-primaryBottom p-1 shadow-lg dark:shadow-none"
-                    >
-                        {options.map((option) => (
-                            <button
-                                key={option.value}
-                                type="button"
-                                role="option"
-                                aria-selected={option.value === value}
-                                className="flex h-7 w-full items-center rounded px-2 text-left text-xs font-medium text-main hover:bg-lightBg aria-selected:bg-lightBg"
-                                onClick={() => {
-                                    onChange(option.value);
-                                    close();
-                                }}
-                            >
-                                {option.label}
-                            </button>
-                        ))}
-                    </PopoverPanel>
+                    <span>{selected?.label ?? '--'}</span>
+                    <ChevronDownIcon className={cn('size-4 transition-transform', { 'rotate-180': open })} />
                 </>
             )}
-        </Popover>
+            panelProps={{ role: 'listbox', 'aria-label': label }}
+            panelClassName="absolute left-0 top-7 z-50 w-full overflow-hidden rounded-lg border border-secondaryLine bg-primaryBottom p-1 shadow-lg dark:shadow-none"
+        >
+            {({ close }) =>
+                options.map((option) => (
+                    <button
+                        key={option.value}
+                        type="button"
+                        role="option"
+                        aria-selected={option.value === value}
+                        className="flex h-7 w-full items-center rounded px-2 text-left text-xs font-medium text-main hover:bg-lightBg aria-selected:bg-lightBg"
+                        onClick={() => {
+                            onChange(option.value);
+                            close();
+                        }}
+                    >
+                        {option.label}
+                    </button>
+                ))
+            }
+        </FilterPopover>
     );
 }
 

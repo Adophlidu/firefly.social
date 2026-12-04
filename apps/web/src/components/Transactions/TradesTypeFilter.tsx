@@ -2,13 +2,12 @@
 
 import type { NetworkType } from '@dimensiondev/enums';
 import { FilterIcon } from '@dimensiondev/icons/FilterIcon';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect } from 'react';
 
 import { ChainFilterSection } from '#/components/ChainFilterSection.js';
+import { FilterPopover } from '#/components/FilterPopover.js';
 import { TypeFilter } from '#/components/TypeFilter/index.js';
 import {
     type TradesFilterNamespace,
@@ -53,40 +52,35 @@ export const TradesTypeFilter = memo<TradesTypeFilterProps>(function TradesTypeF
     }, [chainDisabled, selectedChainId, setSelectedChainId]);
 
     return (
-        <Popover className="relative flex items-center justify-center">
-            <Tooltip content={<Trans>Filter</Trans>} placement="top">
-                <PopoverButton
-                    aria-label={t`Filter`}
-                    className="rounded p-2 outline-none focus-visible:ring-2 focus-visible:ring-highlight"
-                >
-                    <FilterIcon width={24} height={24} />
-                </PopoverButton>
-            </Tooltip>
-            <PopoverPanel
-                className="absolute right-0 top-10 z-50 flex min-w-[320px] flex-col gap-2 rounded-lg bg-lightBottom text-main shadow-lightS3 dark:bg-darkBottom"
-                transition
-            >
-                <div className="flex flex-col gap-4 p-4">
-                    {hideChainFilter ? null : (
-                        <ChainFilterSection
-                            selectedChainId={selectedChainId}
-                            validChains={validChains}
-                            onChainChange={setSelectedChainId}
-                            disableChainChange={chainDisabled}
-                            pageSource={pageSource}
-                        />
-                    )}
-
-                    <TypeFilter
-                        multiple
-                        options={TYPE_OPTIONS}
-                        selectedOptions={selectedTypes}
-                        onOptionsChange={(values: TradesTypeFilterValue[]) => {
-                            setTypes(values);
-                        }}
+        <FilterPopover
+            tooltip={<Trans>Filter</Trans>}
+            buttonProps={{
+                'aria-label': t`Filter`,
+                className: 'rounded p-2 outline-none focus-visible:ring-2 focus-visible:ring-highlight',
+            }}
+            button={<FilterIcon width={24} height={24} />}
+            panelClassName="min-w-[320px] gap-2"
+        >
+            <div className="flex flex-col gap-4 p-4">
+                {hideChainFilter ? null : (
+                    <ChainFilterSection
+                        selectedChainId={selectedChainId}
+                        validChains={validChains}
+                        onChainChange={setSelectedChainId}
+                        disableChainChange={chainDisabled}
+                        pageSource={pageSource}
                     />
-                </div>
-            </PopoverPanel>
-        </Popover>
+                )}
+
+                <TypeFilter
+                    multiple
+                    options={TYPE_OPTIONS}
+                    selectedOptions={selectedTypes}
+                    onOptionsChange={(values: TradesTypeFilterValue[]) => {
+                        setTypes(values);
+                    }}
+                />
+            </div>
+        </FilterPopover>
     );
 });

@@ -3,9 +3,9 @@ import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { isValidDomainEthereum } from '@dimensiondev/web3/utils/isValidDomain';
-import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
-import { Fragment, type PropsWithChildren, type ReactNode } from 'react';
+import { type PropsWithChildren, type ReactNode } from 'react';
 
+import { FilterPopover } from '#/components/FilterPopover.js';
 import { useEnsName } from '#/hooks/useEnsName.js';
 
 function formatAccountName(account?: string) {
@@ -57,50 +57,34 @@ interface ShareAccountsPopoverProps extends PropsWithChildren {
 
 export function ShareAccountsPopover({ accounts, children, onSelect, className, selected }: ShareAccountsPopoverProps) {
     return (
-        <Popover as="div" className="relative">
+        <FilterPopover
+            panelChrome={false}
+            panelProps={{ anchor: 'bottom', portal: true, modal: true }}
+            buttonProps={{
+                className: cn(
+                    'flex cursor-pointer gap-1 rounded text-main focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight disabled:cursor-default',
+                    className,
+                ),
+            }}
+            button={children}
+            panelClassName="absolute bottom-full right-0 z-10 w-[280px] -translate-y-3"
+        >
             {({ close }) => (
-                <>
-                    <PopoverButton
-                        className={cn(
-                            'flex cursor-pointer gap-1 rounded text-main focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight disabled:cursor-default',
-                            className,
-                        )}
-                    >
-                        {children}
-                    </PopoverButton>
-                    <Transition
-                        as={Fragment}
-                        enter="transition ease-out duration-200"
-                        enterFrom="opacity-0 translate-y-1"
-                        enterTo="opacity-100"
-                        leave="transition ease-in duration-150"
-                        leaveFrom="opacity-100"
-                        leaveTo="opacity-0 translate-y-1"
-                    >
-                        <PopoverPanel
-                            anchor="bottom"
-                            portal
-                            modal
-                            className="absolute bottom-full right-0 z-10 w-[280px] -translate-y-3"
-                        >
-                            <div className="flex flex-col gap-2 overflow-y-auto rounded-lg bg-lightBottom py-3 text-medium shadow-popover dark:border dark:border-line dark:bg-darkBottom dark:shadow-none">
-                                {accounts.map(({ icon, name }) => (
-                                    <ShareAccountsPopoverItem
-                                        key={name}
-                                        icon={icon}
-                                        name={name}
-                                        disabled={selected === name}
-                                        onClick={(name: string) => {
-                                            onSelect(name);
-                                            close();
-                                        }}
-                                    />
-                                ))}
-                            </div>
-                        </PopoverPanel>
-                    </Transition>
-                </>
+                <div className="flex flex-col gap-2 overflow-y-auto rounded-lg bg-lightBottom py-3 text-medium shadow-popover dark:border dark:border-line dark:bg-darkBottom dark:shadow-none">
+                    {accounts.map(({ icon, name }) => (
+                        <ShareAccountsPopoverItem
+                            key={name}
+                            icon={icon}
+                            name={name}
+                            disabled={selected === name}
+                            onClick={(name: string) => {
+                                onSelect(name);
+                                close();
+                            }}
+                        />
+                    ))}
+                </div>
             )}
-        </Popover>
+        </FilterPopover>
     );
 }

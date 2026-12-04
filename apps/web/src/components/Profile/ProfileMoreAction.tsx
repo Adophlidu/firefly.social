@@ -107,7 +107,13 @@ export const ProfileMoreAction = memo<ProfileMoreActionProps>(function ProfileMo
                                         )}
                                     </MenuItem>
                                 ) : null}
-                                <MuteAllByProfileMenuItem profile={profile} identity={identity} />
+                                {/* MenuItem must stay at this level: mobile MoreActionMenu flattens
+                                    headless MenuItem nodes for the sheet and cannot see through a wrapper. */}
+                                <MenuItem>
+                                    {({ close }) => (
+                                        <MuteAllByProfileRow profile={profile} identity={identity} onClose={close} />
+                                    )}
+                                </MenuItem>
                             </>
                         ) : null}
                         {SORTED_SEARCHABLE_POST_BY_PROFILE_SOURCES.includes(profile.source) ? (
@@ -142,7 +148,15 @@ export const ProfileMoreAction = memo<ProfileMoreActionProps>(function ProfileMo
     );
 });
 
-function MuteAllByProfileMenuItem({ profile, identity }: { profile: Profile; identity: FireflyIdentity }) {
+function MuteAllByProfileRow({
+    profile,
+    identity,
+    onClose,
+}: {
+    profile: Profile;
+    identity: FireflyIdentity;
+    onClose: () => void;
+}) {
     const { data } = useFireflyProfileByIdentity(identity);
     const profileCount = sum(
         compact([
@@ -158,14 +172,10 @@ function MuteAllByProfileMenuItem({ profile, identity }: { profile: Profile; ide
     const noFireflyAccount =
         !fireflyProfile || (!fireflyProfile?.displayName && !fireflyProfile?.avatar) || !fireflyProfile?.uid;
     return (
-        <MenuItem>
-            {({ close }) => (
-                <MuteAllByProfile
-                    className={cn({ hidden: !noFireflyAccount || profileCount <= 1 })}
-                    profile={profile}
-                    onClose={close}
-                />
-            )}
-        </MenuItem>
+        <MuteAllByProfile
+            className={cn({ hidden: !noFireflyAccount || profileCount <= 1 })}
+            profile={profile}
+            onClose={onClose}
+        />
     );
 }

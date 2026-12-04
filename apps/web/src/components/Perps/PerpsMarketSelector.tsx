@@ -31,21 +31,12 @@ import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { cn } from '@dimensiondev/utils/cn';
 import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
-import {
-    Dialog,
-    MenuButton as HeadlessMenuButton,
-    MenuItem,
-    Popover,
-    PopoverButton,
-    PopoverPanel,
-    Transition,
-} from '@headlessui/react';
+import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import {
-    Fragment,
     type KeyboardEvent,
     memo,
     type MouseEvent,
@@ -58,6 +49,7 @@ import {
 } from 'react';
 import type { VirtuosoHandle } from 'react-virtuoso';
 
+import { FilterPopover } from '#/components/FilterPopover.js';
 import {
     filterAndOrderPerpsMarkets,
     type PerpsMarketCategory,
@@ -354,7 +346,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
         },
         [mutateFavorite, favorites, profileId],
     );
-    // Set from the Popover render prop so the memoized rows get a stable select handler.
+    // Set from the FilterPopover render prop so the memoized rows get a stable select handler.
     const closeRef = useRef<() => void>(undefined);
     const marketListRef = useRef<VirtuosoHandle>(null);
     const selectCategory = useCallback(
@@ -434,322 +426,277 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
     }, [categories, mobilePrimaryCategories]);
     const selectedMoreCategory = mobileMoreCategories.find(({ value }) => value === category);
 
-    return (
-        <Popover className={cn(styles.marketSelector, 'relative min-w-0')}>
-            {({ open, close }) => {
-                closeRef.current = close;
-                const marketIcon = (
-                    <PerpsCoinIcon
-                        aria-hidden
-                        className={cn(styles.marketIcon, 'mr-1')}
-                        coin={selectedCoin}
-                        name={selectedCoinDisplayName}
-                        size={isMobile ? 32 : 28}
-                    />
-                );
-                const marketIconWithDescription =
-                    description && !isMobile ? (
-                        <EntityHoverCard
-                            maxWidth={360}
-                            content={
-                                <div className="max-h-60 w-[360px] max-w-[calc(100vw-24px)] overflow-y-auto rounded-xl border border-line bg-primaryBottom p-4 text-main shadow-popover dark:shadow-none">
-                                    <h2 className="text-base font-bold leading-6">{selectedMarketDisplayName}</h2>
-                                    <p dir="auto" className="mt-2 text-sm leading-[22px] text-second">
-                                        {description}
-                                    </p>
-                                    <div className="mt-3 flex items-center gap-1 text-xs leading-4 text-third">
-                                        <Trans>Data source</Trans>
-                                        <a
-                                            href="https://hyperliquid.xyz"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-highlight hover:underline focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
-                                        >
-                                            Hyperliquid
-                                        </a>
-                                    </div>
-                                </div>
-                            }
-                        >
-                            <span className="inline-flex shrink-0">{marketIcon}</span>
-                        </EntityHoverCard>
-                    ) : (
-                        marketIcon
-                    );
-                const panelContent = (
-                    <div className={cn({ [styles.mobileMarketSheetContent]: isMobile })}>
-                        <label className="flex h-10 shrink-0 items-center gap-2 rounded-xl border border-fieldBorder bg-lightBg px-3 text-second focus-within:ring-1 focus-within:ring-highlight">
-                            <SearchIcon className="size-5 shrink-0" />
-                            <input
-                                type="search"
-                                aria-label={t`Search markets`}
-                                value={query}
-                                placeholder={t`Search`}
-                                className="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-base leading-[18px] text-main outline-none placeholder:text-second focus:border-0 focus:ring-0 md:text-sm"
-                                onChange={(event) => setQuery(event.target.value)}
-                            />
-                        </label>
-
-                        {isMobile ? (
-                            <div
-                                className={styles.mobileMarketCategoryGrid}
-                                role="tablist"
-                                aria-label={t`Market categories`}
+    const marketIcon = (
+        <PerpsCoinIcon
+            aria-hidden
+            className={cn(styles.marketIcon, 'mr-1')}
+            coin={selectedCoin}
+            name={selectedCoinDisplayName}
+            size={isMobile ? 32 : 28}
+        />
+    );
+    const marketIconWithDescription =
+        description && !isMobile ? (
+            <EntityHoverCard
+                maxWidth={360}
+                content={
+                    <div className="max-h-60 w-[360px] max-w-[calc(100vw-24px)] overflow-y-auto rounded-xl border border-line bg-primaryBottom p-4 text-main shadow-popover dark:shadow-none">
+                        <h2 className="text-base font-bold leading-6">{selectedMarketDisplayName}</h2>
+                        <p dir="auto" className="mt-2 text-sm leading-[22px] text-second">
+                            {description}
+                        </p>
+                        <div className="mt-3 flex items-center gap-1 text-xs leading-4 text-third">
+                            <Trans>Data source</Trans>
+                            <a
+                                href="https://hyperliquid.xyz"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-highlight hover:underline focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                             >
-                                {mobilePrimaryCategories.map(({ value, label }) => (
-                                    <button
-                                        key={value}
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={category === value}
-                                        className={cn(styles.mobileMarketCategoryButton, {
-                                            [styles.mobileMarketCategoryButtonActive]: category === value,
-                                        })}
-                                        onClick={(event) => selectCategory(value, category === value, event)}
-                                    >
-                                        <span className="truncate">{label}</span>
-                                    </button>
-                                ))}
-                                {mobileMoreCategories.length ? (
-                                    <MoreActionMenu
-                                        className="min-w-0"
-                                        menuButton={
-                                            <HeadlessMenuButton
-                                                className={cn(styles.mobileMarketCategoryButton, {
-                                                    [styles.mobileMarketCategoryButtonActive]:
-                                                        Boolean(selectedMoreCategory),
-                                                })}
-                                            >
-                                                <span className="truncate">
-                                                    {selectedMoreCategory?.label ?? t`More`}
-                                                </span>
-                                                <ChevronDownIcon className="size-3 shrink-0" />
-                                            </HeadlessMenuButton>
-                                        }
-                                    >
-                                        {/* z-[60] keeps the panel above the mobile market sheet (z-50) */}
-                                        <MenuGroup className="z-[60] max-h-64 overflow-y-auto">
-                                            {mobileMoreCategories.map(({ value, label }) => (
-                                                <MenuItem key={value}>
-                                                    <MenuButton
-                                                        className="min-w-[160px]"
-                                                        onClick={() => setCategory(value)}
-                                                    >
-                                                        <span className="font-bold leading-[22px] text-main">
-                                                            {label}
-                                                        </span>
-                                                        {category === value ? (
-                                                            <CheckIcon
-                                                                width={18}
-                                                                height={18}
-                                                                className="!ml-auto text-highlight"
-                                                            />
-                                                        ) : null}
-                                                    </MenuButton>
-                                                </MenuItem>
-                                            ))}
-                                        </MenuGroup>
-                                    </MoreActionMenu>
-                                ) : null}
-                            </div>
-                        ) : (
-                            <div
-                                className="mt-3 flex h-12 items-stretch gap-5 border-b border-line"
-                                role="tablist"
-                                aria-label={t`Market categories`}
-                            >
-                                {categories.map(({ value, label }) => (
-                                    <button
-                                        key={value}
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={category === value}
-                                        className={cn(
-                                            'relative px-1 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-highlight',
-                                            category === value ? 'text-highlight' : 'text-second',
-                                        )}
-                                        onClick={(event) => selectCategory(value, category === value, event)}
-                                    >
-                                        {label}
-                                        {category === value ? (
-                                            <span className="absolute inset-x-0 bottom-0 h-1 rounded-full bg-highlight" />
-                                        ) : null}
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-
-                        <div
-                            className={cn(
-                                'no-scrollbar',
-                                isMobile ? styles.mobileMarketTableViewport : 'overflow-x-auto',
-                            )}
-                        >
-                            <div className={cn(styles.marketTable, { [styles.mobileMarketTable]: isMobile })}>
-                                <div
-                                    className={cn(
-                                        styles.marketGrid,
-                                        'grid h-[38px] shrink-0 items-center gap-2 px-3 text-xs font-medium leading-[14px] text-second',
-                                    )}
-                                >
-                                    <span>
-                                        <Trans>Market</Trans>
-                                    </span>
-                                    <span>
-                                        <Trans>Last Price</Trans>
-                                    </span>
-                                    <span>
-                                        <Trans>24h Change</Trans>
-                                    </span>
-                                    <span>
-                                        <Trans>8h Funding</Trans>
-                                    </span>
-                                    <span>
-                                        <Trans>Volume</Trans>
-                                    </span>
-                                    <span>
-                                        <Trans>Open Interest</Trans>
-                                    </span>
-                                </div>
-
-                                {orderedMarkets.length ? (
-                                    <VirtualList
-                                        virtuosoRef={marketListRef}
-                                        role="listbox"
-                                        className={cn('no-scrollbar pr-2', { [styles.mobileMarketList]: isMobile })}
-                                        style={
-                                            isMobile
-                                                ? undefined
-                                                : {
-                                                      height: Math.min(
-                                                          orderedMarkets.length * MARKET_ROW_HEIGHT,
-                                                          MARKET_LIST_MAX_HEIGHT,
-                                                      ),
-                                                  }
-                                        }
-                                        data={orderedMarkets}
-                                        fixedItemHeight={MARKET_ROW_HEIGHT}
-                                        increaseViewportBy={MARKET_ROW_HEIGHT * 4}
-                                        computeItemKey={getMarketKey}
-                                        itemContent={renderMarketRow}
-                                    />
-                                ) : isLoading ? (
-                                    <div role="status" aria-label={t`Loading markets`} className="flex flex-col p-2">
-                                        {MARKET_SKELETON_KEYS.map((key) => (
-                                            <Skeleton key={key} className="h-10 w-full" />
-                                        ))}
-                                    </div>
-                                ) : (
-                                    <NoResultsFallback size="sm" message={<Trans>No markets found</Trans>} />
-                                )}
-                            </div>
+                                Hyperliquid
+                            </a>
                         </div>
                     </div>
-                );
+                }
+            >
+                <span className="inline-flex shrink-0">{marketIcon}</span>
+            </EntityHoverCard>
+        ) : (
+            marketIcon
+        );
+    const panelContent = (
+        <div className={cn({ [styles.mobileMarketSheetContent]: isMobile })}>
+            <label className="flex h-10 shrink-0 items-center gap-2 rounded-xl border border-fieldBorder bg-lightBg px-3 text-second focus-within:ring-1 focus-within:ring-highlight">
+                <SearchIcon className="size-5 shrink-0" />
+                <input
+                    type="search"
+                    aria-label={t`Search markets`}
+                    value={query}
+                    placeholder={t`Search`}
+                    className="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-base leading-[18px] text-main outline-none placeholder:text-second focus:border-0 focus:ring-0 md:text-sm"
+                    onChange={(event) => setQuery(event.target.value)}
+                />
+            </label>
 
-                return (
-                    <>
-                        <div className={cn(styles.marketSelectorRow, 'flex min-w-0 items-center gap-2')}>
-                            <PerpsPinButton
-                                pinned={selectedFavorite}
-                                label={
-                                    selectedFavorite
-                                        ? t`Unpin ${selectedMarketDisplayName}`
-                                        : t`Pin ${selectedMarketDisplayName}`
-                                }
-                                className={cn(styles.marketFavorite, 'size-5')}
-                                disabled={favoriteMutation.isPending}
-                                onClick={() => toggleFavorite(selectedCoin)}
-                            />
-                            <PopoverButton
-                                aria-label={t`Select market`}
-                                className={cn(
-                                    styles.marketSelectorTrigger,
-                                    'flex min-h-[41px] min-w-0 items-center gap-1 text-left outline-none hover:opacity-80 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-highlight',
-                                )}
-                            >
-                                {marketIconWithDescription}
-                                <span className={styles.marketCopy}>
-                                    <span
-                                        data-testid="perps-selected-market"
-                                        className={cn(styles.marketName, 'min-w-0 truncate font-semibold text-main')}
-                                    >
-                                        {selectedMarketDisplayName}
-                                    </span>
-                                    {isLoading ? (
-                                        <Skeleton className="h-5 w-10 shrink-0" />
-                                    ) : (
-                                        <Badge className={styles.marketLeverage}>{leverage ?? '--'}</Badge>
-                                    )}
-                                    <ChevronDownIcon
-                                        className={cn(
-                                            styles.marketArrow,
-                                            'size-4 shrink-0 text-main transition-transform',
-                                            { 'rotate-180': open },
-                                        )}
-                                    />
-                                </span>
-                            </PopoverButton>
-                            {action}
-                        </div>
+            {isMobile ? (
+                <div className={styles.mobileMarketCategoryGrid} role="tablist" aria-label={t`Market categories`}>
+                    {mobilePrimaryCategories.map(({ value, label }) => (
+                        <button
+                            key={value}
+                            type="button"
+                            role="tab"
+                            aria-selected={category === value}
+                            className={cn(styles.mobileMarketCategoryButton, {
+                                [styles.mobileMarketCategoryButtonActive]: category === value,
+                            })}
+                            onClick={(event) => selectCategory(value, category === value, event)}
+                        >
+                            <span className="truncate">{label}</span>
+                        </button>
+                    ))}
+                    {mobileMoreCategories.length ? (
+                        <MoreActionMenu
+                            className="min-w-0"
+                            menuButton={
+                                <HeadlessMenuButton
+                                    className={cn(styles.mobileMarketCategoryButton, {
+                                        [styles.mobileMarketCategoryButtonActive]: Boolean(selectedMoreCategory),
+                                    })}
+                                >
+                                    <span className="truncate">{selectedMoreCategory?.label ?? t`More`}</span>
+                                    <ChevronDownIcon className="size-3 shrink-0" />
+                                </HeadlessMenuButton>
+                            }
+                        >
+                            {/* z-[60] keeps the panel above the mobile market sheet (z-50) */}
+                            <MenuGroup className="z-[60] max-h-64 overflow-y-auto">
+                                {mobileMoreCategories.map(({ value, label }) => (
+                                    <MenuItem key={value}>
+                                        <MenuButton className="min-w-[160px]" onClick={() => setCategory(value)}>
+                                            <span className="font-bold leading-[22px] text-main">{label}</span>
+                                            {category === value ? (
+                                                <CheckIcon width={18} height={18} className="!ml-auto text-highlight" />
+                                            ) : null}
+                                        </MenuButton>
+                                    </MenuItem>
+                                ))}
+                            </MenuGroup>
+                        </MoreActionMenu>
+                    ) : null}
+                </div>
+            ) : (
+                <div
+                    className="mt-3 flex h-12 items-stretch gap-5 border-b border-line"
+                    role="tablist"
+                    aria-label={t`Market categories`}
+                >
+                    {categories.map(({ value, label }) => (
+                        <button
+                            key={value}
+                            type="button"
+                            role="tab"
+                            aria-selected={category === value}
+                            className={cn(
+                                'relative px-1 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-highlight',
+                                category === value ? 'text-highlight' : 'text-second',
+                            )}
+                            onClick={(event) => selectCategory(value, category === value, event)}
+                        >
+                            {label}
+                            {category === value ? (
+                                <span className="absolute inset-x-0 bottom-0 h-1 rounded-full bg-highlight" />
+                            ) : null}
+                        </button>
+                    ))}
+                </div>
+            )}
 
-                        {isMobile ? (
-                            <Transition appear show={open} as={Fragment}>
-                                <Dialog as="div" className="relative z-50" onClose={() => close()}>
-                                    <Transition.Child
-                                        as={Fragment}
-                                        enter="ease-out duration-300"
-                                        enterFrom="opacity-0"
-                                        enterTo="opacity-100"
-                                        leave="ease-in duration-200"
-                                        leaveFrom="opacity-100"
-                                        leaveTo="opacity-0"
-                                    >
-                                        <div className="fixed inset-0 z-40 bg-main/25 backdrop-blur-[1px]" />
-                                    </Transition.Child>
-                                    <Transition.Child
-                                        as={Fragment}
-                                        enter="transition-transform ease-out duration-300"
-                                        enterFrom="translate-y-full"
-                                        enterTo="translate-y-0"
-                                        leave="transition-transform ease-in duration-200"
-                                        leaveFrom="translate-y-0"
-                                        leaveTo="translate-y-full"
-                                    >
-                                        <Dialog.Panel className={styles.mobileMarketSheet}>
-                                            <div className="flex shrink-0 flex-col px-4">
-                                                <div className="bg-third/40 mx-auto mt-2 h-1 w-10 rounded-full" />
-                                                <div className="flex h-14 items-center justify-between">
-                                                    <Dialog.Title as="h2" className="text-lg font-bold text-main">
-                                                        <Trans>Select Market</Trans>
-                                                    </Dialog.Title>
-                                                    <CloseButton
-                                                        shape="circle"
-                                                        className="bg-lightBg hover:bg-line active:bg-line"
-                                                        onClick={close}
-                                                    />
-                                                </div>
-                                            </div>
-                                            {panelContent}
-                                        </Dialog.Panel>
-                                    </Transition.Child>
-                                </Dialog>
-                            </Transition>
-                        ) : (
-                            <PopoverPanel
-                                transition
-                                anchor="bottom start"
-                                className={cn(
-                                    styles.marketPopover,
-                                    'z-50 mt-1 w-[min(978px,calc(100vw-24px))] origin-top-left overflow-hidden rounded-2xl border border-secondaryLine bg-primaryBottom text-main shadow-[0_16px_20px_rgba(64,61,87,0.1)] transition duration-150 ease-out data-[closed]:scale-95 data-[closed]:opacity-0 dark:shadow-none',
-                                )}
-                            >
-                                {panelContent}
-                            </PopoverPanel>
+            <div className={cn('no-scrollbar', isMobile ? styles.mobileMarketTableViewport : 'overflow-x-auto')}>
+                <div className={cn(styles.marketTable, { [styles.mobileMarketTable]: isMobile })}>
+                    <div
+                        className={cn(
+                            styles.marketGrid,
+                            'grid h-[38px] shrink-0 items-center gap-2 px-3 text-xs font-medium leading-[14px] text-second',
                         )}
-                    </>
-                );
-            }}
-        </Popover>
+                    >
+                        <span>
+                            <Trans>Market</Trans>
+                        </span>
+                        <span>
+                            <Trans>Last Price</Trans>
+                        </span>
+                        <span>
+                            <Trans>24h Change</Trans>
+                        </span>
+                        <span>
+                            <Trans>8h Funding</Trans>
+                        </span>
+                        <span>
+                            <Trans>Volume</Trans>
+                        </span>
+                        <span>
+                            <Trans>Open Interest</Trans>
+                        </span>
+                    </div>
+
+                    {orderedMarkets.length ? (
+                        <VirtualList
+                            virtuosoRef={marketListRef}
+                            role="listbox"
+                            className={cn('no-scrollbar pr-2', { [styles.mobileMarketList]: isMobile })}
+                            style={
+                                isMobile
+                                    ? undefined
+                                    : {
+                                          height: Math.min(
+                                              orderedMarkets.length * MARKET_ROW_HEIGHT,
+                                              MARKET_LIST_MAX_HEIGHT,
+                                          ),
+                                      }
+                            }
+                            data={orderedMarkets}
+                            fixedItemHeight={MARKET_ROW_HEIGHT}
+                            increaseViewportBy={MARKET_ROW_HEIGHT * 4}
+                            computeItemKey={getMarketKey}
+                            itemContent={renderMarketRow}
+                        />
+                    ) : isLoading ? (
+                        <div role="status" aria-label={t`Loading markets`} className="flex flex-col p-2">
+                            {MARKET_SKELETON_KEYS.map((key) => (
+                                <Skeleton key={key} className="h-10 w-full" />
+                            ))}
+                        </div>
+                    ) : (
+                        <NoResultsFallback size="sm" message={<Trans>No markets found</Trans>} />
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+
+    return (
+        <div className={cn(styles.marketSelector, 'relative min-w-0')}>
+            <div className={cn(styles.marketSelectorRow, 'flex min-w-0 items-center gap-2')}>
+                <PerpsPinButton
+                    pinned={selectedFavorite}
+                    label={
+                        selectedFavorite ? t`Unpin ${selectedMarketDisplayName}` : t`Pin ${selectedMarketDisplayName}`
+                    }
+                    className={cn(styles.marketFavorite, 'size-5')}
+                    disabled={favoriteMutation.isPending}
+                    onClick={() => toggleFavorite(selectedCoin)}
+                />
+                <FilterPopover
+                    className="min-w-0"
+                    panelChrome={false}
+                    sheetProps={{
+                        enableOverflow: false,
+                        dialogPanelClassName: cn(
+                            styles.mobileMarketSheet,
+                            'inset-x-0 bottom-0 mx-0 max-w-none justify-start rounded-b-none p-0',
+                        ),
+                    }}
+                    buttonProps={{
+                        'aria-label': t`Select market`,
+                        className: cn(
+                            styles.marketSelectorTrigger,
+                            'flex min-h-[41px] min-w-0 items-center gap-1 text-left outline-none hover:opacity-80 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-highlight',
+                        ),
+                    }}
+                    button={({ open }) => (
+                        <>
+                            {marketIconWithDescription}
+                            <span className={styles.marketCopy}>
+                                <span
+                                    data-testid="perps-selected-market"
+                                    className={cn(styles.marketName, 'min-w-0 truncate font-semibold text-main')}
+                                >
+                                    {selectedMarketDisplayName}
+                                </span>
+                                {isLoading ? (
+                                    <Skeleton className="h-5 w-10 shrink-0" />
+                                ) : (
+                                    <Badge className={styles.marketLeverage}>{leverage ?? '--'}</Badge>
+                                )}
+                                <ChevronDownIcon
+                                    className={cn(
+                                        styles.marketArrow,
+                                        'size-4 shrink-0 text-main transition-transform',
+                                        { 'rotate-180': open },
+                                    )}
+                                />
+                            </span>
+                        </>
+                    )}
+                    panelProps={{ anchor: 'bottom start' }}
+                    panelClassName={cn(
+                        styles.marketPopover,
+                        'z-50 mt-1 w-[min(978px,calc(100vw-24px))] origin-top-left overflow-hidden rounded-2xl border border-secondaryLine bg-primaryBottom text-main shadow-[0_16px_20px_rgba(64,61,87,0.1)] transition duration-150 ease-out data-[closed]:scale-95 data-[closed]:opacity-0 dark:shadow-none',
+                    )}
+                >
+                    {({ close }) => {
+                        closeRef.current = close;
+                        return (
+                            <>
+                                {isMobile ? (
+                                    <div className="flex h-14 shrink-0 items-center justify-between px-4">
+                                        <h2 className="text-lg font-bold text-main">
+                                            <Trans>Select Market</Trans>
+                                        </h2>
+                                        <CloseButton
+                                            shape="circle"
+                                            className="bg-lightBg hover:bg-line active:bg-line"
+                                            onClick={close}
+                                        />
+                                    </div>
+                                ) : null}
+                                {panelContent}
+                            </>
+                        );
+                    }}
+                </FilterPopover>
+                {action}
+            </div>
+        </div>
     );
 });
