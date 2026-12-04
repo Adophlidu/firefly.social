@@ -24,7 +24,7 @@ export function TextLink({ name, link, relatedLinks }: TextLinkProps) {
     return (
         <Link
             className={cn(
-                'mb-6 flex items-center justify-between border-b border-line px-6 pb-1 text-[18px] leading-6 text-main hover:font-bold lg:px-0',
+                'mb-6 flex items-center justify-between border-b border-line pb-1 text-[18px] leading-6 text-main hover:font-bold max-lg:px-6',
                 matched ? 'font-bold' : 'font-normal',
             )}
             key={link}
