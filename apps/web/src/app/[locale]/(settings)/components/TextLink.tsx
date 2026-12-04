@@ -1,6 +1,7 @@
 'use client';
 
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
+import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import type { ReactNode } from 'react';
 
@@ -22,9 +23,10 @@ export function TextLink({ name, link, relatedLinks }: TextLinkProps) {
 
     return (
         <Link
-            className={`mb-6 flex items-center justify-between border-b border-line pb-1 text-[18px] leading-6 text-main hover:font-bold ${
-                matched ? 'font-bold' : 'font-normal'
-            }`}
+            className={cn(
+                'mb-6 flex items-center justify-between border-b border-line px-6 pb-1 text-[18px] leading-6 text-main hover:font-bold lg:px-0',
+                matched ? 'font-bold' : 'font-normal',
+            )}
             key={link}
             href={link}
         >
