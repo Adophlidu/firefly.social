@@ -1,7 +1,7 @@
 import type { PolymarketEvent } from '@dimensiondev/polymarket/types';
 import { describe, expect, it } from 'vitest';
 
-import { resolveSportData } from '#/helpers/prediction/polymarket/resolveSportData.js';
+import { parseTennisSetScores, resolveSportData } from '#/helpers/prediction/polymarket/resolveSportData.js';
 import { SportScoreType } from '#/types/prediction.js';
 
 function baseEvent(overrides: Partial<PolymarketEvent> = {}): PolymarketEvent {
@@ -198,6 +198,61 @@ describe('resolveSportData', () => {
             );
             expect(result?.homeTeam.logo).toBe('https://example.com/cle.png');
             expect(result?.awayTeam.logo).toBe('https://example.com/nyk.png');
+        });
+    });
+
+    describe('matches without a gameId (ITF tennis)', () => {
+        const itfEvent = (overrides: Partial<PolymarketEvent> = {}) =>
+            baseEvent({
+                slug: 'itf-liu2-brunko1-2026-12-03',
+                gameId: undefined,
+                leagueName: 'ITF',
+                teams: [
+                    { name: 'LUCCA LIU', abbreviation: 'liu2' },
+                    { name: 'Gianluca Brunkow', abbreviation: 'brunko1' },
+                ],
+                markets: [{ sportsMarketType: 'moneyline', outcomes: '["LUCCA LIU","Gianluca Brunkow"]' }],
+                ...overrides,
+            } as Partial<PolymarketEvent>);
+
+        it('resolves sport data from the two players and the moneyline market', () => {
+            const result = resolveSportData(itfEvent());
+            expect(result?.gameId).toBeUndefined();
+            expect(result?.homeTeam.name).toBe('LUCCA LIU');
+            expect(result?.awayTeam.name).toBe('Gianluca Brunkow');
+        });
+
+        it('parses the raw set string into multiple sets', () => {
+            const result = resolveSportData(itfEvent({ score: '4-6, 7-6(9-7), 0-0', live: true }));
+            expect(result?.scoreType).toBe(SportScoreType.Multiple);
+            expect(result?.scores).toEqual([
+                { score: [4, 6], memo: undefined },
+                { score: [7, 6], memo: [9, 7] },
+                { score: [0, 0], memo: undefined },
+            ]);
+        });
+
+        it('stays a non-sport event without a moneyline market', () => {
+            expect(
+                resolveSportData(itfEvent({ markets: [{ sportsMarketType: undefined }] } as Partial<PolymarketEvent>)),
+            ).toBeUndefined();
+        });
+
+        it('stays a non-sport event without two teams', () => {
+            expect(resolveSportData(itfEvent({ teams: undefined }))).toBeUndefined();
+        });
+    });
+
+    describe('parseTennisSetScores', () => {
+        it('returns undefined when any set is malformed', () => {
+            expect(parseTennisSetScores('6-4, abc')).toBeUndefined();
+        });
+
+        it('parses a finished two-set match', () => {
+            expect(parseTennisSetScores('6-1, 6-1')).toEqual([
+                { score: [6, 1], memo: undefined },
+                { score: [6, 1], memo: undefined },
+            ]);
         });
     });
 });

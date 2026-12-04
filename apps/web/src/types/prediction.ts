@@ -218,7 +218,8 @@ export interface SportLiveStreamInfo {
 }
 
 export interface SportEventData {
-    gameId: number;
+    /** Absent for matches Polymarket has no game id for (e.g. ITF tennis). */
+    gameId?: number;
     live: boolean;
     ended: boolean;
     homeTeam: SportTeam;

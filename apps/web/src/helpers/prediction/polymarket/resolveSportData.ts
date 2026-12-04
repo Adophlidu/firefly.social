@@ -40,6 +40,24 @@ function withFallbackLabel(team: SportTeam, label: string | undefined): SportTea
     };
 }
 
+const TENNIS_SET_PATTERN = /^(\d+)-(\d+)(?:\((\d+)-(\d+)\))?$/;
+
+/**
+ * Parses a raw tennis score such as `4-6, 7-6(9-7), 0-0` into one entry per set, with tie-break
+ * points in `memo`. Returns undefined unless every set parses.
+ */
+export function parseTennisSetScores(score: string): SportScore[] | undefined {
+    const sets = score.split(',').map((part) => part.trim().match(TENNIS_SET_PATTERN));
+    if (!sets.length || sets.some((set) => !set)) return undefined;
+    return sets.map((set) => {
+        const [, home, away, homeTieBreak, awayTieBreak] = set!;
+        return {
+            score: [Number(home), Number(away)],
+            memo: homeTieBreak && awayTieBreak ? [Number(homeTieBreak), Number(awayTieBreak)] : undefined,
+        };
+    });
+}
+
 function mapScores(raw: PolymarketEvent): SportScore[] {
     if (raw.score_show?.length) {
         return raw.score_show.map((s: PolymarketScore) => ({
@@ -52,6 +70,8 @@ function mapScores(raw: PolymarketEvent): SportScore[] {
         if (parts.length === 2 && parts.every((n) => !isNaN(n))) {
             return [{ score: parts }];
         }
+        // Events without a backend `score_show` (e.g. ITF tennis) only carry the raw set string.
+        return parseTennisSetScores(raw.score) ?? [];
     }
     return [];
 }
@@ -103,9 +123,20 @@ function isMatchEnded(detail: PolymarketEvent): boolean {
     return false;
 }
 
+/**
+ * A head-to-head match that Polymarket has no `gameId` for (e.g. ITF tennis). Polymarket still
+ * renders these as sports games: two teams/players and a moneyline market.
+ */
+function isMatchWithoutGameId(detail: PolymarketEvent): boolean {
+    return (
+        detail.teams?.length === 2 &&
+        detail.markets.some((market) => market.sportsMarketType?.toLowerCase() === 'moneyline')
+    );
+}
+
 export function resolveSportData(detail: PolymarketEvent): SportEventData | undefined {
     const gameId = detail.gameId;
-    if (!gameId) return undefined;
+    if (!gameId && !isMatchWithoutGameId(detail)) return undefined;
 
     const moneylineMarket = findMoneylineMarket(detail);
     // Team source priority: 3-way draw teams → per-market teams → event-level teams. Some sports
@@ -117,9 +148,15 @@ export function resolveSportData(detail: PolymarketEvent): SportEventData | unde
     const homeTeam = withFallbackLabel(mapTeam(teams?.[0], DEFAULT_HOME_COLOR), fallbackOutcomeLabels?.[0]);
     const awayTeam = withFallbackLabel(mapTeam(teams?.[1], DEFAULT_AWAY_COLOR), fallbackOutcomeLabels?.[1]);
 
+    const scores = mapScores(detail);
     const rawScoreType =
         detail.score_type ??
-        (detail.score_show?.length || detail.score ? PolymarketScoreType.Single : PolymarketScoreType.Unknown);
+        // Only a parsed raw tennis string yields several entries without `score_show`.
+        (!detail.score_show?.length && scores.length > 1
+            ? PolymarketScoreType.Multiple
+            : detail.score_show?.length || detail.score
+              ? PolymarketScoreType.Single
+              : PolymarketScoreType.Unknown);
     const scoreType: SportScoreType =
         rawScoreType === PolymarketScoreType.Single
             ? SportScoreType.Single
@@ -140,7 +177,7 @@ export function resolveSportData(detail: PolymarketEvent): SportEventData | unde
         ended: isMatchEnded(detail),
         homeTeam,
         awayTeam,
-        scores: mapScores(detail),
+        scores,
         scoreType,
         period: detail.period_show || detail.period,
         penaltyShootout: detail.penaltyShootout,
