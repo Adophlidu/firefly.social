@@ -28,6 +28,7 @@ import { ModalDemo } from '#/components/catalog/foundation/overlays/ModalDemo.js
 import { ModalTitleDemo } from '#/components/catalog/foundation/overlays/ModalTitleDemo.js';
 import { ModalWithFieldsDemo } from '#/components/catalog/foundation/overlays/ModalWithFieldsDemo.js';
 import { MoreActionMenuDemo } from '#/components/catalog/foundation/overlays/MoreActionMenuDemo.js';
+import { ResponsiveModalDemo } from '#/components/catalog/foundation/overlays/ResponsiveModalDemo.js';
 import { PerpsMarketHoverDemo } from '#/components/catalog/foundation/overlays/PerpsMarketHoverDemo.js';
 import { PopoverDemo } from '#/components/catalog/foundation/overlays/PopoverDemo.js';
 import { TextOverflowTooltipDemo } from '#/components/catalog/foundation/overlays/TextOverflowTooltipDemo.js';
@@ -208,10 +209,22 @@ import { ModalPanel } from '@dimensiondev/ui/ModalPanel';
             ],
         },
         {
+            slug: 'responsive-modal',
+            title: 'Responsive Modal',
+            description:
+                'Live @dimensiondev/ui/ResponsiveModal — titled dialog that is a centered Modal from md up and a BottomSheet below. The sheet never shows a close control (drag handle + backdrop dismiss); enableBack still works on both breakpoints. Prefer this over hand-rolling useIsMedium + Modal/BottomSheet. Rules: /ui/guidelines/modal.',
+            examples: [
+                {
+                    render: <ResponsiveModalDemo />,
+                    usage: usageFromDemo('foundation/overlays/ResponsiveModalDemo.tsx', 'ResponsiveModalDemo'),
+                },
+            ],
+        },
+        {
             slug: 'bottom-sheet',
             title: 'Bottom Sheet',
             description:
-                'Live @dimensiondev/ui/BottomSheet — bottom sheet with a drag handle and scrollable body, the mobile counterpart of Modal. Click to open, since BottomSheet renders a real headlessui Dialog.',
+                'Live @dimensiondev/ui/BottomSheet — bottom sheet with a drag handle and scrollable body, the mobile counterpart of Modal. Click to open, since BottomSheet renders a real headlessui Dialog. Prefer ResponsiveModal when the sheet is the mobile half of a titled dialog.',
             examples: [
                 {
                     render: <BottomSheetDemo />,

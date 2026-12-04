@@ -1,8 +1,7 @@
-import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { Modal } from '@dimensiondev/ui/Modal';
+import { ResponsiveModal } from '@dimensiondev/ui/ResponsiveModal';
 import { cn } from '@dimensiondev/utils/cn';
+import { Trans } from '@lingui/react/macro';
 import { type Ref, useState } from 'react';
 
 import { dynamic } from '#/esm/dynamic.js';
@@ -37,7 +36,6 @@ function isPortraitRatio(aspectRatio?: string) {
 
 export function ShareImageModal({ ref }: Props) {
     const [props, setProps] = useState<ShareImageModalOpenProps>();
-    const isMedium = useIsMedium();
 
     const [open, dispatch] = useSingletonModal(ref, {
         name: 'share-image-modal',
@@ -56,39 +54,26 @@ export function ShareImageModal({ ref }: Props) {
         dispatch?.close();
     };
 
-    if (isMedium) {
-        return (
-            <Modal open={open} onClose={onClose}>
-                <div
-                    className={cn(
-                        'relative max-w-[90vw] rounded-2xl bg-bgModal shadow-popover transition-all',
-                        isPortraitRatio(props.aspectRatio) ? 'w-[300px]' : 'w-[480px]',
-                    )}
-                >
-                    <ShareImageModalContent
-                        imageUrl={props.imageUrl}
-                        aspectRatio={props.aspectRatio}
-                        fileName={props.fileName}
-                        enableCopy={props.enableCopy}
-                        onPost={props.onPost}
-                        onClose={onClose}
-                    />
-                </div>
-            </Modal>
-        );
-    }
-
     return (
-        <BottomSheet open={open} onClose={onClose} enableOverflow={false} dialogPanelClassName="!p-0">
+        <ResponsiveModal
+            open={open}
+            onClose={onClose}
+            title={<Trans>Share image</Trans>}
+            enableClose
+            disableDialogClose={false}
+            enableOverflow={false}
+            className={cn('max-w-[90vw]', isPortraitRatio(props.aspectRatio) ? 'w-[300px]' : 'w-[480px]')}
+            panelClassName="!p-0 !pt-0"
+            sheetClassName="!p-0"
+        >
             <ShareImageModalContent
                 imageUrl={props.imageUrl}
                 aspectRatio={props.aspectRatio}
                 fileName={props.fileName}
                 enableCopy={props.enableCopy}
-                showClose={false}
                 onPost={props.onPost}
                 onClose={onClose}
             />
-        </BottomSheet>
+        </ResponsiveModal>
     );
 }

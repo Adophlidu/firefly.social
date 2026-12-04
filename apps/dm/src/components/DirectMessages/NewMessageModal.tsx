@@ -1,15 +1,12 @@
-import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
-import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { formInputClassName } from '@dimensiondev/ui/FormInput';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { Modal } from '@dimensiondev/ui/Modal';
-import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { ResponsiveModal } from '@dimensiondev/ui/ResponsiveModal';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { resolveInitials } from '@dimensiondev/utils/resolveInitials';
@@ -61,7 +58,6 @@ export const NewMessageModal = memo(function NewMessageModal({
     onClose,
     onSelect,
 }: NewMessageModalProps) {
-    const isMedium = useIsMedium();
     const [search, setSearch] = useState('');
     const [selectedContactId, setSelectedContactId] = useState<string>();
     const debouncedSearch = useDebouncedDmSearch(search);
@@ -260,35 +256,21 @@ export const NewMessageModal = memo(function NewMessageModal({
         </div>
     );
 
-    if (isMedium) {
-        return (
-            <Modal
-                open={open}
-                size="md"
-                enableClose
-                disableDialogClose={false}
-                title={<Trans>New message</Trans>}
-                className="max-h-[calc(100dvh-32px)] overflow-hidden"
-                panelClassName="flex min-h-0 flex-col !p-0 !pt-0"
-                onClose={onClose}
-            >
-                {content}
-            </Modal>
-        );
-    }
-
     return (
-        <BottomSheet
+        <ResponsiveModal
             open={open}
-            enableOverflow={false}
-            dialogPanelClassName="!inset-x-3 !bottom-2 !p-0 !pt-8"
             onClose={onClose}
+            title={<Trans>New message</Trans>}
+            size="md"
+            enableClose
+            disableDialogClose={false}
+            className="max-h-[calc(100dvh-32px)] overflow-hidden"
+            panelClassName="flex min-h-0 flex-col !p-0 !pt-0"
+            enableOverflow={false}
+            sheetClassName="!inset-x-3 !bottom-2 !p-0 !pt-8"
+            sheetContentClassName="max-h-[75dvh] overflow-hidden"
         >
-            <div className="flex max-h-[75dvh] min-h-0 flex-col overflow-hidden">
-                {/* Sheet already has a drag handle + backdrop dismiss; no close control. */}
-                <ModalTitle title={<Trans>New message</Trans>} enableClose={false} />
-                {content}
-            </div>
-        </BottomSheet>
+            {content}
+        </ResponsiveModal>
     );
 });

@@ -76,12 +76,26 @@ const RULES: readonly GuidelineRule[] = [
         ),
     },
     {
-        title: 'Title decided inside the modal: use ModalTitle',
+        title: 'Desktop Modal + mobile sheet: use ResponsiveModal',
         detail: (
             <>
-                When the title or the back/close choice comes from state the <code>Modal</code> cannot see, such as a
-                memory router inside it (Lucky Drop, Tips), render <code>@dimensiondev/ui/ModalTitle</code> at the top
-                of that view with the same props. Do not rebuild the bar from a flex row.
+                When a titled dialog should be a centered <code>Modal</code> from <code>md</code> up and a{' '}
+                <code>BottomSheet</code> below, use <code>@dimensiondev/ui/ResponsiveModal</code>. Do not branch on{' '}
+                <code>useIsMedium</code> and mount <code>Modal</code> / <code>BottomSheet</code> yourself. The sheet
+                never shows a close control (drag handle and backdrop dismiss); pass <code>enableBack</code> for
+                multi-step flows. Tune sheet chrome with <code>sheetClassName</code>, <code>sheetTitleClassName</code>,{' '}
+                <code>sheetBodyClassName</code> and <code>sheetContentClassName</code>.
+            </>
+        ),
+    },
+    {
+        title: 'Title decided inside the modal: use ModalTitle or ResponsiveModal',
+        detail: (
+            <>
+                When the title or the back/close choice comes from state the shell cannot see, such as a memory router
+                inside it (Lucky Drop, Tips), pass that title into <code>ResponsiveModal</code> (or render{' '}
+                <code>@dimensiondev/ui/ModalTitle</code> at the top of a custom composition) with the same props. Do not
+                rebuild the bar from a flex row.
             </>
         ),
     },
@@ -91,7 +105,8 @@ const RULES: readonly GuidelineRule[] = [
             <>
                 Modals with no title bar by design: full-screen media viewers and image previews, the compose modal, the
                 login and signup flows, and wallet-connect pickers that render a third-party UI. They may use a bare{' '}
-                <code>Modal</code> as a backdrop, but must not add a hand-rolled close or title row.
+                <code>Modal</code> as a backdrop, but must not add a hand-rolled close or title row. Menu sheets stay on{' '}
+                <code>MoreActionMenu</code>, not <code>ResponsiveModal</code>.
             </>
         ),
     },

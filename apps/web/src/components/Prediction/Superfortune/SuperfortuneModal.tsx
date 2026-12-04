@@ -4,10 +4,8 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { DownloadIcon } from '@dimensiondev/icons/DownloadIcon';
 import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
-import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { Modal } from '@dimensiondev/ui/Modal';
-import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
+import { ResponsiveModal } from '@dimensiondev/ui/ResponsiveModal';
 import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
@@ -151,21 +149,18 @@ interface SuperfortuneModalProps {
 export const SuperfortuneModal = memo(function SuperfortuneModal({ onClose, ...rest }: SuperfortuneModalProps) {
     const isMedium = useIsMedium();
 
-    if (isMedium) {
-        return (
-            <Modal open={rest.open} onClose={onClose} title={<Trans>Sign Decoded</Trans>} enableClose size="xs">
-                <SuperfortuneBody {...rest} />
-            </Modal>
-        );
-    }
-
     return (
-        <BottomSheet open={rest.open} onClose={onClose} enableOverflow={false} dialogPanelClassName="!p-0">
-            {/* Sheet already has a drag handle + backdrop dismiss; no close control. */}
-            <ModalTitle title={<Trans>Sign Decoded</Trans>} enableClose={false} />
-            <div className="px-6 pb-6">
-                <SuperfortuneBody {...rest} compact />
-            </div>
-        </BottomSheet>
+        <ResponsiveModal
+            open={rest.open}
+            onClose={onClose}
+            title={<Trans>Sign Decoded</Trans>}
+            size="xs"
+            enableClose
+            enableOverflow={false}
+            sheetClassName="!p-0"
+            sheetBodyClassName="px-6 pb-6"
+        >
+            <SuperfortuneBody {...rest} compact={!isMedium} />
+        </ResponsiveModal>
     );
 });

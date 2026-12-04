@@ -475,7 +475,7 @@ const [selected, setSelected] = useState<string[]>(['posts']);
             slug: 'gif-picker',
             title: 'GIF Picker',
             description:
-                'Live @dimensiondev/ui/GifPicker — a provider-neutral, props-driven GIF picker. Renders as a Modal at md+ and a bottom-sheet Popover below it. Data arrives through an InfiniteQueryResultLike-shaped `result` prop (so the package never touches @tanstack/react-query); `raw` on each item round-trips untouched back through `onSelect`. The tab bar only shows from two tabs up, a tab with `searchable: false` hides the search box, and `recentGifs` render above the grid until the viewer types. This demo is wired to mock data — search filters by title, the category pills swap the visible set.',
+                'Live @dimensiondev/ui/GifPicker — a provider-neutral, props-driven GIF picker. Full-screen pickers use ResponsiveModal (Modal at md+, BottomSheet below); the anchored composer variant stays an inline panel. Data arrives through an InfiniteQueryResultLike-shaped `result` prop (so the package never touches @tanstack/react-query); `raw` on each item round-trips untouched back through `onSelect`. The tab bar only shows from two tabs up, a tab with `searchable: false` hides the search box, and `recentGifs` render above the grid until the viewer types. This demo is wired to mock data — search filters by title, the category pills swap the visible set.',
             examples: [
                 {
                     render: <GifPickerDemo />,

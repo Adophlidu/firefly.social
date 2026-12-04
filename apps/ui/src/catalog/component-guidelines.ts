@@ -53,6 +53,16 @@ export const COMPONENT_GUIDELINES: Record<string, { slug: string; title: string;
         title: 'Modal',
         href: '/guidelines/modal',
     },
+    'responsive-modal': {
+        slug: 'modal',
+        title: 'Modal',
+        href: '/guidelines/modal',
+    },
+    'bottom-sheet': {
+        slug: 'modal',
+        title: 'Modal',
+        href: '/guidelines/modal',
+    },
     'menu-group': {
         slug: 'menu',
         title: 'Menu',

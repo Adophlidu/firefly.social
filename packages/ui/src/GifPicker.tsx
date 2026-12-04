@@ -3,7 +3,6 @@
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { type ClickOutsideRef, toClickOutsideRefs, useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
-import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import {
@@ -19,9 +18,8 @@ import {
 import { GridListInPage } from '@dimensiondev/ui/GridListInPage';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { Modal } from '@dimensiondev/ui/Modal';
-import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { ResponsiveModal } from '@dimensiondev/ui/ResponsiveModal';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
@@ -355,36 +353,22 @@ function GifPickerInner<T>({
         );
     }
 
-    if (isMedium) {
-        return (
-            <Modal
-                open={open}
-                size="md"
-                className="h-[min(680px,calc(100vh-32px))]"
-                title={resolvedTitle}
-                enableClose
-                disableDialogClose={false}
-                panelClassName="flex min-h-0 flex-1 flex-col overflow-hidden !p-0 !pt-0"
-                onClose={onClose}
-            >
-                {content}
-            </Modal>
-        );
-    }
-
     return (
-        <BottomSheet
+        <ResponsiveModal
             open={open}
-            enableOverflow={false}
-            dialogPanelClassName="!inset-x-3 !bottom-2 !p-0 !pt-8"
             onClose={onClose}
+            title={resolvedTitle}
+            size="md"
+            enableClose
+            disableDialogClose={false}
+            className="h-[min(680px,calc(100vh-32px))]"
+            panelClassName="flex min-h-0 flex-1 flex-col overflow-hidden !p-0 !pt-0"
+            enableOverflow={false}
+            sheetClassName="!inset-x-3 !bottom-2 !p-0 !pt-8"
+            sheetContentClassName="h-[min(680px,75dvh)] overflow-hidden"
         >
-            <div className="flex h-[min(680px,75dvh)] min-h-0 flex-col overflow-hidden">
-                {/* Sheet already has a drag handle + backdrop dismiss; no close control. */}
-                <ModalTitle title={resolvedTitle} enableClose={false} />
-                {content}
-            </div>
-        </BottomSheet>
+            {content}
+        </ResponsiveModal>
     );
 }
 

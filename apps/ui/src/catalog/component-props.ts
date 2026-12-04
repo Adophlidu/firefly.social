@@ -509,6 +509,70 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
             description: 'Class name for the container that centres the panel',
         },
     ],
+    'responsive-modal': [
+        {
+            name: 'open',
+            type: 'boolean',
+            description: 'Controls visibility on both breakpoints',
+        },
+        {
+            name: 'onClose',
+            type: '() => void',
+            description: 'Called by desktop close, sheet backdrop / Escape, and optional sheet back flows that dismiss',
+        },
+        {
+            name: 'title',
+            type: 'ReactNode',
+            description: 'Required heading for both the desktop Modal and the sheet ModalTitle',
+        },
+        {
+            name: 'enableClose',
+            type: 'boolean',
+            default: 'true',
+            description: 'Desktop title-bar close only; the sheet never shows close (handle + backdrop dismiss)',
+        },
+        {
+            name: 'enableBack',
+            type: 'boolean',
+            default: 'false',
+            description: 'Shows back on both breakpoints for multi-step flows',
+        },
+        {
+            name: 'onBack',
+            type: '() => void',
+            description: 'Called by the back button',
+        },
+        {
+            name: 'size',
+            type: '"xs" | "sm" | "md" | "lg"',
+            description: 'Desktop Modal panel width',
+        },
+        {
+            name: 'sheetClassName',
+            type: 'string',
+            description: 'BottomSheet dialogPanelClassName',
+        },
+        {
+            name: 'sheetTitleClassName',
+            type: 'string',
+            description: 'Class on the sheet ModalTitle',
+        },
+        {
+            name: 'sheetBodyClassName',
+            type: 'string',
+            description: 'Class on the sheet body wrapper around children',
+        },
+        {
+            name: 'sheetContentClassName',
+            type: 'string',
+            description: 'Class on the flex column wrapping sheet title + body (height / overflow)',
+        },
+        {
+            name: 'enableOverflow',
+            type: 'boolean',
+            description: 'Forwarded to BottomSheet; desktop ignores it',
+        },
+    ],
     'modal-parts': [
         {
             name: 'ModalPanel size',

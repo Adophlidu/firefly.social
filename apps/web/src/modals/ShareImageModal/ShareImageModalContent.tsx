@@ -4,7 +4,6 @@ import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { DownloadIcon } from '@dimensiondev/icons/DownloadIcon';
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { copyImageToClipboard, supportsImageClipboard } from '@dimensiondev/utils/copyImageToClipboard';
 import { delay } from '@dimensiondev/utils/delay';
@@ -20,8 +19,6 @@ interface ShareImageModalContentProps {
     aspectRatio?: string;
     fileName?: string;
     enableCopy?: boolean;
-    /** Desktop dialog needs an explicit close; BottomSheet uses the drag handle instead. */
-    showClose?: boolean;
     onPost?: () => void | Promise<void>;
     onClose: () => void;
 }
@@ -113,14 +110,6 @@ export const ShareImageModalContent = memo(function ShareImageModalContent(props
 
     return (
         <div>
-            <div className="relative flex h-14 items-center justify-center px-4">
-                {props.showClose === false ? null : (
-                    <CloseButton className="absolute left-4 top-1/2 -translate-y-1/2" onClick={props.onClose} />
-                )}
-                <span className="text-lg font-bold leading-[22px] text-main">
-                    <Trans>Share image</Trans>
-                </span>
-            </div>
             <div className="no-scrollbar relative mx-5 max-h-[60vh] overflow-y-auto rounded-xl">
                 {loading || hasError ? (
                     <div className="absolute inset-0 z-1 flex items-center justify-center bg-bgModal">

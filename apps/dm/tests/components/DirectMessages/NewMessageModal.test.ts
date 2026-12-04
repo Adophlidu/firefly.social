@@ -14,12 +14,10 @@ vi.mock('#/components/DirectMessages/ContactAvatar.js', () => ({ ContactAvatar: 
 vi.mock('#/components/DirectMessages/useDebouncedDmSearch.js', () => ({
     useDebouncedDmSearch: (value: string) => value,
 }));
-vi.mock('@dimensiondev/ui/Modal', () => ({
-    Modal: ({ children, open }: { children: ReactNode; open: boolean }) => (open ? children : null),
+vi.mock('@dimensiondev/ui/ResponsiveModal', () => ({
+    ResponsiveModal: ({ children, open }: { children: ReactNode; open: boolean }) => (open ? children : null),
 }));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
-vi.mock('@dimensiondev/ui/ModalTitle', () => ({ ModalTitle: () => null }));
-vi.mock('@dimensiondev/ui/BottomSheet', () => ({ BottomSheet: ({ children }: { children: ReactNode }) => children }));
 vi.mock('@dimensiondev/ui/VirtualList', () => ({
     VirtualList: ({
         atBottomStateChange,
@@ -40,7 +38,6 @@ vi.mock('@dimensiondev/ui/VirtualList', () => ({
 vi.mock('#/hooks/useDirectMessages.js', () => ({
     useDmProfileSearch: (...args: unknown[]) => profileSearchMock(...args),
 }));
-vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({ useIsMedium: () => true }));
 
 const account = '0xCurrent';
 const contacts: DirectMessageContact[] = [
