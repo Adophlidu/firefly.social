@@ -20,10 +20,10 @@ export const PreviewContent = memo<PreviewContentProps>(function PreviewContent(
                 key={asset.uri}
                 src={asset.uri}
                 alt={asset.alt ?? asset.title ?? ''}
-                width={1000}
-                height={1000}
+                width={asset.width ?? 1000}
+                height={asset.height ?? 1000}
                 onClick={(e) => e.stopPropagation()}
-                className="max-h-[calc(100vh-110px)] w-auto object-contain max-md:h-[calc(calc(100vh-env(safe-area-inset-bottom)-env(safe-area-inset-top)-90px))] max-md:max-w-[calc(100%-30px)]"
+                className="max-h-[calc(100vh-110px)] w-auto object-contain max-md:h-auto max-md:max-h-[100dvh] max-md:max-w-full"
             />
         );
     }
