@@ -17,19 +17,16 @@ interface RecipientAvatarProps {
 
 export const RecipientAvatar = memo<RecipientAvatarProps>(function RecipientAvatar({ recipient }) {
     const ensAvatar = recipient.ens ? recipient.avatar : undefined;
-    // Image's default rectangle placeholder looks odd in a tip address list; fall back to the wallet glyph instead.
+    // Image returns null (without onError) when the URL is already in the shared
+    // failure tracker, so keep the wallet glyph underneath as the always-visible fallback.
     const [failedAvatar, setFailedAvatar] = useState<string | null>(null);
     const showAvatar = !!ensAvatar && ensAvatar !== failedAvatar;
     const isEvm = recipient.networkType === NetworkType.Ethereum;
 
     return (
         <div className="relative size-10 shrink-0">
-            <div
-                className={cn(
-                    'flex size-full items-center justify-center overflow-hidden rounded-full',
-                    !showAvatar ? 'bg-highlight/10 text-highlight' : '',
-                )}
-            >
+            <div className="relative flex size-full items-center justify-center overflow-hidden rounded-full bg-highlight/10 text-highlight">
+                <WalletIcon variant="filled" width={22} height={22} />
                 {showAvatar && ensAvatar ? (
                     <Image
                         width={40}
@@ -37,12 +34,10 @@ export const RecipientAvatar = memo<RecipientAvatarProps>(function RecipientAvat
                         alt={recipient.displayName || 'Tip'}
                         src={ensAvatar}
                         fallback={false}
-                        className="size-full object-cover"
+                        className="absolute inset-0 size-full object-cover"
                         onError={() => setFailedAvatar(ensAvatar)}
                     />
-                ) : (
-                    <WalletIcon variant="filled" width={22} height={22} />
-                )}
+                ) : null}
             </div>
             <div
                 className={cn(
