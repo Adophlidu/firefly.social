@@ -20,6 +20,10 @@ describe('Explore navigation architecture', () => {
 
         const exploreLayout = readSource('src/app/[locale]/(normal)/(explore)/layout.tsx');
         expect(exploreLayout).toContain('<ExploreSubnav />');
+        // Subnav is a sticky sibling of ContentHeader (not inside it), matching
+        // predictions/category so the strip can pin after the mobile header collapses.
+        expect(exploreLayout).toMatch(/ContentHeader>[\s\S]*<\/ContentHeader>\s*<div className="sticky/);
+        expect(exploreLayout).not.toMatch(/<ContentHeader>[\s\S]*<ExploreSubnav \/>[\s\S]*<\/ContentHeader>/);
     });
 
     it('prerenders the fixed prediction landing routes from the leaf page', () => {
