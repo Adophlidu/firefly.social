@@ -3969,9 +3969,6 @@ msgstr "Mapa {0}"
 msgid "Sets"
 msgstr "Sets"
 
-msgid "Mobile App"
-msgstr "Aplicación Móvil"
-
 msgid "Scan this QR code and confirm on your Farcaster mobile app to start using your public profile."
 msgstr "Escanea este código QR y confirma en tu aplicación móvil de Farcaster para comenzar a usar tu perfil público."
 

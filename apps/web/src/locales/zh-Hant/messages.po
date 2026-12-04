@@ -3951,9 +3951,6 @@ msgstr "地圖 {0}"
 msgid "Sets"
 msgstr "盤數"
 
-msgid "Mobile App"
-msgstr "行動版應用"
-
 msgid "Scan this QR code and confirm on your Farcaster mobile app to start using your public profile."
 msgstr "掃描此二維碼，並在 Farcaster 行動版應用中確認，即可開始使用你的帳戶。"
 

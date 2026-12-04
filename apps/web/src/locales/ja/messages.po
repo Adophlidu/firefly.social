@@ -3951,9 +3951,6 @@ msgstr "マップ {0}"
 msgid "Sets"
 msgstr "セット"
 
-msgid "Mobile App"
-msgstr "モバイルアプリ"
-
 msgid "Scan this QR code and confirm on your Farcaster mobile app to start using your public profile."
 msgstr "この QR コードをスキャンし、Farcaster モバイルアプリで確認してパブリックプロフィールの使用を開始してください。"
 
