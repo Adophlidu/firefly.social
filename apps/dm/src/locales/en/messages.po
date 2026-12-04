@@ -2001,6 +2001,9 @@ msgstr "Made {etherscanCount} Etherscan requests"
 msgid "Declined"
 msgstr "Declined"
 
+msgid "Menu"
+msgstr "Menu"
+
 msgid "BTC Mining Difficulty"
 msgstr "BTC Mining Difficulty"
 

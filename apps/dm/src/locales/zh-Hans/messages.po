@@ -1984,6 +1984,9 @@ msgstr "已发起 {etherscanCount} 次 Etherscan 请求"
 msgid "Declined"
 msgstr "已拒绝"
 
+msgid "Menu"
+msgstr ""
+
 msgid "BTC Mining Difficulty"
 msgstr "BTC 挖矿难度"
 

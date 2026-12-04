@@ -2002,6 +2002,9 @@ msgstr "Hizo {etherscanCount} solicitudes a Etherscan"
 msgid "Declined"
 msgstr "Rechazado"
 
+msgid "Menu"
+msgstr ""
+
 msgid "BTC Mining Difficulty"
 msgstr "Dificultad de minería de BTC"
 
