@@ -59,6 +59,25 @@ describe('OfficialSocialMedia.getSuggestedFollows', () => {
         expect(result.nextIndicator?.id).toBe('2');
     });
 
+    it('signed out: leaves out an all-digit handle, which would be read as a user id', async () => {
+        mocks.getTwitterTopPeople.mockResolvedValue({ items: [makePeople('123456'), makePeople('kaepora')] });
+
+        const result = await officialSocialMediaProvider.getSuggestedFollows();
+
+        expect(result.data.map((x) => x.profileId)).toEqual(['kaepora']);
+    });
+
+    it('signed in: keeps an all-digit handle, since it is looked up as a username', async () => {
+        mocks.holder.session = {};
+        mocks.getTwitterTopPeople.mockResolvedValue({ items: [makePeople('123456')] });
+        mocks.fetch.mockResolvedValue({ success: true, data: [makeUser('987', '123456')] });
+
+        const result = await officialSocialMediaProvider.getSuggestedFollows();
+
+        expect(JSON.parse(mocks.fetch.mock.calls[0][1].body)).toEqual({ usernames: ['123456'] });
+        expect(result.data.map((x) => [x.profileId, x.handle])).toEqual([['987', '123456']]);
+    });
+
     it('signed in: swaps in the real profiles by handle, ignoring case, and drops unresolved ones', async () => {
         mocks.holder.session = {};
         mocks.fetch.mockResolvedValue({

@@ -185,7 +185,13 @@ class OfficialSocialMedia implements Provider {
                 nextIndicator,
             );
         }
-        return createPageable(data, createIndicator(indicator), nextIndicator);
+        // Without a session the handle stands in for the id, and an all-digit handle (X allows them)
+        // would be read as another user's id by id-or-handle lookups: leave those out.
+        return createPageable(
+            data.filter((x) => x.profileId !== x.handle || !isNumericalProfileId(x.handle)),
+            createIndicator(indicator),
+            nextIndicator,
+        );
     }
 
     async discoverPostsById(
