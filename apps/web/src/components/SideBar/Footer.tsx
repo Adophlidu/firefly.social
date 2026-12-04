@@ -1,6 +1,5 @@
 'use client';
 
-import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { UsersIcon } from '@dimensiondev/icons/UsersIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -10,7 +9,6 @@ import { delay } from '@dimensiondev/utils/delay';
 import { Trans, useLingui } from '@lingui/react/macro';
 
 import { AccountConnectButton } from '#/components/AccountConnectButton.js';
-import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
@@ -42,39 +40,31 @@ export function Footer({ collapsed = false, sticky = false }: { collapsed?: bool
         >
             <span aria-hidden className="sidebar-compact-only mb-3 ml-1 block w-8 border-t border-line" />
             {sticky ? (
-                <div className="flex flex-col gap-4">
-                    <OpenFireflyAppButton className="flex min-h-12 w-full items-center gap-x-4 rounded-lg px-2 py-3 text-xl font-bold leading-7 text-fireflyBrand">
-                        <ExternalLinkIcon width={24} height={24} />
-                        <span>
-                            <Trans>Mobile App</Trans>
-                        </span>
-                    </OpenFireflyAppButton>
-                    {isLoginFirefly || isLogin ? (
-                        <AccountConnectButton
-                            fullWidth
-                            onClick={async () => {
-                                updateSidebarOpen(false);
-                                await delay(300);
-                                openLoginModalWithGuard();
-                                await restoreFarcasterAccountsIfNeeded(farcasterAccounts);
-                            }}
-                        />
-                    ) : (
-                        <ClickableButton
-                            disabled={isLoading}
-                            className="flex min-h-12 w-full items-center justify-center gap-3 whitespace-nowrap rounded-full border border-transparent bg-lightMain px-4 text-xl font-bold leading-7 text-primaryBottom"
-                            onClick={async () => {
-                                updateSidebarOpen(false);
-                                await delay(300);
-                                openLoginModalWithGuard();
-                            }}
-                            aria-label={t`Sign In`}
-                        >
-                            {isLoading ? <LoadingIcon size="md" /> : <UsersIcon className="size-6 shrink-0" />}
-                            <Trans>Sign In</Trans>
-                        </ClickableButton>
-                    )}
-                </div>
+                isLoginFirefly || isLogin ? (
+                    <AccountConnectButton
+                        fullWidth
+                        onClick={async () => {
+                            updateSidebarOpen(false);
+                            await delay(300);
+                            openLoginModalWithGuard();
+                            await restoreFarcasterAccountsIfNeeded(farcasterAccounts);
+                        }}
+                    />
+                ) : (
+                    <ClickableButton
+                        disabled={isLoading}
+                        className="flex min-h-12 w-full items-center justify-center gap-3 whitespace-nowrap rounded-full border border-transparent bg-lightMain px-4 text-xl font-bold leading-7 text-primaryBottom"
+                        onClick={async () => {
+                            updateSidebarOpen(false);
+                            await delay(300);
+                            openLoginModalWithGuard();
+                        }}
+                        aria-label={t`Sign In`}
+                    >
+                        {isLoading ? <LoadingIcon size="md" /> : <UsersIcon className="size-6 shrink-0" />}
+                        <Trans>Sign In</Trans>
+                    </ClickableButton>
+                )
             ) : isLoginFirefly || isLogin ? (
                 <div className="flex flex-col items-start gap-6">
                     <AccountConnectButton
