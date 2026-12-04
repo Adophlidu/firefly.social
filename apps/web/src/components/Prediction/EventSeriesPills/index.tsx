@@ -163,8 +163,11 @@ export const EventSeriesPills = memo<EventSeriesPillsProps>(function EventSeries
     const showEnded = !!currentEvent.closed;
     const endedLabel = formatSeriesEventTime(currentLogic, { shouldShowTime: false });
 
+    // Only crypto events get buttons here: everywhere else PredictionSingleChart already renders them
+    // under the probability chart, and a second row would duplicate them (e.g. ITF tennis matches).
     const showBuyButtons =
         isActive &&
+        !!currentEvent.cryptoData?.name &&
         currentEvent.markets.length === 1 &&
         PLATFORMS_SUPPORTING_ORDER_BOOK.includes(currentEvent.platform) &&
         !currentEvent.markets[0].isResolved &&
