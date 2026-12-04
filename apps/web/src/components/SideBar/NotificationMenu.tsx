@@ -52,7 +52,7 @@ export const NotificationMenu = memo<NotificationMenuProps>(function Notificatio
                 // Unread items keep the looping swing on the dotted bell (never the current route, so
                 // never selected); the hover ring only plays on the plain outline bell.
                 hasNewNotification ? (
-                    <span className="relative flex size-5 items-center justify-center">
+                    <span className="relative flex size-6 items-center justify-center md:size-5 [&>svg]:size-6 md:[&>svg]:size-5">
                         <NotificationUnreadIcon className="swing-animation" width={size} height={size} />
                     </span>
                 ) : (

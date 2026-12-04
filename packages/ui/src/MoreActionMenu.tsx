@@ -20,6 +20,7 @@ import {
     type ElementType,
     isValidElement,
     type MouseEvent,
+    type ReactElement,
     type ReactNode,
     useCallback,
     useEffect,
@@ -223,6 +224,28 @@ function toSheetContent(node: ReactNode, close: () => void): ReactNode {
 }
 
 /**
+ * Call sites often wrap Headless `MenuButton` in `Tooltip` (or another single-child shell).
+ * The mobile sheet path has no Headless `Menu`, so we have to find that `MenuButton`, swap it
+ * for a plain button, and rebuild the wrappers around the replacement.
+ */
+function findHeadlessMenuButton(
+    node: ReactNode,
+): { menuButton: ReactElement; rebuild: (replacement: ReactElement) => ReactNode } | null {
+    if (!isValidElement(node)) return null;
+    if (node.type === MenuButton) {
+        return { menuButton: node, rebuild: (replacement) => replacement };
+    }
+    const child = (node.props as { children?: ReactNode }).children;
+    if (!isValidElement(child)) return null;
+    const nested = findHeadlessMenuButton(child);
+    if (!nested) return null;
+    return {
+        menuButton: nested.menuButton,
+        rebuild: (replacement) => cloneElement(node, undefined, nested.rebuild(replacement)),
+    };
+}
+
+/**
  * Mobile sheet shell: own open state + BottomSheet, no Headless `Menu`. A Headless menu
  * wrapped around BottomSheet's Dialog loses focus to the dialog and closes before the sheet
  * can be used; call sites still pass the same `MenuGroup` / `MenuItem` children and we flatten
@@ -274,44 +297,47 @@ function MobileSheetMoreActionMenu({
     const sheetBody = toSheetContent(renderPanelChildren(children, ctx), close);
 
     let trigger: ReactNode;
-    if (
+    const headlessTrigger = menuButton ? findHeadlessMenuButton(menuButton) : null;
+    if (headlessTrigger) {
+        // Headless `MenuButton` needs a live `Menu`; swap it for a plain button that toggles the sheet.
+        const headlessProps = headlessTrigger.menuButton.props as {
+            className?: string;
+            disabled?: boolean;
+            'aria-label'?: string;
+            onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
+            children?: ReactNode | ((bag: { open: boolean }) => ReactNode);
+        };
+        const label =
+            typeof headlessProps.children === 'function' ? headlessProps.children({ open }) : headlessProps.children;
+        trigger = headlessTrigger.rebuild(
+            <button
+                type="button"
+                disabled={disabled || headlessProps.disabled}
+                className={headlessProps.className}
+                aria-label={headlessProps['aria-label']}
+                aria-haspopup="dialog"
+                aria-expanded={open}
+                onClick={(event) => {
+                    handleTriggerClick(event);
+                    headlessProps.onClick?.(event);
+                }}
+            >
+                {label}
+            </button>,
+        );
+    } else if (
         menuButton &&
         isValidElement<{
             onClick?: (event: MouseEvent<HTMLElement>) => void;
             children?: ReactNode;
         }>(menuButton)
     ) {
-        // Headless `MenuButton` needs a live `Menu`; swap it for a plain button that toggles the sheet.
-        if (menuButton.type === MenuButton) {
-            const headlessProps = menuButton.props as {
-                className?: string;
-                disabled?: boolean;
-                children?: ReactNode | ((bag: { open: boolean }) => ReactNode);
-            };
-            const label =
-                typeof headlessProps.children === 'function'
-                    ? headlessProps.children({ open })
-                    : headlessProps.children;
-            trigger = (
-                <button
-                    type="button"
-                    disabled={disabled || headlessProps.disabled}
-                    className={headlessProps.className}
-                    aria-haspopup="dialog"
-                    aria-expanded={open}
-                    onClick={handleTriggerClick}
-                >
-                    {label}
-                </button>
-            );
-        } else {
-            trigger = cloneElement(menuButton, {
-                onClick: (event: MouseEvent<HTMLElement>) => {
-                    handleTriggerClick(event);
-                    menuButton.props.onClick?.(event);
-                },
-            });
-        }
+        trigger = cloneElement(menuButton, {
+            onClick: (event: MouseEvent<HTMLElement>) => {
+                handleTriggerClick(event);
+                menuButton.props.onClick?.(event);
+            },
+        });
     } else {
         const defaultTrigger = (
             <button

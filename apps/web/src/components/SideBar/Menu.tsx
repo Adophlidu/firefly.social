@@ -76,151 +76,143 @@ export const Menu = memo(function Menu({ collapsed = false, footer = 'embedded' 
                 'min-h-[658px]': footer === 'embedded',
             })}
         >
-            <menu role="list" className="flex flex-1 flex-col gap-y-7">
-                <li className="flex overflow-hidden">
-                    <menu role="list" className="w-full overflow-hidden">
-                        <HomeEntry collapsed={collapsed} />
-                        {compact([
-                            {
-                                href: PageRoute.Explore,
-                                name: <Trans>Explore</Trans>,
-                                match: () => pathname.startsWith(PageRoute.Explore),
-                            },
-                            FEATURE_FLAGS.perpetuals
-                                ? {
-                                      href: toPerpsMarketPath(DEFAULT_PERPS_MARKET),
-                                      name: <Trans>Perpetuals</Trans>,
-                                      iconName: 'perpetuals' as const,
-                                      selectedIcon: PerpetualsIcon,
-                                      match: () => pathname.startsWith(PageRoute.Perpetuals),
-                                  }
-                                : null,
-                            {
-                                href: PageRoute.PredictionCategory,
-                                name: <Trans>Predictions</Trans>,
-                                match: () => pathname.startsWith(PageRoute.PredictionCategory),
-                            },
-                            FEATURE_FLAGS.messages
-                                ? {
-                                      href: PageRoute.Messages,
-                                      name: <Trans>Messages</Trans>,
-                                      match: () => isRoutePathname(pathname, PageRoute.Messages),
-                                  }
-                                : null,
-                            showAccountMenus
-                                ? {
-                                      href: PageRoute.Notifications,
-                                      name: <Trans>Notifications</Trans>,
-                                      match: () => pathname.startsWith(PageRoute.Notifications),
-                                      signedInOnly: true,
-                                  }
-                                : null,
-                            showAccountMenus
-                                ? {
-                                      href: PageRoute.Bookmarks,
-                                      name: <Trans>Bookmarks</Trans>,
-                                      match: () => isRoutePathname(pathname, PageRoute.Bookmarks),
-                                      signedInOnly: true,
-                                  }
-                                : null,
-                            showAccountMenus && isChatEnabled
-                                ? {
-                                      href: PageRoute.Chat,
-                                      name: <Trans>Firefly AI</Trans>,
-                                      match: () => isRoutePathname(pathname, PageRoute.Chat),
-                                      signedInOnly: true,
-                                  }
-                                : null,
-                            showAccountMenus
-                                ? {
-                                      href: '/profile',
-                                      name: <Trans>Profile</Trans>,
-                                      signedInOnly: true,
-                                  }
-                                : null,
-                            {
-                                href: PageRoute.Events,
-                                name: <Trans>Exclusive Events</Trans>,
-                                match: () => isRoutePathname(pathname, PageRoute.Events),
-                            },
-                            {
-                                // settingsHref changes after mount; a stable key avoids remounting the row.
-                                key: 'settings',
-                                href: settingsHref,
-                                name: <Trans>Settings</Trans>,
-                                iconName: 'settings' as const,
-                                selectedIcon: SettingsIcon,
-                                match: () => isRoutePathname(pathname, PageRoute.Settings),
-                            },
-                        ]).map((item) => {
-                            const isSelected = Boolean(item.match?.());
-                            const isPerpetuals = item.href.startsWith(`${PageRoute.Perpetuals}/`);
-                            // A stale `firefly_session_hint=1` cookie keeps these rows painted for a
-                            // visitor who turns out to be signed out, so the reserved space must stay
-                            // inert until the session resolves — otherwise the links are live.
-                            const isReserved = Boolean(reservesAccountMenus && item.signedInOnly);
+            {/* Single list: the old outer menu + lone wrapper <li> was leftover from when
+                the rail had multiple top-level sections; keep overflow-hidden for collapse. */}
+            <menu role="list" className="w-full flex-1 overflow-hidden">
+                <HomeEntry collapsed={collapsed} />
+                {compact([
+                    {
+                        href: PageRoute.Explore,
+                        name: <Trans>Explore</Trans>,
+                        match: () => pathname.startsWith(PageRoute.Explore),
+                    },
+                    FEATURE_FLAGS.perpetuals
+                        ? {
+                              href: toPerpsMarketPath(DEFAULT_PERPS_MARKET),
+                              name: <Trans>Perpetuals</Trans>,
+                              iconName: 'perpetuals' as const,
+                              selectedIcon: PerpetualsIcon,
+                              match: () => pathname.startsWith(PageRoute.Perpetuals),
+                          }
+                        : null,
+                    {
+                        href: PageRoute.PredictionCategory,
+                        name: <Trans>Predictions</Trans>,
+                        match: () => pathname.startsWith(PageRoute.PredictionCategory),
+                    },
+                    FEATURE_FLAGS.messages
+                        ? {
+                              href: PageRoute.Messages,
+                              name: <Trans>Messages</Trans>,
+                              match: () => isRoutePathname(pathname, PageRoute.Messages),
+                          }
+                        : null,
+                    showAccountMenus
+                        ? {
+                              href: PageRoute.Notifications,
+                              name: <Trans>Notifications</Trans>,
+                              match: () => pathname.startsWith(PageRoute.Notifications),
+                              signedInOnly: true,
+                          }
+                        : null,
+                    showAccountMenus
+                        ? {
+                              href: PageRoute.Bookmarks,
+                              name: <Trans>Bookmarks</Trans>,
+                              match: () => isRoutePathname(pathname, PageRoute.Bookmarks),
+                              signedInOnly: true,
+                          }
+                        : null,
+                    showAccountMenus && isChatEnabled
+                        ? {
+                              href: PageRoute.Chat,
+                              name: <Trans>Firefly AI</Trans>,
+                              match: () => isRoutePathname(pathname, PageRoute.Chat),
+                              signedInOnly: true,
+                          }
+                        : null,
+                    showAccountMenus
+                        ? {
+                              href: '/profile',
+                              name: <Trans>Profile</Trans>,
+                              signedInOnly: true,
+                          }
+                        : null,
+                    {
+                        href: PageRoute.Events,
+                        name: <Trans>Exclusive Events</Trans>,
+                        match: () => isRoutePathname(pathname, PageRoute.Events),
+                    },
+                    {
+                        // settingsHref changes after mount; a stable key avoids remounting the row.
+                        key: 'settings',
+                        href: settingsHref,
+                        name: <Trans>Settings</Trans>,
+                        iconName: 'settings' as const,
+                        selectedIcon: SettingsIcon,
+                        match: () => isRoutePathname(pathname, PageRoute.Settings),
+                    },
+                ]).map((item) => {
+                    const isSelected = Boolean(item.match?.());
+                    const isPerpetuals = item.href.startsWith(`${PageRoute.Perpetuals}/`);
+                    // A stale `firefly_session_hint=1` cookie keeps these rows painted for a
+                    // visitor who turns out to be signed out, so the reserved space must stay
+                    // inert until the session resolves — otherwise the links are live.
+                    const isReserved = Boolean(reservesAccountMenus && item.signedInOnly);
 
-                            return (
-                                <li
-                                    className={cn('flex w-full rounded-lg text-main outline-none', {
-                                        'pointer-events-none': isReserved,
-                                    })}
-                                    key={item.key ?? item.href}
-                                    aria-disabled={isReserved || undefined}
-                                    data-session-only={isReserved ? '' : undefined}
-                                    onClick={() => {
-                                        if (isPerpetuals) capturePerpsEvent(EventId.PERPS_CLICK, {});
-                                        updateSidebarOpen(false);
-                                    }}
-                                >
-                                    {{
-                                        [PageRoute.Events]: (
-                                            <ExclusiveEvents isSelected={isSelected} collapsed={collapsed} />
-                                        ),
-                                        [PageRoute.Profile]: <Profile collapsed={collapsed} />,
-                                        [PageRoute.Notifications]: (
-                                            <NotificationMenu isSelected={isSelected} collapsed={collapsed} />
-                                        ),
-                                        [PageRoute.Messages]: (
-                                            <MessagesMenu isSelected={isSelected} collapsed={collapsed} />
-                                        ),
-                                        [PageRoute.Chat]: <ChatMenu isSelected={isSelected} collapsed={collapsed} />,
-                                        [PageRoute.Bookmarks]: (
-                                            <BookmarkMenu isSelected={isSelected} collapsed={collapsed} />
-                                        ),
-                                        [PageRoute.Explore]: (
-                                            <ExploreEntranceMenu isSelected={isSelected} collapsed={collapsed} />
-                                        ),
-                                        [PageRoute.PredictionCategory]: (
-                                            <PredictionMenu isSelected={isSelected} collapsed={collapsed} />
-                                        ),
-                                    }[item.href] ?? (
-                                        <BaseMenuItem
-                                            href={item.href}
-                                            isSelected={isSelected}
-                                            collapsed={collapsed}
-                                            menuName={item.name}
-                                            icon={
-                                                item.iconName && item.selectedIcon ? (
-                                                    <MenuIcon
-                                                        name={item.iconName}
-                                                        SelectedIcon={item.selectedIcon}
-                                                        isSelected={isSelected}
-                                                    />
-                                                ) : (
-                                                    <></>
-                                                )
-                                            }
-                                            LinkComponent={Link}
-                                        />
-                                    )}
-                                </li>
-                            );
-                        })}
+                    return (
+                        <li
+                            className={cn('flex w-full rounded-lg text-main outline-none', {
+                                'pointer-events-none': isReserved,
+                            })}
+                            key={item.key ?? item.href}
+                            aria-disabled={isReserved || undefined}
+                            data-session-only={isReserved ? '' : undefined}
+                            onClick={() => {
+                                if (isPerpetuals) capturePerpsEvent(EventId.PERPS_CLICK, {});
+                                updateSidebarOpen(false);
+                            }}
+                        >
+                            {{
+                                [PageRoute.Events]: <ExclusiveEvents isSelected={isSelected} collapsed={collapsed} />,
+                                [PageRoute.Profile]: <Profile collapsed={collapsed} />,
+                                [PageRoute.Notifications]: (
+                                    <NotificationMenu isSelected={isSelected} collapsed={collapsed} />
+                                ),
+                                [PageRoute.Messages]: <MessagesMenu isSelected={isSelected} collapsed={collapsed} />,
+                                [PageRoute.Chat]: <ChatMenu isSelected={isSelected} collapsed={collapsed} />,
+                                [PageRoute.Bookmarks]: <BookmarkMenu isSelected={isSelected} collapsed={collapsed} />,
+                                [PageRoute.Explore]: (
+                                    <ExploreEntranceMenu isSelected={isSelected} collapsed={collapsed} />
+                                ),
+                                [PageRoute.PredictionCategory]: (
+                                    <PredictionMenu isSelected={isSelected} collapsed={collapsed} />
+                                ),
+                            }[item.href] ?? (
+                                <BaseMenuItem
+                                    href={item.href}
+                                    isSelected={isSelected}
+                                    collapsed={collapsed}
+                                    menuName={item.name}
+                                    icon={
+                                        item.iconName && item.selectedIcon ? (
+                                            <MenuIcon
+                                                name={item.iconName}
+                                                SelectedIcon={item.selectedIcon}
+                                                isSelected={isSelected}
+                                            />
+                                        ) : (
+                                            <></>
+                                        )
+                                    }
+                                    LinkComponent={Link}
+                                />
+                            )}
+                        </li>
+                    );
+                })}
 
-                        <Post collapsed={collapsed} />
-                    </menu>
-                </li>
+                <Post collapsed={collapsed} />
             </menu>
             {footer === 'embedded' ? <Footer collapsed={collapsed} /> : null}
         </nav>
