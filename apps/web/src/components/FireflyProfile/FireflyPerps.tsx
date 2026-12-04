@@ -8,6 +8,7 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { PerpsCoinIcon } from '@dimensiondev/ui/PerpsCoinIcon';
+import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { t } from '@lingui/core/macro';
@@ -170,6 +171,18 @@ interface PerpsPositionsListProps {
     className?: string;
 }
 
+function getPositionItemContent(
+    position: Position,
+    szDecimalsByCoin: Map<string, number>,
+    owner: PositionOwner | undefined,
+) {
+    return (
+        <div className="pb-3">
+            <PositionCard position={position} szDecimals={szDecimalsByCoin.get(position.coin)} owner={owner} />
+        </div>
+    );
+}
+
 /** Open positions of an address across every Hyperliquid dex. */
 export const PerpsPositionsList = memo(function PerpsPositionsList({
     address,
@@ -177,21 +190,19 @@ export const PerpsPositionsList = memo(function PerpsPositionsList({
     className,
 }: PerpsPositionsListProps) {
     const { positions, szDecimalsByCoin, isLoading } = usePerpsOpenPositions(address);
+    const positionOwner = owner && address ? { ...owner, address } : undefined;
 
     if (isLoading) return <Loading />;
     if (!positions.length) return <NoResultsFallback size="md" message={<Trans>No open positions</Trans>} />;
 
     return (
-        <div className={cn('flex flex-col gap-3', className)}>
-            {positions.map((position) => (
-                <PositionCard
-                    key={position.coin}
-                    position={position}
-                    szDecimals={szDecimalsByCoin.get(position.coin)}
-                    owner={owner && address ? { ...owner, address } : undefined}
-                />
-            ))}
-        </div>
+        <VirtualList
+            className={className}
+            data={positions}
+            useWindowScroll
+            computeItemKey={(_index, position) => position.coin}
+            itemContent={(_index, position) => getPositionItemContent(position, szDecimalsByCoin, positionOwner)}
+        />
     );
 });
 

@@ -575,7 +575,8 @@ const PerpsProfileContent = memo(function PerpsProfileContent({ address }: { add
                     </UnderlineTab>
                 ))}
             </UnderlineTabs>
-            <div className="p-4">
+            {/* min-h keeps the page tall enough while a panel loads, so the browser never clamps the scroll up. */}
+            <div className="min-h-screen p-4">
                 <PerpsProfileTabContent
                     tab={tab}
                     address={address}
