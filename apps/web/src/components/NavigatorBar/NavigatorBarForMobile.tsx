@@ -5,8 +5,8 @@ import FireflyIcon from '@dimensiondev/assets/firefly.svg';
 import { PageRoute } from '@dimensiondev/enums';
 import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
-import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { cn } from '@dimensiondev/utils/cn';
@@ -125,10 +125,10 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
             <header className="flex w-full items-center gap-4 px-4 py-[7px] text-main">
                 {searchMode || enableFixedBack || isSearchPage ? (
                     <div className="flex size-10 shrink-0 items-center justify-center">
-                        <BackButton
+                        <CloseButton
                             size="lg"
                             shape="circle"
-                            className="size-10 bg-lightBg"
+                            className="size-10"
                             onClick={() => {
                                 if (isSearchPage || enableFixedBack) router.back();
                                 if (!enableSearch) return;
