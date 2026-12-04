@@ -574,12 +574,11 @@ export function FireflyWallet() {
                     // Content columns leave room for it (globals.css, data-fab-clearance).
                     data-wallet-fab
                     className={cn(
-                        'absolute right-4 z-50 flex size-12 origin-bottom-right items-center justify-center rounded-2xl bg-lightBg text-main shadow-lg duration-150 lg:right-0',
+                        // Mobile opens the wallet from the tab bar / other entry points — no FAB.
+                        'absolute right-4 z-50 flex size-12 origin-bottom-right items-center justify-center rounded-2xl bg-lightBg text-main shadow-lg duration-150 max-md:hidden lg:right-0',
                         // Above a page's fixed bottom action bar, if it has one (useMobileBottomBarInset).
                         'bottom-[calc(var(--mobile-bottom-bar-height,0px)+1rem)]',
                         isOpen ? 'pointer-events-none scale-[3] opacity-0' : 'cursor-pointer',
-                        // Pages with the mobile tab bar open the wallet from its Wallet tab instead.
-                        'max-md:[body:has([data-mobile-tab-bar])_&]:hidden',
                         { 'lg:hidden': !isFabOnlyPath },
                     )}
                     // Docked, it hands over to the drawer growing out of it instead of growing away.
