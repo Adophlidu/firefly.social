@@ -40,6 +40,7 @@ export const ToggleEnableButton = memo<ToggleEnableButtonProps>(function ToggleE
         const confirmed = await openAndWaitForCloseConfirmModal({
             title: <Trans>Remove Truth Social</Trans>,
             variant: 'normal',
+            enableCloseButton: false,
             content: (
                 <div className="text-main">
                     <Trans>
@@ -71,11 +72,7 @@ export const ToggleEnableButton = memo<ToggleEnableButtonProps>(function ToggleE
     return (
         <span className="relative" ref={spanRef}>
             <SourceTab
-                className={cn(
-                    'relative block whitespace-nowrap text-base md:!h-[45px] md:!py-2.5',
-                    inProfile ? '!px-3 font-extrabold' : 'md:!px-4',
-                    className,
-                )}
+                className={cn(inProfile ? '!px-3 font-extrabold' : undefined, className)}
                 href={link}
                 isActive={isActive}
             >

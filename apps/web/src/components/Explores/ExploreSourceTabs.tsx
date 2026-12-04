@@ -34,7 +34,7 @@ export const ExploreSourceTabs = memo<ExploreSourceTabsProps>(function ExploreSo
     const hasFireflySlug = exploreTypes.some((x) => x.id === POLYMARKET_FIREFLY_SLUG);
 
     return (
-        <SourceTabs className="!static !z-auto">
+        <SourceTabs sticky={false} size="md">
             {exploreTypes.map(({ type: x, id, link, label }) => {
                 const isActive =
                     x === explore && x === ExploreType.Prediction
@@ -54,7 +54,6 @@ export const ExploreSourceTabs = memo<ExploreSourceTabsProps>(function ExploreSo
                     </NoSSR>
                 ) : (
                     <SourceTab
-                        className="whitespace-nowrap px-2 text-base md:!h-[45px] md:!py-2.5 md:px-4"
                         key={id}
                         href={href}
                         isActive={isActive}

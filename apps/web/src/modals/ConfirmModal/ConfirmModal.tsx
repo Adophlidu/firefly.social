@@ -70,6 +70,7 @@ export function ConfirmModal({ ref }: Props) {
                         <div className="flex flex-col-reverse gap-4 md:flex-row md:gap-3">
                             {props.enableCancelButton ? (
                                 <ActionButton
+                                    size="lg"
                                     variant="secondary"
                                     onClick={() => {
                                         props.onCancel?.();
@@ -81,6 +82,7 @@ export function ConfirmModal({ ref }: Props) {
                             ) : null}
                             {props.enableConfirmButton ? (
                                 <ActionButton
+                                    size="lg"
                                     variant={props.variant === 'normal' ? 'primary' : props.variant}
                                     className={props.confirmButtonClass}
                                     onClick={() => {
