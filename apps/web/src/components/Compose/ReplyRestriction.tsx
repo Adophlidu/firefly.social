@@ -16,7 +16,7 @@ export function ReplyRestriction({ restriction, setRestriction }: ReplyRestricti
     const items = useValidRestrictionTypes(availableSources);
 
     return (
-        <div className="flex flex-col rounded-lg md:bg-lightBottom md:dark:bg-darkBottom">
+        <div className="flex flex-col rounded-lg bg-lightBottom dark:bg-darkBottom">
             {items.map((type) => (
                 <div
                     key={type}

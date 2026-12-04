@@ -551,7 +551,7 @@ import { MenuItem } from '@headlessui/react';
             slug: 'more-action-menu',
             title: 'More Action Menu',
             description:
-                'Live @dimensiondev/ui/MoreActionMenu — Headless UI Menu wrapper with the standard trigger scale and panel transition. apps/web still wraps this to inject login-modal and hacked-wallet gating.',
+                'Live @dimensiondev/ui/MoreActionMenu — Headless UI Menu wrapper with the standard trigger scale and panel transition; on narrow viewports the panel opens in a BottomSheet (opt out with mobilePresentation="menu"). apps/web still wraps this to inject login-modal and hacked-wallet gating.',
             examples: [
                 {
                     render: <MoreActionMenuDemo />,

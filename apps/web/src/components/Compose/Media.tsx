@@ -8,15 +8,13 @@ import {
 } from '@dimensiondev/constants/computed';
 import { FileMimeType, MediaSource } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
 import { VideoIcon } from '@dimensiondev/icons/VideoIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
-import { Popover, Transition } from '@headlessui/react';
 import { plural, t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { type ChangeEvent, Fragment, memo, useMemo, useRef } from 'react';
+import { type ChangeEvent, memo, useMemo, useRef } from 'react';
 
 import { useUpdateImages } from '#/components/Compose/useUpdateImages.js';
 import { useUpdateVideos } from '#/components/Compose/useUpdateVideos.js';
@@ -59,8 +57,6 @@ export const Media = memo(function Media({ close }: MediaProps) {
         [close, updateImages, availableSources, type],
     );
 
-    const isMedium = useIsMedium();
-
     const [{ loading }, handleVideoChange] = useAsyncFn(
         async (event: ChangeEvent<HTMLInputElement>) => {
             const files = event.target.files;
@@ -88,7 +84,7 @@ export const Media = memo(function Media({ close }: MediaProps) {
         images.length >= maxImageCount ||
         images.filter((x) => x.file.type === FileMimeType.GIF).length >= maxGifCount;
 
-    const content = (
+    return (
         <div role="menu">
             <div>
                 <div
@@ -158,26 +154,4 @@ export const Media = memo(function Media({ close }: MediaProps) {
             </p>
         </div>
     );
-
-    if (isMedium)
-        return (
-            <Transition
-                as={Fragment}
-                enter="transition ease-out duration-200"
-                enterFrom="opacity-0 translate-y-1"
-                enterTo="opacity-100"
-                leave="transition ease-in duration-150"
-                leaveFrom="opacity-100"
-                leaveTo="opacity-0 translate-y-1"
-            >
-                <Popover.Panel
-                    static
-                    className="absolute bottom-full left-0 z-50 w-[280px] -translate-y-3 rounded-lg bg-lightBottom py-3 text-main shadow-popover dark:border dark:border-line dark:bg-darkBottom dark:shadow-none"
-                >
-                    {content}
-                </Popover.Panel>
-            </Transition>
-        );
-
-    return <>{content}</>;
 });

@@ -69,6 +69,7 @@ export function MentionsMenu({ editor, text, isDarkMode, onEdit, ...props }: Men
             menuAs="span"
             className="relative"
             loginRequired={false}
+            mobilePresentation="menu"
             menuOnClick={stopPropagation}
             menuButton={
                 <HeadlessMenuButton

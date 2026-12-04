@@ -37,9 +37,6 @@ vi.mock('#/components/Compose/ComposeActions/TakeAccountAction.js', () => ({
 vi.mock('#/components/Compose/ComposeActions/ReplyRestrictionAction.js', () => ({
     ReplyRestrictionAction: stub('restriction-action'),
 }));
-vi.mock('#/components/Compose/ComposeActions/ComposeActionPopover.js', () => ({
-    ComposeActionPopover: stub('popover'),
-}));
 vi.mock('#/components/Compose/ComposeActions/AddThread.js', () => ({ AddThread: stub('add-thread') }));
 vi.mock('#/components/Compose/ComposeActions/EmojiAction.js', () => ({ EmojiAction: stub('emoji') }));
 vi.mock('#/components/Compose/ComposeActions/MediaAction.js', () => ({ MediaAction: stub('media') }));

@@ -1,5 +1,7 @@
 'use client';
 
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { Tooltip, type TooltipProps } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { Menu, MenuButton, type MenuButtonProps, type MenuProps } from '@headlessui/react';
@@ -9,6 +11,7 @@ import {
     type ElementType,
     isValidElement,
     type MouseEvent,
+    type ReactElement,
     type ReactNode,
     useEffect,
     useRef,
@@ -73,6 +76,11 @@ export interface MoreActionMenuProps extends Omit<MenuProps<'div' | 'span'>, 'ch
     hidden?: boolean;
     /** Runs after the trigger click is stopped; call `preventDefault()` to block opening. */
     onTriggerClick?: (event: MouseEvent<HTMLButtonElement>) => void;
+    /**
+     * On narrow viewports (`!useIsMedium`), `sheet` (default) opens the panel in a `BottomSheet`.
+     * Use `menu` to keep the anchored Headless panel (e.g. an inline @-mention chip).
+     */
+    mobilePresentation?: 'sheet' | 'menu';
 }
 
 function MenuOpenSync({ open, onChange }: { open: boolean; onChange?: (open: boolean) => void }) {
@@ -128,11 +136,29 @@ function renderPanelChildren(children: MoreActionMenuProps['children'], ctx: Mor
 interface TransitionPanelProps {
     className?: string;
     transition?: boolean;
+    portal?: boolean;
+    modal?: boolean;
+    anchor?: unknown;
 }
 
 /** `data-[closed]` is the enter-from/leave-to state; the base classes are the resting state. */
 const PANEL_TRANSITION_CLASS =
     'transform-gpu transition ease-out duration-100 data-[closed]:ease-in data-[closed]:duration-75 data-[closed]:scale-95 data-[closed]:opacity-0';
+
+/** Flatten MenuGroup chrome so it does not double-card inside BottomSheet. */
+const SHEET_PANEL_CLASS = 'relative w-full min-w-0 max-w-none border-0 bg-transparent py-0 shadow-none rounded-none';
+
+function prepareSheetPanel(panel: ReactNode): ReactNode {
+    if (!isValidElement<TransitionPanelProps>(panel)) return panel;
+    return cloneElement(panel as ReactElement<TransitionPanelProps>, {
+        portal: false,
+        modal: false,
+        transition: false,
+        // Disable Floating UI so MenuItems stay inside the sheet.
+        anchor: false,
+        className: cn(panel.props.className, SHEET_PANEL_CLASS),
+    });
+}
 
 export function MoreActionMenu({
     disabled,
@@ -152,8 +178,11 @@ export function MoreActionMenu({
     menuOnClick = stopEvent,
     menuButton,
     onMenuOpenChange,
+    mobilePresentation = 'sheet',
 }: MoreActionMenuProps) {
     const { t } = useLingui();
+    const isMedium = useIsMedium();
+    const useSheet = !isMedium && mobilePresentation === 'sheet';
 
     if (hidden) return null;
 
@@ -189,6 +218,19 @@ export function MoreActionMenu({
         buttonOnClickFromProps?.(event);
     };
 
+    // Custom `menuButton` nodes skip the default MenuButton, so merge onTriggerClick
+    // the same way (login gating in apps/web relies on it).
+    const resolvedMenuButton =
+        menuButton && isValidElement<{ onClick?: (event: MouseEvent<HTMLElement>) => void }>(menuButton)
+            ? cloneElement(menuButton, {
+                  onClick: (event: MouseEvent<HTMLElement>) => {
+                      event.stopPropagation();
+                      onTriggerClick?.(event as MouseEvent<HTMLButtonElement>);
+                      menuButton.props.onClick?.(event);
+                  },
+              })
+            : menuButton;
+
     return (
         <Menu as={menuAs} className={cn('relative', className, menuClassName)} onClick={menuOnClick}>
             {({ open, close }) => {
@@ -197,7 +239,7 @@ export function MoreActionMenu({
                 // The `transition` prop on `MenuItems` animates via data attributes
                 // instead of the legacy `Transition` wrapper, whose ref guard throws
                 // when the panel child happens to render null on the open commit.
-                const panel =
+                const desktopPanel =
                     useTransition && isValidElement<TransitionPanelProps>(panelChildren)
                         ? cloneElement(panelChildren, {
                               transition: true,
@@ -220,9 +262,9 @@ export function MoreActionMenu({
                 return (
                     <>
                         {onMenuOpenChange ? <MenuOpenSync open={open} onChange={onMenuOpenChange} /> : null}
-                        <DismissMenuOnOutsidePointer open={open} close={close} />
-                        {menuButton ? (
-                            menuButton
+                        {useSheet ? null : <DismissMenuOnOutsidePointer open={open} close={close} />}
+                        {resolvedMenuButton ? (
+                            resolvedMenuButton
                         ) : tooltip ? (
                             <Tooltip content={tooltip} placement="top" {...tooltipProps}>
                                 {trigger}
@@ -230,7 +272,13 @@ export function MoreActionMenu({
                         ) : (
                             trigger
                         )}
-                        {panel}
+                        {useSheet ? (
+                            <BottomSheet open={open} onClose={close}>
+                                {prepareSheetPanel(panelChildren)}
+                            </BottomSheet>
+                        ) : (
+                            desktopPanel
+                        )}
                     </>
                 );
             }}
