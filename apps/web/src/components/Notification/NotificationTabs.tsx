@@ -34,13 +34,12 @@ interface NotificationTabsProps {
 
 export function NotificationTabs({ tab }: NotificationTabsProps) {
     return (
-        <SourceTabs className="!static !z-auto min-w-0 flex-1">
+        <SourceTabs sticky={false} size="md" className="min-w-0 flex-1">
             {SORTED_NOTIFICATION_TABS.map((t) => (
                 <SourceTab
                     key={t}
                     href={resolveNotificationUrl(t)}
                     isActive={t === tab}
-                    className="whitespace-nowrap !px-2 text-base md:!h-[45px] md:!px-4 md:!py-2.5"
                     onClick={() => {
                         captureNotificationTabClick(t);
                         if (t !== tab) return;

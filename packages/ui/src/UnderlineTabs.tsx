@@ -299,7 +299,8 @@ export function getUnderlineTabClassName({ active, branded = true, size = 'lg' }
     return cn(
         'active:bg-main/10 shrink-0 cursor-pointer whitespace-nowrap px-3 text-center font-bold',
         'focus-visible:ring-highlight outline-none focus-visible:ring-2',
-        size === 'lg' ? 'h-[43px] leading-[43px] md:h-[60px] md:py-[18px] md:leading-6' : 'h-12 leading-[48px]',
+        // Flex, not line-height: call-site text-* utilities reset leading and opened a gap above the underline.
+        size === 'lg' ? 'inline-flex h-[43px] items-center md:h-[60px] md:py-[18px]' : 'inline-flex h-12 items-center',
         branded ? 'md:hover:text-highlight' : 'md:hover:text-main',
         UNDERLINE_CLASS_NAME.base,
         UNDERLINE_CLASS_NAME[tone],
