@@ -26,6 +26,7 @@ export const BRIDGE_FRAME_PERMISSIONS: Readonly<Record<BridgeFrameKind, readonly
     dm: [
         IframeBridgeMethod.LOGIN,
         IframeBridgeMethod.NAVIGATE,
+        IframeBridgeMethod.OPEN_SIDEBAR,
         IframeBridgeMethod.ENQUEUE_MESSAGE,
         IframeBridgeMethod.DM_REFRESH_LENS_SESSION,
         IframeBridgeMethod.DM_REQUEST_TIP,
@@ -39,6 +40,7 @@ export const BRIDGE_FRAME_PERMISSIONS: Readonly<Record<BridgeFrameKind, readonly
         // The post-draft card's "Edit & publish": opens the composer, the user publishes there.
         IframeBridgeMethod.COMPOSE,
         IframeBridgeMethod.ENQUEUE_MESSAGE,
+        IframeBridgeMethod.OPEN_SIDEBAR,
         IframeBridgeMethod.CHAT_NOTIFICATION,
         IframeBridgeMethod.CHAT_OPEN_PERPS_ORDER,
     ],

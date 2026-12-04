@@ -66,6 +66,7 @@ import { mergeMetrics } from '#/services/metrics.js';
 import { verifyAndGetPassword } from '#/services/verifyAndGetPassword.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
+import { useNavigatorState } from '#/store/useNavigatorStore.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 interface FollowAccountsData {
@@ -464,6 +465,9 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
                 router.push(params.path);
             }
             return Promise.resolve(undefined) as Promise<IframeBridgeResponseResult[IframeBridgeMethod.NAVIGATE]>;
+        },
+        [IframeBridgeMethod.OPEN_SIDEBAR]: async () => {
+            useNavigatorState.getState().updateSidebarOpen(true);
         },
         [IframeBridgeMethod.FIREFLY_WALLET_VISIBILITY]: async () => {
             throw new NotImplementedError();

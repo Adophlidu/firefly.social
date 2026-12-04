@@ -8,6 +8,11 @@ export interface DetailPageHeaderProps {
     title?: ReactNode;
     /** Called by the back arrow; the app supplies its own navigation. Omit to hide the arrow. */
     onBack?: () => void;
+    /**
+     * Replaces the back arrow on the left (e.g. a menu button on a top-level destination that has no
+     * NavigatorBar). When set, `onBack` is ignored.
+     */
+    leading?: ReactNode;
     /** Right-side controls, normally `IconButton`s; they inherit `text-main`. */
     actions?: ReactNode;
     /** Bottom border, on by default. Turn it off when tabs or a cover right below draw their own edge (profile, post engagements). */
@@ -30,12 +35,29 @@ export const DETAIL_PAGE_HEADER_OUTLINED_ACTION_CLASS_NAME =
 export const DetailPageHeader = memo(function DetailPageHeader({
     title,
     onBack,
+    leading,
     actions,
     bordered = true,
     sticky = true,
     outlined = false,
     className,
 }: DetailPageHeaderProps) {
+    const leftControl = leading ? (
+        leading
+    ) : onBack ? (
+        outlined ? (
+            <BackButton
+                size="md"
+                shape="circle"
+                className={DETAIL_PAGE_HEADER_OUTLINED_ACTION_CLASS_NAME}
+                onClick={onBack}
+            />
+        ) : (
+            // Pull the 36px box in so the glyph lines up with the page gutter.
+            <BackButton className="-ml-1.5" onClick={onBack} />
+        )
+    ) : null;
+
     return (
         <header
             className={cn(
@@ -49,19 +71,7 @@ export const DetailPageHeader = memo(function DetailPageHeader({
             )}
         >
             <div className="flex min-w-0 flex-1 items-center gap-3">
-                {/* Pull the 36px box in so the glyph lines up with the page gutter. */}
-                {onBack ? (
-                    outlined ? (
-                        <BackButton
-                            size="md"
-                            shape="circle"
-                            className={DETAIL_PAGE_HEADER_OUTLINED_ACTION_CLASS_NAME}
-                            onClick={onBack}
-                        />
-                    ) : (
-                        <BackButton className="-ml-1.5" onClick={onBack} />
-                    )
-                ) : null}
+                {leftControl}
                 {title ? <h2 className="text-main min-w-0 truncate text-xl font-black leading-6">{title}</h2> : null}
             </div>
             {actions ? (

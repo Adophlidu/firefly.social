@@ -4,24 +4,24 @@ import DarkLogo from '@dimensiondev/assets/logo.dark.svg';
 import LightLogo from '@dimensiondev/assets/logo.light.svg';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Dialog, Transition } from '@headlessui/react';
-import { Fragment, memo } from 'react';
+import { Fragment, memo, useEffect } from 'react';
 
+import { Footer } from '#/components/SideBar/Footer.js';
 import { Menu } from '#/components/SideBar/Menu.js';
-import { dynamic } from '#/esm/dynamic.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
-
-const Footer = dynamic(() => import('#/components/SideBar/Footer.js').then((x) => x.Footer), {
-    ssr: false,
-});
 
 export const SideBarForMobile = memo(function SideBarForMobile() {
     const isDarkMode = useIsDarkMode();
 
     const { sidebarOpen, updateSidebarOpen } = useNavigatorState();
 
+    // If this tree unmounts while open (AppShell mode change), clear the flag so a remount does
+    // not paint the drawer already open and skip the enter transition.
+    useEffect(() => () => useNavigatorState.getState().updateSidebarOpen(false), []);
+
     return (
-        <Transition.Root show={sidebarOpen} as={Fragment}>
+        <Transition.Root show={sidebarOpen} appear as={Fragment}>
             <Dialog as="div" className="relative z-50 md:hidden" onClose={() => updateSidebarOpen(false)}>
                 <Transition.Child
                     as={Fragment}
@@ -37,17 +37,19 @@ export const SideBarForMobile = memo(function SideBarForMobile() {
 
                 <div className="fixed inset-0 flex">
                     {/* Two layers like X's mobile drawer: the nav list scrolls on its own, and the
-                        login / app actions stay pinned at the bottom so they stay reachable. */}
-                    <Dialog.Panel className="relative mr-16 flex h-full w-full max-w-[280px] flex-1">
-                        <Transition.Child
-                            as={Fragment}
-                            enter="transition ease-in-out duration-300 transform"
-                            enterFrom="-translate-x-full"
-                            enterTo="translate-x-0"
-                            leave="transition ease-in-out duration-300 transform"
-                            leaveFrom="translate-x-0"
-                            leaveTo="-translate-x-full"
-                        >
+                        login / app actions stay pinned at the bottom so they stay reachable.
+                        Slide the Dialog.Panel itself (same nesting as ChatHistoryDrawer) so the
+                        enter classes always attach to the focus-trapped panel. */}
+                    <Transition.Child
+                        as={Fragment}
+                        enter="transition ease-in-out duration-300 transform"
+                        enterFrom="-translate-x-full"
+                        enterTo="translate-x-0"
+                        leave="transition ease-in-out duration-300 transform"
+                        leaveFrom="translate-x-0"
+                        leaveTo="-translate-x-full"
+                    >
+                        <Dialog.Panel className="relative mr-16 flex h-full w-full max-w-[280px] flex-1">
                             <div className="relative z-50 flex h-full w-[280px] flex-col border-r border-line bg-white dark:bg-black">
                                 <div className="-ml-2 flex h-16 shrink-0 items-center px-3">
                                     {isDarkMode ? (
@@ -66,8 +68,8 @@ export const SideBarForMobile = memo(function SideBarForMobile() {
                                     <CloseButton className="-m-1" onClick={() => updateSidebarOpen(false)} />
                                 </div>
                             </div>
-                        </Transition.Child>
-                    </Dialog.Panel>
+                        </Dialog.Panel>
+                    </Transition.Child>
                 </div>
             </Dialog>
         </Transition.Root>

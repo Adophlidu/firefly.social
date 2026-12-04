@@ -29,7 +29,7 @@ export const navigationCategory: CatalogCategory = {
             slug: 'detail-page-header',
             title: 'Detail Page Header',
             description:
-                'Live @dimensiondev/ui/DetailPageHeader — the sticky 60px header of every detail page (post, article, token, prediction event, profile, transaction). Back arrow and title on the left, icon actions on the right. The back arrow is BackButton (lg); actions are IconButton (md), text-main with no background until hover or press, when bg-lightBg appears. The app passes its own navigation through onBack, so the component stays router-free. bordered (default true) and sticky (default true) cover the variants: the profile header has no border and sits inside a sticky parent.',
+                'Live @dimensiondev/ui/DetailPageHeader — the sticky 60px header of every detail page (post, article, token, prediction event, profile, transaction). Back arrow (or a custom `leading` control) and title on the left, icon actions on the right. The back arrow is BackButton (lg); actions are IconButton (md), text-main with no background until hover or press, when bg-lightBg appears. The app passes its own navigation through onBack, so the component stays router-free. Use `leading` instead of onBack for top-level destinations that open a menu (own profile). bordered (default true) and sticky (default true) cover the variants: the profile header has no border and sits inside a sticky parent.',
             examples: [
                 {
                     label: 'With actions',
@@ -55,6 +55,18 @@ const comeback = useComeBack();
                     label: 'Title only',
                     render: <DetailPageHeaderDemo title="Details" withActions={false} />,
                     usage: `<DetailPageHeader title={<Trans>Details</Trans>} onBack={comeback} />`,
+                },
+                {
+                    label: 'Menu leading',
+                    description:
+                        'Top-level destinations without a NavigatorBar (own profile) pass a menu IconButton as leading instead of onBack.',
+                    render: <DetailPageHeaderDemo title="Profile" leading="menu" bordered={false} />,
+                    usage: `<DetailPageHeader
+  title={displayName}
+  leading={<IconButton icon={MenuIcon} label={t\`Menu\`} size="lg" onClick={openSidebar} />}
+  bordered={false}
+  actions={actions}
+/>`,
                 },
                 {
                     label: 'No border',

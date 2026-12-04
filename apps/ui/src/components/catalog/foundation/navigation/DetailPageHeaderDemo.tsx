@@ -2,6 +2,7 @@
 
 import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { FireflyAiIcon } from '@dimensiondev/icons/FireflyAiIcon';
+import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import { DetailPageHeader } from '@dimensiondev/ui/DetailPageHeader';
 import { IconButton } from '@dimensiondev/ui/IconButton';
@@ -13,10 +14,13 @@ export const DetailPageHeaderDemo = memo(function DetailPageHeaderDemo({
     title,
     withActions = true,
     bordered,
+    leading,
 }: {
     title: string;
     withActions?: boolean;
     bordered?: boolean;
+    /** When `menu`, show a menu IconButton instead of the back arrow. */
+    leading?: 'menu';
 }) {
     const [bookmarked, setBookmarked] = useState(false);
 
@@ -26,7 +30,12 @@ export const DetailPageHeaderDemo = memo(function DetailPageHeaderDemo({
                 sticky={false}
                 bordered={bordered}
                 title={title}
-                onBack={noop}
+                onBack={leading ? undefined : noop}
+                leading={
+                    leading === 'menu' ? (
+                        <IconButton icon={MenuIcon} label="Menu" size="lg" className="-ml-1.5" onClick={noop} />
+                    ) : undefined
+                }
                 actions={
                     withActions ? (
                         <>

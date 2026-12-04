@@ -21,10 +21,20 @@ export const DETAIL_HEADER_GHOST_ACTION_CLASS_NAME = cn(
 interface DetailHeaderProps extends Omit<DetailPageHeaderProps, 'onBack'> {
     /** Where the back arrow goes when there is no history to pop. */
     fallbackRoute?: PageRoute;
+    /**
+     * When false, hide the back arrow. Use with `leading` for top-level destinations (own profile)
+     * that open the mobile sidebar instead. Default true.
+     */
+    enableBack?: boolean;
 }
 
 /** DetailPageHeader with the app's back navigation wired in. */
-export const DetailHeader = memo(function DetailHeader({ fallbackRoute, ...props }: DetailHeaderProps) {
+export const DetailHeader = memo(function DetailHeader({
+    fallbackRoute,
+    enableBack = true,
+    leading,
+    ...props
+}: DetailHeaderProps) {
     const comeback = useComeBack(fallbackRoute);
-    return <DetailPageHeader onBack={comeback} {...props} />;
+    return <DetailPageHeader onBack={enableBack && !leading ? comeback : undefined} leading={leading} {...props} />;
 });

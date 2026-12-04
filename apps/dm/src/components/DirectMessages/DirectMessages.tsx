@@ -2,9 +2,11 @@ import { useLocalStorage } from '@dimensiondev/hooks/useLocalStorage';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ChatIcon } from '@dimensiondev/icons/ChatIcon';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
+import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
 import type { ChatChannel, ChatMessage, UserMetadata } from '@dimensiondev/orb-chat';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { resolveInitials } from '@dimensiondev/utils/resolveInitials';
@@ -12,7 +14,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { enqueueMessageFromError, requestLogin } from '#/bridge/host.js';
+import { enqueueMessageFromError, isHostAvailable, openSidebar, requestLogin } from '#/bridge/host.js';
 import { ConversationList } from '#/components/DirectMessages/ConversationList.js';
 import { ConversationListToggle } from '#/components/DirectMessages/ConversationListToggle.js';
 import {
@@ -89,7 +91,17 @@ function toConversation(
 
 const SignedOutState = memo(function SignedOutState() {
     return (
-        <div className="flex size-full flex-col items-center justify-center px-6 text-center">
+        <div className="relative flex size-full flex-col items-center justify-center px-6 text-center">
+            {/* Phones only: signed-out /messages has no list header, so mirror ChatAccessGate. */}
+            {isHostAvailable() ? (
+                <IconButton
+                    icon={MenuIcon}
+                    label={t`Menu`}
+                    size="lg"
+                    className="absolute left-4 top-3 z-10 text-main md:hidden"
+                    onClick={openSidebar}
+                />
+            ) : null}
             <div className="grid size-16 place-items-center rounded-full bg-lightBg text-main">
                 <MailIcon width={28} height={28} />
             </div>

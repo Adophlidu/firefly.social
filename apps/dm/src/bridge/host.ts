@@ -86,6 +86,15 @@ export function navigate(path: string, options?: { replace?: boolean }) {
         .catch((error: unknown) => logger.error('Failed to navigate the host.', error));
 }
 
+/** Opens the host's mobile navigation drawer. No-op when this app runs standalone. */
+export function openSidebar() {
+    if (!isEmbedded()) return;
+
+    void iframeBridgeProvider
+        .request(IframeBridgeMethod.OPEN_SIDEBAR, {})
+        .catch((error: unknown) => logger.error('Failed to open the host sidebar.', error));
+}
+
 type ToastType = 'success' | 'error' | 'info' | 'warning';
 
 /**

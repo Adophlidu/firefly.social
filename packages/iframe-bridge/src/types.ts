@@ -183,6 +183,12 @@ export enum IframeBridgeMethod {
     COMPOSE = 'compose',
     LOGIN = 'login',
     NAVIGATE = 'navigate',
+    /**
+     * An embedded app asks the host to open the mobile navigation drawer. Used on routes that
+     * have no NavigatorBar of their own (messages, chat), where the phone otherwise cannot reach
+     * SideBarForMobile.
+     */
+    OPEN_SIDEBAR = 'open_sidebar',
     ENQUEUE_MESSAGE = 'enqueueMessage',
     DOWNLOAD_APP = 'downloadApp',
     /** Hotpot (and similar iframes) ask the host to follow an X account with the bound Twitter session. */
@@ -361,6 +367,7 @@ export interface IframeBridgeRequestArguments {
         replace?: boolean;
         external?: boolean;
     };
+    [IframeBridgeMethod.OPEN_SIDEBAR]: {};
     [IframeBridgeMethod.FIREFLY_WALLET_VISIBILITY]: {
         visible: boolean;
     };
@@ -493,6 +500,7 @@ export interface IframeBridgeResponseResult {
     [IframeBridgeMethod.FIREFLY_WALLET_SOLANA_RPC]: SolanaResponse;
     [IframeBridgeMethod.FIREFLY_WALLET_AUTHORIZED]: void;
     [IframeBridgeMethod.NAVIGATE]: void;
+    [IframeBridgeMethod.OPEN_SIDEBAR]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_VISIBILITY]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_SIGN_MESSAGE]: string;
     [IframeBridgeMethod.FIREFLY_WALLET_ADD_SESSION_SIGNER]: void;

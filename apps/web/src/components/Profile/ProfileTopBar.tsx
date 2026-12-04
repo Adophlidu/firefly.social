@@ -2,10 +2,12 @@
 
 import { NetworkType, PageRoute, Source } from '@dimensiondev/enums';
 import { useIntersectionObserver } from '@dimensiondev/hooks/useIntersectionObserver';
+import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
 import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { DETAIL_PAGE_HEADER_OUTLINED_ACTION_CLASS_NAME } from '@dimensiondev/ui/DetailPageHeader';
 import { EnsName } from '@dimensiondev/ui/EnsName';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
@@ -39,6 +41,7 @@ import { canAskChatAboutProfile, profileToChatClientTool, walletToChatClientTool
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
+import { useNavigatorState } from '#/store/useNavigatorStore.js';
 
 interface Props {
     identity: FireflyIdentity;
@@ -76,6 +79,7 @@ function useIsCurrentProfile(profiles: FireflyProfile[], socialProfile: Profile 
 export function ProfileTopBar({ identity, walletProfile, title: titleOverride, sharePath, outlined = false }: Props) {
     const { refreshedSocialProfile: socialProfile, profiles, isRefreshing } = useContext(ProfileContext);
     const isCurrentProfile = useIsCurrentProfile(profiles, socialProfile);
+    const { updateSidebarOpen } = useNavigatorState();
     const isLogin = useIsLogin(narrowToSocialSource(identity.source));
 
     const title = useMemo(() => {
@@ -134,6 +138,23 @@ export function ProfileTopBar({ identity, walletProfile, title: titleOverride, s
             bordered={false}
             outlined={outlined}
             className="z-navbar"
+            // Own profile is a sidebar destination: open the drawer instead of going back (phones only).
+            enableBack={!isCurrentProfile}
+            leading={
+                isCurrentProfile ? (
+                    <IconButton
+                        icon={MenuIcon}
+                        label={t`Menu`}
+                        size={outlined ? 'md' : 'lg'}
+                        shape={outlined ? 'circle' : 'square'}
+                        className={cn(
+                            'shrink-0 md:hidden',
+                            outlined ? DETAIL_PAGE_HEADER_OUTLINED_ACTION_CLASS_NAME : '-ml-1.5',
+                        )}
+                        onClick={() => updateSidebarOpen(true)}
+                    />
+                ) : undefined
+            }
             actions={
                 <>
                     {profileAction ? (

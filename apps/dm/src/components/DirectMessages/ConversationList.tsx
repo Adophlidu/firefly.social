@@ -1,5 +1,6 @@
 import { useInterval } from '@dimensiondev/hooks/useInterval';
 import { ChatAddIcon } from '@dimensiondev/icons/ChatAddIcon';
+import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
 import { PinIcon } from '@dimensiondev/icons/PinIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
@@ -15,6 +16,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo, useRef, useState } from 'react';
 
+import { isHostAvailable, openSidebar } from '#/bridge/host.js';
 import { isConversationVisibleInTab } from '#/components/DirectMessages/conversationNavigation.js';
 import {
     formatConversationTime,
@@ -88,6 +90,16 @@ export const ConversationList = memo(function ConversationList({
             <header className="shrink-0">
                 <div className="flex h-[60px] items-center justify-between border-b border-line px-4">
                     <div className="flex min-w-0 items-center gap-2">
+                        {/* Phones only: /messages has no NavigatorBar, so open the host drawer. */}
+                        {isHostAvailable() ? (
+                            <IconButton
+                                icon={MenuIcon}
+                                label={t`Menu`}
+                                size="lg"
+                                className="shrink-0 text-main md:hidden"
+                                onClick={openSidebar}
+                            />
+                        ) : null}
                         <h1 className="text-xl font-bold leading-6 text-main">
                             <Trans>Messages</Trans>
                         </h1>

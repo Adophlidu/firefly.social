@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
+import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
 import {
     encodePerpsIntent,
     IframeBridgeMethod,
@@ -13,6 +14,7 @@ import {
 } from '@dimensiondev/iframe-bridge';
 import { formatPerpsFunding, formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
 import { type PerpsAddress, usePerpsClient } from '@dimensiondev/perps-react';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { PerpsMetric } from '@dimensiondev/ui/PerpsMetric';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
@@ -63,6 +65,7 @@ import {
 } from '#/providers/telemetry/capturePerpsEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
+import { useNavigatorState } from '#/store/useNavigatorStore.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 type WorkspaceTab = 'chart' | 'order-book' | 'details';
@@ -244,6 +247,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
     const client = usePerpsClient();
     const router = useRouter();
     const searchParams = useSearchParams();
+    const { updateSidebarOpen } = useNavigatorState();
     const openFireflyWalletWhenReady = useOpenFireflyWalletWhenReady();
     const selectedMarketDisplayName = toPerpsMarketDisplayName(selectedCoin);
     const { coinInfo, isLoading: isMarketsLoading, markets, rawCoin, error } = usePerpsMarketData(selectedCoin);
@@ -491,9 +495,19 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
         <div className={styles.shell}>
             <div className={cn(styles.page, 'min-h-screen w-full overflow-x-hidden bg-primaryBottom text-main')}>
                 <header className={cn(styles.pageHeader, 'flex items-center justify-between')}>
-                    <h1 className={cn(styles.pageTitle, 'font-bold')}>
-                        <Trans>Perpetuals</Trans>
-                    </h1>
+                    {/* Phones only: (perps) has no NavigatorBar, so open the drawer like Settings/Chat. */}
+                    <div className="flex min-w-0 items-center gap-2">
+                        <IconButton
+                            icon={MenuIcon}
+                            label={t`Menu`}
+                            size="lg"
+                            className="shrink-0 md:hidden"
+                            onClick={() => updateSidebarOpen(true)}
+                        />
+                        <h1 className={cn(styles.pageTitle, 'font-bold')}>
+                            <Trans>Perpetuals</Trans>
+                        </h1>
+                    </div>
                     <PerpsAccountHeader
                         address={accountAddress}
                         onIntent={(intent) => void handleWalletIntent(intent)}
