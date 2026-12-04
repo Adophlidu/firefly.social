@@ -14,7 +14,7 @@ import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { MenuButton, MenuItem } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Suspense, useEffect, useMemo, useRef } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 
 import { ActivitiesFilter } from '#/components/HomeTab/ActivitiesFilter.js';
 import { DiscoverFilter } from '#/components/HomeTab/DiscoverFilter.js';
@@ -46,6 +46,8 @@ const tabLabels = {
     [HomeTab.Discover]: <Trans>For you</Trans>,
     [HomeTab.Following]: <Trans>Following</Trans>,
 };
+
+const PENDING_SOURCE_TIMEOUT_MS = 8000;
 
 function resolveHomeTabEventId(tab: HomeTab, source: Source): EventId | null {
     if (tab === HomeTab.Following) {
@@ -112,6 +114,17 @@ export function HomeTabs({
     }, [stablePathname]);
     const isFollowingTab = currentTab === HomeTab.Following;
 
+    // The clicked pill is selected at once, so its indicator moves with the click instead of waiting
+    // for the route. The choice only counts for the page it was made on, and expires if the
+    // navigation never lands.
+    const [pending, setPending] = useState<{ source: Source; pathname: string } | null>(null);
+    const activeSource = pending && pending.pathname === stablePathname ? pending.source : source;
+    useEffect(() => {
+        if (!pending) return;
+        const timer = setTimeout(() => setPending(null), PENDING_SOURCE_TIMEOUT_MS);
+        return () => clearTimeout(timer);
+    }, [pending]);
+
     // A zero-impact sentinel sitting above the sticky bar. Once it leaves the
     // viewport the bar is pinned, which is when the glass fades in — at rest
     // there is nothing behind the bar, so translucency would only look muddy.
@@ -132,7 +145,7 @@ export function HomeTabs({
         return () => {
             cancelled = true;
         };
-    }, [currentTab, source]);
+    }, [currentTab, activeSource]);
 
     return (
         <>
@@ -254,7 +267,7 @@ export function HomeTabs({
                             aria-label={t`Tabs`}
                         >
                             {types[currentTab].map((x) => {
-                                const isActive = x === source;
+                                const isActive = x === activeSource;
                                 const TabLink = currentTab === HomeTab.Discover ? IntentPrefetchLink : NoPrefetchLink;
 
                                 return (
@@ -270,6 +283,14 @@ export function HomeTabs({
                                                 handleTabReselect(event);
                                                 return;
                                             }
+                                            // A modified click opens the link elsewhere and leaves this page as it is.
+                                            const staysHere =
+                                                event.button === 0 &&
+                                                !event.metaKey &&
+                                                !event.ctrlKey &&
+                                                !event.shiftKey &&
+                                                !event.altKey;
+                                            if (staysHere) setPending({ source: x, pathname: stablePathname });
                                             const eventId = resolveHomeTabEventId(currentTab, x);
                                             if (eventId) {
                                                 TelemetryProvider.captureEvent(eventId, {} as never);

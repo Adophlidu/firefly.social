@@ -9,15 +9,17 @@ export const FilterChipsDemo = memo(function FilterChipsDemo({
     shape,
     touchTarget,
     gap,
+    animated,
 }: {
     shape?: FilterChipShape;
     touchTarget?: boolean;
     gap?: FilterChipsGap;
+    animated?: boolean;
 }) {
     const [selected, setSelected] = useState<(typeof FILTERS)[number]>(FILTERS[0]);
 
     return (
-        <FilterChips gap={gap}>
+        <FilterChips gap={gap} animated={animated}>
             {FILTERS.map((filter) => (
                 <FilterChip
                     key={filter}

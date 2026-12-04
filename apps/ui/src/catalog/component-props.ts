@@ -59,6 +59,13 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
                 'FilterChips strip spacing: default gap-2 (8px); loose gap-x-2 space-x-2 (16px, CommunityTypeTab)',
         },
         {
+            name: 'animated',
+            type: 'boolean',
+            default: 'true',
+            description:
+                'FilterChips: the selected block travels between chips as a stretched bubble instead of switching in place; engages only while exactly one chip is selected',
+        },
+        {
             name: 'selected',
             type: 'boolean',
             description: 'Whether the chip is selected (bg-highlight when true)',

@@ -108,7 +108,10 @@ export function TabsGuidelines() {
                 </Specimen>
             </Section>
             <Section title="What is not a tab strip" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
-                <Specimen verdict="do" caption="FilterChip: toggle buttons that narrow the list below.">
+                <Specimen
+                    verdict="do"
+                    caption="FilterChip: toggle buttons that narrow the list below. The selected block travels to the clicked chip."
+                >
                     <FilterChipSpecimen />
                 </Specimen>
                 <Specimen verdict="do" caption='FilterChip shape="pill": 28px fully-rounded chip.'>

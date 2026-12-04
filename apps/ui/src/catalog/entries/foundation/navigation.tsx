@@ -104,6 +104,16 @@ const comeback = useComeBack();
 </FilterChips>`,
                 },
                 {
+                    label: 'animated={false}',
+                    description:
+                        'By default the selected block travels to the next chip as a stretched bubble, then settles into the chip shape (skipped under prefers-reduced-motion). animated={false} switches in place.',
+                    render: <FilterChipsDemo animated={false} />,
+                    usage: `<FilterChips animated={false}>
+  <FilterChip selected={selected === 'posts'} onClick={() => setSelected('posts')}>Posts</FilterChip>
+  <FilterChip selected={selected === 'trades'} onClick={() => setSelected('trades')}>Trades</FilterChip>
+</FilterChips>`,
+                },
+                {
                     label: 'touchTarget',
                     description: 'Keeps the visible chip height; stretches the hit area to 44px on mobile (HomeTab).',
                     render: <FilterChipsDemo touchTarget />,

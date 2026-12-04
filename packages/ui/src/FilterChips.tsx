@@ -9,6 +9,8 @@ import {
     type Ref,
 } from 'react';
 
+import { FilterChipsIndicator } from '#/FilterChipsIndicator.js';
+
 export type FilterChipsGap = 'default' | 'loose';
 
 export interface FilterChipsProps extends PropsWithChildren, HTMLProps<HTMLDivElement> {
@@ -17,6 +19,11 @@ export interface FilterChipsProps extends PropsWithChildren, HTMLProps<HTMLDivEl
      * (`gap-x-2 space-x-2` → 16px between chips).
      */
     gap?: FilterChipsGap;
+    /**
+     * The selected block travels between chips as a stretched bubble instead of switching in place.
+     * On by default; it only engages while exactly one chip is selected.
+     */
+    animated?: boolean;
 }
 
 const GAP: Record<FilterChipsGap, string> = {
@@ -29,11 +36,16 @@ export const FilterChips = memo(function FilterChips({
     className,
     children,
     gap = 'default',
+    animated = true,
     ...rest
 }: FilterChipsProps) {
     return (
-        <div className={cn('flex', GAP[gap], className)} {...rest}>
+        <div
+            className={cn('flex', GAP[gap], animated ? 'group/chips relative isolate' : undefined, className)}
+            {...rest}
+        >
             {children}
+            {animated ? <FilterChipsIndicator /> : null}
         </div>
     );
 });
@@ -58,6 +70,17 @@ export type FilterChipProps<E extends ElementType = 'button'> = {
 
 /** Former SourceNav / HomeTab `source` size — the one sitewide chip size. */
 const DEFAULT_SIZE = 'h-8 rounded-md px-3 text-xs';
+/**
+ * Inside an `animated` strip whose indicator is in place, the grey fill moves to a pseudo-element
+ * under the indicator and the chip itself is transparent, so the indicator shows through every chip
+ * it crosses while the labels stay on top.
+ */
+const UNDER_INDICATOR = cn(
+    'group-data-[indicator-ready]/chips:relative group-data-[indicator-ready]/chips:bg-transparent',
+    'group-data-[indicator-ready]/chips:before:absolute group-data-[indicator-ready]/chips:before:inset-0',
+    'group-data-[indicator-ready]/chips:before:-z-20 group-data-[indicator-ready]/chips:before:rounded-[inherit]',
+    'group-data-[indicator-ready]/chips:before:bg-thirdMain',
+);
 const PILL = 'h-7 min-w-10 shrink-0 justify-center gap-1.5 rounded-full px-3 text-xs font-medium leading-none';
 
 /**
@@ -91,6 +114,7 @@ export function FilterChip<E extends ElementType = 'button'>({
                 selected
                     ? cn('bg-highlight text-white', !isPill ? 'font-bold' : undefined)
                     : 'bg-thirdMain text-second',
+                UNDER_INDICATOR,
                 // 32px to the eye, the row's full 44px to a thumb (#11829 M4).
                 touchTarget
                     ? "max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']"
