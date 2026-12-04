@@ -28,9 +28,9 @@ import { ModalDemo } from '#/components/catalog/foundation/overlays/ModalDemo.js
 import { ModalTitleDemo } from '#/components/catalog/foundation/overlays/ModalTitleDemo.js';
 import { ModalWithFieldsDemo } from '#/components/catalog/foundation/overlays/ModalWithFieldsDemo.js';
 import { MoreActionMenuDemo } from '#/components/catalog/foundation/overlays/MoreActionMenuDemo.js';
-import { ResponsiveModalDemo } from '#/components/catalog/foundation/overlays/ResponsiveModalDemo.js';
 import { PerpsMarketHoverDemo } from '#/components/catalog/foundation/overlays/PerpsMarketHoverDemo.js';
 import { PopoverDemo } from '#/components/catalog/foundation/overlays/PopoverDemo.js';
+import { ResponsiveModalDemo } from '#/components/catalog/foundation/overlays/ResponsiveModalDemo.js';
 import { TextOverflowTooltipDemo } from '#/components/catalog/foundation/overlays/TextOverflowTooltipDemo.js';
 import { TokenSecurityHoverDemo } from '#/components/catalog/foundation/overlays/TokenSecurityHoverDemo.js';
 import { TooltipDemo } from '#/components/catalog/foundation/overlays/TooltipDemo.js';

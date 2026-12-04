@@ -13,7 +13,10 @@ export interface FilterPopoverRenderContext {
 }
 
 type TriggerContent = ReactNode | ((ctx: FilterPopoverRenderContext) => ReactNode);
-type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'children'>;
+// React 19's ButtonHTMLAttributes no longer indexes `data-*`; callers still forward them.
+type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'children'> & {
+    [key: `data-${string}`]: string | number | boolean | undefined;
+};
 type ButtonPropsInput = ButtonProps | ((ctx: FilterPopoverRenderContext) => ButtonProps | undefined);
 
 export interface FilterPopoverProps {

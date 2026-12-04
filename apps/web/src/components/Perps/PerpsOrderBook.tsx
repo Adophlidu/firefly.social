@@ -58,6 +58,7 @@ function OrderBookSelectInner<T extends string | number>({ label, options, value
                 className:
                     'flex h-6 w-full items-center justify-between rounded bg-lightBg px-2 text-xs font-medium text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight',
             }}
+            // eslint-disable-next-line react/no-unstable-nested-components -- render prop, not a component
             button={({ open }) => (
                 <>
                     <span>{selected?.label ?? '--'}</span>

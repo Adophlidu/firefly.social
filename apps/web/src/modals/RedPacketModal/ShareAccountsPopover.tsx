@@ -3,7 +3,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { isValidDomainEthereum } from '@dimensiondev/web3/utils/isValidDomain';
-import { type PropsWithChildren, type ReactNode } from 'react';
+import type { PropsWithChildren, ReactNode } from 'react';
 
 import { FilterPopover } from '#/components/FilterPopover.js';
 import { useEnsName } from '#/hooks/useEnsName.js';

@@ -643,6 +643,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                             'flex min-h-[41px] min-w-0 items-center gap-1 text-left outline-none hover:opacity-80 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-highlight',
                         ),
                     }}
+                    // eslint-disable-next-line react/no-unstable-nested-components -- render prop, not a component
                     button={({ open }) => (
                         <>
                             {marketIconWithDescription}

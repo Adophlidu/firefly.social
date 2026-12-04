@@ -41,6 +41,7 @@ export const PredictionCategoryTertiaryDropdown = memo<Props>(function Predictio
                         'rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight',
                     ),
                 })}
+                // eslint-disable-next-line react/no-unstable-nested-components -- render prop, not a component
                 button={({ open }) => (
                     <>
                         <PredictionCategorySlugIcon item={item} />
