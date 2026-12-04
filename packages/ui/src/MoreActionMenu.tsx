@@ -5,13 +5,7 @@ import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Tooltip, type TooltipProps } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
-import {
-    Menu,
-    MenuButton,
-    type MenuButtonProps,
-    MenuItems,
-    type MenuProps,
-} from '@headlessui/react';
+import { Menu, MenuButton, type MenuButtonProps, MenuItems, type MenuProps } from '@headlessui/react';
 import { useLingui } from '@lingui/react/macro';
 import {
     Children,
@@ -201,8 +195,8 @@ function toSheetContent(node: ReactNode): ReactNode {
 
 /**
  * Call sites often wrap Headless `MenuButton` in `Tooltip` (or another single-child shell).
- * The mobile sheet path has no Headless `Menu` on the trigger, so we have to find that
- * `MenuButton`, swap it for a plain button, and rebuild the wrappers around the replacement.
+ * Find that `MenuButton` so the sheet path can keep it (it sits under our live `Menu`) and
+ * attach a ref / login-gate `onClick` without replacing it with a plain button.
  */
 function findHeadlessMenuButton(
     node: ReactNode,
@@ -221,11 +215,65 @@ function findHeadlessMenuButton(
     };
 }
 
+function mergeButtonRefs(
+    ...refs: Array<React.Ref<HTMLButtonElement> | undefined>
+): (node: HTMLButtonElement | null) => void {
+    return (node) => {
+        for (const ref of refs) {
+            if (!ref) continue;
+            if (typeof ref === 'function') ref(node);
+            else (ref as React.MutableRefObject<HTMLButtonElement | null>).current = node;
+        }
+    };
+}
+
 /**
- * Mobile sheet shell: BottomSheet for the chrome, plus a Headless `Menu` that only exists so
- * `MenuItem` (including those nested inside custom wrappers) has a parent context. The sheet's
- * Dialog would steal focus from a normal anchored menu; `__demoMode` + a short reopen window
- * absorb that, and dismissing Headless (item click / Escape) closes the sheet.
+ * BottomSheet's Dialog can steal focus and close Headless right after open. For a short
+ * window, click the live `MenuButton` again to reopen (skipping our sheet toggle). After
+ * that window, a Headless close (item click / Escape) dismisses the sheet.
+ */
+function KeepHeadlessMenuOpenWithSheet({
+    sheetOpen,
+    menuOpen,
+    menuButtonRef,
+    reopeningRef,
+    onSheetClose,
+}: {
+    sheetOpen: boolean;
+    menuOpen: boolean;
+    menuButtonRef: React.RefObject<HTMLButtonElement | null>;
+    reopeningRef: React.MutableRefObject<boolean>;
+    onSheetClose: () => void;
+}) {
+    const ignoreCloseUntilRef = useRef(0);
+
+    useEffect(() => {
+        if (!sheetOpen) return;
+        ignoreCloseUntilRef.current = Date.now() + 400;
+    }, [sheetOpen]);
+
+    useEffect(() => {
+        if (!sheetOpen || menuOpen) return;
+        if (Date.now() < ignoreCloseUntilRef.current) {
+            // Skip the sheet toggle on the live MenuButton; clear afterward for a
+            // hidden reopen button that has no onClick of ours.
+            reopeningRef.current = true;
+            const id = requestAnimationFrame(() => {
+                menuButtonRef.current?.click();
+                reopeningRef.current = false;
+            });
+            return () => cancelAnimationFrame(id);
+        }
+        onSheetClose();
+    }, [sheetOpen, menuOpen, menuButtonRef, reopeningRef, onSheetClose]);
+
+    return null;
+}
+
+/**
+ * Mobile sheet shell: one live Headless `Menu` for both the trigger `MenuButton` and the
+ * `MenuItem` rows (including those nested in custom wrappers). BottomSheet is the chrome;
+ * `__demoMode` skips inert/scroll-lock so the Dialog can hold focus.
  */
 function MobileSheetMoreActionMenu({
     disabled,
@@ -245,9 +293,8 @@ function MobileSheetMoreActionMenu({
 }: Omit<MoreActionMenuProps, 'hidden' | 'renderMenu' | 'mobilePresentation' | 'useTransition'>) {
     const { t } = useLingui();
     const [open, setOpen] = useState(false);
-    const close = useCallback(() => setOpen(false), []);
     const openMenuButtonRef = useRef<HTMLButtonElement>(null);
-    const ignoreHeadlessCloseUntilRef = useRef(0);
+    const reopeningRef = useRef(false);
     const Root = menuAs;
 
     const {
@@ -262,90 +309,31 @@ function MobileSheetMoreActionMenu({
         buttonClassName,
     );
 
-    const handleTriggerClick = (event: MouseEvent<HTMLElement>) => {
+    const closeSheet = useCallback(() => setOpen(false), []);
+
+    const gateTriggerClick = (event: MouseEvent<HTMLButtonElement>) => {
         event.stopPropagation();
-        onTriggerClick?.(event as MouseEvent<HTMLButtonElement>);
-        if (event.defaultPrevented) return;
-        buttonOnClickFromProps?.(event as MouseEvent<HTMLButtonElement>);
-        if (event.defaultPrevented) return;
+        onTriggerClick?.(event);
+        if (event.defaultPrevented) return false;
+        buttonOnClickFromProps?.(event);
+        if (event.defaultPrevented) return false;
+        return true;
+    };
+
+    /** Sheet toggle for a real `MenuButton`; ignore clicks we fire only to reopen Headless. */
+    const onLiveMenuButtonClick = (event: MouseEvent<HTMLButtonElement>) => {
+        if (reopeningRef.current) {
+            reopeningRef.current = false;
+            return;
+        }
+        if (!gateTriggerClick(event)) {
+            event.preventDefault();
+            return;
+        }
         setOpen((current) => !current);
     };
 
-    useEffect(() => {
-        if (!open) return;
-        // The BottomSheet Dialog takes focus and can close Headless immediately; ignore that
-        // briefly and reopen so item `close()` / click-to-dismiss keep working.
-        ignoreHeadlessCloseUntilRef.current = Date.now() + 400;
-        const id = requestAnimationFrame(() => openMenuButtonRef.current?.click());
-        return () => cancelAnimationFrame(id);
-    }, [open]);
-
-    let trigger: ReactNode;
     const headlessTrigger = menuButton ? findHeadlessMenuButton(menuButton) : null;
-    if (headlessTrigger) {
-        // Headless `MenuButton` needs a live `Menu` as the *trigger*; swap it for a plain
-        // button that toggles the sheet. Context for items comes from the sheet's Menu wrap.
-        const headlessProps = headlessTrigger.menuButton.props as {
-            className?: string;
-            disabled?: boolean;
-            'aria-label'?: string;
-            onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
-            children?: ReactNode | ((bag: { open: boolean }) => ReactNode);
-        };
-        const label =
-            typeof headlessProps.children === 'function' ? headlessProps.children({ open }) : headlessProps.children;
-        trigger = headlessTrigger.rebuild(
-            <button
-                type="button"
-                disabled={disabled || headlessProps.disabled}
-                className={headlessProps.className}
-                aria-label={headlessProps['aria-label']}
-                aria-haspopup="dialog"
-                aria-expanded={open}
-                onClick={(event) => {
-                    handleTriggerClick(event);
-                    headlessProps.onClick?.(event);
-                }}
-            >
-                {label}
-            </button>,
-        );
-    } else if (
-        menuButton &&
-        isValidElement<{
-            onClick?: (event: MouseEvent<HTMLElement>) => void;
-            children?: ReactNode;
-        }>(menuButton)
-    ) {
-        trigger = cloneElement(menuButton, {
-            onClick: (event: MouseEvent<HTMLElement>) => {
-                handleTriggerClick(event);
-                menuButton.props.onClick?.(event);
-            },
-        });
-    } else {
-        const defaultTrigger = (
-            <button
-                type="button"
-                disabled={disabled}
-                className={mergedButtonClass}
-                aria-label={t`More`}
-                aria-haspopup="dialog"
-                aria-expanded={open}
-                onClick={handleTriggerClick}
-                {...restButtonProps}
-            >
-                {button}
-            </button>
-        );
-        trigger = tooltip ? (
-            <Tooltip content={tooltip} placement="top" {...tooltipProps}>
-                {defaultTrigger}
-            </Tooltip>
-        ) : (
-            defaultTrigger
-        );
-    }
 
     return (
         <Root className={cn('relative', className, menuClassName)} onClick={menuOnClick}>
@@ -353,29 +341,91 @@ function MobileSheetMoreActionMenu({
             <Menu as="div" className="contents" __demoMode>
                 {({ open: menuOpen, close: headlessClose }) => {
                     const dismiss = () => {
+                        setOpen(false);
                         headlessClose();
-                        close();
                     };
+
+                    let trigger: ReactNode;
+                    if (headlessTrigger) {
+                        const headlessProps = headlessTrigger.menuButton.props as {
+                            ref?: React.Ref<HTMLButtonElement>;
+                            disabled?: boolean;
+                            onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
+                        };
+                        trigger = headlessTrigger.rebuild(
+                            cloneElement(headlessTrigger.menuButton, {
+                                ref: mergeButtonRefs(openMenuButtonRef, headlessProps.ref),
+                                disabled: disabled || headlessProps.disabled,
+                                onClick: (event: MouseEvent<HTMLButtonElement>) => {
+                                    onLiveMenuButtonClick(event);
+                                    if (event.defaultPrevented) return;
+                                    headlessProps.onClick?.(event);
+                                },
+                            } as Partial<typeof headlessProps> & {
+                                ref: (node: HTMLButtonElement | null) => void;
+                            }),
+                        );
+                    } else if (
+                        menuButton &&
+                        isValidElement<{
+                            onClick?: (event: MouseEvent<HTMLElement>) => void;
+                        }>(menuButton)
+                    ) {
+                        // Custom trigger without a Headless MenuButton: toggle the sheet only;
+                        // a hidden MenuButton keeps Headless open while the sheet is up.
+                        trigger = (
+                            <>
+                                <MenuButton
+                                    ref={openMenuButtonRef}
+                                    className="hidden"
+                                    tabIndex={-1}
+                                    aria-hidden="true"
+                                />
+                                {cloneElement(menuButton, {
+                                    onClick: (event: MouseEvent<HTMLElement>) => {
+                                        if (reopeningRef.current) {
+                                            reopeningRef.current = false;
+                                            return;
+                                        }
+                                        if (!gateTriggerClick(event as MouseEvent<HTMLButtonElement>)) return;
+                                        setOpen((current) => !current);
+                                        menuButton.props.onClick?.(event);
+                                    },
+                                })}
+                            </>
+                        );
+                    } else {
+                        const defaultTrigger = (
+                            <MenuButton
+                                ref={openMenuButtonRef}
+                                disabled={disabled}
+                                className={mergedButtonClass}
+                                aria-label={t`More`}
+                                onClick={onLiveMenuButtonClick}
+                                {...restButtonProps}
+                            >
+                                {button}
+                            </MenuButton>
+                        );
+                        trigger = tooltip ? (
+                            <Tooltip content={tooltip} placement="top" {...tooltipProps}>
+                                {defaultTrigger}
+                            </Tooltip>
+                        ) : (
+                            defaultTrigger
+                        );
+                    }
+
                     const ctx: MoreActionMenuRenderContext = { open, close: dismiss };
                     return (
                         <>
-                            <MenuButton
-                                ref={openMenuButtonRef}
-                                className="hidden"
-                                tabIndex={-1}
-                                aria-hidden="true"
-                            />
                             <MenuOpenSync open={open} onChange={onMenuOpenChange} />
-                            <MenuOpenSync
-                                open={menuOpen}
-                                onChange={(next) => {
-                                    if (next || !open) return;
-                                    if (Date.now() < ignoreHeadlessCloseUntilRef.current) {
-                                        openMenuButtonRef.current?.click();
-                                        return;
-                                    }
-                                    close();
-                                }}
+                            <KeepHeadlessMenuOpenWithSheet
+                                sheetOpen={open}
+                                menuOpen={menuOpen}
+                                menuButtonRef={openMenuButtonRef}
+                                reopeningRef={reopeningRef}
+                                onSheetClose={closeSheet}
                             />
                             {trigger}
                             <BottomSheet open={open} onClose={dismiss}>
