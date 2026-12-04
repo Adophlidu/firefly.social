@@ -106,6 +106,9 @@ export function FilterChipsIndicator() {
 
         sync();
 
+        // jsdom (and rare SSR paths) have no ResizeObserver; first paint still syncs above.
+        if (typeof ResizeObserver === 'undefined') return;
+
         const observer = new ResizeObserver(sync);
         observer.observe(container);
         if (selectedRef.current) observer.observe(selectedRef.current);

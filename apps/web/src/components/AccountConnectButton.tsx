@@ -45,10 +45,11 @@ export const AccountConnectButton = memo<Props>(function AccountConnectButton({
                     fullWidth
                         ? 'min-h-12 w-full justify-center gap-3 rounded-full border-transparent px-4 text-xl font-bold leading-7'
                         : 'h-10 text-lg leading-6',
-                    !fullWidth &&
-                        (iconOnly
-                            ? 'min-w-10 gap-0 rounded-xl border-line px-[9px] shadow-sm hover:bg-bg focus-visible:bg-bg'
-                            : 'min-w-[120px] gap-3 rounded-lg border-transparent px-4'),
+                    fullWidth
+                        ? null
+                        : iconOnly
+                          ? 'min-w-10 gap-0 rounded-xl border-line px-[9px] shadow-sm hover:bg-bg focus-visible:bg-bg'
+                          : 'min-w-[120px] gap-3 rounded-lg border-transparent px-4',
                 )}
                 aria-label={iconOnly ? 'My Accounts' : undefined}
             >

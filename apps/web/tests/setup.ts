@@ -19,3 +19,13 @@ if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
         })),
     });
 }
+
+// jsdom also lacks ResizeObserver. Tabs, FilterChipsIndicator and several menus
+// construct one on mount; without a stub those suites throw before assertions.
+if (typeof globalThis.ResizeObserver === 'undefined') {
+    globalThis.ResizeObserver = class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+    } as unknown as typeof ResizeObserver;
+}
