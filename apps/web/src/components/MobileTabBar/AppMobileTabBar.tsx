@@ -10,7 +10,6 @@ import { UserIcon } from '@dimensiondev/icons/UserIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { MobileTabBar, type MobileTabBarItem } from '@dimensiondev/ui/MobileTabBar';
 import { t } from '@lingui/core/macro';
-import { compact } from 'lodash-es';
 import { memo, useEffect } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -21,7 +20,6 @@ import { resolveDiscoverUrl } from '#/helpers/resolveDiscoverUrl.js';
 import { resolveFollowingUrl } from '#/helpers/resolveFollowingUrl.js';
 import { resolveNotificationSourceTab } from '#/helpers/resolveNotificationTab.js';
 import { resolveNotificationUrl } from '#/helpers/resolveNotificationUrl.js';
-import { useIsCreatedPrivyWallet } from '#/hooks/useIsCreatedPrivyWallet.js';
 import { useIsLogin, useIsLoginDiscoverSource } from '#/hooks/useIsLogin.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useNewestNotification } from '#/hooks/useNewestNotification.js';
@@ -39,16 +37,15 @@ function resolveActiveKey(pathname: string) {
 }
 
 /**
- * The mobile bottom navigation (#11852), mounted by the tab-level route groups. It renders a
- * spacer of its own height so the last item of the page is never under the bar, and while the
- * page scrolls down it turns translucent and collapses the header.
+ * The mobile bottom navigation (#11852), mounted by the tab, explore, search and profile
+ * route groups. It renders a spacer of its own height so the last item of the page is never
+ * under the bar, and while the page scrolls down it turns translucent and collapses the header.
  */
 export const AppMobileTabBar = memo(function AppMobileTabBar() {
     const pathname = usePathname();
     const isLogin = useIsLogin();
     const isLoginFirefly = useIsLoginFirefly();
     const isLoginDiscoverSource = useIsLoginDiscoverSource();
-    const { isCreatedPrivyWallet } = useIsCreatedPrivyWallet();
     const openWallet = useOpenContextualFireflyWallet();
     const newestNotification = useNewestNotification();
     const predictionsHref = usePredictionsEntryHref();
@@ -75,6 +72,18 @@ export const AppMobileTabBar = memo(function AppMobileTabBar() {
             : resolveDiscoverUrl(DEFAULT_SOCIAL_SOURCE),
     };
     const trade: MobileTabBarItem = { key: 'trade', label: t`Trade`, icon: TradeIcon, href: predictionsHref };
+    const wallet: MobileTabBarItem = {
+        key: 'wallet',
+        label: t`Wallet`,
+        icon: WalletIcon,
+        onClick: () => {
+            if (!isLoginFirefly) {
+                openLoginModalWithGuard();
+                return;
+            }
+            void openWallet();
+        },
+    };
     const profile: MobileTabBarItem = isSignedIn
         ? { key: 'profile', label: t`Profile`, icon: UserIcon, href: PageRoute.Profile }
         : {
@@ -84,14 +93,11 @@ export const AppMobileTabBar = memo(function AppMobileTabBar() {
               onClick: () => openLoginModalWithGuard(),
           };
 
-    // Same tabs for signed-in and signed-out; Profile stays last and opens login when signed out.
-    const items: MobileTabBarItem[] = compact([
+    // Fixed tabs for signed-in and signed-out; Wallet / Notifications / Profile open login when needed.
+    const items: MobileTabBarItem[] = [
         home,
         trade,
-        // The wallet panel only exists once the Firefly session has a Privy wallet.
-        isLoginFirefly && isCreatedPrivyWallet
-            ? { key: 'wallet', label: t`Wallet`, icon: WalletIcon, onClick: () => void openWallet() }
-            : null,
+        wallet,
         {
             key: 'notifications',
             label: t`Notifications`,
@@ -108,7 +114,7 @@ export const AppMobileTabBar = memo(function AppMobileTabBar() {
                 : { onClick: () => openLoginModalWithGuard() }),
         },
         profile,
-    ]);
+    ];
 
     return (
         <>
