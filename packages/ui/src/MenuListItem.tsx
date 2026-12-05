@@ -26,13 +26,14 @@ export function MenuListItem({ ref, icon, title, description, trailing, classNam
             {...rest}
             className={cn(
                 // min-h-11 matches MenuButton so list and action rows share a 44px touch target.
-                'hover:bg-bg data-[focus]:bg-bg group-focus-visible/menu:data-[focus]:ring-highlight flex min-h-11 cursor-pointer items-center gap-2 px-3 py-2 group-focus-visible/menu:data-[focus]:ring-2 group-focus-visible/menu:data-[focus]:ring-inset',
+                // min-w-0 + truncate on the title keep long labels from collapsing the icon in a sheet.
+                'hover:bg-bg data-[focus]:bg-bg group-focus-visible/menu:data-[focus]:ring-highlight flex min-h-11 w-full min-w-0 cursor-pointer items-center gap-2 px-3 py-2 group-focus-visible/menu:data-[focus]:ring-2 group-focus-visible/menu:data-[focus]:ring-inset',
                 className,
             )}
         >
-            {icon}
-            <div className="min-w-[100px] grow">
-                <div className="text-main text-[13px] font-bold leading-[18px]">{title}</div>
+            {icon ? <span className="shrink-0">{icon}</span> : null}
+            <div className="min-w-0 grow">
+                <div className="text-main truncate text-[13px] font-bold leading-[18px]">{title}</div>
                 {description ? (
                     <div
                         className="text-second max-w-[160px] truncate text-xs leading-4"
@@ -42,7 +43,7 @@ export function MenuListItem({ ref, icon, title, description, trailing, classNam
                     </div>
                 ) : null}
             </div>
-            {trailing}
+            {trailing ? <span className="shrink-0">{trailing}</span> : null}
         </div>
     );
 }

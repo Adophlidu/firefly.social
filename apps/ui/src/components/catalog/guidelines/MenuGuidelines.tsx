@@ -107,6 +107,18 @@ export const MENU_RULES: readonly GuidelineRule[] = [
             </>
         ),
     },
+    {
+        title: 'Long labels truncate; icons stay visible',
+        detail: (
+            <>
+                <code>MenuButton</code> and <code>MenuListItem</code> keep the leading icon at full size and ellipsize
+                the label when the panel is narrow (mobile sheet, capped width). Put the label in a direct{' '}
+                <code>span</code> after the icon. Link or custom rows that mimic an action row reuse{' '}
+                <code>menuActionRowClassName</code> from <code>@dimensiondev/ui/MenuButton</code> instead of copying
+                flex styles by hand.
+            </>
+        ),
+    },
 ];
 
 const CHAINS = ['All chains', 'Ethereum', 'Base', 'Arbitrum One'];

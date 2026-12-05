@@ -14,8 +14,9 @@ import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
 import { UserRemoveIcon } from '@dimensiondev/icons/UserRemoveIcon';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { MenuButton } from '@dimensiondev/ui/MenuButton';
+import { menuActionRowClassName, MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
@@ -172,7 +173,10 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
                                     ) : (
                                         <Link
                                             href={`${PageRoute.Messages}?to=${encodeURIComponent(author.address as string)}`}
-                                            className="box-border flex h-11 cursor-pointer items-center space-x-2 px-3 py-2 hover:bg-bg"
+                                            className={cn(
+                                                menuActionRowClassName,
+                                                'box-border cursor-pointer hover:bg-bg',
+                                            )}
                                             onClick={(event) => {
                                                 stopPropagation(event);
                                                 close();
@@ -196,7 +200,7 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
                                 <MenuItem>
                                     {({ close }) => (
                                         <ToggleFollowButton
-                                            className="flex h-11 cursor-pointer items-center space-x-2 px-3 py-2 hover:bg-bg"
+                                            className={cn(menuActionRowClassName, 'cursor-pointer hover:bg-bg')}
                                             onClick={close}
                                             profile={author}
                                             ref={ref}
@@ -248,7 +252,7 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
                         <Link
                             shallow
                             href={resolvePostEngagementUrl(post)}
-                            className="box-border flex h-11 cursor-pointer items-center space-x-2 px-3 py-2 hover:bg-bg"
+                            className={cn(menuActionRowClassName, 'box-border cursor-pointer hover:bg-bg')}
                             onClick={stopPropagation}
                         >
                             <ChartBarIcon width={18} height={18} />
