@@ -3,7 +3,6 @@
 import { DEFAULT_SOCIAL_SOURCE } from '@dimensiondev/constants/computed';
 import { NotificationTab, PageRoute } from '@dimensiondev/enums';
 import { useScrollDirection } from '@dimensiondev/hooks/useScrollDirection';
-import { ExploreIcon } from '@dimensiondev/icons/ExploreIcon';
 import { HomeIcon } from '@dimensiondev/icons/HomeIcon';
 import { NotificationIcon } from '@dimensiondev/icons/NotificationIcon';
 import { TradeIcon } from '@dimensiondev/icons/TradeIcon';
@@ -22,7 +21,6 @@ import { resolveDiscoverUrl } from '#/helpers/resolveDiscoverUrl.js';
 import { resolveFollowingUrl } from '#/helpers/resolveFollowingUrl.js';
 import { resolveNotificationSourceTab } from '#/helpers/resolveNotificationTab.js';
 import { resolveNotificationUrl } from '#/helpers/resolveNotificationUrl.js';
-import { useExploreEntryHref } from '#/hooks/useExploreEntryHref.js';
 import { useIsCreatedPrivyWallet } from '#/hooks/useIsCreatedPrivyWallet.js';
 import { useIsLogin, useIsLoginDiscoverSource } from '#/hooks/useIsLogin.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
@@ -35,8 +33,8 @@ const TRADE_PATH_PREFIXES = ['/predictions', '/polymarket', '/opinion', PageRout
 function resolveActiveKey(pathname: string) {
     if (isHomePathname(pathname)) return 'home';
     if (TRADE_PATH_PREFIXES.some((prefix) => pathname.startsWith(prefix))) return 'trade';
-    if (pathname.startsWith(PageRoute.Explore) || pathname.startsWith(PageRoute.Search)) return 'explore';
     if (pathname.startsWith(PageRoute.Notifications)) return 'notifications';
+    if (pathname.startsWith(PageRoute.Profile)) return 'profile';
     return undefined;
 }
 
@@ -54,7 +52,6 @@ export const AppMobileTabBar = memo(function AppMobileTabBar() {
     const openWallet = useOpenContextualFireflyWallet();
     const newestNotification = useNewestNotification();
     const predictionsHref = usePredictionsEntryHref();
-    const exploreHref = useExploreEntryHref();
     const scrollDirection = useScrollDirection();
 
     const isScrollingDown = scrollDirection === 'down';
@@ -78,7 +75,6 @@ export const AppMobileTabBar = memo(function AppMobileTabBar() {
             : resolveDiscoverUrl(DEFAULT_SOCIAL_SOURCE),
     };
     const trade: MobileTabBarItem = { key: 'trade', label: t`Trade`, icon: TradeIcon, href: predictionsHref };
-    const explore: MobileTabBarItem = { key: 'explore', label: t`Explore`, icon: ExploreIcon, href: exploreHref };
 
     const items: MobileTabBarItem[] = isSignedIn
         ? compact([
@@ -88,7 +84,6 @@ export const AppMobileTabBar = memo(function AppMobileTabBar() {
               isLoginFirefly && isCreatedPrivyWallet
                   ? { key: 'wallet', label: t`Wallet`, icon: WalletIcon, onClick: () => void openWallet() }
                   : null,
-              explore,
               {
                   key: 'notifications',
                   label: t`Notifications`,
@@ -100,11 +95,16 @@ export const AppMobileTabBar = memo(function AppMobileTabBar() {
                   ),
                   badge: !!newestNotification && activeKey !== 'notifications',
               },
+              {
+                  key: 'profile',
+                  label: t`Profile`,
+                  icon: UserIcon,
+                  href: PageRoute.Profile,
+              },
           ])
         : [
               home,
               trade,
-              explore,
               {
                   key: 'sign-in',
                   label: t`Sign in`,
