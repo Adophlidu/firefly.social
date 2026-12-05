@@ -75,44 +75,40 @@ export const AppMobileTabBar = memo(function AppMobileTabBar() {
             : resolveDiscoverUrl(DEFAULT_SOCIAL_SOURCE),
     };
     const trade: MobileTabBarItem = { key: 'trade', label: t`Trade`, icon: TradeIcon, href: predictionsHref };
+    const profile: MobileTabBarItem = isSignedIn
+        ? { key: 'profile', label: t`Profile`, icon: UserIcon, href: PageRoute.Profile }
+        : {
+              key: 'profile',
+              label: t`Profile`,
+              icon: UserIcon,
+              onClick: () => openLoginModalWithGuard(),
+          };
 
-    const items: MobileTabBarItem[] = isSignedIn
-        ? compact([
-              home,
-              trade,
-              // The wallet panel only exists once the Firefly session has a Privy wallet.
-              isLoginFirefly && isCreatedPrivyWallet
-                  ? { key: 'wallet', label: t`Wallet`, icon: WalletIcon, onClick: () => void openWallet() }
-                  : null,
-              {
-                  key: 'notifications',
-                  label: t`Notifications`,
-                  icon: NotificationIcon,
-                  href: resolveNotificationUrl(
-                      newestNotification?.type
-                          ? resolveNotificationSourceTab(newestNotification.type)
-                          : NotificationTab.All,
-                  ),
-                  badge: !!newestNotification && activeKey !== 'notifications',
-              },
-              {
-                  key: 'profile',
-                  label: t`Profile`,
-                  icon: UserIcon,
-                  href: PageRoute.Profile,
-              },
-          ])
-        : [
-              home,
-              trade,
-              {
-                  key: 'sign-in',
-                  label: t`Sign in`,
-                  icon: UserIcon,
-                  onClick: () => openLoginModalWithGuard(),
-                  prominent: true,
-              },
-          ];
+    // Same tabs for signed-in and signed-out; Profile stays last and opens login when signed out.
+    const items: MobileTabBarItem[] = compact([
+        home,
+        trade,
+        // The wallet panel only exists once the Firefly session has a Privy wallet.
+        isLoginFirefly && isCreatedPrivyWallet
+            ? { key: 'wallet', label: t`Wallet`, icon: WalletIcon, onClick: () => void openWallet() }
+            : null,
+        {
+            key: 'notifications',
+            label: t`Notifications`,
+            icon: NotificationIcon,
+            ...(isSignedIn
+                ? {
+                      href: resolveNotificationUrl(
+                          newestNotification?.type
+                              ? resolveNotificationSourceTab(newestNotification.type)
+                              : NotificationTab.All,
+                      ),
+                      badge: !!newestNotification && activeKey !== 'notifications',
+                  }
+                : { onClick: () => openLoginModalWithGuard() }),
+        },
+        profile,
+    ]);
 
     return (
         <>
