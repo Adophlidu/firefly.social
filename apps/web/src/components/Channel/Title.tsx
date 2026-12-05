@@ -27,9 +27,8 @@ export function Title({ channel }: TitleProps) {
 
     return (
         <DetailHeader
-            // Phones: pinned under the app header instead of hiding behind it, and up to the top
-            // edge once that header collapses, so the name and Follow stay in view (#11829 M21).
-            className="z-30 transition-[top] duration-200 motion-reduce:transition-none max-md:top-[var(--mobile-header-offset,54px)]"
+            // Club lives under (detail), so this is the only mobile header (no NavigatorBar).
+            className="z-30"
             title={resolveChannelName(channel) || '-'}
             actions={
                 <NoSSR>

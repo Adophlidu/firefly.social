@@ -5,8 +5,9 @@ import { ContentHeader } from '#/components/ContentHeader.js';
 import { AppMobileTabBar } from '#/components/MobileTabBar/AppMobileTabBar.js';
 import { NavigatorBar } from '#/components/NavigatorBar/index.js';
 
-// Feed-style pages: home, notifications, bookmarks, predictions, clubs and
-// the other list pages that share the navigator tabs.
+// Feed-style pages: home, notifications, bookmarks, predictions and the
+// other list pages that share the navigator tabs. Club pages live under
+// (detail) so they only render DetailHeader, not NavigatorBar.
 export default function Layout({ children }: { children: ReactNode }) {
     return (
         <>

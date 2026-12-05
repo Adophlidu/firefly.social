@@ -61,8 +61,8 @@ export function PostList({ channel, source }: PostListProps) {
             queryResult={queryResult}
             NoResultsFallbackProps={{ message: <Trans>No posts in this club yet</Trans> }}
             newItems={newItems}
-            // The club title bar (60px); on phones the 48px tab row is pinned under it, below the app header.
-            newItemsOffsetClassName="[--list-header-offset:calc(var(--mobile-header-offset,54px)+108px)] md:[--list-header-offset:60px]"
+            // The club title bar (60px); on phones the 48px tab row is pinned under it.
+            newItemsOffsetClassName="[--list-header-offset:108px] md:[--list-header-offset:60px]"
             VirtualListProps={{
                 listKey,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,

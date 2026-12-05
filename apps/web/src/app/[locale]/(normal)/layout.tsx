@@ -11,8 +11,8 @@ import { ContentSegmentsProvider } from '#/contexts/ContentSegmentsContext.js';
 // The three-column layout: content column and right aside next to the app
 // shell's navigation sidebar. The route groups inside decide the content
 // header: (tabs) renders the navigator, (search) and (explore) add the search
-// bar and a subnav, (detail) and (token) render none. Messages, chat and
-// perpetuals use the (wide) and (perps) columns instead.
+// bar and a subnav, (detail) (post, profile, club, …) and (token) render none.
+// Messages, chat and perpetuals use the (wide) and (perps) columns instead.
 //
 // Unknown dynamic params need to block instead of falling back to a Suspense
 // boundary around the whole application, which would hide RSC feed content.

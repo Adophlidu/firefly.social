@@ -19,8 +19,8 @@ export const ChannelTabs = memo<ChannelTabsProps>(function ChannelTabs(props) {
             {...props}
             urlResolver={resolveChannelUrl}
             LinkComponent={Link}
-            // Phones: pinned under the club title bar (60px), which is pinned under the app header.
-            className="transition-[top] duration-200 motion-reduce:transition-none max-md:sticky max-md:top-[calc(var(--mobile-header-offset,54px)+60px)] max-md:z-20"
+            // Phones: pinned under the club title bar (60px).
+            className="max-md:sticky max-md:top-[60px] max-md:z-20"
         />
     );
 });
