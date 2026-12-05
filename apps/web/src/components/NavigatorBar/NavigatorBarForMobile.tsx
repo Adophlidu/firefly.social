@@ -214,7 +214,7 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
                             label={t`Search`}
                             size="lg"
                             shape="circle"
-                            className="size-10 bg-lightBg"
+                            className="size-10"
                             onClick={() => {
                                 inputRef.current?.focus();
                                 setSearchMode(true);
