@@ -157,10 +157,10 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
                         </ClickableButton>
                     </div>
                 )}
-                <h1 className="flex h-10 flex-1 items-center justify-center">
+                <h1 className="flex h-10 min-w-0 flex-1 items-center justify-center">
                     {searchMode || isSearchPage ? (
                         <form
-                            className="flex flex-1 items-center rounded-md bg-lightBg px-3"
+                            className="flex min-w-0 flex-1 items-center rounded-md bg-lightBg px-3"
                             onSubmit={(ev) => {
                                 ev.preventDefault();
                                 handleInputSubmit({
