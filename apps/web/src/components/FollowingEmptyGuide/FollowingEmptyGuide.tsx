@@ -126,7 +126,7 @@ export const FollowingEmptyGuide = memo(function FollowingEmptyGuide({ className
     const showFollowAll = followAll.isPending || allFollowed || partition.toFollow.length > 0;
 
     return (
-        <div className={cn('w-full', className)}>
+        <div className={cn('mt-4 w-full', className)}>
             <div className="mb-3 flex items-center justify-between gap-2 px-4">
                 <h2 className="text-lg font-bold text-main">
                     <Trans>Suggested accounts</Trans>
