@@ -2,7 +2,7 @@
 
 import { FireflyPlatform } from '@dimensiondev/enums';
 import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
-import { IconButton } from '@dimensiondev/ui/IconButton';
+import { IconButton, type IconButtonSize } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
@@ -17,6 +17,7 @@ interface Props {
     bookmarked?: boolean;
     queryStatus?: boolean;
     disabled?: boolean;
+    size?: IconButtonSize;
     className?: string;
 }
 
@@ -26,6 +27,7 @@ export const PredictionBookmarkButton = memo<Props>(function PredictionBookmarkB
     eventSlug,
     bookmarked: propBookmarked,
     queryStatus = false,
+    size,
     className,
 }) {
     const isLogin = useIsLoginFirefly();
@@ -70,6 +72,7 @@ export const PredictionBookmarkButton = memo<Props>(function PredictionBookmarkB
         <IconButton
             icon={BookmarkIcon}
             label={bookmarked ? t`Remove from Bookmarks` : t`Bookmark`}
+            size={size}
             iconProps={bookmarked ? { variant: 'filled', className: 'text-warn' } : undefined}
             tooltipProps={{ disabled }}
             disabled={disabled || isLoading}

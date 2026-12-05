@@ -47,7 +47,7 @@ export const DetailPageHeader = memo(function DetailPageHeader({
     ) : onBack ? (
         outlined ? (
             <BackButton
-                size="md"
+                size="lg"
                 shape="circle"
                 className={DETAIL_PAGE_HEADER_OUTLINED_ACTION_CLASS_NAME}
                 onClick={onBack}

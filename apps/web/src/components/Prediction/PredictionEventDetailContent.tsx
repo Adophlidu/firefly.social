@@ -82,6 +82,7 @@ export async function PredictionEventDetailContent({
                                 eventSlug={eventSlug}
                                 bookmarked={event.has_bookmarked}
                                 queryStatus
+                                size="lg"
                                 className="text-main"
                             />
                         ) : null}

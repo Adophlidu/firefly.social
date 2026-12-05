@@ -47,6 +47,7 @@ export function TipsButton({ identity, handle, profiles }: Props) {
         <IconButton
             icon={DollarCircleIcon}
             label={t`Tips`}
+            size="lg"
             loading={loading}
             className="text-main"
             onClick={handleClick}

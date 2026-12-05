@@ -76,11 +76,11 @@ export const AskChatButton = memo(function AskChatButton({
             buttonProps={{ 'aria-label': t`Ask Firefly AI` }}
             button={
                 <>
-                    <FireflyAiIcon width={20} height={20} className="shrink-0" aria-label={t`Ask Firefly AI`} />
+                    <FireflyAiIcon width={24} height={24} className="shrink-0" aria-label={t`Ask Firefly AI`} />
                     {label}
                 </>
             }
-            buttonClassName={cn('size-8 justify-center rounded-lg text-main', buttonClassName)}
+            buttonClassName={cn('size-9 justify-center rounded-lg text-main', buttonClassName)}
         >
             <MenuGroup>
                 {getAskChatPresets(kind).map((prompt, index) => (

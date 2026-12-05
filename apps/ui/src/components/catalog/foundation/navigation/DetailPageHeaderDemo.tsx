@@ -42,11 +42,12 @@ export const DetailPageHeaderDemo = memo(function DetailPageHeaderDemo({
                             <IconButton
                                 icon={BookmarkIcon}
                                 label="Bookmark"
+                                size="lg"
                                 iconProps={bookmarked ? { variant: 'filled', className: 'text-warn' } : undefined}
                                 onClick={() => setBookmarked((value) => !value)}
                             />
-                            <IconButton icon={FireflyAiIcon} label="Ask Firefly AI" onClick={noop} />
-                            <IconButton icon={ShareIcon} label="Share" onClick={noop} />
+                            <IconButton icon={FireflyAiIcon} label="Ask Firefly AI" size="lg" onClick={noop} />
+                            <IconButton icon={ShareIcon} label="Share" size="lg" onClick={noop} />
                         </>
                     ) : null
                 }

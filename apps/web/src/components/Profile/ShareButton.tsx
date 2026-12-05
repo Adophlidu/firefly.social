@@ -21,6 +21,7 @@ export function ShareButton({ path, className }: { path: string; className?: str
         <IconButton
             icon={ShareIcon}
             label={t`Share`}
+            size="lg"
             loading={isPending}
             className={cn('text-main', className)}
             onClick={async () => {

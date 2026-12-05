@@ -29,7 +29,7 @@ export const navigationCategory: CatalogCategory = {
             slug: 'detail-page-header',
             title: 'Detail Page Header',
             description:
-                'Live @dimensiondev/ui/DetailPageHeader — the sticky 60px header of every detail page (post, article, token, prediction event, profile, transaction). Back arrow (or a custom `leading` control) and title on the left, icon actions on the right. The back arrow is BackButton (lg); actions are IconButton (md), text-main with no background until hover or press, when bg-lightBg appears. The app passes its own navigation through onBack, so the component stays router-free. Use `leading` instead of onBack for top-level destinations that open a menu (own profile). bordered (default true) and sticky (default true) cover the variants: the profile header has no border and sits inside a sticky parent.',
+                'Live @dimensiondev/ui/DetailPageHeader — the sticky 60px header of every detail page (post, article, token, prediction event, profile, transaction). Back arrow (or a custom `leading` control) and title on the left, icon actions on the right. The back arrow is BackButton (lg); actions are IconButton (lg), text-main with no background until hover or press, when bg-lightBg appears. The app passes its own navigation through onBack, so the component stays router-free. Use `leading` instead of onBack for top-level destinations that open a menu (own profile). bordered (default true) and sticky (default true) cover the variants: the profile header has no border and sits inside a sticky parent.',
             examples: [
                 {
                     label: 'With actions',
@@ -45,8 +45,8 @@ const comeback = useComeBack();
   onBack={comeback}
   actions={
     <>
-      <IconButton icon={BookmarkIcon} label={t\`Bookmark\`} onClick={toggleBookmark} />
-      <IconButton icon={ShareIcon} label={t\`Share\`} onClick={share} />
+      <IconButton icon={BookmarkIcon} label={t\`Bookmark\`} size="lg" onClick={toggleBookmark} />
+      <IconButton icon={ShareIcon} label={t\`Share\`} size="lg" onClick={share} />
     </>
   }
 />`,

@@ -145,7 +145,7 @@ export function ProfileTopBar({ identity, walletProfile, title: titleOverride, s
                     <IconButton
                         icon={MenuIcon}
                         label={t`Menu`}
-                        size={outlined ? 'md' : 'lg'}
+                        size="lg"
                         shape={outlined ? 'circle' : 'square'}
                         className={cn(
                             'shrink-0 md:hidden',
@@ -179,7 +179,7 @@ export function ProfileTopBar({ identity, walletProfile, title: titleOverride, s
                                         outlined ? DETAIL_PAGE_HEADER_OUTLINED_ACTION_CLASS_NAME : null,
                                     )}
                                 >
-                                    <SettingsIcon width={20} height={20} />
+                                    <SettingsIcon width={24} height={24} />
                                 </Link>
                             </Tooltip>
                             {resolvedSharePath ? (
