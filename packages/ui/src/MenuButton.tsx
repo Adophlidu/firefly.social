@@ -9,7 +9,9 @@ import { type HTMLProps, memo } from 'react';
  * label ellipsizes instead of pushing the glyph out of view.
  */
 export const menuActionRowClassName =
-    'flex h-11 w-full min-w-0 items-center space-x-2 px-3 py-2 outline-0 [&>svg]:shrink-0 [&>span]:min-w-0 [&>span]:flex-1 [&>span]:truncate';
+    // text-left: <button> UA style is text-align:center; with [&>span]:flex-1 a short
+    // label (e.g. "Bookmark") sits in the middle of the row instead of next to the icon.
+    'flex h-11 w-full min-w-0 items-center space-x-2 px-3 py-2 text-left outline-0 [&>svg]:shrink-0 [&>span]:min-w-0 [&>span]:flex-1 [&>span]:truncate';
 
 export const MenuButton = memo(function MenuButton(props: HTMLProps<HTMLButtonElement>) {
     return (
