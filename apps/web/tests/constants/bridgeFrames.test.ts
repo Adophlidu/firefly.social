@@ -13,6 +13,7 @@ describe('BRIDGE_FRAME_PERMISSIONS', () => {
             IframeBridgeMethod.LOGIN,
             IframeBridgeMethod.COMPOSE,
             IframeBridgeMethod.ENQUEUE_MESSAGE,
+            IframeBridgeMethod.OPEN_SIDEBAR,
             IframeBridgeMethod.CHAT_NOTIFICATION,
             IframeBridgeMethod.CHAT_OPEN_PERPS_ORDER,
         ]);
