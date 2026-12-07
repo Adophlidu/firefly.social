@@ -8,3 +8,4 @@ next-env.d.ts
 .eslintcache
 .env*.local
 .DS_Store
+.env*
