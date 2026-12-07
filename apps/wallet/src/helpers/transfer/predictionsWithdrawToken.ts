@@ -17,8 +17,8 @@ function findEntry(whitelist: WithdrawSupportedToken[], { address, chainId }: To
 
 /**
  * The token a Predictions withdraw delivers: the first pick that is on the Polymarket withdraw
- * whitelist, else Polygon USDC, else any Polygon entry, else the first entry. The whitelist comes
- * sorted by symbol, so "the first Polygon entry" alone would be DAI.
+ * whitelist, else Polygon USDC, else any Polygon entry, else the first entry. The whitelist
+ * order is backend config, so the default is matched by address, not by position.
  */
 export function resolvePredictionsWithdrawToken(
     whitelist: WithdrawSupportedToken[] | undefined,

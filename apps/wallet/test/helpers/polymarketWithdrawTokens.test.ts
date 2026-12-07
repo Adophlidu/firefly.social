@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { excludeNonWalletWithdrawTokens } from '#/helpers/polymarketWithdrawTokens.js';
+import { excludeNonWalletWithdrawTokens, flattenWithdrawTokenGroups } from '#/helpers/polymarketWithdrawTokens.js';
 import type { WithdrawSupportedToken } from '#/providers/types/Firefly.js';
 
 function token(chainId: number, address: string): WithdrawSupportedToken {
@@ -15,6 +15,25 @@ function token(chainId: number, address: string): WithdrawSupportedToken {
         token_decimals: 6,
     };
 }
+
+describe('flattenWithdrawTokenGroups', () => {
+    it('keeps the asset order and fills the name and a missing icon from the group', () => {
+        const ethereum = { ...token(1, '0xa'), token_icon: 'network.png' };
+        const polygon = token(137, '0xb');
+        const robinhood = { ...token(4663, '0xc'), token_symbol: 'USDG' };
+
+        expect(
+            flattenWithdrawTokenGroups([
+                { token_name: 'USD Coin', token_icon: 'usdc.png', networks: [ethereum, polygon] },
+                { token_name: 'Global Dollar', token_icon: 'usdg.png', networks: [robinhood] },
+            ]),
+        ).toEqual([
+            { ...ethereum, token_name: 'USD Coin', token_icon: 'network.png' },
+            { ...polygon, token_name: 'USD Coin', token_icon: 'usdc.png' },
+            { ...robinhood, token_name: 'Global Dollar', token_icon: 'usdg.png' },
+        ]);
+    });
+});
 
 describe('excludeNonWalletWithdrawTokens', () => {
     it('drops Hypercore Perps USDC and keeps wallet chains', () => {

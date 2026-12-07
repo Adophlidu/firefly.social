@@ -218,7 +218,14 @@ export interface WithdrawSupportedToken {
     token_decimals: number;
 }
 
-export type WithdrawSupportedTokensResponse = Response<WithdrawSupportedToken[]>;
+/** One asset of the v2 withdraw whitelist, in the backend's display order, with its per-chain tokens. */
+export interface WithdrawSupportedTokenGroup {
+    token_name: string;
+    token_icon: string;
+    networks: Array<Omit<WithdrawSupportedToken, 'token_name'>>;
+}
+
+export type WithdrawSupportedTokensResponse = Response<WithdrawSupportedTokenGroup[]>;
 
 export interface DepositSupportedToken {
     token_address: string | null;

@@ -1,5 +1,16 @@
 import { HYPERLIQUID_CHAIN_ID } from '#/constants/hyperliquid.js';
-import type { WithdrawSupportedToken } from '#/providers/types/Firefly.js';
+import type { WithdrawSupportedToken, WithdrawSupportedTokenGroup } from '#/providers/types/Firefly.js';
+
+/** One row per chain token, keeping the backend's asset order (USDC, USDT, ...). */
+export function flattenWithdrawTokenGroups(groups: WithdrawSupportedTokenGroup[]): WithdrawSupportedToken[] {
+    return groups.flatMap((group) =>
+        group.networks.map((network) => ({
+            ...network,
+            token_name: group.token_name,
+            token_icon: network.token_icon || group.token_icon,
+        })),
+    );
+}
 
 /**
  * Drops the withdraw targets the token pickers cannot hold. The backend lists Hypercore Perps USDC

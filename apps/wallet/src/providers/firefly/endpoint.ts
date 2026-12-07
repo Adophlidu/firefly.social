@@ -27,6 +27,7 @@ import type { Address, Hex } from 'viem';
 
 import { EmailCodeLimitExceededError, InvalidPolymarketAccountError } from '#/constants/error.js';
 import { decodeRobinhoodTokenNames } from '#/helpers/decodeRobinhoodTokenNames.js';
+import { flattenWithdrawTokenGroups } from '#/helpers/polymarketWithdrawTokens.js';
 import { Fetch } from '#/lib/Fetch.js';
 import { resolveRelatedProfileParams } from '#/providers/firefly/resolveRelatedProfileParams.js';
 import {
@@ -332,9 +333,9 @@ export class FireflyEndpoint extends Fetch {
 
     async getPolymarketWithdrawSupportedTokens() {
         const result = await this.get<WithdrawSupportedTokensResponse>(
-            '/polymarket/v1/polymarket/withdraw/supported_tokens',
+            '/polymarket/v2/polymarket/withdraw/supported_tokens',
         );
-        return resolveFireflyResponseData(result.data);
+        return flattenWithdrawTokenGroups(resolveFireflyResponseData(result.data));
     }
 
     /** One cursor page of regular (non-combo) positions from `/v3/polymarket/current/positions`. */
