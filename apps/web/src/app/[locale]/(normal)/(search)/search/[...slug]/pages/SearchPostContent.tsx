@@ -1,9 +1,10 @@
 'use client';
 
 import { SearchPostList } from '#/components/Search/SearchPostList.js';
-import { useSearchStateStore } from '#/store/useSearchStore.js';
+import type { SearchResultState } from '#/store/useSearchStore.js';
 
-export function SearchPostContent() {
-    const { searchKeyword, searchType, source } = useSearchStateStore();
+type Props = Pick<SearchResultState, 'searchKeyword' | 'searchType' | 'source'>;
+
+export function SearchPostContent({ searchKeyword, searchType, source }: Props) {
     return <SearchPostList keyword={searchKeyword} source={source} searchType={searchType} />;
 }

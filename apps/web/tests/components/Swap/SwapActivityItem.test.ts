@@ -19,7 +19,6 @@ vi.mock('@dimensiondev/hooks/useHover', () => ({ useHover: () => false }));
 vi.mock('@dimensiondev/ui/ClickableArea', () => ({
     ClickableArea: ({ children }: { children?: ReactNode }) => createElement('div', null, children),
 }));
-vi.mock('@dimensiondev/ui/DisableScrollRestore', () => ({ useDisableScrollRestore: () => false }));
 vi.mock('@dimensiondev/ui/EnsName', () => ({
     EnsName: ({ ens }: { ens: string }) => createElement('span', null, ens),
 }));
@@ -69,10 +68,6 @@ vi.mock('@dimensiondev/web3/resolvers/resolveTokenPageUrl', () => ({
 vi.mock('#/helpers/resolveTxPageUrl.js', () => ({ resolveTxPageUrl: () => '/tx' }));
 vi.mock('#/helpers/stopEvent.js', () => ({ stopPropagation: vi.fn() }));
 vi.mock('#/providers/telemetry/captureSwapEvent.js', () => ({ captureSwapEvent: vi.fn() }));
-vi.mock('#/store/useGlobalStore.js', () => ({
-    useGlobalState: { use: { setScrollIndex: () => vi.fn() } },
-}));
-
 import { SwapActivityHeader } from '#/components/Swap/SwapActivityHeader.js';
 import { SwapActivityItem } from '#/components/Swap/SwapActivityItem.js';
 import { resolveSwapActivityPresentation } from '#/helpers/resolveSwapActivityPresentation.js';

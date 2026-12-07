@@ -17,7 +17,7 @@ import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider
 import { logger } from '#/libs/Logger.js';
 import { searchProfilesByKeyword } from '#/services/searchProfilesByKeyword.js';
 import { searchWalletAddress } from '#/services/searchWalletAddress.js';
-import { useSearchStateStore } from '#/store/useSearchStore.js';
+import type { SearchResultState } from '#/store/useSearchStore.js';
 
 const getSearchItemContent = ({ profile, related }: { profile: FireflyProfile; related: FireflyProfile[] }) => {
     return (
@@ -32,9 +32,9 @@ const getSearchItemContent = ({ profile, related }: { profile: FireflyProfile; r
 
 const noNextPage = '__no_next_page__';
 
-export function SearchProfileContent() {
-    const { searchKeyword, searchType, source } = useSearchStateStore();
+type Props = Pick<SearchResultState, 'searchKeyword' | 'searchType' | 'source'>;
 
+export function SearchProfileContent({ searchKeyword, searchType, source }: Props) {
     const queryResult = useSuspenseInfiniteQuery({
         queryKey: ['search', searchType, searchKeyword, source],
         queryFn: async ({ pageParam, signal }) => {

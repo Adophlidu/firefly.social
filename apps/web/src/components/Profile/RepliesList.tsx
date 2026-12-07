@@ -47,7 +47,7 @@ export function RepliesList({ profileId, source }: RepliesListProps) {
             VirtualListProps={{
                 listKey: `${ScrollListKey.Profile}:${SocialProfileCategory.Replies}:${profileId}`,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,
-                itemContent: (index, post) => getPostItemContent(index, post),
+                itemContent: (index, post) => getPostItemContent(post),
             }}
             NoResultsFallbackProps={{
                 illustration: isProtected ? ProtectedIcon : undefined,

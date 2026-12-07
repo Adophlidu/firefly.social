@@ -2,7 +2,6 @@ import { useRouter } from '@bprogress/next';
 import { SORTED_TOKEN_FEEDS_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { SearchType, Source } from '@dimensiondev/enums';
-import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollRestore';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { compact } from 'lodash-es';
@@ -87,16 +86,14 @@ export const Feeds = memo<Props>(function Feeds({ address, symbol, name, ...prop
                     </div>
                 }
             >
-                <DisableScrollRestoreContext value>
-                    <SearchPostList
-                        keyword={keywords}
-                        searchType={SearchType.Posts}
-                        source={source}
-                        loading={<TokenPageLoading />}
-                        pageSize={10}
-                        emptyMessage={<SearchNoResultsMessage keyword={keywords[0]} />}
-                    />
-                </DisableScrollRestoreContext>
+                <SearchPostList
+                    keyword={keywords}
+                    searchType={SearchType.Posts}
+                    source={source}
+                    loading={<TokenPageLoading />}
+                    pageSize={10}
+                    emptyMessage={<SearchNoResultsMessage keyword={keywords[0]} />}
+                />
             </Suspense>
         </div>
     );

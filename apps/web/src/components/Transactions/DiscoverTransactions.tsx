@@ -79,7 +79,7 @@ function DiscoverTransactionsTimeline({ scope }: { scope: string }) {
                 listKey,
                 context: LIST_CONTEXT,
                 computeItemKey: (index, item) => `${item.id}-${index}`,
-                itemContent: (index, item) => getTransactionsItemContent(item, index, listKey),
+                itemContent: (index, item) => getTransactionsItemContent(item, listKey),
             }}
         />
     );

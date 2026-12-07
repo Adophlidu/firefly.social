@@ -44,8 +44,7 @@ export function CollectedList({ profileId, source }: CollectedListProps) {
             VirtualListProps={{
                 listKey: `${ScrollListKey.Collected}:${profileId}`,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,
-                itemContent: (index, post) =>
-                    getPostItemContent(index, post, `${ScrollListKey.Collected}:${profileId}`),
+                itemContent: (index, post) => getPostItemContent(post),
             }}
         />
     );

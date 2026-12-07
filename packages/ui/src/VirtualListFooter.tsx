@@ -30,8 +30,7 @@ function useVirtualListScrollable(id: string | undefined) {
 
     useEffect(() => {
         if (!id) return;
-        // Defer initial detection to avoid triggering during Virtuoso's initialization
-        // which can cause reactive cycles with restoreStateFrom
+        // Defer initial detection until Virtuoso has finished initializing.
         const timeoutId = window.setTimeout(onDetect, 0);
         return () => window.clearTimeout(timeoutId);
     }, [id, onDetect]);

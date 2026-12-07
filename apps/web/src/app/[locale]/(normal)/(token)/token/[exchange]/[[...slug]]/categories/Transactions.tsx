@@ -4,7 +4,6 @@ import { useRouter } from '@bprogress/next';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollRestore';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
@@ -144,46 +143,44 @@ export const Transactions = memo<Props>(function Transactions({
                         </div>
                     }
                 >
-                    <DisableScrollRestoreContext value>
-                        {isFollowing ? (
+                    {isFollowing ? (
+                        <SwapTimeline
+                            isFollowing
+                            {...timelineProps}
+                            listSubScope={`${chainId}-${tokenAddress}-following`}
+                            NoResultsFallbackProps={{
+                                illustration: false,
+                                message: <Trans>No one you follow has traded this token</Trans>,
+                            }}
+                        />
+                    ) : subcategory === 'mine' || isMyOwnWallet ? (
+                        account ? (
                             <SwapTimeline
-                                isFollowing
+                                address={account}
                                 {...timelineProps}
-                                listSubScope={`${chainId}-${tokenAddress}-following`}
+                                listSubScope={`${chainId}-${tokenAddress}-${account}`}
                                 NoResultsFallbackProps={{
                                     illustration: false,
-                                    message: <Trans>No one you follow has traded this token</Trans>,
+                                    message: <Trans>You haven&apos;t traded this token</Trans>,
                                 }}
                             />
-                        ) : subcategory === 'mine' || isMyOwnWallet ? (
-                            account ? (
-                                <SwapTimeline
-                                    address={account}
-                                    {...timelineProps}
-                                    listSubScope={`${chainId}-${tokenAddress}-${account}`}
-                                    NoResultsFallbackProps={{
-                                        illustration: false,
-                                        message: <Trans>You haven&apos;t traded this token</Trans>,
-                                    }}
-                                />
-                            ) : (
-                                <NotLoginFallback
-                                    source={Source.Wallet}
-                                    message={<Trans>Connect your wallet to unlock all features</Trans>}
-                                />
-                            )
-                        ) : subcategory === 'trader' && trader ? (
-                            <SwapTimeline
-                                address={trader}
-                                {...timelineProps}
-                                listSubScope={`${chainId}-${tokenAddress}-${trader}`}
-                                NoResultsFallbackProps={{
-                                    illustration: false,
-                                    message: <Trans>No trade records</Trans>,
-                                }}
+                        ) : (
+                            <NotLoginFallback
+                                source={Source.Wallet}
+                                message={<Trans>Connect your wallet to unlock all features</Trans>}
                             />
-                        ) : null}
-                    </DisableScrollRestoreContext>
+                        )
+                    ) : subcategory === 'trader' && trader ? (
+                        <SwapTimeline
+                            address={trader}
+                            {...timelineProps}
+                            listSubScope={`${chainId}-${tokenAddress}-${trader}`}
+                            NoResultsFallbackProps={{
+                                illustration: false,
+                                message: <Trans>No trade records</Trans>,
+                            }}
+                        />
+                    ) : null}
                 </Suspense>
             </NoSSR>
         </div>

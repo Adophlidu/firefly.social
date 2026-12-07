@@ -8,7 +8,6 @@ import {
     ListInPage as GenericListInPage,
     type ListInPageProps as GenericListInPageProps,
 } from '@dimensiondev/ui/ListInPage';
-import type { StateSnapshot } from 'react-virtuoso';
 
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { FeedLinkPrefetchContext } from '#/contexts/FeedLinkPrefetchContext.js';
@@ -17,11 +16,10 @@ import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { useForcedListQueryResult } from '#/hooks/useForcedListQueryResult.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useIsSignedIn } from '#/hooks/useIsSignedIn.js';
-import { useGlobalState } from '#/store/useGlobalStore.js';
 
 export interface ListInPageProps<T = unknown, C = unknown> extends Omit<
     GenericListInPageProps<T, C>,
-    'queryResult' | 'loginFallback' | 'noResultsMessage' | 'restoreStateFrom' | 'onScrollStateSnapshot'
+    'queryResult' | 'loginFallback' | 'noResultsMessage'
 > {
     queryResult: InfiniteQueryResultLike<T>;
     loginRequired?: boolean;
@@ -68,14 +66,11 @@ function ListInPageContent<T = unknown, C = unknown>({
         Source.Prediction,
     ].includes(source);
 
-    const { virtuosoState, setVirtuosoState } = useGlobalState();
     const currentSocialSource = narrowToSocialSource(source);
     const isLoginSocial = useIsLogin(currentSocialSource);
     // Firefly-backed lists only need a Firefly session (email users may have no social profile).
     const isSignedIn = useIsSignedIn();
     const isLogin = isNotSocialSource ? isSignedIn : isLoginSocial;
-
-    const listKey = VirtualListProps?.listKey;
 
     return (
         <FeedLinkPrefetchContext.Provider value>
@@ -90,10 +85,6 @@ function ListInPageContent<T = unknown, C = unknown>({
                             source={isNotSocialSource ? (source as LoginFallbackSource) : currentSocialSource}
                         />
                     ) : undefined
-                }
-                restoreStateFrom={listKey ? virtuosoState.cached[listKey] : undefined}
-                onScrollStateSnapshot={
-                    listKey ? (snapshot: StateSnapshot) => setVirtuosoState('temporary', listKey, snapshot) : undefined
                 }
             />
         </FeedLinkPrefetchContext.Provider>

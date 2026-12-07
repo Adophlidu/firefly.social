@@ -6,7 +6,6 @@ import { Avatar } from '@dimensiondev/ui/Avatar';
 import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
-import { isUndefined } from 'lodash-es';
 import { memo } from 'react';
 
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
@@ -18,30 +17,19 @@ import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isBadProfile } from '#/helpers/isBadProfile.js';
 import { isCurrentProfile } from '#/helpers/isCurrentProfile.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
-import { useGlobalState } from '#/store/useGlobalStore.js';
 
 interface ProfileInListProps {
     profile: Profile;
     noFollowButton?: boolean;
-    listKey?: string;
-    index?: number;
     watchingFollowStatus?: boolean;
 }
 
 export const ProfileInList = memo<ProfileInListProps>(function ProfileInList({
     profile,
     noFollowButton,
-    listKey,
-    index,
     watchingFollowStatus = false,
 }) {
     const isMedium = useIsMedium('max');
-
-    const setScrollIndex = useGlobalState.use.setScrollIndex();
-
-    const handleClickOnLink = () => {
-        if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
-    };
 
     const profileUrl = getProfileUrl(profile);
 
@@ -68,7 +56,7 @@ export const ProfileInList = memo<ProfileInListProps>(function ProfileInList({
 
     return (
         <div className="flex-start flex gap-3 overflow-auto border-b border-secondaryLine p-3 hover:bg-bg dark:border-line">
-            <Link onClick={handleClickOnLink} className="shrink-0" href={profileUrl} prefetch={false}>
+            <Link className="shrink-0" href={profileUrl} prefetch={false}>
                 <Avatar
                     className="rounded-full border"
                     src={profile.pfp}
@@ -95,7 +83,6 @@ export const ProfileInList = memo<ProfileInListProps>(function ProfileInList({
                                 <Link
                                     className="self-start truncate text-medium leading-[22px] text-secondary"
                                     href={profileUrl}
-                                    onClick={handleClickOnLink}
                                     prefetch={false}
                                 >
                                     @{getProfileDisplayHandle(profile)}
@@ -142,7 +129,6 @@ export const ProfileInList = memo<ProfileInListProps>(function ProfileInList({
                         <Link
                             className="link-overlay"
                             href={profileUrl}
-                            onClick={handleClickOnLink}
                             prefetch={false}
                             tabIndex={-1}
                             aria-hidden="true"

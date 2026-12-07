@@ -124,8 +124,7 @@ const FollowingPostsTimeline = memo(function FollowingPostsTimeline({
             VirtualListProps={{
                 listKey: `${ScrollListKey.Following}:${Source.Posts}:${scope}`,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,
-                itemContent: (index, post) =>
-                    getPostItemContent(index, post, `${ScrollListKey.Following}:${Source.Posts}:${scope}`),
+                itemContent: (index, post) => getPostItemContent(post),
             }}
             NoResultsFallbackProps={{
                 message: <FollowingPostsEmptyMessage />,

@@ -100,7 +100,7 @@ export const CommentList = memo<CommentListProps>(function CommentList({
                 listKey: `${ScrollListKey.Comment}:${postId}`,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,
                 itemContent: (index, post) =>
-                    getPostItemContent(index, post, `${ScrollListKey.Comment}:${postId}`, {
+                    getPostItemContent(post, {
                         isComment: true,
                         bodyFooter: <LegacyCommentBodyFooter post={post} />,
                     }),

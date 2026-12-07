@@ -125,7 +125,7 @@ export const SearchPostList = memo<Props>(function SearchPostList({
             VirtualListProps={{
                 listKey,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,
-                itemContent: (index, post) => getPostItemContent(index, post, listKey),
+                itemContent: (index, post) => getPostItemContent(post),
             }}
             NoResultsFallbackProps={{
                 message: isFunction(emptyMessage)

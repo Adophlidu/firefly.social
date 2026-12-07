@@ -3,13 +3,11 @@
 import { useRouter } from '@bprogress/next';
 import { PageRoute, Source } from '@dimensiondev/enums';
 import { useHover } from '@dimensiondev/hooks/useHover';
-import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
-import { isUndefined } from 'lodash-es';
 import { type HTMLProps, memo, type ReactNode, useMemo, useRef } from 'react';
 import urlcat from 'urlcat';
 
@@ -28,7 +26,6 @@ import { openWindow } from '#/helpers/openWindow.js';
 import { setPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
 import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
-import { useGlobalState } from '#/store/useGlobalStore.js';
 
 export interface SinglePostProps extends HTMLProps<HTMLDivElement> {
     post: Post;
@@ -36,8 +33,6 @@ export interface SinglePostProps extends HTMLProps<HTMLDivElement> {
     showMore?: boolean;
     isComment?: boolean;
     isDetail?: boolean;
-    listKey?: string;
-    index?: number;
     showTranslate?: boolean;
     showChannelTag?: boolean;
     header?: ReactNode;
@@ -60,8 +55,6 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
     isDetail = false,
     showTranslate = false,
     showChannelTag = true,
-    listKey,
-    index,
     className,
     header,
     keepMutedSpace,
@@ -85,7 +78,6 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
     } = presentation ?? {};
     const router = useRouter();
     const pathname = usePathname();
-    const { setScrollIndex } = useGlobalState();
 
     const isPostPage = isRoutePathname(pathname, '/post/:source');
     const isProfilePage = isRoutePathname(pathname, '/profile/:source');
@@ -110,7 +102,6 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
         if (post.source === Source.Farcaster && post.stats?.comments === 0) return false;
         return true;
     }, [post, isPostPage]);
-    const disableScrollRestore = useDisableScrollRestore();
 
     const ref = useRef<HTMLElement>(null!);
     const hover = useHover(ref);
@@ -151,7 +142,6 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
                 }
             }
 
-            if (listKey && !isUndefined(index) && !disableScrollRestore) setScrollIndex(listKey, index);
             router.push(fromMore ? urlcat(postLink, { more: true }) : postLink);
             event.preventDefault();
             event.stopPropagation();
@@ -178,11 +168,7 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
         >
             <ShareButtonWithAnimationContext.Provider value={hover}>
                 {header}
-                <NoSSR mode="mounted">
-                    {!isComment ? (
-                        <FeedActionType isDetail={isDetail} post={post} listKey={listKey} index={index} />
-                    ) : null}
-                </NoSSR>
+                <NoSSR mode="mounted">{!isComment ? <FeedActionType isDetail={isDetail} post={post} /> : null}</NoSSR>
 
                 <PostHeader
                     isComment={isComment}
@@ -194,9 +180,6 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
                     badge={headerBadge}
                     compact={compact}
                     showDate={showHeaderDate}
-                    onClickProfileLink={() => {
-                        if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
-                    }}
                 />
 
                 <PostBody
@@ -210,8 +193,6 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
                     isComment={isComment}
                     hideAttachments={hideAttachments}
                     fireflyArticleToggle={!!isPostPage && !postLink.includes(pathname)}
-                    listKey={listKey}
-                    index={index}
                 />
                 {bodyFooter}
                 <NoSSR mode="mounted">
@@ -224,9 +205,6 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
                             showLikeCount={showLikeCount}
                             commentComposeOptions={commentComposeOptions}
                             compact={compact}
-                            onSetScrollIndex={() => {
-                                if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
-                            }}
                         />
                     ) : null}
                 </NoSSR>

@@ -44,7 +44,7 @@ export function LikedFeedList({ profileId, source }: LikedFeedListProps) {
             VirtualListProps={{
                 listKey: `${ScrollListKey.Profile}:${SocialProfileCategory.Likes}:${profileId}`,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,
-                itemContent: (index, post) => getPostItemContent(index, post),
+                itemContent: (index, post) => getPostItemContent(post),
             }}
         />
     );

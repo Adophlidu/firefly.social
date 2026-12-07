@@ -18,8 +18,7 @@ import { collapsePeriodicCryptoEvents } from '#/helpers/prediction/category/coll
 import { usePolymarketListSportsPrices } from '#/hooks/prediction/usePolymarketListSportsPrices.js';
 import { capturePolymarketSearchEventClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
-import { useSearchPredictionEventStatus } from '#/store/useSearchPredictionFilterStore.js';
-import { useSearchStateStore } from '#/store/useSearchStore.js';
+import type { SearchResultState } from '#/store/useSearchStore.js';
 import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 // Raw PolymarketEventListData has no `platform`; formatted BetsEventDataForUI does.
@@ -37,10 +36,10 @@ function selector(data: SearchPredictionContentPagedData) {
     return [...pinned, ...collapsePeriodicCryptoEvents(raw)];
 }
 
-export function SearchPredictionContent() {
-    const { searchKeyword, source } = useSearchStateStore();
-    const [eventStatus] = useSearchPredictionEventStatus();
-    const queryResult = useSearchPredictionContent(searchKeyword, source, eventStatus, selector);
+type Props = Pick<SearchResultState, 'searchKeyword' | 'source' | 'eventsStatus'>;
+
+export function SearchPredictionContent({ searchKeyword, source, eventsStatus }: Props) {
+    const queryResult = useSearchPredictionContent(searchKeyword, source, eventsStatus, selector);
 
     const items = queryResult.data;
     const liveMarketPrices = usePolymarketListSportsPrices(

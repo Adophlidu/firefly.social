@@ -13,9 +13,8 @@ import { SearchTokenContent } from '#/app/[locale]/(normal)/(search)/search/[...
 import { findRWATokensByStockCandidates, searchRWATokens } from '#/providers/firefly/endpoint/searchRWATokens.js';
 import { searchTokensBulk } from '#/providers/firefly/worker/searchTokensBulk.js';
 
-const { hiddenTokenState, searchState } = vi.hoisted(() => ({
+const { hiddenTokenState } = vi.hoisted(() => ({
     hiddenTokenState: { keys: new Set<string>() },
-    searchState: { keyword: 'AAPL' },
 }));
 
 vi.mock('#/components/Search/SearchNoResultsMessage.js', () => ({
@@ -48,13 +47,9 @@ vi.mock('#/providers/firefly/endpoint/searchRWATokens.js', () => ({
     searchRWATokens: vi.fn(),
 }));
 vi.mock('#/providers/firefly/worker/searchTokensBulk.js', () => ({ searchTokensBulk: vi.fn() }));
-vi.mock('#/store/useSearchStore.js', () => ({
-    useSearchStateStore: () => ({ searchKeyword: searchState.keyword }),
-}));
 
 beforeEach(() => {
     hiddenTokenState.keys = new Set();
-    searchState.keyword = 'AAPL';
     vi.mocked(searchTokensBulk).mockReset();
     vi.mocked(searchRWATokens).mockReset();
     vi.mocked(findRWATokensByStockCandidates).mockReset().mockResolvedValue([]);
@@ -64,10 +59,13 @@ afterEach(() => {
     cleanup();
 });
 
-function renderSearchTokenContent(queryClient: QueryClient) {
-    return render(createElement(Suspense, { fallback: 'loading' }, createElement(SearchTokenContent)), {
-        wrapper: createQueryClientWrapper(queryClient),
-    });
+function renderSearchTokenContent(queryClient: QueryClient, searchKeyword = 'AAPL') {
+    return render(
+        createElement(Suspense, { fallback: 'loading' }, createElement(SearchTokenContent, { searchKeyword })),
+        {
+            wrapper: createQueryClientWrapper(queryClient),
+        },
+    );
 }
 
 describe('SearchTokenContent', () => {
@@ -96,7 +94,6 @@ describe('SearchTokenContent', () => {
     });
 
     test('resolves a full company name through an exact stock candidate', async () => {
-        searchState.keyword = 'Apple';
         const stockCandidate = {
             api_symbol: 'AAPL',
             id: 'apple',
@@ -121,7 +118,7 @@ describe('SearchTokenContent', () => {
         vi.mocked(findRWATokensByStockCandidates).mockResolvedValue(exactRWATokens);
 
         const queryClient = createTestQueryClient();
-        renderSearchTokenContent(queryClient);
+        renderSearchTokenContent(queryClient, 'Apple');
 
         await waitFor(() => expect(screen.getByText('stock-results:9')).toBeTruthy());
         expect(searchTokensBulk).toHaveBeenCalledWith('Apple', true);

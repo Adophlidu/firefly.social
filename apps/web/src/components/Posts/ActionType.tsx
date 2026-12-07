@@ -23,18 +23,10 @@ import type { Post } from '#/providers/types/SocialMedia.js';
 export interface FeedActionType {
     post: Post;
     isThread?: boolean;
-    listKey?: string;
-    index?: number;
     isDetail?: boolean;
 }
 
-export const FeedActionType = memo<FeedActionType>(function FeedActionType({
-    post,
-    isThread,
-    listKey,
-    index,
-    isDetail,
-}) {
+export const FeedActionType = memo<FeedActionType>(function FeedActionType({ post, isThread, isDetail }) {
     const currentProfile = useCurrentProfile(post.source);
 
     const isComment = post.type === PostType.Comment;
@@ -145,8 +137,8 @@ export const FeedActionType = memo<FeedActionType>(function FeedActionType({
 
             {showThread && !isThread && !post.mirrors?.length ? (
                 <>
-                    <PostRoot post={post} isDetail={isDetail} listKey={listKey} index={index} />
-                    <PostParent post={post} isDetail={isDetail} listKey={listKey} index={index} />
+                    <PostRoot post={post} isDetail={isDetail} />
+                    <PostParent post={post} isDetail={isDetail} />
                 </>
             ) : null}
         </ClickableArea>
@@ -156,11 +148,9 @@ export const FeedActionType = memo<FeedActionType>(function FeedActionType({
 interface PostParentProps {
     post: Post;
     isDetail?: boolean;
-    listKey?: string;
-    index?: number;
 }
 
-function PostRoot({ post, isDetail, listKey, index }: PostParentProps) {
+function PostRoot({ post, isDetail }: PostParentProps) {
     if (post.type !== PostType.Comment) return null;
     // avoid undefined === undefined
     if (
@@ -169,23 +159,15 @@ function PostRoot({ post, isDetail, listKey, index }: PostParentProps) {
     )
         return null;
     if (post.root) {
-        return <ThreadBody isDetail={isDetail} post={post.root} listKey={listKey} index={index} />;
+        return <ThreadBody isDetail={isDetail} post={post.root} />;
     }
     if (post.commentLoadable && post.rootPostId) {
-        return (
-            <ThreadBodyWithQuery
-                isDetail={isDetail}
-                postId={post.rootPostId}
-                source={post.source}
-                listKey={listKey}
-                index={index}
-            />
-        );
+        return <ThreadBodyWithQuery isDetail={isDetail} postId={post.rootPostId} source={post.source} />;
     }
     return null;
 }
 
-function PostParent({ post, isDetail, listKey, index }: PostParentProps) {
+function PostParent({ post, isDetail }: PostParentProps) {
     // Checked before the type: a Farcaster reply whose parent is gone is not typed as a Comment.
     if (post.isParentDeleted) {
         return (
@@ -197,18 +179,10 @@ function PostParent({ post, isDetail, listKey, index }: PostParentProps) {
     }
     if (post.type !== PostType.Comment) return null;
     if (post.commentOn) {
-        return <ThreadBody isDetail={isDetail} post={post.commentOn} listKey={listKey} index={index} />;
+        return <ThreadBody isDetail={isDetail} post={post.commentOn} />;
     }
     if (post.commentLoadable && post.parentPostId) {
-        return (
-            <ThreadBodyWithQuery
-                isDetail={isDetail}
-                postId={post.parentPostId}
-                source={post.source}
-                listKey={listKey}
-                index={index}
-            />
-        );
+        return <ThreadBodyWithQuery isDetail={isDetail} postId={post.parentPostId} source={post.source} />;
     }
     return null;
 }

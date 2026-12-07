@@ -9,10 +9,6 @@ import type { Post } from '#/providers/types/SocialMedia.js';
 export interface LegacyCommentTimelineCellProps {
     disableAnimate?: boolean;
     post: Post;
-    /** Feed list key — forwarded to SinglePost so the scroll position is saved on navigation. */
-    listKey?: string;
-    /** Feed index — forwarded to SinglePost so the scroll position is saved on navigation. */
-    index?: number;
 }
 
 /**
@@ -25,15 +21,11 @@ export interface LegacyCommentTimelineCellProps {
 export const LegacyCommentTimelineCell = memo(function LegacyCommentTimelineCell({
     disableAnimate,
     post,
-    listKey,
-    index,
 }: LegacyCommentTimelineCellProps) {
     return (
         <PlainCommentCell
             disableAnimate={disableAnimate}
             post={post}
-            listKey={listKey}
-            index={index}
             bodyFooter={<LegacyCommentBodyFooter post={post} />}
         />
     );

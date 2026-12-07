@@ -43,9 +43,7 @@ export interface TakesListProps extends Pick<UseTakesOptions, 'queryKey' | 'quer
 }
 
 function renderItem(
-    index: number,
     item: TakeListItem,
-    listKey: string,
     replyComposeOptions: CommentComposeOptions,
     surface: TakesListSurface | undefined,
     badgeTarget: TakeBadgeTarget | null,
@@ -61,8 +59,6 @@ function renderItem(
                 post={post}
                 context={context}
                 target={surface?.target}
-                listKey={listKey}
-                index={index}
                 replyComposeOptions={replyComposeOptions}
                 footer={footer}
             />
@@ -74,8 +70,6 @@ function renderItem(
         <PlainCommentCell
             key={post.postId}
             post={post}
-            listKey={listKey}
-            index={index}
             badgeTarget={badgeTarget}
             // Thread the replier's own position onto replies opened
             // from this top-level comment so the reply renders a pill too.
@@ -120,8 +114,7 @@ export const TakesList = memo(function TakesList({
                 listKey,
                 useWindowScroll: true,
                 computeItemKey: (index, item) => `${item.post.postId}-${index}`,
-                itemContent: (index, item) =>
-                    renderItem(index, item, listKey, replyComposeOptions, surface, badgeTarget),
+                itemContent: (index, item) => renderItem(item, replyComposeOptions, surface, badgeTarget),
             }}
             NoResultsFallbackProps={
                 surface ? { size: 'md', icon: <MailIcon />, message: emptyMessage } : { message: emptyMessage }

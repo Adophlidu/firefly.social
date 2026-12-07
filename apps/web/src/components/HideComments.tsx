@@ -59,8 +59,7 @@ export function HideComments(props: ShowMoreCommentsProps) {
                     VirtualListProps={{
                         listKey: `${ScrollListKey.Comment}:${postId}`,
                         computeItemKey: (index, post) => `${post.postId}-${index}`,
-                        itemContent: (index, post) =>
-                            getPostItemContent(index, post, `${ScrollListKey.Comment}:${postId}`, { isComment: true }),
+                        itemContent: (index, post) => getPostItemContent(post, { isComment: true }),
                     }}
                 />
             ) : null}

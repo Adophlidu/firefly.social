@@ -17,10 +17,6 @@ export interface PlainCommentCellProps {
      * nesting), and rendered as a comment.
      */
     nested?: boolean;
-    /** Feed list key — forwarded to SinglePost so the scroll position is saved on navigation. */
-    listKey?: string;
-    /** Feed index — forwarded to SinglePost so the scroll position is saved on navigation. */
-    index?: number;
     /** Extra content rendered between the comment body and the action bar (e.g. the match card). */
     bodyFooter?: ReactNode;
     /** Extra content rendered below the action bar, at the bottom of the cell (e.g. the replies toggle). */
@@ -62,8 +58,6 @@ export const PlainCommentCell = memo(function PlainCommentCell({
     disableAnimate,
     post,
     nested = false,
-    listKey,
-    index,
     bodyFooter,
     footer,
     badgeTarget = null,
@@ -91,8 +85,6 @@ export const PlainCommentCell = memo(function PlainCommentCell({
             // PostParent re-renders the parent as a thread above each reply (FW-7875).
             isComment={nested}
             presentation={presentation}
-            listKey={listKey}
-            index={index}
             bodyFooter={presentationBodyFooter}
             footer={footer}
         />

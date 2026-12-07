@@ -47,8 +47,7 @@ function FollowingActivitiesTimeline({ scope }: { scope: string }) {
             VirtualListProps={{
                 listKey: `${ScrollListKey.Activities}:following:${scope}`,
                 computeItemKey: (index, item) => `${item.id}-${index}`,
-                itemContent: (index, item) =>
-                    getActivitiesItemContent(index, item, `${ScrollListKey.Activities}:following:${scope}`),
+                itemContent: (index, item) => getActivitiesItemContent(index, item),
             }}
         />
     );

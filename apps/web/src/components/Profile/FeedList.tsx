@@ -93,7 +93,7 @@ export function FeedList({ profileId, source }: FeedListProps) {
                 // server-prefetched timeline would never reach the initial HTML.
                 initialItemCount: Math.min(queryResult.data.length, SSR_LIST_LIMIT),
                 computeItemKey: (index, post) => `${post.publicationId}-${post.postId}-${index}`,
-                itemContent: (index, post) => getPostItemContent(index, post, `${ScrollListKey.Profile}:${profileId}`),
+                itemContent: (index, post) => getPostItemContent(post),
             }}
             NoResultsFallbackProps={{
                 illustration: isProtected ? ProtectedIcon : undefined,

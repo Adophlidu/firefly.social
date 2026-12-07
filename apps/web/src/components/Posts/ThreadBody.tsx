@@ -7,7 +7,6 @@ import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWit
 import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { motion } from 'framer-motion';
-import { isUndefined } from 'lodash-es';
 import { forwardRef, memo, useRef } from 'react';
 
 import { PostActions } from '#/components/Actions/PostActions.js';
@@ -26,14 +25,11 @@ import { setPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
 import { readTakeDetailContext } from '#/helpers/takes/take.js';
 import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
-import { useGlobalState } from '#/store/useGlobalStore.js';
 
 export interface ThreadBodyProps {
     post: Post;
     disableAnimate?: boolean;
     isLast?: boolean;
-    listKey?: string;
-    index?: number;
     showTranslate?: boolean;
     isDetail?: boolean;
     hideAttachments?: boolean;
@@ -41,11 +37,10 @@ export interface ThreadBodyProps {
 
 export const ThreadBody = memo(
     forwardRef<HTMLElement, ThreadBodyProps>(function ThreadBody(
-        { post, disableAnimate, isLast = false, showTranslate = false, isDetail, listKey, index, hideAttachments },
+        { post, disableAnimate, isLast = false, showTranslate = false, isDetail, hideAttachments },
         ref,
     ) {
         const router = useRouter();
-        const { setScrollIndex } = useGlobalState();
 
         const pathname = usePathname();
         const isDetailPage = isRoutePathname(pathname, PageRoute.PostDetail, true);
@@ -113,9 +108,6 @@ export const ThreadBody = memo(
                         hideMoreMenu={presentation?.hideMoreMenu}
                         hideNonFireflySourceIcon={presentation?.hideNonFireflySourceIcon}
                         badge={presentation?.headerBadge}
-                        onClickProfileLink={() => {
-                            if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
-                        }}
                     />
                     <div className="flex">
                         {isDetail && isLast ? null : (
@@ -155,9 +147,6 @@ export const ThreadBody = memo(
                                             actionsMask={presentation?.actionsMask}
                                             showLikeCount={presentation?.showLikeCount}
                                             commentComposeOptions={presentation?.commentComposeOptions}
-                                            onSetScrollIndex={() => {
-                                                if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
-                                            }}
                                         />
                                     )
                                 ) : null}

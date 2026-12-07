@@ -37,7 +37,6 @@ interface PostActionsProps extends HTMLProps<HTMLDivElement> {
     post: Post;
     disablePadding?: boolean;
     hideDate?: boolean;
-    onSetScrollIndex?: () => void;
     actionsMask?: PostActionsMask;
     /** Show the Like count (default hides it). */
     showLikeCount?: boolean;
@@ -56,7 +55,6 @@ export const PostActions = memo<PostActionsProps>(function PostActions({
     disablePadding = false,
     showChannelTag,
     hideDate,
-    onSetScrollIndex,
     actionsMask,
     showLikeCount = false,
     commentComposeOptions,
@@ -139,7 +137,6 @@ export const PostActions = memo<PostActionsProps>(function PostActions({
                     isComment={isComment}
                     post={post}
                     showChannelTag={showChannelTag}
-                    onSetScrollIndex={onSetScrollIndex}
                 />
             ) : null}
         </footer>

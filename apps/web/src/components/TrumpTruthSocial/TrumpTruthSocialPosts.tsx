@@ -47,7 +47,7 @@ function TrumpTruthSocialPostList({ status }: { status: boolean }) {
                 listKey: `${ScrollListKey.Profile}:${SocialProfileCategory.TruthSocial}`,
                 computeItemKey: (index, post) => `${post.publicationId}-${post.postId}-${index}`,
                 itemContent: (index, post) =>
-                    getPostItemContent(index, post, `${ScrollListKey.Profile}:${SocialProfileCategory.TruthSocial}`, {
+                    getPostItemContent(post, {
                         showMore: false,
                     }),
             }}

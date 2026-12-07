@@ -33,8 +33,7 @@ export function FollowingList({ profileId, source }: { profileId: string; source
                 listKey: `${ScrollListKey.Following}:${source}:${profileId}`,
                 key: `${ScrollListKey.Following}:${source}:${profileId}`,
                 computeItemKey: (index, item: Profile) => `${item.profileId}-${index}`,
-                itemContent: (index, item) =>
-                    getFollowInList(index, item, `${ScrollListKey.Following}:${source}:${profileId}`),
+                itemContent: (index, item) => getFollowInList(index, item),
             }}
         />
     );

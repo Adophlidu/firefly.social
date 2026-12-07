@@ -36,7 +36,6 @@ interface PostHeaderProps {
     isQuote?: boolean;
     isComment?: boolean;
     showDate?: boolean;
-    onClickProfileLink?: () => void;
     /** Hide the @handle (`PostPresentation.hideHeaderHandle`). */
     hideHeaderHandle?: boolean;
     /** Hide the more (…) menu. */
@@ -56,7 +55,6 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
     isQuote = false,
     isComment = false,
     showDate = false,
-    onClickProfileLink,
     hideHeaderHandle = false,
     hideMoreMenu = false,
     hideNonFireflySourceIcon = false,
@@ -93,15 +91,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
     return (
         <header className={cn('flex', compact ? 'gap-2' : 'gap-3', isQuote ? 'items-center' : 'items-start')}>
             <ProfileTippy identity={identity} disabled={post.isTruthSocial}>
-                <Link
-                    href={profileLink}
-                    className="z-1"
-                    onClick={(event) => {
-                        event.stopPropagation();
-                        onClickProfileLink?.();
-                    }}
-                    prefetch={false}
-                >
+                <Link href={profileLink} className="z-1" onClick={stopPropagation} prefetch={false}>
                     <Avatar
                         className={cn({
                             'size-10': !isQuote && !compact,

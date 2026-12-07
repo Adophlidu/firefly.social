@@ -69,7 +69,7 @@ function FollowingTransactionsTimeline({ scope }: { scope: string }) {
                 listKey: `${ScrollListKey.Transactions}:following:${scope}`,
                 computeItemKey: (index, item) => `${item.id}-${index}`,
                 itemContent: (index, item) =>
-                    getTransactionsItemContent(item, index, `${ScrollListKey.Transactions}:following:${scope}`),
+                    getTransactionsItemContent(item, `${ScrollListKey.Transactions}:following:${scope}`),
             }}
         />
     );

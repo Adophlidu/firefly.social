@@ -53,7 +53,7 @@ export function BookmarkList({ source }: Props) {
             VirtualListProps={{
                 listKey: `${ScrollListKey.Bookmark}:${source}`,
                 computeItemKey: (index, post) => `${post.publicationId}-${post.postId}-${index}`,
-                itemContent: (index, post) => getPostItemContent(index, post, `${ScrollListKey.Bookmark}:${source}`),
+                itemContent: (index, post) => getPostItemContent(post),
             }}
         />
     );

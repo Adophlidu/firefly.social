@@ -42,10 +42,6 @@ function GridListInPageContent<T = unknown, C = unknown>({
     const currentSource = useGlobalState.use.currentSource();
     const currentSocialSource = narrowToSocialSource(currentSource);
     const isLogin = useIsLogin(currentSocialSource);
-    const scrollIndex = useGlobalState.use.scrollIndex();
-
-    const listKey = VirtualGridListProps?.listKey;
-    const initialTopMostItemIndex = listKey && scrollIndex[listKey] ? Math.max(scrollIndex[listKey] - 2, 0) : 0;
 
     return (
         <FeedLinkPrefetchContext.Provider value>
@@ -55,7 +51,7 @@ function GridListInPageContent<T = unknown, C = unknown>({
                 loginFallback={
                     loginRequired && !isLogin ? <NotLoginFallback source={currentSocialSource} /> : undefined
                 }
-                VirtualGridListProps={{ initialTopMostItemIndex, ...VirtualGridListProps }}
+                VirtualGridListProps={VirtualGridListProps}
             />
         </FeedLinkPrefetchContext.Provider>
     );

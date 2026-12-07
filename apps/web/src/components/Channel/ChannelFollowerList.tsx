@@ -15,8 +15,8 @@ interface ChannelFollowerListProps {
     source: SocialSource;
 }
 
-function getFollowerInList(index: number, profile: Profile, listKey?: string) {
-    return <ProfileInList profile={profile} key={`${profile.profileId}-${index}`} listKey={listKey} index={index} />;
+function getFollowerInList(index: number, profile: Profile) {
+    return <ProfileInList profile={profile} key={`${profile.profileId}-${index}`} />;
 }
 
 export function ChannelFollowerList({ channelId, source }: ChannelFollowerListProps) {

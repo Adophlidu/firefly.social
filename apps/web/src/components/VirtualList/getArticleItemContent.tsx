@@ -1,19 +1,6 @@
 import { SingleArticle, type SingleArticleProps } from '#/components/Article/SingleArticle.js';
 import type { Article } from '#/providers/types/Article.js';
 
-export function getArticleItemContent(
-    index: number,
-    article: Article,
-    listKey?: string,
-    postProps?: Partial<SingleArticleProps>,
-) {
-    return (
-        <SingleArticle
-            article={article}
-            key={`${article.hash}-${index}`}
-            listKey={listKey}
-            index={index}
-            {...postProps}
-        />
-    );
+export function getArticleItemContent(index: number, article: Article, postProps?: Partial<SingleArticleProps>) {
+    return <SingleArticle article={article} key={`${article.hash}-${index}`} {...postProps} />;
 }

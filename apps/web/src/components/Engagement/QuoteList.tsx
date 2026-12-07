@@ -8,7 +8,7 @@ import { SinglePost } from '#/components/Posts/SinglePost.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 function getQuotePostContent(index: number, post: Post) {
-    return <SinglePost key={post.publicationId} post={post} index={index} keepMutedSpace />;
+    return <SinglePost key={post.publicationId} post={post} keepMutedSpace />;
 }
 
 export function QuoteList({ postId, type, source }: PostEngagementListProps) {

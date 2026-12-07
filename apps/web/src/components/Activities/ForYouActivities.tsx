@@ -41,7 +41,7 @@ export function ForYouActivitiesFallback({ initialFeedSeed }: Pick<ForYouActivit
                 listKey,
                 initialItemCount: activities.length,
                 computeItemKey: (index, item) => `${item.id}-${index}`,
-                itemContent: (index, item) => getActivitiesItemContent(index, item, listKey),
+                itemContent: (index, item) => getActivitiesItemContent(index, item),
             }}
         />
     );
@@ -152,8 +152,7 @@ export function ForYouActivities({
                 listKey: `${ScrollListKey.Activities}:for-you`,
                 initialItemCount: Math.min(queryResult.data.length, SSR_LIST_LIMIT),
                 computeItemKey: (index, item) => `${item.id}-${index}`,
-                itemContent: (index, item) =>
-                    getActivitiesItemContent(index, item, `${ScrollListKey.Activities}:for-you`),
+                itemContent: (index, item) => getActivitiesItemContent(index, item),
             }}
         />
     );

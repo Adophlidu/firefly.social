@@ -13,8 +13,8 @@ interface MutedChannelsProps {
     source: SocialSource;
 }
 
-const getChannelItemContent = (index: number, channel: Channel, listKey: string) => {
-    return <ChannelInList key={channel.id} channel={channel} listKey={listKey} index={index} noMuteButton={false} />;
+const getChannelItemContent = (index: number, channel: Channel) => {
+    return <ChannelInList key={channel.id} channel={channel} noMuteButton={false} />;
 };
 
 export function MutedChannels({ source }: MutedChannelsProps) {
@@ -41,8 +41,7 @@ export function MutedChannels({ source }: MutedChannelsProps) {
                 useWindowScroll: false,
                 listKey: `${ScrollListKey.Channel}:muted`,
                 computeItemKey: (index, channel) => `${channel.id}-${index}`,
-                itemContent: (index, channel) =>
-                    getChannelItemContent(index, channel, `${ScrollListKey.Channel}:muted`),
+                itemContent: (index, channel) => getChannelItemContent(index, channel),
             }}
         />
     );

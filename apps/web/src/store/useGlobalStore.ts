@@ -1,5 +1,4 @@
 import { AsyncStatus, type ProfileSource, Source } from '@dimensiondev/enums';
-import type { StateSnapshot } from 'react-virtuoso';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
@@ -17,12 +16,6 @@ interface GlobalState {
 
     asyncStatus: Record<ProfileSource, AsyncStatus>;
     setAsyncStatus: (source: ProfileSource, status: AsyncStatus) => void;
-
-    scrollIndex: Record<string, number>;
-    setScrollIndex: (key: string, value: number) => void;
-
-    virtuosoState: Record<'temporary' | 'cached', Record<string, StateSnapshot | undefined>>;
-    setVirtuosoState: (key: 'temporary' | 'cached', listKey: string, snapshot: StateSnapshot) => void;
 
     currentSource: Source;
     updateCurrentSource: (source: Source) => void;
@@ -44,9 +37,6 @@ interface GlobalState {
 
     isSyncingMetrics: boolean;
     setIsSyncingMetrics: (status: boolean) => void;
-
-    routePositionRecords: Record<string, number>;
-    setRoutePositionRecords: (pathname: string, position: number) => void;
 }
 
 const useGlobalStateBase = create<GlobalState, [['zustand/persist', unknown], ['zustand/immer', never]]>(
@@ -76,28 +66,6 @@ const useGlobalStateBase = create<GlobalState, [['zustand/persist', unknown], ['
                 set((state) => {
                     state.currentSource = source;
                 }),
-
-            scrollIndex: {},
-            setScrollIndex: (key: string, value) => {
-                set((state) => {
-                    state.scrollIndex[key] = value;
-                    const temporarySnapshot = state.virtuosoState.temporary[key];
-                    if (temporarySnapshot) {
-                        state.virtuosoState.cached[key] = temporarySnapshot;
-                        state.virtuosoState.temporary[key] = undefined;
-                    }
-                });
-            },
-
-            virtuosoState: {
-                temporary: {},
-                cached: {},
-            },
-            setVirtuosoState: (key, listKey, snapshot) => {
-                set((state) => {
-                    state.virtuosoState[key][listKey] = snapshot;
-                });
-            },
 
             collapsedConnectWallet: false,
             updateCollapsedConnectWallet(collapsed) {
@@ -147,13 +115,6 @@ const useGlobalStateBase = create<GlobalState, [['zustand/persist', unknown], ['
             setIsSyncingMetrics(status) {
                 set((state) => {
                     state.isSyncingMetrics = status;
-                });
-            },
-
-            routePositionRecords: {},
-            setRoutePositionRecords(pathname, position) {
-                set((state) => {
-                    state.routePositionRecords[pathname] = position;
                 });
             },
         })),

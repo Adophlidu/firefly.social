@@ -6,7 +6,6 @@ import { Avatar } from '@dimensiondev/ui/Avatar';
 import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
-import { isUndefined } from 'lodash-es';
 import { type HTMLProps, memo } from 'react';
 
 import { ToggleMutedChannelButton } from '#/components/Actions/ToggleMutedChannelButton.js';
@@ -17,12 +16,9 @@ import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { getChannelUrl } from '#/helpers/getChannelUrl.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
-import { useGlobalState } from '#/store/useGlobalStore.js';
 
 interface ChannelInListProps extends HTMLProps<HTMLDivElement> {
     channel: Channel;
-    listKey?: string;
-    index?: number;
     dense?: boolean;
     noFollowButton?: boolean;
     noMuteButton?: boolean;
@@ -39,18 +35,10 @@ export const ChannelInList = memo(function ChannelInList({
     hideDescription = false,
     showSourceAvatarWhenNoAvatar = true,
     hideFollowersCount = true,
-    listKey,
-    index,
     className,
     onClick,
 }: ChannelInListProps) {
     const isSmall = useIsSmall('max');
-    const setScrollIndex = useGlobalState.use.setScrollIndex();
-
-    const handleClickOnLink = () => {
-        if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
-    };
-
     const avatarSize = isSmall || dense ? 40 : 44;
     const isBsky = channel.source === Source.Bsky;
     const isLens = channel.source === Source.Lens;
@@ -72,14 +60,13 @@ export const ChannelInList = memo(function ChannelInList({
                 <Link
                     className="link-overlay"
                     href={getChannelUrl(channel)}
-                    onClick={handleClickOnLink}
                     prefetch={false}
                     tabIndex={-1}
                     aria-hidden="true"
                 />
                 <div className="mr-2.5 shrink-0 self-start">
                     <ChannelTippy channel={channel} className="relative z-1">
-                        <Link href={getChannelUrl(channel)} onClick={handleClickOnLink} prefetch={false}>
+                        <Link href={getChannelUrl(channel)} prefetch={false}>
                             {!channel.imageUrl && showSourceAvatarWhenNoAvatar ? (
                                 <SocialSourceIcon className="rounded-full" source={channel.source} size={avatarSize} />
                             ) : (
@@ -97,12 +84,7 @@ export const ChannelInList = memo(function ChannelInList({
                 <div className="flex max-w-[calc(100%-40px-16px)] flex-1 flex-col justify-start overflow-auto">
                     <div className="flex items-center justify-start gap-1 text-sm font-bold leading-5">
                         <ChannelTippy channel={channel} className="relative z-1 mr-1 truncate">
-                            <Link
-                                href={getChannelUrl(channel)}
-                                onClick={handleClickOnLink}
-                                prefetch={false}
-                                className="text-[18px] leading-6"
-                            >
+                            <Link href={getChannelUrl(channel)} prefetch={false} className="text-[18px] leading-6">
                                 {channel.name}
                             </Link>
                         </ChannelTippy>
@@ -114,7 +96,6 @@ export const ChannelInList = memo(function ChannelInList({
                                 channel.lead?.handle ? (
                                     <Link
                                         href={getChannelUrl(channel)}
-                                        onClick={handleClickOnLink}
                                         prefetch={false}
                                         className="truncate text-medium leading-[22px]"
                                     >
@@ -124,7 +105,6 @@ export const ChannelInList = memo(function ChannelInList({
                             ) : (
                                 <Link
                                     href={getChannelUrl(channel)}
-                                    onClick={handleClickOnLink}
                                     prefetch={false}
                                     className="truncate text-medium leading-[22px]"
                                 >

@@ -67,8 +67,6 @@ export interface PostBodyContentProps {
     showTranslate?: boolean;
     fireflyArticleToggle?: boolean;
     disableAnimate?: boolean;
-    listKey?: string;
-    index?: number;
     ref?: React.Ref<HTMLDivElement>;
 }
 
@@ -93,8 +91,6 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
         isInCompose = false,
         hideAttachments = false,
         disableAnimate = false,
-        listKey,
-        index,
     } = props;
 
     const router = useRouter();
@@ -347,9 +343,7 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
 
             {LinksContent}
 
-            {!!post.quoteOn && !isQuote ? (
-                <Quote disableAnimate={disableAnimate} post={post.quoteOn} listKey={listKey} index={index} />
-            ) : null}
+            {!!post.quoteOn && !isQuote ? <Quote disableAnimate={disableAnimate} post={post.quoteOn} /> : null}
         </article>
     );
 });

@@ -19,7 +19,6 @@ vi.mock('@dimensiondev/hooks/useHover', () => ({ useHover: () => false }));
 vi.mock('#/esm/navigation.js', () => ({ usePathname: () => '/post/lens/reply-1' }));
 vi.mock('#/configs/queryClient.js', () => ({ queryClient: { removeQueries: vi.fn() } }));
 vi.mock('#/hooks/useIsProfileMuted.js', () => ({ useIsProfileMuted: () => false }));
-vi.mock('#/store/useGlobalStore.js', () => ({ useGlobalState: () => ({ setScrollIndex: vi.fn() }) }));
 vi.mock('#/components/NoSSR.js', () => ({ NoSSR: PassthroughComponent }));
 vi.mock('#/components/Posts/ActionType.js', () => ({ FeedActionType: NullComponent }));
 vi.mock('#/components/Posts/PostBody.js', () => ({ PostBody: () => <p>body</p> }));

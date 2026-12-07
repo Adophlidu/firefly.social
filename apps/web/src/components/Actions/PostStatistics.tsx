@@ -16,6 +16,7 @@ import { ChannelAnchor } from '#/components/Posts/ChannelAnchor.js';
 import { usePathname } from '#/esm/navigation.js';
 import { formatLocalizedDate, formatLocalizedTime, getTimeLeft } from '#/helpers/formatTimestamp.js';
 import { resolvePostEngagementUrl } from '#/helpers/resolveEngagementUrl.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import type { Poll } from '#/providers/types/Poll.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
@@ -28,7 +29,6 @@ interface Props extends HTMLProps<HTMLDivElement> {
     hideSource?: boolean;
     /** On the post detail page: only the date, comments, likes and the publishing app, in that order. */
     condensed?: boolean;
-    onSetScrollIndex?: () => void;
 }
 
 function EngagementLink({
@@ -40,7 +40,6 @@ function EngagementLink({
     type: EngagementType;
     prefetch?: boolean;
     children?: ReactNode;
-    onSetScrollIndex?: () => void;
 }) {
     if (props.post.source === Source.Twitter && props.type === EngagementType.Likes) return children;
     return (
@@ -48,10 +47,7 @@ function EngagementLink({
             prefetch={prefetch}
             className="hover:underline"
             href={resolvePostEngagementUrl(props.post, props.type)}
-            onClick={(ev) => {
-                ev.stopPropagation();
-                props.onSetScrollIndex?.();
-            }}
+            onClick={stopPropagation}
         >
             {children}
         </Link>
@@ -108,7 +104,6 @@ export const PostStatistics = memo<Props>(function PostStatistics({
     hideDate = false,
     hideSource = false,
     condensed = false,
-    onSetScrollIndex,
 }: Props) {
     const pathname = usePathname();
     const locale = useLocale();
@@ -120,7 +115,7 @@ export const PostStatistics = memo<Props>(function PostStatistics({
         </data>
     ) : null;
     const likes = post.stats?.reactions ? (
-        <EngagementLink post={post} type={EngagementType.Likes} onSetScrollIndex={onSetScrollIndex}>
+        <EngagementLink post={post} type={EngagementType.Likes}>
             <data value={post.stats.reactions}>
                 <span className="mr-[2px] font-bold">{nFormatter(post.stats.reactions)}</span>
                 <Plural value={post.stats.reactions} one="like" other="likes" />
@@ -137,7 +132,6 @@ export const PostStatistics = memo<Props>(function PostStatistics({
         <EngagementLink
             post={post}
             type={[Source.Farcaster].includes(post.source) ? EngagementType.Recasts : EngagementType.Mirrors}
-            onSetScrollIndex={onSetScrollIndex}
         >
             <data value={post.stats.mirrors}>
                 <span className="mr-[2px] font-bold">{nFormatter(post.stats.mirrors)}</span>
@@ -151,7 +145,7 @@ export const PostStatistics = memo<Props>(function PostStatistics({
         </EngagementLink>
     ) : null;
     const quotes = post.stats?.quotes ? (
-        <EngagementLink post={post} type={EngagementType.Quotes} onSetScrollIndex={onSetScrollIndex}>
+        <EngagementLink post={post} type={EngagementType.Quotes}>
             <data value={post.stats.quotes}>
                 <span className="mr-[2px] font-bold">{nFormatter(post.stats.quotes)}</span>
                 <Plural value={post.stats.quotes} one="quote" other="quotes" />
@@ -176,11 +170,7 @@ export const PostStatistics = memo<Props>(function PostStatistics({
                   likes,
                   pollVotes,
                   !isDetailPage && showChannelTag && post.channel?.name && !isChannelPage ? (
-                      <ChannelAnchor
-                          className="!inline-flex align-middle"
-                          channel={post.channel}
-                          onClick={onSetScrollIndex}
-                      />
+                      <ChannelAnchor className="!inline-flex align-middle" channel={post.channel} />
                   ) : null,
               ])
             : compact([

@@ -14,22 +14,15 @@ import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
-import { useSearchStateStore } from '#/store/useSearchStore.js';
+import type { SearchResultState } from '#/store/useSearchStore.js';
 
-const getSearchItemContent = (channel: Channel, index: number, listKey: string) => {
-    return (
-        <ChannelInList
-            showSourceAvatarWhenNoAvatar
-            key={channel.id}
-            channel={channel}
-            listKey={listKey}
-            index={index}
-        />
-    );
+const getSearchItemContent = (channel: Channel) => {
+    return <ChannelInList showSourceAvatarWhenNoAvatar key={channel.id} channel={channel} />;
 };
 
-export function SearchChannelContent() {
-    const { searchKeyword, searchType, source } = useSearchStateStore();
+type Props = Pick<SearchResultState, 'searchKeyword' | 'searchType' | 'source'>;
+
+export function SearchChannelContent({ searchKeyword, searchType, source }: Props) {
     const currentSocialSource = narrowToSocialSource(source);
     const currentProfile = useCurrentProfile(currentSocialSource);
     const isLogin = useIsLogin(currentSocialSource);
@@ -82,7 +75,7 @@ export function SearchChannelContent() {
                 VirtualListProps={{
                     listKey,
                     computeItemKey: (index, channel) => `${channel.id}_${index}`,
-                    itemContent: (index, channel) => getSearchItemContent(channel, index, listKey),
+                    itemContent: (index, channel) => getSearchItemContent(channel),
                 }}
                 NoResultsFallbackProps={{
                     message: <SearchNoResultsMessage keyword={searchKeyword} />,

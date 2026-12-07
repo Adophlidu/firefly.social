@@ -15,8 +15,8 @@ interface ChannelMemberListProps {
     source: SocialSource;
 }
 
-function getMemberInList(index: number, profile: Profile, listKey?: string) {
-    return <ProfileInList profile={profile} key={`${profile.profileId}-${index}`} listKey={listKey} index={index} />;
+function getMemberInList(index: number, profile: Profile) {
+    return <ProfileInList profile={profile} key={`${profile.profileId}-${index}`} />;
 }
 
 export function ChannelMemberList({ channelId, source }: ChannelMemberListProps) {

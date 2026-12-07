@@ -4,7 +4,7 @@ import { ArticlePlatform } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { cn } from '@dimensiondev/utils/cn';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
-import { memo, useCallback } from 'react';
+import { memo } from 'react';
 
 import { ArticleMoreAction } from '#/components/Actions/ArticleMore.js';
 import { ActivityCellHeader } from '#/components/ActivityCell/ActivityCellHeader.js';
@@ -21,14 +21,12 @@ interface SingleArticleHeaderProps {
     article: Article;
     className?: string;
     isBookmark?: boolean;
-    onClickLink?: () => void;
 }
 
 export const SingleArticleHeader = memo<SingleArticleHeaderProps>(function SingleArticleHeader({
     article,
     className,
     isBookmark,
-    onClickLink,
 }) {
     const authorUrl = getArticleAuthorUrl(article);
     const target = getArticleAuthorTarget(article);
@@ -48,17 +46,9 @@ export const SingleArticleHeader = memo<SingleArticleHeaderProps>(function Singl
         alt: article.author.handle || article.author.id,
     };
 
-    const handleAvatarClick = useCallback(
-        (event: React.MouseEvent<HTMLAnchorElement>) => {
-            stopPropagation(event);
-            onClickLink?.();
-        },
-        [onClickLink],
-    );
-
     return (
         <header className={cn('flex w-full min-w-0 items-start gap-3', className)}>
-            <Link href={authorUrl} className="relative z-1" onClick={handleAvatarClick} target={target}>
+            <Link href={authorUrl} className="relative z-1" onClick={stopPropagation} target={target}>
                 <Avatar
                     className={avatarProps.className}
                     src={avatarProps.src}
@@ -75,7 +65,6 @@ export const SingleArticleHeader = memo<SingleArticleHeaderProps>(function Singl
                 icon={Icon ? <Icon className="shrink-0 text-main" width={15} height={15} /> : null}
                 authorUrl={authorUrl}
                 target={target}
-                onClickLink={onClickLink}
             >
                 {!isBookmark ? (
                     <SignedIn>

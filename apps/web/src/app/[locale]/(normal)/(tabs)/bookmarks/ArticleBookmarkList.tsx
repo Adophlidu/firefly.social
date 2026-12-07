@@ -44,7 +44,7 @@ export function ArticleBookmarkList() {
                 listKey: `${ScrollListKey.Bookmark}:${Source.Article}`,
                 computeItemKey: (index, article) => `${article.id}-${article.hash}-${index}`,
                 itemContent: (index, article) =>
-                    getArticleItemContent(index, article, `${ScrollListKey.Bookmark}:${Source.Article}`, {
+                    getArticleItemContent(index, article, {
                         isBookmark: true,
                     }),
             }}

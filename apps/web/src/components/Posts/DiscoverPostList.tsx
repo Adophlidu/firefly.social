@@ -55,7 +55,7 @@ export function DiscoverPostListFallback({ source, initialFeedSeed, sources }: D
                 initialItemCount: posts.length,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,
                 itemContent: (index, post) =>
-                    getPostItemContent(index, post, listKey, {
+                    getPostItemContent(post, {
                         disableAnimate: true,
                     }),
             }}
@@ -140,7 +140,7 @@ export function DiscoverPostList({ source, initialFeedSeed, sources }: DiscoverP
                 initialItemCount: Math.min(queryResult.data.length, SSR_LIST_LIMIT),
                 computeItemKey: (index, post) => `${post.postId}-${index}`,
                 itemContent: (index, post) =>
-                    getPostItemContent(index, post, listKey, {
+                    getPostItemContent(post, {
                         disableAnimate: !!initialFeedSeed.data && index < SSR_LIST_LIMIT,
                     }),
             }}

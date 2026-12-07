@@ -5,7 +5,6 @@ import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { oembedWorker } from '@dimensiondev/workers-client';
 import { useQuery } from '@tanstack/react-query';
-import { isUndefined } from 'lodash-es';
 import { memo, type MouseEvent, useCallback, useRef } from 'react';
 
 import { ActivityCellArticleAction } from '#/components/ActivityCell/Article/ActivityCellArticleAction.js';
@@ -17,24 +16,15 @@ import { resolveArticleCoverUrlSync } from '#/helpers/resolveArticleCoverUrl.js'
 import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
 import { captureArticleClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import type { Article } from '#/providers/types/Article.js';
-import { useGlobalState } from '#/store/useGlobalStore.js';
 import { type LinkDigested, PayloadType } from '#/types/og.js';
 import type { ResponseJson } from '#/types/utility.js';
 
 export interface SingleArticleProps {
     article: Article;
-    listKey?: string;
-    index?: number;
     isBookmark?: boolean;
 }
 
-export const SingleArticle = memo<SingleArticleProps>(function SingleArticleProps({
-    article,
-    listKey,
-    index,
-    isBookmark,
-}) {
-    const setScrollIndex = useGlobalState.use.setScrollIndex();
+export const SingleArticle = memo<SingleArticleProps>(function SingleArticleProps({ article, isBookmark }) {
     const identity = useFireflyIdentity(Source.Wallet, article.author.id);
     const root = useRef(null!);
     const isHover = useHover(root);
@@ -68,15 +58,10 @@ export const SingleArticle = memo<SingleArticleProps>(function SingleArticleProp
                 event.preventDefault();
                 return;
             }
-            if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
             captureArticleClickEvent(article.platform, identity.id);
         },
-        [article.platform, index, listKey, setScrollIndex, identity.id],
+        [article.platform, identity.id],
     );
-
-    const handleLinkClick = useCallback(() => {
-        if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
-    }, [listKey, index, setScrollIndex]);
 
     return (
         <article
@@ -84,7 +69,7 @@ export const SingleArticle = memo<SingleArticleProps>(function SingleArticleProp
             className="border-b border-line bg-bottom px-3 py-2 hover:bg-bg max-md:px-4 max-md:py-3 md:px-4 md:py-3"
         >
             <ShareButtonWithAnimationContext value={isHover}>
-                <SingleArticleHeader article={article} isBookmark={isBookmark} onClickLink={handleLinkClick} />
+                <SingleArticleHeader article={article} isBookmark={isBookmark} />
                 {isMuted ? (
                     <CollapsedContent className="mt-2 pl-[52px]" authorMuted isQuote={false} />
                 ) : (

@@ -6,7 +6,6 @@ import { Source } from '@dimensiondev/enums';
 import { useHover } from '@dimensiondev/hooks/useHover';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
 import { PerpsCoinIcon } from '@dimensiondev/ui/PerpsCoinIcon';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { cn } from '@dimensiondev/utils/cn';
@@ -16,7 +15,6 @@ import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
-import { isUndefined } from 'lodash-es';
 import { memo, useRef } from 'react';
 import type { Address } from 'viem';
 
@@ -33,18 +31,14 @@ import { resolvePerpsActivityTraderInfo } from '#/helpers/resolveTraderInfoForPe
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { resolvePerpsMarketSource } from '#/providers/telemetry/capturePerpsEvent.js';
 import type { PerpsActivity } from '#/providers/types/Firefly.js';
-import { useGlobalState } from '#/store/useGlobalStore.js';
 
 interface PerpsActivityItemProps {
     activity: PerpsActivity;
     listKey?: string;
-    index?: number;
 }
 
-export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActivityItem({ activity, listKey, index }) {
-    const setScrollIndex = useGlobalState.use.setScrollIndex();
+export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActivityItem({ activity, listKey }) {
     const router = useRouter();
-    const disableScrollRestore = useDisableScrollRestore();
 
     const traderInfo = resolvePerpsActivityTraderInfo(activity);
     const walletAddress = activity.wallet || activity.owner;
@@ -72,9 +66,6 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
     const position = leverage ? `${leverage}x ${toDirection}` : toDirection;
     const notional = formatTokenUSD(activity.notional);
     const price = `$${formatPrice(activity.avg_px)}`;
-    const saveScrollIndex = () => {
-        if (listKey && !isUndefined(index) && !disableScrollRestore) setScrollIndex(listKey, index);
-    };
     // The summary sits inside a ClickableArea that cancels clicks, so the chip stops
     // propagation itself to keep its own navigation (and Cmd/middle-click) working.
     const coin = (
@@ -82,7 +73,6 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
             href={tradePath}
             onClick={(event) => {
                 event.stopPropagation();
-                saveScrollIndex();
             }}
             className="mx-0.5 inline-flex h-7 items-center gap-1 rounded-full bg-bg py-1 pl-1 pr-2 align-middle text-lightMain hover:underline"
         >
@@ -103,8 +93,6 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
             onClick={() => {
                 const selection = window.getSelection();
                 if (selection && selection.toString().length !== 0) return;
-                saveScrollIndex();
-
                 router.push(tradePath);
             }}
             onMouseEnter={() => {

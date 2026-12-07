@@ -10,7 +10,6 @@ vi.mock('@dimensiondev/hooks/useEverSeen', () => ({ useEverSeen: () => [false, v
 vi.mock('@dimensiondev/hooks/useForkRef', () => ({ useForkRef: () => vi.fn() }));
 vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({ useIsMedium: () => false }));
 vi.mock('@dimensiondev/hooks/useMounted', () => ({ useMounted: () => false }));
-vi.mock('@dimensiondev/ui/DisableScrollRestore', () => ({ useDisableScrollRestore: () => false }));
 vi.mock('#/components/Actions/PostActions.js', () => ({ PostActions: () => null }));
 vi.mock('#/components/Article/TwitterArticleBody.js', () => ({ TwitterArticleBody: () => null }));
 vi.mock('#/components/EmbedCards/index.js', () => ({ EmbedCards: () => null }));
@@ -53,13 +52,6 @@ vi.mock('next/navigation.js', () => ({
 }));
 vi.mock('#/helpers/getPostUrl.js', () => ({ getPostUrl: () => '/post/Farcaster/post-1' }));
 vi.mock('#/hooks/useIsProfileMuted.js', () => ({ useIsProfileMuted: () => false }));
-vi.mock('#/store/useGlobalStore.js', () => {
-    const setScrollIndex = vi.fn();
-    const useGlobalState = () => ({ setScrollIndex });
-    useGlobalState.use = { setScrollIndex: () => setScrollIndex };
-    return { useGlobalState };
-});
-
 import { SinglePost } from '#/components/Posts/SinglePost.js';
 import { LegacyCommentTimelineCell } from '#/components/Posts/LegacyCommentTimelineCell.js';
 import type { Post } from '#/providers/types/SocialMedia.js';

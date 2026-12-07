@@ -75,7 +75,7 @@ describe('ForYouActivities', () => {
         const props = listInPage.mock.calls[0]?.[0];
         expect(props.queryResult).toMatchObject({ data: [activity], hasNextPage: false });
         props.VirtualListProps.itemContent(0, activity);
-        expect(getActivitiesItemContent).toHaveBeenCalledWith(0, activity, expect.any(String));
+        expect(getActivitiesItemContent).toHaveBeenCalledWith(0, activity);
     });
 
     test('sets the personalized deadline and forwards query cancellation', async () => {

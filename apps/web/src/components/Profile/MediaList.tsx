@@ -46,7 +46,7 @@ function DefaultMediaList({ profileId, source }: MediaListProps) {
             VirtualListProps={{
                 listKey: `${ScrollListKey.Profile}:${SocialProfileCategory.Media}:${profileId}`,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,
-                itemContent: (index, post) => getPostItemContent(index, post),
+                itemContent: (index, post) => getPostItemContent(post),
             }}
             NoResultsFallbackProps={{
                 illustration: isProtected ? ProtectedIcon : undefined,

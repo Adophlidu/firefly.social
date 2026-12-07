@@ -71,9 +71,9 @@ export function PostList({ channel, source }: PostListProps) {
                 // eslint-disable-next-line react/no-unstable-nested-components -- render prop, not a component
                 itemContent: (index, post) =>
                     isLpt1Post(post.metadata.tags) ? (
-                        <LegacyCommentTimelineCell key={post.postId} post={post} listKey={listKey} index={index} />
+                        <LegacyCommentTimelineCell key={post.postId} post={post} />
                     ) : (
-                        getPostItemContent(index, post, listKey)
+                        getPostItemContent(post)
                     ),
             }}
         />

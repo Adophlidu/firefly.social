@@ -21,7 +21,6 @@ vi.mock('@dimensiondev/ui/Avatar', () => ({ Avatar: NullComponent }));
 vi.mock('@dimensiondev/ui/ClickableArea', () => ({
     ClickableArea: ({ children }: { children?: ReactNode }) => createElement('div', null, children),
 }));
-vi.mock('@dimensiondev/ui/DisableScrollRestore', () => ({ useDisableScrollRestore: () => false }));
 vi.mock('@dimensiondev/ui/ShareButtonWithAnimation', () => ({
     ShareButtonWithAnimationContext: PassthroughComponent,
 }));
@@ -56,10 +55,6 @@ vi.mock('#/helpers/resolveTraderInfoForPerpsActivity.js', () => ({
 }));
 vi.mock('#/helpers/stopEvent.js', () => ({ stopPropagation: vi.fn() }));
 vi.mock('#/providers/telemetry/capturePerpsEvent.js', () => ({ resolvePerpsMarketSource: () => undefined }));
-vi.mock('#/store/useGlobalStore.js', () => ({
-    useGlobalState: { use: { setScrollIndex: () => vi.fn() } },
-}));
-
 import { PerpsActivityItem } from '#/components/Perps/PerpsActivityItem.js';
 
 function createActivity(overrides: Partial<PerpsActivity> = {}): PerpsActivity {

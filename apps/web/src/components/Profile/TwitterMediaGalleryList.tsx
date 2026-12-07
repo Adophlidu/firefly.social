@@ -2,7 +2,7 @@
 
 import ProtectedIcon from '@dimensiondev/assets/protected.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { ScrollListKey, SocialProfileCategory, Source } from '@dimensiondev/enums';
+import { Source } from '@dimensiondev/enums';
 import { ProtectedPostsDescription, ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
 import { cn } from '@dimensiondev/utils/cn';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
@@ -80,7 +80,6 @@ export function TwitterMediaGalleryList({ profileId }: TwitterMediaGalleryListPr
                 description: isProtected ? <ProtectedPostsDescription /> : undefined,
             }}
             VirtualGridListProps={{
-                listKey: `${ScrollListKey.Profile}:${SocialProfileCategory.Media}:${profileId}`,
                 components: TwitterMediaGalleryGridComponents,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,
                 itemContent: getTwitterMediaGalleryItemContent,

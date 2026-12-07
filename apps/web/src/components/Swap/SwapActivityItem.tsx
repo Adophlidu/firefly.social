@@ -6,7 +6,6 @@ import { useHover } from '@dimensiondev/hooks/useHover';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { cn } from '@dimensiondev/utils/cn';
@@ -16,7 +15,6 @@ import { formatTokenAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { Trans } from '@lingui/react/macro';
 import { BigNumber } from 'bignumber.js';
 import { motion } from 'framer-motion';
-import { isUndefined } from 'lodash-es';
 import { memo, useRef } from 'react';
 import type { Address } from 'viem';
 
@@ -42,12 +40,9 @@ import { stopPropagation } from '#/helpers/stopEvent.js';
 import { captureSwapEvent } from '#/providers/telemetry/captureSwapEvent.js';
 import type { SwapActivity, SwapToken } from '#/providers/types/Firefly.js';
 import { EventId } from '#/providers/types/Telemetry.js';
-import { useGlobalState } from '#/store/useGlobalStore.js';
 
 interface SwapActivityItemProps {
     activity: SwapActivity;
-    listKey?: string;
-    index?: number;
     surface?: Extract<SwapActivitySurface, 'feed' | 'token'>;
     tokenChainId?: number;
     tokenAddress?: string;
@@ -163,18 +158,14 @@ function SwapTokenCard({ token, chainId, owner, traderName, mode }: SwapTokenCar
 
 export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivityItem({
     activity,
-    listKey,
-    index,
     surface = 'feed',
     tokenChainId,
     tokenAddress,
 }) {
-    const setScrollIndex = useGlobalState.use.setScrollIndex();
     const router = useRouter();
     const profileUrl = getProfileUrl({ source: Source.Wallet, profileId: activity.owner });
 
     const detailUrl = resolveTxPageUrl(activity.hash, activity.chain_id, activity);
-    const disableScrollRestore = useDisableScrollRestore();
     const ensHandle = getEnsNameFromDisplayInfo(activity);
     const { displayName, avatarUrl } = resolveSwapActivityTraderInfo(activity);
     const presentation = resolveRenderableSwapActivityPresentation(activity, {
@@ -196,7 +187,6 @@ export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivit
             onClick={() => {
                 const selection = window.getSelection();
                 if (selection && selection.toString().length !== 0) return;
-                if (listKey && !isUndefined(index) && !disableScrollRestore) setScrollIndex(listKey, index);
 
                 if (detailUrl) {
                     captureSwapEvent(EventId.EVENT_SWAP_DETAIL_CLICK);

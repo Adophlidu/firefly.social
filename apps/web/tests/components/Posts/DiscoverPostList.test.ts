@@ -111,7 +111,7 @@ describe('DiscoverPostList', () => {
 
         expect(useMultiInfiniteQueryPageable).not.toHaveBeenCalled();
         expect(listQueryResult).toMatchObject({ data: [post], hasNextPage: false });
-        expect(getPostItemContent).toHaveBeenCalledWith(0, post, expect.any(String), { disableAnimate: true });
+        expect(getPostItemContent).toHaveBeenCalledWith(post, { disableAnimate: true });
     });
 
     test('disables the initial animation for the server-seeded screen', () => {
@@ -123,7 +123,7 @@ describe('DiscoverPostList', () => {
             }),
         );
 
-        expect(getPostItemContent).toHaveBeenCalledWith(0, post, expect.any(String), { disableAnimate: true });
+        expect(getPostItemContent).toHaveBeenCalledWith(post, { disableAnimate: true });
     });
 
     test('keeps animation enabled when new items are rendered without a seed', () => {
@@ -135,7 +135,7 @@ describe('DiscoverPostList', () => {
             }),
         );
 
-        expect(getPostItemContent).toHaveBeenCalledWith(0, post, expect.any(String), { disableAnimate: false });
+        expect(getPostItemContent).toHaveBeenCalledWith(post, { disableAnimate: false });
     });
 
     test('keys the query by normalized sources and anonymous viewer identity', () => {

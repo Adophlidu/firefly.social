@@ -2,6 +2,7 @@
 
 import { SearchType } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
+import { use } from 'react';
 
 import { SearchChannelContent } from '#/app/[locale]/(normal)/(search)/search/[...slug]/pages/SearchChannelContent.js';
 import { SearchCommunityContent } from '#/app/[locale]/(normal)/(search)/search/[...slug]/pages/SearchCommunityContent.js';
@@ -9,24 +10,38 @@ import { SearchPostContent } from '#/app/[locale]/(normal)/(search)/search/[...s
 import { SearchPredictionContent } from '#/app/[locale]/(normal)/(search)/search/[...slug]/pages/SearchPredictionContent.js';
 import { SearchProfileContent } from '#/app/[locale]/(normal)/(search)/search/[...slug]/pages/SearchProfileContent.js';
 import { SearchTokenContent } from '#/app/[locale]/(normal)/(search)/search/[...slug]/pages/SearchTokenContent.js';
-import { useSearchStateStore } from '#/store/useSearchStore.js';
+import { useSearchResultState } from '#/store/useSearchStore.js';
 
-export default function Page() {
-    const { searchType } = useSearchStateStore();
+interface Props {
+    params: Promise<{ slug: string[] }>;
+}
+
+export default function Page(props: Props) {
+    const { slug } = use(props.params);
+    const { searchKeyword, searchType, source, clubType, eventsStatus } = useSearchResultState(slug);
 
     switch (searchType) {
         case SearchType.Profiles:
-            return <SearchProfileContent />;
+            return <SearchProfileContent searchKeyword={searchKeyword} searchType={searchType} source={source} />;
         case SearchType.Posts:
-            return <SearchPostContent />;
+            return <SearchPostContent searchKeyword={searchKeyword} searchType={searchType} source={source} />;
         case SearchType.Channels:
-            return <SearchChannelContent />;
+            return <SearchChannelContent searchKeyword={searchKeyword} searchType={searchType} source={source} />;
         case SearchType.Tokens:
-            return <SearchTokenContent />;
+            return <SearchTokenContent searchKeyword={searchKeyword} />;
         case SearchType.Clubs:
-            return <SearchCommunityContent />;
+            return (
+                <SearchCommunityContent
+                    searchKeyword={searchKeyword}
+                    searchType={searchType}
+                    source={source}
+                    clubType={clubType}
+                />
+            );
         case SearchType.Prediction:
-            return <SearchPredictionContent />;
+            return (
+                <SearchPredictionContent searchKeyword={searchKeyword} source={source} eventsStatus={eventsStatus} />
+            );
         default:
             safeUnreachable(searchType);
             return null;

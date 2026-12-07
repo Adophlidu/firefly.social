@@ -3,7 +3,6 @@
 import { useRouter } from '@bprogress/next';
 import { cn } from '@dimensiondev/utils/cn';
 import { motion } from 'framer-motion';
-import { isUndefined } from 'lodash-es';
 import { memo } from 'react';
 
 import { PostBody } from '#/components/Posts/PostBody.js';
@@ -11,27 +10,16 @@ import { PostHeader } from '#/components/Posts/PostHeader.js';
 import { getPostUrl } from '#/helpers/getPostUrl.js';
 import { openWindow } from '#/helpers/openWindow.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
-import { useGlobalState } from '#/store/useGlobalStore.js';
 
 interface QuoteProps {
     post: Post;
     className?: string;
     isInCompose?: boolean;
     disableAnimate?: boolean;
-    listKey?: string;
-    index?: number;
 }
 
-export const Quote = memo<QuoteProps>(function Quote({
-    post,
-    className = '',
-    isInCompose,
-    disableAnimate = false,
-    listKey,
-    index,
-}) {
+export const Quote = memo<QuoteProps>(function Quote({ post, className = '', isInCompose, disableAnimate = false }) {
     const router = useRouter();
-    const setScrollIndex = useGlobalState.use.setScrollIndex();
     return (
         <motion.article
             initial={!disableAnimate ? { opacity: 0 } : false}
@@ -48,7 +36,6 @@ export const Quote = memo<QuoteProps>(function Quote({
                     return;
                 }
 
-                if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
                 router.push(getPostUrl(post));
             }}
         >

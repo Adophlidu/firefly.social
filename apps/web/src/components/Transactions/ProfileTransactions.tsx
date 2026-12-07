@@ -123,7 +123,7 @@ export function ProfileTransactions({ address, fallbackSize, sources: pinnedSour
             VirtualListProps={{
                 listKey: `${ScrollListKey.Transactions}:${address}`,
                 computeItemKey: (index, item) => `${item.id}-${index}`,
-                itemContent: (index, item) => getTransactionsItemContent(item, index, ScrollListKey.Profile),
+                itemContent: (index, item) => getTransactionsItemContent(item, ScrollListKey.Profile),
             }}
             NoResultsFallbackProps={{
                 size: fallbackSize,

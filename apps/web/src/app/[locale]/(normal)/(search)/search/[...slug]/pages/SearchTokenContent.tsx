@@ -12,14 +12,15 @@ import { normalizeTokenSearchKeyword, resolveTokenSearchGroups } from '#/helpers
 import { useHiddenTokens } from '#/hooks/useHiddenTokens.js';
 import { findRWATokensByStockCandidates, searchRWATokens } from '#/providers/firefly/endpoint/searchRWATokens.js';
 import { searchTokensBulk } from '#/providers/firefly/worker/searchTokensBulk.js';
-import { useSearchStateStore } from '#/store/useSearchStore.js';
+import type { SearchResultState } from '#/store/useSearchStore.js';
 
 function isTokenVisible(hiddenKeys: ReadonlySet<string>, chainId?: number, address?: string) {
     return !chainId || !address || !hiddenKeys.has(getHiddenTokenKey(chainId, address));
 }
 
-export const SearchTokenContent = memo(function SearchTokenContent() {
-    const { searchKeyword } = useSearchStateStore();
+type Props = Pick<SearchResultState, 'searchKeyword'>;
+
+export const SearchTokenContent = memo<Props>(function SearchTokenContent({ searchKeyword }) {
     const { hiddenKeys } = useHiddenTokens();
 
     const {

@@ -15,10 +15,8 @@ import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
 
-const getChannelItemContent = (index: number, channel: Channel, listKey: string) => {
-    return (
-        <ChannelInList key={channel.id} channel={channel} listKey={listKey} index={index} hideFollowersCount={false} />
-    );
+const getChannelItemContent = (index: number, channel: Channel) => {
+    return <ChannelInList key={channel.id} channel={channel} hideFollowersCount={false} />;
 };
 
 interface ChannelListProps {
@@ -65,8 +63,7 @@ export function ChannelList({ source, useWindowScroll = true }: ChannelListProps
                 // empty list on the server and the prefetched channels never reach the HTML.
                 initialItemCount: Math.min(channels.length, SSR_LIST_LIMIT),
                 computeItemKey: (index, channel) => `${channel.id}-${index}`,
-                itemContent: (index, channel) =>
-                    getChannelItemContent(index, channel, `${ScrollListKey.Channel}:trending`),
+                itemContent: (index, channel) => getChannelItemContent(index, channel),
             }}
         />
     );

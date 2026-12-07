@@ -4,7 +4,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 import { useCallback, useMemo, useRef } from 'react';
-import type { Components, StateSnapshot, VirtuosoHandle } from 'react-virtuoso';
+import type { Components } from 'react-virtuoso';
 
 import { resolveListPlaceholder } from '#/listPlaceholder.js';
 import { LoadErrorFallback } from '#/LoadErrorFallback.js';
@@ -51,10 +51,6 @@ export interface ListInPageProps<T = unknown, C = unknown> {
     };
     NoResultsFallbackProps?: Omit<NoResultsFallbackProps, 'message'> & Partial<Pick<NoResultsFallbackProps, 'message'>>;
     className?: string;
-    /** Cached scroll position for the current listKey, if any. */
-    restoreStateFrom?: StateSnapshot;
-    /** Called with a scroll-position snapshot once the list stops scrolling, for the caller to persist. */
-    onScrollStateSnapshot?: (snapshot: StateSnapshot) => void;
     /** Shows a "Show N posts" bar at the top of the list while `count` > 0. */
     newItems?: ListNewItems;
     /**
@@ -74,13 +70,10 @@ export function ListInPage<T = unknown, C = unknown>({
     VirtualListProps,
     NoResultsFallbackProps,
     className,
-    restoreStateFrom,
-    onScrollStateSnapshot,
     newItems,
     newItemsOffsetClassName,
 }: ListInPageProps<T, C>) {
     const itemsRenderedRef = useRef(false);
-    const virtuoso = useRef<VirtuosoHandle>(null);
     const topAnchorRef = useRef<HTMLDivElement>(null);
 
     const onShowNewItems = newItems?.onShow;
@@ -98,17 +91,6 @@ export function ListInPage<T = unknown, C = unknown>({
         }
         await fetchNextPage();
     }, [fetchNextPage, hasNextPage, isFetching, isFetchingNextPage]);
-
-    const isScrolling = useCallback(
-        (scrolling: boolean) => {
-            if (!scrolling && onScrollStateSnapshot) {
-                virtuoso.current?.getState((state: StateSnapshot) => {
-                    onScrollStateSnapshot(state);
-                });
-            }
-        },
-        [onScrollStateSnapshot],
-    );
 
     const List = VirtualList<T, C>;
 
@@ -194,9 +176,6 @@ export function ListInPage<T = unknown, C = unknown>({
                 context={Context as C}
                 components={Components}
                 className={cn('max-md:no-scrollbar', className)}
-                isScrolling={isScrolling}
-                restoreStateFrom={restoreStateFrom}
-                virtuosoRef={virtuoso}
             />
         </>
     );

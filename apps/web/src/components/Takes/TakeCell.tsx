@@ -15,8 +15,6 @@ export interface TakeCellProps {
     context: Ltp1Context;
     /** The detail page's own target: Takes about it drop their market / asset card. */
     target?: TakeTarget;
-    listKey?: string;
-    index?: number;
     /** Reply-compose payload for the Comment action. */
     replyComposeOptions?: CommentComposeOptions;
     /** Rendered below the action bar (the replies toggle). */
@@ -27,15 +25,7 @@ export interface TakeCellProps {
  * The Take timeline cell (FW-8380): a Lens post from the Firefly app with an
  * LTP-1 context, in its `cell` presentation (`getTakePresentation`).
  */
-export const TakeCell = memo(function TakeCell({
-    post,
-    context,
-    target,
-    listKey,
-    index,
-    replyComposeOptions,
-    footer,
-}: TakeCellProps) {
+export const TakeCell = memo(function TakeCell({ post, context, target, replyComposeOptions, footer }: TakeCellProps) {
     const { presentation, bodyFooter } = getTakePresentation({
         variant: 'cell',
         post,
@@ -43,14 +33,5 @@ export const TakeCell = memo(function TakeCell({
         target,
         commentComposeOptions: replyComposeOptions,
     });
-    return (
-        <SinglePost
-            post={post}
-            presentation={presentation}
-            listKey={listKey}
-            index={index}
-            bodyFooter={bodyFooter}
-            footer={footer}
-        />
-    );
+    return <SinglePost post={post} presentation={presentation} bodyFooter={bodyFooter} footer={footer} />;
 });

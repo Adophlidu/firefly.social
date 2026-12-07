@@ -2,8 +2,9 @@ import { useRouter } from '@bprogress/next';
 import { ClubType, SearchType, Source } from '@dimensiondev/enums';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
+import { isEqual } from 'lodash-es';
 import { useSearchParams } from 'next/navigation.js';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
@@ -14,6 +15,7 @@ import { resolveSourceFromUrl } from '#/helpers/resolveSource.js';
 import {
     isSearchPredictionEventStatus,
     SEARCH_PREDICTION_EVENT_STATUS_PARAM,
+    useSearchPredictionEventStatus,
 } from '#/store/useSearchPredictionFilterStore.js';
 
 interface SearchTypeState {
@@ -150,3 +152,29 @@ export function useSearchStateStore() {
         updateSearchType,
     };
 }
+
+/**
+ * The search state for one results page, held still while another page is on screen.
+ *
+ * Next keeps a page the user left in a hidden `<Activity>`, and the navigation hooks of that hidden
+ * page follow the address bar. Read live, a hidden results page would see another search (or none),
+ * drop its list and build a new one on the way back, losing where the reader was. Next keeps one
+ * results page per slug (`/search/users` and `/search/x/posts` are two, a new `q` is not), so the
+ * page is on screen only when the pathname is its own. `slug` must come from the page's `params`
+ * prop, which does not follow the address bar.
+ * Controls outside the results (search bar, tabs) keep reading the live state.
+ */
+export function useSearchResultState(slug: string[]) {
+    const pathname = usePathname();
+    const { searchKeyword, searchType, source, clubType } = useSearchStateStore();
+    const [eventsStatus] = useSearchPredictionEventStatus();
+
+    const live = { searchKeyword, searchType, source, clubType, eventsStatus };
+    const [kept, setKept] = useState(live);
+
+    if (!isRoutePathname(pathname, `/search/${slug.join('/')}`, true)) return kept;
+    if (!isEqual(kept, live)) setKept(live);
+    return live;
+}
+
+export type SearchResultState = ReturnType<typeof useSearchResultState>;
