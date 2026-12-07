@@ -1,7 +1,6 @@
-import { Section } from '@dimensiondev/ui/Section';
 import type { ReactNode } from 'react';
 
-import { Advertisement } from '#/components/Advertisement/index.js';
+import { AsideAdvertisement } from '#/components/AsideAdvertisement.js';
 import { SportRecommendationsSidebarLoader } from '#/components/Prediction/Sport/SportRecommendationsSidebarLoader.js';
 import { ProfileRightSidebar } from '#/components/ProfileRightSidebar/ProfileRightSidebar.js';
 
@@ -11,11 +10,7 @@ export default function PolymarketEventSidebarLayout({ children }: { children: R
     return (
         <>
             <SportRecommendationsSidebarLoader
-                advertisement={
-                    <Section title="Advertisement" className="mt-2.5">
-                        <Advertisement />
-                    </Section>
-                }
+                advertisement={<AsideAdvertisement />}
                 fallback={<ProfileRightSidebar withDefaultContent />}
             />
             {children}
