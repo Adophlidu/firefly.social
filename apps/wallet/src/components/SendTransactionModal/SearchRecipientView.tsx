@@ -11,7 +11,7 @@ import { isValidDomainEthereum } from '@dimensiondev/web3/utils/isValidDomain';
 import { isZeroAddressEthereum } from '@dimensiondev/web3/utils/isZeroAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { useQueries, useSuspenseInfiniteQuery } from '@tanstack/react-query';
+import { useQueries, useQuery, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { Navigate, useLocation, useRouter } from '@tanstack/react-router';
 import { compact } from 'lodash-es';
 import * as React from 'react';
@@ -38,22 +38,18 @@ import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.j
 import { readClipboardText } from '#/helpers/readClipboardText.js';
 import type { SelectWalletRow } from '#/helpers/send/buildSelectWalletRows.js';
 import { hasChainWalletProfile } from '#/helpers/send/hasChainWallet.js';
+import { isEnsName } from '#/helpers/send/isEnsName.js';
 import { isValidRecipientAddress } from '#/helpers/send/isValidRecipientAddress.js';
 import { mergeWalletPickRecipient } from '#/helpers/send/mergeWalletPickRecipient.js';
 import { summarizeRecipientPreflight } from '#/helpers/send/recipientRowVisibility.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { filterRecipientsByNetwork, useRecentRecipients } from '#/hooks/useRecentRecipients.js';
-import { logger } from '#/lib/Logger.js';
 import { getAllPlatformProfileFromFirefly } from '#/providers/firefly/getAllPlatformProfileFromFirefly.js';
 import { fireflyWorkerEndpoint } from '#/providers/firefly/worker.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 function SearchRecipientQueryErrorFallback({ reset }: ErrorPageProps) {
     return <LoadErrorFallback size="md" fill message={<Trans>Failed to search</Trans>} onRetry={reset} />;
-}
-
-function EnsLookupErrorFallback({ reset }: ErrorPageProps) {
-    return <LoadErrorFallback size="md" fill message={<Trans>Failed to look up ENS</Trans>} onRetry={reset} />;
 }
 
 /** The typed value itself was an address or ENS domain — the pick renders address-first (FW-8232). */
@@ -209,6 +205,21 @@ function SearchRecipient({
     // entirely (FW-8253): the address card renders at once, with no
     // searchIdentity call, no profileinfo preflights and no handle rows first.
     const isDirectAddress = isValidRecipientAddress(debouncedKeyword, networkType);
+    // An ENS name skips it too: the search index can hold an address the name no longer points to.
+    const isDirectEnsName = networkType === NetworkType.Ethereum && isEnsName(debouncedKeyword);
+
+    const handleSearchResultClick = (recipient: RecipientItemProps, searchedKeyword: string) => {
+        // The row's address is the indexed one. Search the name itself, so the pick uses the onchain address.
+        if (
+            networkType === NetworkType.Ethereum &&
+            isEnsName(recipient.ens) &&
+            !isZeroAddressEthereum(recipient.address)
+        ) {
+            setKeyword(recipient.ens);
+            return;
+        }
+        onClick(recipient, searchedKeyword);
+    };
 
     // Always-visible paste affordance (FW-8185): fills the search and lets the
     // existing debounce drive resolution; denied reads surface a toast. The read
@@ -259,6 +270,8 @@ function SearchRecipient({
                 ) : debouncedKeyword ? (
                     isDirectAddress ? (
                         <DirectRecipientAddressCard address={debouncedKeyword} onClick={onClick} />
+                    ) : isDirectEnsName ? (
+                        <EnsRecipientCard name={debouncedKeyword} onClick={onClick} />
                     ) : (
                         <ErrorBoundary key={debouncedKeyword} fallback={SearchRecipientQueryErrorFallback}>
                             <Suspense
@@ -268,7 +281,11 @@ function SearchRecipient({
                                     </div>
                                 }
                             >
-                                <RecipientList keyword={debouncedKeyword} networkType={networkType} onClick={onClick} />
+                                <RecipientList
+                                    keyword={debouncedKeyword}
+                                    networkType={networkType}
+                                    onClick={handleSearchResultClick}
+                                />
                             </Suspense>
                         </ErrorBoundary>
                     )
@@ -344,7 +361,7 @@ function RecipientList({
     const recipients = queryResult.data ?? [];
     // The same profileinfo check the row used to do on its own. Hidden rows
     // must not count as results, or a page of people with no wallet on this
-    // network stays blank: no ENS resolution and no "not found".
+    // network stays blank, with no "not found".
     const preflightQueries = useQueries({
         queries: recipients.map((recipient) => recipientWalletPreflightQuery(recipient, networkType)),
     });
@@ -383,24 +400,7 @@ function RecipientList({
         );
     }
 
-    // Handle ENS lookup when no visible results remain
-    if (visibleRecipients.length === 0 && networkType === NetworkType.Ethereum && isValidDomainEthereum(keyword)) {
-        return (
-            <ErrorBoundary key={keyword} fallback={EnsLookupErrorFallback}>
-                <Suspense
-                    fallback={
-                        <div className="flex w-full flex-1 items-center justify-center">
-                            <LoadingIcon />
-                        </div>
-                    }
-                >
-                    <ENSLookupResult keyword={keyword} onClick={onClick} />
-                </Suspense>
-            </ErrorBoundary>
-        );
-    }
-
-    // A plain-address keyword never reaches this list — SearchRecipient renders
+    // A plain address or ENS name never reaches this list — SearchRecipient renders
     // the direct card instead (FW-8253) — so an empty page here is a genuine
     // "not found" for a handle or domain search.
     if (visibleRecipients.length === 0) {
@@ -422,76 +422,62 @@ function RecipientList({
     );
 }
 
-function ENSLookupResult({
-    keyword,
+/** The typed ENS name, offered with the address it has onchain right now. */
+function EnsRecipientCard({
+    name,
     onClick,
 }: {
-    keyword: string;
+    name: string;
     onClick: (recipient: RecipientItemProps, keyword: string) => void;
 }) {
-    const queryResult = useSuspenseInfiniteQuery({
-        queryKey: ['ens-lookup', keyword],
-        staleTime: 60_000,
-        retry: 2,
-        queryFn: async ({ signal }) => {
-            try {
-                const address = await fireflyWorkerEndpoint.lookup(keyword, { signal });
-                if (address) {
-                    return createPageable<RecipientItemProps>(
-                        [
-                            {
-                                address,
-                                avatar: getStampAvatarByProfileId(Source.Wallet, keyword),
-                                ens: keyword,
-                            },
-                        ],
-                        createIndicator(),
-                    );
-                }
-                return createPageable<RecipientItemProps>([], createIndicator());
-            } catch (error) {
-                logger.error('ENS lookup failed', { keyword, error });
-                return createPageable<RecipientItemProps>([], createIndicator());
-            }
-        },
-        initialPageParam: '',
-        getNextPageParam: () => undefined,
-        select(data) {
-            return compact(data.pages.flatMap((page) => page?.data));
-        },
+    const {
+        data: address,
+        isPending,
+        isError,
+        refetch,
+    } = useQuery({
+        queryKey: ['ens-lookup-realtime', name],
+        // Funds go to this address, so never offer one from an earlier lookup.
+        staleTime: 0,
+        gcTime: 0,
+        retry: 1,
+        queryFn: ({ signal }) => fireflyWorkerEndpoint.lookupRealtime(name, { signal }),
     });
 
-    const recipients = queryResult.data ?? [];
-
-    const renderRecipientItem = React.useCallback(
-        (_: number, recipient: RecipientItemProps) => (
-            <div
-                role="button"
-                tabIndex={0}
-                className="w-full cursor-pointer py-3 text-left"
-                onClick={() => onClick(recipient, keyword)}
-            >
-                <RecipientItem {...recipient} explorerLink showSources />
+    if (isPending) {
+        return (
+            <div className="flex h-full flex-1 items-center justify-center">
+                <LoadingIcon />
             </div>
-        ),
-        [onClick, keyword],
-    );
-
-    if (recipients.length === 0) {
+        );
+    }
+    if (isError) {
+        return (
+            <LoadErrorFallback
+                size="md"
+                fill
+                message={<Trans>Failed to look up ENS</Trans>}
+                onRetry={() => void refetch()}
+            />
+        );
+    }
+    if (!address || isZeroAddressEthereum(address)) {
         return <NoResultsFallback size="md" message={<Trans>Address not found</Trans>} />;
     }
 
+    const recipient: RecipientItemProps = {
+        address,
+        avatar: getStampAvatarByProfileId(Source.Wallet, name),
+        ens: name,
+    };
     return (
-        <ListInPage<RecipientItemProps>
-            queryResult={queryResult}
-            noResultsFallbackRequired={false}
-            className="no-scrollbar mt-2"
-            VirtualListProps={{
-                useWindowScroll: false,
-                style: { height: '100%' },
-                computeItemKey: (index, item) => `${item.address}-${index}`,
-                itemContent: renderRecipientItem,
-            }}
-        />
+        <div
+            role="button"
+            tabIndex={0}
+            className="w-full cursor-pointer py-3 text-left"
+            onClick={() => onClick(recipient, name)}
+        >
+            <RecipientItem {...recipient} explorerLink />
+        </div>
     );
 }

@@ -25,10 +25,17 @@ type ReverseResponse = ResponseJson<{
 }>;
 
 class FireflyWorkerEndpoint {
-    async lookup(domain: string, options?: { signal?: AbortSignal }): Promise<string | null> {
-        const res = await ensWorker.ens.lookup.$get({ query: { domain } }, { init: { signal: options?.signal } });
+    /** Reads the address from the chain. Throws when that fails, so a failure never looks like "not found". */
+    async lookupRealtime(domain: string, options?: { signal?: AbortSignal }): Promise<string | null> {
+        const res = await ensWorker.ens.lookup.realtime.$get(
+            { query: { domain } },
+            { init: { signal: options?.signal } },
+        );
+        // The worker answers 400 only for a name ENS cannot normalize.
+        if (res.status === 400) return null;
+        if (!res.ok) throw new Error(`Failed to resolve ENS name: ${res.status}`);
         const data = (await res.json()) as LookupResponse;
-        if (!data.success) return null;
+        if (!data.success) throw new Error(data.error.message);
         return data.data.address?.toLowerCase() || null;
     }
 
