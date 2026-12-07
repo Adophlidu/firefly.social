@@ -2,7 +2,6 @@
 
 import { ScrollListKey } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
-import { memo } from 'react';
 
 import { TakesList } from '#/components/Takes/TakesList.js';
 import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
@@ -10,7 +9,9 @@ import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 const QUERY = { kind: 'discover' } as const;
 
 /** Home "For you" Takes: every Take published through the Firefly app, newest first. */
-export const DiscoverTakes = memo(function DiscoverTakes() {
+// Not `memo()`: a server component renders this, and a memo client component there is remounted
+// each time the page's RSC payload arrives again, losing the list the user returns to.
+export function DiscoverTakes() {
     return (
         <TakesList
             queryKey={takeQueryKeys.discover()}
@@ -19,4 +20,4 @@ export const DiscoverTakes = memo(function DiscoverTakes() {
             emptyMessage={<Trans>No Takes yet</Trans>}
         />
     );
-});
+}

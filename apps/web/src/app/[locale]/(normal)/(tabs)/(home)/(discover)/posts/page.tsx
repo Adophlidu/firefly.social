@@ -8,6 +8,7 @@ import { getDiscoverPostsPageData } from '#/app/[locale]/(normal)/(tabs)/(home)/
 import { TimelineInlineCompose } from '#/components/Compose/TimelineInlineCompose.js';
 import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { HomeFeedLoadError } from '#/components/HomeFeedLoadError.js';
+import { HomeTimelineScrollMemory } from '#/components/HomeTab/HomeTimelineScroll.js';
 import { GoogleOneTap } from '#/components/Login/GoogleOneTap.js';
 import { DiscoverPostList, DiscoverPostListFallback } from '#/components/Posts/DiscoverPostList.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
@@ -33,6 +34,7 @@ export default async function Posts({ searchParams }: Props) {
 
     return (
         <>
+            <HomeTimelineScrollMemory />
             {/* Trial on /posts only; other pages may follow. A crash in it must not take the feed down. */}
             <SilentErrorBoundary>
                 <GoogleOneTap clientId={envs.internal.GOOGLE_CLIENT_ID ?? ''} />

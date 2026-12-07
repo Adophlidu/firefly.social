@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import { getDiscoverActivitiesPageData } from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/activities/getDiscoverActivitiesPageData.js';
 import { ForYouActivities, ForYouActivitiesFallback } from '#/components/Activities/ForYouActivities.js';
 import { HomeFeedLoadError } from '#/components/HomeFeedLoadError.js';
+import { HomeTimelineScrollMemory } from '#/components/HomeTab/HomeTimelineScroll.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { getHomeActivityPlatforms, parseHomeActivityPlatforms } from '#/helpers/homeFeedParams.js';
 import { resolveLocale } from '#/helpers/resolveLocale.js';
@@ -35,13 +36,16 @@ export default async function Page({ params, searchParams }: Props) {
     }
 
     return (
-        <Suspense fallback={<ForYouActivitiesFallback initialFeedSeed={initialFeedSeed} />}>
-            <ForYouActivities
-                activePlatforms={values}
-                initialFeedSeed={initialFeedSeed}
-                language={language}
-                selectedPlatforms={selectedValues}
-            />
-        </Suspense>
+        <>
+            <HomeTimelineScrollMemory />
+            <Suspense fallback={<ForYouActivitiesFallback initialFeedSeed={initialFeedSeed} />}>
+                <ForYouActivities
+                    activePlatforms={values}
+                    initialFeedSeed={initialFeedSeed}
+                    language={language}
+                    selectedPlatforms={selectedValues}
+                />
+            </Suspense>
+        </>
     );
 }

@@ -1,6 +1,7 @@
 import { msg } from '@lingui/core/macro';
 import type { PropsWithChildren } from 'react';
 
+import { HomeTimelineScrollTop } from '#/components/HomeTab/HomeTimelineScroll.js';
 import { HomeTabs } from '#/components/HomeTab/index.js';
 import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
@@ -18,6 +19,8 @@ export default async function Layout({ children }: PropsWithChildren) {
     return (
         <div className="flex w-full flex-col">
             <HomeTabs />
+            {/* Before the timeline: it resets the scroll that the timeline may then restore. */}
+            <HomeTimelineScrollTop />
             {children}
         </div>
     );

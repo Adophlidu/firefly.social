@@ -11,7 +11,7 @@ import {
 import { Trans } from '@lingui/react/macro';
 import type { InfiniteData } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
-import { memo, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { HOME_TIMELINE_HEADER_OFFSET_CLASS } from '#/components/Posts/homeTimelineHeaderOffset.js';
@@ -63,11 +63,9 @@ export function DiscoverPostListFallback({ source, initialFeedSeed, sources }: D
     );
 }
 
-export const DiscoverPostList = memo<DiscoverPostListProps>(function DiscoverPostList({
-    source,
-    initialFeedSeed,
-    sources,
-}) {
+// Not `memo()`: a server component renders this, and a memo client component there is remounted
+// each time the page's RSC payload arrives again, losing the list the user returns to.
+export function DiscoverPostList({ source, initialFeedSeed, sources }: DiscoverPostListProps) {
     const viewerState = useDiscoverPostViewerState(sources);
     const sourcesKey = sources.join(':');
     const anonymousIdentityKey = useMemo(() => sources.map((source) => `${source}:anonymous`).join('|'), [sources]);
@@ -148,4 +146,4 @@ export const DiscoverPostList = memo<DiscoverPostListProps>(function DiscoverPos
             }}
         />
     );
-});
+}

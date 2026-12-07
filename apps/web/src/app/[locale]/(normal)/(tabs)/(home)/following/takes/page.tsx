@@ -1,6 +1,7 @@
 import { msg } from '@lingui/core/macro';
 import { notFound } from 'next/navigation.js';
 
+import { HomeTimelineScrollMemory } from '#/components/HomeTab/HomeTimelineScroll.js';
 import { FollowingTakes } from '#/components/Takes/FollowingTakes.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
@@ -14,5 +15,10 @@ export async function generateMetadata() {
 
 export default function FollowingTakesPage() {
     if (!FEATURE_FLAGS.takes) notFound();
-    return <FollowingTakes />;
+    return (
+        <>
+            <HomeTimelineScrollMemory />
+            <FollowingTakes />
+        </>
+    );
 }

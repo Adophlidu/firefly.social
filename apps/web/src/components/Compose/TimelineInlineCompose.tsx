@@ -1,7 +1,6 @@
 'use client';
 
 import { Trans } from '@lingui/react/macro';
-import { memo } from 'react';
 
 import { InlineCompose } from '#/components/Compose/InlineCompose.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
@@ -9,7 +8,9 @@ import { useIsLogin } from '#/hooks/useIsLogin.js';
 const OPEN_PROPS = { type: 'compose' as const };
 
 /** The composer at the top of the home timeline; it scrolls away with the feed. */
-export const TimelineInlineCompose = memo(function TimelineInlineCompose() {
+// Not `memo()`: a server component renders this, and a memo client component there is remounted
+// each time the page's RSC payload arrives again, losing the list the user returns to.
+export function TimelineInlineCompose() {
     const isLogin = useIsLogin();
 
     return (
@@ -20,4 +21,4 @@ export const TimelineInlineCompose = memo(function TimelineInlineCompose() {
             className="border-t"
         />
     );
-});
+}

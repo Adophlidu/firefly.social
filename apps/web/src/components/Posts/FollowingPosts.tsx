@@ -144,7 +144,9 @@ function FollowingPostsTimelineGate(props: FollowingPostsTimelineProps) {
     return <FollowingPostsTimeline {...props} />;
 }
 
-export const FollowingPosts = memo(function FollowingPosts() {
+// Not `memo()`: a server component renders this, and a memo client component there is remounted
+// each time the page's RSC payload arrives again, losing the list the user returns to.
+export function FollowingPosts() {
     const profiles = useCurrentProfilesAll();
     const availableSources = useSocialDiscoverSourcesWithWhitelist(HomeTab.Following);
     const { sources: requestedSources } = useHomePostSourceParams(HomeTab.Following, availableSources);
@@ -210,4 +212,4 @@ export const FollowingPosts = memo(function FollowingPosts() {
         return <FollowingPostsTimeline profiles={profiles} scope={scope} sessions={sessions} sources={activeSources} />;
     }
     return <FollowingPostsTimelineGate profiles={profiles} scope={scope} sessions={sessions} sources={activeSources} />;
-});
+}

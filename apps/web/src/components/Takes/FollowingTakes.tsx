@@ -48,7 +48,9 @@ const FollowingTakesContent = memo(function FollowingTakesContent({ scope }: { s
  * follows on Firefly. Web has no Lens session that follows them (the Firefly
  * Lens account follows nobody), so this is Android's session-less variant.
  */
-export const FollowingTakes = memo(function FollowingTakes() {
+// Not `memo()`: a server component renders this, and a memo client component there is remounted
+// each time the page's RSC payload arrives again, losing the list the user returns to.
+export function FollowingTakes() {
     const hydrated = usePersistHydrated(useFireflyProfileStore);
     const status = useFireflyProfileStore.use.status();
     const session = useFireflyProfileStore.use.currentProfileSession();
@@ -57,4 +59,4 @@ export const FollowingTakes = memo(function FollowingTakes() {
     if (!session) return <NotLoginFallback source={Source.Posts} />;
 
     return <FollowingTakesContent scope={resolveFollowingQueryScope(session.profileId)} />;
-});
+}

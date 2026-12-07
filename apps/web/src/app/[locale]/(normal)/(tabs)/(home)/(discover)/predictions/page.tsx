@@ -4,6 +4,7 @@ import { unstable_rethrow } from 'next/navigation.js';
 import { Suspense } from 'react';
 
 import { getDiscoverPredictionPageData } from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/predictions/getDiscoverPredictionPageData.js';
+import { HomeTimelineScrollMemory } from '#/components/HomeTab/HomeTimelineScroll.js';
 import {
     DiscoverPredictionTimeline,
     DiscoverPredictionTimelineFallback,
@@ -29,8 +30,11 @@ export default async function DiscoverBets({ params }: { params: Promise<{ local
     }
 
     return (
-        <Suspense fallback={<DiscoverPredictionTimelineFallback initialFeedSeed={initialFeedSeed} />}>
-            <DiscoverPredictionTimeline initialFeedSeed={initialFeedSeed} />
-        </Suspense>
+        <>
+            <HomeTimelineScrollMemory />
+            <Suspense fallback={<DiscoverPredictionTimelineFallback initialFeedSeed={initialFeedSeed} />}>
+                <DiscoverPredictionTimeline initialFeedSeed={initialFeedSeed} />
+            </Suspense>
+        </>
     );
 }

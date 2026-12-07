@@ -14,12 +14,12 @@ import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { MenuButton, MenuItem } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { type MouseEvent, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 
 import { ActivitiesFilter } from '#/components/HomeTab/ActivitiesFilter.js';
 import { DiscoverFilter } from '#/components/HomeTab/DiscoverFilter.js';
 import styles from '#/components/HomeTab/HomeTabs.module.css';
-import { IntentPrefetchLink, NoPrefetchLink } from '#/components/HomeTab/IntentPrefetchLink.js';
+import { DiscoverTimelineLink, FollowingTimelineLink, isPlainClick } from '#/components/HomeTab/HomeTimelineLink.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { SourceTabs } from '#/components/SourceTabs/index.js';
 import { TradesTypeFilter } from '#/components/Transactions/TradesTypeFilter.js';
@@ -48,11 +48,6 @@ const tabLabels = {
 };
 
 const PENDING_SOURCE_TIMEOUT_MS = 8000;
-
-/** A modified click opens the link elsewhere and leaves this page as it is. */
-function isPlainClick(event: MouseEvent) {
-    return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
-}
 
 function resolveHomeTabEventId(tab: HomeTab, source: Source): EventId | null {
     if (tab === HomeTab.Following) {
@@ -204,7 +199,8 @@ export function HomeTabs({
                                     {getEnumAsArray(HomeTab).map(({ value: tab }) => {
                                         const type =
                                             types[tab].includes(source) && tab !== currentTab ? source : types[tab][0];
-                                        const TabLink = tab === HomeTab.Discover ? IntentPrefetchLink : NoPrefetchLink;
+                                        const TabLink =
+                                            tab === HomeTab.Discover ? DiscoverTimelineLink : FollowingTimelineLink;
                                         return (
                                             <MenuItem key={tab}>
                                                 <TabLink
@@ -240,7 +236,7 @@ export function HomeTabs({
                             {getEnumAsArray(HomeTab).map(({ value: tab }) => {
                                 const isActive = tab === activeTab;
                                 const nextSource = types[tab].includes(source) ? source : types[tab][0];
-                                const TabLink = tab === HomeTab.Discover ? IntentPrefetchLink : NoPrefetchLink;
+                                const TabLink = tab === HomeTab.Discover ? DiscoverTimelineLink : FollowingTimelineLink;
 
                                 return (
                                     <TabLink
@@ -278,7 +274,8 @@ export function HomeTabs({
                         >
                             {types[currentTab].map((x) => {
                                 const isActive = x === activeSource;
-                                const TabLink = currentTab === HomeTab.Discover ? IntentPrefetchLink : NoPrefetchLink;
+                                const TabLink =
+                                    currentTab === HomeTab.Discover ? DiscoverTimelineLink : FollowingTimelineLink;
 
                                 return (
                                     <FilterChip
