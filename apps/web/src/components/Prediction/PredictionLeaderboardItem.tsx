@@ -67,7 +67,7 @@ export const PredictionLeaderboardItem = memo<PredictionLeaderboardItemProps>(fu
     return (
         <Link
             href={profileLink}
-            className="-mx-2 flex items-center gap-2 rounded-lg px-2 py-3 transition-colors hover:bg-bg"
+            className="flex items-center gap-2 px-3 py-3 transition-colors hover:bg-bg"
             data-disable-progress
         >
             <div className="flex w-[30px] shrink-0 items-center justify-center">

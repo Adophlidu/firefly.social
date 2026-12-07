@@ -12,13 +12,15 @@ export default function BetsLeaderboardPage() {
     const [order, setOrder] = useState<PolymarketRankOrder>(PolymarketRankOrder.Pnl);
 
     return (
-        <div className="flex flex-col gap-4 p-3">
-            <PredictionLeaderboardFilters
-                period={period}
-                order={order}
-                onPeriodChange={setPeriod}
-                onOrderChange={setOrder}
-            />
+        <div className="flex flex-col">
+            <div className="sticky top-[60px] z-20 bg-primaryBottom px-3 pb-2 pt-3">
+                <PredictionLeaderboardFilters
+                    period={period}
+                    order={order}
+                    onPeriodChange={setPeriod}
+                    onOrderChange={setOrder}
+                />
+            </div>
             <Suspense fallback={<Loading />}>
                 <PredictionLeaderboardContent period={period} order={order} />
             </Suspense>
