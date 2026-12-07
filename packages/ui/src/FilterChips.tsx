@@ -74,10 +74,14 @@ const DEFAULT_SIZE = 'h-8 rounded-md px-3 text-xs';
  * Inside an `animated` strip whose indicator is in place, the grey fill moves to a pseudo-element
  * under the indicator and the chip itself is transparent, so the indicator shows through every chip
  * it crosses while the labels stay on top.
+ *
+ * Background changes here must not use `transition-colors`: when `data-indicator-ready` flips on,
+ * every chip goes `bg-*` → `bg-transparent` in one frame, and animating that made unselected chips
+ * flash bright before the ::before grey settled.
  */
 const UNDER_INDICATOR = cn(
     'group-data-[indicator-ready]/chips:relative group-data-[indicator-ready]/chips:bg-transparent',
-    'group-data-[indicator-ready]/chips:before:absolute group-data-[indicator-ready]/chips:before:inset-0',
+    "group-data-[indicator-ready]/chips:before:absolute group-data-[indicator-ready]/chips:before:inset-0 group-data-[indicator-ready]/chips:before:content-['']",
     'group-data-[indicator-ready]/chips:before:-z-20 group-data-[indicator-ready]/chips:before:rounded-[inherit]',
     'group-data-[indicator-ready]/chips:before:bg-thirdMain',
 );
@@ -109,7 +113,8 @@ export function FilterChip<E extends ElementType = 'button'>({
             aria-pressed={isLink ? undefined : selected}
             aria-current={isLink && selected ? 'page' : undefined}
             className={cn(
-                'flex items-center transition-colors',
+                // Color only: background is either static or owned by FilterChipsIndicator.
+                'flex items-center transition-[color]',
                 isPill ? PILL : DEFAULT_SIZE,
                 selected
                     ? cn('bg-highlight text-white', !isPill ? 'font-bold' : undefined)

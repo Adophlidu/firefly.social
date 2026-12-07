@@ -17,9 +17,17 @@ const MORPH_DURATION = 0.55;
  * shape. Until it has measured a chip the strip has no `data-indicator-ready`, and the selected chip
  * paints its own background.
  */
+function resolveChipKey(chip: HTMLElement) {
+    // Prefer href so a remounted link for the same tab is still "the same" chip; falling back to
+    // the label covers button chips that have no href.
+    return chip.getAttribute('href') ?? chip.textContent ?? '';
+}
+
 export function FilterChipsIndicator() {
     const ref = useRef<HTMLSpanElement>(null);
     const selectedRef = useRef<HTMLElement | null>(null);
+    // Selection identity across remounts (DOM nodes are replaced; href/label are not).
+    const selectedKeyRef = useRef<string | null>(null);
     // Where the block is heading, which is not where it is while a move is in flight.
     const targetRef = useRef<{ left: number; right: number } | null>(null);
     const reduceMotion = useReducedMotion();
@@ -57,6 +65,7 @@ export function FilterChipsIndicator() {
             const chip = selected.length === 1 ? selected[0] : null;
             if (!chip) {
                 selectedRef.current = null;
+                selectedKeyRef.current = null;
                 targetRef.current = null;
                 container.removeAttribute(READY_ATTRIBUTE);
                 return;
@@ -71,12 +80,16 @@ export function FilterChipsIndicator() {
             top.set(chip.offsetTop);
             height.set(chip.offsetHeight);
 
-            const previous = selectedRef.current;
+            const chipKey = resolveChipKey(chip);
+            const previousKey = selectedKeyRef.current;
             selectedRef.current = chip;
+            selectedKeyRef.current = chipKey;
             const target = targetRef.current;
             targetRef.current = { left: nextLeft, right: nextRight };
             const moved = !target || Math.abs(nextLeft - target.left) > 1 || Math.abs(nextRight - target.right) > 1;
-            const travels = !!previous && previous !== chip && moved && !reduceMotion;
+            // Key, not DOM node: a Suspense/load remount replaces the node and would otherwise
+            // play the stretch animation across neighbours (unselected chips flashing highlight).
+            const travels = previousKey !== null && previousKey !== chipKey && moved && !reduceMotion;
 
             if (!travels) {
                 // First paint, a resize or a font swap: follow the chip without a show. An unchanged
