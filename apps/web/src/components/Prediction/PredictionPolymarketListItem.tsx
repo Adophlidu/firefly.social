@@ -15,7 +15,6 @@ import type { PolymarketEventListData, PolymarketSportsEvent } from '#/providers
 interface Props {
     data: PolymarketEventListData;
     liveMarketPrices: Record<string, string>;
-    sportsCellClassName?: string;
     onLinkClick?: () => void;
     /** See {@link PredictionCryptoCell}. Defaults to `true`; bookmarks opt out. */
     collapsedTitle?: boolean;
@@ -26,7 +25,6 @@ interface Props {
 export const PredictionPolymarketListItem = memo<Props>(function PredictionPolymarketListItem({
     data,
     liveMarketPrices,
-    sportsCellClassName,
     onLinkClick,
     collapsedTitle = true,
     prefetch,
@@ -37,7 +35,6 @@ export const PredictionPolymarketListItem = memo<Props>(function PredictionPolym
     if (model) {
         return (
             <PredictionSportsCell
-                className={sportsCellClassName}
                 onLinkClick={onLinkClick}
                 model={applySportsMarketPriceOverrides(model, liveMarketPrices)}
                 prefetch={prefetch}
@@ -52,7 +49,6 @@ export const PredictionPolymarketListItem = memo<Props>(function PredictionPolym
         return (
             <PredictionCryptoCell
                 model={cryptoCell}
-                className={sportsCellClassName}
                 onLinkClick={onLinkClick}
                 collapsedTitle={collapsedTitle}
                 prefetch={prefetch}

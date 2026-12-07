@@ -56,12 +56,7 @@ export function PredictionList({ source }: Props) {
     const itemContent = useCallback(
         (_: number, data: PolymarketEventListData) => (
             <div className="pb-3">
-                <PredictionPolymarketListItem
-                    data={data}
-                    liveMarketPrices={liveMarketPrices}
-                    sportsCellClassName="hover:!bg-bg"
-                    prefetch={false}
-                />
+                <PredictionPolymarketListItem data={data} liveMarketPrices={liveMarketPrices} prefetch={false} />
             </div>
         ),
         [liveMarketPrices],

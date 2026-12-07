@@ -71,7 +71,6 @@ export function SearchPredictionContent() {
                         key={data.id}
                         data={data}
                         liveMarketPrices={liveMarketPrices}
-                        sportsCellClassName="hover:!bg-bg"
                         onLinkClick={() => capturePolymarketSearchEventClick(data.slug ?? '', data.title)}
                     />
                 </div>

@@ -8,6 +8,7 @@ import type { PenaltyKickOutcome } from '@dimensiondev/polymarket/types';
 import { ActionButton, type ActionButtonProps } from '@dimensiondev/ui/ActionButton';
 import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
 import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
@@ -36,29 +37,18 @@ import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSport
 
 interface Props {
     model: PredictionSportsCellViewModel;
-    className?: string;
     onLinkClick?: () => void;
     prefetch?: boolean;
 }
 
-export const PredictionSportsCell = memo<Props>(function PredictionSportsCell({
-    model,
-    className,
-    onLinkClick,
-    prefetch,
-}) {
+export const PredictionSportsCell = memo<Props>(function PredictionSportsCell({ model, onLinkClick, prefetch }) {
     const eventHref = RouteResolver.betsEventDetail(PredictionPlatform.Polymarket, model.eventSlug, {
         appendRoot: false,
     });
     const resolveTeamName = useLocalizedSportsTeamName();
 
     return (
-        <div
-            className={cn(
-                'relative flex flex-col gap-3 rounded-2xl border border-line bg-lightBottom p-4 transition-colors hover:opacity-95 dark:bg-darkBottom',
-                className,
-            )}
-        >
+        <div className="relative flex flex-col gap-3 rounded-2xl border border-line bg-primaryBottom p-4 hover:bg-bg">
             <Link
                 href={eventHref}
                 prefetch={prefetch}
@@ -151,9 +141,9 @@ const FinishedSportsCellHeader = memo<{ model: PredictionSportsCellViewModel }>(
 }) {
     return (
         <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden whitespace-nowrap text-small leading-[17px]">
-            <span className="shrink-0 font-semibold text-main">
+            <Badge>
                 <Trans>FINAL</Trans>
-            </span>
+            </Badge>
             <HeaderMeta volumeLabel={model.volumeLabel} leagueLabel={model.leagueLabel} className="font-normal" />
         </div>
     );
@@ -246,7 +236,7 @@ const TeamInfoRow = memo<{
                     className={cn(
                         'flex h-9 w-10 shrink-0 items-center justify-center rounded-lg text-sm font-bold',
                         team.isWinner
-                            ? 'bg-main text-white dark:bg-bg'
+                            ? 'bg-main text-primaryBottom'
                             : showLoserStyle
                               ? 'bg-bg text-secondary'
                               : 'bg-bg text-main',
