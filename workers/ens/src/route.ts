@@ -1,6 +1,7 @@
 import { attemptUntil } from '@dimensiondev/utils/attemptUntil';
 import { FIVE_MINUTES, ONE_HOUR } from '@dimensiondev/workers-shared/constants/duration.js';
 import {
+    createErrorResponseJson,
     createSuccessResponseJson,
     createZodErrorResponseJson,
 } from '@dimensiondev/workers-shared/helpers/createResponseJson.js';
@@ -9,15 +10,17 @@ import { withErrorHandler } from '@dimensiondev/workers-shared/middlewares/withE
 import { zValidator } from '@hono/zod-validator';
 import type { Context } from 'hono';
 import { Hono } from 'hono';
+import { normalize } from 'viem/ens';
 import { z } from 'zod';
 
 import { ChainId } from '#/enums.js';
+import { EthereumRpc } from '#/providers/EthereumRpc.js';
 import { FireflyDomain } from '#/providers/FireflyDomainAPI.js';
 
 // v2 splits forward and reverse entries; v1 keys mixed them and are never read again.
 const VERSION = 2;
 
-/** Wallet Send pays the forward answer, so a sold or re-pointed name must not stay cached for long. */
+/** Short, because names get sold and re-pointed. The index can lag too, so payments should use `/lookup/realtime`. */
 const FORWARD_TTL = FIVE_MINUTES;
 /** A reverse answer is only a display label. */
 const REVERSE_TTL = ONE_HOUR;
@@ -52,6 +55,17 @@ const LookupSchema = z.object({
     domain: z.string().min(1, 'Missing domain').max(255, 'Domain too long'),
 });
 
+const RealtimeLookupSchema = z.object({
+    domain: LookupSchema.shape.domain.transform((domain, context) => {
+        try {
+            return normalize(domain);
+        } catch {
+            context.addIssue({ code: 'custom', message: 'Invalid domain' });
+            return z.NEVER;
+        }
+    }),
+});
+
 const ReverseSchema = z.object({
     address: z
         .string()
@@ -59,7 +73,14 @@ const ReverseSchema = z.object({
         .regex(/^0x[a-fA-F0-9]{40}$/i, 'Invalid address format'),
 });
 
-const EnsRoute = new Hono<{ Bindings: { ENS_CACHE: KVNamespace; KV: KVNamespace } }>()
+const EnsRoute = new Hono<{
+    Bindings: {
+        ENS_CACHE: KVNamespace;
+        KV: KVNamespace;
+        ETHEREUM_RPC_URL?: string;
+        REALTIME_RATE_LIMITER: RateLimit;
+    };
+}>()
     .get(
         '/lookup',
         zValidator('query', LookupSchema, (result) => {
@@ -86,6 +107,35 @@ const EnsRoute = new Hono<{ Bindings: { ENS_CACHE: KVNamespace; KV: KVNamespace 
                 });
                 return createSuccessResponseJson(result);
             }),
+    )
+    // For payments: never cached, and never falls back to the Firefly index, so a failure is an error
+    // rather than an old address.
+    .get(
+        '/lookup/realtime',
+        // Every request costs an RPC call, so stop scripts before they reach the node.
+        async (c, next) => {
+            const ip = c.req.header('cf-connecting-ip') ?? 'unknown';
+            const { success } = await c.env.REALTIME_RATE_LIMITER.limit({ key: ip });
+            if (!success) return createErrorResponseJson('Too many requests', { status: 429 });
+            await next();
+        },
+        zValidator('query', RealtimeLookupSchema, (result) => {
+            if (!result.success) {
+                return createZodErrorResponseJson(result.error, {
+                    status: 400,
+                });
+            }
+        }),
+        async (c) => {
+            const response = await withErrorHandler(async () => {
+                const { domain } = c.req.valid('query');
+                const address = await EthereumRpc.lookup(domain, c.env.ETHEREUM_RPC_URL);
+                if (!address) return createSuccessResponseJson({ address: null, domain });
+                return createSuccessResponseJson({ address, domain, provider: EthereumRpc.id });
+            });
+            response.headers.set('cache-control', 'no-store');
+            return response;
+        },
     )
     .get(
         '/reverse',

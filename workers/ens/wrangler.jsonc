@@ -4,6 +4,9 @@
     "main": "./src/index.ts",
     "compatibility_flags": ["nodejs_compat_v2"],
     "compatibility_date": "2024-09-23",
+    // Optional secret:
+    //   ETHEREUM_RPC_URL — `wrangler secret put ETHEREUM_RPC_URL --config wrangler.jsonc`.
+    //   Mainnet RPC that /ens/lookup/realtime tries before the public nodes.
     "kv_namespaces": [
         {
             "binding": "ENS_CACHE",
@@ -12,6 +15,14 @@
         {
             "binding": "KV",
             "id": "be79c0c34fa04bd2bcbb6454876cd054",
+        },
+    ],
+    // Per IP and Cloudflare location. `namespace_id` must be unique within the account.
+    "ratelimits": [
+        {
+            "name": "REALTIME_RATE_LIMITER",
+            "namespace_id": "1001",
+            "simple": { "limit": 30, "period": 60 },
         },
     ],
     "routes": [

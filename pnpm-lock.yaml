@@ -2567,6 +2567,9 @@ importers:
       hono:
         specifier: ^4.13.23
         version: 4.13.23
+      viem:
+        specifier: ^2.56.9
+        version: 2.56.9(bufferutil@4.1.0)(typescript@6.0.3)(utf-8-validate@6.0.6)(zod@4.6.6)
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
