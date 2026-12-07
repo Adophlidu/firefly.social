@@ -1,9 +1,12 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { type CSSProperties, memo } from 'react';
+import { type CSSProperties, memo, type ReactNode } from 'react';
 
 import RulesIcon from '#/app/gta6/images/rules.svg';
+
+const renderAmount = (chunks: ReactNode) => <span className="text-[#00f0ff]">{chunks}</span>;
+const renderPrize = (chunks: ReactNode) => <span className="text-[#ffd23f]">{chunks}</span>;
 
 export const Rules = memo(function Rules({ endTime }: { endTime: number }) {
     const t = useTranslations('rules');
@@ -35,10 +38,7 @@ export const Rules = memo(function Rules({ endTime }: { endTime: number }) {
                 </div>
 
                 <p className="relative text-[18px] leading-[29.25px] font-medium text-white max-md:text-[15px] max-md:leading-6">
-                    {t.rich('body', {
-                        amount: (chunks) => <span className="text-[#00f0ff]">{chunks}</span>,
-                        prize: (chunks) => <span className="text-[#ffd23f]">{chunks}</span>,
-                    })}
+                    {t.rich('body', { amount: renderAmount, prize: renderPrize })}
                 </p>
 
                 <ul className="relative flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-[18px] font-medium text-[#94a3b8]">

@@ -3,8 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { memo } from 'react';
 
-import { GTA6_MARKETS, GTA6_MARKETS_SECTION_ID } from '#/app/gta6/constants.js';
 import { MarketCard } from '#/app/gta6/components/MarketCard.js';
+import { GTA6_MARKETS, GTA6_MARKETS_SECTION_ID } from '#/app/gta6/constants.js';
 import MarketsIcon from '#/app/gta6/images/markets.svg';
 
 export const Markets = memo(function Markets() {
