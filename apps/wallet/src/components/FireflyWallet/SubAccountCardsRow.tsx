@@ -23,14 +23,16 @@ interface SubAccountCardProps {
      * undefined → still loading: skeleton.
      */
     value: string | null | undefined;
+    disabled?: boolean;
     onClick: () => void;
 }
 
-const SubAccountCard = memo(function SubAccountCard({ label, value, onClick }: SubAccountCardProps) {
+const SubAccountCard = memo(function SubAccountCard({ label, value, disabled, onClick }: SubAccountCardProps) {
     return (
         <button
             type="button"
-            className="flex w-full min-w-0 cursor-pointer flex-col gap-2 rounded-lg bg-ui-v2-surface-base px-2 py-1.5 text-left duration-100 hover:bg-ui-v2-surface-elevated active:scale-[0.99]"
+            disabled={disabled}
+            className="flex w-full min-w-0 cursor-pointer flex-col gap-2 rounded-lg bg-ui-v2-surface-base px-2 py-1.5 text-left duration-100 hover:bg-ui-v2-surface-elevated active:scale-[0.99] disabled:pointer-events-none"
             onClick={onClick}
         >
             <span className="flex items-center justify-between gap-1">
@@ -54,7 +56,7 @@ const SubAccountCard = memo(function SubAccountCard({ label, value, onClick }: S
 export const SubAccountCardsRow = memo(function SubAccountCardsRow({ className }: { className?: string }) {
     const navigate = useNavigate();
     const perpsEnabled = envs.external.NEXT_PUBLIC_PERPS_FEATURES === STATUS.Enabled;
-    const { perAccount, activated, isLoading } = useTotalPortfolioValue();
+    const { perAccount, activated, loading } = useTotalPortfolioValue();
     const { openDeposit } = useAccountActions();
 
     const openAccount = useCallback(
@@ -84,6 +86,17 @@ export const SubAccountCardsRow = memo(function SubAccountCardsRow({ className }
         [activated.perps, activated.predictions, activated.tokens, navigate, openDeposit],
     );
 
+    const getCardProps = (account: PortfolioAccount) => ({
+        value: loading[account]
+            ? undefined
+            : activated[account]
+              ? formatPortfolioUSDCompact(perAccount[account])
+              : null,
+        // Until activation is known, a click could send an opened account to its deposit flow.
+        disabled: loading[account] && !activated[account],
+        onClick: () => openAccount(account),
+    });
+
     return (
         <div
             className={cn(
@@ -92,29 +105,9 @@ export const SubAccountCardsRow = memo(function SubAccountCardsRow({ className }
                 className,
             )}
         >
-            <SubAccountCard
-                label={<Trans>Tokens</Trans>}
-                value={isLoading ? undefined : activated.tokens ? formatPortfolioUSDCompact(perAccount.tokens) : null}
-                onClick={() => openAccount('tokens')}
-            />
-            <SubAccountCard
-                label={<Trans>Predictions</Trans>}
-                value={
-                    isLoading
-                        ? undefined
-                        : activated.predictions
-                          ? formatPortfolioUSDCompact(perAccount.predictions)
-                          : null
-                }
-                onClick={() => openAccount('predictions')}
-            />
-            {perpsEnabled ? (
-                <SubAccountCard
-                    label={<Trans>Perps</Trans>}
-                    value={isLoading ? undefined : activated.perps ? formatPortfolioUSDCompact(perAccount.perps) : null}
-                    onClick={() => openAccount('perps')}
-                />
-            ) : null}
+            <SubAccountCard label={<Trans>Tokens</Trans>} {...getCardProps('tokens')} />
+            <SubAccountCard label={<Trans>Predictions</Trans>} {...getCardProps('predictions')} />
+            {perpsEnabled ? <SubAccountCard label={<Trans>Perps</Trans>} {...getCardProps('perps')} /> : null}
         </div>
     );
 });

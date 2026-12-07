@@ -19,6 +19,12 @@ export interface TotalPortfolioValue {
     };
     /** True while any account value is still loading. */
     isLoading: boolean;
+    /** Per-account loading, so one slow account does not hold back the others. */
+    loading: {
+        tokens: boolean;
+        predictions: boolean;
+        perps: boolean;
+    };
     /** Accounts not opened yet render a plus affordance instead of a value. */
     activated: {
         tokens: boolean;
@@ -37,7 +43,7 @@ export function useTotalPortfolioValue(): TotalPortfolioValue {
     const proxyAddress = account?.proxyAddress;
     const { totalBalance: predictionsBalance, isLoading: isLoadingPredictions } = usePolymarketBalance(proxyAddress);
 
-    const { evmAddress, solanaAddress, isLoading: isLoadingAddresses } = useCachedWalletAddresses();
+    const { evmAddress, solanaAddress, isPrivyReady, isLoading: isLoadingAddresses } = useCachedWalletAddresses();
     const { accountValue, isQueryPending: isLoadingPerps } = usePerpsComputedAccountValue(
         evmAddress as PerpsAddress | undefined,
         { enabled: perpsEnabled && Boolean(evmAddress) },
@@ -54,15 +60,18 @@ export function useTotalPortfolioValue(): TotalPortfolioValue {
         BigNumber(0),
     );
 
+    const loading = {
+        // The token query stays disabled, not loading, until Privy is ready.
+        tokens: !isPrivyReady || isLoadingTokens,
+        predictions: isLoadingAccount || isLoadingPredictions,
+        perps: perpsEnabled && (isLoadingAddresses || (Boolean(evmAddress) && isLoadingPerps)),
+    };
+
     return {
         total: total.toString(),
         perAccount,
-        isLoading:
-            isLoadingTokens ||
-            isLoadingAccount ||
-            isLoadingPredictions ||
-            isLoadingAddresses ||
-            (perpsEnabled && Boolean(evmAddress) && isLoadingPerps),
+        isLoading: loading.tokens || loading.predictions || loading.perps,
+        loading,
         activated: {
             // The plus affordance is only for accounts not opened yet —
             // an opened account shows its value ($0) and opens its detail page.
