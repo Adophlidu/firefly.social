@@ -1,11 +1,13 @@
 import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { skipToken, useQuery } from '@tanstack/react-query';
 
+import { STALE_TIMES } from '#/constants/query.js';
 import { getAddressSecurity } from '#/providers/goplus/getAddressSecurity.js';
 
 export function useWalletSecurity(address: string | undefined) {
     return useQuery({
         queryKey: ['wallet', 'security', address?.toLowerCase()],
+        staleTime: STALE_TIMES.MINUTE_5,
         queryFn: address ? () => getAddressSecurity(address) : skipToken,
     });
 }

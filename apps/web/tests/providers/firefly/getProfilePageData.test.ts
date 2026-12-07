@@ -1,17 +1,25 @@
-import { Source } from '@dimensiondev/enums';
+import { NetworkType, Source } from '@dimensiondev/enums';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getProfilePageData } from '#/providers/firefly/metadata/getProfilePageData.js';
+import { getWalletProfilePageData } from '#/providers/firefly/metadata/getWalletProfilePageData.js';
 
-const { cacheLife, getAllRelatedProfilesWithDefault, getSocialProfileResultByHandle } = vi.hoisted(() => ({
-    cacheLife: vi.fn(),
-    getAllRelatedProfilesWithDefault: vi.fn(),
-    getSocialProfileResultByHandle: vi.fn(),
-}));
+const { cacheLife, getAllRelatedProfilesWithDefault, getSocialProfileResultByHandle, withServerDeadline } = vi.hoisted(
+    () => ({
+        cacheLife: vi.fn(),
+        getAllRelatedProfilesWithDefault: vi.fn(),
+        getSocialProfileResultByHandle: vi.fn(),
+        withServerDeadline: vi.fn(),
+    }),
+);
 
 vi.mock('next/cache.js', () => ({ cacheLife }));
 vi.mock('#/services/getAllRelatedProfilesWithDefault.js', () => ({ getAllRelatedProfilesWithDefault }));
 vi.mock('#/providers/firefly/metadata/getSocialProfilePageData.js', () => ({ getSocialProfileResultByHandle }));
+vi.mock('#/helpers/withDeadline.js', () => ({
+    PROFILE_PAGE_DATA_DEADLINE_MS: 5_000,
+    withServerDeadline,
+}));
 
 const EMPTY_RELATED = {
     account: null,
@@ -27,6 +35,10 @@ describe('getProfilePageData', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         getAllRelatedProfilesWithDefault.mockResolvedValue(EMPTY_RELATED);
+        withServerDeadline.mockImplementation(async (load: () => Promise<unknown>) => ({
+            done: true,
+            value: await load(),
+        }));
     });
 
     it('loads public profile and related account data concurrently', async () => {
@@ -145,6 +157,45 @@ describe('getProfilePageData', () => {
             await getProfilePageData(Source.Wallet, WALLET);
 
             expect(getAllRelatedProfilesWithDefault).toHaveBeenCalledTimes(1);
+        });
+    });
+
+    describe('wallet profile deadline fallback and metadata cache reuse', () => {
+        const EVM_WALLET = '0x1111111111111111111111111111111111111111';
+        const SOL_WALLET = '9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM';
+
+        it('falls back to a default EVM wallet profile when related profiles time out on the server', async () => {
+            withServerDeadline.mockResolvedValueOnce({ done: false });
+
+            const result = await getProfilePageData(Source.Wallet, EVM_WALLET);
+
+            expect(result.walletProfile).toMatchObject({
+                address: EVM_WALLET,
+                blockchain: NetworkType.Ethereum,
+            });
+        });
+
+        it('falls back to a default Solana wallet profile when related profiles time out on the server', async () => {
+            withServerDeadline.mockResolvedValueOnce({ done: false });
+
+            const result = await getProfilePageData(Source.Wallet, SOL_WALLET);
+
+            expect(result.walletProfile).toMatchObject({
+                address: SOL_WALLET,
+                blockchain: NetworkType.Solana,
+            });
+        });
+
+        it('reuses the deadline-capped related-profile loader for wallet metadata', async () => {
+            withServerDeadline.mockResolvedValueOnce({ done: false });
+
+            const walletProfile = await getWalletProfilePageData(EVM_WALLET);
+
+            expect(withServerDeadline).toHaveBeenCalledWith(expect.any(Function), 5_000);
+            expect(walletProfile).toMatchObject({
+                address: EVM_WALLET,
+                blockchain: NetworkType.Ethereum,
+            });
         });
     });
 });

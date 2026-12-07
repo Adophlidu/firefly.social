@@ -6,6 +6,7 @@ import type {
 } from '@dimensiondev/types/firefly';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import urlcat from 'urlcat';
 
 import { convertBskyHandleToDid } from '#/providers/bsky/convertBskyHandleToDid.js';
@@ -40,11 +41,18 @@ async function getWalletsStatus(addresses: string[], fetcher: FireflyFetcher) {
     return resolveFireflyResponseData(response);
 }
 
-async function getWalletProfileWithHacked(profiles: WalletProfile[], fetcher: FireflyFetcher) {
-    const walletsStatus = await getWalletsStatus(
-        profiles.map((x) => x.address),
-        fetcher,
-    );
+async function getWalletProfileWithHacked(
+    profiles: WalletProfile[],
+    fetcher: FireflyFetcher,
+    prefetched?: { address: string; statuses: WalletsStatusResponse['data'] | null },
+) {
+    const prefetchedStatuses = prefetched?.statuses ?? null;
+    const missingAddresses =
+        prefetched && prefetchedStatuses
+            ? profiles.map((x) => x.address).filter((address) => !isSameAddress(address, prefetched.address))
+            : profiles.map((x) => x.address);
+    const extraStatuses = missingAddresses.length ? await getWalletsStatus(missingAddresses, fetcher) : [];
+    const walletsStatus = prefetchedStatuses ? [...prefetchedStatuses, ...extraStatuses] : extraStatuses;
     return profiles.map<WalletProfile>((profile) => ({
         ...profile,
         hacked: walletsStatus.some((x) => isSameAddress(x.address, profile.address) && x.is_hack),
@@ -66,6 +74,12 @@ export async function getAllRelatedProfileInfo(
 ) {
     const params = await resolveRelatedProfileParams(options);
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/wallet/profileinfo', params);
+    const prefetchedAddress =
+        params.walletAddress && isValidAddressEthereum(params.walletAddress) ? params.walletAddress : undefined;
+    // Overlap /v2/wallet/status with /v2/wallet/profileinfo when the EVM address is already known.
+    const prefetchedStatusPromise = prefetchedAddress
+        ? getWalletsStatus([prefetchedAddress], fetcher).catch(() => null)
+        : undefined;
     const response = await fetcher.fetch<WalletProfileResponse>(
         url,
         {
@@ -79,7 +93,12 @@ export async function getAllRelatedProfileInfo(
     );
     const data = resolveFireflyResponseData(response) || WALLET_PROFILES_FALLBACK;
     if (data.walletProfiles.length) {
-        data.walletProfiles = await getWalletProfileWithHacked(data.walletProfiles, fetcher);
+        const prefetchedStatuses = prefetchedStatusPromise ? await prefetchedStatusPromise : null;
+        data.walletProfiles = await getWalletProfileWithHacked(
+            data.walletProfiles,
+            fetcher,
+            prefetchedAddress ? { address: prefetchedAddress, statuses: prefetchedStatuses } : undefined,
+        );
     }
     return data;
 }

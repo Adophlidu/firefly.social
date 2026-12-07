@@ -20,6 +20,7 @@ import { memo, type ReactNode, useMemo } from 'react';
 
 import { ProfileBadges } from '#/components/ProfileBadges/index.js';
 import { ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
+import { STALE_TIMES } from '#/constants/query.js';
 import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
 
 interface WalletProfileTagsProps {
@@ -76,6 +77,7 @@ export const WalletProfileTags = memo<WalletProfileTagsProps>(function WalletPro
     const networkType = getAddressType(profile.address, false);
     const { data: walletRelation, isLoading } = useQuery({
         queryKey: ['wallet-relation', profile.address.toLowerCase()],
+        staleTime: STALE_TIMES.MINUTE_5,
         queryFn: () => fireflyWalletProvider.getWalletRelation(profile.address),
     });
 

@@ -1,5 +1,5 @@
-import { Loading } from '@dimensiondev/ui/Loading';
+import { FeedSkeleton } from '@dimensiondev/ui/FeedSkeleton';
 
 export default function LoadingPage() {
-    return <Loading />;
+    return <FeedSkeleton />;
 }

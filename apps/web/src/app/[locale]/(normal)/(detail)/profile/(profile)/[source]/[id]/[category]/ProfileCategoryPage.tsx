@@ -2,6 +2,7 @@
 
 import type { ProfileCategory, ProfilePageSourceInURL } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { FeedSkeleton } from '@dimensiondev/ui/FeedSkeleton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { notFound, useSearchParams } from 'next/navigation.js';
 import { memo, Suspense, useContext, useMemo } from 'react';
@@ -28,10 +29,11 @@ export const ProfileCategoryPage = memo(function ProfileCategoryPage({
     const farcasterId = source === Source.Farcaster ? searchParams.get('fid') : null;
     const profileId = refreshedSocialProfile?.profileId || cachedIdentity?.id || farcasterId || params.id;
     const identity = useMemo(() => resolveSpecialProfileIdentity({ id: profileId, source }), [profileId, source]);
+    const isWalletSource = source === Source.Wallet || source === Source.WalletMix;
 
     return (
         <ProfileFeedInitialDataProvider initialFeedPage={initialFeedPage}>
-            <Suspense fallback={<Loading />}>
+            <Suspense fallback={isWalletSource ? <FeedSkeleton /> : <Loading />}>
                 <ProfilePageTimeline category={params.category} identity={identity} />
             </Suspense>
         </ProfileFeedInitialDataProvider>

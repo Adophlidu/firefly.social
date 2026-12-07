@@ -1,10 +1,12 @@
 import type { ProfilePageSource } from '@dimensiondev/enums';
-import { Source } from '@dimensiondev/enums';
+import { NetworkType, Source } from '@dimensiondev/enums';
 import type { FireflyIdentity, FireflyProfile, WalletProfile, WalletProfiles } from '@dimensiondev/types/firefly';
 import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
+import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import type { InfiniteData } from '@tanstack/react-query';
 import { compact, uniqBy } from 'lodash-es';
 import { cacheLife } from 'next/cache.js';
+import type { Address } from 'viem';
 
 import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
@@ -74,16 +76,41 @@ async function getCachedRelatedProfiles(identity: { source: ProfilePageSource; i
     return getAllRelatedProfilesWithDefault(identity);
 }
 
+function createTimedOutWalletProfiles(identity: { source: ProfilePageSource; id: string }): WalletProfiles {
+    if (identity.source !== Source.Wallet && identity.source !== Source.WalletMix) return EMPTY_WALLET_PROFILES;
+
+    const networkType = isValidAddressEthereum(identity.id)
+        ? NetworkType.Ethereum
+        : isValidAddressSolana(identity.id)
+          ? NetworkType.Solana
+          : undefined;
+    if (!networkType) return EMPTY_WALLET_PROFILES;
+
+    const defaultProfile: WalletProfile = {
+        address: identity.id as Address,
+        blockchain: networkType,
+        is_connected: false,
+        verifiedSources: [],
+    };
+    return {
+        ...EMPTY_WALLET_PROFILES,
+        [networkType === NetworkType.Ethereum ? 'walletProfiles' : 'solanaWalletProfiles']: [defaultProfile],
+    };
+}
+
 /**
  * Deadline-capped on the server: an empty result on timeout must never be written
  * to the cache entry, so the cap lives outside `getCachedRelatedProfiles`. The
  * abandoned fetch keeps running and can still warm the cache for later requests.
  */
-async function resolveRelatedProfiles(identity: { source: ProfilePageSource; id: string }): Promise<WalletProfiles> {
+export async function resolveRelatedProfiles(identity: {
+    source: ProfilePageSource;
+    id: string;
+}): Promise<WalletProfiles> {
     const result = await withServerDeadline(() => getCachedRelatedProfiles(identity), PROFILE_PAGE_DATA_DEADLINE_MS);
     if (result.done) return result.value;
     logger.warn('[ssr-deadline] related profiles fetch timed out', identity);
-    return EMPTY_WALLET_PROFILES;
+    return createTimedOutWalletProfiles(identity);
 }
 
 /** Linked X accounts tried when looking for the Firefly account; bounds the extra lookups. */

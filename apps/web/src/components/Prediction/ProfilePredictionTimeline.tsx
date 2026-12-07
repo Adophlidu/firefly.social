@@ -9,6 +9,7 @@ import { memo, useCallback, useMemo } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { PredictionActivityItem } from '#/components/Prediction/PredictionActivityItem.js';
+import { STALE_TIMES } from '#/constants/query.js';
 import { enrichActivityWithFifa } from '#/helpers/prediction/fifaMatchResults.js';
 import { useFifaMatchResults } from '#/hooks/prediction/useFifaMatchResults.js';
 import { useLocale } from '#/hooks/useLocale.js';
@@ -36,6 +37,7 @@ export const ProfilePredictionTimeline = memo<ProfilePredictionTimelineProps>(fu
 
     const queryResult = useSuspenseInfiniteQuery({
         queryKey: ['bets', 'list', 'profile', address.toLowerCase(), locale],
+        staleTime: STALE_TIMES.MINUTE_1,
         queryFn: async ({ pageParam }) => {
             const indicator = createIndicator(undefined, pageParam);
             return getPredictionTimelineByAddress({

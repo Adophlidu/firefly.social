@@ -13,10 +13,12 @@ export async function getSwapTimelineByAddress(
     tokenAddress?: string,
     indicator?: PageIndicator,
     size = 25,
+    signal?: AbortSignal,
 ) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/feed/user/swaps');
     const response = await fireflySessionHolder.fetch<SwapActivityTimeline>(url, {
         method: 'POST',
+        signal,
         body: JSON.stringify({
             walletAddresses: Array.isArray(address) ? address : [address],
             chains: chains.length ? chains.join(',') : undefined,

@@ -149,12 +149,14 @@ export function getProfileTransactions(
     addresses: string[],
     pageParam?: string,
     chainId?: number,
+    signal?: AbortSignal,
 ) {
     const fetcher = createTransactionsFetcher(
-        (indicator, chainId) => getSwapTimelineByAddress(addresses, chainId ? [chainId] : [], undefined, indicator),
+        (indicator, chainId, fetchSignal) =>
+            getSwapTimelineByAddress(addresses, chainId ? [chainId] : [], undefined, indicator, undefined, fetchSignal),
         () => Promise.resolve(createPageable([] as BetsActivity[], createIndicator(undefined))),
-        (indicator) => getPerpsTimelineByAddress(addresses, undefined, indicator),
+        (indicator, fetchSignal) => getPerpsTimelineByAddress(addresses, undefined, indicator, undefined, fetchSignal),
     );
 
-    return fetcher(source, pageParam, chainId);
+    return fetcher(source, pageParam, chainId, signal);
 }

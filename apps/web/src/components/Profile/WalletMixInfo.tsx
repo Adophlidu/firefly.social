@@ -23,6 +23,7 @@ import { useState } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { STALE_TIMES } from '#/constants/query.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByFireflyProfile } from '#/helpers/getStampAvatarByProfileId.js';
 import { isMPCWallet, isPrivyMPCWallet } from '#/helpers/isMPCWallet.js';
@@ -61,6 +62,7 @@ export function WalletMixInfo({ profiles = EMPTY_LIST, hasFireflyAccount = false
             const networkType = getAddressType(address)!;
             return {
                 queryKey: ['wallet', 'portfolio-total', networkType, address.toLowerCase()],
+                staleTime: STALE_TIMES.MINUTE_5,
                 async queryFn() {
                     if (!networkType) return null;
 

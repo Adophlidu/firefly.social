@@ -99,6 +99,7 @@ export async function getPerpsTimelineByAddress(
     coin: string | undefined,
     indicator?: PageIndicator,
     size = 25,
+    signal?: AbortSignal,
 ) {
     const walletAddresses = Array.isArray(address) ? address : [address];
     const addresses = walletAddresses.filter((value) => isValidAddressEthereum(value));
@@ -111,6 +112,7 @@ export async function getPerpsTimelineByAddress(
         const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/user/timeline/perps');
         const response = await fireflySessionHolder.fetch<PerpsActivityTimeline>(url, {
             method: 'POST',
+            signal,
             body: JSON.stringify({
                 walletAddresses,
                 coin,
@@ -126,7 +128,7 @@ export async function getPerpsTimelineByAddress(
         // un-ingested wallets still get a timeline (without leverage, likes or profile
         // enrichment — Hyperliquid no longer returns leverage with fills and knows
         // nothing about reactions).
-        if (!data?.result?.length && !indicator?.id && addresses.length) {
+        if (!data?.result?.length && !indicator?.id && addresses.length && !signal?.aborted) {
             const now = Date.now();
             const { activities, nextWindow } = await getPerpsActivitiesFromHyperliquid(
                 addresses,

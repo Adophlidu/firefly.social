@@ -1,5 +1,5 @@
 import type { ProfilePageSourceInURL } from '@dimensiondev/enums';
-import { SourceInURL } from '@dimensiondev/enums';
+import { Source } from '@dimensiondev/enums';
 import type { Metadata } from 'next';
 
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
@@ -14,8 +14,8 @@ export async function getProfilePageMetadata(source: string, id: string, pathnam
         return createSiteMetadata(pathname);
     }
 
-    if (source === SourceInURL.Wallet || source === SourceInURL.WalletMix) {
-        return getWalletProfilePageMetadata(id, pathname);
+    if (resolvedSource === Source.Wallet || resolvedSource === Source.WalletMix) {
+        return getWalletProfilePageMetadata(id, pathname, resolvedSource);
     }
 
     return getSocialProfilePageMetadata(source as ProfilePageSourceInURL, id, pathname);
