@@ -3739,7 +3739,7 @@ msgid "Failed to add favorite."
 msgstr "新增收藏失敗。"
 
 msgid "Transfer"
-msgstr "轉帳"
+msgstr "劃轉"
 
 msgid "Failed to cancel order"
 msgstr "取消訂單失敗"
