@@ -7,6 +7,11 @@
     "description": "Environment configuration for Firefly projects",
     "type": "module",
     "exports": {
+        "./campaigns": {
+            "types": "./dist/campaigns.d.ts",
+            "import": "./dist/campaigns.js",
+            "require": "./dist/campaigns.cjs"
+        },
         "./cs2-major-2026": {
             "types": "./dist/cs2-major-2026.d.ts",
             "import": "./dist/cs2-major-2026.js",

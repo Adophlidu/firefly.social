@@ -1,0 +1,19 @@
+/* Scan only this folder, so no other campaign's classes end up in this stylesheet. */
+@import 'tailwindcss' source(none);
+@source './';
+
+@theme {
+    --color-background: #0b0c0f;
+    --color-foreground: #e2e8f0;
+    --color-accent: #8b5cf6;
+}
+
+body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+}
+
+/* Tailwind v4 preflight leaves buttons on the default cursor. */
+button:not(:disabled) {
+    cursor: pointer;
+}

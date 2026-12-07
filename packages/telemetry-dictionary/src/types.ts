@@ -1,4 +1,4 @@
-export type TelemetryEventPlatform = 'web' | 'wallet' | 'lol-worlds-2026' | 'cs2-major-2026';
+export type TelemetryEventPlatform = 'web' | 'wallet' | 'lol-worlds-2026' | 'cs2-major-2026' | 'campaigns';
 
 /** Web event classification, from the `Events` map in apps/web Telemetry.ts. */
 export type TelemetryWebEventType = 'access' | 'exit' | 'interact';

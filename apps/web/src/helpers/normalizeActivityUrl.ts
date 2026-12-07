@@ -17,17 +17,20 @@ export function normalizeActivityUrl(url: string): string {
  * The fullscreen-iframe src for an activity's configured content, or null when
  * it should not be embedded: the dedicated `iframe` path wins, `url` is the
  * fallback for activities configured before the field existed (empty string is
- * unset). Absolute, external and protocol-relative urls are never embedded
- * (`//evil` would pass a leading-slash check, then `location.replace` on mobile
- * follows it). A src pointing back at the activity's own /event page would
- * recurse onto itself.
+ * unset). `iframe` may carry the production host; a production `url` is a page
+ * to navigate to, so it is not embedded. Other absolute, external and
+ * protocol-relative urls are never embedded (`//evil` would pass a leading-slash
+ * check, then `location.replace` on mobile follows it). A src pointing back at
+ * the activity's own /event page would recurse onto itself.
  */
 export function resolveActivityIframeSrc(activity: {
     name?: string;
     url?: string | null;
     iframe?: string | null;
 }): string | null {
-    const candidate = normalizeActivityUrl(activity.iframe || activity.url || '');
+    const candidate = activity.iframe
+        ? normalizeActivityUrl(activity.iframe.replace(/^https:\/\/firefly\.social\/+/, '/'))
+        : normalizeActivityUrl(activity.url || '');
     if (!isSameOriginPath(candidate)) return null;
 
     const path = candidate.split('?')[0] ?? candidate;

@@ -1,0 +1,7 @@
+{
+    "title": "Campaign title",
+    "description": "Campaign description",
+    "signIn": "Sign in",
+    "signedInAs": "Signed in as {name}",
+    "viewMarkets": "View markets"
+}

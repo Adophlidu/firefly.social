@@ -55,6 +55,14 @@ describe('resolveActivityIframeSrc', () => {
         expect(resolveActivityIframeSrc({ iframe: '/dota-iframe' })).toBe('/dota-iframe');
     });
 
+    it('accepts a production-host iframe field', () => {
+        expect(
+            resolveActivityIframeSrc({ name: 'demo', iframe: 'https://firefly.social/campaigns-iframe/demo?foo=bar' }),
+        ).toBe('/campaigns-iframe/demo?foo=bar');
+        expect(resolveActivityIframeSrc({ name: 'demo', iframe: 'https://firefly.social/event/demo' })).toBeNull();
+        expect(resolveActivityIframeSrc({ iframe: 'https://firefly.social.evil.example/x' })).toBeNull();
+    });
+
     it('refuses a src pointing back at the activity page (would recurse)', () => {
         expect(resolveActivityIframeSrc({ name: 'fifa', iframe: '/event/fifa' })).toBeNull();
         expect(resolveActivityIframeSrc({ name: 'haidilao', url: '/event/haidilao?agent=firefly_app' })).toBeNull();
@@ -67,7 +75,7 @@ describe('resolveActivityIframeSrc', () => {
     });
 
     it('refuses absolute/external urls (never embed other origins)', () => {
-        // Prod-host urls stay absolute (only canary/staging/beta normalize), so they are not embedded either.
+        // A prod-host `url` stays absolute (only canary/staging/beta normalize), so it is not embedded either.
         expect(
             resolveActivityIframeSrc({ name: 'haidilao', url: 'https://firefly.social/event/haidilao?agent=x' }),
         ).toBeNull();

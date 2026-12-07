@@ -1,0 +1,28 @@
+# apps/campaigns
+
+One Next.js app that hosts every new Firefly campaign. The root `AGENTS.md` describes repo-wide conventions; this is the map. The runtime (backend selection, session, bridges, providers) is `@dimensiondev/campaign`; read its README first.
+
+- **One campaign = one folder**, `src/app/<slug>/`: route, components, messages, images, fonts and theme together. Its `layout.tsx` is a root layout, so a campaign has its own `<html>`, fonts and stylesheet. There is no `src/app/layout.tsx`; do not add one.
+- A campaign imports only its own folder, `#/shared/*` and packages. ESLint enforces it (`rules/eslint-campaign-boundaries.mjs`), because the folder is deleted when the campaign is over.
+- `src/shared/` is app wiring only (`createCampaign`, `CampaignDocument`, `telemetry`, `site`). Reusable logic goes to `packages/campaign`.
+- Import images from the campaign folder (`import hero from '#/app/<slug>/images/hero.jpg'`) instead of using `public/`, so they are deleted with it and get the `basePath` for free.
+- `theme.css` is Tailwind v4 with `source(none)` + `@source './'`: only classes inside the campaign folder are generated.
+- i18n is **next-intl**, not Lingui: `messages/{en,zh-Hans,zh-Hant}.json` per campaign, same keys in each.
+- Env comes from `@dimensiondev/envs/campaigns`, shared by all campaigns. Keep new keys optional, or one campaign's missing key breaks the others' build.
+- Telemetry: `src/shared/telemetry.ts` has the events every campaign reports; the `activity` parameter tells campaigns apart.
+
+## Start a campaign
+
+1. `pnpm --filter @dimensiondev/firefly-campaigns new <slug>` copies `src/app/_starter` (a private folder, so it has no route).
+2. `pnpm --filter @dimensiondev/firefly-campaigns dev`, then open `http://localhost:3008/campaigns-iframe/<slug>`. To see it embedded, point `/campaigns-iframe` at `http://localhost:3008/campaigns-iframe` in the git-ignored `rewrite.config.dev.json` next to `apps/web/.next-config/rewrite.config.json`.
+3. Launch: create the backend activity named `<slug>` with `iframe` set to `/campaigns-iframe/<slug>`. `firefly.social/event/<slug>` then embeds it (`apps/web/src/app/[locale]/(event)/event/[name]`), with title and share card from the activity. No apps/web change is needed.
+
+A deployed campaign is reachable by its direct URL before the activity exists. Do not merge anything that must stay secret.
+
+## End a campaign
+
+The backend `offline_time` replaces the page with the "ended" dialog. After that, delete `src/app/<slug>/` and any env key only it used.
+
+## Deploy
+
+One Vercel project, `firefly-campaigns` (`firefly-campaigns.firefly.social`), whose production branch is `main`: a merge is live at once, with no pick into `released`.

@@ -417,6 +417,85 @@ importers:
         specifier: npm:@typescript/typescript6@^6.0.0
         version: '@typescript/typescript6@6.0.2'
 
+  apps/campaigns:
+    dependencies:
+      '@dimensiondev/campaign':
+        specifier: workspace:^
+        version: link:../../packages/campaign
+      '@dimensiondev/constants':
+        specifier: workspace:^
+        version: link:../../packages/constants
+      '@dimensiondev/enums':
+        specifier: workspace:^
+        version: link:../../packages/enums
+      '@dimensiondev/envs':
+        specifier: workspace:^
+        version: link:../../packages/envs
+      '@dimensiondev/icons':
+        specifier: workspace:^
+        version: link:../../packages/icons
+      '@dimensiondev/iframe-bridge':
+        specifier: workspace:^
+        version: link:../../packages/iframe-bridge
+      '@dimensiondev/native-bridge':
+        specifier: workspace:^
+        version: link:../../packages/native-bridge
+      '@dimensiondev/utils':
+        specifier: workspace:^
+        version: link:../../packages/utils
+      '@next/third-parties':
+        specifier: ^16.5.0
+        version: 16.5.0(next@16.5.0(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react@19.2.9)
+      '@tanstack/react-query':
+        specifier: 5.85.9
+        version: 5.85.9(react@19.2.9)
+      next:
+        specifier: 16.5.0
+        version: 16.5.0(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
+      next-intl:
+        specifier: ^4.12.0
+        version: 4.12.0(@swc/helpers@0.5.23)(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(next@16.5.0(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react@19.2.9)
+      react:
+        specifier: 19.2.9
+        version: 19.2.9
+      react-dom:
+        specifier: 19.2.9
+        version: 19.2.9(react@19.2.9)
+      react-use:
+        specifier: ^17.6.0
+        version: 17.6.1(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
+      sonner:
+        specifier: ^2.0.8
+        version: 2.0.8(@types/react@19.2.18)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
+    devDependencies:
+      '@dimensiondev/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@dimensiondev/telemetry-dictionary':
+        specifier: workspace:^
+        version: link:../../packages/telemetry-dictionary
+      '@svgr/webpack':
+        specifier: ^8.1.0
+        version: 8.1.0(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
+      '@tailwindcss/postcss':
+        specifier: ^4
+        version: 4.3.5
+      '@types/react':
+        specifier: ^19.2.18
+        version: 19.2.18
+      '@types/react-dom':
+        specifier: ^19.2.4
+        version: 19.2.4(@types/react@19.2.18)
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.3
+      typescript:
+        specifier: npm:@typescript/typescript6@^6.0.0
+        version: '@typescript/typescript6@6.0.2'
+      vitest:
+        specifier: ^4.1.12
+        version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(supports-color@10.2.2))(vite@8.3.8(@types/node@22.19.21)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))
+
   apps/chat:
     dependencies:
       '@dimensiondev/ai-quota':

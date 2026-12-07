@@ -6,6 +6,7 @@
         { "path": "./apps/dm" },
         { "path": "./apps/hotpot" },
         { "path": "./apps/lol-worlds-2026" },
+        { "path": "./apps/campaigns" },
         { "path": "./apps/cs2-major-2026" },
         { "path": "./apps/ui" },
         { "path": "./apps/wallet" },

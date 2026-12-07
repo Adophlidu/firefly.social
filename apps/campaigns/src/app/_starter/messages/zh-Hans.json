@@ -1,0 +1,7 @@
+{
+    "title": "活动标题",
+    "description": "活动描述",
+    "signIn": "登录",
+    "signedInAs": "已登录：{name}",
+    "viewMarkets": "查看市场"
+}

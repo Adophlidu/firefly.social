@@ -5,6 +5,7 @@ import { tsdownBase } from '../tsdown.base.ts';
 export default defineConfig({
     ...tsdownBase,
     entry: [
+        'src/campaigns.ts',
         'src/cs2-major-2026.ts',
         'src/dm.ts',
         'src/hotpot.ts',

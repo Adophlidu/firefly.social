@@ -267,7 +267,7 @@ export const telemetryEventDictionary: readonly TelemetryEventDefinition[] = [
     { name: 'email_disconnect_success', platforms: ['web'] },
 
     // activity
-    { name: 'event_share_click', platforms: ['web', 'cs2-major-2026'], type: 'interact' },
+    { name: 'event_share_click', platforms: ['web', 'cs2-major-2026', 'campaigns'], type: 'interact' },
     { name: 'event_connect_wallet_success', platforms: ['web'], type: 'interact' },
     { name: 'event_change_wallet_success', platforms: ['web'], type: 'interact' },
     { name: 'event_claim_basic_success', platforms: ['web'], type: 'interact' },
@@ -348,7 +348,7 @@ export const telemetryEventDictionary: readonly TelemetryEventDefinition[] = [
 
     // GA4 keeps 40 characters. The previous name was 41, so BigQuery stored it as "...succes".
     { name: 'polymarket_event_add_to_favorite_success', platforms: ['web'], type: 'interact' },
-    { name: 'polymarket_event_open_success', platforms: ['web', 'cs2-major-2026'], type: 'interact' },
+    { name: 'polymarket_event_open_success', platforms: ['web', 'cs2-major-2026', 'campaigns'], type: 'interact' },
     { name: 'opinion_event_open_success', platforms: ['web'], type: 'interact' },
     { name: 'polymarket_category_view', platforms: ['web'], type: 'interact' },
     { name: 'polymarket_event_tab_click', platforms: ['web'], type: 'interact' },
@@ -508,9 +508,9 @@ export const telemetryEventDictionary: readonly TelemetryEventDefinition[] = [
     { name: 'profile_wallet_polymarket_profile_click', platforms: ['web'], type: 'interact' },
     { name: 'profile_wallet_opinion_profile_click', platforms: ['web'], type: 'interact' },
 
-    { name: 'event_join_click', platforms: ['lol-worlds-2026', 'cs2-major-2026'] },
+    { name: 'event_join_click', platforms: ['lol-worlds-2026', 'cs2-major-2026', 'campaigns'] },
     { name: 'event_join_success', platforms: ['lol-worlds-2026'] },
-    { name: 'event_redirect_click', platforms: ['lol-worlds-2026', 'cs2-major-2026'] },
+    { name: 'event_redirect_click', platforms: ['lol-worlds-2026', 'cs2-major-2026', 'campaigns'] },
     { name: 'event_market_bet_click', platforms: ['lol-worlds-2026'] },
     { name: 'event_market_view_click', platforms: ['lol-worlds-2026'] },
     { name: 'event_profile_click', platforms: ['lol-worlds-2026'] },

@@ -47,3 +47,5 @@ a BigQuery mapping view so funnels stay comparable across the rename.
   web's `EventId` and the `WALLET_TELEMETRY_EVENTS` whitelist (tested).
 - Campaign apps (`lol-worlds-2026`, `cs2-major-2026`) have their own small
   enums and go through their own GA properties.
+- `campaigns` is one enum shared by every campaign in `apps/campaigns`; the `activity`
+  parameter tells them apart.

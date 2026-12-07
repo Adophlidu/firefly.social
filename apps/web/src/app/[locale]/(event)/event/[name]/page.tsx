@@ -52,7 +52,11 @@ export default async function Page(props: Props) {
     // Offline gating wins: past offline_time the ended dialog shows instead.
     const offlineExpired = data.status === ActivityStatus.Ended && isActivityOfflineExpired(data);
     const iframeSrc = offlineExpired ? null : resolveActivityIframeSrc(data);
-    if (iframeSrc) return <RoutedActivityIframeModal src={iframeSrc} title={data.title} />;
+    if (iframeSrc) {
+        // apps/campaigns pages paint their own background, so they skip the white loading surface.
+        const dark = iframeSrc.startsWith('/campaigns-iframe/');
+        return <RoutedActivityIframeModal dark={dark} src={iframeSrc} title={data.title} />;
+    }
 
     return (
         <div className="flex min-h-svh w-full flex-1 flex-col">

@@ -44,6 +44,11 @@
         "canary": "https://firefly-cs2-major-2026.vercel.app/cs2-iframe",
         "production": "https://firefly-cs2-major-2026.firefly.social/cs2-iframe"
     },
+    "/campaigns-iframe": {
+        "staging": "https://firefly-campaigns.vercel.app/campaigns-iframe",
+        "canary": "https://firefly-campaigns.vercel.app/campaigns-iframe",
+        "production": "https://firefly-campaigns.firefly.social/campaigns-iframe"
+    },
     "/about": {
         "staging": "https://firefly-social-about-git-main-dimension-dev.vercel.app/about",
         "canary": "https://firefly-social-about-git-main-dimension-dev.vercel.app/about",

@@ -1,0 +1,7 @@
+{
+    "title": "活動標題",
+    "description": "活動描述",
+    "signIn": "登入",
+    "signedInAs": "已登入：{name}",
+    "viewMarkets": "查看市場"
+}

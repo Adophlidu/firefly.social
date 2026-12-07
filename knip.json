@@ -48,6 +48,10 @@
             // `lingui.config.*` is read by the Lingui CLI (`pnpm lingui`) by convention.
             "entry": ["lingui.config.{js,ts}"]
         },
+        "apps/campaigns": {
+            // `_starter` is the template `pnpm new` copies; a private folder has no route.
+            "entry": ["scripts/*.mjs", "src/app/_starter/{layout,page}.tsx"]
+        },
         "apps/chat": {
             "entry": [
                 "lingui.config.{js,ts}",

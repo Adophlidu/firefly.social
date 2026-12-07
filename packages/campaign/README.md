@@ -1,8 +1,8 @@
 # @dimensiondev/campaign
 
-The runtime shared by Firefly's campaign microsites (`apps/lol-worlds-2026`, `apps/cs2-major-2026`; `apps/hotpot` uses only its `bridge/` helpers). It ships source (no build step); Next transpiles it. Layer 1.5: only apps import it.
+The runtime shared by Firefly's campaign microsites (`apps/campaigns`, `apps/lol-worlds-2026`, `apps/cs2-major-2026`; `apps/hotpot` uses only its `bridge/` helpers). It ships source (no build step); Next transpiles it. Layer 1.5: only apps import it.
 
-A campaign app is a Next.js site with its own Vercel project and `basePath`, embedded on firefly.social through an apps/web rewrite and opened top-level inside the Firefly app WebView. Everything that does not depend on the campaign itself lives here; an app keeps only its pages, components, campaign services, telemetry events, messages and theme.
+New campaigns are folders in `apps/campaigns`; the older ones are Next.js sites with their own Vercel project and `basePath`. Either way the page is embedded on firefly.social through an apps/web rewrite and opened top-level inside the Firefly app WebView. Everything that does not depend on the campaign itself lives here; an app keeps only its pages, components, campaign services, telemetry events, messages and theme.
 
 ## What is in it
 
@@ -20,14 +20,8 @@ Import each module by its path, e.g. `@dimensiondev/campaign/app/createCampaignA
 | `time/`          | `useCountdown`, `useNow`                                                                                                                                      | Countdown to a date and a ticking clock                                                                                                                                                                                                                                                                                                              |
 | `helpers/`       | `getPaginationPages`                                                                                                                                          | Page list with ellipses for pagers                                                                                                                                                                                                                                                                                                                   |
 
-## Starting a new campaign app
+## Starting a new campaign
 
-1. Copy the skeleton of `apps/cs2-major-2026` without `src/components/Cs2`, `src/services/{bracket,cs2Major}`, `src/constants/cs2Config.ts` and `public/`; rename the package, port and `basePath`.
-2. Add an env entry in `packages/envs/src/<app>.ts` (copy `cs2-major-2026.ts`) and its `exports` entry.
-3. `src/configs/campaign.ts`: `createCampaignApp({ standaloneHost, apiUrl, vercelEnv, basePath, serviceName, accountQueryKey })`.
-4. `src/hooks/campaignHooks.ts`: `export const { useLoginState, ... } = createCampaignHooks(campaign)`.
-5. `src/components/Providers.tsx` (client) calls `initCampaignExceptionTracker(campaign)` at module level and wraps `CampaignProviders` around the campaign's own data provider; the server layout renders `Providers`, `Toaster`, `LanguageSync` and `Eruda` (non-production), reads the locale with `getRequestLocale()` and builds `generateMetadata` with `createCampaignMetadata`; `src/i18n/request.ts` is `getRequestLocale()` plus the app's messages import.
-6. `src/app/api/beacon/exceptions/route.ts`: `export const POST = createExceptionBeaconHandler(() => envs.internal.FIREFLY_EXCEPTION_TRACKER_API_KEY)`.
-7. Telemetry: an `EventId` enum + `Events` map, `new CampaignTelemetry<Events>(enabled)`, and the event names in `packages/telemetry-dictionary`.
-8. Links out of the campaign go through `campaign.openFireflyPage(path)` (and `openFireflyWallet` for wallet routes), never a hand-written native / iframe / `window.open` branch.
-9. Wire the embed: a rewrite in `apps/web/.next-config/rewrite.config.json`, the route under `apps/web/src/app/[locale]/(event)/event/` with a `RoutedActivityIframeModal`, and the app's row in the root `AGENTS.md` and `tsconfig.json`.
+Add a folder to `apps/campaigns`; its `AGENTS.md` has the steps. Links out of a campaign go through `campaign.openFireflyPage(path)` (and `openFireflyWallet` for wallet routes), never a hand-written native / iframe / `window.open` branch.
+
+Create a separate app only when a campaign needs a different stack or is built by another team.
