@@ -10,7 +10,7 @@ import { type AccountPickerOption, QuickActions } from '#/components/FireflyWall
 
 /**
  * The Send quick action must open the account picker for every account
- * (the user picks the withdraw source), ordered by USD descending.
+ * (the user picks the withdraw source), in the fixed Tokens/Predictions/Perps order.
  */
 
 interface RecordedSheet {
@@ -25,7 +25,6 @@ const mocks = vi.hoisted(() => ({
     openSend: vi.fn(),
     openTransfer: vi.fn(),
     telemetry: vi.fn(),
-    perAccount: { tokens: 1, predictions: 100, perps: 10 },
     sheets: [] as RecordedSheet[],
 }));
 
@@ -40,9 +39,6 @@ vi.mock('#/hooks/useAccountActions.js', () => ({
         openSend: mocks.openSend,
         openTransfer: mocks.openTransfer,
     }),
-}));
-vi.mock('#/hooks/useTotalPortfolioValue.js', () => ({
-    useTotalPortfolioValue: () => ({ perAccount: mocks.perAccount }),
 }));
 vi.mock('#/store/swap/swapState.js', () => ({ resetSwapWalletContext: {} }));
 vi.mock('#/components/FireflyWallet/AccountPickerSheet.js', () => ({
@@ -154,13 +150,13 @@ describe('QuickActions', () => {
         expect(mocks.openSend).not.toHaveBeenCalled();
     });
 
-    it('orders the Send rows by account value, USD descending', async () => {
+    it('keeps the Send picker in the fixed account order with Tokens first', async () => {
         await render();
         await act(async () => {
             quickAction('Send').click();
         });
 
-        expect(sheet().options.map((option) => option.account)).toEqual(['predictions', 'perps', 'tokens']);
+        expect(sheet().options.map((option) => option.account)).toEqual(['tokens', 'predictions', 'perps']);
     });
 
     it('starts a send from the picked account', async () => {

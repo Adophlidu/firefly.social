@@ -10,7 +10,6 @@ import { QuickActionIcon, type QuickActionName } from '#/components/FireflyWalle
 import { iconPlayingHandlers } from '#/helpers/iconPlayingHandlers.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useAccountActions } from '#/hooks/useAccountActions.js';
-import { useTotalPortfolioValue } from '#/hooks/useTotalPortfolioValue.js';
 import { resetSwapWalletContext } from '#/store/swap/swapState.js';
 
 type QuickAction = QuickActionName;
@@ -50,7 +49,6 @@ function QuickActionButton({
 export const QuickActions = memo(function QuickActions({ className }: { className?: string }) {
     const navigate = useNavigate();
     const resetSwapCtx = useSetAtom(resetSwapWalletContext);
-    const { perAccount } = useTotalPortfolioValue();
     const [pickerAction, setPickerAction] = useState<Extract<QuickAction, 'deposit' | 'send'> | null>(null);
 
     const { openDeposit, openSend, openTransfer } = useAccountActions();
@@ -60,14 +58,6 @@ export const QuickActions = memo(function QuickActions({ className }: { classNam
         { account: 'predictions', label: <Trans>Predictions Account</Trans> },
         { account: 'perps', label: <Trans>Perps Account</Trans> },
     ];
-    // Jira: the Send picker defaults to the highest-USD account — order rows by
-    // value descending. Deposit keeps the fixed Tokens/Predictions/Perps order.
-    const options =
-        pickerAction === 'send'
-            ? [...accountOptions].sort(
-                  (a, b) => Number(perAccount[b.account] ?? 0) - Number(perAccount[a.account] ?? 0),
-              )
-            : accountOptions;
 
     const startSend = useCallback(
         (account: PortfolioAccount) => {
@@ -124,7 +114,7 @@ export const QuickActions = memo(function QuickActions({ className }: { classNam
                         <Trans>Select Account</Trans>
                     )
                 }
-                options={options}
+                options={accountOptions}
                 onSelect={handleSelect}
             />
         </div>
