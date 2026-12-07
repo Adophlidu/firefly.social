@@ -53,6 +53,8 @@ describe('HomeEntry', () => {
         { expectedHref: '/posts', isLogin: false, pathname: '/predictions' },
         { expectedHref: '/posts', isLogin: false, pathname: '/prediction' },
         { expectedHref: '/posts', isLogin: false, pathname: '/activities' },
+        { expectedHref: '/posts', isLogin: false, pathname: '/trades' },
+        { expectedHref: '/following/posts', isLogin: true, pathname: '/zh-Hans/trades' },
         { expectedHref: '/posts', isLogin: false, pathname: '/zh-Hant/posts' },
     ])('selects Home for $pathname without changing its destination', ({ expectedHref, isLogin, pathname }) => {
         homeState.isLogin = isLogin;

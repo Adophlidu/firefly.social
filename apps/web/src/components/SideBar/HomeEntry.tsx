@@ -23,6 +23,7 @@ function isDiscoverPath(pathname: string) {
         SourceInURL.Prediction,
         SourceInURL.Predictions,
         SourceInURL.Activities,
+        SourceInURL.Transactions,
     ].some((p) => pathname === `/${p}`);
 }
 
