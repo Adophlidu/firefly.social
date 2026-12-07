@@ -3,11 +3,11 @@ import { describe, expect, test } from 'vitest';
 import { isWalletDisabledPath, isWalletFabOnlyPath, isWalletOnDemandPath } from '#/helpers/walletDockPaths.js';
 
 describe('walletDockPaths', () => {
-    test.each(['/settings', '/settings/mutes', '/messages', '/event/gta6'])('%s disables the wallet', (pathname) => {
+    test.each(['/settings', '/settings/mutes', '/messages'])('%s disables the wallet', (pathname) => {
         expect(isWalletDisabledPath(pathname)).toBe(true);
     });
 
-    test.each(['/', '/chat', '/event/gta6/markets', '/perpetuals'])('%s does not disable the wallet', (pathname) => {
+    test.each(['/', '/chat', '/event/cs2', '/perpetuals'])('%s does not disable the wallet', (pathname) => {
         expect(isWalletDisabledPath(pathname)).toBe(false);
     });
 

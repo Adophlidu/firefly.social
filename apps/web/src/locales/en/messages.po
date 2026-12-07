@@ -201,9 +201,6 @@ msgstr "Get the app"
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "Failed to remove from Bookmarks. {0}"
 
-msgid "View the featured prediction markets"
-msgstr "View the featured prediction markets"
-
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -252,9 +249,6 @@ msgstr "Failed to mute all wallets and accounts."
 
 msgid "News Headlines"
 msgstr "News Headlines"
-
-msgid "Trade the eligible GTA 6 Polymarket markets on Firefly for three ways to win—rank #1 in valid trading volume, finish #1 in net PnL, or get randomly drawn as 1 lucky winner among users who trade <0>$10+</0> on eligible markets via Firefly. Each winner gets to choose their prize: a <1>US PSN Gift Card, US Xbox Gift Card, or the equivalent in USDC</1>!"
-msgstr "Trade the eligible GTA 6 Polymarket markets on Firefly for three ways to win—rank #1 in valid trading volume, finish #1 in net PnL, or get randomly drawn as 1 lucky winner among users who trade <0>$10+</0> on eligible markets via Firefly. Each winner gets to choose their prize: a <1>US PSN Gift Card, US Xbox Gift Card, or the equivalent in USDC</1>!"
 
 #. placeholder {0}: notification.quote.quoteOn.type
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
@@ -406,9 +400,6 @@ msgstr "PnL <0>{0}</0>"
 
 msgid "Funding"
 msgstr "Funding"
-
-msgid "Trade GTA 6 markets on Firefly for three ways to win a US PSN/Xbox gift card or USDC!"
-msgstr "Trade GTA 6 markets on Firefly for three ways to win a US PSN/Xbox gift card or USDC!"
 
 msgid "Wed"
 msgstr "Wed"
@@ -1137,9 +1128,6 @@ msgstr "Profile picture"
 msgid "Report submitted on {0}"
 msgstr "Report submitted on {0}"
 
-msgid "Milestone"
-msgstr "Milestone"
-
 msgid "Hack / Phish"
 msgstr "Hack / Phish"
 
@@ -1269,9 +1257,6 @@ msgstr "This event has ended.<0/>Stay tuned for what's next!"
 
 msgid "Edit TP/SL"
 msgstr "Edit TP/SL"
-
-msgid "Rewards & Rules"
-msgstr "Rewards & Rules"
 
 msgid "Sorry, the email you entered is invalid"
 msgstr "Sorry, the email you entered is invalid"
@@ -1787,9 +1772,6 @@ msgstr "Failed to follow @{0} on {sourceName}."
 msgid "Failed to decrypt post on {sourceName}."
 msgstr "Failed to decrypt post on {sourceName}."
 
-msgid "Online Release"
-msgstr "Online Release"
-
 msgid "Working on your skill"
 msgstr "Working on your skill"
 
@@ -1966,9 +1948,6 @@ msgstr "GIF source not supported. Supported sources: {0}"
 
 msgid "Game Lines"
 msgstr "Game Lines"
-
-msgid "Gameplay"
-msgstr "Gameplay"
 
 msgid "Appearance"
 msgstr "Appearance"
@@ -2727,9 +2706,6 @@ msgstr "Method of Victory"
 msgid "Delete"
 msgstr "Delete"
 
-msgid "Mission: Back to Vice City"
-msgstr "Mission: Back to Vice City"
-
 msgid "No chats match your search"
 msgstr "No chats match your search"
 
@@ -2822,9 +2798,6 @@ msgstr "Wallet addresses"
 
 msgid "Failed to crop the image."
 msgstr "Failed to crop the image."
-
-msgid "Reviews"
-msgstr "Reviews"
 
 msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain prediction markets with your social feed! We welcome you to join as an early contributor, starting with our <2>content bounty tasks</2>!</0><3>💰 Users who produce high-quality content can each earn <4>100 USDC</4>.</3><5>🧩 Create a post on Firefly to share your Polymarket trading story. You can talk about your predictions, trading strategies, insights, successes, or even failures on Polymarket. Submissions will be evaluated based on content quality, creativity, depth, readability, and reach. Winners will be announced on <6>@thefireflyapp</6> and contacted via DM.</5><7>📌 How to participate:</7><8><9><10>Create</10> an article or long thread sharing your <11>Polymarket trading story</11>, and publish it on any social platform supported by Firefly.</9><12><13>Follow & Mention</13> <14>@thefireflyapp</14>.</12><15><16>Register</16> your submission by filling out this form.</15></8>"
 msgstr "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain prediction markets with your social feed! We welcome you to join as an early contributor, starting with our <2>content bounty tasks</2>!</0><3>💰 Users who produce high-quality content can each earn <4>100 USDC</4>.</3><5>🧩 Create a post on Firefly to share your Polymarket trading story. You can talk about your predictions, trading strategies, insights, successes, or even failures on Polymarket. Submissions will be evaluated based on content quality, creativity, depth, readability, and reach. Winners will be announced on <6>@thefireflyapp</6> and contacted via DM.</5><7>📌 How to participate:</7><8><9><10>Create</10> an article or long thread sharing your <11>Polymarket trading story</11>, and publish it on any social platform supported by Firefly.</9><12><13>Follow & Mention</13> <14>@thefireflyapp</14>.</12><15><16>Register</16> your submission by filling out this form.</15></8>"
@@ -3477,12 +3450,6 @@ msgstr "No proxy"
 msgid "Muted @{0} on {sourceName}."
 msgstr "Muted @{0} on {sourceName}."
 
-msgid "Min"
-msgstr "Min"
-
-msgid "PC Release"
-msgstr "PC Release"
-
 msgid "No trading history"
 msgstr "No trading history"
 
@@ -3627,9 +3594,6 @@ msgstr "Oops... Not all the requirements have been met"
 
 msgid "Join our Telegram"
 msgstr "Join our Telegram"
-
-msgid "Hrs"
-msgstr "Hrs"
 
 msgid "Method"
 msgstr "Method"
@@ -5197,9 +5161,6 @@ msgstr "Transcript text size"
 msgid "Balanced"
 msgstr "Balanced"
 
-msgid "✦ Wash trading or self-dealing will result in disqualification."
-msgstr "✦ Wash trading or self-dealing will result in disqualification."
-
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "Failed to follow {displayName} on {sourceName}."
 
@@ -5226,9 +5187,6 @@ msgstr "Credits from your redeemed codes and grants."
 
 msgid "Get notified when users you follow make swap transactions."
 msgstr "Get notified when users you follow make swap transactions."
-
-msgid "GTA 6 Featured Prediction Markets"
-msgstr "GTA 6 Featured Prediction Markets"
 
 msgid "Most Towers"
 msgstr "Most Towers"
@@ -5376,9 +5334,6 @@ msgstr "Refresh"
 
 msgid "Series Lines"
 msgstr "Series Lines"
-
-msgid "{formattedVolume} Vol"
-msgstr "{formattedVolume} Vol"
 
 msgid "Avatar is required."
 msgstr "Avatar is required."
@@ -6129,9 +6084,6 @@ msgstr "This token is not issued by its declared team. Some scams will create a 
 msgid "The signer is not authorized to perform the requested operation. Please approve again."
 msgstr "The signer is not authorized to perform the requested operation. Please approve again."
 
-msgid "Ends in"
-msgstr "Ends in"
-
 msgid "BTC Active Addresses"
 msgstr "BTC Active Addresses"
 
@@ -6638,9 +6590,6 @@ msgstr "Failed to send tip."
 msgid "Sat"
 msgstr "Sat"
 
-msgid "✦ Final results are subject to Firefly’s official announcement."
-msgstr "✦ Final results are subject to Firefly’s official announcement."
-
 msgid "Perps to Spot"
 msgstr "Perps to Spot"
 
@@ -6789,9 +6738,6 @@ msgstr "Confirming..."
 
 msgid "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
 msgstr "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
-
-msgid "Sec"
-msgstr "Sec"
 
 msgid "Deploy a new contract"
 msgstr "Deploy a new contract"
@@ -7652,9 +7598,6 @@ msgstr "Failed to delete chats."
 msgid "Pin {marketDisplayName}"
 msgstr "Pin {marketDisplayName}"
 
-msgid "Event Duration: Now until {formattedEndTime} UTC"
-msgstr "Event Duration: Now until {formattedEndTime} UTC"
-
 msgid "Closed PNL"
 msgstr "Closed PNL"
 
@@ -7940,9 +7883,6 @@ msgstr "Final results"
 
 msgid "Original Size"
 msgstr "Original Size"
-
-msgid "Live odds"
-msgstr "Live odds"
 
 msgid "Grow your followers and engagement with Lucky Drop on Firefly!"
 msgstr "Grow your followers and engagement with Lucky Drop on Firefly!"
@@ -8917,9 +8857,6 @@ msgstr "Chain"
 
 msgid "Failed to unlike article."
 msgstr "Failed to unlike article."
-
-msgid "Odds are unavailable right now. Open the market for details."
-msgstr "Odds are unavailable right now. Open the market for details."
 
 msgid "Copy frame URL"
 msgstr "Copy frame URL"

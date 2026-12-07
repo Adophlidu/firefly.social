@@ -199,9 +199,6 @@ msgstr "アプリを入手"
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "ブックマークの削除に失敗しました。{0}"
 
-msgid "View the featured prediction markets"
-msgstr "注目の予測マーケットを見る"
-
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -249,9 +246,6 @@ msgstr "全てのウォレットとアカウントのミュートに失敗しま
 
 msgid "News Headlines"
 msgstr "ニュース見出し"
-
-msgid "Trade the eligible GTA 6 Polymarket markets on Firefly for three ways to win—rank #1 in valid trading volume, finish #1 in net PnL, or get randomly drawn as 1 lucky winner among users who trade <0>$10+</0> on eligible markets via Firefly. Each winner gets to choose their prize: a <1>US PSN Gift Card, US Xbox Gift Card, or the equivalent in USDC</1>!"
-msgstr "Firefly で対象の GTA 6 Polymarket マーケットを取引すると、3 つの方法で賞品を狙えます—期間中の有効取引高 1 位、純損益（PnL）1 位、または Firefly 経由で対象マーケットを <0>$10 以上</0>取引したユーザーの中から抽選で 1 名。受賞者は <1>米国版 PSN ギフトカード、米国版 Xbox ギフトカード、または同額の USDC</1> から賞品を選べます！"
 
 #. placeholder {0}: notification.quote.quoteOn.type
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
@@ -403,9 +397,6 @@ msgstr "損益 <0>{0}</0>"
 
 msgid "Funding"
 msgstr "ファンディング"
-
-msgid "Trade GTA 6 markets on Firefly for three ways to win a US PSN/Xbox gift card or USDC!"
-msgstr "Firefly で GTA 6 のマーケットを取引して、3 つの方法で米国版 PSN/Xbox ギフトカードまたは USDC を獲得しよう！"
 
 msgid "Wed"
 msgstr "水"
@@ -1131,9 +1122,6 @@ msgstr "プロフィール画像"
 msgid "Report submitted on {0}"
 msgstr "{0} に報告を送信しました"
 
-msgid "Milestone"
-msgstr "マイルストーン"
-
 msgid "Hack / Phish"
 msgstr "不審なアドレス"
 
@@ -1263,9 +1251,6 @@ msgstr "このイベントは終了しました。<0/>次のイベントをお�
 
 msgid "Edit TP/SL"
 msgstr "TP/SLを編集"
-
-msgid "Rewards & Rules"
-msgstr "報酬とルール"
 
 msgid "Sorry, the email you entered is invalid"
 msgstr "入力したメールアドレスが無効です"
@@ -1778,9 +1763,6 @@ msgstr "{sourceName} で @{0} のフォローに失敗しました。"
 msgid "Failed to decrypt post on {sourceName}."
 msgstr "{sourceName} の投稿の復号化に失敗しました。"
 
-msgid "Online Release"
-msgstr "オンライン版リリース"
-
 msgid "Working on your skill"
 msgstr "スキルを作成中"
 
@@ -1957,9 +1939,6 @@ msgstr "この GIF ソースはサポートされていません。サポート�
 
 msgid "Game Lines"
 msgstr "ゲームライン"
-
-msgid "Gameplay"
-msgstr "ゲームプレイ"
 
 msgid "Appearance"
 msgstr "外観"
@@ -2716,9 +2695,6 @@ msgstr "勝利方法"
 msgid "Delete"
 msgstr "削除"
 
-msgid "Mission: Back to Vice City"
-msgstr "ミッション：バイスシティへ帰還"
-
 msgid "No chats match your search"
 msgstr "検索に一致するチャットはありません"
 
@@ -2811,9 +2787,6 @@ msgstr "ウォレットアドレス"
 
 msgid "Failed to crop the image."
 msgstr "画像の切り抜きに失敗しました。"
-
-msgid "Reviews"
-msgstr "レビュー"
 
 msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain prediction markets with your social feed! We welcome you to join as an early contributor, starting with our <2>content bounty tasks</2>!</0><3>💰 Users who produce high-quality content can each earn <4>100 USDC</4>.</3><5>🧩 Create a post on Firefly to share your Polymarket trading story. You can talk about your predictions, trading strategies, insights, successes, or even failures on Polymarket. Submissions will be evaluated based on content quality, creativity, depth, readability, and reach. Winners will be announced on <6>@thefireflyapp</6> and contacted via DM.</5><7>📌 How to participate:</7><8><9><10>Create</10> an article or long thread sharing your <11>Polymarket trading story</11>, and publish it on any social platform supported by Firefly.</9><12><13>Follow & Mention</13> <14>@thefireflyapp</14>.</12><15><16>Register</16> your submission by filling out this form.</15></8>"
 msgstr "<0>Firefly は <1>Polymarket 取引</1>を開始し、オンチェーンの予測市場をソーシャルフィードとつなぎます！<2>コンテンツバウンティタスク</2>から、早期コントリビューターとしての参加を歓迎します！</0><3>💰 高品質なコンテンツを制作したユーザーは、それぞれ <4>100 USDC</4> を獲得できます。</3><5>🧩 Firefly で投稿を作成し、Polymarket での取引ストーリーを共有してください。予測、取引戦略、洞察、成功、失敗などについて語ることができます。投稿はコンテンツの質、創造性、深さ、読みやすさ、リーチに基づいて評価されます。受賞者は <6>@thefireflyapp</6> で発表され、DM で連絡します。</5><7>📌 参加方法:</7><8><9><10>作成</10> Firefly がサポートする任意のソーシャルプラットフォームで、<11>Polymarket 取引ストーリー</11>を共有する記事または長いスレッドを公開する。</9><12><13>フォロー＆メンション</13> <14>@thefireflyapp</14>。</12><15><16>登録</16> このフォームに記入して投稿を登録する。</15></8>"
@@ -3462,12 +3435,6 @@ msgstr "プロキシなし"
 msgid "Muted @{0} on {sourceName}."
 msgstr "{sourceName} で @{0} をミュートしました。"
 
-msgid "Min"
-msgstr "分"
-
-msgid "PC Release"
-msgstr "PC 版リリース"
-
 msgid "No trading history"
 msgstr "取引履歴はありません"
 
@@ -3612,9 +3579,6 @@ msgstr "おっと... 全ての条件を満たしていません"
 
 msgid "Join our Telegram"
 msgstr "Telegram に参加"
-
-msgid "Hrs"
-msgstr "時間"
 
 msgid "Method"
 msgstr "メソッド"
@@ -5169,9 +5133,6 @@ msgstr "会話の文字サイズ"
 msgid "Balanced"
 msgstr "バランス"
 
-msgid "✦ Wash trading or self-dealing will result in disqualification."
-msgstr "✦ ウォッシュトレードや自己取引は失格となります。"
-
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "{sourceName} で {displayName} をフォローできませんでした。"
 
@@ -5198,9 +5159,6 @@ msgstr "引き換えたコードと付与によるクレジットです。"
 
 msgid "Get notified when users you follow make swap transactions."
 msgstr "フォロー中のユーザーがスワップ取引をしたときに通知します。"
-
-msgid "GTA 6 Featured Prediction Markets"
-msgstr "GTA 6 注目の予測マーケット"
 
 msgid "Most Towers"
 msgstr "タワー最多"
@@ -5347,9 +5305,6 @@ msgstr "更新"
 
 msgid "Series Lines"
 msgstr "シリーズライン"
-
-msgid "{formattedVolume} Vol"
-msgstr "{formattedVolume} Vol"
 
 msgid "Avatar is required."
 msgstr "アバターが必要です。"
@@ -6097,9 +6052,6 @@ msgstr "このトークンは宣言されたチームによって発行されて
 msgid "The signer is not authorized to perform the requested operation. Please approve again."
 msgstr "署名者は要求された操作を実行する権限がありません。再度承認してください。"
 
-msgid "Ends in"
-msgstr "終了まで"
-
 msgid "BTC Active Addresses"
 msgstr "BTC アクティブアドレス"
 
@@ -6601,9 +6553,6 @@ msgstr "チップの送信に失敗しました。"
 msgid "Sat"
 msgstr "土"
 
-msgid "✦ Final results are subject to Firefly’s official announcement."
-msgstr "✦ 最終結果は Firefly の公式発表に準じます。"
-
 msgid "Perps to Spot"
 msgstr "パーペチュアルから現物へ"
 
@@ -6750,9 +6699,6 @@ msgstr "確認中..."
 
 msgid "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
 msgstr "停止可能なコードが含まれている場合、トークンは売買できない可能性があります（ハニーポットのリスク）。"
-
-msgid "Sec"
-msgstr "秒"
 
 msgid "Deploy a new contract"
 msgstr "新しいコントラクトをデプロイ"
@@ -7611,9 +7557,6 @@ msgstr "チャットを削除できませんでした。"
 msgid "Pin {marketDisplayName}"
 msgstr "{marketDisplayName} をピン留め"
 
-msgid "Event Duration: Now until {formattedEndTime} UTC"
-msgstr "開催期間：現在〜{formattedEndTime} UTC"
-
 msgid "Closed PNL"
 msgstr "確定損益"
 
@@ -7899,9 +7842,6 @@ msgstr "最終結果"
 
 msgid "Original Size"
 msgstr "元の数量"
-
-msgid "Live odds"
-msgstr "ライブオッズ"
 
 msgid "Grow your followers and engagement with Lucky Drop on Firefly!"
 msgstr "Firefly のラッキードロップでフォロワーとエンゲージメントを増やしましょう！"
@@ -8873,9 +8813,6 @@ msgstr "チェーン"
 
 msgid "Failed to unlike article."
 msgstr "記事のいいね取り消しに失敗しました。"
-
-msgid "Odds are unavailable right now. Open the market for details."
-msgstr "現在オッズを取得できません。マーケットを開いて詳細をご確認ください。"
 
 msgid "Copy frame URL"
 msgstr "Frame URL をコピー"

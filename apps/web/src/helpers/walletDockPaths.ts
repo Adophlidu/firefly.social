@@ -1,15 +1,8 @@
 import { PageRoute } from '@dimensiondev/enums';
 
-import { GTA6_EVENT_PATHNAME } from '#/constants/gta6Event.js';
-
 /** Pages where the Firefly Wallet drawer is not rendered at all and an open one closes. */
 export function isWalletDisabledPath(pathname: string) {
-    return (
-        pathname.startsWith(PageRoute.Settings) ||
-        pathname.startsWith(PageRoute.Messages) ||
-        // The GTA 6 campaign page only links out to markets, so it has no use for the wallet.
-        pathname === GTA6_EVENT_PATHNAME
-    );
+    return pathname.startsWith(PageRoute.Settings) || pathname.startsWith(PageRoute.Messages);
 }
 
 /** Pages that collapse the closed drawer to a FAB instead of peeking a 56px header bar. */

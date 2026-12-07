@@ -199,9 +199,6 @@ msgstr "下载 App"
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "删除收藏失败 {0}"
 
-msgid "View the featured prediction markets"
-msgstr "查看焦点预测市场"
-
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -249,9 +246,6 @@ msgstr "未能隐藏所有的钱包和账号。"
 
 msgid "News Headlines"
 msgstr "新闻头条"
-
-msgid "Trade the eligible GTA 6 Polymarket markets on Firefly for three ways to win—rank #1 in valid trading volume, finish #1 in net PnL, or get randomly drawn as 1 lucky winner among users who trade <0>$10+</0> on eligible markets via Firefly. Each winner gets to choose their prize: a <1>US PSN Gift Card, US Xbox Gift Card, or the equivalent in USDC</1>!"
-msgstr "在 Firefly 交易 GTA 6 指定 Polymarket 盘口，三大获奖方式任你冲刺—窗口内有效成交量第 1 名、净盈利（PnL）第 1 名，以及通过 Firefly 向 Polymarket 交易指定市场满 <0>$10</0> 的用户随机抽取 1 人，每位获奖者均可从<1>美区 PSN 礼品卡、美区 Xbox 礼品卡或等额 USDC</1> 中自选一份！"
 
 #. placeholder {0}: notification.quote.quoteOn.type
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
@@ -403,9 +397,6 @@ msgstr "盈亏 <0>{0}</0>"
 
 msgid "Funding"
 msgstr "资金费"
-
-msgid "Trade GTA 6 markets on Firefly for three ways to win a US PSN/Xbox gift card or USDC!"
-msgstr "交易 GTA 6 预测盘口，三大获奖方式冲刺赢取美区 PSN/Xbox 礼品卡或等额 USDC！"
 
 msgid "Wed"
 msgstr "三"
@@ -1131,9 +1122,6 @@ msgstr "头像"
 msgid "Report submitted on {0}"
 msgstr "举报已提交 {0}"
 
-msgid "Milestone"
-msgstr "行业记录"
-
 msgid "Hack / Phish"
 msgstr "可疑地址"
 
@@ -1263,9 +1251,6 @@ msgstr "本次活动已结束，<0/>敬请期待下一场！"
 
 msgid "Edit TP/SL"
 msgstr "编辑 TP/SL"
-
-msgid "Rewards & Rules"
-msgstr "活动奖励规则"
 
 msgid "Sorry, the email you entered is invalid"
 msgstr "抱歉，你输入的邮箱无效"
@@ -1778,9 +1763,6 @@ msgstr "在 {sourceName} 上关注 @{0} 失败。"
 msgid "Failed to decrypt post on {sourceName}."
 msgstr "无法解密 {sourceName} 上的帖子。"
 
-msgid "Online Release"
-msgstr "Online 玩家聚焦"
-
 msgid "Working on your skill"
 msgstr "正在处理你的技能"
 
@@ -1957,9 +1939,6 @@ msgstr "不支持GIF来源。支持来源：{0}"
 
 msgid "Game Lines"
 msgstr "单局盘口"
-
-msgid "Gameplay"
-msgstr "游戏通关"
 
 msgid "Appearance"
 msgstr "外观"
@@ -2716,9 +2695,6 @@ msgstr "取胜方式"
 msgid "Delete"
 msgstr "删除"
 
-msgid "Mission: Back to Vice City"
-msgstr "任务：重返罪恶都市"
-
 msgid "No chats match your search"
 msgstr "没有符合搜索的对话"
 
@@ -2811,9 +2787,6 @@ msgstr "钱包地址"
 
 msgid "Failed to crop the image."
 msgstr "裁剪图片失败。"
-
-msgid "Reviews"
-msgstr "媒体口碑"
 
 msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain prediction markets with your social feed! We welcome you to join as an early contributor, starting with our <2>content bounty tasks</2>!</0><3>💰 Users who produce high-quality content can each earn <4>100 USDC</4>.</3><5>🧩 Create a post on Firefly to share your Polymarket trading story. You can talk about your predictions, trading strategies, insights, successes, or even failures on Polymarket. Submissions will be evaluated based on content quality, creativity, depth, readability, and reach. Winners will be announced on <6>@thefireflyapp</6> and contacted via DM.</5><7>📌 How to participate:</7><8><9><10>Create</10> an article or long thread sharing your <11>Polymarket trading story</11>, and publish it on any social platform supported by Firefly.</9><12><13>Follow & Mention</13> <14>@thefireflyapp</14>.</12><15><16>Register</16> your submission by filling out this form.</15></8>"
 msgstr "<0>Firefly 正在上线 <1>Polymarket 交易</1>，把链上的预测市场带进你的社交动态中！我们诚邀你作为早期贡献者，参与我们的 <2>内容赏金任务</2>！</0><3>💰 产出高质量内容的用户可获得 <4>100 USDC</4> 奖励。</3><5>🧩 在 Firefly 上发布一篇分享你 Polymarket 交易经历的内容。你可以聊聊你的预测、交易策略、洞察、成功，甚至失败。作品将根据内容质量、创意、深度、可读性和传播度进行评审。获奖者将在 <6>@thefireflyapp</6> 公布并通过私信联系。</5><7>📌 参与方式：</7><8><9><10>创作</10> 一篇文章或长线程，分享你的 <11>Polymarket 交易故事</11>，并发布在任意 Firefly 支持的社交平台。</9><12><13>关注并提及</13> <14>@thefireflyapp</14>。</12><15><16>填写表单</16> 完成投稿登记。</15></8>"
@@ -3462,12 +3435,6 @@ msgstr "无代理"
 msgid "Muted @{0} on {sourceName}."
 msgstr "已在 {sourceName} 上隐藏 @{0}。"
 
-msgid "Min"
-msgstr "分"
-
-msgid "PC Release"
-msgstr "PC 玩家聚焦"
-
 msgid "No trading history"
 msgstr "暂无交易记录"
 
@@ -3612,9 +3579,6 @@ msgstr "哎呀... 并未满足所有要求"
 
 msgid "Join our Telegram"
 msgstr "加入我们的 Telegram"
-
-msgid "Hrs"
-msgstr "时"
 
 msgid "Method"
 msgstr "方法"
@@ -5169,9 +5133,6 @@ msgstr "对话文字大小"
 msgid "Balanced"
 msgstr "均衡"
 
-msgid "✦ Wash trading or self-dealing will result in disqualification."
-msgstr "✦ 恶意对倒或刷单账号将取消瓜分资格"
-
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "在 {sourceName} 上关注 {displayName} 失败。"
 
@@ -5198,9 +5159,6 @@ msgstr "来自已兑换的兑换码和平台发放的额度。"
 
 msgid "Get notified when users you follow make swap transactions."
 msgstr "你关注的用户进行兑换交易时通知你。"
-
-msgid "GTA 6 Featured Prediction Markets"
-msgstr "GTA 6 焦点预测市场"
 
 msgid "Most Towers"
 msgstr "最多防御塔"
@@ -5347,9 +5305,6 @@ msgstr "刷新"
 
 msgid "Series Lines"
 msgstr "系列赛盘口"
-
-msgid "{formattedVolume} Vol"
-msgstr "{formattedVolume} Vol"
 
 msgid "Avatar is required."
 msgstr "需要上传头像。"
@@ -6097,9 +6052,6 @@ msgstr "此代币不是由其声明的团队发布的。某些骗子将创建一
 msgid "The signer is not authorized to perform the requested operation. Please approve again."
 msgstr "Signer key 未被授权。请重试。"
 
-msgid "Ends in"
-msgstr "距离结束"
-
 msgid "BTC Active Addresses"
 msgstr "BTC 活跃地址"
 
@@ -6601,9 +6553,6 @@ msgstr "发送打赏失败。"
 msgid "Sat"
 msgstr "六"
 
-msgid "✦ Final results are subject to Firefly’s official announcement."
-msgstr "✦ 最终结果以 Firefly 官方公告为准"
-
 msgid "Perps to Spot"
 msgstr "合约转现货"
 
@@ -6750,9 +6699,6 @@ msgstr "确认中..."
 
 msgid "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
 msgstr "若包含可中止的代码，代币可能无法买卖（欺诈风险）。"
-
-msgid "Sec"
-msgstr "秒"
 
 msgid "Deploy a new contract"
 msgstr "部署新合约"
@@ -7611,9 +7557,6 @@ msgstr "删除聊天失败。"
 msgid "Pin {marketDisplayName}"
 msgstr "置顶 {marketDisplayName}"
 
-msgid "Event Duration: Now until {formattedEndTime} UTC"
-msgstr "活动时间：即日起至 {formattedEndTime} UTC"
-
 msgid "Closed PNL"
 msgstr "已实现盈亏"
 
@@ -7899,9 +7842,6 @@ msgstr "最终结果"
 
 msgid "Original Size"
 msgstr "原始数量"
-
-msgid "Live odds"
-msgstr "实时赔率"
 
 msgid "Grow your followers and engagement with Lucky Drop on Firefly!"
 msgstr "使用 Firefly 的红包功能，提升你的粉丝数与互动率！"
@@ -8873,9 +8813,6 @@ msgstr "链"
 
 msgid "Failed to unlike article."
 msgstr "取消点赞失败。"
-
-msgid "Odds are unavailable right now. Open the market for details."
-msgstr "暂时无法获取赔率，打开市场查看详情。"
 
 msgid "Copy frame URL"
 msgstr "复制 Frame URL"

@@ -68,10 +68,6 @@ module.exports = {
                 hotpotFredoka: ['var(--font-hotpot-fredoka)', 'sans-serif'],
                 hotpotHans: ['var(--font-hotpot-noto-sans-sc)', 'sans-serif'],
                 hotpotMono: ['var(--font-hotpot-space-mono)', 'monospace'],
-                // GTA 6 campaign page (/event/gta6).
-                gta6Chivo: ['var(--font-gta6-chivo)', 'var(--font-inter)', 'sans-serif'],
-                gta6Outfit: ['var(--font-gta6-outfit)', 'var(--font-inter)', 'sans-serif'],
-                gta6Body: ['"Helvetica Neue"', 'Helvetica', 'Arial', '"PingFang SC"', 'sans-serif'],
             },
             fontWeight: {
                 inherit: 'inherit',
