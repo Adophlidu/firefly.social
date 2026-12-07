@@ -82,8 +82,8 @@ overrides:
     # (`Mppx`, callable `tempo`).
     mppx: '>=0.8.2 <0.9.0'
     # GHSA-7qx7-33qx-rqx2 and the other Next.js advisories through 16.4.4.
-    # Apps pin 16.4.6; nuqs and @vercel/analytics were still peer-installing 16.4.2.
-    next@>=16.0.0 <16.4.5: 16.4.6
+    # Apps pin 16.5.0; keep peers like nuqs and @vercel/analytics on the same copy.
+    next@>=16.0.0 <16.5.0: 16.5.0
     nodemailer: '>=10.1.4 <11.0.0'
     pbkdf2: '>=3.1.7 <4.0.0'
     picomatch@2: '>=2.3.2'
@@ -280,6 +280,32 @@ minimumReleaseAgeExclude:
     - '@tanstack/router-plugin@1.168.45'
     - dompurify@3.4.17
     - react-virtuoso@4.18.19
+    # Next.js 16.5.0 (published 2026-12-02) and @next/safe-image-optimization@0.0.5 (2026-11-30)
+    - '@next/env@16.5.0'
+    - '@next/eslint-plugin-next@16.5.0'
+    - '@next/swc-darwin-arm64@16.5.0'
+    - '@next/swc-darwin-x64@16.5.0'
+    - '@next/swc-linux-arm64-gnu@16.5.0'
+    - '@next/swc-linux-arm64-musl@16.5.0'
+    - '@next/swc-linux-x64-gnu@16.5.0'
+    - '@next/swc-linux-x64-musl@16.5.0'
+    - '@next/swc-win32-arm64-msvc@16.5.0'
+    - '@next/swc-win32-x64-msvc@16.5.0'
+    - '@next/third-parties@16.5.0'
+    - eslint-config-next@16.5.0
+    - next@16.5.0
+    - '@next/safe-image-optimization@0.0.5'
+    - '@next/safe-image-optimization-darwin-arm64@0.0.5'
+    - '@next/safe-image-optimization-darwin-x64@0.0.5'
+    - '@next/safe-image-optimization-freebsd-wasm@0.0.5'
+    - '@next/safe-image-optimization-linux-arm64-gnu@0.0.5'
+    - '@next/safe-image-optimization-linux-arm64-musl@0.0.5'
+    - '@next/safe-image-optimization-linux-riscv64-gnu@0.0.5'
+    - '@next/safe-image-optimization-linux-x64-gnu@0.0.5'
+    - '@next/safe-image-optimization-linux-x64-musl@0.0.5'
+    - '@next/safe-image-optimization-webcontainers-wasm@0.0.5'
+    - '@next/safe-image-optimization-win32-arm64-msvc@0.0.5'
+    - '@next/safe-image-optimization-win32-x64-msvc@0.0.5'
 
 allowBuilds:
     '@firebase/util': false

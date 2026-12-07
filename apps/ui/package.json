@@ -32,7 +32,7 @@
         "@headlessui/react": "^2.2.10",
         "@lingui/core": "^6.9.1",
         "@lingui/react": "^6.9.1",
-        "next": "16.4.6",
+        "next": "16.5.0",
         "react": "19.2.9",
         "react-dom": "19.2.9",
         "react-hook-form": "7.53.2",
