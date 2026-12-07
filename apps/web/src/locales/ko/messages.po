@@ -78,6 +78,9 @@ msgstr "팁 보내기"
 msgid "Invalid cast link."
 msgstr "유효하지 않은 링크입니다."
 
+msgid "Sort by"
+msgstr "정렬 기준"
+
 #. placeholder {0}: resolveSourceName(x)
 msgid "Your post was sent to {0}."
 msgstr "게시물이 {0}에 게시되었습니다."
@@ -393,6 +396,10 @@ msgstr "<0/>님, <1/>님 외 {0}명이 회원님의 <2>거래</2>에 좋아요�
 
 msgid "Enter a new password to verify your identity."
 msgstr "신원 확인을 위해 새 비밀번호를 입력하세요."
+
+#. placeholder {0}: pnl.display
+msgid "PnL <0>{0}</0>"
+msgstr "손익 <0>{0}</0>"
 
 msgid "Funding"
 msgstr "펀딩비"
@@ -6262,6 +6269,9 @@ msgstr "지갑 전환에 실패했습니다. 다시 시도해 주세요"
 msgid "Exact Score"
 msgstr "정확한 스코어"
 
+msgid "Your rank"
+msgstr "내 순위"
+
 msgid "No holders"
 msgstr "보유자 없음"
 
@@ -7627,6 +7637,7 @@ msgid "Market categories"
 msgstr "마켓 카테고리"
 
 #. placeholder {0}: formatPerpsMarketUsd(market.volume).display
+#. placeholder {0}: volume.display
 msgid "Vol {0}"
 msgstr "거래량 {0}"
 

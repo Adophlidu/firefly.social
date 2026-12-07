@@ -7,7 +7,7 @@ import { optimizeCDNImageSize } from '@dimensiondev/utils/optimizeCDNImageSize';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { type ImgHTMLAttributes, memo, useMemo } from 'react';
 
-import { FALLBACK_AVATAR_DARK, FALLBACK_AVATAR_LIGHT } from '#/fallbackImages.js';
+import { buildSeededAvatarFallback, FALLBACK_AVATAR_DARK, FALLBACK_AVATAR_LIGHT } from '#/fallbackImages.js';
 import { useDocumentDarkMode } from '#/useDocumentDarkMode.js';
 
 function resolveImgurUrl(url: string) {
@@ -29,6 +29,8 @@ export interface AvatarProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, '
     size: number;
     src?: string;
     fallbackUrl?: string;
+    /** Tints the default avatar by this string (e.g. an address), for lists where many avatars are missing. */
+    fallbackSeed?: string;
 }
 
 export const Avatar = memo(function Avatar({
@@ -36,10 +38,15 @@ export const Avatar = memo(function Avatar({
     size,
     className,
     fallbackUrl: propsFallbackUrl,
+    fallbackSeed,
     ...rest
 }: AvatarProps) {
     const isDarkMode = useDocumentDarkMode();
-    const defaultFallbackUrl = isDarkMode ? FALLBACK_AVATAR_DARK : FALLBACK_AVATAR_LIGHT;
+    const defaultFallbackUrl = fallbackSeed
+        ? buildSeededAvatarFallback(fallbackSeed)
+        : isDarkMode
+          ? FALLBACK_AVATAR_DARK
+          : FALLBACK_AVATAR_LIGHT;
 
     const url = [resolveAvatarFallbackUrl, resolveImgurUrl].reduce((acc, fn) => (acc ? fn(acc, isDarkMode) : acc), src);
 

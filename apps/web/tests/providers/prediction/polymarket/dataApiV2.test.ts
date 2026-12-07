@@ -1,7 +1,9 @@
+import { PolymarketRankPeriod } from '@dimensiondev/enums';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { getPolymarketUserValue } from '#/providers/prediction/polymarket/getPolymarketUserValue.js';
 import { getTopHolders } from '#/providers/prediction/polymarket/getTopHolders.js';
+import { getUserRank } from '#/providers/prediction/polymarket/getUserRank.js';
 import { getUserStats } from '#/providers/prediction/polymarket/getUserStats.js';
 import { getVolumeTraded } from '#/providers/prediction/polymarket/getVolumeTraded.js';
 
@@ -100,6 +102,39 @@ describe('Polymarket Data API v2', () => {
         expect(url.searchParams.get('user')).toBe(USER);
         expect(url.searchParams.get('timePeriod')).toBe('ALL');
         expect(url.searchParams.get('orderBy')).toBe('VOL');
+    });
+
+    test('getUserRank reads both ranks for the requested period', async () => {
+        fetchJsonMock.mockResolvedValue({
+            data: {
+                user_id: USER,
+                pnl: -3.12,
+                volume: 762.41,
+                rank_pnl: 1200,
+                rank_volume: 646,
+                user_name: 'alice',
+                profile_image: '',
+            },
+        });
+
+        await expect(getUserRank(USER, PolymarketRankPeriod.OneWeek)).resolves.toEqual({
+            pnl: -3.12,
+            volume: 762.41,
+            pnlRank: 1200,
+            volumeRank: 646,
+            userName: 'alice',
+            avatarUrl: undefined,
+        });
+        const url = requestedUrl();
+        expect(url.pathname).toBe('/v2/leaderboard');
+        expect(url.searchParams.get('user')).toBe(USER);
+        expect(url.searchParams.get('timePeriod')).toBe('week');
+    });
+
+    test('getUserRank returns null for a trader with no activity in the period', async () => {
+        fetchJsonMock.mockResolvedValue({ data: null });
+
+        await expect(getUserRank(USER, PolymarketRankPeriod.OneDay)).resolves.toBeNull();
     });
 
     test('getPolymarketUserValue reads data.value from /v2/value', async () => {

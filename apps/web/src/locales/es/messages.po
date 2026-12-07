@@ -81,6 +81,9 @@ msgstr "Enviar propina"
 msgid "Invalid cast link."
 msgstr "Enlace de transmisión inválido."
 
+msgid "Sort by"
+msgstr "Ordenar por"
+
 #. placeholder {0}: resolveSourceName(x)
 msgid "Your post was sent to {0}."
 msgstr "Tu publicación fue enviada a {0}."
@@ -397,6 +400,10 @@ msgstr "A <0/>, <1/> y a {0} más les gustó tu <2>transacción</2>"
 
 msgid "Enter a new password to verify your identity."
 msgstr "Introduzca una nueva contraseña para verificar su identidad."
+
+#. placeholder {0}: pnl.display
+msgid "PnL <0>{0}</0>"
+msgstr "PyG <0>{0}</0>"
 
 msgid "Funding"
 msgstr "Financiación"
@@ -6297,6 +6304,9 @@ msgstr "No se pudo cambiar el monedero. Por favor, inténtelo de nuevo."
 msgid "Exact Score"
 msgstr "Resultado exacto"
 
+msgid "Your rank"
+msgstr "Tu posición"
+
 msgid "No holders"
 msgstr "Sin titulares"
 
@@ -7669,6 +7679,7 @@ msgid "Market categories"
 msgstr "Categorías de mercado"
 
 #. placeholder {0}: formatPerpsMarketUsd(market.volume).display
+#. placeholder {0}: volume.display
 msgid "Vol {0}"
 msgstr "Vol. {0}"
 

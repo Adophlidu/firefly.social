@@ -96,6 +96,9 @@ for (const width of WIDTHS) {
         await page.route('**/v1/polymarket/slugs/list', (route) => fulfillCors(route, { code: 0, data: [] }));
         await page.setViewportSize({ width, height: 800 });
         await page.goto('/predictions/leaderboard', { waitUntil: 'domcontentloaded' });
+        // The first ranking is fetched on the server, past the stub; another period is fetched by the browser.
+        await expect(page.locator('[data-testid="virtuoso-item-list"] a').first()).toBeVisible({ timeout: 30_000 });
+        await page.getByText('Week', { exact: true }).click();
         await expect(page.getByText('averyveryverylongtradername0').first()).toBeVisible({ timeout: 30_000 });
 
         const result = await findOverflow(page);

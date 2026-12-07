@@ -1,5 +1,5 @@
-import { Loading } from '@dimensiondev/ui/Loading';
+import { PredictionLeaderboardSkeleton } from '#/components/Prediction/PredictionLeaderboardSkeleton.js';
 
 export default function LoadingPage() {
-    return <Loading />;
+    return <PredictionLeaderboardSkeleton />;
 }

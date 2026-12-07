@@ -78,6 +78,9 @@ msgstr "發送打賞"
 msgid "Invalid cast link."
 msgstr "無效的連結"
 
+msgid "Sort by"
+msgstr "排序方式"
+
 #. placeholder {0}: resolveSourceName(x)
 msgid "Your post was sent to {0}."
 msgstr "您的貼文已發布至 {0}。"
@@ -393,6 +396,10 @@ msgstr "<0/>、<1/> 和其他 {0} 人按赞了你的<2>交易</2>"
 
 msgid "Enter a new password to verify your identity."
 msgstr "請輸入新密碼以驗證身份。"
+
+#. placeholder {0}: pnl.display
+msgid "PnL <0>{0}</0>"
+msgstr "盈虧 <0>{0}</0>"
 
 msgid "Funding"
 msgstr "資金費"
@@ -6262,6 +6269,9 @@ msgstr "切換錢包失敗。請再試一次"
 msgid "Exact Score"
 msgstr "精確比分"
 
+msgid "Your rank"
+msgstr "你的排名"
+
 msgid "No holders"
 msgstr "暫無擁有者"
 
@@ -7627,6 +7637,7 @@ msgid "Market categories"
 msgstr "市場分類"
 
 #. placeholder {0}: formatPerpsMarketUsd(market.volume).display
+#. placeholder {0}: volume.display
 msgid "Vol {0}"
 msgstr "成交量 {0}"
 

@@ -98,11 +98,33 @@ export const mediaIconsCategory: CatalogCategory = {
                             <Swatch label="empty (CSS circle)">
                                 <Avatar size={40} alt="" src="" fallbackUrl="" />
                             </Swatch>
+                            <Swatch label="fallbackSeed">
+                                <div className="flex gap-2">
+                                    <Avatar
+                                        size={40}
+                                        alt=""
+                                        fallbackSeed="0x56687bf447db6ffa42ffe2204a05edaa20f55839"
+                                    />
+                                    <Avatar
+                                        size={40}
+                                        alt=""
+                                        fallbackSeed="0x204f72f35326db932158cba6adff0b9a1da95e14"
+                                    />
+                                    <Avatar
+                                        size={40}
+                                        alt=""
+                                        fallbackSeed="0x1f2dd6d473f3e824cd2f8a89d9c69fb96f6ad0cf"
+                                    />
+                                </div>
+                            </Swatch>
                         </SwatchGrid>
                     ),
                     usage: `import { Avatar } from '@dimensiondev/ui/Avatar';
 
-<Avatar size={40} src={profile.pfp} alt={profile.handle} />`,
+<Avatar size={40} src={profile.pfp} alt={profile.handle} />
+
+// Lists of wallets, where many avatars are missing: tint the default avatar per address.
+<Avatar size={40} src={trader.avatar} fallbackSeed={trader.address} />`,
                 },
             ],
         },

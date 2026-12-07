@@ -74,3 +74,9 @@ export const FALLBACK_MINIAPP_DARK = wrapGlyph(1080, 720, 'translate(468 288) sc
 
 export const FALLBACK_AVATAR_LIGHT = buildAvatarFallback('#ececec', '#c4c4c4');
 export const FALLBACK_AVATAR_DARK = buildAvatarFallback('#2e2e2e', '#555');
+
+/** The default avatar on a colour derived from `seed` (an address), so missing avatars in a list stay distinct. */
+export function buildSeededAvatarFallback(seed: string) {
+    const hue = [...seed.toLowerCase()].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) % 360_007, 7) % 360;
+    return buildAvatarFallback(`hsl(${hue},50%,62%)`, `hsl(${hue},60%,86%)`);
+}

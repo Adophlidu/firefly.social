@@ -78,6 +78,9 @@ msgstr "チップを送る"
 msgid "Invalid cast link."
 msgstr "無効なリンクです。"
 
+msgid "Sort by"
+msgstr "並べ替え"
+
 #. placeholder {0}: resolveSourceName(x)
 msgid "Your post was sent to {0}."
 msgstr "あなたの投稿が {0} に送信されました。"
@@ -393,6 +396,10 @@ msgstr "<0/>、<1/> と他 {0} 人があなたの<2>取引</2>にいいねしま
 
 msgid "Enter a new password to verify your identity."
 msgstr "本人確認のため新しいパスワードを入力してください。"
+
+#. placeholder {0}: pnl.display
+msgid "PnL <0>{0}</0>"
+msgstr "損益 <0>{0}</0>"
 
 msgid "Funding"
 msgstr "ファンディング"
@@ -6262,6 +6269,9 @@ msgstr "ウォレットの切り替えに失敗しました。もう一度お試
 msgid "Exact Score"
 msgstr "正確なスコア"
 
+msgid "Your rank"
+msgstr "あなたの順位"
+
 msgid "No holders"
 msgstr "ホルダーはいません"
 
@@ -7627,6 +7637,7 @@ msgid "Market categories"
 msgstr "マーケットカテゴリー"
 
 #. placeholder {0}: formatPerpsMarketUsd(market.volume).display
+#. placeholder {0}: volume.display
 msgid "Vol {0}"
 msgstr "出来高 {0}"
 

@@ -1,10 +1,11 @@
 'use client';
 
 import { PolymarketRankOrder, PolymarketRankPeriod } from '@dimensiondev/enums';
+import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { cn } from '@dimensiondev/utils/cn';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
 interface PredictionLeaderboardFiltersProps {
@@ -16,6 +17,7 @@ interface PredictionLeaderboardFiltersProps {
 
 export const PredictionLeaderboardFilters = memo<PredictionLeaderboardFiltersProps>(
     function PredictionLeaderboardFilters({ period, order, onPeriodChange, onOrderChange }) {
+        const { t } = useLingui();
         const PERIODS = useMemo(
             () => [
                 { value: PolymarketRankPeriod.OneDay, label: <Trans>Today</Trans> },
@@ -44,27 +46,27 @@ export const PredictionLeaderboardFilters = memo<PredictionLeaderboardFiltersPro
                         </Tab>
                     ))}
                 </Tabs>
-                <div className="ml-auto flex items-center gap-3 md:gap-2">
-                    {ORDERS.map((o) => (
-                        <ClickableButton
-                            key={o.value}
-                            onClick={() => onOrderChange(o.value)}
-                            className={cn(
-                                'group flex shrink-0 items-center justify-end gap-1 px-0 py-1 text-xs font-semibold capitalize leading-4 text-second transition-colors',
-                                o.width,
-                            )}
-                        >
-                            <span
+                <div role="group" aria-label={t`Sort by`} className="ml-auto flex items-center gap-3 md:gap-2">
+                    {ORDERS.map((o) => {
+                        const selected = order === o.value;
+                        return (
+                            <ClickableButton
+                                key={o.value}
+                                type="button"
+                                aria-pressed={selected}
+                                onClick={() => onOrderChange(o.value)}
                                 className={cn(
-                                    'overflow-hidden text-xs transition-opacity duration-200 group-hover:opacity-100',
-                                    order === o.value ? 'opacity-100' : 'opacity-0',
+                                    'flex shrink-0 items-center justify-end gap-1 rounded py-1 text-xs capitalize leading-4 transition-colors hover:text-main',
+                                    selected ? 'font-bold text-main' : 'font-medium text-second',
+                                    o.width,
                                 )}
                             >
-                                ▼
-                            </span>
-                            <span>{o.label}</span>
-                        </ClickableButton>
-                    ))}
+                                {/* Faint rather than hidden when unselected: touch has no hover to reveal it. */}
+                                <ArrowDownIcon className={cn('size-3 shrink-0', { 'opacity-40': !selected })} />
+                                <span>{o.label}</span>
+                            </ClickableButton>
+                        );
+                    })}
                 </div>
             </div>
         );

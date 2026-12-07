@@ -80,6 +80,9 @@ msgstr "Send a tip"
 msgid "Invalid cast link."
 msgstr "Invalid cast link."
 
+msgid "Sort by"
+msgstr "Sort by"
+
 #. placeholder {0}: resolveSourceName(x)
 msgid "Your post was sent to {0}."
 msgstr "Your post was sent to {0}."
@@ -396,6 +399,10 @@ msgstr "<0/>, <1/> and {0} others liked your <2>transaction</2>"
 
 msgid "Enter a new password to verify your identity."
 msgstr "Enter a new password to verify your identity."
+
+#. placeholder {0}: pnl.display
+msgid "PnL <0>{0}</0>"
+msgstr "PnL <0>{0}</0>"
 
 msgid "Funding"
 msgstr "Funding"
@@ -6296,6 +6303,9 @@ msgstr "Failed to switch wallet. Please try again"
 msgid "Exact Score"
 msgstr "Exact Score"
 
+msgid "Your rank"
+msgstr "Your rank"
+
 msgid "No holders"
 msgstr "No holders"
 
@@ -7668,6 +7678,7 @@ msgid "Market categories"
 msgstr "Market categories"
 
 #. placeholder {0}: formatPerpsMarketUsd(market.volume).display
+#. placeholder {0}: volume.display
 msgid "Vol {0}"
 msgstr "Vol {0}"
 
