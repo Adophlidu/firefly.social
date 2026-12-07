@@ -1,0 +1,34 @@
+{
+    "title": "Mission: Back to Vice City",
+    "description": "Trade GTA 6 markets on Firefly for three ways to win a US PSN/Xbox gift card or USDC!",
+    "countdown": {
+        "endsIn": "Ends in",
+        "days": "Days",
+        "hours": "Hrs",
+        "minutes": "Min",
+        "seconds": "Sec"
+    },
+    "ticker": {
+        "liveOdds": "Live odds",
+        "viewMarkets": "View the featured prediction markets"
+    },
+    "rules": {
+        "title": "Rewards & Rules",
+        "duration": "Event Duration: Now until {endTime} UTC",
+        "body": "Trade the eligible GTA 6 Polymarket markets on Firefly for three ways to win—rank #1 in valid trading volume, finish #1 in net PnL, or get randomly drawn as 1 lucky winner among users who trade <amount>$10+</amount> on eligible markets via Firefly. Each winner gets to choose their prize: a <prize>US PSN Gift Card, US Xbox Gift Card, or the equivalent in USDC</prize>!",
+        "finalResults": "✦ Final results are subject to Firefly’s official announcement.",
+        "washTrading": "✦ Wash trading or self-dealing will result in disqualification."
+    },
+    "markets": {
+        "title": "GTA 6 Featured Prediction Markets",
+        "volume": "{volume} Vol",
+        "unavailable": "Odds are unavailable right now. Open the market for details."
+    },
+    "tags": {
+        "reviews": "Reviews",
+        "milestone": "Milestone",
+        "pcRelease": "PC Release",
+        "onlineRelease": "Online Release",
+        "gameplay": "Gameplay"
+    }
+}

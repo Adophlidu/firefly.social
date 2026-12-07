@@ -1,0 +1,22 @@
+/* Scan only this folder, so no other campaign's classes end up in this stylesheet. */
+@import 'tailwindcss' source(none);
+@import './motion.css';
+@source './';
+
+@theme inline {
+    /* Same breakpoint as apps/web, where this page was designed. */
+    --breakpoint-md: 619px;
+    --font-chivo: var(--font-chivo-nf), sans-serif;
+    --font-outfit: var(--font-outfit-nf), sans-serif;
+    --font-sans: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', sans-serif;
+}
+
+body {
+    background: #120e24;
+    color: #fff;
+}
+
+/* Tailwind v4 preflight leaves buttons on the default cursor. */
+button:not(:disabled) {
+    cursor: pointer;
+}
