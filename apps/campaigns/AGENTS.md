@@ -25,4 +25,6 @@ The backend `offline_time` replaces the page with the "ended" dialog. After that
 
 ## Deploy
 
-One Vercel project, `firefly-campaigns` (`firefly-campaigns.firefly.social`), whose production branch is `main`: a merge is live at once, with no pick into `released`.
+One Vercel project, `firefly-social-campaigns` (`firefly-campaigns.firefly.social`), whose production branch is `main`: a merge is live at once, with no pick into `released`.
+
+Vercel root directory is `apps/campaigns`. `vercel.json` runs a filtered pnpm install (avoids GitHub Packages deps the app does not need) and `.vercel-config/setup.sh` builds the workspace packages that export `dist/` before `next build`. Ignored Build Step is `npx turbo-ignore`, so pushes that do not touch this app or its workspace dependencies skip the deploy.
