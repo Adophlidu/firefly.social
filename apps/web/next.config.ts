@@ -129,7 +129,6 @@ const config: NextConfig = {
         // The root layout lives under `[locale]` (for an SSR `<html lang>`), so unmatched URLs
         // need app/global-not-found.tsx.
         globalNotFound: true,
-        scrollRestoration: true,
         serverSourceMaps: false,
         // @lingui/swc-plugin 6.7.x is the line built for the swc_core Next 16.4 bundles (6.6 and
         // below target 16.3). Catalogs are compiled by @lingui/cli 6, so the default v6 ids match.
