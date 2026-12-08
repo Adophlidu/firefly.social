@@ -118,8 +118,10 @@ const RecentsList = memo(function RecentsList({
     );
 });
 
+// Not `memo()`: a server component renders this, and a memo client component there is remounted
+// with every RSC payload, which drops the state Next kept in the hidden page (#12805).
 /** `/chat/recents`: every chat thread, split into active, shared and archived, with a title search. */
-export const ChatRecentsPage = memo(function ChatRecentsPage() {
+export function ChatRecentsPage() {
     const { t } = useLingui();
     const router = useRouter();
     const [tab, setTab] = useState<RecentsTab>('active');
@@ -258,4 +260,4 @@ export const ChatRecentsPage = memo(function ChatRecentsPage() {
             </div>
         </div>
     );
-});
+}

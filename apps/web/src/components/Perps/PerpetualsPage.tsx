@@ -243,7 +243,9 @@ const PerpsMarketDetails = memo(function PerpsMarketDetails({
     );
 });
 
-export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin }: Props) {
+// Not `memo()`: a server component renders this, and a memo client component there is remounted
+// with every RSC payload, which drops the state Next kept in the hidden page (#12805).
+export function PerpetualsPage({ coin: selectedCoin }: Props) {
     const client = usePerpsClient();
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -478,6 +480,14 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
         if (tradeSide === 'long') buyIntent();
         else sellIntent();
     }, [buyIntent, isLogin, sellIntent, setTradeSide, tradeSide]);
+    // Next hides this page instead of unmounting it, so the next visit's link needs a fresh guard. Not
+    // reset when the param clears: it flips back for a moment while the URL updates.
+    useEffect(
+        () => () => {
+            consumedTradeSideRef.current = false;
+        },
+        [],
+    );
     const handleOrderBookPriceSelect = useCallback(
         (limitPrice: string, side: 'ask' | 'bid') =>
             void handleWalletIntent(
@@ -794,4 +804,4 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
             </div>
         </div>
     );
-});
+}

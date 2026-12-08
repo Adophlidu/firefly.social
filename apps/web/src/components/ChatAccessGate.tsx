@@ -96,7 +96,9 @@ function GateOverlay({ children }: { children: ReactNode }) {
     );
 }
 
-export const ChatAccessGate = memo(function ChatAccessGate({ children }: { children: ReactNode }) {
+// Not `memo()`: a server component renders this, and a memo client component there is remounted
+// with every RSC payload, which drops the state Next kept in the hidden page (#12805).
+export function ChatAccessGate({ children }: { children: ReactNode }) {
     const pathname = usePathname();
     // Public share snapshots are readable without access (the share id is
     // the credential); still paint the ambient layer behind the iframe.
@@ -180,4 +182,4 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
             <ChatInviteCodeModal />
         </GateOverlay>
     );
-});
+}

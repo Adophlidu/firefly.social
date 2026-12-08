@@ -3,7 +3,7 @@
 import { Source } from '@dimensiondev/enums';
 import type { FireflyAccountProfile, FireflyProfile, WalletProfiles } from '@dimensiondev/types/firefly';
 import { t } from '@lingui/core/macro';
-import { memo, type ReactNode, useMemo } from 'react';
+import { type ReactNode, useMemo } from 'react';
 
 import { FireflyAccountCard } from '#/components/FireflyProfile/FireflyAccountCard.js';
 import { FireflyProfileTabs } from '#/components/FireflyProfile/FireflyProfileTabs.js';
@@ -20,7 +20,9 @@ import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID
 
 const OWN_PROFILE_CONTEXT = { kind: 'ownProfile' } as const;
 
-export const FireflyProfileLayout = memo(function FireflyProfileLayout({
+// Not `memo()`: a server component renders this, and a memo client component there is remounted
+// with every RSC payload, which drops the state Next kept in the hidden page (#12805).
+export function FireflyProfileLayout({
     account,
     relatedProfile,
     children,
@@ -76,4 +78,4 @@ export const FireflyProfileLayout = memo(function FireflyProfileLayout({
             </FireflyProfileContext>
         </ProfileContextProvider>
     );
-});
+}

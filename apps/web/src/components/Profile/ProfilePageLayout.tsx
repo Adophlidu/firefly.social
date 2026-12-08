@@ -207,7 +207,9 @@ const ClientResolvedProfileLayout = memo(function ClientResolvedProfileLayout({
     );
 });
 
-export const ProfilePageLayout = memo(function ProfilePageLayout({
+// Not `memo()`: a server component renders this, and a memo client component there is remounted
+// with every RSC payload, which drops the state Next kept in the hidden page (#12805).
+export function ProfilePageLayout({
     children,
     pageData,
     requestedLoginSource,
@@ -257,4 +259,4 @@ export const ProfilePageLayout = memo(function ProfilePageLayout({
             {children}
         </ProfileScaffold>
     );
-});
+}

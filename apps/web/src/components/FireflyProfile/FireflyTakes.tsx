@@ -3,15 +3,17 @@
 import { ScrollListKey } from '@dimensiondev/enums';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
-import { memo, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { TakesList } from '#/components/Takes/TakesList.js';
 import { useFireflyProfile } from '#/contexts/FireflyProfileContext.js';
 import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import { useFireflyLensProfileStore } from '#/store/useProfileStore/useFireflyLensProfileStore.js';
 
+// Not `memo()`: a server component renders this, and a memo client component there is remounted
+// with every RSC payload, which drops the state Next kept in the hidden page (#12805).
 /** The Takes this Firefly account published through its Firefly Lens account. */
-export const FireflyTakes = memo(function FireflyTakes() {
+export function FireflyTakes() {
     const { lensAccount: profileLensAccount, isOwner } = useFireflyProfile();
     // The profile response can miss an account the owner already has a session for.
     const ownLensAccount = useFireflyLensProfileStore.use.currentProfile()?.profileId;
@@ -31,4 +33,4 @@ export const FireflyTakes = memo(function FireflyTakes() {
             emptySize="md"
         />
     );
-});
+}

@@ -3,7 +3,7 @@
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
-import { memo, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { SectionErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { FireflyPerpsPositions } from '#/components/FireflyProfile/FireflyPerps.js';
@@ -40,7 +40,9 @@ function AssetsContent({ filter }: { filter: FireflyAssetsFilter }) {
     }
 }
 
-export const FireflyAssets = memo(function FireflyAssets({ filter: routeFilter }: { filter: FireflyAssetsFilter }) {
+// Not `memo()`: a server component renders this, and a memo client component there is remounted
+// with every RSC payload, which drops the state Next kept in the hidden page (#12805).
+export function FireflyAssets({ filter: routeFilter }: { filter: FireflyAssetsFilter }) {
     const [filter, setFilter] = useFireflyProfileFilter(FireflyProfileTab.Assets, routeFilter);
     return (
         <>
@@ -55,4 +57,4 @@ export const FireflyAssets = memo(function FireflyAssets({ filter: routeFilter }
             </SectionErrorBoundary>
         </>
     );
-});
+}

@@ -103,7 +103,9 @@ const ModuleCard = memo(function ModuleCard({
     );
 });
 
-export const FireflyPortfolio = memo(function FireflyPortfolio() {
+// Not `memo()`: a server component renders this, and a memo client component there is remounted
+// with every RSC payload, which drops the state Next kept in the hidden page (#12805).
+export function FireflyPortfolio() {
     const { evmAddress, solanaAddress, isOwner } = useFireflyProfile();
     const address = evmAddress ?? solanaAddress;
     const [range, setRange] = useState<PortfolioRange>('1D');
@@ -224,4 +226,4 @@ export const FireflyPortfolio = memo(function FireflyPortfolio() {
             </div>
         </div>
     );
-});
+}
