@@ -196,6 +196,8 @@ export enum IframeBridgeMethod {
     REPOST_TWITTER = 'repost_twitter',
     /** Hotpot (and similar iframes) ask whether the host has a usable X session, so they can gate X actions. */
     IS_TWITTER_LOGGED_IN = 'is_twitter_logged_in',
+    /** An embedded page with its own language switcher asks the host to switch the whole site. */
+    CHANGE_LANGUAGE = 'change_language',
 
     // firefly.social/wallet-iframe
     FIREFLY_WALLET_NAVIGATE = 'firefly_wallet_navigate',
@@ -312,6 +314,8 @@ export interface IframeBridgeRequestArguments {
         handle: string;
     };
     [IframeBridgeMethod.IS_TWITTER_LOGGED_IN]: {};
+    /** A `Locale` value; the host ignores anything else. */
+    [IframeBridgeMethod.CHANGE_LANGUAGE]: { locale: string };
     [IframeBridgeMethod.ENQUEUE_MESSAGE]: {
         type: 'success' | 'error' | 'info' | 'warning';
         message: string;
@@ -493,6 +497,7 @@ export interface IframeBridgeResponseResult {
     [IframeBridgeMethod.REPOST_TWITTER]: { reposted: true } | null;
     /** Whether the host currently has an X session that can follow / repost. */
     [IframeBridgeMethod.IS_TWITTER_LOGGED_IN]: { loggedIn: boolean };
+    [IframeBridgeMethod.CHANGE_LANGUAGE]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_OPEN]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_CLOSE]: void;

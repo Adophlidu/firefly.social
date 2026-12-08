@@ -22,6 +22,7 @@ import { memo, useEffect } from 'react';
 import { type Address, isHex, toHex, type WalletClient } from 'viem';
 import { getWalletClient } from 'wagmi/actions';
 
+import { changeCookies } from '#/actions/changeCookies.js';
 import {
     handleDmGetProfileRelation,
     handleDmOpenPreviewMedia,
@@ -330,6 +331,12 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
         },
         [IframeBridgeMethod.REPOST_TWITTER]: handleRepostTwitter,
         [IframeBridgeMethod.IS_TWITTER_LOGGED_IN]: handleIsTwitterLoggedIn,
+        [IframeBridgeMethod.CHANGE_LANGUAGE]: async ({ locale }) => {
+            // Same action as the language setting; it ignores a value that is not a Locale.
+            const data = new FormData();
+            data.append('locale', locale);
+            await changeCookies(data);
+        },
         [IframeBridgeMethod.FOLLOW_TWITTER]: async (
             params: IframeBridgeRequestArguments[IframeBridgeMethod.FOLLOW_TWITTER],
         ) => {

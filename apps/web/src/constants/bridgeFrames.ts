@@ -56,6 +56,7 @@ export const BRIDGE_FRAME_PERMISSIONS: Readonly<Record<BridgeFrameKind, readonly
         IframeBridgeMethod.FOLLOW_TWITTER,
         IframeBridgeMethod.REPOST_TWITTER,
         IframeBridgeMethod.IS_TWITTER_LOGGED_IN,
+        IframeBridgeMethod.CHANGE_LANGUAGE,
         IframeBridgeMethod.FIREFLY_WALLET_OPEN,
         IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE,
         IframeBridgeMethod.FIREFLY_WALLET_NOTIFY,

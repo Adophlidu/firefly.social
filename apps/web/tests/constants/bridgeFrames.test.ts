@@ -18,4 +18,8 @@ describe('BRIDGE_FRAME_PERMISSIONS', () => {
             IframeBridgeMethod.CHAT_OPEN_PERPS_ORDER,
         ]);
     });
+
+    it('lets campaign pages switch the site language', () => {
+        expect(BRIDGE_FRAME_PERMISSIONS.activity).toContain(IframeBridgeMethod.CHANGE_LANGUAGE);
+    });
 });

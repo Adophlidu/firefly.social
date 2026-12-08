@@ -172,6 +172,9 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
             [IframeBridgeMethod.IS_TWITTER_LOGGED_IN]: async () => {
                 throw new Error('Not implemented');
             },
+            [IframeBridgeMethod.CHANGE_LANGUAGE]: async () => {
+                throw new Error('Not implemented');
+            },
             [IframeBridgeMethod.LOGIN]: async () => {
                 throw new Error('Not implemented');
             },

@@ -24,6 +24,7 @@ const REQUEST_ONLY_METHODS = [
     IframeBridgeMethod.COMPOSE,
     IframeBridgeMethod.ENQUEUE_MESSAGE,
     IframeBridgeMethod.NAVIGATE,
+    IframeBridgeMethod.CHANGE_LANGUAGE,
     IframeBridgeMethod.DM_OPEN_PREVIEW_MEDIA,
     IframeBridgeMethod.FIREFLY_WALLET_VISIBILITY,
     IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE,
