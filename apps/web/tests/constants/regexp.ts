@@ -7,6 +7,7 @@ import {
     CHANNEL_REGEX,
     FARCASTER_MENTION_REGEX,
     MENTION_REGEX,
+    NUMBER_STRING_REGEX,
     URL_INPUT_REGEX,
     URL_REGEX,
 } from '#/constants/regexp.js';
@@ -372,5 +373,15 @@ describe('FARCASTER_MENTION_REGEX', () => {
             const [matched] = input.match(FARCASTER_MENTION_REGEX) ?? [null];
             expect(matched).toBe(expected);
         });
+    });
+});
+
+describe('NUMBER_STRING_REGEX', () => {
+    it.each(['123', '1,000', '+1 555-0100', '1 - 2\n3'])('matches numeric-only content %j', (text) => {
+        expect(NUMBER_STRING_REGEX.test(text)).toBe(true);
+    });
+
+    it.each(['hello 123', 'Price today\n42', '42\nPrice today', '1.5'])('rejects content with text %j', (text) => {
+        expect(NUMBER_STRING_REGEX.test(text)).toBe(false);
     });
 });

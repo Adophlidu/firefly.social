@@ -32,7 +32,8 @@ export const FARCASTER_TOKEN_PATH_RE = /^\/~\/c\/([^:]+):(0x[a-fA-F0-9]{40})$/;
 export const BIO_TWITTER_PROFILE_REGEX = /([^\s]+)\.twitter/;
 export const TWITTER_NORMAL_AVATAR = /^https:\/\/pbs\.twimg\.com.*_normal(\.\w+)$/;
 
-export const NUMBER_STRING_REGEX = /^[0-9\s+-,]+$/m;
+// The whole string is digits, whitespace and + , - (e.g. "1,000", "+1 555-0100"). No `m` flag: one numeric line must not mark a whole post as numeric.
+export const NUMBER_STRING_REGEX = /^[\d\s+,-]+$/;
 
 export const TWEET_REGEX = /https:\/\/(x\.com|twitter\.com)\/([a-zA-Z0-9_]*)\/status\/(\d+)/;
 

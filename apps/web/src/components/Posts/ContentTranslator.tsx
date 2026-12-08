@@ -19,7 +19,6 @@ import { detectLanguage } from '#/services/detectLanguage.js';
 import type { Language } from '#/types/language.js';
 
 function isValidContentToTranslate(content: string) {
-    NUMBER_STRING_REGEX.lastIndex = 0;
     if (!trimify(content) || NUMBER_STRING_REGEX.test(content)) return false;
     return true;
 }
@@ -57,6 +56,10 @@ export const ContentTranslator = memo<ContentWithTranslatorProps>(function Conte
         const originalLanguage = detectedLanguage || translationConfig.original;
 
         return {
+            // The backend only reports a language it is confident about (score > 0.8), so a match
+            // means the post is already in the target language and the translation would repeat it.
+            isSameLanguage:
+                !!detectedLanguage && detectedLanguage.toLowerCase() === translationConfig.target!.toLowerCase(),
             contentLanguage: originalLanguage ? getLangNameFromLocal(originalLanguage) : undefined,
             translatedText: first(translations)?.text,
         };
@@ -67,7 +70,7 @@ export const ContentTranslator = memo<ContentWithTranslatorProps>(function Conte
         handleDetect();
     }, [content, isLogin, handleDetect]);
 
-    if (!isLogin || !translationConfig.target) return null;
+    if (!isLogin || !translationConfig.target || data?.isSameLanguage) return null;
 
     const translatedText = data?.translatedText;
     const contentLanguage = data?.contentLanguage;
@@ -86,10 +89,7 @@ export const ContentTranslator = memo<ContentWithTranslatorProps>(function Conte
         <>
             <div className="my-1.5 text-sm text-highlight">
                 {translatedText ? (
-                    <ClickableButton
-                        onClick={() => setCollapsed(true)}
-                        aria-label={contentLanguage ? `Translated from ${contentLanguage}` : 'Translated'}
-                    >
+                    <ClickableButton onClick={() => setCollapsed(true)}>
                         {contentLanguage ? <Trans>Translated from {contentLanguage}</Trans> : <Trans>Translated</Trans>}
                     </ClickableButton>
                 ) : loading ? (
@@ -97,10 +97,7 @@ export const ContentTranslator = memo<ContentWithTranslatorProps>(function Conte
                         <Trans>Translating...</Trans>
                     </span>
                 ) : (
-                    <ClickableButton
-                        onClick={handleTranslate}
-                        aria-label={error ? 'Failed to translate post. Please retry later.' : 'Translate post'}
-                    >
+                    <ClickableButton onClick={handleTranslate}>
                         {error ? (
                             <Trans>Failed to translate post. Please retry later.</Trans>
                         ) : (
