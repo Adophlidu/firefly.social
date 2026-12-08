@@ -9481,6 +9481,9 @@ msgstr "아티클에 좋아요를 눌렀습니다."
 msgid "Allowance token"
 msgstr "허용량 토큰"
 
+msgid "Explore without signing in"
+msgstr "로그인 없이 둘러보기"
+
 msgid "This can’t be undone, and the scheduled send will be cancelled."
 msgstr "이 작업은 취소할 수 없으며 예약 전송이 취소됩니다."
 

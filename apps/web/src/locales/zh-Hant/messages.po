@@ -9481,6 +9481,9 @@ msgstr "按赞成功。"
 msgid "Allowance token"
 msgstr "授權代幣"
 
+msgid "Explore without signing in"
+msgstr "不登入，先逛逛"
+
 msgid "This can’t be undone, and the scheduled send will be cancelled."
 msgstr "此操作無法撤銷，預約發送將被取消。"
 
