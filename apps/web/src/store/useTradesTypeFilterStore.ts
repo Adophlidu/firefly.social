@@ -8,6 +8,7 @@ export enum TradesFilterNamespace {
     Profile = 'profile',
     Following = 'following',
     Discover = 'discover',
+    Token = 'token',
 }
 
 /**
@@ -28,6 +29,7 @@ const useStateStore = create<FilterState, [['zustand/persist', unknown], ['zusta
                 [TradesFilterNamespace.Profile]: [],
                 [TradesFilterNamespace.Following]: [],
                 [TradesFilterNamespace.Discover]: [],
+                [TradesFilterNamespace.Token]: [],
             },
             setTypes: (namespace, types) =>
                 set((state) => {

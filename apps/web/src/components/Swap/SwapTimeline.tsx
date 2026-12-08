@@ -53,7 +53,8 @@ export type SwapTimelineProps = {
     onActivitiesUpdate?: (data: SwapActivity[]) => void;
 } & (
     | {
-          address: string;
+          /** One wallet, or every wallet of one person. */
+          address: string | string[];
           isFollowing?: false;
       }
     | {
@@ -86,9 +87,9 @@ export function SwapTimeline({
         queryKey,
         networkMode: 'always',
         queryFn: async ({ pageParam }) => {
-            if ((isFollowing && !isLogin) || (!isFollowing && !address)) return null;
+            if ((isFollowing && !isLogin) || (!isFollowing && !address?.length)) return null;
 
-            if (!isFollowing && address) {
+            if (!isFollowing && address?.length) {
                 return getSwapTimelineByAddress(
                     address,
                     chainId ? [chainId] : [],

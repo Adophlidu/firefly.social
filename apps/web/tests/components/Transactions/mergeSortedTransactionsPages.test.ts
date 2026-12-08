@@ -67,4 +67,13 @@ describe('mergeSortedTransactionsPages', () => {
 
         expect(result.map((item) => item.timestamp)).toEqual([90, 50]);
     });
+
+    test('a custom renderable check replaces the feed-surface one', () => {
+        const result = mergeSortedTransactionsPages(
+            [page([fakeItem(Source.Perps, 100), fakeItem(Source.Prediction, 90)], null)],
+            (item) => item.source === Source.Perps,
+        );
+
+        expect(result.map((item) => item.source)).toEqual([Source.Perps]);
+    });
 });

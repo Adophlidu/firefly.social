@@ -1,18 +1,16 @@
 'use client';
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { TrendingDownIcon } from '@dimensiondev/icons/TrendingDownIcon';
+import { TrendingUpIcon } from '@dimensiondev/icons/TrendingUpIcon';
 import type { PerpsOrderDirection } from '@dimensiondev/iframe-bridge';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
-import { fetchPerpsCard } from '@dimensiondev/ui/perpsCardFetch';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
-import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
 import { useOpenPerpsOrder } from '#/components/Perps/hooks/useOpenPerpsOrder.js';
-import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
-import { STALE_TIMES } from '#/constants/query.js';
-import { isTokenPerpsMarket } from '#/helpers/perps/isTokenPerpsMarket.js';
+import { useTokenPerpsCoin } from '#/components/TokenProfile/useTokenPerpsCoin.js';
 import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
 
 interface Props {
@@ -22,29 +20,25 @@ interface Props {
 
 /** Long / Short shortcuts into the perps order form, for tokens that have a Hyperliquid market. */
 export const TokenPerpsButtons = memo(function TokenPerpsButtons({ token, className }: Props) {
-    const coin = token.symbol.toUpperCase();
-    // The rank and CoinGecko checks need no market data, so most token pages never ask Hyperliquid.
-    const isCandidate = FEATURE_FLAGS.perpetuals && isTokenPerpsMarket(token, token.price);
-    const { data: market } = useQuery({
-        queryKey: ['token-perps-market', coin],
-        queryFn: ({ signal }) => fetchPerpsCard({ coin }, signal),
-        enabled: isCandidate,
-        staleTime: STALE_TIMES.MINUTE_5,
-    });
+    const coin = useTokenPerpsCoin(token);
     const openPerpsOrder = useOpenPerpsOrder();
     const [{ loading }, handleOpen] = useAsyncFn(
-        (direction: PerpsOrderDirection) => openPerpsOrder(coin, direction),
+        async (direction: PerpsOrderDirection) => {
+            if (coin) await openPerpsOrder(coin, direction);
+        },
         [openPerpsOrder, coin],
     );
 
-    if (!isCandidate || !isTokenPerpsMarket(token, market?.markPriceUsd)) return null;
+    if (!coin) return null;
 
     return (
         <div className={cn('flex items-center gap-1', className)}>
             <ActionButton variant="success" size="pill" disabled={loading} onClick={() => handleOpen('buy')}>
+                <TrendingUpIcon width={16} height={16} aria-hidden />
                 <Trans>Long</Trans>
             </ActionButton>
             <ActionButton variant="danger" size="pill" disabled={loading} onClick={() => handleOpen('sell')}>
+                <TrendingDownIcon width={16} height={16} aria-hidden />
                 <Trans>Short</Trans>
             </ActionButton>
         </div>

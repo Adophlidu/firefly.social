@@ -160,3 +160,45 @@ export function getProfileTransactions(
 
     return fetcher(source, pageParam, chainId, signal);
 }
+
+export interface TokenTransactionsScope {
+    tokenAddress: string;
+    /** The Hyperliquid coin of the token's own market. */
+    coin: string;
+    /** People the viewer follows instead of one wallet. */
+    following: boolean;
+    /** The wallets whose swaps are listed; may be Solana addresses. */
+    swapAddresses?: string[];
+    /** The wallets whose perps trades are listed; Hyperliquid accounts are EVM addresses. */
+    perpsAddresses?: string[];
+}
+
+/** One page of a token detail page's trades: swaps of the token, or perps trades of its market. */
+export function getTokenTransactions(
+    source: DiscoverTransactionsSource,
+    scope: TokenTransactionsScope,
+    pageParam?: string,
+    chainId?: number,
+    signal?: AbortSignal,
+) {
+    const { tokenAddress, coin, following, swapAddresses, perpsAddresses } = scope;
+    const fetcher = createTransactionsFetcher(
+        (indicator, chainId, fetchSignal) => {
+            const chains = chainId ? [chainId] : [];
+            if (following) return getFollowingSwapsFeed(chains, tokenAddress, indicator, undefined, fetchSignal);
+            if (!swapAddresses?.length) {
+                return Promise.resolve(createPageable([] as SwapActivity[], createIndicator(indicator)));
+            }
+            return getSwapTimelineByAddress(swapAddresses, chains, tokenAddress, indicator, undefined, fetchSignal);
+        },
+        (indicator) => Promise.resolve(createPageable([] as BetsActivity[], createIndicator(indicator))),
+        (indicator, fetchSignal) => {
+            if (following) return getFollowingPerpsFeed(coin, indicator, undefined, fetchSignal);
+            if (!perpsAddresses?.length)
+                return Promise.resolve(createPageable([] as PerpsActivity[], createIndicator(indicator)));
+            return getPerpsTimelineByAddress(perpsAddresses, coin, indicator, undefined, fetchSignal);
+        },
+    );
+
+    return fetcher(source, pageParam, chainId, signal);
+}

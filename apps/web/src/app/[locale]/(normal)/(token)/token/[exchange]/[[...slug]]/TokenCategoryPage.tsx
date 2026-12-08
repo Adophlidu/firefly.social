@@ -57,7 +57,13 @@ export function TokenCategoryPage(props: TokenPageProps) {
             // Use explicit chain id for native token to distinguish between evm chains.
             const txChainId = tokenId && !updatedChainId && !tokenAddress ? coinChainId : updatedChainId;
             return (
-                <Transactions chainId={txChainId} tokenAddress={tokenAddress} trader={trader} traderName={traderName} />
+                <Transactions
+                    chainId={txChainId}
+                    tokenAddress={tokenAddress}
+                    token={token}
+                    trader={trader}
+                    traderName={traderName}
+                />
             );
     }
 }

@@ -10,9 +10,14 @@ import type { TransactionsItem } from '#/providers/types/Firefly.js';
  * page lands newer items in between them. An item is safe to show only once every
  * still-active source has fetched past its timestamp; the boundary is the oldest
  * fetched timestamp among active sources that have returned anything yet.
+ *
+ * @param isRenderable replaces the feed-surface check for a list that renders swaps differently
  */
-export function mergeSortedTransactionsPages(pages: Array<Pageable<TransactionsItem, PageIndicator>>) {
-    const items = pages.flatMap((page) => page.data).filter(isRenderableTransactionsItem);
+export function mergeSortedTransactionsPages(
+    pages: Array<Pageable<TransactionsItem, PageIndicator>>,
+    isRenderable: (item: TransactionsItem) => boolean = isRenderableTransactionsItem,
+) {
+    const items = pages.flatMap((page) => page.data).filter(isRenderable);
 
     const activeSources = new Set(
         Object.keys(parseJson<Record<string, unknown>>(pages.at(-1)?.nextIndicator?.id) ?? {}),

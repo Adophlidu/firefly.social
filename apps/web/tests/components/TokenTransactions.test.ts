@@ -19,20 +19,44 @@ import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 import { Transactions } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/categories/Transactions.js';
 
 // Per-test knobs. tx drives the active subcategory (mirrors the `?tx=` search param).
-const { searchParamsMock } = vi.hoisted(() => ({
+const { searchParamsMock, perpsCoinMock, isLoginMock, myWalletsMock } = vi.hoisted(() => ({
+    isLoginMock: vi.fn<() => boolean>(),
+    myWalletsMock: vi.fn(),
     searchParamsMock: vi.fn(),
+    perpsCoinMock: vi.fn<() => string | undefined>(),
 }));
 
 // SwapTimeline is the rejecting suspense boundary under test. Stub it to a marker that surfaces
 // which branch rendered (isFollowing vs an address), so we can assert routing without booting
 // react-query.
 vi.mock('#/components/Swap/SwapTimeline.js', () => ({
-    SwapTimeline: ({ isFollowing, address }: { isFollowing?: boolean; address?: string }) =>
+    SwapTimeline: ({ isFollowing, address }: { isFollowing?: boolean; address?: string | string[] }) =>
         createElement('div', {
             'data-testid': 'swap-timeline',
             'data-is-following': isFollowing ? 'true' : 'false',
-            'data-address': address ?? '',
+            'data-address': [address ?? ''].flat().join(),
         }),
+}));
+
+// A token with its own Hyperliquid market swaps SwapTimeline for the mixed swaps + perps list.
+vi.mock('#/components/TokenProfile/useTokenPerpsCoin.js', () => ({ useTokenPerpsCoin: () => perpsCoinMock() }));
+vi.mock('#/components/Transactions/TokenTransactions.js', () => ({
+    TokenTransactions: (props: {
+        following: boolean;
+        coin: string;
+        swapAddresses?: string[];
+        perpsAddresses?: string[];
+    }) =>
+        createElement('div', {
+            'data-testid': 'token-transactions',
+            'data-following': String(props.following),
+            'data-coin': props.coin,
+            'data-swap-address': props.swapAddresses?.join() ?? '',
+            'data-perps-address': props.perpsAddresses?.join() ?? '',
+        }),
+}));
+vi.mock('#/components/Transactions/TradesTypeFilter.js', () => ({
+    TradesTypeFilter: createTestIdComponent('trades-type-filter'),
 }));
 
 // foxact's noSSR() only bails when `window` is undefined, so in jsdom the wrapped and unwrapped
@@ -62,11 +86,13 @@ vi.mock('next/navigation.js', () => ({
     useSearchParams: () => searchParamsMock(),
 }));
 
-vi.mock('#/hooks/useAccountByNetwork.js', () => ({
-    useWalletAccountAll: () => ({
-        ethereum: { address: '0xeth0000', chainId: 1, isConnected: true },
-        solana: { address: '0xsol0000', chainId: 101, isConnected: false },
-    }),
+// My Trades reads the wallets bound to the signed-in account, not the connected one.
+vi.mock('#/components/TokenProfile/useMyTradeWallets.js', () => ({
+    useMyTradeWallets: () => myWalletsMock(),
+}));
+vi.mock('#/hooks/useIsLoginFirefly.js', () => ({ useIsLoginFirefly: () => isLoginMock() }));
+vi.mock('@dimensiondev/ui/NoResultsFallback', () => ({
+    NoResultsFallback: createTestIdComponent('no-results-fallback'),
 }));
 
 vi.mock('#/helpers/getStampAvatarByProfileId.js', () => ({
@@ -94,6 +120,7 @@ function renderTransactions(props: { trader?: string; traderName?: string; chain
         createElement(Transactions, {
             chainId: props.chainId ?? 1,
             tokenAddress: props.tokenAddress ?? '0xgho',
+            token: null,
             trader: props.trader,
             traderName: props.traderName,
         }),
@@ -101,6 +128,8 @@ function renderTransactions(props: { trader?: string; traderName?: string; chain
 }
 
 beforeEach(() => {
+    isLoginMock.mockReturnValue(true);
+    myWalletsMock.mockReturnValue({ evm: ['0xeth0000', '0xeth0001'], solana: ['0xsol0000'], isLoading: false });
     // The sub-filter Tabs use ResizeObserver; jsdom does not provide it.
     globalThis.ResizeObserver = class {
         observe() {}
@@ -112,6 +141,7 @@ beforeEach(() => {
 afterEach(() => {
     cleanup();
     searchParamsMock.mockReset();
+    perpsCoinMock.mockReset();
 });
 
 describe('Transactions — swap-timeline branches are client-only (React #419 fix)', () => {
@@ -135,7 +165,29 @@ describe('Transactions — swap-timeline branches are client-only (React #419 fi
         const timeline = document.querySelector('[data-testid="swap-timeline"]');
         expect(timeline).not.toBeNull();
         expect(timeline?.getAttribute('data-is-following')).toBe('false');
-        expect(timeline?.getAttribute('data-address')).toBe('0xeth0000');
+        expect(timeline?.getAttribute('data-address')).toBe('0xeth0000,0xeth0001');
+    });
+
+    test('Mine signed out asks to sign in instead of reading the connected wallet', () => {
+        setSearchParam('mine');
+        isLoginMock.mockReturnValue(false);
+        myWalletsMock.mockReturnValue({ evm: [], solana: [], isLoading: false });
+
+        renderTransactions({});
+
+        expect(document.querySelector('[data-testid="not-login-fallback"]')).not.toBeNull();
+        expect(document.querySelector('[data-testid="swap-timeline"]')).toBeNull();
+    });
+
+    test('Mine signed in without a bound wallet shows the empty state', () => {
+        setSearchParam('mine');
+        myWalletsMock.mockReturnValue({ evm: [], solana: [], isLoading: false });
+
+        renderTransactions({});
+
+        expect(document.querySelector('[data-testid="no-results-fallback"]')).not.toBeNull();
+        expect(document.querySelector('[data-testid="not-login-fallback"]')).toBeNull();
+        expect(document.querySelector('[data-testid="swap-timeline"]')).toBeNull();
     });
 
     test('Trader branch renders through NoSSR', () => {
@@ -148,5 +200,58 @@ describe('Transactions — swap-timeline branches are client-only (React #419 fi
         expect(timeline).not.toBeNull();
         expect(timeline?.getAttribute('data-is-following')).toBe('false');
         expect(timeline?.getAttribute('data-address')).toBe('0xtrader');
+    });
+});
+
+describe('Transactions — a token with a Hyperliquid market lists perps trades too', () => {
+    const TRADER = '0x1111111111111111111111111111111111111111';
+
+    test('no market: the swap list stays and no type filter is offered', () => {
+        setSearchParam(null);
+
+        renderTransactions({});
+
+        expect(document.querySelector('[data-testid="token-transactions"]')).toBeNull();
+        expect(document.querySelector('[data-testid="trades-type-filter"]')).toBeNull();
+    });
+
+    test('Following renders the mixed list through NoSSR, with the type filter', () => {
+        setSearchParam(null);
+        perpsCoinMock.mockReturnValue('ETH');
+
+        renderTransactions({});
+
+        const list = document.querySelector('[data-testid="no-ssr"] [data-testid="token-transactions"]');
+        expect(list?.getAttribute('data-following')).toBe('true');
+        expect(list?.getAttribute('data-coin')).toBe('ETH');
+        expect(document.querySelector('[data-testid="swap-timeline"]')).toBeNull();
+        expect(document.querySelector('[data-testid="trades-type-filter"]')).not.toBeNull();
+    });
+
+    test('Mine on a Solana token reads swaps from the Solana wallets and perps from the EVM wallets', () => {
+        setSearchParam('mine');
+        perpsCoinMock.mockReturnValue('SOL');
+
+        renderTransactions({ chainId: 101 });
+
+        const list = document.querySelector('[data-testid="token-transactions"]');
+        expect(list?.getAttribute('data-swap-address')).toBe('0xsol0000');
+        expect(list?.getAttribute('data-perps-address')).toBe('0xeth0000,0xeth0001');
+    });
+
+    test('Trader passes an EVM trader to both sources and keeps a non-EVM one out of perps', () => {
+        setSearchParam(null);
+        perpsCoinMock.mockReturnValue('ETH');
+
+        renderTransactions({ trader: TRADER });
+        let list = document.querySelector('[data-testid="token-transactions"]');
+        expect(list?.getAttribute('data-swap-address')).toBe(TRADER);
+        expect(list?.getAttribute('data-perps-address')).toBe(TRADER);
+        cleanup();
+
+        renderTransactions({ trader: 'SoLTrader1111' });
+        list = document.querySelector('[data-testid="token-transactions"]');
+        expect(list?.getAttribute('data-swap-address')).toBe('SoLTrader1111');
+        expect(list?.getAttribute('data-perps-address')).toBe('');
     });
 });
