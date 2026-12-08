@@ -114,9 +114,9 @@ describe('AddEmailReminderBanner', () => {
         expect(captureEmailReminderClickEvent).toHaveBeenCalledTimes(1);
     });
 
-    test('dismissing hides the banner for that account, also after a reload', () => {
+    test('skipping hides the banner for that account, also after a reload', () => {
         const { container } = render(<AddEmailReminderBanner />);
-        fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
 
         expect(container.firstChild).toBeNull();
         expect(localStorage.getItem('firefly:email-reminder-dismissed')).toContain('account-1');

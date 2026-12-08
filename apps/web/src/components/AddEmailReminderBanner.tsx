@@ -3,9 +3,8 @@
 import { Source } from '@dimensiondev/enums';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
-import { Alert, AlertAction, AlertDescription, AlertDismiss, AlertTitle } from '@dimensiondev/ui/Alert';
+import { Alert, AlertAction, AlertDescription, AlertTitle } from '@dimensiondev/ui/Alert';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
-import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
@@ -83,15 +82,18 @@ export const AddEmailReminderBanner = memo(function AddEmailReminderBanner({ cla
                 >
                     <Trans>Add email</Trans>
                 </ActionButton>
+                <ActionButton
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => {
+                        if (!accountId) return;
+                        dismissEmailReminder(accountId);
+                        setDismissedAccount(accountId);
+                    }}
+                >
+                    <Trans>Skip</Trans>
+                </ActionButton>
             </AlertAction>
-            <AlertDismiss
-                label={t`Dismiss`}
-                onClick={() => {
-                    if (!accountId) return;
-                    dismissEmailReminder(accountId);
-                    setDismissedAccount(accountId);
-                }}
-            />
         </Alert>
     );
 });
