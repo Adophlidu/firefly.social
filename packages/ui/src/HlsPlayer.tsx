@@ -10,13 +10,46 @@ import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
-import Hls from 'hls.js';
+import Hls, { FetchLoader, type LoaderContext } from 'hls.js';
 import { type ChangeEvent, type CSSProperties, memo, useCallback, useEffect, useRef, useState } from 'react';
 
 import { touchTargetClassName } from '#/touchTargetClassName.js';
 
 /** Stream relay fallback when rate-limited: finite `endN.ts` playlist that 404s. */
 const STALE_END_PLAYLIST_SEGMENT = /end\d+\.ts/i;
+
+// X's video CDN returns 403 when a cross-origin Referer is sent, while the document
+// keeps strict-origin-when-cross-origin for Google One Tap and embeds. Neither <video>
+// nor XMLHttpRequest supports referrerPolicy, so HlsPlayer loads these hosts via fetch.
+const NO_REFERRER_MEDIA_HOSTS = new Set(['video.twimg.com']);
+
+export function isNoReferrerMediaUrl(url: string): boolean {
+    try {
+        const parsed = new URL(url);
+        return (
+            (parsed.protocol === 'https:' || parsed.protocol === 'http:') &&
+            NO_REFERRER_MEDIA_HOSTS.has(parsed.hostname.toLowerCase())
+        );
+    } catch {
+        return false;
+    }
+}
+
+export function createNoReferrerHlsRequest(context: LoaderContext, initParams: RequestInit): Request {
+    return new Request(context.url, { ...initParams, referrerPolicy: 'no-referrer' });
+}
+
+export async function fetchMediaBlobUrl(url: string, signal: AbortSignal): Promise<string> {
+    const response = await fetch(url, { referrerPolicy: 'no-referrer', signal });
+    if (!response.ok) {
+        throw new Error(`Media request failed with status ${response.status}`);
+    }
+    const blob = await response.blob();
+    if (signal.aborted) {
+        throw new DOMException('Aborted', 'AbortError');
+    }
+    return URL.createObjectURL(blob);
+}
 
 function isStaleStreamEndSegmentUrl(url: string): boolean {
     return STALE_END_PLAYLIST_SEGMENT.test(url);
@@ -120,6 +153,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
 }) {
     const videoRef = useRef<HTMLVideoElement>(null);
     const hlsRef = useRef<Hls | null>(null);
+    const mediaCleanupRef = useRef<(() => void) | null>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const networkRetriesRef = useRef(0);
     const liveErrorSinceRef = useRef<number | null>(null);
@@ -147,15 +181,30 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
     const [isBuffering, setIsBuffering] = useState(false);
     const [showControls, setShowControls] = useState(false);
     const [hasInteracted, setHasInteracted] = useState(false);
+    const hasInteractedRef = useRef(false);
+    hasInteractedRef.current = hasInteracted;
+    const inViewRef = useRef(false);
     const [isFullscreen, setIsFullscreen] = useState(false);
     // Non-live players exist only near the viewport: no manifest fetch or hls timers for off-screen rows.
     const [nearView, setNearView] = useState(mode === 'live');
     const controlsTimeoutRef = useRef<number | null>(null);
 
+    const attemptViewportAutoPlay = useCallback(() => {
+        const video = videoRef.current;
+        if (!video || hasInteractedRef.current || !inViewRef.current || document.hidden) return;
+        video.muted = true;
+        video.play()?.catch(() => {
+            video.muted = true;
+            video.play()?.catch(() => {});
+        });
+    }, []);
+
     const initPlayer = useCallback(() => {
         const video = videoRef.current;
         if (!video || !nearView) return;
 
+        mediaCleanupRef.current?.();
+        mediaCleanupRef.current = null;
         if (hlsRef.current) {
             hlsRef.current.destroy();
             hlsRef.current = null;
@@ -175,12 +224,19 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
         loadStartedRef.current = false;
 
         const isM3U8 = src.toLowerCase().includes('.m3u8');
+        const needsNoReferrer = isNoReferrerMediaUrl(src);
 
         if (isM3U8 && Hls.isSupported()) {
             const hls = new Hls({
                 enableWorker: true,
                 // The ESM build has no inlined worker, so without a path hls.js demuxes on the main thread.
                 workerPath: HLS_WORKER_URL,
+                ...(needsNoReferrer && typeof fetch === 'function' && typeof ReadableStream === 'function'
+                    ? {
+                          loader: FetchLoader,
+                          fetchSetup: createNoReferrerHlsRequest,
+                      }
+                    : {}),
                 // Low-latency mode chases the live edge aggressively, which hammers a
                 // flaky CDN; disable it so we keep a small cushion and tolerate gaps.
                 lowLatencyMode: false,
@@ -234,6 +290,8 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 if (autoPlay && !enableViewportAutoPlay) {
                     video.muted = true;
                     video.play()?.catch(() => setIsPlaying(false));
+                } else if (enableViewportAutoPlay) {
+                    attemptViewportAutoPlay();
                 }
             });
 
@@ -328,14 +386,14 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
             return;
         } else {
             // Standard video (webm, mp4) or Native HLS support
-            video.src = src;
-
             const onLoadedMetadata = () => {
                 setLoading(false);
                 if (resumeAtRef.current) video.currentTime = resumeAtRef.current;
                 if (autoPlay && !enableViewportAutoPlay) {
                     video.muted = true;
                     video.play()?.catch(() => setIsPlaying(false));
+                } else if (enableViewportAutoPlay) {
+                    attemptViewportAutoPlay();
                 }
             };
 
@@ -347,17 +405,49 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
             video.addEventListener('loadedmetadata', onLoadedMetadata);
             video.addEventListener('error', onVideoError);
 
-            return () => {
+            let controller: AbortController | null = null;
+            let objectUrl: string | null = null;
+
+            if (needsNoReferrer && !isM3U8) {
+                controller = new AbortController();
+                const currentController = controller;
+                void fetchMediaBlobUrl(src, currentController.signal)
+                    .then((blobUrl) => {
+                        if (currentController.signal.aborted) {
+                            URL.revokeObjectURL(blobUrl);
+                            return;
+                        }
+                        objectUrl = blobUrl;
+                        video.src = blobUrl;
+                    })
+                    .catch(() => {
+                        if (currentController.signal.aborted) return;
+                        setError('unsupported-format');
+                        setLoading(false);
+                    });
+            } else {
+                video.src = src;
+            }
+
+            const cleanup = () => {
+                controller?.abort();
                 video.removeEventListener('loadedmetadata', onLoadedMetadata);
                 video.removeEventListener('error', onVideoError);
                 video.removeAttribute('src');
                 video.load();
+                if (objectUrl) {
+                    URL.revokeObjectURL(objectUrl);
+                    objectUrl = null;
+                }
             };
+            mediaCleanupRef.current = cleanup;
+            return cleanup;
         }
-    }, [src, autoPlay, enableViewportAutoPlay, mode, nearView]);
+    }, [src, autoPlay, enableViewportAutoPlay, mode, nearView, attemptViewportAutoPlay]);
 
     useEffect(() => {
         resumeAtRef.current = 0;
+        hasInteractedRef.current = false;
         setHasInteracted(false);
     }, [src]);
 
@@ -380,32 +470,28 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
     }, [mode]);
 
     useEffect(() => {
-        const cleanup = initPlayer();
+        initPlayer();
         return () => {
-            if (typeof cleanup === 'function') cleanup();
+            mediaCleanupRef.current?.();
+            mediaCleanupRef.current = null;
             if (retryTimerRef.current) window.clearTimeout(retryTimerRef.current);
-            if (hlsRef.current) hlsRef.current.destroy();
+            if (hlsRef.current) {
+                hlsRef.current.destroy();
+                hlsRef.current = null;
+            }
         };
     }, [initPlayer]);
 
     useEffect(() => {
-        if (!enableViewportAutoPlay || !containerRef.current) return;
-
-        let inView = false;
-        const autoPlay = () => {
-            const video = videoRef.current;
-            if (!video || hasInteracted || !inView || document.hidden) return;
-            video.muted = true;
-            video.play()?.catch(() => {
-                video.muted = true;
-                video.play()?.catch(() => {});
-            });
-        };
+        if (!enableViewportAutoPlay || !containerRef.current) {
+            inViewRef.current = false;
+            return;
+        }
 
         const observer = new IntersectionObserver(
             ([entry]) => {
-                inView = entry.isIntersecting;
-                if (inView) autoPlay();
+                inViewRef.current = entry.isIntersecting;
+                if (entry.isIntersecting) attemptViewportAutoPlay();
                 else videoRef.current?.pause();
             },
             { threshold: 1 },
@@ -413,17 +499,18 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
 
         // Muted autoplay is decoration: pause it while the tab is hidden so hls.js stops loading.
         const onVisibilityChange = () => {
-            if (!document.hidden) autoPlay();
-            else if (!hasInteracted) videoRef.current?.pause();
+            if (!document.hidden) attemptViewportAutoPlay();
+            else if (!hasInteractedRef.current) videoRef.current?.pause();
         };
 
         observer.observe(containerRef.current);
         document.addEventListener('visibilitychange', onVisibilityChange);
         return () => {
+            inViewRef.current = false;
             observer.disconnect();
             document.removeEventListener('visibilitychange', onVisibilityChange);
         };
-    }, [enableViewportAutoPlay, hasInteracted]);
+    }, [enableViewportAutoPlay, attemptViewportAutoPlay]);
 
     // A feed of videos would otherwise load every one of them; create players only near the viewport.
     useEffect(() => {
@@ -587,6 +674,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                         <button
                             onClick={(e) => {
                                 e.stopPropagation();
+                                hasInteractedRef.current = false;
                                 setHasInteracted(false);
                                 initPlayer();
                             }}

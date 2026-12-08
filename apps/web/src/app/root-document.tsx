@@ -24,9 +24,9 @@ export function RootDocument({ lang, children }: { lang: string; children: React
     return (
         <html lang={lang} suppressHydrationWarning>
             <head>
-                {/* Browser default, so outbound links keep Firefly as the referrer for
-                    attribution. video.twimg.com accepts a firefly.social Referer (checked
-                    2026-11-12); restore no-referrer if X media starts returning 403 again. */}
+                {/* Keep the browser default for Google One Tap origin validation, cross-origin
+                    embeds, and outbound link attribution. X's video.twimg.com rejects cross-origin
+                    Referers with 403, so HlsPlayer strips Referer per request for that host. */}
                 <meta name="referrer" content="strict-origin-when-cross-origin" />
                 <meta name="theme-color" content={THEME_COLOR_LIGHT} />
                 <meta name="googlebot" content="notranslate" />

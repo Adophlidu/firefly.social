@@ -30,10 +30,14 @@ function formatKooMedia(media: KooMediaEntity): Attachment | null {
             return { type: AttachmentType.AnimatedGif, uri, coverUri: media.media_url_https };
         }
         case 'video': {
-            const mp4 = (media.video_info?.variants ?? []).filter(
-                (variant) => variant.content_type === FileMimeType.MP4,
-            );
-            const uri = maxBy(mp4, (variant) => variant.bitrate ?? 0)?.url ?? first(media.video_info?.variants)?.url;
+            const variants = (media.video_info?.variants ?? []).filter((variant) => Boolean(variant?.url));
+            const m3u8 = variants.find(
+                (variant) =>
+                    variant.content_type?.toLowerCase() === 'application/x-mpegurl' ||
+                    variant.url.toLowerCase().includes('.m3u8'),
+            )?.url;
+            const mp4 = variants.filter((variant) => variant.content_type?.toLowerCase() === FileMimeType.MP4);
+            const uri = m3u8 || maxBy(mp4, (variant) => variant.bitrate ?? 0)?.url || first(variants)?.url;
             if (!uri) return null;
             return { type: AttachmentType.Video, uri, coverUri: media.media_url_https };
         }

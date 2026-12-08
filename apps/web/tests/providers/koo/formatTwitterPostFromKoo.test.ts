@@ -72,7 +72,7 @@ describe('formatTwitterPostFromKoo', () => {
         ]);
     });
 
-    it('picks the highest-bitrate mp4 for video media', () => {
+    it('prefers the m3u8 playlist for video media when present', () => {
         const tweet = kooTweet({
             legacy: {
                 ...kooTweet().legacy,
@@ -88,6 +88,78 @@ describe('formatTwitterPostFromKoo', () => {
                                         content_type: 'video/mp4',
                                         url: 'https://video.twimg.com/low.mp4',
                                         bitrate: 632000,
+                                    },
+                                    {
+                                        content_type: 'video/mp4',
+                                        url: 'https://video.twimg.com/high.mp4',
+                                        bitrate: 2176000,
+                                    },
+                                ],
+                            },
+                        },
+                    ],
+                },
+            },
+        });
+
+        expect(formatTwitterPostFromKoo(tweet).metadata.content?.asset).toEqual({
+            type: AttachmentType.Video,
+            uri: 'https://video.twimg.com/a.m3u8',
+            coverUri: 'https://pbs.twimg.com/amplify_video_thumb/example.jpg',
+        });
+    });
+
+    it('falls back to the highest-bitrate mp4 when no m3u8 variant exists', () => {
+        const tweet = kooTweet({
+            legacy: {
+                ...kooTweet().legacy,
+                extended_entities: {
+                    media: [
+                        {
+                            type: 'video',
+                            media_url_https: 'https://pbs.twimg.com/amplify_video_thumb/example.jpg',
+                            video_info: {
+                                variants: [
+                                    {
+                                        content_type: 'video/mp4',
+                                        url: 'https://video.twimg.com/low.mp4',
+                                        bitrate: 632000,
+                                    },
+                                    {
+                                        content_type: 'video/mp4',
+                                        url: 'https://video.twimg.com/high.mp4',
+                                        bitrate: 2176000,
+                                    },
+                                ],
+                            },
+                        },
+                    ],
+                },
+            },
+        });
+
+        expect(formatTwitterPostFromKoo(tweet).metadata.content?.asset).toEqual({
+            type: AttachmentType.Video,
+            uri: 'https://video.twimg.com/high.mp4',
+            coverUri: 'https://pbs.twimg.com/amplify_video_thumb/example.jpg',
+        });
+    });
+
+    it('ignores variants with empty or missing urls when picking video media', () => {
+        const tweet = kooTweet({
+            legacy: {
+                ...kooTweet().legacy,
+                extended_entities: {
+                    media: [
+                        {
+                            type: 'video',
+                            media_url_https: 'https://pbs.twimg.com/amplify_video_thumb/example.jpg',
+                            video_info: {
+                                variants: [
+                                    { content_type: 'application/x-mpegURL', url: '' },
+                                    {
+                                        content_type: undefined as unknown as string,
+                                        url: undefined as unknown as string,
                                     },
                                     {
                                         content_type: 'video/mp4',

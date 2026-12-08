@@ -1,4 +1,4 @@
-import { AttachmentType, PostType, Source } from '@dimensiondev/enums';
+import { AttachmentType, FileMimeType, PostType, Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import dayjs from 'dayjs';
 import { compact, first, last } from 'lodash-es';
@@ -113,14 +113,24 @@ export function formatTwitterPostFromNitter(
                     },
                 ];
             case 'video': {
-                const uri = last(m.variants)?.url;
+                const variants = (m.variants ?? []).filter((variant) => Boolean(variant?.url));
+                const m3u8Url = variants.find(
+                    (variant) =>
+                        variant.contentType?.toLowerCase() === 'application/x-mpegurl' ||
+                        variant.url.toLowerCase().includes('.m3u8'),
+                )?.url;
+                const mp4Url = last(
+                    variants.filter((variant) => variant.contentType?.toLowerCase() === FileMimeType.MP4),
+                )?.url;
+                const fallbackUrl = last(variants)?.url;
+                const uri = m3u8Url || mp4Url || fallbackUrl;
                 if (!uri) return [];
                 return [
                     {
                         type: AttachmentType.Video,
                         uri,
                         coverUri: getTwitterNitterPicUrl(m.thumb),
-                        ...extractDimensionsFromUrl(uri),
+                        ...extractDimensionsFromUrl(mp4Url || fallbackUrl || uri),
                     },
                 ];
             }

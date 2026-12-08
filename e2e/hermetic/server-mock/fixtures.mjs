@@ -40,6 +40,73 @@ export const TOKEN_ADDRESS = `0x${'e2e0'.repeat(10)}`;
 export const TOKEN_SYMBOL = 'HRMT';
 export const TOKEN_NAME = 'Hermetic Coin';
 
+/** An X post served by the Nitter status endpoint with `media: null` so the client revalidates media. */
+export const X_GIF_POST_ID = '990000000000008447';
+export const X_VIDEO_POST_ID = '990000000000008448';
+
+/** `GET /v1/logreport/getpoststate?post_id=…` body for the hermetic X tweets, or null otherwise. */
+export function postStateResponse(postId) {
+    if (postId !== X_GIF_POST_ID && postId !== X_VIDEO_POST_ID) return null;
+    return { code: 0, data: { post_id: postId, state: false } };
+}
+
+/** `GET nitter.r2d2.to/api/web/status/:id` body, or null for any other tweet id. */
+export function nitterTweetStatusResponse(postId) {
+    if (postId !== X_GIF_POST_ID && postId !== X_VIDEO_POST_ID) return null;
+    return {
+        code: 0,
+        data: {
+            tweet: {
+                id: postId,
+                threadId: '0',
+                replyId: '0',
+                user: {
+                    id: '3143055289',
+                    username: 'AinuxA',
+                    fullname: 'AinuxA',
+                    location: '',
+                    website: '',
+                    bio: '',
+                    userPic: '',
+                    banner: '',
+                    pinnedTweet: 0,
+                    following: 0,
+                    followers: 0,
+                    tweets: 0,
+                    likes: 0,
+                    media: 0,
+                    verifiedType: 'None',
+                    protected: false,
+                    suspended: false,
+                    joinDate: 1700000000,
+                },
+                text: postId === X_GIF_POST_ID ? 'GM' : 'Video test',
+                time: Math.floor((Date.now() - HOUR) / 1000),
+                reply: [],
+                pinned: false,
+                hasThread: false,
+                available: true,
+                tombstone: '',
+                location: '',
+                source: '',
+                stats: { replies: 0, retweets: 0, likes: 0, quotes: 0, views: 12 },
+                retweet: null,
+                quote: null,
+                card: null,
+                poll: null,
+                media: null,
+                history: null,
+                note: null,
+                isAd: false,
+                isAI: false,
+            },
+            before: { tweets: [] },
+            after: { tweets: [], hasMore: false, cursor: '' },
+            replies: { beginning: true, top: '', bottom: '', tweets: [] },
+        },
+    };
+}
+
 /** `GET firefly.r2d2.to/token/search?coingecko_id=…` body, or null for any other coin. */
 export function tokenSearchResponse(coingeckoId) {
     if (coingeckoId !== TOKEN_COIN_ID) return null;

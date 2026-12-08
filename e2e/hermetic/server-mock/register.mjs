@@ -11,7 +11,9 @@
  */
 
 import {
+    nitterTweetStatusResponse,
     polymarketEventResponse,
+    postStateResponse,
     profileInfoResponse,
     TAKE_POST_ID,
     takePost,
@@ -20,6 +22,7 @@ import {
 
 const FIREFLY_API = /^https:\/\/api(-dev)?\.firefly\.land$/;
 const FIREFLY_WORKER = 'https://firefly.r2d2.to';
+const NITTER_API = 'https://nitter.r2d2.to';
 const LENS_API = 'https://api.lens.xyz';
 
 const originalFetch = globalThis.fetch;
@@ -48,11 +51,18 @@ async function resolveMock(input, init) {
         if (url.pathname === '/v2/wallet/profileinfo') return profileInfoResponse(url.searchParams.get('uid'));
         if (url.pathname === '/v1/polymarket/event/detail')
             return polymarketEventResponse(url.searchParams.get('slug'));
+        if (url.pathname === '/v1/logreport/getpoststate') return postStateResponse(url.searchParams.get('post_id'));
         return null;
     }
 
     if (url.origin === FIREFLY_WORKER && url.pathname === '/token/search') {
         return tokenSearchResponse(url.searchParams.get('coingecko_id'));
+    }
+
+    if (url.origin === NITTER_API) {
+        const match = url.pathname.match(/^\/api\/[^/]+\/status\/(\d+)$/);
+        if (match) return nitterTweetStatusResponse(match[1]);
+        return null;
     }
 
     if (url.origin === LENS_API && url.pathname === '/graphql') {
