@@ -52,6 +52,17 @@ vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
 vi.mock('#/hooks/useTotalBalance.js', () => ({
     useTotalBalance: () => ({ data: mocks.totalBalance }),
 }));
+vi.mock('#/hooks/useTotalPortfolioValue.js', () => ({
+    useTotalPortfolioValue: () => ({
+        total: '0',
+        perAccount: { tokens: '0', predictions: '0', perps: '0' },
+        withdrawable: { tokens: '0', predictions: '0', perps: '0' },
+        isLoading: false,
+        loading: { tokens: false, predictions: false, perps: false },
+        hasError: { tokens: false, predictions: false, perps: false },
+        activated: { tokens: true, predictions: false, perps: false },
+    }),
+}));
 vi.mock('#/hooks/useGeoblock.js', () => ({ useIsPerpsBlocked: () => ({ isBlocked: false, isLoading: false }) }));
 vi.mock('#/helpers/closeFireflyWallet.js', () => ({ closeFireflyWallet: vi.fn().mockResolvedValue(false) }));
 vi.mock('#/helpers/perpsFavoriteSync.js', () => ({ subscribeToPerpsFavoriteChanges: vi.fn() }));

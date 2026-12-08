@@ -26,7 +26,7 @@ export function AddFundGuide() {
             icon={<PolymarketEntryIcon width={88} height={88} />}
             title={<Trans>Predict on Polymarket</Trans>}
             description={<Trans>Add funds to your predict wallet to buy Yes or No on real-world events.</Trans>}
-            primary={{ label: <Trans>Fund via Firefly Wallet</Trans>, onClick: () => openBetDeposit() }}
+            primary={{ label: <Trans>Deposit Now</Trans>, onClick: () => openBetDeposit() }}
             secondary={{ label: <Trans>Deposit via Crypto Address</Trans>, onClick: openDepositViaCrypto }}
         />
     );

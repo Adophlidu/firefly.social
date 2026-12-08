@@ -65,6 +65,17 @@ vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
 vi.mock('#/hooks/useTotalBalance.js', () => ({
     useTotalBalance: () => ({ data: '100' }),
 }));
+vi.mock('#/hooks/useTotalPortfolioValue.js', () => ({
+    useTotalPortfolioValue: () => ({
+        total: '0',
+        perAccount: { tokens: '0', predictions: '0', perps: '0' },
+        withdrawable: { tokens: '0', predictions: '0', perps: '0' },
+        isLoading: false,
+        loading: { tokens: false, predictions: false, perps: false },
+        hasError: { tokens: false, predictions: false, perps: false },
+        activated: { tokens: true, predictions: false, perps: false },
+    }),
+}));
 vi.mock('#/hooks/useGeoblock.js', () => ({ useIsPerpsBlocked: () => ({ isBlocked: false, isLoading: false }) }));
 vi.mock('#/helpers/withSkipPinCodeCheck.js', () => ({
     withSkipPinCodeCheck: (callback: () => Promise<unknown>) => callback(),

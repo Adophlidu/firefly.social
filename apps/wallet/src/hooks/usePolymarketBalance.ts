@@ -11,7 +11,11 @@ import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 export function usePolymarketBalance(proxyAddress?: string, refetchInterval?: number, isV2?: boolean) {
     const queryClient = useQueryClient();
     const queryKey = getPolymarketProfileBalanceQueryKey(proxyAddress ?? '');
-    const { data, isLoading: isLoadingBalance } = useQuery({
+    const {
+        data,
+        isLoading: isLoadingBalance,
+        isError: isBalanceError,
+    } = useQuery({
         queryKey,
         enabled: !!proxyAddress,
         staleTime: 1000 * 60, // 1 minute
@@ -37,5 +41,6 @@ export function usePolymarketBalance(proxyAddress?: string, refetchInterval?: nu
         availableBalance: data?.cash_balance?.toString() || '0',
         totalBalance: data?.balance?.toString() || '0',
         isLoading: isLoadingBalance,
+        isError: isBalanceError,
     };
 }

@@ -3070,6 +3070,9 @@ msgstr "TP/SLがキャンセルされました。"
 msgid "Leaderboard"
 msgstr "リーダーボード"
 
+msgid "Deposit Now"
+msgstr "今すぐ入金"
+
 msgid "Failed to withdraw."
 msgstr "出金に失敗しました。"
 

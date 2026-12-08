@@ -99,7 +99,7 @@ export const FromToAccountsCard = memo(function FromToAccountsCard({
 }: Props) {
     // Figma's Geist Mono amount: 40px/48px semibold, borderless input.
     const amountClassName =
-        'min-w-0 flex-1 appearance-none border-none bg-transparent text-right font-mono text-[40px] font-semibold leading-[48px] text-ui-v2-text-primary outline-none focus:border-transparent focus:outline-none placeholder:text-ui-v2-text-disabled';
+        'min-w-0 flex-1 appearance-none border-none bg-transparent text-right font-mono text-[40px] font-semibold leading-[48px] text-ui-v2-text-primary outline-none focus:border-transparent focus:outline-none focus:ring-0 placeholder:text-ui-v2-text-disabled focus:placeholder:text-transparent';
 
     return (
         <div className="relative flex flex-col gap-3">

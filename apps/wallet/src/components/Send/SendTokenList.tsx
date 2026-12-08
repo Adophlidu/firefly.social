@@ -2,12 +2,14 @@ import NoDataIllustration from '@dimensiondev/assets/wallet-empty.svg';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
+import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
+import { isGreaterThanOrEqualTo, isLessThan } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { memo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 
+import { SmallAssetsToggle } from '#/components/FireflyWallet/tabs/SmallAssetsToggle.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
 import type { AggregatedSendToken } from '#/helpers/send/aggregateSendTokens.js';
 
@@ -33,17 +35,35 @@ export const SendTokenList = memo(function SendTokenList({
     onKeywordChange?: (keyword: string) => void;
 }) {
     const [internalKeyword, setInternalKeyword] = useState('');
+    const [showSmall, setShowSmall] = useState(false);
     const keyword = controlledKeyword ?? internalKeyword;
     const setKeyword = onKeywordChange ?? setInternalKeyword;
 
     const keywordLower = keyword.trim().toLowerCase();
-    const filtered = keywordLower
-        ? tokens.filter((token) =>
-              [token.symbol, token.name, ...token.variants.map((variant) => String(variant.id))].some((field) =>
-                  field.toLowerCase().includes(keywordLower),
-              ),
-          )
-        : tokens;
+    const filtered = useMemo(
+        () =>
+            keywordLower
+                ? tokens.filter((token) =>
+                      [token.symbol, token.name, ...token.variants.map((variant) => String(variant.id))].some((field) =>
+                          field.toLowerCase().includes(keywordLower),
+                      ),
+                  )
+                : tokens,
+        [keywordLower, tokens],
+    );
+
+    const { visibleTokens, canExpand } = useMemo(() => {
+        if (!showBalances || keywordLower) {
+            return { visibleTokens: filtered, canExpand: false };
+        }
+        const highValue = filtered.filter((token) => isGreaterThanOrEqualTo(token.usdValue, 1));
+        const lowValue = filtered.filter((token) => isLessThan(token.usdValue, 1));
+        const expandable = highValue.length > 0 && lowValue.length > 0;
+        return {
+            visibleTokens: expandable && !showSmall ? highValue : filtered,
+            canExpand: expandable,
+        };
+    }, [filtered, keywordLower, showBalances, showSmall]);
 
     return (
         <div className="flex flex-1 flex-col gap-3 overflow-hidden">
@@ -58,51 +78,60 @@ export const SendTokenList = memo(function SendTokenList({
                 />
             </div>
             <div className="no-scrollbar flex flex-1 flex-col overflow-y-auto">
-                {filtered.length ? (
-                    filtered.map((token) => (
-                        <button
-                            key={`${token.networkType}-${token.symbol.toLowerCase()}`}
-                            type="button"
-                            className="flex w-full cursor-pointer items-center gap-2.5 py-3 text-left"
-                            onClick={() => onSelect(token)}
-                        >
-                            <TokenIcon
-                                size={40}
-                                badgeSize={16}
-                                badgeClassName="ui-v2-token-badge"
-                                icon={token.logoUrl}
-                                symbol={token.symbol}
-                                name={token.name}
-                                networkType={token.networkType}
-                                chainId={token.variants.length === 1 ? token.variants[0].chainId : undefined}
+                {visibleTokens.length ? (
+                    <>
+                        {visibleTokens.map((token) => (
+                            <button
+                                key={`${token.networkType}-${token.symbol.toLowerCase()}`}
+                                type="button"
+                                className="flex w-full cursor-pointer items-center gap-2.5 py-3 text-left"
+                                onClick={() => onSelect(token)}
+                            >
+                                <TokenIcon
+                                    size={40}
+                                    badgeSize={16}
+                                    badgeClassName="ui-v2-token-badge"
+                                    icon={token.logoUrl}
+                                    symbol={token.symbol}
+                                    name={token.name}
+                                    networkType={token.networkType}
+                                    chainId={token.variants.length === 1 ? token.variants[0].chainId : undefined}
+                                />
+                                <span className="min-w-0 flex-1">
+                                    <span className="flex items-center gap-1">
+                                        <span className="truncate text-medium font-semibold leading-[22px] text-ui-v2-text-primary">
+                                            {token.symbol}
+                                        </span>
+                                        {token.variants.length > 1 ? (
+                                            <Badge>
+                                                <Trans>Multichain</Trans>
+                                            </Badge>
+                                        ) : null}
+                                    </span>
+                                    <span className="block truncate text-small font-medium leading-4 text-ui-v2-text-tertiary">
+                                        {token.name}
+                                    </span>
+                                </span>
+                                {showBalances ? (
+                                    <span className="flex shrink-0 flex-col items-end">
+                                        <span className="font-mono text-medium font-medium leading-[22px] text-ui-v2-text-primary">
+                                            {formatTokenItemAmount(token.amount)}
+                                        </span>
+                                        <span className="font-mono text-small font-medium leading-4 text-ui-v2-text-tertiary">
+                                            {formatTokenUSD(String(token.usdValue), { minDisplay: 0.01 })}
+                                        </span>
+                                    </span>
+                                ) : null}
+                            </button>
+                        ))}
+                        {canExpand ? (
+                            <SmallAssetsToggle
+                                className="mx-0 self-start"
+                                showSmall={showSmall}
+                                onToggle={() => setShowSmall((prev) => !prev)}
                             />
-                            <span className="min-w-0 flex-1">
-                                <span className="flex items-center gap-1">
-                                    <span className="truncate text-medium font-semibold leading-[22px] text-ui-v2-text-primary">
-                                        {token.symbol}
-                                    </span>
-                                    {token.variants.length > 1 ? (
-                                        <Badge>
-                                            <Trans>Multichain</Trans>
-                                        </Badge>
-                                    ) : null}
-                                </span>
-                                <span className="block truncate text-small font-medium leading-4 text-ui-v2-text-tertiary">
-                                    {token.name}
-                                </span>
-                            </span>
-                            {showBalances ? (
-                                <span className="flex shrink-0 flex-col items-end">
-                                    <span className="font-mono text-medium font-medium leading-[22px] text-ui-v2-text-primary">
-                                        {formatTokenItemAmount(token.amount)}
-                                    </span>
-                                    <span className="font-mono text-small font-medium leading-4 text-ui-v2-text-tertiary">
-                                        ${renderShrankPrice(formatPrice(String(token.usdValue)) ?? '-')}
-                                    </span>
-                                </span>
-                            ) : null}
-                        </button>
-                    ))
+                        ) : null}
+                    </>
                 ) : (
                     <NoResultsFallback
                         size="md"

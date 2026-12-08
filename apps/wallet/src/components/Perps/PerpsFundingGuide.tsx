@@ -23,7 +23,7 @@ export const PerpsFundingGuide = memo(function PerpsFundingGuide({ onBack, onFun
             icon={<FundingGuideIcon width={81} height={81} />}
             title={<Trans>Perpetuals on Hyperliquid</Trans>}
             description={<Trans>Add USDC to your perps wallet to go long or short on BTC, ETH and more.</Trans>}
-            primary={{ label: <Trans>Fund via Firefly Wallet</Trans>, onClick: onFund }}
+            primary={{ label: <Trans>Deposit Now</Trans>, onClick: onFund }}
             secondary={{ label: <Trans>Deposit via Crypto Address</Trans>, onClick: onDepositViaCrypto }}
         />
     );

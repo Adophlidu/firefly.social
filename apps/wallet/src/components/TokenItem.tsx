@@ -3,6 +3,7 @@ import { Badge } from '@dimensiondev/ui/Badge';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
+import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { Trans } from '@lingui/react/macro';
@@ -45,7 +46,11 @@ export function TokenItem({
     ...props
 }: TokenItemProps) {
     const isPortfolio = variant === 'portfolio';
-    const usd = formatPrice(multipliedBy(token.price, token.amount).toString());
+    const usdRaw = multipliedBy(token.price, token.amount).toString();
+    const usd = formatPrice(usdRaw);
+    // Portfolio lists display sub-cent holdings as "<$0.01" (formatTokenUSD
+    // policy) instead of formatPrice's subscript notation.
+    const portfolioUsd = isPortfolio ? formatTokenUSD(usdRaw, { minDisplay: 0.01 }) : null;
     const balance = formatTokenItemAmount(token.amount);
     const secondaryText = props.secondaryText ?? (
         <>
@@ -109,7 +114,7 @@ export function TokenItem({
             </div>
             <div className="flex flex-col items-end justify-center font-medium">
                 <span className={isPortfolio ? 'text-medium font-semibold leading-[22px] text-main' : undefined}>
-                    {usd ? <>${renderShrankPrice(usd)}</> : '-'}
+                    {portfolioUsd ?? (usd ? <>${renderShrankPrice(usd)}</> : '-')}
                 </span>
             </div>
         </ClickableButton>

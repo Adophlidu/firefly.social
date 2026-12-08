@@ -3085,6 +3085,9 @@ msgstr "TP/SL cancelado."
 msgid "Leaderboard"
 msgstr "Clasificación"
 
+msgid "Deposit Now"
+msgstr "Depositar ahora"
+
 msgid "Failed to withdraw."
 msgstr "Error al retirar."
 

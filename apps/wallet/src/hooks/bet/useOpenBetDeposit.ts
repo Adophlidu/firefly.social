@@ -1,13 +1,21 @@
 import { isLessThan } from '@dimensiondev/web3/numbers';
 import { useNavigate } from '@tanstack/react-router';
+import { BigNumber } from 'bignumber.js';
 
+import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
 import { ModalType } from '#/configs/modalRoutes.js';
 import { clearBetDepositReturn, rememberBetDepositReturn } from '#/helpers/betDepositReturn.js';
 import { useTotalBalance } from '#/hooks/useTotalBalance.js';
+import { type TotalPortfolioValue, useTotalPortfolioValue } from '#/hooks/useTotalPortfolioValue.js';
 
 // Below this balance the swap-based "Fund via Firefly Wallet" flow has nothing to
 // swap from, so add-fund entries route straight to QR crypto deposit.
 export const MIN_FIREFLY_WALLET_BALANCE_USD = 0.1;
+
+// When the accounts other than the deposit target together hold at least this
+// much, add-fund entries open the Transfer page instead: moving existing funds
+// in beats depositing from outside.
+export const TRANSFER_DEPOSIT_THRESHOLD_USD = 10;
 
 /**
  * Gate used by both add-fund entries: true when the Firefly embedded wallet holds
@@ -16,6 +24,26 @@ export const MIN_FIREFLY_WALLET_BALANCE_USD = 0.1;
  */
 export function shouldRouteToCryptoDeposit(balance: string | undefined): boolean {
     return isLessThan(balance ?? '0', MIN_FIREFLY_WALLET_BALANCE_USD);
+}
+
+/**
+ * Resolves the `{ from, to }` Transfer route when accounts other than `target`
+ * together hold at least `TRANSFER_DEPOSIT_THRESHOLD_USD` in transferable
+ * balance. Explicitly picks the richest non-target account as `from` so
+ * `useTransferFlow` never selects `target` itself when `target` is already the
+ * user's largest account.
+ */
+export function resolveTransferDepositRoute(
+    withdrawable: TotalPortfolioValue['withdrawable'],
+    target: PortfolioAccount,
+): { from: PortfolioAccount; to: PortfolioAccount } | null {
+    const candidates = (Object.keys(withdrawable) as PortfolioAccount[])
+        .filter((account) => account !== target)
+        .map((account) => ({ account, value: BigNumber(withdrawable[account] ?? 0) }));
+    const sum = candidates.reduce((acc, item) => acc.plus(item.value), BigNumber(0));
+    if (!sum.gte(TRANSFER_DEPOSIT_THRESHOLD_USD) || candidates.length === 0) return null;
+    const richest = candidates.reduce((best, item) => (item.value.gt(best.value) ? item : best), candidates[0]);
+    return { from: richest.account, to: target };
 }
 
 /** The order form a deposit started from, with the search params that restore it. */
@@ -38,8 +66,16 @@ export interface BetDepositOrigin {
 export function useOpenBetDeposit() {
     const navigate = useNavigate();
     const { data: totalBalance } = useTotalBalance();
+    const { withdrawable } = useTotalPortfolioValue();
 
     return async (origin?: BetDepositOrigin) => {
+        const transferRoute = resolveTransferDepositRoute(withdrawable, 'predictions');
+        if (transferRoute) {
+            // Transfer has no route back to the order form, so nothing may stay remembered.
+            clearBetDepositReturn();
+            await navigate({ to: '/transfer', search: transferRoute });
+            return;
+        }
         // A deposit from elsewhere must not land on a form the user left earlier.
         if (!origin) clearBetDepositReturn();
         if (shouldRouteToCryptoDeposit(totalBalance)) {

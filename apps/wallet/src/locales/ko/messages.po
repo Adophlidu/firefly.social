@@ -3070,6 +3070,9 @@ msgstr "TP/SL이 취소되었습니다."
 msgid "Leaderboard"
 msgstr "리더보드"
 
+msgid "Deposit Now"
+msgstr "지금 입금"
+
 msgid "Failed to withdraw."
 msgstr "출금 실패."
 

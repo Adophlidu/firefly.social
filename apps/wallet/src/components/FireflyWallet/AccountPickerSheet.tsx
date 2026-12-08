@@ -1,3 +1,4 @@
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
@@ -14,6 +15,10 @@ import { iconPlayingHandlers } from '#/helpers/iconPlayingHandlers.js';
 export interface AccountPickerOption {
     account: PortfolioAccount;
     label: ReactNode;
+    /** Right-aligned USD balance of the account; omit to hide the column (Figma 2960:4654). */
+    balance?: ReactNode;
+    /** Renders the row at 40% opacity and makes it unselectable. */
+    disabled?: boolean;
 }
 
 function accountSubtitle(account: PortfolioAccount): ReactNode {
@@ -59,7 +64,13 @@ export const AccountPickerSheet = memo(function AccountPickerSheet({
                         <button
                             key={option.account}
                             type="button"
-                            className="flex w-full cursor-pointer items-center gap-3 rounded-xl py-2 text-left duration-100 hover:bg-bg active:scale-[0.99]"
+                            disabled={option.disabled}
+                            className={cn(
+                                'flex w-full items-center gap-3 rounded-xl py-2 text-left duration-100',
+                                option.disabled
+                                    ? 'cursor-not-allowed opacity-40'
+                                    : 'cursor-pointer hover:bg-bg active:scale-[0.99]',
+                            )}
                             onClick={() => {
                                 onSelect(option.account);
                                 onClose();
@@ -75,6 +86,11 @@ export const AccountPickerSheet = memo(function AccountPickerSheet({
                                     {accountSubtitle(option.account)}
                                 </span>
                             </span>
+                            {option.balance !== undefined ? (
+                                <span className="shrink-0 text-small font-medium leading-[22px] text-second">
+                                    {option.balance}
+                                </span>
+                            ) : null}
                         </button>
                     ))}
                 </div>

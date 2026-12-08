@@ -11,7 +11,7 @@ import { isLessThan } from '@dimensiondev/web3/numbers';
 import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, useLocation, useNavigate } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { BetLoadFailed } from '#/components/Bet/BetLoadFailed.js';
@@ -39,6 +39,7 @@ import {
 } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useCheckGasForDeposit } from '#/hooks/bet/useCheckGasForDeposit.js';
+import { resolveTransferDepositRoute } from '#/hooks/bet/useOpenBetDeposit.js';
 import { DepositAmountInputType } from '#/hooks/deposit/depositAmountInputType.js';
 import { useDepositAmountConversion } from '#/hooks/deposit/useDepositAmountConversion.js';
 import { useCheckGasForPerpsArbUsdcDeposit } from '#/hooks/perps/useCheckGasForPerpsArbUsdcDeposit.js';
@@ -48,6 +49,7 @@ import { useGoToSelectToken } from '#/hooks/swap/useGoToSelectToken.js';
 import { useNativeTokenGasReserve } from '#/hooks/swap/useNativeTokenGasReserve.js';
 import { useSwapQuoteCore } from '#/hooks/swap/useSwapQuoteCore.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { useTotalPortfolioValue } from '#/hooks/useTotalPortfolioValue.js';
 import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 
 export const Route = createFileRoute('/perps/deposit')({
@@ -60,11 +62,35 @@ const TOAST_ID = 'perps-hyperliquid-deposit';
 
 function PerpsDepositPage() {
     const navigate = useNavigate();
+    const location = useLocation();
+    const { withdrawable, isLoading: isLoadingPortfolio } = useTotalPortfolioValue();
+    const hasExplicitToken = Boolean(
+        (location.search as { address?: string; chainId?: unknown }).address ||
+        (location.search as { address?: string; chainId?: unknown }).chainId,
+    );
+    const [hasDecidedEntry, setHasDecidedEntry] = useState(hasExplicitToken);
+
+    // Direct entry (e.g. from the web Perps header Deposit button) decides once
+    // on entry whether to route to Transfer (other accounts hold ≥ $10
+    // transferable balance) so later balance updates never interrupt the form.
+    useEffect(() => {
+        if (hasDecidedEntry || isLoadingPortfolio) return;
+        const transferRoute = resolveTransferDepositRoute(withdrawable, 'perps');
+        if (transferRoute) {
+            void navigate({ to: '/transfer', search: transferRoute, replace: true });
+            return;
+        }
+        setHasDecidedEntry(true);
+    }, [hasDecidedEntry, isLoadingPortfolio, navigate, withdrawable]);
 
     const handleOpenDepositViaCrypto = () => {
         capturePerpsWalletEvent(WalletTelemetryEventId.PERPS_DEPOSIT_VIA_CRYPTO_CLICK, {});
         navigate({ to: '/deposit', search: { account: 'perps' } });
     };
+
+    if (!hasDecidedEntry) {
+        return <LoadingPanel />;
+    }
 
     return (
         <PerpsAccountModeGuard allowAccessWithoutUnified>

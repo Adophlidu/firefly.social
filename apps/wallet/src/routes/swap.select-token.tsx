@@ -47,6 +47,7 @@ import { useResolvedSwapTokens } from '#/hooks/swap/useResolvedSwapTokens.js';
 import { normalizeRwaSearchKeyword, useRwaTokens } from '#/hooks/swap/useRwaTokens.js';
 import { useSwapSupportedChains } from '#/hooks/swap/useSwapSupportedChains.js';
 import { useSearchTokens, useSwapTokens } from '#/hooks/swap/useSwapTokens.js';
+import { useTransferQuickPickTokens } from '#/hooks/swap/useTransferQuickPickTokens.js';
 import type { SelectTokenSearch, SupportedChain, SwapToken } from '#/providers/swap/types.js';
 import { getPolymarketWithdrawSupportedTokensQueryOptions } from '#/queries/firefly/getPolymarketWithdrawSupportedTokensQueryOptions.js';
 import {
@@ -158,6 +159,9 @@ export function SelectTokenPage() {
         isWalletDeposit ||
         from === SwapFromPage.BetWithdraw ||
         (from === SwapFromPage.Transfer && account === 'predictions');
+    // The transfer picker of the Tokens account swaps Trendings/Popular for the
+    // U and Native quick-pick lists.
+    const isTokenTransferPicker = from === SwapFromPage.Transfer && account === 'tokens';
 
     // Withdraw pickers list the whole whitelist, not only the tokens the wallet already holds.
     const isWithdrawPicker =
@@ -208,7 +212,7 @@ export function SelectTokenPage() {
         chainId: activeCryptoChainId ?? undefined,
         selectedWalletAddress: effectiveWalletAddress,
         currentChainId,
-        hideTrending: isBetPage,
+        hideTrending: isBetPage || isTokenTransferPicker,
         hideRecent: isWalletDeposit,
         supportedChains,
     });
@@ -216,7 +220,16 @@ export function SelectTokenPage() {
     const { data: popularTokens = EMPTY_TOKENS, isLoading: isLoadingPopularTokens } = usePopularSwapTokens({
         chainId: activeCryptoChainId,
         supportedChains,
-        enabled: !isLoadingChains && !isBetPage,
+        enabled: !isLoadingChains && !isBetPage && !isTokenTransferPicker,
+    });
+    const {
+        uTokens: transferUTokens,
+        nativeTokens: transferNativeTokens,
+        isLoading: isLoadingTransferQuickPick,
+    } = useTransferQuickPickTokens({
+        chainId: activeCryptoChainId,
+        supportedChains,
+        enabled: !isLoadingChains && isTokenTransferPicker,
     });
     const { data: withdrawSupportedTokens } = useQuery({
         ...getPolymarketWithdrawSupportedTokensQueryOptions(),
@@ -389,6 +402,17 @@ export function SelectTokenPage() {
         const popular = new Set(filteredPopularTokens.map(createSwapTokenIdentityKey));
         return filterTokens(trendingTokens).filter((token) => !popular.has(createSwapTokenIdentityKey(token)));
     }, [filterTokens, trendingTokens, filteredPopularTokens]);
+    // The transfer picker's U/Native lists follow the same listed-once rule.
+    const filteredTransferUTokens = useMemo(() => {
+        const listed = new Set([...visibleMyTokens, ...filteredRecentTokens].map(createSwapTokenIdentityKey));
+        return filterTokens(transferUTokens).filter((token) => !listed.has(createSwapTokenIdentityKey(token)));
+    }, [filterTokens, transferUTokens, visibleMyTokens, filteredRecentTokens]);
+    const filteredTransferNativeTokens = useMemo(() => {
+        const listed = new Set(
+            [...visibleMyTokens, ...filteredRecentTokens, ...filteredTransferUTokens].map(createSwapTokenIdentityKey),
+        );
+        return filterTokens(transferNativeTokens).filter((token) => !listed.has(createSwapTokenIdentityKey(token)));
+    }, [filterTokens, transferNativeTokens, visibleMyTokens, filteredRecentTokens, filteredTransferUTokens]);
 
     const filterStockTokensForNetwork = useCallback(
         (tokens: readonly SwapToken[]) =>
@@ -529,7 +553,7 @@ export function SelectTokenPage() {
             : isLoadingChains || isLoadingStockTokens || isLoadingSameStock
         : cryptoSearchMode
           ? isLoadingChains || isDebouncingCryptoSearch || isSearching
-          : isLoading || isLoadingChains || isLoadingPopularTokens;
+          : isLoading || isLoadingChains || isLoadingPopularTokens || isLoadingTransferQuickPick;
     const hasNoResults = isTokenizedStockCategory
         ? stockSearchMode
             ? !pageIsLoading && stockSearchItems.length === 0
@@ -544,7 +568,9 @@ export function SelectTokenPage() {
             foldedMyTokens.length === 0 &&
             filteredRecentTokens.length === 0 &&
             filteredPopularTokens.length === 0 &&
-            filteredTrendingTokens.length === 0;
+            filteredTrendingTokens.length === 0 &&
+            filteredTransferUTokens.length === 0 &&
+            filteredTransferNativeTokens.length === 0;
     const criticalStockError = stockSearchMode ? stockSearchError : stockListError;
     const partialStockError = stockSearchMode ? stockBalancesError : (sameStockError ?? stockBalancesError);
     const blockingStockError = resolveStockSelectorBlockingError(criticalStockError, partialStockError, hasNoResults);
@@ -745,7 +771,7 @@ export function SelectTokenPage() {
             <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto">
                 {pageIsLoading ? (
                     <LoadingSkeleton
-                        hideTrending={isWalletDeposit}
+                        hideTrending={isWalletDeposit || isTokenTransferPicker}
                         hideRecent={isWalletDeposit || isTokenizedStockCategory}
                     />
                 ) : isTokenizedStockCategory && blockingStockError ? (
@@ -850,12 +876,18 @@ export function SelectTokenPage() {
                             </div>
                         ) : null}
 
-                        {filteredPopularTokens.length > 0 ? (
+                        {(isTokenTransferPicker
+                            ? [...filteredTransferUTokens, ...filteredTransferNativeTokens]
+                            : filteredPopularTokens
+                        ).length > 0 ? (
                             <div className="flex flex-col">
                                 <div className={cryptoSectionTitleClassName}>
                                     <Trans>Popular</Trans>
                                 </div>
-                                {filteredPopularTokens.map((token) => (
+                                {(isTokenTransferPicker
+                                    ? [...filteredTransferUTokens, ...filteredTransferNativeTokens]
+                                    : filteredPopularTokens
+                                ).map((token) => (
                                     <TrendingTokenItem
                                         key={`popular-${token.chainId}-${token.address}`}
                                         token={token}
@@ -866,7 +898,7 @@ export function SelectTokenPage() {
                             </div>
                         ) : null}
 
-                        {filteredTrendingTokens.length > 0 ? (
+                        {!isTokenTransferPicker && filteredTrendingTokens.length > 0 ? (
                             <div className="flex flex-col">
                                 <div className={cryptoSectionTitleClassName}>
                                     <Trans>Trendings</Trans>

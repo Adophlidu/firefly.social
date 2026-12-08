@@ -3070,6 +3070,9 @@ msgstr "TP/SL 已取消。"
 msgid "Leaderboard"
 msgstr "排行榜"
 
+msgid "Deposit Now"
+msgstr "立即充值"
+
 msgid "Failed to withdraw."
 msgstr "提现失败。"
 

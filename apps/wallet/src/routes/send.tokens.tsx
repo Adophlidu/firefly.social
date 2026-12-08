@@ -3,7 +3,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, useNavigate, useRouter } from '@tanstack/react-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { z } from 'zod/v3';
 
@@ -17,13 +17,9 @@ import {
     useSendStepSearch,
     useSendToken,
 } from '#/components/SendTransactionModal/types.js';
-import { SUPPORTED_SWAP_EVM_CHAIN_IDS } from '#/constants/ethereum.js';
 import { aggregateSendTokens } from '#/helpers/send/aggregateSendTokens.js';
-import { isCompositeSendToken } from '#/helpers/send/isCompositeSendToken.js';
 import { isValidRecipientAddress } from '#/helpers/send/isValidRecipientAddress.js';
 import { sendAmountSearchParam } from '#/helpers/send/sendAmountSearchParam.js';
-import { mergeSendTokenSearch, swapTokenToSendToken } from '#/helpers/send/sendTokenSearch.js';
-import { useSearchTokens } from '#/hooks/swap/useSwapTokens.js';
 import { useSendAccountTokens } from '#/hooks/useSendAccountTokens.js';
 
 const sendTokensSearchSchema = z.object({
@@ -34,9 +30,6 @@ const sendTokensSearchSchema = z.object({
     account: z.enum(['tokens', 'predictions', 'perps']).optional(),
 });
 
-/** Chains a perps withdraw can relay to: the swap-supported EVM set plus Solana. */
-const PERPS_SEARCH_CHAIN_IDS = [...SUPPORTED_SWAP_EVM_CHAIN_IDS, 101] as const;
-
 export const Route = createFileRoute('/send/tokens')({
     validateSearch: sendTokensSearchSchema,
     component: SelectTokenPage,
@@ -44,9 +37,10 @@ export const Route = createFileRoute('/send/tokens')({
 
 /**
  * "Select Token" of the Send wizard (Figma 2290:5048 / 2365:4274): one row per
- * asset with the flow's step indicator above; picking an asset moves on to its
- * network. Perps also searches the swap universe beyond the whitelist
- * recommendations. Reads the ui-v2 tokens — the `/send` layout carries the scope.
+ * asset with the flow's step indicator above; multichain assets move to Select
+ * Network while single-chain assets select their chain directly and jump to
+ * Select Recipient. Reads the ui-v2 tokens — the `/send` layout carries the
+ * scope.
  */
 function SelectTokenPage() {
     const search = Route.useSearch();
@@ -55,19 +49,9 @@ function SelectTokenPage() {
     const { account, setToken, setDraft } = useSendToken();
     const sendSearch = useSendStepSearch();
     const { data, isLoading } = useSendAccountTokens(account);
-    const { setValue } = useFormContext<FormValues>();
+    const { setValue, getValues } = useFormContext<FormValues>();
 
-    const isPerps = account === 'perps';
-    const [keyword, setKeyword] = useState('');
-    const { data: searchResults } = useSearchTokens(isPerps ? keyword.trim() : '', PERPS_SEARCH_CHAIN_IDS);
-
-    const tokens = useMemo(() => {
-        if (!isPerps || keyword.trim().length < 2) return aggregateSendTokens(data);
-        // Recommendations stay above the search results; duplicates by chain and
-        // address drop out so a token never appears as two rows.
-        const found = searchResults.map(swapTokenToSendToken).filter(isCompositeSendToken);
-        return aggregateSendTokens(mergeSendTokenSearch(data, found));
-    }, [data, isPerps, keyword, searchResults]);
+    const tokens = useMemo(() => aggregateSendTokens(data), [data]);
     const steps = useMemo(() => buildSendFlowSteps({}), []);
 
     // A deep link with a concrete token+chain skips the wizard straight to the form.
@@ -111,8 +95,6 @@ function SelectTokenPage() {
                     <SendTokenList
                         tokens={tokens}
                         showBalances={account === undefined || account === 'tokens'}
-                        keyword={isPerps ? keyword : undefined}
-                        onKeywordChange={isPerps ? setKeyword : undefined}
                         onSelect={(token) => {
                             setDraft({
                                 symbol: token.symbol,
@@ -121,6 +103,18 @@ function SelectTokenPage() {
                                 networkType: token.networkType,
                                 variants: token.variants,
                             });
+                            if (token.variants.length === 1) {
+                                const [onlyVariant] = token.variants;
+                                setToken(onlyVariant);
+                                setValue('token', onlyVariant);
+                                setValue('amount', '', { shouldValidate: true });
+                                if (!isValidRecipientAddress(getValues('to'), onlyVariant.networkType)) {
+                                    setValue('to', '', { shouldValidate: true });
+                                    setValue('recipient', undefined);
+                                }
+                                router.navigate({ to: RoutePath.SearchRecipients, search: sendSearch });
+                                return;
+                            }
                             router.navigate({ to: RoutePath.SelectNetwork, search: sendSearch });
                         }}
                     />

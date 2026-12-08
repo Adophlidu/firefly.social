@@ -1,9 +1,13 @@
 import { isAddress } from 'viem';
 import { describe, expect, it } from 'vitest';
 
-import { createSwapTokenIdentityKey } from '#/helpers/swap/swapPairPolicy.js';
 import { SUPPORTED_SWAP_EVM_CHAIN_IDS } from '#/constants/ethereum.js';
-import { getPopularSwapTokenRefs, pickPopularSwapTokens } from '#/providers/swap/popularTokens.js';
+import { createSwapTokenIdentityKey } from '#/helpers/swap/swapPairPolicy.js';
+import {
+    getPopularSwapTokenRefs,
+    getTransferQuickPickTokenRefs,
+    pickPopularSwapTokens,
+} from '#/providers/swap/popularTokens.js';
 import type { SwapToken } from '#/providers/swap/types.js';
 
 const SOLANA_ADDRESS = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -65,5 +69,40 @@ describe('pickPopularSwapTokens', () => {
         const stock = createToken(1, '0xdac17f958d2ee523a2206206994597c13d831ec7', { isStockToken: true });
 
         expect(pickPopularSwapTokens(refs, [usdcOnAnotherChain, stock])).toEqual([]);
+    });
+});
+
+describe('getTransferQuickPickTokenRefs', () => {
+    it.each([...SUPPORTED_SWAP_EVM_CHAIN_IDS, 101, 501, null])(
+        'lists well-formed, unique U and Native tokens with valid EIP-55 checksums for %s',
+        (chainId) => {
+            for (const group of ['u', 'native'] as const) {
+                const refs = getTransferQuickPickTokenRefs(group, chainId);
+                expect(new Set(refs.map(createSwapTokenIdentityKey)).size).toBe(refs.length);
+                for (const ref of refs) {
+                    if (ref.chainId === 501) expect(ref.address).toMatch(SOLANA_ADDRESS);
+                    else expect(isAddress(ref.address, { strict: true })).toBe(true);
+                }
+            }
+        },
+    );
+
+    it('returns stablecoins for the U group and native assets for the Native group', () => {
+        const ethU = getTransferQuickPickTokenRefs('u', 1);
+        expect(ethU.length).toBeGreaterThan(0);
+        expect(ethU.every((ref) => ref.chainId === 1)).toBe(true);
+
+        const ethNative = getTransferQuickPickTokenRefs('native', 1);
+        expect(ethNative).toEqual([{ chainId: 1, address: '0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee' }]);
+    });
+
+    it('resolves both Solana chain ids (101 and 501) to the same lists', () => {
+        expect(getTransferQuickPickTokenRefs('u', 101)).toEqual(getTransferQuickPickTokenRefs('u', 501));
+        expect(getTransferQuickPickTokenRefs('native', 101)).toEqual(getTransferQuickPickTokenRefs('native', 501));
+    });
+
+    it('returns curated cross-chain lists when no chain filter is active', () => {
+        expect(getTransferQuickPickTokenRefs('u', null).length).toBeGreaterThan(0);
+        expect(getTransferQuickPickTokenRefs('native', null).length).toBeGreaterThan(0);
     });
 });

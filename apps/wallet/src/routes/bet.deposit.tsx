@@ -24,17 +24,19 @@ import { DepositReceiveRow } from '#/components/Deposit/DepositReceiveRow.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
 import { ModalType } from '#/configs/modalRoutes.js';
-import { getBetDepositReturnPath } from '#/helpers/betDepositReturn.js';
+import { clearBetDepositReturn, getBetDepositReturnPath } from '#/helpers/betDepositReturn.js';
 import { closeAllSnackbars } from '#/helpers/enqueueMessage.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useAddFunds } from '#/hooks/bet/useAddFunds.js';
 import { useCheckGasForDeposit } from '#/hooks/bet/useCheckGasForDeposit.js';
+import { resolveTransferDepositRoute } from '#/hooks/bet/useOpenBetDeposit.js';
 import { pusdTokenFallback, useDepositToken } from '#/hooks/bet/useTokenDetail.js';
 import { DepositAmountInputType } from '#/hooks/deposit/depositAmountInputType.js';
 import { useDepositAmountConversion } from '#/hooks/deposit/useDepositAmountConversion.js';
 import { useGoToSelectToken } from '#/hooks/swap/useGoToSelectToken.js';
 import { useSwapQuoteCore } from '#/hooks/swap/useSwapQuoteCore.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { useTotalPortfolioValue } from '#/hooks/useTotalPortfolioValue.js';
 import { getPolymarketWithdrawSupportedTokensQueryOptions } from '#/queries/firefly/getPolymarketWithdrawSupportedTokensQueryOptions.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
@@ -49,6 +51,28 @@ const TOAST_ID = 'polymarket-deposit';
 function DepositPage() {
     const navigate = useNavigate();
     const location = useLocation();
+    const { withdrawable, isLoading: isLoadingPortfolio } = useTotalPortfolioValue();
+    const hasExplicitToken = Boolean(
+        (location.search as { address?: string; chainId?: unknown }).address ||
+        (location.search as { address?: string; chainId?: unknown }).chainId,
+    );
+    const [hasDecidedEntry, setHasDecidedEntry] = useState(hasExplicitToken);
+
+    // Direct entry (e.g. from the web Predictions header Deposit button) decides
+    // once on entry whether to route to Transfer (other accounts hold ≥ $10
+    // transferable balance) so later balance updates never interrupt the form or
+    // close an open QR modal.
+    useEffect(() => {
+        if (hasDecidedEntry || isLoadingPortfolio) return;
+        const transferRoute = resolveTransferDepositRoute(withdrawable, 'predictions');
+        if (transferRoute) {
+            clearBetDepositReturn();
+            void navigate({ to: '/transfer', search: transferRoute, replace: true });
+            return;
+        }
+        setHasDecidedEntry(true);
+    }, [hasDecidedEntry, isLoadingPortfolio, navigate, withdrawable]);
+
     const { data: polymarketAccount } = useQuery({
         queryKey: ['polymarket-account'],
         staleTime: 1000 * 60 * 5,
@@ -74,6 +98,10 @@ function DepositPage() {
             replace: true,
         });
     };
+
+    if (!hasDecidedEntry) {
+        return <LoadingPanel />;
+    }
 
     return (
         <>

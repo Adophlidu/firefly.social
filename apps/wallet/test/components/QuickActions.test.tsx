@@ -26,9 +26,19 @@ const mocks = vi.hoisted(() => ({
     openTransfer: vi.fn(),
     telemetry: vi.fn(),
     sheets: [] as RecordedSheet[],
+    portfolio: {
+        perAccount: { tokens: '100.33', predictions: '100.33', perps: '0' },
+        withdrawable: { tokens: '100.33', predictions: '100.33', perps: '0' },
+        isLoading: false,
+        loading: { tokens: false, predictions: false, perps: false },
+        hasError: { tokens: false, predictions: false, perps: false },
+    },
 }));
 
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
+vi.mock('#/hooks/useTotalPortfolioValue.js', () => ({
+    useTotalPortfolioValue: () => mocks.portfolio,
+}));
 vi.mock('#/helpers/swap/swapAnalytics.js', () => ({
     captureWalletTelemetryEvent: mocks.telemetry,
     WalletTelemetryEventId: { WALLET_SEND_CLICK: 'wallet_send_click', WALLET_SWAP_CLICK: 'wallet_swap_click' },
@@ -67,6 +77,8 @@ vi.mock('#/components/FireflyWallet/AccountPickerSheet.js', () => ({
                               key: option.account,
                               type: 'button',
                               'data-account': option.account,
+                              'data-balance': option.balance === undefined ? undefined : String(option.balance),
+                              disabled: option.disabled,
                               onClick: () => {
                                   onSelect(option.account);
                                   onClose();
@@ -126,6 +138,15 @@ afterAll(() => {
 
 beforeEach(() => {
     mocks.sheets.length = 0;
+    mocks.openDeposit.mockClear();
+    mocks.openSend.mockClear();
+    mocks.portfolio = {
+        perAccount: { tokens: '100.33', predictions: '100.33', perps: '0' },
+        withdrawable: { tokens: '100.33', predictions: '100.33', perps: '0' },
+        isLoading: false,
+        loading: { tokens: false, predictions: false, perps: false },
+        hasError: { tokens: false, predictions: false, perps: false },
+    };
     container = document.createElement('div');
     document.body.appendChild(container);
     root = createRoot(container);
@@ -186,5 +207,62 @@ describe('QuickActions', () => {
             accountRow('tokens').click();
         });
         expect(mocks.openDeposit).toHaveBeenCalledWith('tokens');
+    });
+
+    it('shows every account balance in the deposit picker', async () => {
+        await render();
+        await act(async () => {
+            quickAction('Deposit').click();
+        });
+
+        expect(accountRow('tokens').dataset.balance).toBe('$100.33');
+        expect(accountRow('predictions').dataset.balance).toBe('$100.33');
+        expect(accountRow('perps').dataset.balance).toBe('$0');
+    });
+
+    it('disables sub-cent withdraw sources in the send picker but not in the deposit picker', async () => {
+        mocks.portfolio.perAccount = { tokens: '4.12', predictions: '100.33', perps: '0.005' };
+        await render();
+        await act(async () => {
+            quickAction('Send').click();
+        });
+
+        expect(accountRow('perps').disabled).toBe(true);
+        expect(accountRow('tokens').disabled).toBe(false);
+
+        await act(async () => {
+            accountRow('perps').click();
+        });
+        expect(mocks.openSend).not.toHaveBeenCalled();
+
+        await act(async () => {
+            quickAction('Deposit').click();
+        });
+        expect(accountRow('perps').disabled).toBe(false);
+    });
+
+    it('keeps rows selectable and hides balances while the portfolio is loading', async () => {
+        mocks.portfolio.isLoading = true;
+        mocks.portfolio.loading = { tokens: true, predictions: true, perps: true };
+        await render();
+        await act(async () => {
+            quickAction('Send').click();
+        });
+
+        expect(accountRow('perps').disabled).toBe(false);
+        expect(accountRow('perps').dataset.balance).toBeUndefined();
+    });
+
+    it('keeps a row selectable and hides its balance when that account balance request fails', async () => {
+        mocks.portfolio.perAccount = { tokens: '0', predictions: '100.33', perps: '0' };
+        mocks.portfolio.hasError = { tokens: true, predictions: false, perps: false };
+        await render();
+        await act(async () => {
+            quickAction('Send').click();
+        });
+
+        expect(accountRow('tokens').disabled).toBe(false);
+        expect(accountRow('tokens').dataset.balance).toBeUndefined();
+        expect(accountRow('perps').disabled).toBe(true);
     });
 });

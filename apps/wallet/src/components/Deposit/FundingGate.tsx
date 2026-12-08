@@ -22,9 +22,8 @@ interface Props {
 
 /**
  * The shared full-page funding gate of the bet and perps sub-accounts (#11606):
- * one icon/title/description card over the account's page, "Fund via Firefly
- * Wallet" first and "Deposit via Crypto Address" second, same layout and button
- * style on both.
+ * one icon/title/description card over the account's page, "Deposit Now" first
+ * and "Deposit via Crypto Address" second, same layout and button style on both.
  */
 export const FundingGate = memo(function FundingGate({
     navigation,

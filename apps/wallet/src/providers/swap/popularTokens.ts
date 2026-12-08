@@ -107,6 +107,77 @@ export function getPopularSwapTokenRefs(chainId: number | null | undefined): Swa
     return (POPULAR_SWAP_TOKENS[normalizedChainId] ?? []).map((address) => ({ chainId: normalizedChainId, address }));
 }
 
+/**
+ * Quick-pick sections of the Transfer picker (the "U" and "Native" lists):
+ * the USD stablecoins transfers usually move, and each chain's native coin.
+ * Addresses mirror POPULAR_SWAP_TOKENS entries (same verified sources).
+ */
+const TRANSFER_U_SWAP_TOKENS: Record<number, readonly string[]> = {
+    // Ethereum: USDC, USDT
+    1: ['0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', '0xdAC17F958D2ee523a2206206994597C13D831ec7'],
+    // BNB Smart Chain: USDT, USDC
+    56: ['0x55d398326f99059fF775485246999027B3197955', '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d'],
+    // Polygon: USDC, USDT
+    137: ['0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359', '0xc2132D05D31c914a87C6611C10748AEb04B58e8F'],
+    // Optimism: USDC, USDT
+    10: ['0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85', '0x94b008aA00579c1307B0EF2c499aD98a8ce58e58'],
+    // Base: USDC, USDT
+    8453: ['0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', '0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2'],
+    // Arbitrum: USDC, USDT
+    42161: ['0xaf88d065e77c8cC2239327C5EDb3A432268e5831', '0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9'],
+    // Avalanche: USDC, USDT
+    43114: ['0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E', '0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7'],
+    // Robinhood: USDG
+    4663: ['0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168'],
+    // Solana: USDC, USDT
+    [SOLANA_BACKEND_CHAIN_ID]: [
+        'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+        'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB',
+    ],
+};
+
+/** The native coin of every chain TRANSFER_U_SWAP_TOKENS covers. */
+const TRANSFER_NATIVE_SWAP_TOKENS: Record<number, readonly string[]> = Object.fromEntries(
+    Object.keys(TRANSFER_U_SWAP_TOKENS).map((chainId) => [
+        Number(chainId),
+        [Number(chainId) === SOLANA_BACKEND_CHAIN_ID ? SOL_NATIVE_TOKEN_ADDRESS : ETH_NATIVE_TOKEN_ADDRESS],
+    ]),
+);
+
+// How many U tokens of each chain the "All" filter shows.
+const TRANSFER_U_ALL_NETWORKS_COUNTS: ReadonlyArray<readonly [chainId: number, count: number]> = [
+    [1, 2],
+    [SOLANA_BACKEND_CHAIN_ID, 2],
+    [56, 2],
+];
+
+// The native coins the "All" filter shows.
+const TRANSFER_NATIVE_ALL_NETWORKS_COUNTS: ReadonlyArray<readonly [chainId: number, count: number]> = [
+    [1, 1],
+    [SOLANA_BACKEND_CHAIN_ID, 1],
+];
+
+export type TransferQuickPickKind = 'u' | 'native';
+
+/** The quick-pick tokens of one kind and chain, or the cross-chain selection when no chain is selected. */
+export function getTransferQuickPickTokenRefs(
+    kind: TransferQuickPickKind,
+    chainId: number | null | undefined,
+): SwapTokenIdentity[] {
+    const lists =
+        kind === 'u'
+            ? { perChain: TRANSFER_U_SWAP_TOKENS, allNetworks: TRANSFER_U_ALL_NETWORKS_COUNTS }
+            : { perChain: TRANSFER_NATIVE_SWAP_TOKENS, allNetworks: TRANSFER_NATIVE_ALL_NETWORKS_COUNTS };
+    if (!chainId) {
+        return lists.allNetworks.flatMap(([id, count]) =>
+            lists.perChain[id].slice(0, count).map((address) => ({ chainId: id, address })),
+        );
+    }
+
+    const normalizedChainId = normalizeSolChainId(chainId);
+    return (lists.perChain[normalizedChainId] ?? []).map((address) => ({ chainId: normalizedChainId, address }));
+}
+
 /** Keeps the curated order and drops every token the detail endpoint did not return. */
 export function pickPopularSwapTokens(refs: readonly SwapTokenIdentity[], tokens: readonly SwapToken[]): SwapToken[] {
     return refs.flatMap((ref) => {

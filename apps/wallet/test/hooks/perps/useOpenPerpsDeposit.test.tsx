@@ -10,12 +10,25 @@ import { useOpenPerpsDeposit } from '#/hooks/perps/useOpenPerpsDeposit.js';
 const mocks = vi.hoisted(() => ({
     navigate: vi.fn(async () => {}),
     totalBalance: '0' as string | undefined,
+    perAccount: { tokens: '0', predictions: '0', perps: '0' },
+    withdrawable: { tokens: '0', predictions: '0', perps: '0' },
     capturePerpsWalletEvent: vi.fn(),
     capturePerpsWalletEventAndWait: vi.fn(async () => {}),
 }));
 
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
 vi.mock('#/hooks/useTotalBalance.js', () => ({ useTotalBalance: () => ({ data: mocks.totalBalance }) }));
+vi.mock('#/hooks/useTotalPortfolioValue.js', () => ({
+    useTotalPortfolioValue: () => ({
+        total: '0',
+        perAccount: mocks.perAccount,
+        withdrawable: mocks.withdrawable,
+        isLoading: false,
+        loading: { tokens: false, predictions: false, perps: false },
+        hasError: { tokens: false, predictions: false, perps: false },
+        activated: { tokens: true, predictions: false, perps: false },
+    }),
+}));
 vi.mock('#/helpers/perpsTelemetry.js', () => ({
     capturePerpsWalletEvent: mocks.capturePerpsWalletEvent,
     capturePerpsWalletEventAndWait: mocks.capturePerpsWalletEventAndWait,
@@ -50,6 +63,8 @@ afterAll(() => {
 beforeEach(() => {
     vi.clearAllMocks();
     mocks.totalBalance = '0';
+    mocks.perAccount = { tokens: '0', predictions: '0', perps: '0' };
+    mocks.withdrawable = { tokens: '0', predictions: '0', perps: '0' };
     triggerDeposit = undefined;
     container = document.createElement('div');
     document.body.append(container);
@@ -89,6 +104,31 @@ describe('useOpenPerpsDeposit', () => {
             WalletTelemetryEventId.PERPS_ADD_FUNDS_OPEN_SUCCESS,
             { firefly_wallet_address: ADDRESS },
         );
+        expect(mocks.navigate).toHaveBeenCalledExactlyOnceWith({ to: '/perps/deposit' });
+    });
+
+    it('routes to Transfer with explicit richest non-target from when other accounts hold ≥ $10 transferable', async () => {
+        mocks.totalBalance = '15';
+        mocks.withdrawable = { tokens: '15', predictions: '4', perps: '500' };
+        await mountHarness();
+
+        await triggerDeposit?.(ADDRESS);
+
+        expect(mocks.navigate).toHaveBeenCalledExactlyOnceWith({
+            to: '/transfer',
+            search: { from: 'tokens', to: 'perps' },
+        });
+        expect(mocks.capturePerpsWalletEventAndWait).not.toHaveBeenCalled();
+    });
+
+    it('stays on swap-based deposit when other accounts have $50 locked positions but only $9.99 transferable', async () => {
+        mocks.totalBalance = '5';
+        mocks.perAccount = { tokens: '5', predictions: '54.99', perps: '100' };
+        mocks.withdrawable = { tokens: '5', predictions: '4.99', perps: '100' };
+        await mountHarness();
+
+        await triggerDeposit?.(ADDRESS);
+
         expect(mocks.navigate).toHaveBeenCalledExactlyOnceWith({ to: '/perps/deposit' });
     });
 });

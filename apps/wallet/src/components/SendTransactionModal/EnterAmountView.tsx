@@ -298,7 +298,7 @@ function AmountForm() {
                             autoCorrect="off"
                             spellCheck={false}
                             inputMode="decimal"
-                            className="h-10 w-full border-none bg-transparent p-0 text-center text-[40px] font-bold leading-10 text-ui-v2-text-primary outline-none placeholder:font-bold placeholder:text-ui-v2-text-disabled focus:outline-none focus:ring-0"
+                            className="h-10 w-full border-none bg-transparent p-0 text-center text-[40px] font-bold leading-10 text-ui-v2-text-primary outline-none placeholder:font-bold placeholder:text-ui-v2-text-disabled focus:outline-none focus:ring-0 focus:placeholder:text-transparent"
                             placeholder={isUsd ? '$0' : '0'}
                         />
                     </label>

@@ -12,13 +12,26 @@ import { Route } from '#/routes/perps.deposit.js';
 const mocks = vi.hoisted(() => ({
     navigate: vi.fn(),
     capturePerpsWalletEvent: vi.fn(),
+    withdrawable: { tokens: '0', predictions: '0', perps: '0' },
 }));
 
 vi.mock('@tanstack/react-router', () => ({
     createFileRoute: () => (options: unknown) => options,
+    useLocation: () => ({ pathname: '/perps/deposit', search: {} }),
     useNavigate: () => mocks.navigate,
     useRouter: () => ({ history: { back: vi.fn(), length: 1 } }),
     useCanGoBack: () => true,
+}));
+vi.mock('#/hooks/useTotalPortfolioValue.js', () => ({
+    useTotalPortfolioValue: () => ({
+        total: '0',
+        perAccount: mocks.withdrawable,
+        withdrawable: mocks.withdrawable,
+        isLoading: false,
+        loading: { tokens: false, predictions: false, perps: false },
+        hasError: { tokens: false, predictions: false, perps: false },
+        activated: { tokens: true, predictions: false, perps: false },
+    }),
 }));
 vi.mock('#/components/Perps/PerpsAccountModeGuard.js', () => ({
     PerpsAccountModeGuard: ({ children }: PropsWithChildren) => <>{children}</>,
@@ -80,6 +93,7 @@ afterAll(() => {
 
 beforeEach(() => {
     vi.clearAllMocks();
+    mocks.withdrawable = { tokens: '0', predictions: '0', perps: '0' };
     container = document.createElement('div');
     document.body.append(container);
     root = createRoot(container);
@@ -117,5 +131,48 @@ describe('PerpsDepositPage header QR shortcut', () => {
             to: '/deposit',
             search: { account: 'perps' },
         });
+    });
+
+    it('redirects direct entry to Transfer with explicit from when other accounts hold ≥ $10 transferable', async () => {
+        mocks.withdrawable = { tokens: '15', predictions: '0', perps: '500' };
+        const Page = (Route as unknown as { component: ComponentType }).component;
+
+        await act(async () => {
+            root.render(
+                <I18nProvider i18n={i18n}>
+                    <Page />
+                </I18nProvider>,
+            );
+        });
+
+        expect(mocks.navigate).toHaveBeenCalledExactlyOnceWith({
+            to: '/transfer',
+            search: { from: 'tokens', to: 'perps' },
+            replace: true,
+        });
+    });
+
+    it('does not redirect mid-session if balances cross $10 after the initial entry decision', async () => {
+        mocks.withdrawable = { tokens: '0', predictions: '0', perps: '0' };
+        const Page = (Route as unknown as { component: ComponentType }).component;
+
+        await act(async () => {
+            root.render(
+                <I18nProvider i18n={i18n}>
+                    <Page />
+                </I18nProvider>,
+            );
+        });
+        expect(mocks.navigate).not.toHaveBeenCalled();
+
+        mocks.withdrawable = { tokens: '50', predictions: '0', perps: '0' };
+        await act(async () => {
+            root.render(
+                <I18nProvider i18n={i18n}>
+                    <Page />
+                </I18nProvider>,
+            );
+        });
+        expect(mocks.navigate).not.toHaveBeenCalled();
     });
 });

@@ -1,18 +1,34 @@
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useNavigate } from '@tanstack/react-router';
+import { BigNumber } from 'bignumber.js';
 import { useSetAtom } from 'jotai';
-import { memo, useCallback, useState } from 'react';
+import { memo, useCallback, useMemo, useState } from 'react';
 
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
 import { type AccountPickerOption, AccountPickerSheet } from '#/components/FireflyWallet/AccountPickerSheet.js';
 import { QuickActionIcon, type QuickActionName } from '#/components/FireflyWallet/QuickActionIcon.js';
+import { formatPortfolioUSD } from '#/helpers/formatPortfolioUSD.js';
 import { iconPlayingHandlers } from '#/helpers/iconPlayingHandlers.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useAccountActions } from '#/hooks/useAccountActions.js';
+import { useTotalPortfolioValue } from '#/hooks/useTotalPortfolioValue.js';
 import { resetSwapWalletContext } from '#/store/swap/swapState.js';
 
 type QuickAction = QuickActionName;
+
+const ACCOUNTS: PortfolioAccount[] = ['tokens', 'predictions', 'perps'];
+
+function accountLabel(account: PortfolioAccount): React.ReactNode {
+    switch (account) {
+        case 'tokens':
+            return <Trans>Tokens Account</Trans>;
+        case 'predictions':
+            return <Trans>Predictions Account</Trans>;
+        case 'perps':
+            return <Trans>Perps Account</Trans>;
+    }
+}
 
 function QuickActionButton({
     label,
@@ -52,12 +68,22 @@ export const QuickActions = memo(function QuickActions({ className }: { classNam
     const [pickerAction, setPickerAction] = useState<Extract<QuickAction, 'deposit' | 'send'> | null>(null);
 
     const { openDeposit, openSend, openTransfer } = useAccountActions();
+    const { perAccount, loading, hasError } = useTotalPortfolioValue();
 
-    const accountOptions: AccountPickerOption[] = [
-        { account: 'tokens', label: <Trans>Tokens Account</Trans> },
-        { account: 'predictions', label: <Trans>Predictions Account</Trans> },
-        { account: 'perps', label: <Trans>Perps Account</Trans> },
-    ];
+    const accountOptions = useMemo<AccountPickerOption[]>(() => {
+        return ACCOUNTS.map((account) => {
+            // Only show a balance or disable a Send row once that account's balance
+            // actually loaded: a still-loading or failed fetch must never look like $0.
+            const isUnavailable = loading[account] || hasError[account];
+            return {
+                account,
+                label: accountLabel(account),
+                balance: isUnavailable ? undefined : formatPortfolioUSD(perAccount[account]),
+                disabled:
+                    !isUnavailable && pickerAction === 'send' ? new BigNumber(perAccount[account]).lt(0.01) : false,
+            };
+        });
+    }, [hasError, loading, perAccount, pickerAction]);
 
     const startSend = useCallback(
         (account: PortfolioAccount) => {

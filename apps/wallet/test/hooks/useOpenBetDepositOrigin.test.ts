@@ -11,6 +11,17 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
 vi.mock('#/hooks/useTotalBalance.js', () => ({ useTotalBalance: () => ({ data: mocks.totalBalance }) }));
+vi.mock('#/hooks/useTotalPortfolioValue.js', () => ({
+    useTotalPortfolioValue: () => ({
+        total: '0',
+        perAccount: { tokens: '0', predictions: '0', perps: '0' },
+        withdrawable: { tokens: '0', predictions: '0', perps: '0' },
+        isLoading: false,
+        loading: { tokens: false, predictions: false, perps: false },
+        hasError: { tokens: false, predictions: false, perps: false },
+        activated: { tokens: true, predictions: false, perps: false },
+    }),
+}));
 
 const origin = { pathname: '/bet/event/market', search: { outcome: '1', amount: '10', funding: '1' } };
 

@@ -58,6 +58,17 @@ vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
 vi.mock('#/hooks/useTotalBalance.js', () => ({
     useTotalBalance: () => ({ data: '100' }),
 }));
+vi.mock('#/hooks/useTotalPortfolioValue.js', () => ({
+    useTotalPortfolioValue: () => ({
+        total: '0',
+        perAccount: { tokens: '0', predictions: '0', perps: '0' },
+        withdrawable: { tokens: '0', predictions: '0', perps: '0' },
+        isLoading: false,
+        loading: { tokens: false, predictions: false, perps: false },
+        hasError: { tokens: false, predictions: false, perps: false },
+        activated: { tokens: true, predictions: false, perps: false },
+    }),
+}));
 // No builder in the config unless a test sets one: the builder-fee check stays off by default.
 vi.mock('#/queries/perpsFeeConfigQueryOptions.js', () => ({
     perpsFeeConfigQueryOptions: () => ({
