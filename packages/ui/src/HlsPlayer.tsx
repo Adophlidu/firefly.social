@@ -11,7 +11,9 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import Hls from 'hls.js';
-import { type ChangeEvent, memo, useCallback, useEffect, useRef, useState } from 'react';
+import { type ChangeEvent, type CSSProperties, memo, useCallback, useEffect, useRef, useState } from 'react';
+
+import { touchTargetClassName } from '#/touchTargetClassName.js';
 
 /** Stream relay fallback when rate-limited: finite `endN.ts` playlist that 404s. */
 const STALE_END_PLAYLIST_SEGMENT = /end\d+\.ts/i;
@@ -71,6 +73,27 @@ const MAX_STALE_END_RELOADS = 5;
 
 // Emitted as a static asset by the bundler; hls.js shares one worker across players.
 const HLS_WORKER_URL = new URL('hls.js/dist/hls.worker.js', import.meta.url).href;
+
+const CONTROL_BUTTON_CLASS_NAME = cn(
+    'focus-visible:ring-highlight hover:text-highlight rounded p-1 text-white transition-colors focus-visible:outline-none focus-visible:ring-2',
+    touchTargetClassName('compact'),
+);
+
+/** A slim track with a small brand-coloured thumb; the played part is painted by getRangeFillStyle. */
+const RANGE_CLASS_NAME = cn(
+    // Only the size animates: Chrome cross-fades a changing background, which made the fill trail the thumb.
+    'cursor-pointer appearance-none rounded-full transition-[height,width]',
+    '[&::-webkit-slider-thumb]:bg-highlight [&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full',
+    '[&::-moz-range-thumb]:bg-highlight [&::-moz-range-thumb]:size-3 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0',
+);
+
+/** Paints the track up to the centre of the 12px thumb, which travels 12px less than the track's width. */
+function getRangeFillStyle(percent: number): CSSProperties {
+    const stop = `calc(6px + (100% - 12px) * ${Math.max(0, Math.min(100, percent)) / 100})`;
+    return {
+        background: `linear-gradient(to right, rgb(var(--color-highlight)) ${stop}, rgb(255 255 255 / 0.2) ${stop})`,
+    };
+}
 
 function formatTime(seconds: number) {
     if (isNaN(seconds)) return '00:00';
@@ -616,14 +639,16 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
 
             <div
                 className={cn(
-                    'z-1 absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-1 pb-1 pt-20 transition-opacity duration-500',
+                    // `dark`: the bar always sits on video, so it takes the dark theme's brand colour.
+                    // Below md the player is under 200px tall: a shorter scrim and tighter rows keep the picture visible.
+                    'z-1 dark absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-1 pb-1 pt-8 transition-opacity duration-500 md:from-black/90 md:via-black/40 md:pt-20',
                     showControls || mode === 'gif' ? 'opacity-100' : 'opacity-0',
                 )}
             >
                 {mode !== 'gif' ? (
                     <>
                         {mode !== 'live' ? (
-                            <div className="group/progress relative mb-4 px-2">
+                            <div className="group/progress relative mb-1 flex px-2 md:mb-4">
                                 <input
                                     type="range"
                                     min="0"
@@ -633,7 +658,8 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                     onClick={(e) => e.stopPropagation()}
                                     aria-label={t`Video progress`}
                                     aria-valuetext={`${formatTime(currentTime)} / ${formatTime(duration)}`}
-                                    className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/20 accent-blue-500 transition-all hover:h-2"
+                                    className={cn(RANGE_CLASS_NAME, 'h-1 w-full md:h-1.5 md:hover:h-2')}
+                                    style={getRangeFillStyle(isNaN(progress) ? 0 : progress)}
                                 />
                             </div>
                         ) : null}
@@ -646,9 +672,13 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                         togglePlay();
                                     }}
                                     aria-label={isPlaying ? t`Pause video` : t`Play video`}
-                                    className="focus-visible:ring-highlight rounded text-white transition-colors hover:scale-110 hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2 active:scale-95"
+                                    className={cn(CONTROL_BUTTON_CLASS_NAME, 'hover:scale-110 active:scale-95')}
                                 >
-                                    {isPlaying ? <PauseIcon className="size-6" /> : <PlayIcon className="size-6" />}
+                                    {isPlaying ? (
+                                        <PauseIcon className="size-5 md:size-6" />
+                                    ) : (
+                                        <PlayIcon className="size-5 md:size-6" />
+                                    )}
                                 </button>
 
                                 <div className="group/volume relative flex items-center gap-2">
@@ -658,12 +688,12 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                             toggleMute();
                                         }}
                                         aria-label={isMuted || volume === 0 ? t`Unmute video` : t`Mute video`}
-                                        className="focus-visible:ring-highlight rounded p-1 text-white transition-colors hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2"
+                                        className={CONTROL_BUTTON_CLASS_NAME}
                                     >
                                         {isMuted || volume === 0 ? (
-                                            <VolumeOffIcon className="size-6" />
+                                            <VolumeOffIcon className="size-5 md:size-6" />
                                         ) : (
-                                            <VolumeIcon className="size-6" />
+                                            <VolumeIcon className="size-5 md:size-6" />
                                         )}
                                     </button>
                                     <input
@@ -675,7 +705,11 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                         onChange={handleVolumeChange}
                                         onClick={(e) => e.stopPropagation()}
                                         aria-label={t`Video volume`}
-                                        className="h-1.5 w-0 cursor-pointer appearance-none overflow-hidden rounded-full bg-white/20 accent-blue-500 transition-all focus-visible:w-20 group-hover/volume:w-20"
+                                        className={cn(
+                                            RANGE_CLASS_NAME,
+                                            'h-1.5 w-0 overflow-hidden focus-visible:w-20 group-hover/volume:w-20',
+                                        )}
+                                        style={getRangeFillStyle((isMuted ? 0 : isNaN(volume) ? 1 : volume) * 100)}
                                     />
                                 </div>
 
@@ -700,12 +734,12 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                         toggleFullscreen();
                                     }}
                                     aria-label={isFullscreen ? t`Exit full screen` : t`Full screen`}
-                                    className="focus-visible:ring-highlight rounded p-1 text-white transition-colors hover:scale-110 hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2"
+                                    className={cn(CONTROL_BUTTON_CLASS_NAME, 'hover:scale-110')}
                                 >
                                     {isFullscreen ? (
-                                        <MinimizeIcon className="size-6" />
+                                        <MinimizeIcon className="size-5 md:size-6" />
                                     ) : (
-                                        <MaximizeIcon className="size-6" />
+                                        <MaximizeIcon className="size-5 md:size-6" />
                                     )}
                                 </button>
                             </div>
@@ -719,9 +753,13 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                 togglePlay();
                             }}
                             aria-label={isPlaying ? t`Pause GIF` : t`Play GIF`}
-                            className="focus-visible:ring-highlight rounded text-white transition-colors hover:scale-110 hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2 active:scale-95"
+                            className={cn(CONTROL_BUTTON_CLASS_NAME, 'hover:scale-110 active:scale-95')}
                         >
-                            {isPlaying ? <PauseIcon className="size-6" /> : <PlayIcon className="size-6" />}
+                            {isPlaying ? (
+                                <PauseIcon className="size-5 md:size-6" />
+                            ) : (
+                                <PlayIcon className="size-5 md:size-6" />
+                            )}
                         </button>
                         <span className="text-micro rounded border border-white/10 bg-white/20 px-1 py-0.5 font-bold uppercase leading-4 tracking-widest text-white">
                             <Trans>GIF</Trans>
