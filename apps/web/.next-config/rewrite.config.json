@@ -74,11 +74,6 @@
         "canary": "https://onramp.firefly.social",
         "production": "https://onramp.firefly.social"
     },
-    "/haidilaoredeem": {
-        "staging": "https://firefly-campaigns.vercel.app/campaigns-iframe/hotpot/haidilaoredeem",
-        "canary": "https://firefly-campaigns.vercel.app/campaigns-iframe/hotpot/haidilaoredeem",
-        "production": "https://firefly-campaigns.firefly.social/campaigns-iframe/hotpot/haidilaoredeem"
-    },
     "/firefly-is-back": {
         "staging": "https://firefly-campaigns.vercel.app/campaigns-iframe/firefly-is-back",
         "canary": "https://firefly-campaigns.vercel.app/campaigns-iframe/firefly-is-back",

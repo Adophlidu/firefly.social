@@ -1,6 +1,6 @@
 # Web3 Hotpot Giveaway (Haidilao Singapore × Firefly, TOKEN2049, FW-8193)
 
-Moved from `apps/hotpot` after it ended. `firefly.social/firefly-hotpot` embeds the landing page; `firefly.social/haidilaoredeem` (printed in voucher QR codes) is the staff page.
+Moved from `apps/hotpot` after it ended. `firefly.social/firefly-hotpot` embeds the landing page. The staff page `firefly.social/haidilaoredeem`, which voucher QR codes point to, has been removed.
 
 Worth knowing before copying from it:
 

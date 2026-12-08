@@ -87,11 +87,5 @@
         "stores": "適用門店：",
         "disclaimer": "活動聲明：參與本活動即表示同意 Mask Network 引用或轉發參與者公開發佈的活動內容，用於本活動相關宣傳。Mask Network 及新加坡海底撈不對代金券兌換、平台技術問題或代金券使用爭議承擔責任。報名所提交的資訊（包括 X 帳號、產品帳號/錢包地址及動態連結）僅用於活動執行與資格核實，並依照 Mask Network 隱私政策處理。Mask Network 保留因技術故障、作弊或其他必要情況修改、暫停或終止活動的權利。",
         "logoAlt": "Firefly"
-    },
-    "staff": {
-        "title": "店員核銷",
-        "ended": "本活動已結束",
-        "redemptionClosed": "代金券兌換已不可用。",
-        "scan": "掃描 QR 碼"
     }
 }

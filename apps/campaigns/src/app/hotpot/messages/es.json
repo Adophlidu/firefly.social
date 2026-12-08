@@ -87,11 +87,5 @@
         "stores": "SUCURSALES PARTICIPANTES :",
         "disclaimer": "Aviso legal del evento: la participación implica el consentimiento para que Mask Network cite o vuelva a publicar el contenido del evento publicado públicamente por los participantes, con fines de promoción relacionados con este evento. Mask Network y Haidilao Singapur no asumen responsabilidad alguna por el canje de cupones, problemas técnicos de la plataforma o disputas sobre el uso de los cupones. La información enviada durante el registro (incluida la cuenta de X, la cuenta de producto/dirección de billetera y los enlaces a publicaciones) se utiliza únicamente para la ejecución del evento y la verificación de elegibilidad, y se gestiona conforme a la política de privacidad de Mask Network. Mask Network se reserva el derecho de modificar, suspender o finalizar el evento en caso de fallos técnicos, fraude u otra necesidad.",
         "logoAlt": "Firefly"
-    },
-    "staff": {
-        "title": "Canje de personal",
-        "ended": "Este sorteo ha terminado",
-        "redemptionClosed": "El canje de vales ya no está disponible.",
-        "scan": "Escanear código QR"
     }
 }

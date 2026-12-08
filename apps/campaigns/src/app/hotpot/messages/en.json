@@ -87,11 +87,5 @@
         "stores": "APPLICABLE STORE LOCATIONS :",
         "disclaimer": "Event disclaimer: participation constitutes consent for Mask Network to quote or repost participants' publicly posted event content for related promotion. Mask Network and Haidilao Singapore bear no responsibility for voucher redemption, platform technical issues, or voucher usage disputes. Information submitted for registration (including X account, product account/wallet address, and post links) is used only for event execution and eligibility verification, and is handled per Mask Network's privacy policy. Mask Network reserves the right to modify, suspend, or terminate the event in case of technical failure, fraud, or other necessity.",
         "logoAlt": "Firefly"
-    },
-    "staff": {
-        "title": "Staff Redeem",
-        "ended": "This giveaway has ended",
-        "redemptionClosed": "Voucher redemption is no longer available.",
-        "scan": "Scan QR code"
     }
 }
