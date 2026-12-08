@@ -30,7 +30,7 @@ export const test = base.extend<{ seed: SeedOptions; context: BrowserContext }>(
 
         // Default stub: the only always-on session-gated call. Shape may need tuning against the
         // real API; per-flow tests override/extend this for the endpoints they exercise.
-        await context.route('**/v1/accountConnection', (route) =>
+        await context.route('**/v2/accountConnection', (route) =>
             route.fulfill({ json: { code: 200, data: { connections: [] } } }),
         );
         await context.route('**/v2/lens_account/account', (route) => route.fulfill({ json: [] }));

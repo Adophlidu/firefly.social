@@ -192,5 +192,5 @@ export interface AccountConnections {
 }
 
 export function getAccountConnections() {
-    return request<AccountConnections>('/v1/accountConnection', { auth: true });
+    return request<AccountConnections>('/v2/accountConnection', { auth: true });
 }

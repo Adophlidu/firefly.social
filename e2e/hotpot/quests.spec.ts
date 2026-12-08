@@ -80,7 +80,7 @@ async function openCampaign(
                 total_task_count: 3,
                 voucher: null,
             };
-        } else if (path === '/v1/accountConnection') {
+        } else if (path === '/v2/accountConnection') {
             data = { twitter: { connected: [{ id: 'viewer' }] } };
         } else if (path === '/v1/task') {
             data = {

@@ -50,10 +50,10 @@ export function mapAccountConnectionToProfile(data: AccountConnectionDto): Accou
     };
 }
 
-/** `/v1/accountConnection` readers bound to a campaign's request function. */
+/** `/v2/accountConnection` readers bound to a campaign's request function. */
 export function createAccountConnectionApi(requestFireflyApi: RequestFireflyApi) {
     const fetchAccountConnection = (signal?: AbortSignal) =>
-        requestFireflyApi<AccountConnectionDto>('/v1/accountConnection', { method: 'GET', auth: true, signal });
+        requestFireflyApi<AccountConnectionDto>('/v2/accountConnection', { method: 'GET', auth: true, signal });
 
     return {
         async fetchAccountConnectionProfile(signal?: AbortSignal): Promise<AccountConnectionProfile> {

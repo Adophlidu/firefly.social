@@ -26,7 +26,7 @@ test('forwards the caller AbortSignal to the authenticated request', async () =>
 
     await expect(getAllConnections(controller.signal)).resolves.toBe(response);
 
-    expect(mocks.fetchWithSession).toHaveBeenCalledWith('https://api.firefly.land/v1/accountConnection', {
+    expect(mocks.fetchWithSession).toHaveBeenCalledWith('https://api.firefly.land/v2/accountConnection', {
         signal: controller.signal,
     });
 });

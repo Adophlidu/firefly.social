@@ -12,7 +12,7 @@ test.use({ trace: TRACE });
 /**
  * FW-8177 sign-in / sign-up flow, walked branch by branch with the backend stubbed.
  *
- * `stubBackend` serves `/v1/accountConnection` from a mutable account shape, so a test can
+ * `stubBackend` serves `/v2/accountConnection` from a mutable account shape, so a test can
  * start with an incomplete account and let the page's own actions (the email passcode modal,
  * the profile form) complete it through the stubbed write endpoints, exactly as the real
  * backend would. The signed-out tests only need the page itself.
@@ -85,7 +85,7 @@ async function stubBackend(page: Page, shape: AccountShape) {
         route.fulfill({ status: 404, json: { code: 404, error: ['not stubbed in the hermetic suite'] } });
     await page.route('https://api.firefly.land/**', notStubbed);
     await page.route('https://api-dev.firefly.land/**', notStubbed);
-    await page.route('**/v1/accountConnection', (route) => route.fulfill({ json: connectionsResponse(shape) }));
+    await page.route('**/v2/accountConnection', (route) => route.fulfill({ json: connectionsResponse(shape) }));
     await page.route('**/desktop/linkInfo', (route) =>
         route.fulfill({ json: { code: 200, data: { session: 'e2e-session' } } }),
     );
@@ -367,7 +367,7 @@ test('a failing account lookup shows an inline error with a working Retry', asyn
     await stubBackend(page, { email: false });
     // every lookup fails until the user clicks Retry
     let failing = true;
-    await page.route('**/v1/accountConnection', (route) => {
+    await page.route('**/v2/accountConnection', (route) => {
         if (failing) return route.fulfill({ status: 500, json: { code: 500, error: { message: 'boom' } } });
         return route.fulfill({ json: connectionsResponse({ email: false }) });
     });

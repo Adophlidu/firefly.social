@@ -13,7 +13,7 @@ export const EMPTY_PRIVY_WALLETS: PrivyWallets = { evm: null, solana: null };
 
 /**
  * Reads the embedded wallets from the Privy user (`/v1/privy-api/user`), the same rule the
- * wallet app (`PrivyWalletAutomator`) and the native apps use. `/v1/accountConnection` is not a
+ * wallet app (`PrivyWalletAutomator`) and the native apps use. `/v2/accountConnection` is not a
  * reliable source for them: an account's embedded wallets can be missing from it entirely.
  */
 export function resolvePrivyWalletsFromUser(
