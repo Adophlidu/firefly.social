@@ -6,6 +6,7 @@ import {
     applyFestiveSkin,
     FESTIVE_SKIN,
     FESTIVE_SKIN_CHANGE_EVENT,
+    FESTIVE_SKIN_DARK_DEFAULT_KEY,
     FESTIVE_SKIN_INIT_SCRIPT,
     FESTIVE_SKIN_INIT_SCRIPT_CSP_HASH,
     FESTIVE_SKIN_PREVIEW_KEY,
@@ -18,6 +19,7 @@ import {
     readFestiveSkinPreview,
     resolveFestiveSkinActive,
 } from '../festiveSkin';
+import { readPersistedThemeMode, THEME_COLOR_DARK, THEME_STORAGE_KEY } from '../resolveIsDarkMode';
 
 function createStorage(entries: Record<string, string> = {}) {
     const map = new Map(Object.entries(entries));
@@ -33,7 +35,8 @@ const local = (year: number, month: number, day: number, hour = 12) => new Date(
 
 describe('isFestiveSeason', () => {
     it.each([
-        [local(2026, 12, 14, 23), false],
+        [local(2026, 11, 30, 23), false],
+        [local(2026, 12, 1, 0), true],
         [local(2026, 12, 15, 0), true],
         [local(2026, 12, 25), true],
         [local(2026, 12, 31, 23), true],
@@ -41,7 +44,7 @@ describe('isFestiveSeason', () => {
         [local(2027, 1, 2, 23), true],
         [local(2027, 1, 3, 0), false],
         [local(2026, 7, 15), false],
-        [local(2026, 11, 30), false],
+        [local(2026, 11, 15), false],
     ])('%s -> %s', (date, expected) => {
         expect(isFestiveSeason(date)).toBe(expected);
     });
@@ -158,13 +161,81 @@ describe('FESTIVE_SKIN_INIT_SCRIPT', () => {
      * The script only touches `document.documentElement.dataset`, `localStorage` and `Date`, so the
      * stubs shadow the globals as function parameters; `Date` comes from vitest's fake clock.
      */
-    function runInitScript(entries: Record<string, string> = {}) {
+    function runInitScriptOn(entries: Record<string, string> = {}) {
         const dataset: Record<string, string | undefined> = {};
-        const storage = createStorage(entries);
+        const classes = new Set(['light']);
+        const meta = { content: '#ffffff' };
+        const values = new Map(Object.entries(entries));
+        const storage = {
+            getItem: (key: string) => values.get(key) ?? null,
+            setItem: (key: string, value: string) => void values.set(key, value),
+        };
+        const document = {
+            documentElement: {
+                dataset,
+                classList: {
+                    add: (name: string) => void classes.add(name),
+                    remove: (name: string) => void classes.delete(name),
+                },
+            },
+            querySelector: () => ({ setAttribute: (_: string, value: string) => void (meta.content = value) }),
+        };
         // eslint-disable-next-line @typescript-eslint/no-implied-eval -- evaluating the inline script is the point of the test
-        new Function('document', 'localStorage', FESTIVE_SKIN_INIT_SCRIPT)({ documentElement: { dataset } }, storage);
-        return dataset.skin;
+        new Function('document', 'localStorage', FESTIVE_SKIN_INIT_SCRIPT)(document, storage);
+        return { skin: dataset.skin, classes, meta, values };
     }
+
+    function runInitScript(entries: Record<string, string> = {}) {
+        return runInitScriptOn(entries).skin;
+    }
+
+    const themePayload = (themeMode: string) => JSON.stringify({ state: { themeMode }, version: 0 });
+
+    it('makes dark the theme the first time the skin is on', () => {
+        vi.useFakeTimers({ now: local(2026, 12, 24) });
+        for (const entries of [
+            {},
+            { [THEME_STORAGE_KEY]: themePayload('default') },
+            { [THEME_STORAGE_KEY]: '{oops' },
+        ]) {
+            const result = runInitScriptOn(entries);
+            expect(readPersistedThemeMode({ getItem: (key) => result.values.get(key) ?? null })).toBe('dark');
+            expect([...result.classes]).toEqual(['dark']);
+            expect(result.meta.content).toBe(THEME_COLOR_DARK);
+            expect(result.values.get(FESTIVE_SKIN_DARK_DEFAULT_KEY)).toBe('1');
+        }
+    });
+
+    it('keeps an explicit Light or Dark choice', () => {
+        vi.useFakeTimers({ now: local(2026, 12, 24) });
+        const light = runInitScriptOn({ [THEME_STORAGE_KEY]: themePayload('light') });
+        expect(light.values.get(THEME_STORAGE_KEY)).toBe(themePayload('light'));
+        expect([...light.classes]).toEqual(['light']);
+        expect(light.meta.content).toBe('#ffffff');
+        const dark = runInitScriptOn({ [THEME_STORAGE_KEY]: themePayload('dark') });
+        expect(dark.values.get(THEME_STORAGE_KEY)).toBe(themePayload('dark'));
+    });
+
+    it('defaults to dark only once, so going back to System sticks', () => {
+        vi.useFakeTimers({ now: local(2026, 12, 24) });
+        const result = runInitScriptOn({
+            [FESTIVE_SKIN_DARK_DEFAULT_KEY]: '1',
+            [THEME_STORAGE_KEY]: themePayload('default'),
+        });
+        expect(result.skin).toBe(FESTIVE_SKIN);
+        expect(result.values.get(THEME_STORAGE_KEY)).toBe(themePayload('default'));
+        expect([...result.classes]).toEqual(['light']);
+    });
+
+    it('leaves the theme alone while the skin is off', () => {
+        vi.useFakeTimers({ now: local(2026, 7, 1) });
+        const outOfSeason = runInitScriptOn();
+        expect(outOfSeason.values.size).toBe(0);
+        vi.useFakeTimers({ now: local(2026, 12, 24) });
+        const optedOut = runInitScriptOn({ [FESTIVE_SKIN_STORAGE_KEY]: persisted('off') });
+        expect(optedOut.values.has(THEME_STORAGE_KEY)).toBe(false);
+        expect(optedOut.values.has(FESTIVE_SKIN_DARK_DEFAULT_KEY)).toBe(false);
+    });
 
     it('marks the document in season', () => {
         vi.useFakeTimers({ now: local(2026, 12, 24, 20) });
@@ -174,8 +245,8 @@ describe('FESTIVE_SKIN_INIT_SCRIPT', () => {
 
     it('agrees with isFestiveSeason on the boundaries', () => {
         for (const date of [
-            local(2026, 12, 14, 23),
-            local(2026, 12, 15, 0),
+            local(2026, 11, 30, 23),
+            local(2026, 12, 1, 0),
             local(2027, 1, 2, 23),
             local(2027, 1, 3, 0),
         ]) {

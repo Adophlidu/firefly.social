@@ -16,7 +16,7 @@ export const seasonalCategory: CatalogCategory = {
     section: 'product',
     label: 'Seasonal',
     description:
-        'The Christmas skin: decorations that render only behind <html data-skin="xmas"> (Dec 15 – Jan 2 unless switched off in Settings). These pages switch the skin on while they are open.',
+        'The Christmas skin: decorations that render only behind <html data-skin="xmas"> (Dec 1 – Jan 2 unless switched off in Settings). These pages switch the skin on while they are open.',
     entries: [
         {
             slug: 'festive-garland',

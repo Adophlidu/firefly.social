@@ -14,7 +14,7 @@ export const FESTIVE_SKIN_RULES: readonly GuidelineRule[] = [
                 <code>dynamic(..., {'{ ssr: false }'})</code>: the server never renders skin markup (no hydration
                 mismatch) and the rest of the year ships none of the code. Their styles are scoped under{' '}
                 <code>html[data-skin=&apos;xmas&apos;]</code>, which <code>@dimensiondev/utils/festiveSkin</code> sets
-                from Dec 15 to Jan 2 unless the visitor turns the skin off in Settings. Outside it they render unstyled.
+                from Dec 1 to Jan 2 unless the visitor turns the skin off in Settings. Outside it they render unstyled.
             </>
         ),
     },
