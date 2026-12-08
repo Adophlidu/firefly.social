@@ -105,6 +105,8 @@ Call sites in `apps/*` use `@dimensiondev/ui` components and their variants/prop
 - For a feature that spans several files, post a short plan and wait for the user's go-ahead before writing code. A single-file fix does not need a plan.
 - When the user reports that a fix did not work, form a new hypothesis about the root cause instead of retrying the same change with small tweaks.
 - For a visual bug, confirm the surface (which app) and expected vs actual behavior before changing code.
+- A claim about how a framework behaves (Next, React), from a sub-agent, a reviewer or your own reading of its source, is a hypothesis: confirm it in the running app before building on it, above all when it is the reason to delete a safeguard.
+- A design that changes after review is reviewed and tested again. Test what can vary, not what is convenient to click: for a URL-driven page, one "change it, then go back" case per part (path, query, source).
 - Dev servers, tests, lint and the hermetic e2e suite are safe to run without asking. Confirm before pushing, force-pushing, editing `.env*` files, deploying a worker, or sending an on-chain transaction.
 
 ## Skills
