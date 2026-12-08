@@ -196,7 +196,7 @@ export enum IframeBridgeMethod {
     REPOST_TWITTER = 'repost_twitter',
     /** Hotpot (and similar iframes) ask whether the host has a usable X session, so they can gate X actions. */
     IS_TWITTER_LOGGED_IN = 'is_twitter_logged_in',
-    /** An embedded page with its own language switcher asks the host to switch the whole site. */
+    /** A campaign wrote the site's locale cookie: the host follows once the campaign closes. */
     CHANGE_LANGUAGE = 'change_language',
 
     // firefly.social/wallet-iframe
@@ -314,7 +314,7 @@ export interface IframeBridgeRequestArguments {
         handle: string;
     };
     [IframeBridgeMethod.IS_TWITTER_LOGGED_IN]: {};
-    /** A `Locale` value; the host ignores anything else. */
+    /** The `Locale` value written to the cookie. */
     [IframeBridgeMethod.CHANGE_LANGUAGE]: { locale: string };
     [IframeBridgeMethod.ENQUEUE_MESSAGE]: {
         type: 'success' | 'error' | 'info' | 'warning';

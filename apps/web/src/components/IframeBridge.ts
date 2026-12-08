@@ -22,7 +22,6 @@ import { memo, useEffect } from 'react';
 import { type Address, isHex, toHex, type WalletClient } from 'viem';
 import { getWalletClient } from 'wagmi/actions';
 
-import { changeCookies } from '#/actions/changeCookies.js';
 import {
     handleDmGetProfileRelation,
     handleDmOpenPreviewMedia,
@@ -58,6 +57,7 @@ import { isComposeImageUrl } from '#/helpers/isComposeImageUrl.js';
 import { isSocialSource } from '#/helpers/isSource.js';
 import type { PolymarketShareImageParams } from '#/helpers/polymarketShareImage.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { markSiteLocaleChanged } from '#/helpers/siteLocaleChange.js';
 import { transformComposeTextToChars } from '#/helpers/transformComposeTextToChars.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { CHAT_SESSIONS_QUERY_KEY, flattenChatSessionsPages } from '#/hooks/useChatSessions.js';
@@ -331,11 +331,10 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
         },
         [IframeBridgeMethod.REPOST_TWITTER]: handleRepostTwitter,
         [IframeBridgeMethod.IS_TWITTER_LOGGED_IN]: handleIsTwitterLoggedIn,
-        [IframeBridgeMethod.CHANGE_LANGUAGE]: async ({ locale }) => {
-            // Same action as the language setting; it ignores a value that is not a Locale.
-            const data = new FormData();
-            data.append('locale', locale);
-            await changeCookies(data);
+        [IframeBridgeMethod.CHANGE_LANGUAGE]: async () => {
+            // The campaign already wrote the locale cookie. ActivityIframeModal refreshes the site on
+            // close: doing it now would reload the campaign.
+            markSiteLocaleChanged();
         },
         [IframeBridgeMethod.FOLLOW_TWITTER]: async (
             params: IframeBridgeRequestArguments[IframeBridgeMethod.FOLLOW_TWITTER],

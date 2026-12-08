@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -8,6 +9,7 @@ import { useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useState } from 'react';
 
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
+import { takeSiteLocaleChanged } from '#/helpers/siteLocaleChange.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { useComeBack } from '#/hooks/useComeback.js';
 
@@ -33,6 +35,7 @@ export const ActivityIframeModal = memo(function ActivityIframeModal({
     dark = false,
 }: ActivityIframeModalProps) {
     const { t } = useLingui();
+    const router = useRouter();
     const [isLoaded, setIsLoaded] = useState(false);
     const [showIframe, setShowIframe] = useState(false);
     const frameRef = useBridgeFrameRef('activity');
@@ -49,6 +52,12 @@ export const ActivityIframeModal = memo(function ActivityIframeModal({
             document.documentElement.classList.remove('no-scrollbar');
         };
     }, [src]);
+
+    useEffect(() => {
+        return () => {
+            if (takeSiteLocaleChanged()) router.refresh();
+        };
+    }, [router]);
 
     return (
         <div className="fixed inset-0 z-modal flex flex-col bg-black/50 backdrop-blur-sm">
