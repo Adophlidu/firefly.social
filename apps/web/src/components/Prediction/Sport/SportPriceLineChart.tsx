@@ -17,6 +17,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { STALE_TIMES } from '#/constants/query.js';
 import { toFixedTrimmed } from '#/helpers/polymarket.js';
 import { matchesTeamLabel } from '#/helpers/prediction/sportScoreUtils.js';
+import { thinAxisTicks } from '#/helpers/prediction/thinAxisTicks.js';
 import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSportsTeamName.js';
 import { formatPolymarketTimeRange } from '#/providers/prediction/getBetsMarketPriceHistory.js';
 import { getPriceHistory } from '#/providers/prediction/polymarket/getPriceHistory.js';
@@ -73,6 +74,8 @@ const labelMinGap = 8;
 // Candidate "nice" Y-axis tick spacings (from Polymarket). niceYAxisDomain picks
 // the step closest to 5 ticks and zooms the axis to the data range.
 const Y_AXIS_STEP_SIZES = [0.01, 0.02, 0.03, 0.04, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5];
+// Minimum spacing between X-axis label centers; fits "12:45 PM" at 12px with padding.
+const X_AXIS_LABEL_MIN_GAP = 72;
 const mutedLineColor = 'var(--color-third, #8b98a5)';
 const chartBgStyle = { '--chart-bg': 'var(--color-bg, #fff)' } as CSSProperties;
 
@@ -707,10 +710,16 @@ export const SportPriceLineChart = memo(function SportPriceLineChart({
 
         const rawTicks = timeRange === BetsPriceTimeRange.OneDay ? generateFourHourTicks(firstTs, lastTs) : x.ticks(5);
         const edgeMargin = Math.min(40, dimensions.dataWidth * 0.1);
-        const filteredTicks = rawTicks.filter((t) => {
+        const inBoundsTicks = rawTicks.filter((t) => {
             const xPos = x(t);
             return xPos >= edgeMargin && xPos <= dimensions.dataWidth - edgeMargin;
         });
+        const filteredTicks = thinAxisTicks(
+            inBoundsTicks,
+            (t) => x(t),
+            (t) => formatXAxisLabel(t.getTime(), timeRange),
+            X_AXIS_LABEL_MIN_GAP,
+        );
 
         return {
             xScale: x,
