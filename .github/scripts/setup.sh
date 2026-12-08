@@ -29,7 +29,6 @@ pnpm --filter @dimensiondev/firefly-web lingui:compile
 pnpm --filter @dimensiondev/firefly-wallet lingui:compile
 pnpm --filter @dimensiondev/firefly-chat lingui:compile
 pnpm --filter @dimensiondev/firefly-dm lingui:compile
-pnpm --filter @dimensiondev/firefly-hotpot lingui:compile
 
 # apps/about imports its Panda CSS codegen output (gitignored) from src/styled-system.
 pnpm --filter @dimensiondev/firefly-about codegen

@@ -43,7 +43,7 @@ const nextConfig: NextConfig = {
         ignoreBuildErrors: true,
     },
     experimental: {
-        // The repo-wide `typescript -> @typescript/typescript6` alias has no `bin/tsc`; see apps/hotpot.
+        // The repo-wide `typescript -> @typescript/typescript6` alias ships that binary as `bin/tsc6`.
         useTypeScriptCli: false,
     },
 };

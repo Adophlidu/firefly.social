@@ -4,7 +4,6 @@
         { "path": "./apps/about" },
         { "path": "./apps/chat" },
         { "path": "./apps/dm" },
-        { "path": "./apps/hotpot" },
         { "path": "./apps/campaigns" },
         { "path": "./apps/cs2-major-2026" },
         { "path": "./apps/ui" },

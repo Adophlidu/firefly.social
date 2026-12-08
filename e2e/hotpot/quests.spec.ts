@@ -40,7 +40,7 @@ async function openCampaign(
     await page.route('**/test-hotpot-host', (route) =>
         route.fulfill({
             contentType: 'text/html',
-            body: `<!doctype html><html><body style="margin:0"><iframe title="Hotpot" src="/firefly-hotpot-iframe" style="width:100%;height:100vh;border:0"></iframe><script>
+            body: `<!doctype html><html><body style="margin:0"><iframe title="Hotpot" src="/campaigns-iframe/hotpot" style="width:100%;height:100vh;border:0"></iframe><script>
             window.addEventListener('message', async (event) => {
                 if (event.origin !== location.origin || event.data.type !== 'iframe-bridge-request') return;
                 const { method, id, params } = event.data;
@@ -115,7 +115,7 @@ async function openCampaign(
         }
         await route.fulfill({ json: { code: 0, data } });
     });
-    await page.goto(options.standalone ? '/firefly-hotpot-iframe' : '/test-hotpot-host');
+    await page.goto(options.standalone ? '/campaigns-iframe/hotpot' : '/test-hotpot-host');
     const surface = options.standalone ? page : page.frameLocator('iframe');
     await expect(surface.locator('#quests').getByRole('button', { name: 'COMPLETED', exact: true })).toHaveCount(
         options.loggedOut ? 0 : 2,
@@ -233,7 +233,7 @@ test('logged-out visitors see Sign in to X and start the X login', async ({ page
 
 test('Chinese task copy renders on mobile and desktop', async ({ page }, testInfo) => {
     await openCampaign(page);
-    await page.context().addCookies([{ name: 'hotpot-locale', value: 'zh-Hans', url: 'http://localhost:3004' }]);
+    await page.context().addCookies([{ name: 'hotpot-locale', value: 'zh-Hans', url: 'http://localhost:3008' }]);
     await page.reload();
     const quests = page.frameLocator('iframe').locator('#quests');
     await expect(quests).toContainText('转发本次抽奖');

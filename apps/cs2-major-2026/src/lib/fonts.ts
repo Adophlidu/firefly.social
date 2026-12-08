@@ -4,7 +4,7 @@ import {
     Oswald,
     Poppins,
     Rajdhani,
-    Space_Grotesk, // @ts-expect-error -- TS7's NodeNext resolution can't find next/font/google's types without an exports map (see apps/hotpot/src/app/layout.tsx).
+    Space_Grotesk, // @ts-expect-error -- TS7's NodeNext resolution can't find next/font/google's types without an exports map.
 } from 'next/font/google';
 
 /** Figma display face: headings, countdown digits, buttons. */

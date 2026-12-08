@@ -1,0 +1,97 @@
+{
+    "hero": {
+        "badge": "TOKEN2049 新加坡专属活动",
+        "intro": "Token2049 新加坡期间，完成简单社交任务，抽取<highlight>高达 SG$13,000 海底捞代金券</highlight>",
+        "imageAlt": "Web3 火锅大派送 - 新加坡海底捞漫画插画"
+    },
+    "countdown": {
+        "days": "天",
+        "hours": "时",
+        "mins": "分",
+        "secs": "秒"
+    },
+    "roadmap": {
+        "redeemed": "已核销 ✓",
+        "readyToRedeem": "可核销",
+        "didNotWin": "未中奖",
+        "drawPending": "抽奖待完成",
+        "subtitle": "简单四步，从链上社交互动直达海底捞美味火锅",
+        "inProgress": "进行中",
+        "registered": "已报名 ✓",
+        "ended": "已结束",
+        "register": "报名",
+        "logIn": "登录",
+        "registerTitle": "报名活动",
+        "registerDescription": "注册或登录你的Firefly账号报名参与新加坡线下专属活动。",
+        "completed": "已完成 ✓",
+        "questsProgress": "已完成 {claimed}/{total}",
+        "locked": "待解锁",
+        "questsTitle": "完成社媒互动任务",
+        "questsDescription": "在 X 上发布一条附有我们抽奖推文链接的推文，并关注官方账号。",
+        "drawn": "已开奖 ✓",
+        "inDrawPool": "已进入奖池",
+        "drawTitle": "SG${amount} 代金券抽奖",
+        "drawDescription": "完成全部任务即可激活海底捞抽奖机会，有三轮机会获得无门槛堂食代金券。",
+        "ready": "已就绪",
+        "redeemTitle": "门店扫码核销吃火锅",
+        "redeemDescription": "出示二维码于新加坡指定海底捞门店（<highlight>MBS, Bugis+, Marina Square</highlight>）享用火锅抵扣。",
+        "redeemNow": "立即核销 →"
+    },
+    "quests": {
+        "follow_users": {
+            "description": "在 X 上关注 <handles></handles>。",
+            "title": "关注我们",
+            "badge": "身份核验"
+        },
+        "share_event": {
+            "title": "分享本次抽奖",
+            "badge": "社交",
+            "description": "引用我们在 X 上的抽奖推文，提及 Firefly 和 Orb，并分享到你的其他社交平台。"
+        },
+        "complete": "去完成 →",
+        "signIn": "登录 X →",
+        "completed": "已完成",
+        "continue": "继续 →",
+        "signInError": "请登录 X 后重试。",
+        "progressError": "更新任务进度失败，请重试。",
+        "taskError": "任务操作失败，请重试。",
+        "guide": "任务指南",
+        "title": "完成社媒任务并核验资格",
+        "verify": "立即核验 ⚡",
+        "progress": "进度：已完成 {percent}%",
+        "loginHint": "使用 Firefly 账号登录以追踪并领取任务。",
+        "rules": "抽奖参与细则",
+        "ruleOneEntry": "每个 Firefly 账户可获得一次 SG${amount} 代金券抽奖资格。重复、自动化或欺诈性报名将被取消资格。",
+        "ruleVerified": "中奖后将核实关注状态及动态真实性；不符合要求的报名将由备选中奖者递补。",
+        "ruleRandom": "报名后将分三轮随机抽奖，非先到先得。",
+        "ruleStores": "代金券仅适用于新加坡 Marina Bay Sands、Bugis+、Marina Square 海底捞门店，并须于 2026 年 10 月 31 日前完成核销。",
+        "contact": "联系我们"
+    },
+    "winners": {
+        "winner": "SG${amount} 中奖者",
+        "winnerOther": "{currency} {amount} 中奖者",
+        "subtitle": "活动分为 3 轮有序推进，确保每位参会者均有机会品尝鲜美火锅",
+        "locked": "待解锁",
+        "unlocksOn": "{date} 解锁",
+        "toShare": "待瓜分 {count} 张券",
+        "announced": "已公布",
+        "issued": "已发放 {count} 张代金券"
+    },
+    "voucher": {
+        "myVoucher": "我的代金券",
+        "amount": "可兑换金额",
+        "redeemedAt": "已在 {shop} 核销。核销码：{code}",
+        "redeemed": "已核销。核销码：{code}",
+        "instructions": "向新加坡门店员工出示此电子券，即可核销全额 {prize}、无最低消费的堂食代金券。核销码：{code}",
+        "saveQrCode": "保存二维码 →",
+        "stores": "适用门店：",
+        "disclaimer": "活动声明: 参与本活动即表示同意 Mask Network 引用或转发参与者公开发布的活动内容，用于本活动相关宣传。Mask Network 及新加坡海底捞不对代金券兑换、平台技术问题或代金券使用争议承担责任。报名所提交的信息（包括 X 账号、产品账号/钱包地址及动态链接）仅用于活动执行与资格核实，并依照 Mask Network 隐私政策处理。Mask Network 保留因技术故障、作弊或其他必要情况修改、暂停或终止活动的权利。",
+        "logoAlt": "Firefly"
+    },
+    "staff": {
+        "title": "店员核销",
+        "ended": "本活动已结束",
+        "redemptionClosed": "代金券兑换已不可用。",
+        "scan": "扫描二维码"
+    }
+}

@@ -8,14 +8,14 @@ export default defineConfig({
     expect: { timeout: 10_000 },
     reporter: 'list',
     use: {
-        baseURL: 'http://localhost:3004',
+        baseURL: 'http://localhost:3008',
         screenshot: 'only-on-failure',
         trace: 'retain-on-failure',
         ...devices['Desktop Chrome'],
     },
     webServer: {
-        command: 'pnpm --filter @dimensiondev/firefly-hotpot dev',
-        url: 'http://localhost:3004/firefly-hotpot-iframe',
+        command: 'pnpm --filter @dimensiondev/firefly-campaigns dev',
+        url: 'http://localhost:3008/campaigns-iframe/hotpot',
         reuseExistingServer: !process.env.CI,
         timeout: 180_000,
     },

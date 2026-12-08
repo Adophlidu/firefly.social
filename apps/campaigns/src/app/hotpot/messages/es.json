@@ -1,0 +1,97 @@
+{
+    "hero": {
+        "badge": "EVENTO EXCLUSIVO DE TOKEN2049 SINGAPUR",
+        "intro": "Durante Token2049 Singapur, completa misiones sociales sencillas para tener la oportunidad de ganar <highlight>hasta SG$13,000 en cupones de Haidilao</highlight>",
+        "imageAlt": "Regalo Web3 Hotpot - Arte cómico de Haidilao Singapur"
+    },
+    "countdown": {
+        "days": "DÍAS",
+        "hours": "HORAS",
+        "mins": "MIN",
+        "secs": "SEG"
+    },
+    "roadmap": {
+        "redeemed": "Canjeado ✓",
+        "readyToRedeem": "Listo para canjear",
+        "didNotWin": "No ganaste",
+        "drawPending": "Sorteo pendiente",
+        "subtitle": "Cuatro simples pasos, desde la interacción social on-chain hasta el delicioso hotpot de Haidilao",
+        "inProgress": "EN PROGRESO",
+        "registered": "Registrado ✓",
+        "ended": "Finalizado",
+        "register": "Registrarse",
+        "logIn": "Iniciar sesión",
+        "registerTitle": "Regístrate para el evento",
+        "registerDescription": "Regístrate o inicia sesión con tu cuenta de Firefly para unirte al evento exclusivo presencial en Singapur.",
+        "completed": "Completado ✓",
+        "questsProgress": "{claimed}/{total} hechas",
+        "locked": "Bloqueado",
+        "questsTitle": "Completa las misiones sociales",
+        "questsDescription": "Publica en X sobre el sorteo con un enlace a nuestra publicación del sorteo y sigue las cuentas oficiales.",
+        "drawn": "Sorteado ✓",
+        "inDrawPool": "En el sorteo",
+        "drawTitle": "Sorteo de vale SG${amount}",
+        "drawDescription": "Completa todas las misiones para activar tu participación en el sorteo de Haidilao: tres rondas de oportunidades para ganar un cupón de comida en el local sin gasto mínimo.",
+        "ready": "LISTO",
+        "redeemTitle": "Escanea en la tienda para canjear el hotpot",
+        "redeemDescription": "Muestra tu código QR en una sucursal designada de Haidilao en Singapur (<highlight>MBS, Bugis+, Marina Square</highlight>) para canjear tu descuento de hotpot.",
+        "redeemNow": "Canjear ahora →"
+    },
+    "quests": {
+        "follow_users": {
+            "description": "Sigue a <handles></handles> en X.",
+            "title": "Síguenos",
+            "badge": "Verificado"
+        },
+        "share_event": {
+            "title": "Comparte este sorteo",
+            "badge": "Social",
+            "description": "\"Cita nuestra publicación del sorteo en X, menciona a Firefly y Orb, y compártela en el resto de tus redes."
+        },
+        "complete": "Completar →",
+        "signIn": "Inicia sesión en X →",
+        "completed": "COMPLETADO",
+        "continue": "Continuar →",
+        "signInError": "Inicia sesión en X e inténtalo de nuevo.",
+        "progressError": "No se pudo actualizar el progreso de la tarea. Inténtalo de nuevo.",
+        "taskError": "No se pudo completar esta tarea. Inténtalo de nuevo.",
+        "guide": "GUÍA DE MISIONES",
+        "title": "Completa las misiones sociales y verifica tu elegibilidad",
+        "verify": "VERIFICAR ahora ⚡",
+        "progress": "Progreso: {percent}% completado",
+        "loginHint": "Inicia sesión con tu cuenta de Firefly para seguir y reclamar las misiones.",
+        "rules": "Reglas de participación del sorteo",
+        "ruleOneEntry": "Cada cuenta de Firefly obtiene una participación para un vale de SG${amount}. Las entradas duplicadas, automatizadas o fraudulentas serán descalificadas.",
+        "ruleVerified": "Se verificará el estado de seguimiento y la autenticidad de la actividad de los ganadores; las participaciones que no cumplan los requisitos serán reemplazadas por ganadores suplentes.",
+        "ruleRandom": "Las participaciones se sortean al azar en tres rondas, no por orden de llegada.",
+        "ruleStores": "Los cupones solo son válidos en las sucursales de Haidilao en Marina Bay Sands, Bugis+ y Marina Square en Singapur, y deben canjearse antes del 31 de octubre de 2026.",
+        "contact": "CONTÁCTANOS"
+    },
+    "winners": {
+        "winner": "Ganador de SG${amount}",
+        "winnerOther": "Ganador de {currency} {amount}",
+        "subtitle": "El evento se desarrolla en 3 rondas ordenadas, para que todos los participantes tengan la oportunidad de disfrutar del hotpot",
+        "locked": "Bloqueado",
+        "unlocksOn": "Se desbloquea el {date}",
+        "toShare": "{count} vales por repartir",
+        "announced": "Anunciado",
+        "issued": "{count} vales emitidos"
+    },
+    "voucher": {
+        "myVoucher": "Mi cupón",
+        "amount": "MONTO CANJEABLE",
+        "redeemedAt": "Canjeado en {shop}. Código: {code}",
+        "redeemed": "Canjeado. Código: {code}",
+        "instructions": "Muestra este vale electrónico al personal de una sucursal de Singapur para canjear el vale completo de {prize} sin gasto mínimo. Código: {code}",
+        "saveQrCode": "guardar código QR →",
+        "stores": "SUCURSALES PARTICIPANTES :",
+        "disclaimer": "Aviso legal del evento: la participación implica el consentimiento para que Mask Network cite o vuelva a publicar el contenido del evento publicado públicamente por los participantes, con fines de promoción relacionados con este evento. Mask Network y Haidilao Singapur no asumen responsabilidad alguna por el canje de cupones, problemas técnicos de la plataforma o disputas sobre el uso de los cupones. La información enviada durante el registro (incluida la cuenta de X, la cuenta de producto/dirección de billetera y los enlaces a publicaciones) se utiliza únicamente para la ejecución del evento y la verificación de elegibilidad, y se gestiona conforme a la política de privacidad de Mask Network. Mask Network se reserva el derecho de modificar, suspender o finalizar el evento en caso de fallos técnicos, fraude u otra necesidad.",
+        "logoAlt": "Firefly"
+    },
+    "staff": {
+        "title": "Canje de personal",
+        "ended": "Este sorteo ha terminado",
+        "redemptionClosed": "El canje de vales ya no está disponible.",
+        "scan": "Escanear código QR"
+    }
+}

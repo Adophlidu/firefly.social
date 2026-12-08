@@ -24,7 +24,7 @@ type ProxyHandler = (request: NextRequest, next: () => NextResponse | undefined)
 type MiddlewareHandler = (request: NextRequest) => NextResponse | undefined;
 
 // '/i' hosts short-link redirects (app/i/[hash]/route.ts) and must reach the route un-prefixed.
-// The rewrite.config.json paths (e.g. '/firefly-hotpot-iframe') are embedded by URL from
+// The rewrite.config.json paths (e.g. '/campaigns-iframe') are embedded by URL from
 // outside firefly.social and must keep their exact, un-prefixed path.
 const localeRewriteExcludedPaths = [...Object.keys(proxyRewriteRoutes), '/next-debug.log', '/i'];
 const publicAssetPrefixes = ['/.well-known', '/font', '/image', '/music', '/svg'] as const;

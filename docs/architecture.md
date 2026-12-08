@@ -23,7 +23,7 @@ Layer 0 (base only):
 Layer 1 (base + Layer 0):
   @dimensiondev/ai-quota       — AI quota types, usage helpers, cached HTTP client (web + chat)
   @dimensiondev/constants
-  @dimensiondev/envs           — per-app entries: envs/web, envs/wallet, envs/dm, envs/hotpot
+  @dimensiondev/envs           — per-app entries: envs/web, envs/wallet, envs/dm, envs/campaigns
   @dimensiondev/exception-tracker
   @dimensiondev/hooks
   @dimensiondev/i18n           — Lingui bootstrap (instances, activation, catalog loading)

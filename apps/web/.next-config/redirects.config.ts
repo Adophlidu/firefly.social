@@ -74,5 +74,10 @@ export const redirectsConfig: NonNullable<NextConfig['redirects']> = async () =>
             destination: '/campaigns-iframe/lol-worlds',
             permanent: false,
         },
+        {
+            source: '/firefly-hotpot-iframe/:path*',
+            destination: '/campaigns-iframe/hotpot/:path*',
+            permanent: false,
+        },
     ];
 };

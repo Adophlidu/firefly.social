@@ -13,22 +13,26 @@ const gaId = envs.external.NEXT_PUBLIC_TELEMETRY !== 'disabled' ? envs.external.
 
 interface Props {
     messages: Record<Locale, AbstractIntlMessages>;
+    /** Only for a campaign with more languages than the shared three: a key of its `messages`. */
+    locale?: string;
     /** Font variables and other classes of the campaign's `<body>`. */
     className?: string;
     children: ReactNode;
 }
 
 /** The `<html>` document of one campaign. Each campaign's layout is a root layout and renders it. */
-export async function CampaignDocument({ messages, className, children }: Props) {
-    const locale = await getRequestLocale();
+export async function CampaignDocument({ messages, locale: ownLocale, className, children }: Props) {
+    const locale = ownLocale ?? (await getRequestLocale());
+    const htmlLang: Record<string, string> = localeToHtmlLang;
+    const allMessages: Record<string, AbstractIntlMessages> = messages;
 
     return (
-        <html lang={localeToHtmlLang[locale]}>
+        <html lang={htmlLang[locale] ?? locale}>
             <body className={className}>
                 {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
                 <LanguageSync />
                 {envs.external.NEXT_PUBLIC_VERCEL_ENV !== VERCEL_ENV.Production ? <Eruda /> : null}
-                <NextIntlClientProvider locale={locale} messages={messages[locale]}>
+                <NextIntlClientProvider locale={locale} messages={allMessages[locale]}>
                     <Toaster />
                     {children}
                 </NextIntlClientProvider>

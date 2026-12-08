@@ -1,0 +1,97 @@
+{
+    "hero": {
+        "badge": "TOKEN2049 싱가포르 단독 이벤트",
+        "intro": "Token2049 싱가포르 기간 동안 간단한 소셜 퀘스트를 완료하고 <highlight>최대 SG$13,000 상당의 하이디라오 쿠폰</highlight>에 당첨될 기회를 잡으세요",
+        "imageAlt": "Web3 훠궈 증정 이벤트 - 하이디라오 싱가포르 코믹 아트"
+    },
+    "countdown": {
+        "days": "일",
+        "hours": "시간",
+        "mins": "분",
+        "secs": "초"
+    },
+    "roadmap": {
+        "redeemed": "사용 완료 ✓",
+        "readyToRedeem": "사용 가능",
+        "didNotWin": "미당첨",
+        "drawPending": "추첨 대기 중",
+        "subtitle": "온체인 소셜 활동에서 하이디라오의 맛있는 훠궈까지, 간단한 4단계",
+        "inProgress": "진행 중",
+        "registered": "참가 신청 완료 ✓",
+        "ended": "종료",
+        "register": "등록하기",
+        "logIn": "로그인",
+        "registerTitle": "이벤트 참가 신청",
+        "registerDescription": "Firefly 계정으로 가입하거나 로그인하여 싱가포르 오프라인 단독 이벤트에 참여하세요.",
+        "completed": "완료 ✓",
+        "questsProgress": "{claimed}/{total} 완료",
+        "locked": "잠김",
+        "questsTitle": "소셜 퀘스트 완료",
+        "questsDescription": "이벤트 게시물 링크를 넣어 X에 이번 경품 이벤트에 대한 글을 올리고, 공식 계정을 팔로우하세요.",
+        "drawn": "추첨 완료 ✓",
+        "inDrawPool": "추첨 풀 진입",
+        "drawTitle": "SG${amount} 바우처 추첨",
+        "drawDescription": "모든 퀘스트를 완료하면 하이디라오 추첨 응모 자격이 활성화됩니다. 3라운드에 걸쳐 최소 주문 금액 없는 매장 식사 쿠폰에 당첨될 기회를 얻으세요.",
+        "ready": "준비 완료",
+        "redeemTitle": "매장에서 QR 코드를 스캔해 훠궈 이용하기",
+        "redeemDescription": "지정된 싱가포르 하이디라오 매장(<highlight>MBS, Bugis+, Marina Square</highlight>)에서 QR 코드를 제시하고 훠궈 할인을 받으세요.",
+        "redeemNow": "지금 교환 →"
+    },
+    "quests": {
+        "follow_users": {
+            "description": "X에서 <handles></handles>을(를) 팔로우하세요.",
+            "title": "팔로우하기",
+            "badge": "확인됨"
+        },
+        "share_event": {
+            "title": "경품 이벤트 공유하기",
+            "badge": "소셜",
+            "description": "\"X의 경품 이벤트 게시물을 인용하고, Firefly와 Orb를 멘션한 뒤 다른 소셜 채널에도 공유해 주세요."
+        },
+        "complete": "지금 완료하기 →",
+        "signIn": "X에 로그인 →",
+        "completed": "완료",
+        "continue": "계속 →",
+        "signInError": "X에 로그인한 후 다시 시도해 주세요.",
+        "progressError": "미션 진행 상황을 업데이트하지 못했습니다. 다시 시도해 주세요.",
+        "taskError": "이 미션을 완료하지 못했습니다. 다시 시도해 주세요.",
+        "guide": "퀘스트 가이드",
+        "title": "소셜 퀘스트 완료 및 자격 확인",
+        "verify": "지금 인증 ⚡",
+        "progress": "진행률: {percent}% 완료",
+        "loginHint": "Firefly 계정으로 로그인하여 퀘스트를 추적하고 수령하세요.",
+        "rules": "추첨 참여 규칙",
+        "ruleOneEntry": "Firefly 계정마다 SG${amount} 바우처 추첨 기회가 한 번 주어집니다. 중복·자동화·부정 응모는 실격 처리됩니다.",
+        "ruleVerified": "당첨자의 팔로우 상태와 활동 진위 여부를 확인하며, 자격 요건을 충족하지 못한 응모는 예비 당첨자로 대체됩니다.",
+        "ruleRandom": "응모는 선착순이 아니라 3라운드에 걸쳐 무작위로 추첨됩니다.",
+        "ruleStores": "쿠폰은 싱가포르 Marina Bay Sands, Bugis+, Marina Square 하이디라오 매장에서만 사용 가능하며, 2026년 10월 31일까지 사용해야 합니다.",
+        "contact": "문의하기"
+    },
+    "winners": {
+        "winner": "SG${amount} 당첨자",
+        "winnerOther": "{currency} {amount} 당첨자",
+        "subtitle": "이벤트는 3라운드에 걸쳐 순서대로 진행되어 모든 참가자에게 훠궈를 맛볼 기회가 주어집니다",
+        "locked": "잠김",
+        "unlocksOn": "{date}에 잠금 해제",
+        "toShare": "나눌 바우처 {count}장",
+        "announced": "발표 완료",
+        "issued": "바우처 {count}장 발급"
+    },
+    "voucher": {
+        "myVoucher": "내 쿠폰",
+        "amount": "사용 가능 금액",
+        "redeemedAt": "{shop}에서 교환 완료. 코드: {code}",
+        "redeemed": "교환 완료. 코드: {code}",
+        "instructions": "싱가포르 매장 직원에게 이 전자 바우처를 제시하여 최소 사용 금액 없는 {prize} 매장 식사 바우처를 사용하세요. 코드: {code}",
+        "saveQrCode": "QR 코드 저장 →",
+        "stores": "이용 가능 매장 :",
+        "disclaimer": "이벤트 유의사항: 본 이벤트에 참여함으로써 참가자는 Mask Network가 참가자가 공개적으로 게시한 이벤트 관련 콘텐츠를 본 이벤트 홍보 목적으로 인용하거나 재게시하는 것에 동의하는 것으로 간주됩니다. Mask Network 및 싱가포르 하이디라오는 쿠폰 사용, 플랫폼 기술 문제 또는 쿠폰 사용 관련 분쟁에 대해 책임을 지지 않습니다. 신청 시 제출된 정보(X 계정, 제품 계정/지갑 주소 및 게시물 링크 포함)는 이벤트 진행 및 자격 확인 목적으로만 사용되며 Mask Network의 개인정보 처리방침에 따라 처리됩니다. Mask Network는 기술적 오류, 부정행위 또는 기타 필요한 상황이 발생할 경우 이벤트를 변경, 중단 또는 종료할 권리를 보유합니다.",
+        "logoAlt": "Firefly"
+    },
+    "staff": {
+        "title": "매장 교환",
+        "ended": "본 이벤트가 종료되었습니다",
+        "redemptionClosed": "바우처 교환은 더 이상 이용할 수 없습니다.",
+        "scan": "QR 코드 스캔"
+    }
+}

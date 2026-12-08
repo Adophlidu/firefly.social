@@ -1,0 +1,209 @@
+'use client';
+
+import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
+import { SourceInURL } from '@dimensiondev/enums';
+import { cn } from '@dimensiondev/utils/cn';
+import NextImage from 'next/image.js';
+import { useTranslations } from 'next-intl';
+import { memo, useMemo, useState } from 'react';
+
+import { useHotpotData } from '#/app/hotpot/contexts/HotpotDataContext.js';
+import type { HotpotWinner } from '#/app/hotpot/lib/api.js';
+import { getRoundSchedule, ROUND_SCHEDULE } from '#/app/hotpot/lib/rounds.js';
+
+// TS7's NodeNext resolution reads the default export as the whole module namespace here
+// (see apps/web/src/esm/Image.ts, which hits the same thing).
+const Image = NextImage as unknown as typeof NextImage.default;
+
+const AVATAR_STYLES = [
+    { emoji: '🥑', bg: 'bg-brand-red' },
+    { emoji: '🦀', bg: 'bg-brand-yellow' },
+    { emoji: '⚡', bg: 'bg-brand-purple' },
+    { emoji: '🍢', bg: 'bg-brand-orange' },
+    { emoji: '🦉', bg: 'bg-brand-lime' },
+    { emoji: '🍡', bg: 'bg-brand-red' },
+    { emoji: '🍥', bg: 'bg-brand-yellow' },
+    { emoji: '🦑', bg: 'bg-brand-orange' },
+    { emoji: '🍜', bg: 'bg-brand-lime' },
+    { emoji: '🌶️', bg: 'bg-brand-purple' },
+] as const;
+
+function winnerHandle(winner: HotpotWinner) {
+    const displayName = winner.display_name?.trim();
+    if (displayName) return displayName;
+    const handle = winner.handle?.trim();
+    if (handle) return handle;
+    return `#${winner.account_id}`;
+}
+
+/** `account_id` is not the profile path id. The handle is their X handle. */
+function winnerProfileUrl(winner: HotpotWinner) {
+    const handle = winner.handle?.trim().replace(/^@/, '');
+    if (!handle) return null;
+    return `${SITE_URL_OFFICIAL}/profile/${SourceInURL.X}/${encodeURIComponent(handle)}`;
+}
+
+function WinnerRow({ winner, index }: { winner: HotpotWinner; index: number }) {
+    const t = useTranslations('winners');
+    const style = AVATAR_STYLES[index % AVATAR_STYLES.length];
+    const [avatarFailed, setAvatarFailed] = useState(false);
+    const avatar = avatarFailed ? null : winner.avatar?.trim();
+    const profileUrl = winnerProfileUrl(winner);
+    const row = (
+        <>
+            <div className="flex items-center gap-2">
+                {avatar ? (
+                    // The avatar host is not in next/image's remote patterns, so skip the optimizer.
+                    <Image
+                        alt=""
+                        className="h-5 w-5 flex-none rounded object-cover"
+                        height={20}
+                        onError={() => setAvatarFailed(true)}
+                        src={avatar}
+                        unoptimized
+                        width={20}
+                    />
+                ) : (
+                    <span
+                        className={cn(
+                            style.bg,
+                            'flex h-5 w-5 items-center justify-center rounded text-[10px] text-white',
+                        )}
+                    >
+                        {style.emoji}
+                    </span>
+                )}
+                <span className="max-w-[140px] truncate">{winnerHandle(winner)}</span>
+            </div>
+            <span className="text-brand-deepred">
+                {winner.currency === 'SGD'
+                    ? t('winner', { amount: winner.prize_amount })
+                    : t('winnerOther', { currency: winner.currency, amount: winner.prize_amount })}
+            </span>
+        </>
+    );
+    const rowClassName =
+        'bg-brand-parchment comic-border-thick flex items-center justify-between rounded-[10px] p-[9px] font-mono text-[10px] font-bold sm:rounded-xl sm:p-2 sm:text-xs';
+    if (!profileUrl) return <div className={rowClassName}>{row}</div>;
+    return (
+        <a
+            className={cn(rowClassName, 'transition hover:brightness-105')}
+            href={profileUrl}
+            rel="noopener noreferrer"
+            target="_blank"
+        >
+            {row}
+        </a>
+    );
+}
+
+function formatRoundDate(iso: string | undefined) {
+    if (!iso) return null;
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return null;
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${month}.${day}`;
+}
+
+export const WinnersList = memo(function WinnersList() {
+    const t = useTranslations('winners');
+    const { winners } = useHotpotData();
+
+    const rounds = useMemo(() => {
+        const byRound = new Map<number, HotpotWinner[]>();
+        for (const winner of winners) {
+            const list = byRound.get(winner.round_no) ?? [];
+            list.push(winner);
+            byRound.set(winner.round_no, list);
+        }
+
+        const maxRound = Math.max(ROUND_SCHEDULE.length, ...byRound.keys(), 0);
+        return Array.from({ length: maxRound }, (_, index) => {
+            const roundNo = index + 1;
+            const list = byRound.get(roundNo) ?? [];
+            const schedule = getRoundSchedule(roundNo);
+            return {
+                roundNo,
+                winners: list,
+                announcedAt: list[0]?.created_at,
+                unlockLabel: schedule.unlockLabel,
+                voucherCount: schedule.voucherCount,
+            };
+        });
+    }, [winners]);
+
+    return (
+        <section className="space-y-6 sm:space-y-10" data-purpose="winners-list">
+            <div className="space-y-3 text-center sm:space-y-2">
+                <h2 className="font-rise text-brand-cream comic-stroke text-5xl leading-[60px] sm:text-[70px] sm:leading-[70px]">
+                    ROUND WINNERS
+                </h2>
+                <p className="font-fredoka text-brand-cream mx-auto max-w-[254px] text-base leading-6 font-medium sm:max-w-none">
+                    {t('subtitle')}
+                </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                {rounds.map((round) => {
+                    const dateLabel = formatRoundDate(round.announcedAt);
+                    const phaseLabel = dateLabel
+                        ? `PHASE ${String(round.roundNo).padStart(2, '0')} (${dateLabel})`
+                        : `PHASE ${String(round.roundNo).padStart(2, '0')}`;
+
+                    if (round.winners.length === 0) {
+                        return (
+                            <div
+                                className="bg-brand-cream/90 comic-border-thick shadow-comic mx-auto flex min-h-[389px] w-full max-w-[328px] flex-col space-y-3 rounded-[20px] p-[22px] sm:min-h-0 sm:max-w-none sm:space-y-4 sm:rounded-3xl sm:p-6"
+                                key={round.roundNo}
+                            >
+                                <div className="border-brand-border border-b-2 pb-3">
+                                    <span className="font-mono text-xs font-bold text-gray-500">{phaseLabel}</span>
+                                    <h3 className="font-chango text-base text-gray-700">{t('locked')}</h3>
+                                </div>
+                                <div className="bg-brand-parchment/60 comic-border-thick flex flex-1 flex-col items-center justify-center space-y-2 rounded-2xl border-dashed p-8 text-center">
+                                    <div className="text-4xl">🍲</div>
+                                    <div className="font-fredoka text-brand-deepred text-sm font-semibold">
+                                        {t('unlocksOn', { date: round.unlockLabel })}
+                                    </div>
+                                    <div className="font-mono text-[11px] font-bold text-gray-500">
+                                        {t('toShare', { count: round.voucherCount })}
+                                    </div>
+                                </div>
+                            </div>
+                        );
+                    }
+
+                    return (
+                        <div
+                            className="bg-brand-cream comic-border-thick shadow-comic mx-auto w-full max-w-[328px] rounded-[20px] p-[22px] sm:max-w-none sm:rounded-3xl sm:p-6"
+                            key={round.roundNo}
+                        >
+                            <div className="border-brand-border flex items-center justify-between border-b-2 pb-3">
+                                <div>
+                                    <span className="font-mono text-xs font-bold text-gray-500">{phaseLabel}</span>
+                                    <h3 className="font-chango text-brand-border text-base">{t('announced')}</h3>
+                                </div>
+                                <span className="border-brand-border flex h-7 w-7 items-center justify-center rounded-full border-2 bg-green-100 text-xs font-bold text-green-700">
+                                    ✓
+                                </span>
+                            </div>
+                            <div className="no-scrollbar mt-4 max-h-[254px] space-y-2 overflow-y-auto pr-1 sm:max-h-[310px] sm:space-y-2.5">
+                                {round.winners.map((winner, index) => (
+                                    <WinnerRow
+                                        index={index}
+                                        key={`${winner.account_id}-${winner.created_at}`}
+                                        winner={winner}
+                                    />
+                                ))}
+                            </div>
+                            <div className="mt-4 text-center font-mono text-[11px] font-semibold text-gray-500">
+                                {t('issued', { count: round.winners.length })}
+                            </div>
+                        </div>
+                    );
+                })}
+            </div>
+        </section>
+    );
+});

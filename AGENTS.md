@@ -12,7 +12,6 @@ Firefly is a multi-chain Web3 social platform for Farcaster, Bluesky, Lens and E
 | `apps/wallet`          | Wallet and perps trading: TanStack Start on Vite, shadcn/ui + `@dimensiondev/ui`                                      | `apps/wallet/AGENTS.md`         |
 | `apps/dm`              | Direct messages: browser-only Vite SPA embedded through an iframe bridge                                              | `apps/dm/AGENTS.md`             |
 | `apps/chat`, `apps/ui` | Small Next.js apps: AI chat on the `eve` agent backend; the design catalog                                            | their `AGENTS.md`               |
-| `apps/hotpot`          | Standalone promo microsite (Web3 Hotpot Giveaway); Lingui, shares only bridge helpers with the campaign apps          | `apps/hotpot/AGENTS.md`         |
 | `apps/campaigns`       | Every campaign page, one folder each, embedded via `/event/<slug>`; start new campaigns here, not in a new app        | `apps/campaigns/AGENTS.md`      |
 | `apps/cs2-major-2026`  | CS2 Major Singapore 2026 prediction-campaign microsite, embedded via `/event/cs2`                                     | `apps/cs2-major-2026/AGENTS.md` |
 | `apps/about`           | Static marketing site at `/about`: Next.js + Panda CSS                                                                | `apps/about/AGENTS.md`          |
@@ -67,7 +66,7 @@ Read the one your task needs, not all of them.
 - In apps/web, `next/image`, `next/link` and `next/dynamic` are imported through `#/esm/Image.js`, `#/esm/Link.js` and `#/esm/dynamic.js`; `next/navigation.js` is imported directly except `useRouter`, which comes from `@bprogress/next`, and `usePathname`, which comes from `#/esm/navigation.js` (strips the locale prefix prerendered pages carry during SSR).
 - In-app layers in apps/web: `helpers → store → services/providers → hooks → components/modals/app` only import downward; React contexts live in `contexts/` and feature-bound hooks next to their feature (`components/<Feature>/hooks/`).
 - Cross-package layers: a package never imports a sibling of its own layer or anything above it (`enums` is the base everyone may import; `ui`, `auth`, `miniapps`, `web3` are Layer 1.5, may import each other, and only apps depend on them). Map in `docs/architecture.md`.
-- Each app reads env through its own `@dimensiondev/envs/<app>` entry (`web`, `wallet`, `dm`, `hotpot`, `cs2-major-2026`, `campaigns`).
+- Each app reads env through its own `@dimensiondev/envs/<app>` entry (`web`, `wallet`, `dm`, `cs2-major-2026`, `campaigns`).
 - A modal's title bar comes from the `@dimensiondev/ui/Modal` shell (`title` + `enableClose`/`enableBack`, actions in `titleActions`) or from `ModalTitle`; no `CloseButton`, `BackButton` or `DialogTitle` inside a bare `<Modal>`.
 - In apps/web, the wagmi/AppKit stack is reached only through `configs/wagmiClientLoader.ts`; a raw `import('#/configs/wagmiClient.js')` elsewhere adds ~540 KB to every page.
 

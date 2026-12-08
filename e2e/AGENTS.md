@@ -16,7 +16,7 @@ Two Playwright tiers. Use Tier 1 unless the flow needs the real wallet or real O
 - `e2e/fixtures.ts` attaches to the user's running Chrome over `PLAYWRIGHT_CDP_ENDPOINT` (default `http://localhost:9222`), opens its own tab, and never calls `browser.close()`, which under CDP would close the user's whole Chrome. Start Chrome with `--remote-debugging-port=9222` first; the user must already be logged in there.
 - Only for flows that need the real Privy wallet iframe or a real OAuth round-trip. Never run it in CI, and never automate a wallet signature: pause and ask the user to confirm the popup.
 
-Hotpot has an isolated hermetic suite: `pnpm exec playwright test --config=playwright.hotpot.config.ts` starts apps/hotpot on :3004, seeds a fake session and mocks the host bridge + backend. Specs live in `e2e/hotpot/`; no real X actions or env files are needed.
+Hotpot has an isolated hermetic suite: `pnpm exec playwright test --config=playwright.hotpot.config.ts` starts apps/campaigns on :3008, seeds a fake session and mocks the host bridge + backend. Specs live in `e2e/hotpot/`; no real X actions or env files are needed.
 
 Feed performance measurements (listeners, idle rAF, video bytes, RSC prefetch) live in `e2e/perf/`: `pnpm perf:measure` against a running apps/web, never in CI; see `e2e/perf/README.md`.
 

@@ -18,3 +18,17 @@ declare module '*.jpg' {
     const content: StaticImageData;
     export default content;
 }
+
+declare module '*.png' {
+    import type { StaticImageData } from 'next/image.js';
+
+    const content: StaticImageData;
+    export default content;
+}
+
+declare module '*.webp' {
+    import type { StaticImageData } from 'next/image.js';
+
+    const content: StaticImageData;
+    export default content;
+}

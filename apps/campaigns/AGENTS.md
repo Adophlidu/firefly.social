@@ -7,7 +7,7 @@ One Next.js app that hosts every new Firefly campaign. The root `AGENTS.md` desc
 - `src/shared/` is app wiring only (`createCampaign`, `CampaignDocument`, `telemetry`, `site`). Reusable logic goes to `packages/campaign`.
 - Import images from the campaign folder (`import hero from '#/app/<slug>/images/hero.jpg'`) instead of using `public/`, so they stay with it and get the `basePath` for free.
 - `theme.css` is Tailwind v4 with `source(none)` + `@source './'`: only classes inside the campaign folder are generated.
-- i18n is **next-intl**, not Lingui: `messages/{en,zh-Hans,zh-Hant}.json` per campaign, same keys in each.
+- i18n is **next-intl**, not Lingui: `messages/{en,zh-Hans,zh-Hant}.json` per campaign, same keys in each. A campaign with more languages passes its own `locale` to `CampaignDocument` (see `hotpot`).
 - Env comes from `@dimensiondev/envs/campaigns`, shared by all campaigns. Keep new keys optional, or one campaign's missing key breaks the others' build.
 - Telemetry: `src/shared/telemetry.ts` has the events every campaign reports; the `activity` parameter tells campaigns apart. `lol-worlds` keeps its own enum from when it was a separate app (dictionary platform `lol-worlds-2026`).
 
@@ -28,6 +28,7 @@ The backend `offline_time` replaces the page on firefly.social with the "ended" 
 | Folder       | What it has                                                                                                                                                                                                                         |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `gta6`       | Polymarket market cards with live odds (no sign-in), odds ticker, countdown that follows the backend activity, CSS-only motion with reduced-motion fallbacks                                                                        |
+| `hotpot`     | Quest giveaway: follow and share quests on X through the web and native bridges, step roadmap, winners per draw round, voucher dialog with a QR code to save, on-page switcher for six languages. Notes in its `README.md`          |
 | `lol-worlds` | Points contest: sign-up dialog with a wallet balance check, personal dashboard, paginated leaderboard with an own-rank bar, prize table, esports match list with live Polymarket prices over WebSocket. Backend: `/v1/lol-worlds/*` |
 
 ## Deploy

@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
     basePath: '/cs2-iframe',
 
     // Type-checking is `pnpm typecheck` (tsgo) at the repo root, not this build — same
-    // as apps/web and apps/hotpot (see their next.config.ts for the same setting).
+    // as apps/web (see their next.config.ts for the same setting).
     typescript: {
         ignoreBuildErrors: true,
     },

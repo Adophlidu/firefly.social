@@ -1,6 +1,6 @@
 # @dimensiondev/i18n
 
-Lingui bootstrap shared by the Firefly apps (web, chat, dm, hotpot). Source-exported: import each helper by path, e.g. `@dimensiondev/i18n/createCatalogLoader`.
+Lingui bootstrap shared by the Firefly apps (web, chat, dm). Source-exported: import each helper by path, e.g. `@dimensiondev/i18n/createCatalogLoader`.
 
 - `createI18nInstance(locale, messages)`: one instance per locale, with `locales: [locale]` so Intl formatting uses that locale.
 - `activateI18n(locale, i18n)`: activates the `@lingui/core` singleton that core macros (`t`, `msg`) read.

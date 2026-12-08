@@ -1,4 +1,4 @@
-// @ts-expect-error -- TS7's NodeNext resolution can't find next/font/google's types without an exports map (see apps/hotpot/src/app/layout.tsx).
+// @ts-expect-error -- TS7's NodeNext resolution can't find next/font/google's types without an exports map.
 import { Chivo, Outfit } from 'next/font/google';
 
 /** Display face for the headings. */

@@ -1,0 +1,97 @@
+{
+    "hero": {
+        "badge": "TOKEN2049 シンガポール限定イベント",
+        "intro": "Token2049 シンガポール開催期間中、簡単なソーシャルクエストを完了して<highlight>最大 SG$13,000 相当のハイディーラオクーポン</highlight>が当たるチャンス",
+        "imageAlt": "Web3 ホットポットプレゼント企画 - ハイディーラオ シンガポール コミックアート"
+    },
+    "countdown": {
+        "days": "日",
+        "hours": "時間",
+        "mins": "分",
+        "secs": "秒"
+    },
+    "roadmap": {
+        "redeemed": "利用済み ✓",
+        "readyToRedeem": "利用可能",
+        "didNotWin": "未当選",
+        "drawPending": "抽選待ち",
+        "subtitle": "オンチェーンのソーシャル交流からハイディーラオの美味しいホットポットまで、簡単4ステップ",
+        "inProgress": "進行中",
+        "registered": "登録済み ✓",
+        "ended": "終了",
+        "register": "登録する",
+        "logIn": "ログイン",
+        "registerTitle": "イベントに登録",
+        "registerDescription": "Firefly アカウントで登録またはログインして、シンガポールの限定オフラインイベントに参加しよう。",
+        "completed": "完了 ✓",
+        "questsProgress": "{claimed}/{total} 完了",
+        "locked": "ロック中",
+        "questsTitle": "ソーシャルクエストを完了",
+        "questsDescription": "プレゼント企画について、企画投稿へのリンクを添えて X に投稿し、公式アカウントをフォローしてください。",
+        "drawn": "抽選済み ✓",
+        "inDrawPool": "抽選プール入り",
+        "drawTitle": "SG${amount} バウチャー抽選",
+        "drawDescription": "すべてのクエストを完了するとハイディーラオ抽選への参加資格が有効になります。3回のチャンスで最低利用額なしのイートインクーポンが当たります。",
+        "ready": "準備完了",
+        "redeemTitle": "店舗でQRコードを提示してホットポットを利用",
+        "redeemDescription": "シンガポールの指定ハイディーラオ店舗（<highlight>MBS、Bugis+、Marina Square</highlight>）でQRコードを提示してホットポット割引を利用",
+        "redeemNow": "今すぐ引き換え →"
+    },
+    "quests": {
+        "follow_users": {
+            "description": "X で <handles></handles> をフォロー。",
+            "title": "フォローする",
+            "badge": "確認済み"
+        },
+        "share_event": {
+            "title": "プレゼント企画をシェア",
+            "badge": "ソーシャル",
+            "description": "\"X のプレゼント企画の投稿を引用し、Firefly と Orb をメンションして、ほかのソーシャルにもシェアしてください。"
+        },
+        "complete": "今すぐ完了 →",
+        "signIn": "X にサインイン →",
+        "completed": "完了",
+        "continue": "続ける →",
+        "signInError": "Xにログインしてからもう一度お試しください。",
+        "progressError": "タスクの進捗を更新できませんでした。もう一度お試しください。",
+        "taskError": "このタスクを完了できませんでした。もう一度お試しください。",
+        "guide": "クエストガイド",
+        "title": "ソーシャルクエストを完了して資格を確認",
+        "verify": "今すぐ確認 ⚡",
+        "progress": "進捗: {percent}% 完了",
+        "loginHint": "Firefly アカウントでログインしてクエストの進捗確認と受け取りを行ってください。",
+        "rules": "抽選参加ルール",
+        "ruleOneEntry": "Firefly アカウントごとに SG${amount} バウチャー抽選への参加資格が 1 回付与されます。重複・自動・不正な応募は失格となります。",
+        "ruleVerified": "当選者のフォロー状況と投稿の真正性を確認します。条件を満たさない場合は補欠当選者に繰り上げます。",
+        "ruleRandom": "応募は先着順ではなく、3回に分けてランダムに抽選されます。",
+        "ruleStores": "クーポンはシンガポールの Marina Bay Sands、Bugis+、Marina Square のハイディーラオ店舗のみで有効です。2026年10月31日までにご利用ください。",
+        "contact": "お問い合わせ"
+    },
+    "winners": {
+        "winner": "SG${amount} 当選者",
+        "winnerOther": "{currency} {amount} 当選者",
+        "subtitle": "イベントは3ラウンドに分けて進行し、すべての参加者にホットポットを楽しむチャンスがあります",
+        "locked": "ロック中",
+        "unlocksOn": "{date} に解除",
+        "toShare": "配布予定 {count} 枚",
+        "announced": "発表済み",
+        "issued": "{count} 枚のバウチャーを発行"
+    },
+    "voucher": {
+        "myVoucher": "マイクーポン",
+        "amount": "利用可能金額",
+        "redeemedAt": "{shop}で引き換え済み。コード：{code}",
+        "redeemed": "引き換え済み。コード：{code}",
+        "instructions": "シンガポール店舗のスタッフにこの電子バウチャーを提示し、最低利用金額なしの {prize} 食事券を利用してください。コード: {code}",
+        "saveQrCode": "QRコードを保存 →",
+        "stores": "対象店舗：",
+        "disclaimer": "イベントに関する免責事項：本イベントへの参加は、参加者が公開投稿したイベント関連コンテンツを Mask Network が本イベントの宣伝目的で引用・転載することに同意したものとみなされます。Mask Network およびシンガポールのハイディーラオは、クーポンの利用、プラットフォームの技術的な問題、クーポン利用に関する紛争について一切の責任を負いません。登録時に提出された情報（X アカウント、プロダクトアカウント/ウォレットアドレス、投稿リンクを含む）は、イベントの実施と資格確認のみに使用され、Mask Network のプライバシーポリシーに従って取り扱われます。Mask Network は、技術的な障害、不正行為、その他必要な事情がある場合、イベントを変更、中断、または終了する権利を留保します。",
+        "logoAlt": "Firefly"
+    },
+    "staff": {
+        "title": "店舗引き換え",
+        "ended": "このキャンペーンは終了しました",
+        "redemptionClosed": "バウチャーの引き換えはご利用いただけません。",
+        "scan": "QR コードをスキャン"
+    }
+}
