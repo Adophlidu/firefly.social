@@ -7,13 +7,23 @@
     --font-display: var(--font-space-grotesk-nf), var(--font-cjk), sans-serif;
 }
 
-/* `<html lang>` follows the locale, so Traditional Chinese gets TC glyph forms. */
+/* `<html lang>` follows the locale, so each CJK language gets its own glyph forms. */
 :root {
     --font-cjk: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC';
 }
 
 :root:lang(zh-TW) {
     --font-cjk: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC';
+}
+
+:root:lang(ja) {
+    --font-cjk: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP';
+}
+
+/* Korean breaks lines between words, not inside them. */
+:root:lang(ko) {
+    --font-cjk: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR';
+    word-break: keep-all;
 }
 
 @theme {

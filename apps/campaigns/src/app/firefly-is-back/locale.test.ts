@@ -1,6 +1,7 @@
+import { Locale } from '@dimensiondev/enums';
 import { describe, expect, it } from 'vitest';
 
-import { resolveNoticeLocale } from '#/app/firefly-is-back/locale.js';
+import { resolveAppLocale, resolveNoticeLocale } from '#/app/firefly-is-back/locale.js';
 import { messages } from '#/app/firefly-is-back/messages/index.js';
 
 function keysOf(value: object, prefix = ''): string[] {
@@ -11,20 +12,37 @@ function keysOf(value: object, prefix = ''): string[] {
 
 describe('resolveNoticeLocale', () => {
     it.each([
-        [undefined, 'en'],
-        ['', 'en'],
-        ['ja', 'en'],
-        ['en', 'en'],
-        ['zh-Hans', 'zh-Hans'],
-        ['zh-Hant', 'zh-Hant'],
-    ])('resolves cookie %j to %s', (cookie, expected) => {
-        expect(resolveNoticeLocale(cookie)).toBe(expected);
+        [[undefined, undefined, undefined], Locale.en],
+        [['fr', '', undefined], Locale.en],
+        [[undefined, undefined, 'ko'], Locale.ko],
+        [[undefined, 'ja', 'zh-Hans'], Locale.ja],
+        [['en', 'ja', 'zh-Hans'], Locale.en],
+        [['fr', undefined, 'es'], Locale.es],
+    ])('resolves cookies %j to %s', (cookies, expected) => {
+        expect(resolveNoticeLocale(cookies)).toBe(expected);
+    });
+});
+
+describe('resolveAppLocale', () => {
+    it.each([
+        ['en', Locale.en],
+        ['es_ES', Locale.es],
+        ['ja', Locale.ja],
+        ['ko-KR', Locale.ko],
+        ['zh', Locale.zhHans],
+        ['zh_cn', Locale.zhHans],
+        ['zh-Hans-HK', Locale.zhHans],
+        ['zh_TW', Locale.zhHant],
+        ['zh-Hant', Locale.zhHant],
+        ['fr', Locale.en],
+    ])('resolves app language %s to %s', (language, expected) => {
+        expect(resolveAppLocale(language)).toBe(expected);
     });
 });
 
 it('has the same message keys in every language', () => {
     const expected = keysOf(messages.en).sort();
-    for (const localized of Object.values(messages)) expect(keysOf(localized).sort()).toEqual(expected);
+    for (const locale of Object.values(Locale)) expect(keysOf(messages[locale]).sort()).toEqual(expected);
 });
 
 it('has no Chinese in the English notice', () => {

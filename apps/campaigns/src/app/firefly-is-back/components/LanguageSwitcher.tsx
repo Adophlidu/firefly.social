@@ -1,6 +1,6 @@
 'use client';
 
-import type { Locale } from '@dimensiondev/campaign/i18n/locale';
+import { Locale } from '@dimensiondev/enums';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { useRouter } from 'next/navigation.js';
 import { useLocale } from 'next-intl';
@@ -12,9 +12,12 @@ const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 // Language names are shown in their own script and intentionally not translated.
 const LOCALE_LABELS: Record<Locale, string> = {
-    en: 'English',
-    'zh-Hans': '简体中文',
-    'zh-Hant': '繁體中文',
+    [Locale.en]: 'English',
+    [Locale.es]: 'Español',
+    [Locale.ja]: '日本語',
+    [Locale.ko]: '한국어',
+    [Locale.zhHans]: '简体中文',
+    [Locale.zhHant]: '繁體中文',
 };
 
 export const LanguageSwitcher = memo(function LanguageSwitcher() {
@@ -35,9 +38,9 @@ export const LanguageSwitcher = memo(function LanguageSwitcher() {
                 onChange={(event) => switchLocale(event.target.value)}
                 value={locale}
             >
-                {Object.entries(LOCALE_LABELS).map(([value, label]) => (
+                {Object.values(Locale).map((value) => (
                     <option key={value} value={value}>
-                        {label}
+                        {LOCALE_LABELS[value]}
                     </option>
                 ))}
             </select>

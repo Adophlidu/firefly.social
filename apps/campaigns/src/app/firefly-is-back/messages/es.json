@@ -1,0 +1,21 @@
+{
+    "title": "Los servicios de Firefly se han restablecido por completo",
+    "description": "Firefly ya está de vuelta. Consulta los cambios en las direcciones de tus billeteras y todos los detalles de la compensación.",
+    "heading": "Firefly is BACK",
+    "intro": "El servicio se ha restablecido por completo tras una actualización de seguridad integral. Consulta a continuación las nuevas direcciones de tus billeteras y nuestro plan de compensación para los usuarios.",
+    "addressUpdate": {
+        "title": "Cambio de direcciones de billeteras y cuentas",
+        "badge": "Acción requerida",
+        "body": "Para proteger los activos de los usuarios y eliminar cualquier riesgo potencial, tu <strong>billetera Firefly (cuenta de tokens)</strong>, tu <strong>cuenta de predicciones</strong> y tu <strong>cuenta de perpetuos</strong> tienen ahora direcciones nuevas. Todas las direcciones anteriores de depósito y transferencia han quedado inhabilitadas de forma permanente: verifica tu nueva dirección antes de enviar fondos.",
+        "accounts": {
+            "token": "Cuenta de tokens",
+            "predict": "Cuenta de predicciones",
+            "perps": "Cuenta de perpetuos"
+        }
+    },
+    "compensation": {
+        "title": "Plan de compensación adicional del 20%",
+        "badge": "Solo activos de la cuenta de tokens",
+        "body": "A los usuarios afectados que tuvieran activos por un valor superior a $1 en su <strong>billetera Firefly (solo la cuenta de tokens)</strong> les reembolsaremos el <strong>100%</strong> de la cantidad original perdida de cada activo, más una compensación adicional del <strong>20%</strong>, es decir, 1.2 veces la cantidad perdida. Si la cantidad adicional no es un múltiplo entero de la unidad mínima del token, se redondeará hacia arriba a la unidad mínima más cercana."
+    }
+}

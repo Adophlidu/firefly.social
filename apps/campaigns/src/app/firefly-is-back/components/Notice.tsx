@@ -50,7 +50,7 @@ export const Notice = memo(function Notice() {
                 </Section>
 
                 <Section title={t('compensation.title')} badge={t('compensation.badge')}>
-                    <p className="text-ink-muted leading-[22px] [&:lang(zh)]:leading-[26px]">
+                    <p className="text-ink-muted leading-[22px] [&:lang(ja)]:leading-[26px] [&:lang(ko)]:leading-[26px] [&:lang(zh)]:leading-[26px]">
                         {t.rich('compensation.body', { strong: renderBold })}
                     </p>
                 </Section>
