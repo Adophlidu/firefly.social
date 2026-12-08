@@ -9,6 +9,7 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatAddressEthereum, formatAddressSolana } from '@dimensiondev/web3/utils/formatAddress';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
@@ -59,6 +60,16 @@ export function PrimaryButton({
     return (
         <Tooltip content={tooltipContent} placement="top">
             <ClickableButton
+                aria-label={
+                    profile
+                        ? isDefault
+                            ? t`Primary account`
+                            : t`Set as primary account`
+                        : isDefault
+                          ? t`Primary wallet`
+                          : t`Set as primary wallet`
+                }
+                touchTarget
                 className={cn('size-5 shrink-0', {
                     'cursor-pointer': !isDefault && !disabled,
                     '!opacity-40': !!disabled,

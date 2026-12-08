@@ -4,6 +4,7 @@ import { FaceSmileIcon } from '@dimensiondev/icons/FaceSmileIcon';
 import { EmojiPicker } from '@dimensiondev/ui/EmojiPicker';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { $getRoot, $getSelection } from 'lexical';
 import { memo } from 'react';
@@ -21,6 +22,8 @@ export const EmojiAction = memo(function EmojiAction() {
     return (
         <EmojiPicker
             theme={isDarkMode ? 'dark' : 'light'}
+            label={t`Emoji`}
+            touchTarget="compact"
             onOpen={() => {
                 void captureEmojiClickEvent();
             }}

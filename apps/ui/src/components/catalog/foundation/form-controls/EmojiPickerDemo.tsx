@@ -10,7 +10,7 @@ export const EmojiPickerDemo = memo(function EmojiPickerDemo({ theme }: { theme:
 
     return (
         <div className="flex items-center gap-3">
-            <EmojiPicker theme={theme} onSelect={setEmoji}>
+            <EmojiPicker theme={theme} label="Emoji" touchTarget="compact" onSelect={setEmoji}>
                 <Tooltip content="Emoji" placement="top">
                     <FaceSmileIcon className="cursor-pointer text-main" width={24} height={24} />
                 </Tooltip>

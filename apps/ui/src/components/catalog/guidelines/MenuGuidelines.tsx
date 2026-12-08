@@ -108,6 +108,17 @@ export const MENU_RULES: readonly GuidelineRule[] = [
         ),
     },
     {
+        title: 'A bare glyph trigger keeps a fingertip hit area',
+        detail: (
+            <>
+                When the default trigger is only a small glyph (a 20px icon in a toolbar), pass <code>touchTarget</code>{' '}
+                (44×44 below <code>md</code>) or <code>touchTarget=&quot;compact&quot;</code> (32×32, for dense rows
+                such as the composer toolbar) and an <code>aria-label</code> in <code>buttonProps</code>. The hit area
+                grows through a centred <code>::after</code>; the trigger looks the same.
+            </>
+        ),
+    },
+    {
         title: 'Long labels truncate; icons stay visible',
         detail: (
             <>

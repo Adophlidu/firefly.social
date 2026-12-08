@@ -95,16 +95,7 @@ export const TokenCard = memo<TokenCardProps>(function TokenCard({
             price={renderShrankPrice(formatPrice(price) ?? '-')}
             isUp={isUp}
             isChartLoading={isPending}
-            icon={
-                <TokenIcon
-                    icon={token.logoURL}
-                    chainId={chainId}
-                    alt={token.name}
-                    name={token.name}
-                    width={30}
-                    height={30}
-                />
-            }
+            icon={<TokenIcon icon={token.logoURL} chainId={chainId} alt={token.name} name={token.name} size={30} />}
             securityBadge={tokenSecurity ? <SecurityBadge security={tokenSecurity} /> : undefined}
             swapButton={
                 nativeCoinId && tradeInfo.tradable ? (

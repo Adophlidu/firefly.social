@@ -68,7 +68,7 @@ export const QuickReply = memo<QuickReplyProps>(function QuickReply({
             <div className="flex-1 p-3 text-[20px] text-secondary">
                 <Trans>Post your reply</Trans>
             </div>
-            <ActionButton disabled className="h-8 !flex-[0] text-nowrap px-6">
+            <ActionButton disabled className="h-8 min-h-8 !flex-[0] text-nowrap px-6">
                 <SendIcon width={18} height={18} className="mr-1 text-primaryBottom" />
                 <Trans>Send</Trans>
             </ActionButton>

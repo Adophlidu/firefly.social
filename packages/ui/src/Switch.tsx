@@ -3,6 +3,7 @@ import { Switch as HeadlessSwitch, type SwitchProps as HeadlessSwitchProps } fro
 import { memo } from 'react';
 
 import { cva } from '#/cva.js';
+import { touchTargetClassName } from '#/touchTargetClassName.js';
 
 export interface SwitchProps extends Omit<HeadlessSwitchProps, 'className'> {
     loading?: boolean;
@@ -20,23 +21,27 @@ export interface SwitchProps extends Omit<HeadlessSwitchProps, 'className'> {
     thumbClassName?: string;
 }
 
-const switchClassName = cva('group inline-flex shrink-0 items-center rounded-full transition', {
-    variants: {
-        tone: {
-            default: 'bg-second data-[checked]:bg-highlight dark:bg-bg data-[checked]:dark:bg-highlight',
-            none: '',
+// Every track is shorter than a fingertip, so the hit area is always at least 44×44 on mobile.
+const switchClassName = cva(
+    `group inline-flex shrink-0 items-center rounded-full transition ${touchTargetClassName(true)}`,
+    {
+        variants: {
+            tone: {
+                default: 'bg-second data-[checked]:bg-highlight dark:bg-bg data-[checked]:dark:bg-highlight',
+                none: '',
+            },
+            size: {
+                sm: 'h-[18px] w-[32px]',
+                md: 'h-[22px] w-11',
+                lg: 'h-[31px] w-[51px]',
+            },
         },
-        size: {
-            sm: 'h-[18px] w-[32px]',
-            md: 'h-[22px] w-11',
-            lg: 'h-[31px] w-[51px]',
+        defaultVariants: {
+            tone: 'default',
+            size: 'md',
         },
     },
-    defaultVariants: {
-        tone: 'default',
-        size: 'md',
-    },
-});
+);
 
 const switchThumbClassName = cva('flex items-center justify-center rounded-full bg-white transition', {
     variants: {

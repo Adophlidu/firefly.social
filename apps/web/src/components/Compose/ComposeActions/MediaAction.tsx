@@ -5,6 +5,7 @@ import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -36,6 +37,7 @@ export const MediaAction = memo(function MediaAction() {
         <MoreActionMenu
             disabled={mediaDisabled}
             tooltip={<Trans>Media</Trans>}
+            touchTarget="compact"
             button={
                 <ImageIcon
                     className={cn(
@@ -45,6 +47,7 @@ export const MediaAction = memo(function MediaAction() {
                 />
             }
             buttonProps={{
+                'aria-label': t`Media`,
                 className:
                     'flex cursor-pointer gap-1 rounded text-second focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight',
             }}

@@ -41,7 +41,9 @@ export const SearchInput = memo(function SearchInput({
                 )}
             />
             {!rest.value ? (
-                <span className="text-secondary pointer-events-none absolute left-0 pl-3 text-base md:text-sm md:leading-6">
+                // Held to the input's width: a long placeholder in a narrow field ellipsizes on one line
+                // instead of wrapping out of the box. The clear button only shows once there is a value.
+                <span className="text-secondary pointer-events-none absolute inset-x-0 truncate px-3 text-base md:text-sm md:leading-6">
                     {placeholder || <Trans>Search...</Trans>}
                 </span>
             ) : null}

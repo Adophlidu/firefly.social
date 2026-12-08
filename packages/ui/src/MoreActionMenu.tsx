@@ -21,6 +21,8 @@ import {
     useState,
 } from 'react';
 
+import { type TouchTarget, touchTargetClassName } from '#/touchTargetClassName.js';
+
 export interface MoreActionMenuRenderContext {
     open: boolean;
     close: () => void;
@@ -48,6 +50,11 @@ export interface MoreActionMenuProps extends Omit<MenuProps<'div' | 'span'>, 'ch
     useTransition?: boolean;
     /** @deprecated use buttonProps.className */
     buttonClassName?: string;
+    /**
+     * Below `md`, stretch the default trigger's hit area to at least 44×44 (`'compact'`: 32×32) without
+     * changing how it looks, for a bare glyph trigger. Ignored when `menuButton` or `renderMenu` is set.
+     */
+    touchTarget?: TouchTarget;
     /**
      * Content inside the default `MenuButton` (ignored when `menuButton` or `renderMenu` is set).
      */
@@ -282,6 +289,7 @@ function MobileSheetMoreActionMenu({
     className,
     menuClassName,
     buttonClassName,
+    touchTarget,
     onTriggerClick,
     buttonProps,
     tooltip,
@@ -305,6 +313,7 @@ function MobileSheetMoreActionMenu({
     } = buttonProps ?? {};
     const mergedButtonClass = cn(
         'text-lightMain flex shrink-0 items-center transition duration-100 active:scale-90',
+        touchTargetClassName(touchTarget),
         buttonClassFromProps,
         buttonClassName,
     );
@@ -447,6 +456,7 @@ export function MoreActionMenu({
     className,
     menuClassName,
     buttonClassName,
+    touchTarget,
     hidden = false,
     onTriggerClick,
     buttonProps,
@@ -488,6 +498,7 @@ export function MoreActionMenu({
                 className={className}
                 menuClassName={menuClassName}
                 buttonClassName={buttonClassName}
+                touchTarget={touchTarget}
                 onTriggerClick={onTriggerClick}
                 buttonProps={buttonProps}
                 tooltip={tooltip}
@@ -510,6 +521,7 @@ export function MoreActionMenu({
     } = buttonProps ?? {};
     const mergedButtonClass = cn(
         'text-lightMain flex shrink-0 items-center transition duration-100 active:scale-90',
+        touchTargetClassName(touchTarget),
         buttonClassFromProps,
         buttonClassName,
     );

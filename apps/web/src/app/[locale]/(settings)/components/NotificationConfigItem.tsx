@@ -53,7 +53,7 @@ const notificationLabelMap: Record<string, ReactNode> = {
     Likes: <Trans>Likes</Trans>,
     Reports: <Trans>Reports</Trans>,
     Tokens: <Trans>Tokens</Trans>,
-    'Hide small transactions(<$100)': <Trans>Hide small transactions(&lt;$100)</Trans>,
+    'Hide small transactions(<$100)': <Trans>Hide small transactions (&lt;$100)</Trans>,
     Swaps: <Trans>Swaps</Trans>,
     'Quote your swap': <Trans>Quote your swap</Trans>,
     'Copy trade your swap': <Trans>Copy trade your swap</Trans>,

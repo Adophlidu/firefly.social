@@ -4993,9 +4993,6 @@ msgstr "Odd/Even Total Kills"
 msgid "Linked"
 msgstr "Linked"
 
-msgid "Hide small transactions(<$100)"
-msgstr "Hide small transactions(<$100)"
-
 msgid "No expiry"
 msgstr "No expiry"
 
@@ -8799,6 +8796,9 @@ msgstr "Confirm to disconnect this wallet from Firefly?"
 
 msgid "Move {choice} down"
 msgstr "Move {choice} down"
+
+msgid "Hide small transactions (<$100)"
+msgstr "Hide small transactions (<$100)"
 
 msgid "You can call it in a chat with {command}."
 msgstr "You can call it in a chat with {command}."

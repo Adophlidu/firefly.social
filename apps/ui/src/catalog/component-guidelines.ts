@@ -28,6 +28,11 @@ export const COMPONENT_GUIDELINES: Record<string, { slug: string; title: string;
         title: 'Loading',
         href: '/feedback/loading#guidelines',
     },
+    alert: {
+        slug: 'alert',
+        title: 'Alert',
+        href: '/feedback/alert#guidelines',
+    },
     snackbar: {
         slug: 'snackbar',
         title: 'Snackbar',

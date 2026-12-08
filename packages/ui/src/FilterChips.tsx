@@ -31,7 +31,10 @@ const GAP: Record<FilterChipsGap, string> = {
     loose: 'gap-x-2 space-x-2',
 };
 
-/** Horizontal strip of filter chips. See /ui/guidelines/tabs. */
+/**
+ * Horizontal strip of filter chips. See /ui/guidelines/tabs. Chips keep their width, so a strip that
+ * can run out of room needs `no-scrollbar min-w-0 overflow-x-auto` (SourceNav has it built in).
+ */
 export const FilterChips = memo(function FilterChips({
     className,
     children,
@@ -68,8 +71,11 @@ export type FilterChipProps<E extends ElementType = 'button'> = {
     ref?: Ref<HTMLElement>;
 } & Omit<ComponentPropsWithoutRef<E>, 'component' | 'className' | 'children' | 'ref'>;
 
-/** Former SourceNav / HomeTab `source` size — the one sitewide chip size. */
-const DEFAULT_SIZE = 'h-8 rounded-md px-3 text-xs';
+/**
+ * Former SourceNav / HomeTab `source` size — the one sitewide chip size. A chip never wraps or
+ * shrinks: a row that runs out of room scrolls sideways instead (#12793).
+ */
+const DEFAULT_SIZE = 'h-8 shrink-0 whitespace-nowrap rounded-md px-3 text-xs';
 /**
  * Inside an `animated` strip whose indicator is in place, the grey fill moves to a pseudo-element
  * under the indicator and the chip itself is transparent, so the indicator shows through every chip
@@ -85,7 +91,8 @@ const UNDER_INDICATOR = cn(
     'group-data-[indicator-ready]/chips:before:-z-20 group-data-[indicator-ready]/chips:before:rounded-[inherit]',
     'group-data-[indicator-ready]/chips:before:bg-thirdMain',
 );
-const PILL = 'h-7 min-w-10 shrink-0 justify-center gap-1.5 rounded-full px-3 text-xs font-medium leading-none';
+const PILL =
+    'h-7 min-w-10 shrink-0 justify-center whitespace-nowrap gap-1.5 rounded-full px-3 text-xs font-medium leading-none';
 
 /**
  * A toggle chip that narrows a list. Renders a button by default, or any link through `component`.

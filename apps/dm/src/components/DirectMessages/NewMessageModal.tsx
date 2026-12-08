@@ -267,7 +267,7 @@ export const NewMessageModal = memo(function NewMessageModal({
             className="max-h-[calc(100dvh-32px)] overflow-hidden"
             panelClassName="flex min-h-0 flex-col !p-0 !pt-0"
             enableOverflow={false}
-            sheetClassName="!inset-x-3 !bottom-2 !p-0 !pt-8"
+            sheetClassName="!inset-x-3 !bottom-2 !p-0"
             sheetContentClassName="max-h-[75dvh] overflow-hidden"
         >
             {content}

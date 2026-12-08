@@ -4967,9 +4967,6 @@ msgstr "总击杀单双"
 msgid "Linked"
 msgstr "已关联"
 
-msgid "Hide small transactions(<$100)"
-msgstr "隐藏小额交易（<$100）"
-
 msgid "No expiry"
 msgstr "永不过期"
 
@@ -8755,6 +8752,9 @@ msgstr "确认断开此钱包与 Firefly 社交图谱的绑定吗？"
 
 msgid "Move {choice} down"
 msgstr "将 {choice} 下移"
+
+msgid "Hide small transactions (<$100)"
+msgstr "隐藏小额交易（<$100）"
 
 msgid "You can call it in a chat with {command}."
 msgstr "你可以在对话中用 {command} 调用它。"

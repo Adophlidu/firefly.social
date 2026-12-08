@@ -183,7 +183,8 @@ export function Tabs<T = string>(props: TabsProps<T>) {
                     aria-label={t`Scroll tabs left`}
                     onClick={() => onScrollTo('left')}
                 >
-                    <span className="to-primaryBottom absolute left-0 top-0 h-full w-14 bg-gradient-to-l from-transparent to-55%" />
+                    {/* Opaque under the whole 36px button, then a 20px fade: no letter fragments beside the arrow. */}
+                    <span className="to-primaryBottom absolute left-0 top-0 h-full w-14 bg-gradient-to-l from-transparent to-35%" />
                     <span className="shadow-action border-line bg-primaryBottom relative flex size-5 shrink-0 items-center justify-center rounded-full border">
                         <ChevronLeftIcon className="relative h-2 w-auto shrink-0" />
                     </span>
@@ -197,7 +198,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
                     aria-label={t`Scroll tabs right`}
                     onClick={() => onScrollTo('right')}
                 >
-                    <span className="to-primaryBottom absolute right-0 top-0 h-full w-14 bg-gradient-to-r from-transparent to-55%" />
+                    <span className="to-primaryBottom absolute right-0 top-0 h-full w-14 bg-gradient-to-r from-transparent to-35%" />
                     <span className="shadow-action border-line bg-primaryBottom relative flex size-5 shrink-0 items-center justify-center rounded-full border">
                         <ChevronRightIcon className="relative h-2 w-auto shrink-0" />
                     </span>
@@ -205,7 +206,8 @@ export function Tabs<T = string>(props: TabsProps<T>) {
                 <nav aria-label={t`Tabs`}>
                     <ul
                         className={cn(
-                            'no-scrollbar m-0 flex list-none overflow-x-auto p-0',
+                            // scroll-px-14 keeps scrollIntoView({ inline: 'nearest' }) clear of the arrows and their fade.
+                            'no-scrollbar m-0 flex scroll-px-14 list-none overflow-x-auto p-0',
                             variantClassName,
                             props.className,
                         )}

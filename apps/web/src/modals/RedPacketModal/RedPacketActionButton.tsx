@@ -68,7 +68,7 @@ export function RedPacketActionButton({ rpid, redpacketStatus, chainId, networkT
     if (redpacketStatus === FireflyRedPacketStatus.Send) {
         return (
             <ActionButton
-                className="h-[32px] !w-[88px] min-w-[88px] !grow-0 whitespace-nowrap px-6 py-2 text-xs"
+                className="h-[32px] min-h-[32px] !w-[88px] min-w-[88px] !grow-0 whitespace-nowrap px-6 py-2 text-xs"
                 loading={resendLoading}
                 disabled={!!(actionLoading && !resendLoading)}
                 onClick={() => withActionLoading(resend)}
@@ -80,7 +80,7 @@ export function RedPacketActionButton({ rpid, redpacketStatus, chainId, networkT
 
     return (
         <ActionButton
-            className="h-[32px] !w-[88px] min-w-[88px] !grow-0 whitespace-nowrap px-6 py-2 text-xs"
+            className="h-[32px] min-h-[32px] !w-[88px] min-w-[88px] !grow-0 whitespace-nowrap px-6 py-2 text-xs"
             loading={refundLoading}
             onClick={() => {
                 if (redpacketStatus === FireflyRedPacketStatus.Refunding) withActionLoading(refund);

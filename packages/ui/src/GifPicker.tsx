@@ -364,7 +364,7 @@ function GifPickerInner<T>({
             className="h-[min(680px,calc(100vh-32px))]"
             panelClassName="flex min-h-0 flex-1 flex-col overflow-hidden !p-0 !pt-0"
             enableOverflow={false}
-            sheetClassName="!inset-x-3 !bottom-2 !p-0 !pt-8"
+            sheetClassName="!inset-x-3 !bottom-2 !p-0"
             sheetContentClassName="h-[min(680px,75dvh)] overflow-hidden"
         >
             {content}

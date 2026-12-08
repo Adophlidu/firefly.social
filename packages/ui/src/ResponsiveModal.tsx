@@ -106,7 +106,9 @@ export const ResponsiveModal = memo(function ResponsiveModal({
             onClose={onClose}
             enableBackdrop={enableBackdrop}
             enableOverflow={enableOverflow}
-            dialogPanelClassName={sheetClassName}
+            // BottomSheet's inner pt-3 already clears the handle and ModalTitle brings its own p-4,
+            // so the panel's top padding would only stack a third gap above the title.
+            dialogPanelClassName={cn('pt-0', sheetClassName)}
         >
             <div className={cn('flex min-h-0 flex-col', sheetContentClassName)}>
                 <ModalTitle

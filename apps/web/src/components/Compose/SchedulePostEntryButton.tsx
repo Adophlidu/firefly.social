@@ -5,8 +5,10 @@ import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { type HTMLProps, useCallback } from 'react';
@@ -52,53 +54,50 @@ export function SchedulePostEntryButton({ className, showText, disabled = false,
 
     if (envs.external.NEXT_PUBLIC_SCHEDULE_POST !== STATUS.Enabled) return null;
 
-    const content = showText ? (
-        <div
-            className={cn(
-                'mb-3 flex items-center gap-2.5 text-small text-second',
-                scheduleDisabled ? 'cursor-not-allowed opacity-50' : '',
-            )}
-            onClick={handleClick}
-            ref={ref}
-        >
-            <CalendarIcon className={cn('size-6 cursor-pointer', className)} />
-            <span>
-                <Trans>
-                    Will send on{' '}
-                    <span>
-                        {dayjs(scheduleTime).format('ddd, MMM DD, YYYY')} at{' '}
-                        <span>{dayjs(scheduleTime).format('hh:mm A')}</span>
-                    </span>
-                </Trans>
-            </span>
-        </div>
+    const tooltip = !scheduleDisabled ? (
+        <Trans>Schedule Post</Trans>
     ) : (
-        <div className="flex items-center gap-2.5 text-small text-second" ref={ref}>
-            <CalendarIcon
-                className={cn(
-                    scheduleDisabled ? 'size-5 cursor-not-allowed opacity-50' : 'size-5 cursor-pointer',
-                    className,
-                )}
-                onClick={handleClick}
-            />
-        </div>
+        <Trans>
+            Scheduled posts are only available on {resolveSourcesName(ENABLED_SCHEDULE_POST_SOURCES, undefined, true)}
+        </Trans>
     );
 
+    if (!showText) {
+        // -m-1.5: the toolbar lays out 20px glyphs, so the md box must not add to the row.
+        return (
+            <IconButton
+                icon={CalendarIcon}
+                label={t`Schedule Post`}
+                size="md"
+                tooltip={tooltip}
+                aria-disabled={scheduleDisabled}
+                className={cn('-m-1.5 text-second', scheduleDisabled ? 'cursor-not-allowed opacity-50' : '', className)}
+                onClick={handleClick}
+            />
+        );
+    }
+
     return (
-        <Tooltip
-            placement="top"
-            content={
-                !scheduleDisabled ? (
-                    <Trans>Schedule Post</Trans>
-                ) : (
+        <Tooltip placement="top" content={tooltip}>
+            <div
+                className={cn(
+                    'mb-3 flex items-center gap-2.5 text-small text-second',
+                    scheduleDisabled ? 'cursor-not-allowed opacity-50' : '',
+                )}
+                onClick={handleClick}
+                ref={ref}
+            >
+                <CalendarIcon className={cn('size-6 cursor-pointer', className)} />
+                <span>
                     <Trans>
-                        Scheduled posts are only available on{' '}
-                        {resolveSourcesName(ENABLED_SCHEDULE_POST_SOURCES, undefined, true)}
+                        Will send on{' '}
+                        <span>
+                            {dayjs(scheduleTime).format('ddd, MMM DD, YYYY')} at{' '}
+                            <span>{dayjs(scheduleTime).format('hh:mm A')}</span>
+                        </span>
                     </Trans>
-                )
-            }
-        >
-            {content}
+                </span>
+            </div>
         </Tooltip>
     );
 }

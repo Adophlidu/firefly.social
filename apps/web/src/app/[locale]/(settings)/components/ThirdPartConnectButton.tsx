@@ -30,6 +30,7 @@ export function ThirdPartConnectButton({ source }: Props) {
     return (
         <ClickableButton
             className="text-medium font-bold leading-4 text-lightMain"
+            touchTarget
             disabled={loading}
             onClick={() => handleConnect(source)}
         >

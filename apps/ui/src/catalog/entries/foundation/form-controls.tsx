@@ -43,7 +43,7 @@ export const formControlsCategory: CatalogCategory = {
             slug: 'switch',
             title: 'Switch',
             description:
-                'Live @dimensiondev/ui/Switch — bg-second (off) / data-[checked]:bg-highlight (on), in three sizes. tone="none" drops the built-in palette so className owns the track colour, and thumbClassName reaches the thumb. Click to toggle.',
+                'Live @dimensiondev/ui/Switch — bg-second (off) / data-[checked]:bg-highlight (on), in three sizes. tone="none" drops the built-in palette so className owns the track colour, and thumbClassName reaches the thumb. Below md every size has a 44×44 hit area (a centred ::after) while the track keeps its size. Click to toggle.',
             examples: [
                 {
                     render: (
@@ -465,8 +465,8 @@ const [selected, setSelected] = useState<string[]>(['posts']);
                     ),
                     usage: `import { EmojiPicker } from '@dimensiondev/ui/EmojiPicker';
 
-<EmojiPicker theme="light" onSelect={setEmoji}>
-  <button type="button">😊</button>
+<EmojiPicker theme="light" label={t\`Emoji\`} touchTarget="compact" onSelect={setEmoji}>
+  <FaceSmileIcon width={24} height={24} />
 </EmojiPicker>`,
                 },
             ],

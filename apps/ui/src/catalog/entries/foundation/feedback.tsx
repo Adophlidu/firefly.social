@@ -92,13 +92,13 @@ import '@dimensiondev/ui/FootballLoading.css';
             slug: 'alert',
             title: 'Alert',
             description:
-                "Live @dimensiondev/ui/Alert, after shadcn's Alert: a bordered callout in the page flow for account notices such as a missing email or a stale X session. Compose an optional leading icon, AlertTitle and/or AlertDescription, and an optional AlertAction on the right. For transient feedback use a snackbar instead.",
+                "Live @dimensiondev/ui/Alert, after shadcn's Alert: a bordered callout in the page flow for account notices such as a missing email or a stale X session. Compose an optional leading icon, AlertTitle and/or AlertDescription, an optional AlertAction on the right, and an optional AlertDismiss close button pinned to the top-right corner. For transient feedback use a snackbar instead.",
             examples: [
                 {
                     label: 'Default',
                     description: 'Neutral surface. Use it for reminders and other notices that are not urgent.',
                     render: <AlertDemo />,
-                    usage: `import { Alert, AlertAction, AlertDescription, AlertTitle } from '@dimensiondev/ui/Alert';
+                    usage: `import { Alert, AlertAction, AlertDescription, AlertDismiss, AlertTitle } from '@dimensiondev/ui/Alert';
 
 <Alert>
   <InfoCircleIcon />
@@ -112,8 +112,8 @@ import '@dimensiondev/ui/FootballLoading.css';
   <AlertDescription>Add an email address to secure your account…</AlertDescription>
   <AlertAction>
     <ActionButton size="sm">Add email</ActionButton>
-    <IconButton icon={CloseIcon} label="Dismiss" size="sm" className="-mr-1" />
   </AlertAction>
+  <AlertDismiss label="Dismiss" onClick={dismiss} />
 </Alert>`,
                 },
                 {

@@ -19,7 +19,8 @@ export const FireflyTakes = memo(function FireflyTakes() {
     const query = useMemo(() => (account ? ({ kind: 'authors', authors: [account] } as const) : null), [account]);
 
     const emptyMessage = <Trans>No Takes yet</Trans>;
-    if (!account || !query) return <NoResultsFallback message={emptyMessage} />;
+    // `md` like the sibling profile tabs (Portfolio, Assets, Trades).
+    if (!account || !query) return <NoResultsFallback size="md" message={emptyMessage} />;
 
     return (
         <TakesList
@@ -27,6 +28,7 @@ export const FireflyTakes = memo(function FireflyTakes() {
             query={query}
             listKey={`${ScrollListKey.Takes}:author:${account}`}
             emptyMessage={emptyMessage}
+            emptySize="md"
         />
     );
 });

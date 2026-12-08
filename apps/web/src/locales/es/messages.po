@@ -4994,9 +4994,6 @@ msgstr "Total de muertes par/impar"
 msgid "Linked"
 msgstr "Vinculado"
 
-msgid "Hide small transactions(<$100)"
-msgstr "Ocultar transacciones pequeñas(<$100)"
-
 msgid "No expiry"
 msgstr "Sin caducidad"
 
@@ -8800,6 +8797,9 @@ msgstr "¿Confirmar la desconexión de este monedero de Firefly?"
 
 msgid "Move {choice} down"
 msgstr "Bajar {choice}"
+
+msgid "Hide small transactions (<$100)"
+msgstr "Ocultar transacciones pequeñas (<$100)"
 
 msgid "You can call it in a chat with {command}."
 msgstr "Puedes usarla en un chat con {command}."

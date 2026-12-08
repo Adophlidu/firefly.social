@@ -1,9 +1,8 @@
 'use client';
 
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
-import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 
@@ -64,33 +63,24 @@ export function ConnectionListToolbar<K extends string>({
             </div>
 
             {showFilters && filterOptions.length > 1 ? (
-                <div
-                    role="radiogroup"
+                <FilterChips
+                    role="group"
                     aria-label={filterLabel}
-                    className="no-scrollbar -mx-6 flex gap-2 overflow-x-auto px-6"
+                    className="no-scrollbar -mx-6 min-w-0 overflow-x-auto px-6"
                 >
-                    {options.map((option) => {
-                        const selected = activeFilter === option.key;
-                        return (
-                            <ClickableButton
-                                key={option.key ?? 'all'}
-                                role="radio"
-                                aria-checked={selected}
-                                className={cn(
-                                    'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-medium leading-[18px]',
-                                    selected
-                                        ? 'border-main bg-main font-bold text-primaryBottom'
-                                        : 'border-line text-main hover:bg-bg',
-                                )}
-                                onClick={() => onFilterChange(option.key)}
-                            >
-                                {option.icon}
-                                {option.label}
-                                <span className={cn(selected ? 'opacity-70' : 'text-second')}>{option.count}</span>
-                            </ClickableButton>
-                        );
-                    })}
-                </div>
+                    {options.map((option) => (
+                        <FilterChip
+                            key={option.key ?? 'all'}
+                            shape="pill"
+                            selected={activeFilter === option.key}
+                            onClick={() => onFilterChange(option.key)}
+                        >
+                            {option.icon}
+                            {option.label}
+                            <span>{option.count}</span>
+                        </FilterChip>
+                    ))}
+                </FilterChips>
             ) : null}
         </div>
     );

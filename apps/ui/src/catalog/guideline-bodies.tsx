@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 
 import type { GuidelineRule } from '#/app/guidelines/RuleList.js';
+import { ALERT_RULES, AlertGuidelines } from '#/components/catalog/guidelines/AlertGuidelines.js';
 import { BADGE_RULES, BadgeGuidelines } from '#/components/catalog/guidelines/BadgeGuidelines.js';
 import { BUTTON_RULES, ButtonGuidelines } from '#/components/catalog/guidelines/ButtonGuidelines.js';
 import { EMPTY_STATE_RULES, EmptyStateGuidelines } from '#/components/catalog/guidelines/EmptyStateGuidelines.js';
@@ -29,4 +30,5 @@ export const GUIDELINE_BODIES: Record<string, GuidelineBody> = {
     'empty-state': { Body: EmptyStateGuidelines, rules: EMPTY_STATE_RULES },
     menu: { Body: MenuGuidelines, rules: MENU_RULES },
     tabs: { Body: TabsGuidelines, rules: TABS_RULES },
+    alert: { Body: AlertGuidelines, rules: ALERT_RULES },
 };

@@ -61,6 +61,18 @@ export const SNACKBAR_RULES: readonly GuidelineRule[] = [
         ),
     },
     {
+        title: 'Placement keeps navigation clear',
+        detail: (
+            <>
+                <code>SnackbarProvider</code> places the stack from <code>anchorOrigin</code>, 16px from the edges:
+                top-right on desktop. On mobile apps/web anchors it <code>bottom</code> / <code>center</code> (full
+                width between the gutters) and lifts it above the <code>MobileTabBar</code> or a page&apos;s bottom
+                action bar through <code>containerClassName</code>, so a toast never covers the header, its back button
+                or the tabs.
+            </>
+        ),
+    },
+    {
         title: 'Exceptions',
         detail: (
             <>

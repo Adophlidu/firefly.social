@@ -127,6 +127,7 @@ export const RedPacketAction = memo<RedPacketActionProps>(function RedPacketActi
 
     const content = (
         <ClickableButton
+            aria-label={t`Lucky Drop`}
             aria-disabled={rpDisabled}
             className={cn('size-5 text-second', {
                 'cursor-wait opacity-50': loading,

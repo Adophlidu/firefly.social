@@ -355,6 +355,24 @@ import { ClearButton } from '@dimensiondev/ui/ClearButton';
   Action
 </ClickableButton>`,
                 },
+                {
+                    label: 'touchTarget',
+                    description:
+                        'Below md, a centred ::after stretches the hit area to at least 44×44 (compact: 32×32); the button looks the same. For small text links and glyph buttons that must stay small.',
+                    render: (
+                        <Swatch label="18px text, 44px hit area">
+                            <ClickableButton
+                                touchTarget
+                                className="text-medium font-normal leading-[18px] text-highlight hover:underline"
+                            >
+                                Show 12 more
+                            </ClickableButton>
+                        </Swatch>
+                    ),
+                    usage: `<ClickableButton touchTarget className="text-medium leading-[18px] text-highlight hover:underline">
+  Show 12 more
+</ClickableButton>`,
+                },
             ],
         },
         {

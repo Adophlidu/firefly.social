@@ -33,7 +33,13 @@ export function SourceNav<T>({
 }: SourceNavProps<T>) {
     if (!sources) return null;
     return (
-        <FilterChips className={cn('px-1.5 pb-1.5 pt-3', className)} role="navigation" aria-label={t`Tabs`} {...rest}>
+        <FilterChips
+            // Chips never wrap, so a row wider than the screen scrolls instead of widening the page.
+            className={cn('no-scrollbar min-w-0 overflow-x-auto px-1.5 pb-1.5 pt-3', className)}
+            role="navigation"
+            aria-label={t`Tabs`}
+            {...rest}
+        >
             {sources.map((x, index) => (
                 <FilterChip
                     key={index}

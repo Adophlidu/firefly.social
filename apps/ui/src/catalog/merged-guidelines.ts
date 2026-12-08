@@ -20,6 +20,7 @@ export const MERGED_GUIDELINES: Record<string, MergedGuideline> = {
     'empty-state': { title: 'Empty state', category: 'feedback', component: 'no-results-fallback' },
     menu: { title: 'Menu', category: 'overlays', component: 'menu-group' },
     tabs: { title: 'Tabs', category: 'navigation', component: 'tabs' },
+    alert: { title: 'Alert', category: 'feedback', component: 'alert' },
 };
 
 /** Path of a merged guideline inside the app (basePath excluded), anchored at its section. */

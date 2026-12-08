@@ -41,6 +41,7 @@ export const TokenIcon = memo(function TokenIcon({
 }: TokenIconProps) {
     const defaultBadgeSize = Math.max(24, Math.floor(size / 2));
     const chainSize = badgeSize || defaultBadgeSize;
+    const badgeGlyphSize = badgeIcon ? chainSize : badgeSize;
 
     const tokenIcon = useMemo(() => {
         if (icon) return icon;
@@ -57,7 +58,14 @@ export const TokenIcon = memo(function TokenIcon({
     const resource = useResourceFallback([resolvedIcon, tokenIcon]);
 
     return (
-        <span className={cn('relative', className)} style={{ width: size, height: size, ...style }} {...rest}>
+        // `block`, not the default `inline`: an inline span holding a block-level <img> (Tailwind preflight)
+        // gives the absolute badge a zero-width containing block, and WebKit then squeezes the badge into a
+        // narrow capsule on the icon's left edge (its <img> is `max-width: 100%`).
+        <span
+            className={cn('relative block shrink-0', className)}
+            style={{ width: size, height: size, ...style }}
+            {...rest}
+        >
             {!resource.failed ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -86,11 +94,15 @@ export const TokenIcon = memo(function TokenIcon({
             {!disableBadge && (badgeIcon || chainId || coingeckoChain) ? (
                 <span
                     className={cn(
-                        'absolute -bottom-px overflow-hidden rounded-full bg-white p-px empty:hidden',
+                        'absolute -bottom-px box-content flex items-center justify-center overflow-hidden rounded-full bg-white p-px empty:hidden',
                         badgeClassName,
                     )}
+                    // A fixed square content box (the padding ring adds on top) so the badge never takes its width
+                    // from the containing block.
                     style={{
                         right: -badgeSize / 2,
+                        width: badgeGlyphSize,
+                        height: badgeGlyphSize,
                     }}
                 >
                     {badgeIcon ? (

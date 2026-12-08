@@ -141,6 +141,8 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
                     <div className="flex h-10 shrink-0 items-center justify-start">
                         <ClickableButton
                             className="flex items-center justify-center"
+                            aria-label={t`Menu`}
+                            touchTarget
                             onClick={() => {
                                 updateSidebarOpen(true);
                             }}

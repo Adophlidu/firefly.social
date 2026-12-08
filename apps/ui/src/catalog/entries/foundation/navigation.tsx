@@ -142,6 +142,23 @@ const comeback = useComeBack();
 </FilterChip>`,
                 },
                 {
+                    label: 'Long labels in a narrow row',
+                    description:
+                        'Chips never wrap or shrink: "Top Searches" stays on one line and the row scrolls sideways. A strip that can run out of room needs no-scrollbar min-w-0 overflow-x-auto (SourceNav has it built in).',
+                    render: (
+                        <div className="w-56">
+                            <FilterChipsDemo
+                                filters={['Trending', 'Top Searches', 'Tokenized Stocks', 'Prediction Markets']}
+                                className="no-scrollbar min-w-0 overflow-x-auto"
+                            />
+                        </div>
+                    ),
+                    usage: `<FilterChips className="no-scrollbar min-w-0 overflow-x-auto">
+  <FilterChip selected={selected === 'trending'} onClick={() => setSelected('trending')}>Trending</FilterChip>
+  <FilterChip selected={selected === 'top'} onClick={() => setSelected('top')}>Top Searches</FilterChip>
+</FilterChips>`,
+                },
+                {
                     label: 'component={Link}',
                     description: 'Renders as a link with aria-current="page" when selected.',
                     render: (

@@ -4967,9 +4967,6 @@ msgstr "총 킬 홀짝"
 msgid "Linked"
 msgstr "연결됨"
 
-msgid "Hide small transactions(<$100)"
-msgstr "소액 거래(<$100) 숨기기"
-
 msgid "No expiry"
 msgstr "만료 없음"
 
@@ -8755,6 +8752,9 @@ msgstr "이 지갑을 Firefly에서 연결 해제하시겠습니까?"
 
 msgid "Move {choice} down"
 msgstr "{choice} 아래로 이동"
+
+msgid "Hide small transactions (<$100)"
+msgstr "소액 거래(<$100) 숨기기"
 
 msgid "You can call it in a chat with {command}."
 msgstr "채팅에서 {command}(으)로 호출할 수 있습니다."

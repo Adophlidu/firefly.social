@@ -19,6 +19,8 @@ import {
     useState,
 } from 'react';
 
+import type { TouchTarget } from '#/touchTargetClassName.js';
+
 const Tippy = TippyComponent as unknown as ForwardRefExoticComponent<TippyProps>;
 
 const EmojiPickerReact = lazy(() =>
@@ -32,6 +34,10 @@ export interface EmojiPickerProps {
     theme?: 'light' | 'dark';
     onSelect: (emoji: string) => void;
     onOpen?: () => void;
+    /** Accessible name of the trigger button, such as "Emoji". */
+    label?: string;
+    /** Below `md`, stretch the trigger's hit area without changing how it looks. See `ClickableButton`. */
+    touchTarget?: TouchTarget;
 }
 
 export const EmojiPicker = memo(function EmojiPicker({
@@ -39,6 +45,8 @@ export const EmojiPicker = memo(function EmojiPicker({
     theme = 'light',
     onSelect,
     onOpen,
+    label,
+    touchTarget,
 }: EmojiPickerProps) {
     const isMedium = useIsMedium();
     const [open, setOpen] = useState(false);
@@ -96,6 +104,8 @@ export const EmojiPicker = memo(function EmojiPicker({
         <>
             <ClickableButton
                 className="text-main focus-visible:ring-highlight flex items-center gap-1 rounded focus:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50"
+                aria-label={label}
+                touchTarget={touchTarget}
                 onClick={handleOpen}
             >
                 {children}

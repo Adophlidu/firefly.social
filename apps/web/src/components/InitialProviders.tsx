@@ -146,10 +146,19 @@ export const InitialProviders = memo(function Providers(props: { children: React
     return (
         <SnackbarProvider
             maxSnack={10}
-            anchorOrigin={{ vertical: 'top', horizontal: isMedium ? 'right' : 'center' }}
+            // Mobile keeps the header (back button, title, tabs) clear: the stack sits at the bottom,
+            // above the MobileTabBar (56px plus the home-indicator inset) when the route has one,
+            // otherwise above a page's own bottom action bar (useMobileBottomBarInset) or the inset.
+            anchorOrigin={
+                isMedium ? { vertical: 'top', horizontal: 'right' } : { vertical: 'bottom', horizontal: 'center' }
+            }
+            containerClassName={
+                isMedium
+                    ? undefined
+                    : 'bottom-[calc(max(env(safe-area-inset-bottom),var(--mobile-bottom-bar-height,0px))+1rem)] [:root:has([data-mobile-tab-bar])_&]:bottom-[calc(3.5rem+env(safe-area-inset-bottom)+0.5rem)]'
+            }
             autoHideDuration={3000}
             classes={{
-                containerAnchorOriginTopCenter: isMedium ? undefined : 'px-2',
                 variantInfo: cn('!bg-warn'),
             }}
         >

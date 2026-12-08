@@ -57,6 +57,22 @@ export const ICON_BUTTON_RULES: readonly GuidelineRule[] = [
         ),
     },
     {
+        title: 'Hit areas are at least 24×24, and 44×44 on mobile where there is room',
+        detail: (
+            <>
+                Every <code>IconButton</code> size already meets 24×24. For a smaller control that has to stay small (a
+                20px star in a list row, a text link such as &quot;Show more&quot;, an avatar trigger), pass{' '}
+                <code>touchTarget</code> to <code>ClickableButton</code> or <code>IconButton</code>: below{' '}
+                <code>md</code> a centred <code>::after</code> makes the hit area at least 44×44 without changing the
+                visible box. Use <code>touchTarget=&quot;compact&quot;</code> (32×32) in dense rows where 44px areas
+                would overlap a neighbour, because the later control&apos;s area takes the tap. <code>Switch</code>{' '}
+                always has a 44px hit area; <code>MoreActionMenu</code> and <code>EmojiPicker</code> take the same{' '}
+                <code>touchTarget</code> prop for their trigger. Never use it on an absolutely positioned control: it
+                becomes <code>position: relative</code> below <code>md</code>.
+            </>
+        ),
+    },
+    {
         title: 'Hover changes the background',
         detail: (
             <>

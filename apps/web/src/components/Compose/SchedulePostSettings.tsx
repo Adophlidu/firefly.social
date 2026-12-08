@@ -2,6 +2,7 @@
 
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { CalendarIcon } from '@dimensiondev/icons/CalendarIcon';
 import { TimerIcon } from '@dimensiondev/icons/TimerIcon';
@@ -42,6 +43,8 @@ export const SchedulePostSettings = memo<SchedulePostSettingsProps>(function Sch
     action,
     onClose,
 }) {
+    // Below md this renders in a bottom sheet, where buttons use the 48px `lg` size.
+    const buttonSize = useIsMedium() ? 'md' : 'lg';
     const [datePickerOpen, setDatePickerOpen] = useState(false);
     const [timePickerOpen, setTimePickerOpen] = useState(false);
     const datePickerRef = useRef<HTMLDivElement>(null);
@@ -157,13 +160,14 @@ export const SchedulePostSettings = memo<SchedulePostSettingsProps>(function Sch
 
             <div className="flex gap-[6px] pt-3 max-md:flex-col">
                 {action === 'create' ? (
-                    <ActionButton loading={loading} onClick={handleSet}>
+                    <ActionButton size={buttonSize} loading={loading} onClick={handleSet}>
                         <Trans>Set</Trans>
                     </ActionButton>
                 ) : (
                     <>
                         {!task && action === 'update' ? (
                             <ActionButton
+                                size={buttonSize}
                                 variant="secondary"
                                 onClick={() => {
                                     clearScheduleTime();
@@ -174,6 +178,7 @@ export const SchedulePostSettings = memo<SchedulePostSettingsProps>(function Sch
                             </ActionButton>
                         ) : null}
                         <ActionButton
+                            size={buttonSize}
                             loading={loading}
                             onClick={handleSet}
                             disabled={task?.schedule_at ? dayjs(task.schedule_at).isSame(value) : false}

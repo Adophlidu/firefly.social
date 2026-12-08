@@ -162,6 +162,20 @@ export function UnderlineTabs({
         refresh();
     }, [children, refresh]);
 
+    // A tab that mounts after the strip (Explore's Truth Social tab waits for the client and the user's
+    // settings) shifts the active tab without re-activating it, which left the active tab under the
+    // right arrow (#12793). Centre it again whenever the strip's tabs change.
+    useEffect(() => {
+        const nav = navRef.current;
+        if (!nav) return;
+        const observer = new MutationObserver(() => {
+            const active = nav.querySelector<HTMLElement>(ACTIVE_TAB_SELECTOR);
+            if (active) centerTabInStrip(active, nav);
+        });
+        observer.observe(nav, { childList: true });
+        return () => observer.disconnect();
+    }, []);
+
     // The underline leaves the old tab toward the new one and enters the new tab from the old one's
     // side. The tabs only know whether they are active, so the strip publishes which way the
     // selection moved. A mutation callback runs before the next style pass, in time for the transition.
@@ -211,7 +225,8 @@ export function UnderlineTabs({
                         aria-label={t`Scroll tabs left`}
                         onClick={() => scrollBy('left')}
                     >
-                        <span className="to-primaryBottom absolute left-0 top-0 h-full w-14 bg-gradient-to-l from-transparent to-55%" />
+                        {/* Opaque under the whole 36px button, then a 20px fade: no letter fragments beside the arrow. */}
+                        <span className="to-primaryBottom absolute left-0 top-0 h-full w-14 bg-gradient-to-l from-transparent to-35%" />
                         <ChevronLeftIcon className="relative size-5 shrink-0" />
                     </button>
                     <button
@@ -223,13 +238,14 @@ export function UnderlineTabs({
                         aria-label={t`Scroll tabs right`}
                         onClick={() => scrollBy('right')}
                     >
-                        <span className="to-primaryBottom absolute right-0 top-0 h-full w-14 bg-gradient-to-r from-transparent to-55%" />
+                        <span className="to-primaryBottom absolute right-0 top-0 h-full w-14 bg-gradient-to-r from-transparent to-35%" />
                         <ChevronRightIcon className="relative size-5 shrink-0" />
                     </button>
                     <nav
                         ref={navRef}
                         className={cn(
-                            'group/underline no-scrollbar flex min-w-0 grow gap-3 overflow-x-auto',
+                            // scroll-px-14 keeps scrollIntoView({ inline: 'nearest' }) clear of the arrows and their fade.
+                            'group/underline no-scrollbar flex min-w-0 grow scroll-px-14 gap-3 overflow-x-auto',
                             size === 'lg' ? 'text-xl' : 'text-base',
                         )}
                         aria-label={t`Tabs`}

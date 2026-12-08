@@ -8,6 +8,8 @@ import {
     CRYPTO_PRICE_CHART_LABEL_INSET,
     CRYPTO_PRICE_CHART_MARGIN,
     getCryptoPricePlotHeight,
+    getLivePriceChartRightMargin,
+    LIVELINE_LABEL_FONT,
 } from '#/components/Prediction/AssetPriceChart/chartLayout.js';
 import { CryptoPriceTargetOverlay } from '#/components/Prediction/AssetPriceChart/CryptoPriceTargetOverlay.js';
 import { CRYPTO_PRICE_CHART_HEIGHT, type PredictionCrypto } from '#/constants/bets.js';
@@ -40,6 +42,16 @@ function recurrenceToSeconds(recurrence: PredictionRecurrence): number {
         default:
             return 300;
     }
+}
+
+let labelMeasureContext: CanvasRenderingContext2D | null | undefined;
+
+/** Measures a label the way liveline does: in its label font, with every digit as "8". */
+function measureLivelineLabel(text: string): number {
+    if (labelMeasureContext === undefined) labelMeasureContext = document.createElement('canvas').getContext('2d');
+    if (!labelMeasureContext) return 0;
+    labelMeasureContext.font = LIVELINE_LABEL_FONT;
+    return labelMeasureContext.measureText(text.replace(/[0-9]/g, '8')).width;
 }
 
 export const LivePriceChart = memo<LivePriceChartProps>(function LivePriceChart({
@@ -104,13 +116,25 @@ export const LivePriceChart = memo<LivePriceChartProps>(function LivePriceChart(
         [yRange, plotHeight],
     );
 
+    // liveline places the price badge and Y-axis labels right of the plot, so the right margin has to
+    // fit the widest formatted price or the badge sticks out of the chart and widens the page.
+    const labelWidth = useMemo(() => {
+        if (!latestPrice) return 0;
+        const widest = Math.max(Math.abs(yRange.min), Math.abs(yRange.max), Math.abs(latestPrice));
+        return measureLivelineLabel(formatValue(widest));
+    }, [latestPrice, yRange, formatValue]);
+    const rightMargin = getLivePriceChartRightMargin(labelWidth);
+    const padding = useMemo(() => ({ ...CRYPTO_PRICE_CHART_MARGIN, right: rightMargin }), [rightMargin]);
+
     const showTarget =
         priceToBeat !== undefined && priceToBeat !== null && Number.isFinite(priceToBeat) && containerWidth > 0;
-    const plotRight = containerWidth - CRYPTO_PRICE_CHART_MARGIN.right;
+    const plotRight = containerWidth - rightMargin;
     const chartRight = containerWidth - CRYPTO_PRICE_CHART_LABEL_INSET;
 
+    // Clip only horizontally as a backstop against the badge widening the page; it may still poke
+    // a few px above the plot near the top edge.
     return (
-        <div ref={containerRef} className="relative overflow-visible" style={{ height: CRYPTO_PRICE_CHART_HEIGHT }}>
+        <div ref={containerRef} className="relative overflow-x-clip" style={{ height: CRYPTO_PRICE_CHART_HEIGHT }}>
             <Liveline
                 data={points}
                 value={latestPrice ?? 0}
@@ -120,7 +144,7 @@ export const LivePriceChart = memo<LivePriceChartProps>(function LivePriceChart(
                 pulse
                 theme={isDark ? 'dark' : 'light'}
                 formatValue={formatValue}
-                padding={CRYPTO_PRICE_CHART_MARGIN}
+                padding={padding}
                 loading={points.length === 0}
                 style={{ height: CRYPTO_PRICE_CHART_HEIGHT, width: '100%' }}
             />

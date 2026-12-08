@@ -116,7 +116,7 @@ import { FrameCard } from '@dimensiondev/ui/FrameCard';
   price={renderShrankPrice(formatPrice(price) ?? '-')}
   isUp={isUp}
   isChartLoading={isPending}
-  icon={<TokenIcon icon={token.logoURL} chainId={chainId} name={token.name} width={30} height={30} />}
+  icon={<TokenIcon icon={token.logoURL} chainId={chainId} name={token.name} size={30} />}
   securityBadge={tokenSecurity ? <SecurityBadge security={tokenSecurity} /> : undefined}
   swapButton={tradable ? <SwapButton … /> : undefined}
   chart={<SimplePriceChart records={priceStats} className="size-full" />}

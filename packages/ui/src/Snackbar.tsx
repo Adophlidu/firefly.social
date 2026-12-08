@@ -70,6 +70,10 @@ export interface SnackbarProviderProps {
      * closing the oldest ones that are not already leaving. Omit for no limit.
      */
     maxSnack?: number;
+    /**
+     * Where the stack sits, 16px from the edges. `center` spans the width between the two
+     * gutters. A bottom stack grows upwards, the newest card nearest the edge.
+     */
     anchorOrigin: {
         vertical: 'top' | 'bottom';
         horizontal: 'left' | 'center' | 'right';
@@ -81,7 +85,16 @@ export interface SnackbarProviderProps {
     containerClassName?: string;
 }
 
-export function SnackbarProvider({ autoHideDuration, children, containerClassName, maxSnack }: SnackbarProviderProps) {
+const ANCHOR_VERTICAL_CLASS = { top: 'top-4', bottom: 'bottom-4' } as const;
+const ANCHOR_HORIZONTAL_CLASS = { left: 'left-4', center: 'inset-x-4', right: 'right-4' } as const;
+
+export function SnackbarProvider({
+    anchorOrigin,
+    autoHideDuration,
+    children,
+    containerClassName,
+    maxSnack,
+}: SnackbarProviderProps) {
     const [items, setItems] = useState<SnackbarItem[]>([]);
     const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
     const pausedTimers = useRef<Record<string, { remainingTime: number; startTime: number }>>({});
@@ -249,6 +262,12 @@ export function SnackbarProvider({ autoHideDuration, children, containerClassNam
         };
     }, [enqueueSnackbar, closeSnackbar, closeAllSnackbars]);
 
+    // A bottom stack slides up from the edge; a top one keeps sliding in from the right.
+    const slide =
+        anchorOrigin.vertical === 'bottom'
+            ? { hidden: 'translate-y-full opacity-0', shown: 'translate-y-0 opacity-100' }
+            : { hidden: 'translate-x-full opacity-0', shown: 'translate-x-0 opacity-100' };
+
     return (
         <SnackbarContext.Provider value={snackbarContent}>
             {children}
@@ -257,18 +276,23 @@ export function SnackbarProvider({ autoHideDuration, children, containerClassNam
                 data-snackbar-container
                 role="status"
                 aria-live="polite"
-                className={cn('fixed right-4 top-4 z-50 flex flex-col gap-2', containerClassName)}
+                className={cn(
+                    'fixed z-50 flex flex-col gap-2',
+                    ANCHOR_VERTICAL_CLASS[anchorOrigin.vertical],
+                    ANCHOR_HORIZONTAL_CLASS[anchorOrigin.horizontal],
+                    containerClassName,
+                )}
             >
                 {items.map((snack, index) => (
                     <Transition
                         key={snack.id}
                         show={!snack.isClosing}
                         enter="transition ease-out duration-300"
-                        enterFrom="translate-x-full opacity-0"
-                        enterTo="translate-x-0 opacity-100"
+                        enterFrom={slide.hidden}
+                        enterTo={slide.shown}
                         leave="transition ease-in duration-200"
-                        leaveFrom="translate-x-0 opacity-100"
-                        leaveTo="translate-x-full opacity-0"
+                        leaveFrom={slide.shown}
+                        leaveTo={slide.hidden}
                         afterLeave={() => handleSnackbarLeave(snack.id)}
                     >
                         <div

@@ -185,11 +185,12 @@ const SingleMarketBody = memo<{ body: PredictionCryptoCellSingleBody }>(function
 
 const MultiMarketBody = memo<{ body: PredictionCryptoCellMultiBody }>(function MultiMarketBody({ body }) {
     return (
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-3 md:gap-2">
+            {/* Below md, like BetItem's multi-market rows: label + percentage on one line, Yes/No on the next. */}
             {body.rows.map((row) => (
-                <div key={row.marketSlug} className="flex items-center gap-2">
+                <div key={row.marketSlug} className="flex flex-col gap-2 md:flex-row md:items-center">
                     <div
-                        className="flex h-5 min-w-0 flex-1 items-center gap-3 rounded-full px-2"
+                        className="flex h-5 w-full min-w-0 flex-1 items-center gap-3 rounded-full px-2 md:w-auto"
                         style={{
                             background:
                                 row.winRatePercent >= MIN_RATIO_FOR_BACKGROUND
@@ -204,10 +205,10 @@ const MultiMarketBody = memo<{ body: PredictionCryptoCellMultiBody }>(function M
                             <p className="text-sm font-semibold leading-5 text-lightMain">{row.winRateLabel}</p>
                         </div>
                     </div>
-                    <div className="flex shrink-0 gap-2">
+                    <div className="flex w-full min-w-0 shrink-0 gap-2 md:w-auto">
                         <CryptoOutcomeButton
                             className={cn(
-                                'flex h-[30px] min-w-0 shrink-0 items-center justify-center overflow-hidden rounded-lg px-3 text-sm font-bold sm:w-[100px] md:w-[120px]',
+                                'flex h-[30px] min-w-0 flex-1 items-center justify-center overflow-hidden rounded-lg px-3 text-sm font-bold md:w-[120px] md:flex-none',
                                 BUTTON_COLORS.success.bg,
                                 BUTTON_COLORS.success.text,
                             )}
@@ -218,7 +219,7 @@ const MultiMarketBody = memo<{ body: PredictionCryptoCellMultiBody }>(function M
                         </CryptoOutcomeButton>
                         <CryptoOutcomeButton
                             className={cn(
-                                'flex h-[30px] min-w-0 shrink-0 items-center justify-center overflow-hidden rounded-lg px-3 text-sm font-bold sm:w-[100px] md:w-[120px]',
+                                'flex h-[30px] min-w-0 flex-1 items-center justify-center overflow-hidden rounded-lg px-3 text-sm font-bold md:w-[120px] md:flex-none',
                                 BUTTON_COLORS.danger.bg,
                                 BUTTON_COLORS.danger.text,
                             )}

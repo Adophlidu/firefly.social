@@ -2,6 +2,7 @@
 
 import FireflyLogo from '@dimensiondev/assets/firefly.round.svg';
 import { WalletSource } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { WalletCheckIcon } from '@dimensiondev/icons/WalletCheckIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
@@ -26,6 +27,9 @@ interface WalletItemProps {
 export function WalletItem({ connection, noAction = false }: WalletItemProps) {
     const isMPCWallet = connection.source === WalletSource.Particle || connection.source === WalletSource.Privy;
     const isConnected = 'isDefault' in connection && connection.isConnected;
+
+    const isMedium = useIsMedium();
+    const addressSize = isMedium ? 8 : 4;
 
     const Icon = isMPCWallet ? FireflyLogo : !connection.canReport ? WalletCheckIcon : WalletIcon;
 
@@ -76,11 +80,13 @@ export function WalletItem({ connection, noAction = false }: WalletItemProps) {
                         connection.ens?.[0] ? 'text-second' : 'font-semibold text-main',
                     )}
                 >
-                    <span className="flex items-center truncate">
+                    {/* Already middle-ellipsized, so it must not lose its tail: phones get the shorter
+                        head/tail, and a block (not flex) span shows a real ellipsis as a last resort. */}
+                    <span className="min-w-0 truncate">
                         {connection.platform === 'eth'
-                            ? formatAddressEthereum(connection.address, 8)
+                            ? formatAddressEthereum(connection.address, addressSize)
                             : connection.platform === 'solana'
-                              ? formatAddressSolana(connection.address, 8)
+                              ? formatAddressSolana(connection.address, addressSize)
                               : connection.address}
                     </span>
                     <CopyTextButton text={connection.address} className="text-second" />

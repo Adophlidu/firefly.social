@@ -193,6 +193,12 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
             default: 'false',
             description: 'Disables the button',
         },
+        {
+            name: 'touchTarget',
+            type: 'boolean | "compact"',
+            description:
+                'Below md, stretches the hit area to at least 44×44 (compact: 32×32) without changing the visible box',
+        },
     ],
     input: [
         {

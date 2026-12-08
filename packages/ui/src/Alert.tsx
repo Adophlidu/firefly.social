@@ -1,3 +1,5 @@
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { type HTMLAttributes, memo } from 'react';
 
@@ -15,7 +17,8 @@ const VARIANT_CLASS_NAME: Record<AlertVariant, string> = {
 
 /**
  * A static callout inside the page flow, after shadcn's Alert: an optional leading icon,
- * then AlertTitle and/or AlertDescription, and an optional AlertAction on the right.
+ * then AlertTitle and/or AlertDescription, an optional AlertAction on the right, and an optional
+ * AlertDismiss in the top-right corner.
  */
 export const Alert = memo<AlertProps>(function Alert({ variant = 'default', className, ...rest }) {
     return (
@@ -24,7 +27,7 @@ export const Alert = memo<AlertProps>(function Alert({ variant = 'default', clas
             data-slot="alert"
             {...rest}
             className={cn(
-                'text-main grid w-full grid-cols-[1fr] items-start gap-x-3 gap-y-0.5 rounded-xl border px-4 py-3 text-left text-sm',
+                'text-main relative grid w-full grid-cols-[1fr] items-start gap-x-3 gap-y-0.5 rounded-xl border px-4 py-3 text-left text-sm',
                 'has-[>svg]:grid-cols-[auto_1fr]',
                 // From 480px the action gets its own right column; below that it wraps under the text.
                 'min-[480px]:has-[>[data-slot=alert-action]]:grid-cols-[1fr_auto]',
@@ -32,6 +35,8 @@ export const Alert = memo<AlertProps>(function Alert({ variant = 'default', clas
                 // The icon spans both text rows; title and description fill the text column.
                 '[&>svg]:col-start-1 [&>svg]:row-span-2 [&>svg]:row-start-1 [&>svg]:mt-0.5 [&>svg]:shrink-0',
                 "[&>svg:not([class*='size-'])]:size-4",
+                // AlertDismiss sits over the top-right corner; keep the text and action clear of it.
+                'has-[>[data-slot=alert-dismiss]]:pr-10',
                 VARIANT_CLASS_NAME[variant],
                 className,
             )}
@@ -70,5 +75,20 @@ export const AlertAction = memo<HTMLAttributes<HTMLDivElement>>(function AlertAc
                 className,
             )}
         />
+    );
+});
+
+export type AlertDismissProps = Omit<IconButtonProps, 'icon' | 'size' | 'shape'>;
+
+/**
+ * The close button of a dismissible Alert, pinned to its top-right corner at every width so it never
+ * wraps with AlertAction. `label` is the accessible name, such as "Dismiss".
+ */
+export const AlertDismiss = memo<AlertDismissProps>(function AlertDismiss({ className, ...rest }) {
+    return (
+        // Centred on the first text line: top-2 + 28px box puts its middle at py-3 + half of leading-5.
+        <div data-slot="alert-dismiss" className="absolute right-2 top-2">
+            <IconButton {...rest} icon={CloseIcon} size="sm" className={className} />
+        </div>
     );
 });

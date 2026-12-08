@@ -4967,9 +4967,6 @@ msgstr "合計キル 奇数/偶数"
 msgid "Linked"
 msgstr "連携済み"
 
-msgid "Hide small transactions(<$100)"
-msgstr "少額取引（<$100）を非表示"
-
 msgid "No expiry"
 msgstr "有効期限なし"
 
@@ -8755,6 +8752,9 @@ msgstr "このウォレットを Firefly から切断しますか？"
 
 msgid "Move {choice} down"
 msgstr "{choice} を下に移動"
+
+msgid "Hide small transactions (<$100)"
+msgstr "少額取引（<$100）を非表示"
 
 msgid "You can call it in a chat with {command}."
 msgstr "チャットで {command} と入力すると呼び出せます。"

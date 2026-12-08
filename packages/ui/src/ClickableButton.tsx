@@ -4,6 +4,8 @@ import { LoadingIcon, type LoadingIconSize } from '@dimensiondev/ui/LoadingIcon'
 import { cn } from '@dimensiondev/utils/cn';
 import { type ButtonHTMLAttributes, type DetailedHTMLProps, memo } from 'react';
 
+import { type TouchTarget, touchTargetClassName } from '#/touchTargetClassName.js';
+
 export interface ClickableButtonProps extends DetailedHTMLProps<
     ButtonHTMLAttributes<HTMLButtonElement>,
     HTMLButtonElement
@@ -15,6 +17,11 @@ export interface ClickableButtonProps extends DetailedHTMLProps<
     loading?: boolean;
     onlyLoading?: boolean;
     loadingSize?: LoadingIconSize;
+    /**
+     * Below `md`, stretch the hit area to at least 44×44 (`'compact'`: 32×32) without changing the visible
+     * button, for small text or glyph buttons. Keep neighbouring hit areas from overlapping.
+     */
+    touchTarget?: TouchTarget;
 }
 
 export const ClickableButton = memo(function ClickableButton({
@@ -24,6 +31,7 @@ export const ClickableButton = memo(function ClickableButton({
     loading = false,
     onlyLoading = false,
     loadingSize = 'md',
+    touchTarget,
     children,
     ref,
     onClick,
@@ -41,6 +49,7 @@ export const ClickableButton = memo(function ClickableButton({
                     'disabled:cursor-not-allowed disabled:opacity-50': !!props.disabled || loading,
                     'flex items-center justify-center gap-1': loading,
                 },
+                touchTargetClassName(touchTarget),
                 props.className,
             )}
             ref={ref}
