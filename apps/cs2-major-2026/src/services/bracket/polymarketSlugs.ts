@@ -15,8 +15,15 @@ const WINDOW_START = '2026-11-20T00:00:00Z';
 const WINDOW_END = '2026-12-20T00:00:00Z';
 const MAJOR_TITLE = /major|singapore/i;
 const PAGE_SIZE = 100;
-const MAX_PAGES = 5;
+const MAX_PAGES = 15;
 const REVALIDATE_SECONDS = 60;
+
+/** Names Polymarket uses interchangeably for one team during the Major, in normalized form. */
+const TEAM_ALIASES = new Map([
+    ['1win', 'theone'],
+    ['betboom', 'bb'],
+    ['parivision', 'pvision'],
+]);
 
 export interface GammaEvent {
     slug: string;
@@ -24,12 +31,13 @@ export interface GammaEvent {
     markets?: Array<{ outcomes?: string | string[]; gameStartTime?: string }>;
 }
 
-/** Lowercase alphanumerics without filler words, so `Team Vitality` meets `Vitality`. */
+/** Lowercase alphanumerics without filler words, so `Team Vitality` meets `Vitality`; aliases collapse to one name. */
 export function normalizeTeamName(name: string): string {
-    return name
+    const normalized = name
         .toLowerCase()
         .replace(/\b(team|esports?|gaming|club)\b/g, '')
         .replace(/[^a-z0-9]/g, '');
+    return TEAM_ALIASES.get(normalized) ?? normalized;
 }
 
 function sameTeam(team: Pick<BracketTeam, 'name'> & { fullName?: string }, outcome: string): boolean {
@@ -121,7 +129,10 @@ export async function fetchCs2GammaEvents(): Promise<GammaEvent[]> {
     const base = `${GAMMA_BASE_URL}/events?tag_slug=${CS2_TAG_SLUG}`;
     const [open, closed] = await Promise.all([
         fetchPagesCached(`${base}&closed=false`).catch(() => []),
-        fetchPagesCached(`${base}&closed=true&end_date_min=${WINDOW_START}&end_date_max=${WINDOW_END}`).catch(() => []),
+        // Newest first, so hitting MAX_PAGES drops the oldest matches rather than the current round.
+        fetchPagesCached(
+            `${base}&closed=true&end_date_min=${WINDOW_START}&end_date_max=${WINDOW_END}&order=endDate&ascending=false`,
+        ).catch(() => []),
     ]);
     const seen = new Set<string>();
     return [...open, ...closed].filter((event) => {
