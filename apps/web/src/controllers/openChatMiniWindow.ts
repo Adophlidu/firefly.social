@@ -3,7 +3,7 @@ import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 
 import { canHostFloatingWindow, FLOATING_WINDOW_MEDIA_QUERY } from '#/helpers/canHostFloatingWindow.js';
-import { isEventIframeShellPath } from '#/helpers/isEventIframeShellPath.js';
+import { isCampaignDockEntryHidden } from '#/helpers/isCampaignDockEntryHidden.js';
 import { type ChatHandoff, useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 import { useDockStore } from '#/store/useDockStore.js';
 
@@ -15,15 +15,15 @@ import { useDockStore } from '#/store/useDockStore.js';
  * chat, a minimized one is restored, an expanded one stays as it is.
  *
  * Returns false, having changed nothing, where the window cannot appear: a narrow viewport, a page
- * without the iframe bridge, a campaign page (`/event/**`, a fullscreen iframe the dock would
- * cover), or the full chat itself (whose embed takes the handoff). The caller then takes the
- * full-page route.
+ * without the iframe bridge, a campaign page (a fullscreen iframe the dock would cover) that has
+ * not turned Firefly AI on in `CAMPAIGN_DOCK_ENTRIES`, or the full chat itself (whose embed takes
+ * the handoff). The caller then takes the full-page route.
  */
 export function openChatMiniWindow(handoff?: ChatHandoff) {
     if (!window.matchMedia(FLOATING_WINDOW_MEDIA_QUERY).matches) return false;
     if (!canHostFloatingWindow()) return false;
     const pathname = stripLocalePathname(window.location.pathname);
-    if (isRoutePathname(pathname, PageRoute.Chat) || isEventIframeShellPath(pathname)) return false;
+    if (isRoutePathname(pathname, PageRoute.Chat) || isCampaignDockEntryHidden(pathname, 'ai')) return false;
 
     const dock = useDockStore.getState();
     if (!handoff) {

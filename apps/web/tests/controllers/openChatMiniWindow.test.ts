@@ -124,6 +124,7 @@ describe('openChatMiniWindow', () => {
         ['a whiteboard route', '/signup'],
         ['the full chat', '/chat'],
         ['a campaign event page', '/event/cs2'],
+        ['the Firefly is BACK notice', '/firefly-is-back'],
         ['a locale-prefixed campaign event page', '/zh-Hans/event/lol-worlds'],
         ['a thread on the full chat', '/chat/abc'],
         ['a locale-prefixed full chat', '/zh-Hans/chat'],

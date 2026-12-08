@@ -15,7 +15,7 @@ import { dynamic } from '#/esm/dynamic.js';
 import { usePathname } from '#/esm/navigation.js';
 import { canHostFloatingWindow, FLOATING_WINDOW_MEDIA_QUERY } from '#/helpers/canHostFloatingWindow.js';
 import { canMountFireflyWallet } from '#/helpers/canMountFireflyWallet.js';
-import { isEventIframeShellPath } from '#/helpers/isEventIframeShellPath.js';
+import { isCampaignDockEntryHidden } from '#/helpers/isCampaignDockEntryHidden.js';
 import type { DockLauncherPlacement } from '#/helpers/resolveDockLayout.js';
 import { useChatLauncherAccess } from '#/hooks/useChatLauncherAccess.js';
 import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
@@ -181,8 +181,9 @@ const ChatMiniPanelSlot = memo(function ChatMiniPanelSlot({
  * AI" entries do. Only one chat may take an "Ask Firefly AI" handoff, so the window never runs on
  * the full chat (`/chat/**`, whose embed takes it): it closes there, below the floating-window
  * breakpoint (where it would be display:none but still live), and on pages without the iframe
- * bridge. Campaign pages (`/event/**`) are a fullscreen iframe; the dock sits outside that
- * overlay's stacking context, so the launcher and window are dismissed there too.
+ * bridge. Campaign pages are a fullscreen iframe; the dock sits outside that overlay's stacking
+ * context, so the launcher and window are dismissed there too, unless `CAMPAIGN_DOCK_ENTRIES` turns
+ * them on.
  */
 export const ChatMiniPanelHost = memo(function ChatMiniPanelHost() {
     const pathname = usePathname();
@@ -191,15 +192,15 @@ export const ChatMiniPanelHost = memo(function ChatMiniPanelHost() {
     const hasAccess = useChatLauncherAccess();
     const canHost = useSyncExternalStore(subscribeToNothing, canHostFloatingWindow, canHostFloatingWindowOnServer);
     const isFullChat = isRoutePathname(pathname, PageRoute.Chat);
-    const isEventPage = isEventIframeShellPath(pathname);
-    const showLauncher = hasAccess && isWideEnough && canHost && !isFullChat && !isEventPage;
+    const isHiddenOnCampaign = isCampaignDockEntryHidden(pathname, 'ai');
+    const showLauncher = hasAccess && isWideEnough && canHost && !isFullChat && !isHiddenOnCampaign;
     // Last place of the closed window's launcher; the window takes it over when it opens.
     const [launcherPlacement, setLauncherPlacement] = useState<DockLauncherPlacement | null>(null);
 
     useEffect(() => {
         if (isFullChat) closeForFullChat();
-        else if (!isWideEnough || !canHostFloatingWindow() || isEventPage) dismissChatCompanion();
-    }, [isEventPage, isFullChat, isWideEnough, pathname]);
+        else if (!isWideEnough || !canHostFloatingWindow() || isHiddenOnCampaign) dismissChatCompanion();
+    }, [isHiddenOnCampaign, isFullChat, isWideEnough, pathname]);
 
     // Registered in the dock even while the window is open, so the layout keeps the launcher's
     // place in the stack once the window closes again.

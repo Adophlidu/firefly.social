@@ -14,15 +14,17 @@ describe('walletDockPaths', () => {
     test('collapses the closed drawer to a FAB on perps and event pages', () => {
         expect(isWalletFabOnlyPath('/perpetuals/BTC')).toBe(true);
         expect(isWalletFabOnlyPath('/event/cs2')).toBe(true);
-        expect(isWalletFabOnlyPath('/event')).toBe(false);
+        expect(isWalletFabOnlyPath('/events')).toBe(false);
         expect(isWalletFabOnlyPath('/')).toBe(false);
     });
 
-    test('opens on demand only on chat and the CS2 event page', () => {
+    test('opens on demand only on chat and campaign pages', () => {
         expect(isWalletOnDemandPath('/chat')).toBe(true);
         expect(isWalletOnDemandPath('/chat/abc')).toBe(true);
         expect(isWalletOnDemandPath('/event/cs2')).toBe(true);
-        expect(isWalletOnDemandPath('/event/cs2/rewards')).toBe(false);
-        expect(isWalletOnDemandPath('/event/lol-worlds')).toBe(false);
+        expect(isWalletOnDemandPath('/event/new-campaign')).toBe(true);
+        expect(isWalletOnDemandPath('/firefly-is-back')).toBe(true);
+        expect(isWalletOnDemandPath('/events')).toBe(false);
+        expect(isWalletOnDemandPath('/')).toBe(false);
     });
 });
