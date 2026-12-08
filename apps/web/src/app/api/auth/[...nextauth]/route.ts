@@ -7,8 +7,36 @@ import { DeleteCookieScript, MaskDelegateCookieName } from '#/app/api/mask/deleg
 import { Auth } from '#/esm/Auth.js';
 import { isMobileUserAgent } from '#/helpers/isMobileUserAgent.js';
 import { redirectAsDocument } from '#/helpers/redirectAsDocument.js';
+import {
+    forgetTwitterRequestToken,
+    getOwnTwitterRequestToken,
+    rememberTwitterRequestToken,
+} from '#/helpers/twitterRequestTokenCookie.js';
 
-const handler = Auth(authOptions);
+type AuthRouteContext = NextRequestContext<{ nextauth?: string[] }>;
+
+const nextAuthHandler = Auth(authOptions);
+
+/** next-auth, plus the check that an X callback answers a sign-in this browser started. */
+async function handler(request: NextRequest, context?: AuthRouteContext): Promise<Response> {
+    // The route params, not the pathname: they are what next-auth routes on, after decoding.
+    const [action, provider] = (await context?.params)?.nextauth ?? [];
+    if (provider !== 'twitter') return nextAuthHandler(request, context);
+
+    if (action === 'signin' && request.method === 'POST') {
+        return rememberTwitterRequestToken(await nextAuthHandler(request, context));
+    }
+
+    if (action === 'callback') {
+        const requestToken = getOwnTwitterRequestToken(request);
+        if (!requestToken) {
+            return NextResponse.redirect(new URL('/auth/error?error=OAuthCallback', request.url), 303);
+        }
+        return forgetTwitterRequestToken(await nextAuthHandler(request, context), requestToken);
+    }
+
+    return nextAuthHandler(request, context);
+}
 
 // OAuth callbacks that answer with a document instead of the 302 next-auth produces.
 // Android Chrome treats the provider -> callback -> app redirect chain as a link the
@@ -21,7 +49,7 @@ const DOCUMENT_CALLBACK_PATHS = new Set(['/api/auth/callback/twitter']);
 
 export { handler as POST };
 
-export async function GET(request: NextRequest, context?: NextRequestContext<{}>) {
+export async function GET(request: NextRequest, context?: AuthRouteContext) {
     if (request.nextUrl.pathname === '/api/auth/signin') {
         return NextResponse.redirect(
             new URL(
