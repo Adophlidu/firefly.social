@@ -1809,6 +1809,9 @@ importers:
       '@dimensiondev/hooks':
         specifier: workspace:^
         version: link:../hooks
+      '@dimensiondev/icons':
+        specifier: workspace:^
+        version: link:../icons
       '@dimensiondev/iframe-bridge':
         specifier: workspace:^
         version: link:../iframe-bridge

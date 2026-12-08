@@ -18,6 +18,7 @@ One Next.js app that hosts every new Firefly campaign. The root `AGENTS.md` desc
 2. `pnpm --filter @dimensiondev/firefly-campaigns dev`, then open `http://localhost:3008/campaigns-iframe/<slug>`. To see it embedded, point `/campaigns-iframe` at `http://localhost:3008/campaigns-iframe` in the git-ignored `rewrite.config.dev.json` next to `apps/web/.next-config/rewrite.config.json`.
 3. Launch: create the backend activity named `<slug>` with `iframe` set to `/campaigns-iframe/<slug>`. `firefly.social/event/<slug>` then embeds it (`apps/web/src/app/[locale]/(event)/event/[name]`), with title and share card from the activity. No apps/web change is needed.
 4. The site's floating Firefly Wallet and Firefly AI entries are hidden on campaign pages by default. A campaign that wants one turns it on in `apps/web/src/constants/campaignDock.ts`, which ships with the next web release. A campaign can open the wallet itself (`openFireflyPage`) either way.
+5. Below 619px (`md` in apps/web) the modal on firefly.social has no close button, so the page needs its own back button: render `BackBar` from `@dimensiondev/campaign/components/BackBar` and pass the colours as classes. A custom bar calls `goBack` from `@dimensiondev/campaign/bridge/goBack`.
 
 A deployed campaign is reachable by its direct URL before the activity exists. Do not merge anything that must stay secret.
 

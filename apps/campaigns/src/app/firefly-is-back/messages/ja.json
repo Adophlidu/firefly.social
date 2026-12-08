@@ -1,6 +1,7 @@
 {
     "title": "Firefly のサービスが全面復旧しました",
     "description": "Firefly が復旧しました。ウォレットアドレスの変更と補償の詳細をご確認ください。",
+    "back": "戻る",
     "heading": "Firefly is BACK",
     "intro": "包括的なセキュリティ強化を経て、Firefly のサービスは全面的に復旧しました。以下のウォレットアドレスの変更と、影響を受けたユーザーへの補償プランをご確認ください。",
     "addressUpdate": {

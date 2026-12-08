@@ -31,6 +31,7 @@
         { "path": "../enums" },
         { "path": "../exception-tracker" },
         { "path": "../hooks" },
+        { "path": "../icons" },
         { "path": "../iframe-bridge" },
         { "path": "../native-bridge" },
         { "path": "../utils" }

@@ -1,6 +1,7 @@
 {
     "title": "Firefly 服务已全面恢复",
     "description": "经过全面安全升级，Firefly 现已恢复服务。查看钱包地址更新说明及完整赔付细则。",
+    "back": "返回",
     "heading": "Firefly is BACK",
     "intro": "经过全面的安全升级，Firefly 现已全面恢复服务。请查阅以下钱包地址更新说明及受影响用户赔付方案。",
     "addressUpdate": {

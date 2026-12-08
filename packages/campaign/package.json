@@ -8,6 +8,10 @@
     "type": "module",
     "private": true,
     "exports": {
+        "./components/BackBar": {
+            "types": "./src/components/BackBar.tsx",
+            "import": "./src/components/BackBar.tsx"
+        },
         "./components/Eruda": {
             "types": "./src/components/Eruda.tsx",
             "import": "./src/components/Eruda.tsx"
@@ -39,6 +43,7 @@
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/exception-tracker": "workspace:^",
         "@dimensiondev/hooks": "workspace:^",
+        "@dimensiondev/icons": "workspace:^",
         "@dimensiondev/iframe-bridge": "workspace:^",
         "@dimensiondev/native-bridge": "workspace:^",
         "@dimensiondev/utils": "workspace:^",

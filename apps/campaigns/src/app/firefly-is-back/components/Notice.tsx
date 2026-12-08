@@ -1,5 +1,6 @@
 'use client';
 
+import { BackBar } from '@dimensiondev/campaign/components/BackBar';
 import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { useTranslations } from 'next-intl';
 import { memo, type ReactNode } from 'react';
@@ -17,7 +18,8 @@ export const Notice = memo(function Notice() {
 
     return (
         <div className="min-h-svh bg-linear-to-b from-[#005c55]/12 to-[#005c55]/0">
-            <main className="mx-auto flex w-full max-w-[896px] flex-col gap-8 px-5 py-8 sm:px-6 sm:py-12">
+            <BackBar label={t('back')} className="bg-white/80 backdrop-blur-md" />
+            <main className="mx-auto flex w-full max-w-[896px] flex-col gap-8 px-5 pt-2 pb-8 sm:px-6 sm:py-12">
                 <header className="border-line text-ink-muted flex flex-col gap-2 border-b pb-6 leading-[26px]">
                     <div className="flex flex-col gap-4 sm:flex-row-reverse sm:items-center sm:justify-between">
                         <LanguageSwitcher />

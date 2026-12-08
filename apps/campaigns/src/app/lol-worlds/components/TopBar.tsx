@@ -1,5 +1,6 @@
 'use client';
 
+import { goBack } from '@dimensiondev/campaign/bridge/goBack';
 import { isEmbedded } from '@dimensiondev/campaign/bridge/isEmbedded';
 import { requestNativeBridge } from '@dimensiondev/campaign/bridge/requestNativeBridge';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
@@ -53,25 +54,9 @@ const SHARE_COMPOSE_TEXT =
 /**
  * Top bar on the campaign blue. Mobile only, it pins to the top and carries
  * back (left) and share (right); from `sm` up it is the plain static strip.
- * In the web embed the host page is same-origin (the rewrite proxies this app),
- * so `window.parent.history` is reachable and back leaves the host's event route.
  */
 export const TopBar = memo(function TopBar() {
     const t = useTranslations('lol.topbar');
-
-    const handleBack = () => {
-        if (nativeBridgeProvider.supported) {
-            void requestNativeBridge(SupportedMethod.BACK, {}).catch(() => window.history.back());
-            return;
-        }
-
-        try {
-            window.parent.history.back();
-        } catch {
-            // Cross-origin parent has no reachable history; fall back to our own.
-            window.history.back();
-        }
-    };
 
     const handleShare = async () => {
         const text = `${SHARE_COMPOSE_TEXT}\n\n${LOL_EVENT_ACTIVITY_URL}`;
@@ -108,7 +93,7 @@ export const TopBar = memo(function TopBar() {
             <button
                 type="button"
                 aria-label={t('back')}
-                onClick={handleBack}
+                onClick={goBack}
                 className="-ml-2 flex items-center p-2 sm:hidden"
             >
                 <ArrowLeftIcon />
