@@ -8,6 +8,10 @@ import { RoutedActivityIframeModal } from '#/components/Activity/ActivityIframeM
 
 export const HotpotModal = memo(function HotpotModal() {
     return (
-        <RoutedActivityIframeModal dark src={urlcat(SITE_URL, '/campaigns-iframe/hotpot')} title="Web3 Hotpot Giveaway" />
+        <RoutedActivityIframeModal
+            dark
+            src={urlcat(SITE_URL, '/campaigns-iframe/hotpot')}
+            title="Web3 Hotpot Giveaway"
+        />
     );
 });
