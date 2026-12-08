@@ -1,0 +1,7 @@
+/* The Christmas skin's styles, imported once by each app's globals.css. Every rule in these files
+   is scoped under html[data-skin='xmas'], so they cost nothing while the skin is off. */
+@import './FestiveChrome.css';
+@import './FestiveAtmosphere.css';
+@import './FestiveExtras.css';
+@import './FestiveSantaHat.css';
+@import './FestiveDecor.css';

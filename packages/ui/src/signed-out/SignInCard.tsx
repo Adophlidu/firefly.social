@@ -37,7 +37,12 @@ export const SignInCard = memo(function SignInCard({
     className,
 }: SignInCardProps) {
     return (
-        <section className={cn('border-line flex flex-col gap-4 rounded-2xl border p-4', className)}>
+        // data-festive: Christmas skin hook; unstyled otherwise.
+        <section
+            className={cn('border-line flex flex-col gap-4 rounded-2xl border p-4', className)}
+            data-festive="aside-card"
+            data-festive-drift="b"
+        >
             <div className="flex flex-col gap-1">
                 <h2 className="text-main text-xl font-bold">
                     <Trans>Log in or sign up for Firefly</Trans>

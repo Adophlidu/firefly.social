@@ -5,6 +5,7 @@ import { STATUS } from '@dimensiondev/enums';
 import { APP_BASE_PATH, envs } from '@dimensiondev/envs/wallet';
 import { SnackbarProvider } from '@dimensiondev/ui/Snackbar';
 import { cn } from '@dimensiondev/utils/cn';
+import { FESTIVE_SKIN_INIT_SCRIPT } from '@dimensiondev/utils/festiveSkin';
 import { installFireflyDevKeyFetch } from '@dimensiondev/utils/fireflyDevKey';
 import { THEME_INIT_SCRIPT } from '@dimensiondev/utils/resolveIsDarkMode';
 import {
@@ -23,6 +24,7 @@ import { z } from 'zod/v3';
 
 import { ClientProviders } from '#/components/ClientProviders.js';
 import { ErrorBoundary } from '#/components/ErrorBoundary.js';
+import { FestiveSkinSync } from '#/components/FestiveSkinSync.js';
 import { GlobalError } from '#/components/GlobalError.js';
 import { LinguiClientProvider } from '#/components/LinguiClientProvider.js';
 import { LoginRequired } from '#/components/LoginRequired.js';
@@ -103,6 +105,10 @@ function RootDocument({ children }: { children: ReactNode }) {
             <head>
                 <HeadContent />
                 <ScriptOnce>{THEME_INIT_SCRIPT}</ScriptOnce>
+                {/* Pre-paint: the Christmas skin's <html data-skin="xmas">, decided like apps/web from
+                    the local calendar and the preference apps/web keeps in the shared localStorage,
+                    so the embedded wallet's first paint already matches the page around it. */}
+                <ScriptOnce>{FESTIVE_SKIN_INIT_SCRIPT}</ScriptOnce>
             </head>
             <body
                 // Unified page background across the wallet (bg-pageBg, Figma #F6F8FA).
@@ -145,6 +151,9 @@ function RootDocument({ children }: { children: ReactNode }) {
                         </ClientProviders>
                     </LinguiClientProvider>
                 </div>
+                {/* Outside the login / Privy gates, so the skin follows the parent page even while
+                    those render a placeholder. */}
+                <FestiveSkinSync />
                 <Analytics route={route} path={route} />
                 <Scripts />
             </body>

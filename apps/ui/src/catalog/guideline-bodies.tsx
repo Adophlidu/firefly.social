@@ -5,6 +5,7 @@ import { ALERT_RULES, AlertGuidelines } from '#/components/catalog/guidelines/Al
 import { BADGE_RULES, BadgeGuidelines } from '#/components/catalog/guidelines/BadgeGuidelines.js';
 import { BUTTON_RULES, ButtonGuidelines } from '#/components/catalog/guidelines/ButtonGuidelines.js';
 import { EMPTY_STATE_RULES, EmptyStateGuidelines } from '#/components/catalog/guidelines/EmptyStateGuidelines.js';
+import { FESTIVE_SKIN_RULES, FestiveSkinGuidelines } from '#/components/catalog/guidelines/FestiveSkinGuidelines.js';
 import { ICON_BUTTON_RULES, IconButtonGuidelines } from '#/components/catalog/guidelines/IconButtonGuidelines.js';
 import { LOADING_RULES, LoadingGuidelines } from '#/components/catalog/guidelines/LoadingGuidelines.js';
 import { MENU_RULES, MenuGuidelines } from '#/components/catalog/guidelines/MenuGuidelines.js';
@@ -31,4 +32,5 @@ export const GUIDELINE_BODIES: Record<string, GuidelineBody> = {
     menu: { Body: MenuGuidelines, rules: MENU_RULES },
     tabs: { Body: TabsGuidelines, rules: TABS_RULES },
     alert: { Body: AlertGuidelines, rules: ALERT_RULES },
+    'festive-skin': { Body: FestiveSkinGuidelines, rules: FESTIVE_SKIN_RULES },
 };

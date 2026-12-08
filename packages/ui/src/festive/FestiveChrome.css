@@ -1,0 +1,657 @@
+/*
+ * Christmas skin (Chrome): the seasonal dressing of the product's permanent chrome, so every
+ * screen carries the skin even with the snow turned off. Every rule is scoped under
+ * html[data-skin='xmas'] and hangs off a stable hook: a `data-festive` attribute the decorated
+ * component sets (it has no styles while the skin is off), a `data-slot` the component already
+ * publishes, or a library class (`.bprogress`).
+ *
+ * Pieces, in order: theme tokens, sidebar lantern + snow on the wordmark, string lights,
+ * route progress bar, snow caps (Post button, modal panels), spinner + skeleton, micro-details
+ * (primary button sheen, tab underline, selection, page scrollbar), wallet total glint.
+ *
+ * Rules of the house: only transform / opacity animate (the one exception is the primary button's
+ * one-shot hover sheen, a background-position transition on a small box); glows are gradients,
+ * never filter: blur() or animated box-shadow; decorations are pointer-events: none and never take
+ * layout space; every animation stops under prefers-reduced-motion and keeps a static look.
+ */
+
+/* ---------------------------------------------------------------------------------------------
+ * Tokens. Same three-step order as @dimensiondev/design festive.css: light values first, then the
+ * OS-dark fallback for a document without a theme class, then the explicit .dark class.
+ * ------------------------------------------------------------------------------------------- */
+
+html[data-skin='xmas'] {
+    /* Lantern glow behind the sidebar flame: a warm halo that stays gentle on white. */
+    --festive-lantern-inner: rgb(var(--xmas-gold) / 0.34);
+    --festive-lantern-outer: rgb(var(--xmas-ember) / 0.1);
+
+    /* String lights: a pine-green wire reads as a real light string on snow-white. */
+    --festive-wire: rgb(var(--xmas-pine) / 0.55);
+    --festive-socket: rgb(var(--xmas-pine));
+    --festive-glow-max: 0.7;
+
+    /* Snow: pure white disappears on a white page, so the light theme shades the body towards
+       frost and leans on a cold contact shadow and outline for its contour. */
+    --festive-snow-top: color-mix(in srgb, rgb(var(--xmas-snow)) 82%, rgb(var(--xmas-frost)));
+    --festive-snow-mid: color-mix(in srgb, rgb(var(--xmas-snow)) 60%, rgb(var(--xmas-frost)));
+    --festive-snow-under: color-mix(in srgb, rgb(var(--xmas-snow)) 30%, rgb(var(--xmas-frost)));
+    --festive-snow-shadow: rgb(var(--xmas-frost) / 0.85);
+    --festive-snow-outline: rgb(var(--xmas-frost) / 0.8);
+
+    /* Skeleton sweep, primary button sheen (the button is near-black here). */
+    --festive-sweep: rgb(var(--xmas-snow) / 0.7);
+    --festive-sheen: rgb(var(--xmas-snow) / 0.26);
+
+    /* Tab underline: gold alone is under 3:1 on white, so the light theme runs ember into
+       cranberry (both above 3:1 for a non-text indicator) and skips the glow. */
+    --festive-tab-from: rgb(var(--xmas-ember));
+    --festive-tab-to: rgb(var(--xmas-cranberry));
+    --festive-tab-glow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-skin='xmas']:not(.light) {
+        --festive-lantern-inner: rgb(var(--xmas-gold) / 0.5);
+        --festive-lantern-outer: rgb(var(--xmas-ember) / 0.14);
+        --festive-wire: rgb(var(--xmas-frost) / 0.3);
+        --festive-socket: color-mix(in srgb, rgb(var(--xmas-pine)) 55%, rgb(var(--xmas-night)));
+        --festive-glow-max: 1;
+        --festive-snow-top: rgb(var(--xmas-snow));
+        --festive-snow-mid: color-mix(in srgb, rgb(var(--xmas-snow)) 92%, rgb(var(--xmas-frost)));
+        --festive-snow-under: color-mix(in srgb, rgb(var(--xmas-snow)) 62%, rgb(var(--xmas-frost)));
+        --festive-snow-shadow: rgb(var(--xmas-frost) / 0.3);
+        --festive-snow-outline: transparent;
+        --festive-sweep: rgb(var(--xmas-frost) / 0.2);
+        --festive-sheen: rgb(var(--xmas-frost) / 0.6);
+        --festive-tab-from: rgb(var(--xmas-gold));
+        --festive-tab-to: rgb(var(--xmas-ember));
+        --festive-tab-glow: 0 0 8px rgb(var(--xmas-gold) / 0.45);
+    }
+}
+
+html[data-skin='xmas'].dark {
+    --festive-lantern-inner: rgb(var(--xmas-gold) / 0.5);
+    --festive-lantern-outer: rgb(var(--xmas-ember) / 0.14);
+    --festive-wire: rgb(var(--xmas-frost) / 0.3);
+    --festive-socket: color-mix(in srgb, rgb(var(--xmas-pine)) 55%, rgb(var(--xmas-night)));
+    --festive-glow-max: 1;
+    --festive-snow-top: rgb(var(--xmas-snow));
+    --festive-snow-mid: color-mix(in srgb, rgb(var(--xmas-snow)) 92%, rgb(var(--xmas-frost)));
+    --festive-snow-under: color-mix(in srgb, rgb(var(--xmas-snow)) 62%, rgb(var(--xmas-frost)));
+    --festive-snow-shadow: rgb(var(--xmas-frost) / 0.3);
+    --festive-snow-outline: transparent;
+    --festive-sweep: rgb(var(--xmas-frost) / 0.2);
+    --festive-sheen: rgb(var(--xmas-frost) / 0.6);
+    --festive-tab-from: rgb(var(--xmas-gold));
+    --festive-tab-to: rgb(var(--xmas-ember));
+    --festive-tab-glow: 0 0 8px rgb(var(--xmas-gold) / 0.45);
+}
+
+/* Shapes, as mask images (only alpha matters, so the fill keyword is irrelevant). Each snow cap
+   is drawn for its own target, so no two surfaces wear the same drift:
+   - pill: the Post button's flat top (200 x 14, the surface edge at y = 8), drips at three spots;
+   - ball: the compact rail's 40px round Post button (26 x 14), its underside follows the circle;
+   - panel: modal panels (400 x 16, the edge at y = 10), four drips of different lengths.
+   The caps stretch horizontally (preserveAspectRatio none) but never vertically. */
+html[data-skin='xmas'] {
+    --festive-snow-pill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M0 9.4C3 8.6 5 5.6 10 4.6C20 2.8 30 3.6 40 3.2C52 2.8 60 4.6 72 4.2C86 3.8 96 2.2 110 2.6C124 3 130 4.8 144 4.4C158 4 168 2.8 182 3.8C192 4.6 196 7.4 200 9.4C197 9.8 193 9 188 9C178 9 172 9.2 166 9.4C165 11.4 163.4 12 162.4 11.2C161.8 10.6 161.4 9.4 158 9.4C140 9.2 120 9.6 104 9.4C102.6 12.2 100.2 13.2 99 12.2C98.2 11.4 98.6 9.8 95 9.6C80 9.2 60 9.6 46 9.4C45 10.8 43.6 11.4 42.8 10.8C42.2 10.4 42 9.4 40 9.4C28 9.2 14 9.6 6 9.6C3 9.6 1 9.8 0 9.4Z'/%3E%3C/svg%3E");
+    --festive-snow-ball: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 14' preserveAspectRatio='none'%3E%3Cpath d='M0.4 12.2C1.2 8.2 4.6 4.6 9.2 3.4C11.8 2.7 13.4 1.9 15.6 2.3C20.4 3.2 24.6 7 25.6 11.6C25.8 12.6 25 13 24.4 12.4C22.6 9.8 19.8 8.2 17.4 7.8C16.9 9.9 15.6 10.6 14.9 9.6C14.6 9.1 14.6 7.6 13.6 7.5C9.6 7.4 6 8.6 3.4 10.6C2.9 12.6 1.8 13.4 1.2 12.9C0.8 12.7 0.4 12.6 0.4 12.2Z'/%3E%3C/svg%3E");
+    --festive-snow-panel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 11C6 10.4 9 6.4 18 5.2C32 3.4 44 3.6 60 4C78 4.4 88 2.6 106 2.8C126 3 134 5.2 154 5C176 4.8 186 3 206 3.2C228 3.4 238 5 258 4.6C278 4.2 290 2.8 310 3.2C330 3.6 340 5.4 358 4.8C374 4.2 386 4.4 392 6.6C396 8.2 398 10.2 400 11C396 11.4 392 10.8 386 10.8C372 10.8 362 11.2 356 11.4C355 13.6 352.6 14.2 351.4 13.2C350.6 12.6 350.6 11.2 346 11.2C320 11 300 11.4 294 11.4C293 14.6 290.2 15.4 288.8 14.2C288 13.4 288.4 11.6 284 11.4C250 11 210 11.4 184 11.4C183 13.8 180.6 14.6 179.4 13.6C178.6 13 178.8 11.6 174 11.4C140 11 100 11.4 76 11.4C75 15 72 15.8 70.6 14.6C69.8 13.8 70 11.8 66 11.6C44 11.2 22 11.4 10 11.4C5 11.4 2 11.6 0 11Z'/%3E%3C/svg%3E");
+    /* Six main arms with two pairs of branches at 60 degrees, six short arms between them, a hub. */
+    --festive-crystal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cpath id='a' d='M12 12V2.6M12 7.4L9.75 6.1M12 7.4L14.25 6.1M12 4.6L10.5 3.72M12 4.6L13.5 3.72'/%3E%3Cpath id='b' d='M12 12V7.8'/%3E%3C/defs%3E%3Cg fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' transform='rotate(60 12 12)'/%3E%3Cuse href='%23a' transform='rotate(120 12 12)'/%3E%3Cuse href='%23a' transform='rotate(180 12 12)'/%3E%3Cuse href='%23a' transform='rotate(240 12 12)'/%3E%3Cuse href='%23a' transform='rotate(300 12 12)'/%3E%3C/g%3E%3Cg fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round'%3E%3Cuse href='%23b' transform='rotate(30 12 12)'/%3E%3Cuse href='%23b' transform='rotate(90 12 12)'/%3E%3Cuse href='%23b' transform='rotate(150 12 12)'/%3E%3Cuse href='%23b' transform='rotate(210 12 12)'/%3E%3Cuse href='%23b' transform='rotate(270 12 12)'/%3E%3Cuse href='%23b' transform='rotate(330 12 12)'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='1.7'/%3E%3C/svg%3E");
+    /* A four-point glint with concave sides. */
+    --festive-glint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0C5.4 3.4 6.6 4.6 10 5C6.6 5.4 5.4 6.6 5 10C4.6 6.6 3.4 5.4 0 5C3.4 4.6 4.6 3.4 5 0Z'/%3E%3C/svg%3E");
+}
+
+@keyframes festive-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * 1. Sidebar logo: the flame as a lantern in the night (SidebarLogo.tsx, `data-festive="logo"`).
+ * The span is 40px tall with the 31x40 flame at its left edge; the halo is centred on the flame
+ * (15.5, 20). `isolation` keeps the z-index: -1 halo inside the logo, behind the flame.
+ * ------------------------------------------------------------------------------------------- */
+
+html[data-skin='xmas'] [data-festive='logo'] {
+    position: relative;
+    isolation: isolate;
+}
+
+html[data-skin='xmas'] [data-festive='logo']::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: -26.5px;
+    top: -22px;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    pointer-events: none;
+    /* Two radial layers: a warm core hugging the flame and a wide ember falloff. */
+    background:
+        radial-gradient(closest-side, var(--festive-lantern-inner), transparent 62%),
+        radial-gradient(closest-side, var(--festive-lantern-outer), transparent 100%);
+    animation: festive-lantern-breathe 5.2s ease-in-out infinite alternate;
+}
+
+@keyframes festive-lantern-breathe {
+    from {
+        opacity: 0.55;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+/* Snow on the wordmark (FestiveLogoSnow). The wordmark starts at 51px (31px flame + ml-5) and
+   its letters' top edge sits 15px down (centred 16px mark + translate-y 3px); the drawing's
+   letter line is 4px into its box and the box starts half a pixel left of the mark. */
+html[data-skin='xmas'] [data-festive='logo-snow'] {
+    position: absolute;
+    left: 50.5px;
+    top: 11px;
+    overflow: visible;
+    pointer-events: none;
+    animation: festive-fade-in 700ms ease-out;
+}
+
+/* Over a bare wordmark (mobile header): the svg's viewBox starts 0.5px left of and 4px above the
+   letters' top-left corner, which is the positioned parent's corner. */
+html[data-skin='xmas'] [data-festive='logo-snow'][data-festive-placement='wordmark'] {
+    left: -0.5px;
+    top: -4px;
+}
+
+html[data-skin='xmas'] [data-festive='logo-snow'] [data-festive-part='snow-top'] {
+    stop-color: var(--festive-snow-top);
+}
+
+html[data-skin='xmas'] [data-festive='logo-snow'] [data-festive-part='snow-mid'] {
+    stop-color: var(--festive-snow-mid);
+}
+
+html[data-skin='xmas'] [data-festive='logo-snow'] [data-festive-part='snow-under'] {
+    stop-color: var(--festive-snow-under);
+}
+
+html[data-skin='xmas'] [data-festive='logo-snow'] [data-festive-part='snow-shadow'] {
+    fill: var(--festive-snow-shadow);
+}
+
+html[data-skin='xmas'] [data-festive='logo-snow'] [data-festive-part='snow-body'] {
+    stroke: var(--festive-snow-outline);
+    stroke-width: 0.4;
+    stroke-linejoin: round;
+    paint-order: stroke;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * 2. String lights (FestiveGarland, mounted at the top of the desktop sidebar). The aside is the
+ * positioned box (fixed, z-30); the garland is laid out at the expanded width like the content
+ * and carries `sidebar-expanded-only`, so the compact rail (and the md..1024px anti-flash fold)
+ * drops it with the labels. Nothing here sets `display`, or it would beat that rule.
+ * ------------------------------------------------------------------------------------------- */
+
+html[data-skin='xmas'] [data-festive='garland'] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    /* Above the in-flow header and menu of the aside; it never takes a click. */
+    z-index: 1;
+    width: var(--sidebar-expanded-width);
+    height: 30px;
+    pointer-events: none;
+}
+
+html[data-skin='xmas'] [data-festive='garland'] > * {
+    animation: festive-fade-in 900ms ease-out both;
+}
+
+html[data-skin='xmas'] [data-festive='garland'] [data-festive-part='wire'] {
+    display: block;
+    overflow: visible;
+}
+
+html[data-skin='xmas'] [data-festive='garland'] [data-festive-part='wire'] path {
+    stroke: var(--festive-wire);
+    stroke-width: 1;
+}
+
+html[data-skin='xmas'] [data-festive='garland'] [data-festive-part='bulb'] {
+    position: absolute;
+    width: 6px;
+    height: 10px;
+    margin-left: -3px;
+    /* The socket clips onto the wire; the bulb hangs from it. */
+    margin-top: -0.5px;
+    /* `--festive-bulb-sway` is written by FestiveGarland while a passing pointer swings the bulb. */
+    transform: rotate(calc(var(--festive-bulb-tilt) + var(--festive-bulb-sway, 0deg)));
+    transform-origin: 50% 0;
+}
+
+html[data-skin='xmas'] [data-festive='garland'] [data-festive-part='bulb'] > svg {
+    position: relative;
+    display: block;
+    overflow: visible;
+    /* The lamp itself goes dim and comes back with its glow, so the string visibly blinks. */
+    animation: festive-bulb-blink calc(var(--festive-bulb-period) * 0.55) ease-in-out var(--festive-bulb-delay) infinite;
+}
+
+html[data-skin='xmas'] [data-festive='garland'] [data-tone='gold'] {
+    --festive-bulb: var(--xmas-gold);
+}
+
+html[data-skin='xmas'] [data-festive='garland'] [data-tone='ember'] {
+    --festive-bulb: var(--xmas-ember);
+}
+
+html[data-skin='xmas'] [data-festive='garland'] [data-tone='cranberry'] {
+    --festive-bulb: var(--xmas-cranberry);
+}
+
+html[data-skin='xmas'] [data-festive='garland'] [data-tone='pine'] {
+    --festive-bulb: var(--xmas-pine);
+}
+
+html[data-skin='xmas'] [data-festive='garland'] [data-tone='frost'] {
+    --festive-bulb: var(--xmas-frost);
+}
+
+html[data-skin='xmas'] [data-festive='garland'] [data-festive-part='socket'] {
+    fill: var(--festive-socket);
+}
+
+html[data-skin='xmas'] [data-festive='garland'] [data-festive-part='glass'] {
+    fill: rgb(var(--festive-bulb));
+}
+
+html[data-skin='xmas'] [data-festive='garland'] [data-festive-part='shine'] {
+    fill: rgb(var(--xmas-snow) / 0.75);
+}
+
+/* The light itself: a pre-softened radial gradient whose opacity and scale breathe. Each bulb's
+   period (3.6-6.8s) and phase come from the component, so the string never pulses in sync. */
+html[data-skin='xmas'] [data-festive='garland'] [data-festive-part='glow'] {
+    position: absolute;
+    left: 50%;
+    top: 6.5px;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    border-radius: 50%;
+    background: radial-gradient(
+        closest-side,
+        rgb(var(--festive-bulb) / 0.62),
+        rgb(var(--festive-bulb) / 0.22) 45%,
+        transparent
+    );
+    animation: festive-bulb-twinkle calc(var(--festive-bulb-period) * 0.55) ease-in-out var(--festive-bulb-delay)
+        infinite;
+}
+
+/* A blink, not a breath: lit for about half the cycle, a quick fade, dark for a beat, back on.
+   Each bulb's period (2-3.7s) and phase come from the component, so the string never pulses in
+   sync and reads as lights chasing along the wire. */
+@keyframes festive-bulb-twinkle {
+    0%,
+    48% {
+        opacity: var(--festive-glow-max, 1);
+        transform: scale(1.08);
+    }
+    62%,
+    86% {
+        opacity: 0.06;
+        transform: scale(0.7);
+    }
+    100% {
+        opacity: var(--festive-glow-max, 1);
+        transform: scale(1.08);
+    }
+}
+
+@keyframes festive-bulb-blink {
+    0%,
+    48% {
+        opacity: 1;
+    }
+    62%,
+    86% {
+        opacity: 0.42;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * 3. Route progress bar (@bprogress/next: `.bprogress > .bar > .peg`). The bar is a 100vw strip
+ * translated in from the left, so its right end is the head: the gradient runs from a faded ember
+ * tail to a gold core and a snow-white tip. The peg (the library's glow box at the head) becomes
+ * a soft trail, its ::after the glowing head and its ::before a few tiny sparkles behind it.
+ * ------------------------------------------------------------------------------------------- */
+
+html[data-skin='xmas'] .bprogress .bar {
+    background: linear-gradient(
+        90deg,
+        rgb(var(--xmas-ember) / 0) 0%,
+        rgb(var(--xmas-ember) / 0.55) 55%,
+        rgb(var(--xmas-gold)) calc(100% - 90px),
+        rgb(var(--xmas-gold)) calc(100% - 6px),
+        rgb(var(--xmas-snow)) 100%
+    );
+}
+
+html[data-skin='xmas'] .bprogress .peg {
+    top: -2px;
+    width: 96px;
+    height: 6px;
+    border-radius: 999px;
+    box-shadow: none;
+    transform: none;
+    background: linear-gradient(90deg, rgb(var(--xmas-gold) / 0), rgb(var(--xmas-gold) / 0.4));
+}
+
+html[data-skin='xmas'] .bprogress .peg::after {
+    content: '';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    margin-top: -9px;
+    border-radius: 50%;
+    background: radial-gradient(
+        closest-side,
+        rgb(var(--xmas-snow)) 0 18%,
+        rgb(var(--xmas-gold) / 0.8) 40%,
+        rgb(var(--xmas-ember) / 0) 100%
+    );
+}
+
+html[data-skin='xmas'] .bprogress .peg::before {
+    content: '';
+    position: absolute;
+    right: 10px;
+    top: 1px;
+    width: 72px;
+    height: 9px;
+    --festive-spark: radial-gradient(circle at 50% 50%, rgb(var(--xmas-gold)) 0 0.9px, transparent 1.6px);
+    background:
+        var(--festive-spark) 6px 4px / 4px 4px no-repeat,
+        var(--festive-spark) 22px 0 / 4px 4px no-repeat,
+        var(--festive-spark) 37px 5px / 4px 4px no-repeat,
+        var(--festive-spark) 54px 1px / 4px 4px no-repeat,
+        var(--festive-spark) 66px 5px / 4px 4px no-repeat;
+    animation: festive-spark-twinkle 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes festive-spark-twinkle {
+    from {
+        opacity: 0.35;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * 4. Snow caps: soft snow lying on the top edge of a surface. One technique for every target:
+ * ::after is the snow body (the shape as a mask over a snow-to-frost gradient, so the underside
+ * reads cold), ::before is the same shape nudged down in frost, the contact shadow that gives the
+ * drift its contour on white (and a faint cold glow on the dark theme). Both are absolutely
+ * positioned, pointer-events: none, and inset from rounded corners.
+ * ------------------------------------------------------------------------------------------- */
+
+html[data-skin='xmas'] [data-festive='post'] {
+    position: relative;
+}
+
+html[data-skin='xmas'] [data-festive='post']::before,
+html[data-skin='xmas'] [data-festive='post']::after,
+html[data-skin='xmas'] [data-slot='modal-panel']:has(> [data-slot='modal-header'])::before,
+html[data-skin='xmas'] [data-slot='modal-panel']:has(> [data-slot='modal-header'])::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    mask-repeat: no-repeat;
+    mask-position: 0 0;
+    mask-size: 100% 100%;
+}
+
+html[data-skin='xmas'] [data-festive='post']::before,
+html[data-skin='xmas'] [data-slot='modal-panel']:has(> [data-slot='modal-header'])::before {
+    background: var(--festive-snow-shadow);
+    transform: translateY(1.2px);
+}
+
+html[data-skin='xmas'] [data-festive='post']::after,
+html[data-skin='xmas'] [data-slot='modal-panel']:has(> [data-slot='modal-header'])::after {
+    background: linear-gradient(
+        180deg,
+        var(--festive-snow-top) 0%,
+        var(--festive-snow-mid) 55%,
+        var(--festive-snow-under) 100%
+    );
+}
+
+/* Post pill (expanded sidebar): 40px tall, 16px radius, so the snow keeps 11px off each end. */
+html[data-skin='xmas'] [data-festive='post']::before,
+html[data-skin='xmas'] [data-festive='post']::after {
+    left: 11px;
+    right: 11px;
+    top: -8px;
+    height: 14px;
+    mask-image: var(--festive-snow-pill);
+}
+
+/* Post circle (compact rail): a 26px dome whose underside follows the 40px circle. */
+html[data-skin='xmas'] [data-sidebar-mode='compact'] [data-festive='post']::before,
+html[data-skin='xmas'] [data-sidebar-mode='compact'] [data-festive='post']::after {
+    left: 7px;
+    right: 7px;
+    top: -7px;
+    mask-image: var(--festive-snow-ball);
+}
+
+/* Modal panels with a title bar. Only from md: below it the panel is a bottom sheet whose drag
+   handle sits right under the top edge. A panel that a caller clips (overflow-hidden) keeps
+   only the part of the drift inside its edge, which still reads as snow on the rim. */
+html[data-skin='xmas'] [data-slot='modal-panel']:has(> [data-slot='modal-header'])::before,
+html[data-skin='xmas'] [data-slot='modal-panel']:has(> [data-slot='modal-header'])::after {
+    display: none;
+    left: 22px;
+    right: 22px;
+    top: -10px;
+    height: 16px;
+    mask-image: var(--festive-snow-panel);
+}
+
+@media (min-width: 619px) {
+    html[data-skin='xmas'] [data-slot='modal-panel']:has(> [data-slot='modal-header'])::before,
+    html[data-skin='xmas'] [data-slot='modal-panel']:has(> [data-slot='modal-header'])::after {
+        display: block;
+    }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * 5. Loading. The spinner (LoadingIcon, `data-festive="spinner"`) keeps its box, role and label;
+ * its arc is hidden and the svg box itself paints a snow crystal in the current text colour
+ * through a mask, turning at a third of the usual speed (motion-reduce:animate-none still stops
+ * it). Skeletons get a cold frost sweep; `contain: paint` makes the block the sweep's containing
+ * block and clip without touching its own position (a skeleton may be absolutely placed).
+ * ------------------------------------------------------------------------------------------- */
+
+html[data-skin='xmas'] svg[data-festive='spinner'] {
+    background-color: currentColor;
+    mask: var(--festive-crystal) center / 100% 100% no-repeat;
+    animation-duration: 3.2s;
+}
+
+html[data-skin='xmas'] svg[data-festive='spinner'] > * {
+    visibility: hidden;
+}
+
+html[data-skin='xmas'] [data-festive='skeleton'] {
+    contain: paint;
+}
+
+html[data-skin='xmas'] [data-festive='skeleton']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent 25%, var(--festive-sweep) 50%, transparent 75%);
+    transform: translateX(-100%);
+    animation: festive-frost-sweep 2.6s ease-in-out infinite;
+}
+
+@keyframes festive-frost-sweep {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * 6. Micro-details.
+ * ------------------------------------------------------------------------------------------- */
+
+/* Primary ActionButton (sm / md / lg only, never team-coloured or trading sizes): one diagonal
+   frost highlight crosses the button once per hover. The transition exists only while hovered,
+   so leaving snaps the highlight back off-stage instead of sweeping it backwards. */
+html[data-skin='xmas'] [data-festive='primary'] {
+    background-image: linear-gradient(115deg, transparent 40%, var(--festive-sheen) 50%, transparent 60%);
+    background-size: 250% 100%;
+    background-position: 100% 0;
+    background-repeat: no-repeat;
+}
+
+html[data-skin='xmas'] [data-festive='primary']:hover:not(:disabled, [aria-disabled='true']) {
+    background-position: 0 0;
+    transition: background-position 600ms ease-out;
+}
+
+/* Underline tabs: the active line becomes a warm string of light. */
+html[data-skin='xmas'] .festive-underline-tab::after {
+    background: linear-gradient(90deg, var(--festive-tab-from), var(--festive-tab-to));
+    border-radius: 999px;
+    box-shadow: var(--festive-tab-glow);
+}
+
+html[data-skin='xmas'] ::selection {
+    background-color: rgb(var(--xmas-gold) / 0.32);
+}
+
+/* A frosted thumb on the page scrollbar only. scrollbar-color inherits and, in Chrome, turns off
+   every ::-webkit-scrollbar rule below it (several scrollers hide or style theirs that way), so
+   body resets it for everything inside. The width is left alone: no gutter change, no reflow. */
+html[data-skin='xmas'] {
+    scrollbar-color: rgb(var(--xmas-frost) / 0.55) transparent;
+}
+
+html[data-skin='xmas'] body {
+    scrollbar-color: auto;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * 7. Wallet (apps/wallet): a warm halo behind the total balance and a gold glint that catches the
+ * corner of the figure now and then (TotalAssetsCard, `data-festive="wallet-total"`). The figure
+ * starts at the section's 16px padding; the glint sits just off its top-left corner.
+ * ------------------------------------------------------------------------------------------- */
+
+html[data-skin='xmas'] [data-festive='wallet-total'] {
+    position: relative;
+    isolation: isolate;
+}
+
+html[data-skin='xmas'] [data-festive='wallet-total']::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    top: 0;
+    width: 240px;
+    height: 96px;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgb(var(--xmas-gold) / 0.14), transparent);
+}
+
+html[data-skin='xmas'] [data-festive='wallet-total']::after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 7px;
+    width: 11px;
+    height: 11px;
+    pointer-events: none;
+    background: rgb(var(--xmas-gold));
+    mask: var(--festive-glint) center / 100% 100% no-repeat;
+    opacity: 0;
+    animation: festive-glint 7s ease-in-out 1.5s infinite;
+}
+
+@keyframes festive-glint {
+    0%,
+    78%,
+    100% {
+        opacity: 0;
+        transform: scale(0.3) rotate(0deg);
+    }
+    86% {
+        opacity: 1;
+        transform: scale(1) rotate(45deg);
+    }
+    94% {
+        opacity: 0;
+        transform: scale(0.5) rotate(90deg);
+    }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Reduced motion: every piece keeps its look, nothing moves.
+ * ------------------------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-skin='xmas'] [data-festive='logo']::before {
+        animation: none;
+        opacity: 0.8;
+    }
+
+    html[data-skin='xmas'] [data-festive='logo-snow'],
+    html[data-skin='xmas'] [data-festive='garland'] > * {
+        animation: none;
+    }
+
+    html[data-skin='xmas'] [data-festive='garland'] [data-festive-part='glow'] {
+        animation: none;
+        opacity: calc(var(--festive-glow-max, 1) * 0.8);
+    }
+
+    html[data-skin='xmas'] [data-festive='garland'] [data-festive-part='bulb'] > svg {
+        animation: none;
+    }
+
+    html[data-skin='xmas'] .bprogress .peg::before {
+        animation: none;
+        opacity: 0.8;
+    }
+
+    html[data-skin='xmas'] [data-festive='skeleton']::after {
+        content: none;
+    }
+
+    html[data-skin='xmas'] [data-festive='primary'],
+    html[data-skin='xmas'] [data-festive='primary']:hover:not(:disabled, [aria-disabled='true']) {
+        background-image: none;
+        transition: none;
+    }
+
+    html[data-skin='xmas'] [data-festive='wallet-total']::after {
+        animation: none;
+        opacity: 0.75;
+    }
+}

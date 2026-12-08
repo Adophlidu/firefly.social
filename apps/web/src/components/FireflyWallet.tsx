@@ -444,6 +444,8 @@ export function FireflyWallet() {
                 >
                     <div
                         // Sheet (max-md): handle-only for swipe-dismiss. Docked (md+): full title bar.
+                        // Christmas skin hook; unstyled otherwise.
+                        data-festive="wallet-dock-bar"
                         className="absolute left-0 top-0 flex h-8 w-full touch-none items-center justify-center bg-lightBottom dark:bg-darkBottom md:h-14 md:justify-between md:whitespace-nowrap md:border-b md:border-b-line md:px-5"
                         onPointerDown={handleDrawerPointerDown}
                         onPointerMove={handleDrawerPointerMove}

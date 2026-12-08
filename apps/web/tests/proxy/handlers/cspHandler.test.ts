@@ -1,3 +1,4 @@
+import { FESTIVE_SKIN_INIT_SCRIPT_CSP_HASH } from '@dimensiondev/utils/festiveSkin';
 import { NextRequest, NextResponse } from 'next/server.js';
 import { describe, expect, test } from 'vitest';
 
@@ -124,5 +125,17 @@ describe('CSP handler', () => {
         // The listing API is proxied by our own worker, so the browser never
         // reaches the provider directly.
         expect(connectSrc).not.toContain('gifs.bsky.app');
+    });
+
+    test('allows the pre-paint Christmas skin script by hash', () => {
+        const response = handleCSP(new NextRequest('https://firefly.social/'), () => NextResponse.next());
+        const policy =
+            response?.headers.get('Content-Security-Policy') ??
+            response?.headers.get('Content-Security-Policy-Report-Only');
+        const scriptSrc = policy?.split('; ').find((directive) => directive.startsWith('script-src '));
+
+        // Development allows 'unsafe-inline' instead of hashes, so the hash is only listed outside it.
+        if (scriptSrc?.includes("'unsafe-inline'")) return;
+        expect(scriptSrc).toContain(FESTIVE_SKIN_INIT_SCRIPT_CSP_HASH);
     });
 });

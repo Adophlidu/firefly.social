@@ -4,6 +4,7 @@ import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { cn } from '@dimensiondev/utils/cn';
+import { FESTIVE_SKIN_INIT_SCRIPT } from '@dimensiondev/utils/festiveSkin';
 import { THEME_COLOR_LIGHT, WEB_THEME_INIT_SCRIPT } from '@dimensiondev/utils/resolveIsDarkMode';
 import { Analytics } from '@vercel/analytics/next';
 import type { ReactNode } from 'react';
@@ -57,6 +58,14 @@ export function RootDocument({ lang, children }: { lang: string; children: React
                     client-side; AppShell remains the source of truth.
                     Update cspHandler.ts script-src if you edit this. */}
                 <script dangerouslySetInnerHTML={{ __html: ASIDE_HIDDEN_HINT_INIT_SCRIPT }} />
+                {/* Pre-paint: in the Christmas season (or with the QA preview key) and unless the
+                    visitor opted out, mark <html data-skin="xmas"> so the skin's tokens and chrome
+                    are there on the first paint instead of popping in after hydration. The season
+                    follows the visitor's local calendar and the choice lives in localStorage, so
+                    this stays client-side; FestiveSkinSync keeps the attribute current afterwards.
+                    The hash lives next to the script (FESTIVE_SKIN_INIT_SCRIPT_CSP_HASH) and is
+                    allowed in cspHandler.ts; a test recomputes it from the source string. */}
+                <script dangerouslySetInnerHTML={{ __html: FESTIVE_SKIN_INIT_SCRIPT }} />
                 {/* eslint-enable react/no-danger */}
                 <Script src="/js/polyfills/base.js" strategy="beforeInteractive" />
                 {/* Same GA4 property Firebase Analytics reports to; set per Vercel environment. */}

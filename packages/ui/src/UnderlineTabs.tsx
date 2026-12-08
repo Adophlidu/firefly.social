@@ -346,7 +346,9 @@ const INACTIVE_CLASS_NAME = 'text-third';
  * old one's side: left to right by default, mirrored while the strip says `data-direction="backward"`.
  */
 const UNDERLINE_CLASS_NAME = {
-    base: "relative border-b-4 border-transparent after:absolute after:inset-x-0 after:-bottom-1 after:h-1 after:transition-transform after:content-[''] motion-reduce:after:transition-none",
+    // `festive-underline-tab` has no styles of its own: it is the Christmas skin's hook for the
+    // underline (FestiveChrome.css), which a data attribute cannot reach since this returns classes.
+    base: "festive-underline-tab relative border-b-4 border-transparent after:absolute after:inset-x-0 after:-bottom-1 after:h-1 after:transition-transform after:content-[''] motion-reduce:after:transition-none",
     branded: 'after:bg-highlight',
     neutral: 'after:bg-main',
     inactive:

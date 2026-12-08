@@ -6,6 +6,7 @@
     "type": "module",
     "exports": {
         "./styles/tokens.css": "./styles/tokens.css",
+        "./styles/festive.css": "./styles/festive.css",
         "./tailwind/colors.cjs": "./tailwind/colors.cjs",
         "./tailwind/theme.cjs": "./tailwind/theme.cjs"
     },

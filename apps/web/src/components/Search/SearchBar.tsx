@@ -163,6 +163,9 @@ export function SearchBar({ slot, className, ...rest }: SearchBarProps) {
                     SEARCH_BAR_FIELD_CLASS_NAME,
                     'group bg-lightBg text-main focus-within:border-highlight focus-within:bg-primaryBottom',
                 )}
+                // Christmas skin hook (the right aside's field only); unstyled otherwise.
+                data-festive={slot === 'secondary' ? 'aside-search' : undefined}
+                data-festive-drift={slot === 'secondary' ? 'c' : undefined}
             >
                 <SearchIcon
                     width={18}

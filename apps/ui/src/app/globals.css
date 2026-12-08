@@ -1,4 +1,8 @@
 @import '@dimensiondev/design/styles/tokens.css';
+/* The Christmas skin, for the Seasonal pages' specimens: every rule is scoped under
+   html[data-skin='xmas'], which only those pages set (FestiveSkinScope), so the rest is stock. */
+@import '@dimensiondev/design/styles/festive.css';
+@import '@dimensiondev/ui/festive.css';
 
 @tailwind base;
 @tailwind components;

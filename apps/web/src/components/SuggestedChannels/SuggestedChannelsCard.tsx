@@ -100,7 +100,8 @@ export function SuggestedChannelsCard() {
                     </Link>
                 }
             />
-            <div className="rounded-xl bg-bg p-3">
+            {/* Christmas skin hook; unstyled otherwise. */}
+            <div className="rounded-xl bg-bg p-3" data-festive="aside-card" data-festive-drift="c">
                 <div ref={containerRef} className={cn('flex gap-2.5', rows ? 'flex-col' : 'flex-wrap')}>
                     {rows
                         ? rows.map((row) => (

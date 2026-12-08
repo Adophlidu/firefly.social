@@ -113,4 +113,34 @@ export const COMPONENT_GUIDELINES: Record<string, { slug: string; title: string;
         title: 'Badge',
         href: '/data-display/badge#guidelines',
     },
+    'festive-garland': {
+        slug: 'festive-skin',
+        title: 'Christmas skin',
+        href: '/seasonal/festive-garland#guidelines',
+    },
+    'festive-logo-snow': {
+        slug: 'festive-skin',
+        title: 'Christmas skin',
+        href: '/seasonal/festive-garland#guidelines',
+    },
+    'festive-snowfall': {
+        slug: 'festive-skin',
+        title: 'Christmas skin',
+        href: '/seasonal/festive-garland#guidelines',
+    },
+    'festive-aurora': {
+        slug: 'festive-skin',
+        title: 'Christmas skin',
+        href: '/seasonal/festive-garland#guidelines',
+    },
+    'festive-santa-hat': {
+        slug: 'festive-skin',
+        title: 'Christmas skin',
+        href: '/seasonal/festive-garland#guidelines',
+    },
+    'festive-sleigh': {
+        slug: 'festive-skin',
+        title: 'Christmas skin',
+        href: '/seasonal/festive-garland#guidelines',
+    },
 };

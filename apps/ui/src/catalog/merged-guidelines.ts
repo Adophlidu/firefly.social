@@ -21,6 +21,7 @@ export const MERGED_GUIDELINES: Record<string, MergedGuideline> = {
     menu: { title: 'Menu', category: 'overlays', component: 'menu-group' },
     tabs: { title: 'Tabs', category: 'navigation', component: 'tabs' },
     alert: { title: 'Alert', category: 'feedback', component: 'alert' },
+    'festive-skin': { title: 'Christmas skin', category: 'seasonal', component: 'festive-garland' },
 };
 
 /** Path of a merged guideline inside the app (basePath excluded), anchored at its section. */

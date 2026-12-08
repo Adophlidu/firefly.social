@@ -1,6 +1,7 @@
 import { cn } from '@dimensiondev/utils/cn';
 import type { ReactNode } from 'react';
 
+import { FestiveHeaderStrand } from '#/components/Festive/FestiveHeaderStrand.js';
 import { TwitterDeveloperAccountBanner } from '#/components/TwitterDeveloperAccountBanner.js';
 
 interface Props {
@@ -32,6 +33,8 @@ export function ContentHeader({ children }: Props) {
                 <TwitterDeveloperAccountBanner />
             </div>
             {children}
+            {/* String lights along the header (Christmas skin); renders nothing while the skin is off. */}
+            <FestiveHeaderStrand />
         </div>
     );
 }

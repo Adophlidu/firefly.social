@@ -860,6 +860,9 @@ msgstr "Actividades"
 msgid "Could not update your skills. Try again."
 msgstr "No se pudieron actualizar tus habilidades. Inténtalo de nuevo."
 
+msgid "Seasonal"
+msgstr "De temporada"
+
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
 msgstr "Perfil de {0} creado."
@@ -3665,6 +3668,9 @@ msgstr "Financiación (1h)"
 msgid "Insufficient liquidity."
 msgstr "Liquidez insuficiente."
 
+msgid "Christmas skin"
+msgstr "Aspecto navideño"
+
 msgid "Presentation"
 msgstr "Presentación"
 
@@ -5025,6 +5031,9 @@ msgstr "Amor"
 msgid "Show more users"
 msgstr "Mostrar más usuarios"
 
+msgid "A winter look for Firefly, until January 2."
+msgstr "Un look invernal para Firefly hasta el 2 de enero."
+
 msgid "View detail"
 msgstr "Ver detalle"
 
@@ -5865,6 +5874,9 @@ msgstr "Eliminar todo"
 msgid "Searching tokens"
 msgstr "Buscando tokens"
 
+msgid "Soft sounds for the skin's festive moments."
+msgstr "Sonidos suaves para los momentos festivos del aspecto."
+
 msgid "The contract owner has the authority to modify the balance of tokens at other addresses, which may result in a loss of assets."
 msgstr "El propietario del contrato tiene la autoridad para modificar el saldo de tokens en otras direcciones, lo que puede resultar en una pérdida de activos."
 
@@ -6121,6 +6133,9 @@ msgstr "Agregaste #{0} en {sourceName}"
 
 msgid "Instructions"
 msgstr "Instrucciones"
+
+msgid "Sound effects"
+msgstr "Efectos de sonido"
 
 msgid "Video volume"
 msgstr "Volumen del vídeo"
@@ -9424,6 +9439,9 @@ msgstr "Grupos"
 
 msgid "Would you like to restore it?"
 msgstr "¿Desea restaurarlo?"
+
+msgid "Festive touches that come and go with the holidays."
+msgstr "Detalles festivos que llegan y se van con las fiestas."
 
 msgid "Smart"
 msgstr "Inteligente"

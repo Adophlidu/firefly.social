@@ -26,9 +26,14 @@ export const ActionButton = memo<ActionButtonProps>(function ActionButton({
             : teamColorStyle(color)
         : undefined;
 
+    // Christmas skin hook: a frost sheen on hover (FestiveChrome.css). Only the plain primary
+    // buttons; team-coloured, buy, sport and outcome buttons are trading controls and stay calm.
+    const festive = variant === 'primary' && !colorStyle && (size === 'sm' || size === 'md' || size === 'lg');
+
     return (
         <ClickableButton
             {...props}
+            data-festive={festive ? 'primary' : undefined}
             ref={ref}
             style={colorStyle ? { ...colorStyle, ...style } : style}
             className={actionButtonClassName({ variant, size, color, className: props.className })}

@@ -20,6 +20,7 @@ import { AddThread } from '#/components/Compose/ComposeActions/AddThread.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { PostFailedError } from '#/constants/error.js';
 import { openPostRestrictionModal } from '#/controllers/openPostRestrictionModal.js';
+import { emitFestivePostPublished } from '#/helpers/festiveEvents.js';
 import { getLensPostRestrictionChannel } from '#/helpers/getLensPostRestrictionChannel.js';
 import { isValidPost } from '#/helpers/isValidPost.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
@@ -111,6 +112,8 @@ export function ComposeSend(_props: ComposeSendProps) {
                     queryClient.invalidateQueries({ queryKey: ['cloud-drafts'] });
                 }
                 removeTempDrafts();
+                // Christmas skin's publish moment; a no-op when the skin is off, never for a scheduled post.
+                if (!scheduleTime) emitFestivePostPublished();
                 onSent({
                     post: postResult,
                 });

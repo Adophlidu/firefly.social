@@ -61,6 +61,8 @@ export function Post({ collapsed = false }: PostProps) {
                         collapsed ? 'ml-1.5 w-10 rounded-full' : 'w-full rounded-2xl',
                     )}
                     aria-disabled={reserved}
+                    // Christmas skin hook (a snow cap on the button, FestiveChrome.css); unstyled otherwise.
+                    data-festive="post"
                     aria-label={collapsed ? t`Post` : undefined}
                     onClick={onClick}
                 >

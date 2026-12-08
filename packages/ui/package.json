@@ -12,6 +12,11 @@
             "types": "./src/*.tsx",
             "import": "./src/*.tsx"
         },
+        "./festive.css": "./src/festive/festive.css",
+        "./festive/festiveEvents": {
+            "types": "./src/festive/festiveEvents.ts",
+            "import": "./src/festive/festiveEvents.ts"
+        },
         "./CodeBlock.css": "./src/CodeBlock.css",
         "./EventGiftIcon.css": "./src/EventGiftIcon.css",
         "./SidebarMenuIcon.css": "./src/SidebarMenuIcon.css",

@@ -18,6 +18,7 @@ import { HomeTabs } from '#/components/HomeTab/index.js';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
 import { SearchRecommendation } from '#/components/Search/SearchRecommendation.js';
 import { IS_FIREFOX } from '#/constants/browser.js';
+import { dynamic } from '#/esm/dynamic.js';
 import { usePathname } from '#/esm/navigation.js';
 import { parseDiscoverPageUrl } from '#/helpers/parseDiscoverPageUrl.js';
 import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
@@ -25,10 +26,17 @@ import { resolveExploreSearchType } from '#/helpers/resolveExploreSearchType.js'
 import { resolveNavigatorTitle } from '#/helpers/resolveNavigatorTitle.js';
 import { resolveSearchTypeFromQuery } from '#/helpers/resolveSearchTypeFromQuery.js';
 import { useCurrentProfiles } from '#/hooks/useCurrentProfile.js';
+import { useFestiveSkin } from '#/hooks/useFestiveSkin.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
 import { useSearchHistoryStateStore } from '#/store/useSearchHistoryStore.js';
 import { type SearchState, useSearchStateStore } from '#/store/useSearchStore.js';
+
+// Loaded only while the Christmas skin is on, so the rest of the year ships none of it.
+const FestiveLogoSnow = dynamic(
+    () => import('@dimensiondev/ui/festive/FestiveLogoSnow').then((m) => m.FestiveLogoSnow),
+    { ssr: false },
+);
 
 interface NavigatorBarForMobileProps {
     /** Fix the left button as back button */
@@ -57,6 +65,7 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
     const [showRecommendation, setShowRecommendation] = useState(false);
     const isLogin = useIsLoginFirefly();
     const profiles = useCurrentProfiles();
+    const festive = useFestiveSkin();
 
     const { searchKeyword, updateState } = useSearchStateStore();
     const { updateSidebarOpen } = useNavigatorState();
@@ -200,11 +209,15 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
                             ) : profiles.length && title ? (
                                 <span className="min-w-0 truncate text-[18px] font-bold leading-6">{title}</span>
                             ) : (
-                                <FireflyIcon
-                                    className={cn('relative', {
+                                <span
+                                    className={cn('relative inline-flex', {
                                         '-left-2': profiles.length === 3,
                                     })}
-                                />
+                                >
+                                    <FireflyIcon />
+                                    {/* Christmas skin: snow settled on the wordmark. */}
+                                    {festive ? <FestiveLogoSnow placement="wordmark" /> : null}
+                                </span>
                             )}
                         </>
                     )}

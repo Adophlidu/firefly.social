@@ -854,6 +854,9 @@ msgstr "활동"
 msgid "Could not update your skills. Try again."
 msgstr "스킬을 업데이트하지 못했습니다. 다시 시도하세요."
 
+msgid "Seasonal"
+msgstr "시즌 한정"
+
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
 msgstr "{0} 프로필이 생성되었습니다."
@@ -3648,6 +3651,9 @@ msgstr "펀딩 비율 (1h)"
 msgid "Insufficient liquidity."
 msgstr "유동성이 부족합니다."
 
+msgid "Christmas skin"
+msgstr "크리스마스 스킨"
+
 msgid "Presentation"
 msgstr "프레젠테이션"
 
@@ -4998,6 +5004,9 @@ msgstr "사랑"
 msgid "Show more users"
 msgstr "더 많은 사용자 보기"
 
+msgid "A winter look for Firefly, until January 2."
+msgstr "1월 2일까지 Firefly를 겨울 분위기로 꾸며요."
+
 msgid "View detail"
 msgstr "상세 보기"
 
@@ -5832,6 +5841,9 @@ msgstr "모두 삭제"
 msgid "Searching tokens"
 msgstr "토큰 검색 중"
 
+msgid "Soft sounds for the skin's festive moments."
+msgstr "축제 순간에 맞춰 잔잔한 소리를 들려드려요."
+
 msgid "The contract owner has the authority to modify the balance of tokens at other addresses, which may result in a loss of assets."
 msgstr "컨트랙트 소유자가 다른 주소의 토큰 잔액을 수정할 권한이 있어 자산 손실이 발생할 수 있습니다."
 
@@ -6088,6 +6100,9 @@ msgstr "{sourceName}에서 #{0} 추가함"
 
 msgid "Instructions"
 msgstr "지침"
+
+msgid "Sound effects"
+msgstr "효과음"
 
 msgid "Video volume"
 msgstr "동영상 볼륨"
@@ -9378,6 +9393,9 @@ msgstr "그룹"
 
 msgid "Would you like to restore it?"
 msgstr "복원하시겠습니까?"
+
+msgid "Festive touches that come and go with the holidays."
+msgstr "연휴 기간에만 만날 수 있는 작은 축제 분위기."
 
 msgid "Smart"
 msgstr "스마트"

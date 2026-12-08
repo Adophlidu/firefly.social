@@ -233,7 +233,11 @@ function ComposeModalUI({ ref }: Props) {
             dialogPanelClassName="flex-col"
             disableDialogClose
         >
-            <div className="relative flex h-screen w-screen flex-col overflow-auto bg-bgModal transition-all dark:text-gray-950 md:h-auto md:w-[600px] md:flex-[0] md:overflow-visible md:rounded-xl lg:grow-0">
+            {/* data-festive: Christmas skin hook; unstyled otherwise. */}
+            <div
+                data-festive="compose-panel"
+                className="relative flex h-screen w-screen flex-col overflow-auto bg-bgModal transition-all dark:text-gray-950 md:h-auto md:w-[600px] md:flex-[0] md:overflow-visible md:rounded-xl lg:grow-0"
+            >
                 {/* Loading */}
                 {isBusy ? (
                     <div className="absolute inset-0 z-50 flex items-center justify-center">

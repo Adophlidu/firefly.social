@@ -68,7 +68,8 @@ export async function GET() {
             category === 'perps' ||
             category === 'token' ||
             category === 'calendar' ||
-            category === 'signed-out'
+            category === 'signed-out' ||
+            category === 'seasonal'
         );
     });
 

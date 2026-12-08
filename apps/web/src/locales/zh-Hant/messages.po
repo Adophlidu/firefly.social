@@ -854,6 +854,9 @@ msgstr "活動"
 msgid "Could not update your skills. Try again."
 msgstr "無法更新你的技能，請重試。"
 
+msgid "Seasonal"
+msgstr "節日限定"
+
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
 msgstr "已建立 {0} 個人檔案。"
@@ -3648,6 +3651,9 @@ msgstr "資金費率 (1h)"
 msgid "Insufficient liquidity."
 msgstr "流動性不足。"
 
+msgid "Christmas skin"
+msgstr "聖誕裝扮"
+
 msgid "Presentation"
 msgstr "簡報"
 
@@ -4998,6 +5004,9 @@ msgstr "愛心"
 msgid "Show more users"
 msgstr "顯示更多用戶"
 
+msgid "A winter look for Firefly, until January 2."
+msgstr "為 Firefly 換上冬日新裝，持續到 1 月 2 日。"
+
 msgid "View detail"
 msgstr "查看詳情"
 
@@ -5832,6 +5841,9 @@ msgstr "全部刪除"
 msgid "Searching tokens"
 msgstr "搜尋代幣中"
 
+msgid "Soft sounds for the skin's festive moments."
+msgstr "為聖誕裝扮的節日時刻配上輕柔音效。"
+
 msgid "The contract owner has the authority to modify the balance of tokens at other addresses, which may result in a loss of assets."
 msgstr "合約所有者有權修改其他地址代幣餘額，可能導致資產損失。"
 
@@ -6088,6 +6100,9 @@ msgstr "在 {sourceName} 新增了 #{0}"
 
 msgid "Instructions"
 msgstr "指令"
+
+msgid "Sound effects"
+msgstr "音效"
 
 msgid "Video volume"
 msgstr "影片音量"
@@ -9378,6 +9393,9 @@ msgstr "小組賽"
 
 msgid "Would you like to restore it?"
 msgstr "是否恢復？"
+
+msgid "Festive touches that come and go with the holidays."
+msgstr "節日限定的小裝飾，假期過後自動收起。"
 
 msgid "Smart"
 msgstr "智慧"

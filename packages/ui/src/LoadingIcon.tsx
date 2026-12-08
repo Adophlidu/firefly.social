@@ -39,6 +39,8 @@ export const LoadingIcon = memo(function LoadingIcon({
             className={cn('shrink-0', animate ? 'animate-spin motion-reduce:animate-none' : '', className)}
             role="status"
             aria-label={ariaLabel ?? t`Loading`}
+            // Christmas skin hook: the arc turns into a slowly turning snow crystal (FestiveChrome.css).
+            data-festive="spinner"
         />
     );
 });

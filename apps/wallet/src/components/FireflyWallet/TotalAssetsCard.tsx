@@ -35,7 +35,9 @@ export const TotalAssetsCard = memo(function TotalAssetsCard() {
     const { ref, scale } = useShrinkToFit<HTMLDivElement>();
 
     return (
-        <section className="w-full p-4">
+        // `data-festive` is the Christmas skin's hook (a warm glint on the total, FestiveChrome.css in
+        // @dimensiondev/ui); it has no styles while the skin is off.
+        <section className="w-full p-4" data-festive="wallet-total">
             <div className="flex items-start justify-between gap-3">
                 <ClickableButton
                     className="cursor-pointer text-left"

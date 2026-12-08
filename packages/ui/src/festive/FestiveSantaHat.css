@@ -1,0 +1,54 @@
+/*
+ * Christmas skin: the Santa hat on the flame logo (FestiveSantaHat). Everything is scoped under
+ * html[data-skin='xmas']; its fade-in stops under prefers-reduced-motion.
+ *
+ * Tokens follow the three-step order of @dimensiondev/design festive.css: light values first,
+ * then the prefers-color-scheme fallback, then an explicit .dark.
+ */
+
+html[data-skin='xmas'] {
+    --festive-hat-red: rgb(var(--xmas-cranberry));
+    --festive-hat-lit: color-mix(in srgb, rgb(var(--xmas-cranberry)) 72%, white);
+    --festive-hat-shade: color-mix(in srgb, rgb(var(--xmas-cranberry)) 66%, black);
+    --festive-hat-fur: color-mix(in srgb, rgb(var(--xmas-frost)) 38%, white);
+    --festive-hat-fur-shade: color-mix(in srgb, rgb(var(--xmas-frost)) 75%, white);
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-skin='xmas']:not(.light) {
+        --festive-hat-red: #d8283f;
+        --festive-hat-lit: #f25a66;
+        --festive-hat-shade: #8c1426;
+        --festive-hat-fur: rgb(var(--xmas-snow));
+        --festive-hat-fur-shade: color-mix(in srgb, rgb(var(--xmas-frost)) 70%, rgb(var(--xmas-night)));
+    }
+}
+
+html[data-skin='xmas'].dark {
+    --festive-hat-red: #d8283f;
+    --festive-hat-lit: #f25a66;
+    --festive-hat-shade: #8c1426;
+    --festive-hat-fur: rgb(var(--xmas-snow));
+    --festive-hat-fur-shade: color-mix(in srgb, rgb(var(--xmas-frost)) 70%, rgb(var(--xmas-night)));
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Santa hat. Mounted inside the sidebar logo (`[data-festive='logo']`, position: relative,
+ * isolated) right after the flame, which sits at the box's top-left corner: the brim covers the
+ * flame's top rows of tips and the crown rises 5px above them. Above the lantern halo (z -1).
+ * ------------------------------------------------------------------------------------------- */
+
+html[data-skin='xmas'] [data-festive='santa-hat'] {
+    position: absolute;
+    left: -1px;
+    top: -2.5px;
+    overflow: visible;
+    pointer-events: none;
+    animation: festive-fade-in 700ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-skin='xmas'] [data-festive='santa-hat'] {
+        animation: none;
+    }
+}

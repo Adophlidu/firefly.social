@@ -1,4 +1,5 @@
 import { IS_DEVELOPMENT } from '@dimensiondev/constants';
+import { FESTIVE_SKIN_INIT_SCRIPT_CSP_HASH } from '@dimensiondev/utils/festiveSkin';
 import { type NextRequest, NextResponse } from 'next/server.js';
 
 import { AGENT_INIT_SCRIPT_CSP_HASH } from '#/helpers/agentInitScript.js';
@@ -124,6 +125,9 @@ function buildCSP(): string {
         // apps/web/src/app/root-document.tsx); the hash lives next to the script so a test can
         // recompute it from the source string
         IS_DEVELOPMENT ? null : ASIDE_HIDDEN_HINT_INIT_SCRIPT_CSP_HASH,
+        // Pre-paint Christmas skin script (FESTIVE_SKIN_INIT_SCRIPT in apps/web/src/app/root-document.tsx);
+        // the hash lives next to the script in @dimensiondev/utils/festiveSkin, whose test recomputes it
+        IS_DEVELOPMENT ? null : FESTIVE_SKIN_INIT_SCRIPT_CSP_HASH,
         IS_DEVELOPMENT ? "'unsafe-eval' 'unsafe-inline'" : null,
         'www.googletagmanager.com',
         'static.cloudflareinsights.com',

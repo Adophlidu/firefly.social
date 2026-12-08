@@ -1,4 +1,6 @@
 @import '@dimensiondev/design/styles/tokens.css';
+@import '@dimensiondev/design/styles/festive.css';
+@import '@dimensiondev/ui/festive.css';
 @import './styles/ui-v2.css';
 
 @tailwind base;

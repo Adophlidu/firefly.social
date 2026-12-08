@@ -4,12 +4,20 @@ import { memo } from 'react';
 import { Link } from '#/components/Link.js';
 import { Menu } from '#/components/SideBar/Menu.js';
 import { SideBarLogo } from '#/components/SideBar/SidebarLogo.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { useFestiveSkin } from '#/hooks/useFestiveSkin.js';
 import { useHomeUrl } from '#/hooks/useHomeUrl.js';
+
+// Loaded only while the Christmas skin is on, so the rest of the year ships none of it.
+const FestiveGarland = dynamic(() => import('@dimensiondev/ui/festive/FestiveGarland').then((m) => m.FestiveGarland), {
+    ssr: false,
+});
 
 export const SideBarForDesktop = memo(function SideBarForDesktop({ compact = false }: { compact?: boolean }) {
     // Entrance fades in SidebarMode.css are gated on this attribute so the first paint never fades.
     const mounted = useMounted();
     const homeUrl = useHomeUrl();
+    const festive = useFestiveSkin();
 
     // The width comes from the app shell's `--sidebar-width`, which the content column also
     // reads for its left padding, and animates between the modes (globals.css, while the shell
@@ -34,6 +42,9 @@ export const SideBarForDesktop = memo(function SideBarForDesktop({ compact = fal
                 </header>
                 <Menu collapsed={compact} />
             </div>
+            {/* String lights along the top edge (Christmas skin). Laid out at the expanded width like
+                the content above, and gone with the labels in the compact rail. */}
+            {festive ? <FestiveGarland className="sidebar-expanded-only" /> : null}
         </aside>
     );
 });

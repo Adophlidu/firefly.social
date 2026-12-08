@@ -11,6 +11,8 @@ import { Trans } from '@lingui/react/macro';
 import { AnimatePresence, motion } from 'framer-motion';
 import { memo, useCallback, useEffect, useId, useRef, useState } from 'react';
 
+import { emitFestiveLike } from '#/helpers/festiveEvents.js';
+
 interface LikeButtonUIProps {
     isLiked: boolean;
     size?: number;
@@ -40,6 +42,7 @@ export const LikeButtonUI = memo<LikeButtonUIProps>(function LikeButtonUI({
     const [particles, setParticles] = useState<Particle[]>([]);
     const buttonId = useId();
     const burstTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const buttonRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
         return () => {
@@ -72,7 +75,10 @@ export const LikeButtonUI = memo<LikeButtonUIProps>(function LikeButtonUI({
         const nextState = !isLiked;
         await onToggle?.(nextState);
         if (nextState) {
-            triggerBurst();
+            // The Christmas skin swaps the hearts for its snow-and-ember burst; returns false (and the
+            // hearts play as usual) whenever the skin is off. The first child is the icon cell.
+            const button = buttonRef.current;
+            if (!emitFestiveLike(button?.firstElementChild ?? button)) triggerBurst();
         }
     }, [isLiked, onToggle, triggerBurst]);
 
@@ -80,6 +86,7 @@ export const LikeButtonUI = memo<LikeButtonUIProps>(function LikeButtonUI({
 
     const mainButton = (
         <motion.button
+            ref={buttonRef}
             whileTap={{ scale: 0.8 }}
             className={cn(
                 'group relative z-10 rounded-full transition-colors duration-300',

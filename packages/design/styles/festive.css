@@ -1,0 +1,191 @@
+/**
+ * Christmas skin tokens: the skin's own --xmas-* palette plus overrides of the shared tokens
+ * (tokens.css) and the apps/wallet app-local tokens, all scoped under html[data-skin='xmas']
+ * (see @dimensiondev/utils/festiveSkin). With the attribute absent nothing here matches.
+ *
+ * Concept: light is a "snow day" (surfaces pick up a faint cold blue tint), dark is a "polar
+ * night" (near-black turns deep blue-green night). Subtle on purpose: the product should feel
+ * like winter, not look like another app. Brand purple, success / danger / warn, prediction
+ * up/down and every trading up/down colour are deliberately left alone.
+ *
+ * Block order and specificity (load-bearing):
+ *   1. html[data-skin='xmas']                          light values        (0,1,1)
+ *   2. @media dark  html[data-skin='xmas']:not(.light)  dark values         (0,2,1)
+ *   3. html[data-skin='xmas'].dark                      dark values         (0,2,1)
+ * Block 1 already outranks the plain `.dark` (0,1,0) of tokens.css, so EVERY property set in
+ * block 1 must be set again in blocks 2 and 3, or a light value leaks into dark mode. Block 2 is
+ * the prefers-color-scheme fallback for a document without a theme class (tokens.css orders the
+ * same case the same way: an explicit .light / .dark always wins); `:not(.light)` keeps a saved
+ * light choice on an OS in dark mode light, so no extra `.light` block is needed.
+ * The .ui-v2 blocks at the end follow the same three steps one level deeper.
+ *
+ * Palette channels are space-separated RGB so `rgb(var(--xmas-gold) / 0.4)` works.
+ *
+ * Contrast (WCAG 2, computed, not estimated; text tokens themselves are unchanged):
+ *   Light, text on the tinted surfaces (bottom #fbfdff / bg #f5f8fc / lightBg #f1f5fa / input #f2f6fa / thirdMain #eff4f9):
+ *     main 18.74 / 17.94 / 17.45 / 17.60 / 17.27   second 5.63 / 5.39 / 5.24 / 5.29 / 5.19
+ *     secondary 4.97 / 4.75 / 4.63 / 4.66 / 4.58   third 5.00 / 4.79 / 4.66 / 4.70 / 4.61
+ *     link 4.94 / 4.73 / 4.61 / 4.64 / 4.56        success 6.61 / 6.32 / 6.15   danger 6.72 / 6.43 / 6.26
+ *     warn 6.13 / 5.87 / 5.71
+ *     (the stock lightBg #f5f5f9 gives secondary 4.66, so the cold tint costs at most 0.03.)
+ *     tabLine (pine #1c6e52, non-text indicator, needs 3:1): 6.05 on bottom, 6.17 on white.
+ *   Dark, text on night (bottom #060e18 / bg over bottom #151f2a / bgModal #08121e / darkBottom #111c29 /
+ *   bg over darkBottom #1f2c3a):
+ *     main 17.77 / 15.28 / 17.27 / 15.76 / 13.04   second 11.79 / 10.52 / 11.55 / 10.78 / 9.23
+ *     third 5.32 / 5.11 / 5.30 / 5.17 / 4.72        link 7.34 / 6.31 / 7.13 / 6.51 / 5.39
+ *     success 8.27 / 7.11 / 8.03 / 7.33 / 6.07      danger 7.73 / 6.64 / 7.51 / 6.85 / 5.67
+ *     warn 10.65 / 9.15 / 10.35 / 9.44 / 7.81
+ *     (stock: third 5.29 on #030303, 4.75 on bg over #181818.) tabLine gold: 13.55 on bottom.
+ *   Wallet shadcn dark: foreground 18.52 on background, 16.78 on card; muted-foreground 7.56 / 6.85.
+ *   Wallet .ui-v2: primary / secondary / danger move by at most 0.4 and stay above 4.5 where they
+ *   were; tertiary (light 3.22 on base, dark 2.93 on base) and light success were already under
+ *   4.5 before the skin and move by at most 0.07.
+ */
+
+html[data-skin='xmas'] {
+    /* Skin palette: snow day */
+    --xmas-gold: 214 150 46;
+    --xmas-ember: 224 122 60;
+    --xmas-cranberry: 190 40 62;
+    --xmas-pine: 28 110 82;
+    --xmas-frost: 120 170 215;
+    --xmas-snow: 255 255 255;
+    --xmas-night: 232 241 250;
+    --xmas-aurora-1: 40 170 150;
+    --xmas-aurora-2: 146 110 255;
+    --xmas-aurora-3: 80 140 220;
+
+    /* Shared tokens: a faint cold tint on every neutral surface. Each step keeps the original
+       lightness ladder (bottom > bg > input > lightBg > thirdMain > line > skeleton > line2). */
+    --color-bottom: 251 253 255; /* #fbfdff */
+    --color-bottom80: rgba(251, 253, 255, 0.8);
+    --color-bg: rgba(245, 248, 252, 1); /* #f5f8fc */
+    --color-light-bg: #f1f5fa;
+    --color-input: rgba(242, 246, 250, 1); /* #f2f6fa */
+    --color-main3: rgba(239, 244, 249, 1); /* #eff4f9 */
+    --color-line: #edf2f8;
+    --color-line2: rgba(227, 233, 240, 1); /* #e3e9f0 */
+    --color-skeleton: #e6ecf3;
+    --color-bg02: 244 248 252; /* #f4f8fc */
+    /* Modal stays pure white: fields inside a modal fill with `bg`, so the panel must differ. */
+    --color-bg-modal: rgba(255, 255, 255, 1);
+    --color-dark-bottom: #181818;
+    --color-third-bottom: #fff;
+    --m-light-bottom: #fbfdff;
+    /* Active tab underline turns pine (6.05:1, well over the 3:1 a non-text indicator needs). */
+    --color-tab-line: rgb(28 110 82); /* #1c6e52 */
+
+    /* apps/wallet: page background (ui-v2.css) and shadcn HSL background (globals.css). */
+    --page-bg: 243 247 252; /* #f3f7fc */
+    --background: 210 100% 99.2%; /* #fbfdff */
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-skin='xmas']:not(.light) {
+        /* Skin palette: polar night */
+        --xmas-gold: 255 209 128;
+        --xmas-ember: 255 160 84;
+        --xmas-cranberry: 232 82 96;
+        --xmas-pine: 74 168 128;
+        --xmas-frost: 190 226 255;
+        --xmas-snow: 236 244 255;
+        --xmas-night: 6 16 30;
+        --xmas-aurora-1: 64 224 190;
+        --xmas-aurora-2: 146 110 255;
+        --xmas-aurora-3: 80 160 255;
+
+        --color-bottom: 6 14 24; /* #060e18 */
+        --color-bottom80: rgba(6, 14, 24, 0.8);
+        --color-bg: rgba(190, 226, 255, 0.08);
+        --color-light-bg: rgba(190, 226, 255, 0.08);
+        --color-input: rgba(255, 255, 255, 1);
+        --color-main3: rgba(190, 226, 255, 0.11);
+        --color-line: rgba(190, 226, 255, 0.18);
+        --color-line2: rgba(190, 226, 255, 0.43);
+        --color-skeleton: rgba(190, 226, 255, 0.14);
+        --color-bg02: 28 40 54; /* #1c2836 */
+        --color-bg-modal: rgba(8, 18, 30, 1); /* #08121e */
+        --color-dark-bottom: #111c29;
+        --color-third-bottom: #111c29;
+        --m-light-bottom: #060e18;
+        --color-tab-line: rgb(255 209 128); /* firefly gold */
+
+        --page-bg: 6 14 24;
+        --background: 213.3 60% 5.9%; /* #060e18 */
+        --card: 211.3 43.4% 10.4%; /* #0f1a26 */
+        --popover: 211.3 43.4% 10.4%;
+        --secondary: 210 34% 17%;
+        --muted: 210 34% 17%;
+        --accent: 210 34% 17%;
+        --border: 210 34% 17%;
+        --input: 210 34% 17%;
+    }
+}
+
+html[data-skin='xmas'].dark {
+    --xmas-gold: 255 209 128;
+    --xmas-ember: 255 160 84;
+    --xmas-cranberry: 232 82 96;
+    --xmas-pine: 74 168 128;
+    --xmas-frost: 190 226 255;
+    --xmas-snow: 236 244 255;
+    --xmas-night: 6 16 30;
+    --xmas-aurora-1: 64 224 190;
+    --xmas-aurora-2: 146 110 255;
+    --xmas-aurora-3: 80 160 255;
+
+    /* Translucent fills keep their stock alpha but are frost instead of white, so cards and
+       inputs read as ice over the night instead of grey over black. */
+    --color-bottom: 6 14 24; /* #060e18 */
+    --color-bottom80: rgba(6, 14, 24, 0.8);
+    --color-bg: rgba(190, 226, 255, 0.08);
+    --color-light-bg: rgba(190, 226, 255, 0.08);
+    --color-input: rgba(255, 255, 255, 1);
+    --color-main3: rgba(190, 226, 255, 0.11);
+    --color-line: rgba(190, 226, 255, 0.18);
+    --color-line2: rgba(190, 226, 255, 0.43);
+    --color-skeleton: rgba(190, 226, 255, 0.14);
+    --color-bg02: 28 40 54; /* #1c2836 */
+    --color-bg-modal: rgba(8, 18, 30, 1); /* #08121e */
+    --color-dark-bottom: #111c29;
+    --color-third-bottom: #111c29;
+    --m-light-bottom: #060e18;
+    --color-tab-line: rgb(255 209 128); /* firefly gold */
+
+    --page-bg: 6 14 24;
+    --background: 213.3 60% 5.9%; /* #060e18 */
+    --card: 211.3 43.4% 10.4%; /* #0f1a26 */
+    --popover: 211.3 43.4% 10.4%;
+    --secondary: 210 34% 17%;
+    --muted: 210 34% 17%;
+    --accent: 210 34% 17%;
+    --border: 210 34% 17%;
+    --input: 210 34% 17%;
+}
+
+/* apps/wallet .ui-v2 surfaces (styles/ui-v2.css sets them on the .ui-v2 element, not :root). */
+html[data-skin='xmas'] .ui-v2 {
+    --ui-v2-surface-background: 243 247 252;
+    --ui-v2-surface-base: 251 253 255;
+    --ui-v2-surface-elevated: 230 237 244;
+    --ui-v2-border-subtle: 230 237 244;
+    --ui-v2-border-inverse: 230 237 244;
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-skin='xmas']:not(.light) .ui-v2 {
+        --ui-v2-surface-background: 6 14 24;
+        --ui-v2-surface-base: 15 26 38;
+        --ui-v2-surface-elevated: 26 40 56;
+        --ui-v2-border-subtle: 26 40 56;
+        --ui-v2-border-inverse: 6 14 24;
+    }
+}
+
+html[data-skin='xmas'].dark .ui-v2 {
+    --ui-v2-surface-background: 6 14 24;
+    --ui-v2-surface-base: 15 26 38;
+    --ui-v2-surface-elevated: 26 40 56;
+    --ui-v2-border-subtle: 26 40 56;
+    --ui-v2-border-inverse: 6 14 24;
+}

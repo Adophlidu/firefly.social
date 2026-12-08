@@ -168,7 +168,8 @@ export function SuggestedFollowsCard() {
                     </Link>
                 }
             />
-            <div className="rounded-xl bg-bg">
+            {/* Christmas skin hook; unstyled otherwise. */}
+            <div className="rounded-xl bg-bg" data-festive="aside-card" data-festive-drift="b">
                 <Swiper
                     className={swiperClassName}
                     initialSlide={suggestedFollowsWithStats.length > 2 ? 1 : 0}

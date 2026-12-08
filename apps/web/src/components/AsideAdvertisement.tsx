@@ -12,6 +12,11 @@ export const AsideAdvertisement = memo(function AsideAdvertisement() {
     // Match the aside's 1024px breakpoint so hidden asides don't fetch ads.
     const isSidebarVisible = useMediaQuery('(min-width: 1024px)');
     return (
-        <Section title="Advertisement">{isSidebarVisible ? <HomeAdvertisement /> : <AdvertisementSkeleton />}</Section>
+        <Section title="Advertisement">
+            {/* Christmas skin hook; unstyled otherwise. */}
+            <div data-festive="aside-card" data-festive-drift="a">
+                {isSidebarVisible ? <HomeAdvertisement /> : <AdvertisementSkeleton />}
+            </div>
+        </Section>
     );
 });

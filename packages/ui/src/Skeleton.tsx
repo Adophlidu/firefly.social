@@ -13,6 +13,8 @@ export function Skeleton({ className, isLoading = true, children }: PropsWithChi
         return (
             <div
                 aria-hidden
+                // Christmas skin hook: a cold frost sweep across the placeholder (FestiveChrome.css).
+                data-festive="skeleton"
                 className={cn('bg-skeleton animate-pulse rounded motion-reduce:animate-none', className)}
             />
         );

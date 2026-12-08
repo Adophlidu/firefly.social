@@ -17,6 +17,7 @@ import { openUiCategory } from '#/catalog/entries/product/openui.js';
 import { perpsCategory } from '#/catalog/entries/product/perps.js';
 import { postLinksCategory } from '#/catalog/entries/product/post-links.js';
 import { predictionCategory } from '#/catalog/entries/product/prediction.js';
+import { seasonalCategory } from '#/catalog/entries/product/seasonal.js';
 import { signedOutCategory } from '#/catalog/entries/product/signed-out.js';
 import { snapshotCategory } from '#/catalog/entries/product/snapshot.js';
 import { sportsCategory } from '#/catalog/entries/product/sports.js';
@@ -51,6 +52,7 @@ export const CATALOG: CatalogCategory[] = [
     tokenCategory,
     calendarCategory,
     signedOutCategory,
+    seasonalCategory,
 ];
 
 export function getCategoriesBySection(section: CatalogSection): CatalogCategory[] {
