@@ -14,8 +14,10 @@ type ReverseResponse = ResponseJson<{
 
 export async function lookup(domain: string): Promise<string | null> {
     const res = await ensWorker.ens.lookup.$get({ query: { domain } });
+    if (res.status === 400) return null;
+    if (!res.ok) throw new Error(`Failed to resolve ENS name: ${res.status}`);
     const response = (await res.json()) as LookupResponse;
-    if (!response.success) return null;
+    if (!response.success) throw new Error(response.error.message);
     return response.data.address?.toLowerCase() || null;
 }
 

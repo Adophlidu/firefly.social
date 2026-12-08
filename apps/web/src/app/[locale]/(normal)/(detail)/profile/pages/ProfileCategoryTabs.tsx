@@ -80,12 +80,14 @@ export function ProfileCategoryTabs({
 }) {
     const { status } = useExploreDataSwitchConfig(ExploreSwitchType.TruthSocial);
     const currentProfiles = useCurrentFireflyProfilesAll();
-    const { refreshedSocialProfile } = useContext(ProfileContext);
+    const { identity: cachedIdentity, refreshedSocialProfile } = useContext(ProfileContext);
+    const isWalletSource = source === Source.Wallet || source === Source.WalletMix;
+    const resolvedId = isWalletSource && cachedIdentity?.id ? cachedIdentity.id : id;
     // A Lens custom-namespace account is identified by address, never by the URL route id.
     const lensAddress = source === Source.Lens ? refreshedSocialProfile?.profileId : undefined;
     const isCurrentProfile = currentProfiles.some(
         (x) =>
-            isSameFireflyIdentity(x.identity, { id, source }) ||
+            isSameFireflyIdentity(x.identity, { id: resolvedId, source }) ||
             (!!lensAddress && isSameFireflyIdentity(x.identity, { id: lensAddress, source })),
     );
 
@@ -98,7 +100,7 @@ export function ProfileCategoryTabs({
         [],
     );
 
-    const addressType = getAddressType(id, false);
+    const addressType = getAddressType(resolvedId, false);
     const categories = useMemo(() => {
         if (source === Source.Wallet || source === Source.WalletMix) {
             const tabs =
@@ -146,7 +148,7 @@ export function ProfileCategoryTabs({
         });
     }, [id, source, tabTitles, isCurrentProfile, status, addressType]);
 
-    const hasLimo = source === Source.Wallet && isSameEthereumAddress(id, VITALIK_ADDRESS);
+    const hasLimo = source === Source.Wallet && isSameEthereumAddress(resolvedId, VITALIK_ADDRESS);
 
     const handleTabClick = (cat: typeof category) => {
         const tabType = mapCategoryToTabType(cat, source);
@@ -161,7 +163,7 @@ export function ProfileCategoryTabs({
         // Fall back to simple version for wallet profiles or when Profile is not available
         if (source === Source.Wallet || source === Source.WalletMix) {
             if (cat === WalletProfileCategory.Activities) {
-                captureProfileTabClickSimple(source, id, id, 'Feed');
+                captureProfileTabClickSimple(source, resolvedId, resolvedId, 'Feed');
             } else if (cat === WalletProfileCategory.Transactions) {
                 TelemetryProvider.captureEventInSafe(EventId.PROFILE_WALLET_TRANSACTIONS_TAB_CLICK, {});
             } else if (cat === WalletProfileCategory.Prediction) {

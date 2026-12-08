@@ -1,19 +1,12 @@
-import { EnsNameSource } from '@dimensiondev/enums';
+import type { EnsNameSource } from '@dimensiondev/enums';
 import { createDeduplicatedFetch } from '@dimensiondev/utils/createDeduplicatedFetch';
 import { skipToken, useQueries, useQuery } from '@tanstack/react-query';
 import type { Address } from 'viem';
 
 import { STALE_TIMES } from '#/constants/query.js';
-import { fetchAddressByEnsName } from '#/services/fetchAddressByEnsName.js';
+import { fetchAddressByEnsName, resolveEnsNameSource } from '#/services/fetchAddressByEnsName.js';
 
 const deduplicated = createDeduplicatedFetch<string | null>();
-
-function resolveEnsNameSource(name: string): EnsNameSource {
-    if (name.endsWith('.base.eth')) return EnsNameSource.Base;
-    if (name.endsWith('.sol')) return EnsNameSource.Sns;
-    if (name.endsWith('.skr')) return EnsNameSource.Skr;
-    return EnsNameSource.Eth;
-}
 
 async function fetchEnsAddress(name: string, nameSource: EnsNameSource) {
     return deduplicated(`${nameSource}-${name}`, () => fetchAddressByEnsName(name, nameSource));

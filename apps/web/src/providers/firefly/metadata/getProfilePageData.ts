@@ -11,6 +11,7 @@ import type { Address } from 'viem';
 import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
 import { isSocialSource } from '#/helpers/isSource.js';
+import { isWalletDomainSlug, normalizeWalletDomainSlug } from '#/helpers/isWalletDomainSlug.js';
 import { parseLensRouteId } from '#/helpers/lensRouteId.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { resolveFireflyProfiles } from '#/helpers/resolveFireflyProfiles.js';
@@ -22,6 +23,7 @@ import {
     type SocialProfileResult,
 } from '#/providers/firefly/metadata/getSocialProfilePageData.js';
 import type { Post, Profile } from '#/providers/types/SocialMedia.js';
+import { fetchAddressByEnsName } from '#/services/fetchAddressByEnsName.js';
 import { getAllRelatedProfilesWithDefault } from '#/services/getAllRelatedProfilesWithDefault.js';
 
 export type ProfileFeedInitialData = InfiniteData<Pageable<Post, PageIndicator>, string>;
@@ -159,8 +161,63 @@ interface ResolvedProfile {
     resolvedIdentity?: FireflyIdentity;
 }
 
+export type WalletDomainResolution = { kind: 'resolved'; address: string } | { kind: 'not-found' } | { kind: 'error' };
+
+async function getCachedWalletDomainAddress(domain: string): Promise<string | null> {
+    'use cache';
+    cacheLife({ revalidate: 300 });
+    // Transient errors throw so `'use cache'` never caches a 429/5xx/timeout outage as 404.
+    return fetchAddressByEnsName(domain);
+}
+
+export async function resolveWalletDomainAddress(slug: string): Promise<WalletDomainResolution> {
+    const normalized = normalizeWalletDomainSlug(slug);
+    if (!normalized) return { kind: 'not-found' };
+
+    try {
+        const result = await withServerDeadline(
+            () => getCachedWalletDomainAddress(normalized),
+            PROFILE_PAGE_DATA_DEADLINE_MS,
+        );
+        if (!result.done) {
+            logger.warn('[ssr-deadline] wallet domain resolution timed out', { domain: normalized });
+            return { kind: 'error' };
+        }
+        return result.value ? { kind: 'resolved', address: result.value } : { kind: 'not-found' };
+    } catch (error) {
+        logger.warn('[wallet-domain] resolution failed transiently', { domain: normalized, error });
+        return { kind: 'error' };
+    }
+}
+
 function isCustomLensRouteId(identity: FireflyIdentity) {
     return identity.source === Source.Lens && !!parseLensRouteId(identity.id).namespace;
+}
+
+function isWalletDomainRouteId(identity: { source: ProfilePageSource; id: string }) {
+    return (
+        (identity.source === Source.Wallet || identity.source === Source.WalletMix) && isWalletDomainSlug(identity.id)
+    );
+}
+
+async function resolveWalletDomainProfile(identityFromUrl: {
+    source: ProfilePageSource;
+    id: string;
+}): Promise<ResolvedProfile> {
+    const resolution = await resolveWalletDomainAddress(identityFromUrl.id);
+    if (resolution.kind === 'not-found') {
+        return { relatedProfile: EMPTY_WALLET_PROFILES, socialProfileResult: { kind: 'not-found' } };
+    }
+    if (resolution.kind === 'error') {
+        return { relatedProfile: EMPTY_WALLET_PROFILES, socialProfileResult: { kind: 'absent' } };
+    }
+
+    const resolvedIdentity: FireflyIdentity = {
+        source: identityFromUrl.source,
+        id: resolution.address,
+    };
+    const relatedProfile = await resolveRelatedProfiles({ source: identityFromUrl.source, id: resolution.address });
+    return { relatedProfile, socialProfileResult: { kind: 'absent' }, resolvedIdentity };
 }
 
 /**
@@ -206,7 +263,9 @@ export async function getProfilePageData(
     const identityFromUrl = resolveSpecialProfileIdentity({ source, id: urlId });
     const { relatedProfile, socialProfileResult, resolvedIdentity } = isCustomLensRouteId(identityFromUrl)
         ? await resolveCustomLensProfile(identityFromUrl, includeSocialProfile)
-        : await resolveProfile(identityFromUrl, includeSocialProfile);
+        : isWalletDomainRouteId(identityFromUrl)
+          ? await resolveWalletDomainProfile(identityFromUrl)
+          : await resolveProfile(identityFromUrl, includeSocialProfile);
 
     const profiles = formatFireflyProfilesFromWalletProfiles(relatedProfile) as FireflyProfile[];
     const identity = resolvedIdentity ?? fixIdentity(identityFromUrl, profiles);

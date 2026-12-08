@@ -27,8 +27,11 @@ interface ProfileSourceGroup {
 export function useProfileSourceGroups(identity: FireflyIdentity, identityFromUrl: FireflyIdentity) {
     const { profiles: initialProfiles } = useContext(ProfileContext);
     const isMyProfile = useIsMyRelatedProfile(identity.source, identity.id);
-    // Firefly can't look up a Lens custom-namespace route id; the resolved identity is its address.
-    const lookupIdentity = identity.source === Source.Lens ? identity : identityFromUrl;
+    // Firefly can't look up a Lens custom-namespace route id or a wallet domain slug; use the resolved address.
+    const lookupIdentity =
+        identity.source === Source.Lens || identity.source === Source.Wallet || identity.source === Source.WalletMix
+            ? identity
+            : identityFromUrl;
     const { data } = useQuery({
         queryKey: ['logged-in-firefly-profiles', lookupIdentity.source, lookupIdentity.id],
         // The Firefly tab loads its related profiles by uid on the server.

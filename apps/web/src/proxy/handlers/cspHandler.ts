@@ -84,6 +84,8 @@ function buildCSP(): string {
         'eth.llamarpc.com',
         'polygon.drpc.org',
         '*.alchemy.com',
+        // Domain name lookup (services/fetchAddressByEnsName.ts)
+        'api.web3.bio',
 
         // Hyperliquid
         'https://api.hyperliquid.xyz',

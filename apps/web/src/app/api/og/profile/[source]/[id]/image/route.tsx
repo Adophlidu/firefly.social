@@ -22,11 +22,13 @@ import { getPublicUrl } from '#/helpers/getPublicUrl.js';
 import { getSharerHandle } from '#/helpers/getSharerHandle.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isSocialSource, isWalletSource } from '#/helpers/isSource.js';
+import { isWalletDomainSlug, normalizeWalletDomainSlug } from '#/helpers/isWalletDomainSlug.js';
 import { OG_FALLBACK_AVATAR, OgImage as Image } from '#/helpers/og/OgImage.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { getAllRelatedProfileInfo } from '#/providers/firefly/endpoint/getAllRelatedProfileInfo.js';
 import { SourceSchema } from '#/schemas/Source.js';
+import { fetchAddressByEnsName } from '#/services/fetchAddressByEnsName.js';
 import { getAllRelatedProfilesWithDefault } from '#/services/getAllRelatedProfilesWithDefault.js';
 import { getSatoriFonts } from '#/services/getSatoriFonts.js';
 
@@ -281,11 +283,15 @@ function walletProfilesToAvatar(profiles: WalletProfiles) {
     return socialAvatar;
 }
 
+const DOMAIN_OG_CACHE_CONTROL = 'public, max-age=300, s-maxage=3600, stale-while-revalidate=3600';
+
 async function createProfileOpenGraphImageResponse({
     debug,
+    cacheControl = CACHE_AGE_INDEFINITE_ON_DISK,
     ...props
 }: ProfileOpenGraphImageProps & {
     debug?: boolean;
+    cacheControl?: string;
 }) {
     try {
         return new ImageResponse(await ProfileOpenGraphImage(props), {
@@ -294,7 +300,7 @@ async function createProfileOpenGraphImageResponse({
             debug,
             fonts: await getSatoriFonts(getFontPreferences(props.displayName)),
             headers: {
-                'Cache-Control': CACHE_AGE_INDEFINITE_ON_DISK,
+                'Cache-Control': cacheControl,
                 'X-Robots-Tag': 'noindex',
             },
         });
@@ -335,22 +341,30 @@ export const GET = compose(withRequestErrorHandler(), async (request: NextReques
         return createProxyImageResponse(getDefaultOgImageUrl());
     }
 
-    const identity = { source, id };
-    const profiles = await runInSafeAsync(() => getAllRelatedProfilesWithDefault(identity));
-
     if (isWalletSource(source)) {
-        const networkType = getAddressType(id);
+        const isDomainSlug = isWalletDomainSlug(id);
+        const normalizedSlug = isDomainSlug ? normalizeWalletDomainSlug(id) : id;
+        const resolvedAddress = isDomainSlug ? await runInSafeAsync(() => fetchAddressByEnsName(normalizedSlug)) : id;
+        if (!resolvedAddress) return createProxyImageResponse(getDefaultOgImageUrl());
+
+        const networkType = getAddressType(resolvedAddress);
         if (!networkType) return createProxyImageResponse(getDefaultOgImageUrl());
 
+        const profiles = await runInSafeAsync(() => getAllRelatedProfilesWithDefault({ source, id: resolvedAddress }));
+
         return createProfileOpenGraphImageResponse({
-            avatar: getStampAvatarByProfileId(Source.Wallet, id, OG_AVATAR_SIZE * 2),
-            displayName: formatAddress(id, 4),
+            avatar: getStampAvatarByProfileId(Source.Wallet, resolvedAddress, OG_AVATAR_SIZE * 2),
+            displayName: isDomainSlug ? normalizedSlug : formatAddress(resolvedAddress, 4),
             source: networkType,
             sources: walletProfilesToSources(profiles),
             sharerHandle,
             debug,
+            cacheControl: isDomainSlug ? DOMAIN_OG_CACHE_CONTROL : CACHE_AGE_INDEFINITE_ON_DISK,
         });
     }
+
+    const identity = { source, id };
+    const profiles = await runInSafeAsync(() => getAllRelatedProfilesWithDefault(identity));
 
     const profile = await runInSafeAsync(() =>
         resolveSocialMediaProvider(source as SocialSource).getProfileByIdOrHandle(id),

@@ -27,12 +27,12 @@ export default async function Page(props: Props) {
 
     // A Firefly-hosted wallet now lives on its account's Firefly profile (FW-8439).
     if (source === Source.Wallet) {
-        const [{ relatedProfile }, searchParams] = await Promise.all([
+        const [{ relatedProfile, identity }, searchParams] = await Promise.all([
             getProfilePageData(source, params.id),
             props.searchParams,
         ]);
         const category = searchParams[INTERNAL_PARAM] ? undefined : params.category;
-        const destination = resolveLegacyFireflyWalletUrl(params.id, category, relatedProfile);
+        const destination = resolveLegacyFireflyWalletUrl(identity.id, category, relatedProfile);
         if (destination) {
             permanentRedirect(appendSearchParams(destination, searchParams, [INTERNAL_PARAM]), RedirectType.replace);
         }

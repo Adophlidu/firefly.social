@@ -768,6 +768,9 @@ export enum SwapFromPage {
 export enum EnsNameSource {
     Eth = 'ens',
     Base = 'base.eth',
+    Linea = 'linea.eth',
+    Bnb = 'bnb',
+    Arb = 'arb',
     Sns = 'sns',
     Skr = 'seekerid',
 }
