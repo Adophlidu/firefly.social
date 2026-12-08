@@ -14,6 +14,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { toDisplayPerpsMarketName, toRawPerpsMarketName } from '#/components/Perps/marketSelection.js';
 import { fetchPerpsMarketSnapshot } from '#/components/Perps/perpsMarketSnapshot.js';
+import { createVisibleDelivery } from '#/helpers/createVisibleDelivery.js';
 import { capturePerpsEvent, formatPerpsTelemetryToken } from '#/providers/telemetry/capturePerpsEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 
@@ -37,6 +38,8 @@ export function usePerpsMarketData(selectedCoin: string) {
         let disposed = false;
         let subscription: { unsubscribe(): Promise<void> } | undefined;
         let retryTimer: ReturnType<typeof setTimeout> | undefined;
+        // Every frame rebuilds the whole market list, so a hidden page waits.
+        const delivery = createVisibleDelivery(setContexts);
         const connect = () => {
             client.subscriptions
                 .allDexsAssetCtxs((event) => {
@@ -44,7 +47,7 @@ export function usePerpsMarketData(selectedCoin: string) {
                         streamVersion.current += 1;
                         contextsSource.current = 'stream';
                         latestContextsByClient.set(client, event.ctxs);
-                        setContexts(event.ctxs);
+                        delivery.push(event.ctxs);
                     }
                 })
                 .then((value) => {
@@ -64,6 +67,7 @@ export function usePerpsMarketData(selectedCoin: string) {
         return () => {
             disposed = true;
             clearTimeout(retryTimer);
+            delivery.dispose();
             void subscription?.unsubscribe();
         };
     }, [client]);

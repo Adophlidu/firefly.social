@@ -160,4 +160,28 @@ describe('usePerpsMarketData', () => {
         act(() => stream.emit({ ctxs: [['', [ctx('64200')]]] }));
         await waitFor(() => expect(result.current.coinInfo?.assetCtx?.markPx).toBe('64200'));
     });
+
+    it('holds live frames while the page is hidden and shows the latest one on return', async () => {
+        mockMarketsQuery('resolved');
+        const stream = createSilentStream();
+        vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('snapshot unavailable')));
+        const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
+
+        const { result } = renderHook(() => usePerpsMarketData('BTC'), {
+            wrapper: createQueryClientWrapper(),
+        });
+        await waitFor(() => expect(stream.connected()).toBe(true));
+        act(() => stream.emit({ ctxs: [['', [ctx('64000')]]] }));
+        await waitFor(() => expect(result.current.coinInfo?.assetCtx?.markPx).toBe('64000'));
+
+        hidden.mockReturnValue(true);
+        act(() => stream.emit({ ctxs: [['', [ctx('64100')]]] }));
+        act(() => stream.emit({ ctxs: [['', [ctx('64200')]]] }));
+        expect(result.current.coinInfo?.assetCtx?.markPx).toBe('64000');
+
+        hidden.mockReturnValue(false);
+        act(() => void document.dispatchEvent(new Event('visibilitychange')));
+        expect(result.current.coinInfo?.assetCtx?.markPx).toBe('64200');
+        hidden.mockRestore();
+    });
 });

@@ -10,6 +10,7 @@ import { usePerpsClient } from '@dimensiondev/perps-react';
 import { useEffect, useMemo, useState } from 'react';
 
 import { FastL2Book, type FastL2Frame } from '#/components/Perps/fastL2Book.js';
+import { createVisibleDelivery } from '#/helpers/createVisibleDelivery.js';
 
 const FAST_L2_SNAPSHOT_TIMEOUT_MS = 3000;
 const FAST_L2_RETRY_DELAYS_MS = [0, 1000, 3000] as const;
@@ -49,6 +50,8 @@ export function usePerpsOrderBook(coin: string, stepIndex: number, maxRows: numb
         const publisher = createLatestRafThrottle<PerpsL2BookEvent>((event) => {
             if (!disposed) setBook(buildProcessedOrderBook(event));
         });
+        // Frames are incremental, so the book keeps applying them while hidden; only rendering waits.
+        const delivery = createVisibleDelivery<PerpsL2BookEvent>((event) => publisher.schedule(event));
         const clearTimers = () => {
             if (retryTimer) clearTimeout(retryTimer);
             if (snapshotTimer) clearTimeout(snapshotTimer);
@@ -67,7 +70,7 @@ export function usePerpsOrderBook(coin: string, stepIndex: number, maxRows: numb
             try {
                 const subscription = await client.subscriptions.l2Book(
                     { coin, ...getPerpsOrderBookSubscriptionParams(stepIndex) },
-                    (event) => publisher.schedule(event),
+                    (event) => delivery.push(event),
                 );
                 if (disposed) {
                     await subscription.unsubscribe().catch(() => undefined);
@@ -98,7 +101,7 @@ export function usePerpsOrderBook(coin: string, stepIndex: number, maxRows: numb
                                 clearTimeout(snapshotTimer);
                                 snapshotTimer = undefined;
                             }
-                            publisher.schedule(nextBook);
+                            delivery.push(nextBook);
                         } catch {
                             void recoverFast(attempt, attemptGeneration);
                         }
@@ -153,6 +156,7 @@ export function usePerpsOrderBook(coin: string, stepIndex: number, maxRows: numb
             disposed = true;
             generation += 1;
             clearTimers();
+            delivery.dispose();
             publisher.dispose();
             void unsubscribeFast();
             void standardSubscription?.unsubscribe();
