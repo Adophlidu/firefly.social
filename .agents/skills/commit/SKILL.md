@@ -18,4 +18,3 @@ disable-model-invocation: true
 - Scope is the app or package name: `web`, `wallet`, `chat`, `dm`, `ui`, `utils`, `constants`, `hooks`, `web3`, ...
 - First line at most 72 characters; English.
 - One commit per logical concern.
-- No AI attribution lines (`Co-Authored-By: Claude`, session links, ...).

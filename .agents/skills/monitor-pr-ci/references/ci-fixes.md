@@ -62,6 +62,6 @@ If the same failure exists on `origin/main` (verify by checking out `origin/main
 
 ## After a fix
 
-- Commit as `fix: resolve CI <check-name> failure` (several CI fixes can share one commit). No AI attribution lines.
+- Commit as `fix: resolve CI <check-name> failure` (several CI fixes can share one commit).
 - Push to the PR branch. Never force-push or amend.
 - Wait about 30 seconds for CI to restart, then go back to polling.

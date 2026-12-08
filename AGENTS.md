@@ -91,7 +91,6 @@ Call sites in `apps/*` use `@dimensiondev/ui` components and their variants/prop
 
 - Base branch is `origin/main`. Never commit on `main` or `released`; create a `feat/...`, `fix/...`, `chore/...` or `refactor/...` branch first.
 - Commit messages and PR titles use `type(scope): description`. When the work has a Jira issue, append its key to the PR title: `fix(web): description (FW-1234)`.
-- No AI attribution lines in commit messages or PR bodies.
 - Run `npx prettier --write` on the files you changed (and `pnpm lingui` when strings changed) before committing; the maintenance bot only formats `main` and `released`, not PR branches.
 - Adding an env var: declare it in the app's schema in `packages/envs/src/<app>.ts`, then add the value to the local env file (`.env.local` / `apps/web/.env.local`) and to the Vercel project; ask before editing `.env*` files.
 - Adding a page: apps/web routes live under `src/app/[locale]/<group>/` (groups in `docs/domain.md` §9) and may need entries in `src/proxy.ts`; apps/wallet routes are flat files under `src/routes/` and the router plugin regenerates `routeTree.gen.ts` on `dev`.

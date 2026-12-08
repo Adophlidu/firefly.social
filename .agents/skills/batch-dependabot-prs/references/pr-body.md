@@ -1,6 +1,6 @@
 # Batch Dependabot PR body
 
-Reproduce the repo PR template structure (passing `--body` replaces GitHub's auto-fill). No Jira line unless there is a real `FW-XXXX`. No AI attribution.
+Reproduce the repo PR template structure (passing `--body` replaces GitHub's auto-fill). No Jira line unless there is a real `FW-XXXX`.
 
 ```markdown
 ## Description

@@ -26,6 +26,5 @@ Detail lives in [references/workflow.md](references/workflow.md) and [references
 
 - Run only when the user asks. This skill pushes and closes shared PRs.
 - Base is always `origin/main`. Never commit on `main` / `released`.
-- No AI attribution in the commit or PR body (`AGENTS.md`).
 - Never tick "Manually verified" for the user.
 - Do not merge the batch PR unless the user asks.

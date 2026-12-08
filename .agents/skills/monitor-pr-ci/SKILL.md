@@ -50,7 +50,7 @@ When the iteration's threads are done: commit the code changes together as `fix:
 
 ## Rules
 
-- Never force-push or amend. Each fix round is a new commit with no AI attribution lines.
+- Never force-push or amend. Each fix round is a new commit.
 - Do not re-run CI jobs (`gh run rerun`) unless the user asks.
 - Track which threads you have handled so later iterations do not redo them.
 - Abort only if `gh` is unauthenticated, the PR does not exist, or it is closed or merged.

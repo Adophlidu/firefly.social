@@ -12,7 +12,7 @@ The body template is in `references/pr-body.md`.
 
 ## Steps
 
-1. Commit the changes following the `commit` skill (branch check, typecheck and lint, staged diff review, `type(scope): description`). Run a review pass on the diff first (`code-review-pr` has the Firefly checklist) and fix confirmed findings. If already committed, skip to the next step. If a check fails for a reason unrelated to this change, tell the user instead of bypassing it.
+1. Commit the changes following the `commit` skill (branch check, staged diff review, `type(scope): description`), with the verification overrides below. Run a review pass on the diff first (`code-review-pr` has the Firefly checklist) and fix confirmed findings. If already committed, skip to the next step. If a check fails for a reason unrelated to this change, tell the user instead of bypassing it.
 2. Push: `git push -u origin <branch>`.
 3. Extract context from the conversation (below) before writing anything.
 4. Open the PR:
@@ -24,6 +24,13 @@ The body template is in `references/pr-body.md`.
     Title: same format as the commit message, at most 72 characters, with the Jira key appended when there is one: `feat(wallet): support new chain (FW-1234)`. Body: fill in `references/pr-body.md`.
 
 5. Show the PR URL to the user (`open <PR_URL>` on macOS is fine).
+
+## Verification (speed)
+
+This skill overrides the `commit` skill's check list:
+
+- **Never** run ESLint: no `pnpm lint`, `pnpm lint:ci`, `eslint`, or editor lint. Leave lint to CI.
+- **Optional:** `npx prettier --write` on changed files, and/or `pnpm typecheck`, when the diff makes them useful (e.g. formatting drifted, or TypeScript-heavy changes). Skip both when the change is small or already clean; do not block the PR on running them.
 
 ## Extracting context
 
@@ -41,4 +48,3 @@ Read back through the conversation and pull out what the diff alone does not say
 - The base branch is always `main`. `released` is a deployment branch, never a PR base.
 - CI checks the title format (`amannn/action-semantic-pull-request`) and the Jira key (`.github/workflows/pr-lint.yml`). Prefer an `FW-XXXX` in the title when there is a ticket. Without a key the workflow labels the PR `no-jira` and stays green; do not invent a ticket number.
 - Never tick the "Manually verified" box on the user's behalf.
-- No AI attribution lines in commits or the PR body (see `AGENTS.md`).
