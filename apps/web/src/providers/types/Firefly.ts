@@ -2422,6 +2422,25 @@ export interface PerpsNotification {
     notificationId: string;
 }
 
+/**
+ * A Firefly system message: an `announcement` row, or a v2 row of a type this
+ * client does not know, reduced to the text every client can show (MX-19423).
+ */
+export interface AnnouncementNotification {
+    source: Source.Firefly;
+    type: SocialNotificationType.Announcement;
+    data: {
+        /** `announcement` for real announcement rows, `fallback` for rows of an unknown type. */
+        variant: 'announcement' | 'fallback';
+        title?: string;
+        body?: string;
+        /** Only http(s) URLs survive formatting. */
+        linkUrl?: string;
+    };
+    timestamp: number;
+    notificationId: string;
+}
+
 /** A row of `GET /v2/notifications`: payload fields at the top level plus type metadata. */
 export interface V2NotificationRow {
     mainType: string;

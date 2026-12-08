@@ -4,6 +4,7 @@ import { ChatIcon } from '@dimensiondev/icons/ChatIcon';
 import { DollarCircleIcon } from '@dimensiondev/icons/DollarCircleIcon';
 import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
 import { LayersIcon } from '@dimensiondev/icons/LayersIcon';
+import { NotificationIcon } from '@dimensiondev/icons/NotificationIcon';
 import { PerpetualsIcon } from '@dimensiondev/icons/PerpetualsIcon';
 import { PredictionsIcon } from '@dimensiondev/icons/PredictionsIcon';
 import { RepostIcon } from '@dimensiondev/icons/RepostIcon';
@@ -41,6 +42,7 @@ export const resolveNotificationIcon = createLookupTableResolver<
         [NotificationType.PerpsLiquidated]: PerpetualsIcon,
         [NotificationType.PerpsSl]: PerpetualsIcon,
         [NotificationType.PerpsTp]: PerpetualsIcon,
+        [NotificationType.Announcement]: NotificationIcon,
     },
     null,
 );

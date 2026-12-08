@@ -32,7 +32,11 @@ export type UnifiedNotificationType =
     | { kind: 'firefly'; type: NotificationType }
     | { kind: 'swapQuote' }
     | { kind: 'farcaster'; notificationType: FireflyNotificationType }
-    | { kind: 'lens'; type: LensNotificationType };
+    | { kind: 'lens'; type: LensNotificationType }
+    /** Firefly `announcement` rows: rendered from their title/body/link. */
+    | { kind: 'announcement' }
+    /** A main type this client does not know: rendered like an announcement when it carries text. */
+    | { kind: 'unknown' };
 
 const LENS_SUBTYPE_TO_TYPE: Record<string, LensNotificationType> = {
     likes: NotificationType.Reaction,
@@ -66,10 +70,18 @@ const MAIN_TYPE_TO_FIREFLY_TYPE: Record<string, NotificationType> = {
 };
 
 /**
+ * Main types the `all` query returns that web deliberately does not render:
+ * `swaps`/`tokens` have no tab or renderer. They must not reach the
+ * unknown-type fallback.
+ */
+const SKIPPED_MAIN_TYPES = new Set(['swaps', 'tokens']);
+
+/**
  * Resolves a v2 notification row's `mainType`/`subType` pair to the client
- * notification shape it should be formatted into. Unknown combinations return
- * null: the backend never rejects unknown types, so unannounced rows (and the
- * untabbed `swaps`/`tokens` types) are dropped instead of rendered unhandled.
+ * notification shape it should be formatted into. A known main type with an
+ * unknown subType, and the skipped main types, return null (dropped). Any
+ * other main type resolves to `unknown`, so a type the backend adds later still
+ * shows its title/body instead of disappearing (MX-19423).
  */
 export function resolveUnifiedNotificationType(mainType: string, subType: string): UnifiedNotificationType | null {
     switch (mainType) {
@@ -84,9 +96,12 @@ export function resolveUnifiedNotificationType(mainType: string, subType: string
         }
         case 'quote':
             return { kind: 'swapQuote' };
+        case 'announcement':
+            return { kind: 'announcement' };
         default: {
+            if (SKIPPED_MAIN_TYPES.has(mainType)) return null;
             const type = MAIN_TYPE_TO_FIREFLY_TYPE[mainType];
-            return type !== undefined ? { kind: 'firefly', type } : null;
+            return type !== undefined ? { kind: 'firefly', type } : { kind: 'unknown' };
         }
     }
 }

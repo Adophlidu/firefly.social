@@ -104,7 +104,8 @@ export const FireflyNotifications = memo<FireflyNotificationsProps>(function Fir
         // Every v2 source of the tab; the popover filter applies client-side.
         // The key carries the fid so connecting Farcaster refetches.
         NOTIFICATION_TAB_V2_QUERIES[tab].forEach((v2Query, index) => {
-            const fid = v2Query.mainTypes.includes('farcaster') ? farcasterFid : undefined;
+            const needsFid = v2Query.mainTypes.includes('farcaster') || v2Query.mainTypes.includes('all');
+            const fid = needsFid ? farcasterFid : undefined;
             sources.push({ key: `v2-${index}${fid ? `-${fid}` : ''}`, v2Query, fid });
         });
 

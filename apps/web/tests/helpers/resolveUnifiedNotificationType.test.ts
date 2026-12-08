@@ -80,13 +80,22 @@ describe('resolveUnifiedNotificationType', () => {
         });
     });
 
-    test('returns null for unknown or untabbed types', () => {
+    test('resolves announcement rows', () => {
+        expect(resolveUnifiedNotificationType('announcement', 'announcement')).toEqual({ kind: 'announcement' });
+    });
+
+    test('resolves unknown main types to the generic fallback', () => {
+        expect(resolveUnifiedNotificationType('perps_near_liq', 'perps_near_liq')).toEqual({ kind: 'unknown' });
+        expect(resolveUnifiedNotificationType('brand_new', 'brand_new')).toEqual({ kind: 'unknown' });
+    });
+
+    test('returns null for skipped types and unknown subTypes of known protocols', () => {
+        // `all` returns these, but web has no renderer for them; they must not
+        // reach the unknown-type fallback.
         expect(resolveUnifiedNotificationType('swaps', 'swaps')).toBeNull();
         expect(resolveUnifiedNotificationType('tokens', 'change')).toBeNull();
         expect(resolveUnifiedNotificationType('farcaster', 'collect')).toBeNull();
         expect(resolveUnifiedNotificationType('lens', 'collect')).toBeNull();
-        expect(resolveUnifiedNotificationType('perps_near_liq', 'perps_near_liq')).toBeNull();
-        expect(resolveUnifiedNotificationType('brand_new', 'brand_new')).toBeNull();
     });
 });
 
@@ -103,18 +112,8 @@ describe('NOTIFICATION_TAB_V2_QUERIES', () => {
         }
     });
 
-    test('All requests an explicit union that excludes the untabbed types', () => {
-        const mainTypes = NOTIFICATION_TAB_V2_QUERIES[NotificationTab.All][0].mainTypes;
-        expect(mainTypes).toContain('copyTrade');
-        expect(mainTypes).toContain('rank_reward');
-        expect(mainTypes).toContain('polymarket_reward');
-        expect(mainTypes).not.toContain('swaps');
-        expect(mainTypes).not.toContain('tokens');
-        // Tips and schedule keep coming from their v1 endpoints.
-        expect(mainTypes).not.toContain('token_tips');
-        expect(mainTypes).not.toContain('schedule_posts');
-        // The backend always excludes lens rows from v2.
-        expect(mainTypes).not.toContain('lens');
+    test('All requests every type, the query every client sends (MX-19423)', () => {
+        expect(NOTIFICATION_TAB_V2_QUERIES[NotificationTab.All]).toEqual([{ mainTypes: ['all'], subTypes: ['all'] }]);
     });
 
     test('Me splits into two sources to avoid the mainTypes×subTypes cross-product', () => {

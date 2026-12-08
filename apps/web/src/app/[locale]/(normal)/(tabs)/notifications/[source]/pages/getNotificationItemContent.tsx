@@ -1,6 +1,7 @@
 import { UNIFIED_NOTIFICATION_TYPES } from '@dimensiondev/constants/computed';
 import { NotificationType, Source } from '@dimensiondev/enums';
 
+import { AnnouncementNotificationItem } from '#/components/Notification/AnnouncementNotificationItem.js';
 import { CopyTradeNotificationItem } from '#/components/Notification/CopyTradeNotificationItem.js';
 import { NotificationItem } from '#/components/Notification/NotificationItem.js';
 import { PerpsNotificationItem } from '#/components/Notification/PerpsNotificationItem.js';
@@ -11,6 +12,7 @@ import { SwapQuoteNotificationItem } from '#/components/Notification/SwapQuoteNo
 import { TipsNotificationItem } from '#/components/Notification/TipsNotificationItem.js';
 import { UnifiedNotificationItem } from '#/components/Notification/UnifiedNotificationItem.js';
 import type {
+    AnnouncementNotification,
     CopyTradeNotification,
     LikeSwapNotification,
     PerpsNotification,
@@ -40,6 +42,15 @@ export function getNotificationItemContent(index: number, notification: Notifica
     if (notification.type === NotificationType.Schedule) {
         return (
             <ScheduleNotificationItem key={notification.notificationId} data={notification as ScheduleNotification} />
+        );
+    }
+
+    if (notification.type === NotificationType.Announcement) {
+        return (
+            <AnnouncementNotificationItem
+                key={notification.notificationId}
+                notification={notification as AnnouncementNotification}
+            />
         );
     }
 
@@ -98,6 +109,7 @@ export function getNotificationItemContent(index: number, notification: Notifica
     type SocialNotification = Exclude<
         NotificationObject,
         | UnifiedNotification
+        | AnnouncementNotification
         | TipsNotification
         | ScheduleNotification
         | PolymarketRewardNotification

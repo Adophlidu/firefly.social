@@ -678,6 +678,8 @@ export enum NotificationType {
     PerpsLiquidated = 'perps_liquidated',
     PerpsSl = 'perps_sl',
     PerpsTp = 'perps_tp',
+    /** A Firefly system message (`announcement` rows, and v2 rows of a type this client does not know). */
+    Announcement = 'announcement',
 }
 
 // --- Wallet, tokens & swap ---

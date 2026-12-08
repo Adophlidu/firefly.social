@@ -1,4 +1,4 @@
-import { NotificationType } from '@dimensiondev/enums';
+import { NotificationType, Source } from '@dimensiondev/enums';
 import { describe, expect, test } from 'vitest';
 
 import { formatUnifiedNotificationRow } from '#/providers/firefly/formatUnifiedNotificationRow.js';
@@ -72,5 +72,68 @@ describe('formatUnifiedNotificationRow', () => {
 
         expect(formatted?.timestamp).toBe(1762920000000);
         expect(formatted?.notificationId).toBe(`rank_reward-rank_reward-1762920000000-`);
+    });
+    test('formats an announcement row', () => {
+        const row: V2NotificationRow = {
+            notificationId: 'announcement:service-update-2026-12',
+            mainType: 'announcement',
+            subType: 'announcement',
+            title: 'Firefly 服务公告',
+            post_body: '查看本次服务更新详情 https://firefly.social/example',
+            link_url: 'https://firefly.social/example',
+            created_at: '2026-12-07T03:00:00Z',
+        };
+
+        expect(formatUnifiedNotificationRow(row)).toEqual({
+            source: Source.Firefly,
+            notificationId: 'announcement:service-update-2026-12',
+            type: NotificationType.Announcement,
+            data: {
+                variant: 'announcement',
+                title: 'Firefly 服务公告',
+                body: '查看本次服务更新详情 https://firefly.social/example',
+                linkUrl: 'https://firefly.social/example',
+            },
+            timestamp: new Date('2026-12-07T03:00:00Z').getTime(),
+        });
+    });
+
+    test('shows an unknown type through its title and body', () => {
+        const formatted = formatUnifiedNotificationRow({
+            mainType: 'brand_new',
+            subType: 'brand_new',
+            post_body: 'Something new happened',
+            created_at: '2026-12-07T03:00:00Z',
+        });
+
+        expect(formatted?.type).toBe(NotificationType.Announcement);
+        expect(formatted).toMatchObject({
+            data: { variant: 'fallback', title: undefined, body: 'Something new happened' },
+        });
+    });
+
+    test('drops an unknown type with neither title nor body', () => {
+        expect(formatUnifiedNotificationRow({ mainType: 'brand_new', subType: 'brand_new', title: '  ' })).toBeNull();
+    });
+
+    test('keeps only http(s) link urls', () => {
+        const formatted = formatUnifiedNotificationRow({
+            mainType: 'announcement',
+            subType: 'announcement',
+            title: 'Hi',
+            link_url: 'javascript:alert(1)',
+        });
+
+        expect(formatted).toMatchObject({ data: { linkUrl: undefined } });
+    });
+
+    test('drops the types web skips on purpose', () => {
+        // Tips and schedule posts render from their v1 endpoints; swaps/tokens
+        // have no renderer. A title must not pull them into the fallback.
+        for (const mainType of ['token_tips', 'schedule_posts', 'swaps', 'tokens']) {
+            expect(
+                formatUnifiedNotificationRow({ mainType, subType: mainType, title: 'x', tx_hash: '0x1' }),
+            ).toBeNull();
+        }
     });
 });

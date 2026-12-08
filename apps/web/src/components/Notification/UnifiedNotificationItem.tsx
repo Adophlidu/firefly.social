@@ -373,6 +373,7 @@ export const UnifiedNotificationItem = memo<UnifiedNotificationItemProps>(functi
         case NotificationType.PerpsLiquidated:
         case NotificationType.PerpsSl:
         case NotificationType.PerpsTp:
+        case NotificationType.Announcement:
         case NotificationType.Quote:
         case NotificationType.Reaction:
         case NotificationType.Schedule:

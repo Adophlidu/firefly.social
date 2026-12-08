@@ -115,6 +115,7 @@ import { LockIcon } from '#/LockIcon.js';
 import { LogOutIcon } from '#/LogOutIcon.js';
 import { MailIcon } from '#/MailIcon.js';
 import { MaximizeIcon } from '#/MaximizeIcon.js';
+import { MegaphoneIcon } from '#/MegaphoneIcon.js';
 import { MenuIcon } from '#/MenuIcon.js';
 import { MicrophoneIcon } from '#/MicrophoneIcon.js';
 import { MinimizeIcon } from '#/MinimizeIcon.js';
@@ -900,6 +901,13 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         source: 'firefly',
         category: 'arrows',
         keywords: ['expand', 'fullscreen'],
+    },
+    {
+        name: 'megaphone',
+        component: MegaphoneIcon,
+        source: 'firefly',
+        category: 'social',
+        keywords: ['announcement', 'broadcast', 'notice', 'news', 'campaign'],
     },
     {
         name: 'menu',

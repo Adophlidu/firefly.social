@@ -22,6 +22,7 @@ function shouldSkipNotification(notification: Notification) {
         notification.type === NotificationType.PerpsLiquidated ||
         notification.type === NotificationType.PerpsSl ||
         notification.type === NotificationType.PerpsTp ||
+        notification.type === NotificationType.Announcement ||
         UNIFIED_NOTIFICATION_TYPES.includes(notification.type as NotificationType)
     );
 }
@@ -98,6 +99,7 @@ export function patchNotificationQueryDataOnPost(_source: Source, patcher: PostP
             case NotificationType.PerpsLiquidated:
             case NotificationType.PerpsSl:
             case NotificationType.PerpsTp:
+            case NotificationType.Announcement:
                 break;
             default:
                 safeUnreachable(type);
@@ -171,6 +173,7 @@ export function patchNotificationQueryDataOnAuthor(_source: Source, patcher: Pro
             case NotificationType.PerpsLiquidated:
             case NotificationType.PerpsSl:
             case NotificationType.PerpsTp:
+            case NotificationType.Announcement:
                 break;
             default:
                 safeUnreachable(type);

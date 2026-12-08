@@ -405,30 +405,16 @@ export interface NotificationV2Query {
 /**
  * v2 queries issued per tab. Me and Reactions split into two sources because the
  * backend ANDs mainTypes with subTypes (a single `farcaster` × `reply` source
- * could never return the pure Firefly `quote` rows). `All` lists an explicit union
- * so untabbed main types (`swaps`, `tokens`, ...) never reach a renderer. Tips and
- * schedule posts are absent on purpose: their v1 endpoints carry the richer
- * payloads (draft content, tip context) those rows render from. The backend
- * always excludes lens rows from v2, so no tab queries `lens`; the Lens tab
- * merges the direct Lens provider instead.
+ * could never return the pure Firefly `quote` rows). `All` asks for every type
+ * (`mainTypes=all&subTypes=all`, the query every client sends, MX-19423); the
+ * row formatter drops the types web skips on purpose (`swaps`, `tokens`, and
+ * tips/schedule posts, whose v1 endpoints carry the richer payloads those rows
+ * render from) and shows unknown types as a generic system message. The
+ * backend always excludes lens rows from v2, so the Lens tab merges the direct
+ * Lens provider instead.
  */
 export const NOTIFICATION_TAB_V2_QUERIES: Record<MergedNotificationTab, NotificationV2Query[]> = {
-    [NotificationTab.All]: [
-        {
-            mainTypes: [
-                'farcaster',
-                'like',
-                'quote',
-                'copyTrade',
-                'rank_reward',
-                'polymarket_reward',
-                'perps_filled',
-                'perps_liquidated',
-                'perps_sl',
-                'perps_tp',
-            ],
-        },
-    ],
+    [NotificationTab.All]: [{ mainTypes: ['all'], subTypes: ['all'] }],
     [NotificationTab.Me]: [
         { mainTypes: ['farcaster'], subTypes: ['reply', 'comment', 'mention', 'quote'] },
         { mainTypes: ['quote'] },

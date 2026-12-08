@@ -291,6 +291,18 @@ def _():
     ]
 
 
+@icon('megaphone', 'social', ['announcement', 'broadcast', 'notice', 'news', 'campaign'])
+def _():
+    # A hand horn: a notched mouthpiece, a flared bell, a grip below and one
+    # pixel-dash of sound ahead of the bell.
+    return [
+        box(3, 9.25, 7, 14.75),
+        shape('M7 9.25L17 4.5V19.5L7 14.75Z'),
+        link('M5 14.75V19.5H8.5V15.46'),
+        mark('M20.25 11.125V12.875'),
+    ]
+
+
 @icon('lock', 'security', ['private', 'protected'])
 def _():
     return [link('M8 10.5V7A4 4 0 0 1 16 7V10.5'), box(4.5, 10.5, 19.5, 20.5), mark('M12 14V17')]

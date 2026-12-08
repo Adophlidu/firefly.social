@@ -194,6 +194,11 @@
         "category": "status",
         "keywords": ["alarm", "emergency", "hack", "police", "alert"]
     },
+    "megaphone": {
+        "source": "firefly",
+        "category": "social",
+        "keywords": ["announcement", "broadcast", "notice", "news", "campaign"]
+    },
     "lock": {
         "source": "firefly",
         "category": "security",

@@ -69,6 +69,7 @@ export function setProfileActionStatus(
                         notification.type === NotificationType.PerpsLiquidated ||
                         notification.type === NotificationType.PerpsSl ||
                         notification.type === NotificationType.PerpsTp ||
+                        notification.type === NotificationType.Announcement ||
                         UNIFIED_NOTIFICATION_TYPES.includes(notification.type as NotificationType)
                     )
                         return true;

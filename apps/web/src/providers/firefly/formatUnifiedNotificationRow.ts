@@ -4,12 +4,12 @@ import { formatFireflyNotification } from '#/helpers/formatFireflyNotification.j
 import { resolveUnifiedNotificationType } from '#/helpers/resolveUnifiedNotificationType.js';
 import { normalizeCast, normalizeUser } from '#/providers/firefly/farcaster-hub-v3/normalizeFarcasterHubV3.js';
 import type {
+    AnnouncementNotification,
     CopyTradeNotification,
     LikeSwapNotification,
     PerpsNotification,
     PolymarketRewardNotification,
     SwapQuoteNotification,
-    TipsNotification,
     UnifiedNotification,
     V2NotificationRow,
 } from '#/providers/types/Firefly.js';
@@ -85,6 +85,41 @@ function createLensProfile(row: V2NotificationRow): Profile | null {
     };
 }
 
+function readHttpUrl(row: V2NotificationRow, key: string): string | undefined {
+    const value = readString(row, key);
+    if (!value) return undefined;
+
+    try {
+        const url = new URL(value);
+        return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : undefined;
+    } catch {
+        return undefined;
+    }
+}
+
+/**
+ * Announcement rows, and rows of a type this client does not know, render
+ * their `title`/`post_body` (the fields every client agreed to show for
+ * unknown types). A row with neither has nothing to show and is dropped.
+ */
+function formatAnnouncementRow(
+    row: V2NotificationRow,
+    variant: AnnouncementNotification['data']['variant'],
+    timestamp: number | undefined,
+    notificationId: string,
+): AnnouncementNotification | null {
+    const title = readString(row, 'title')?.trim();
+    const body = readString(row, 'post_body')?.trim();
+    if (!title && !body) return null;
+    return {
+        source: Source.Firefly,
+        notificationId: readString(row, 'notificationId') ?? notificationId,
+        type: NotificationType.Announcement,
+        data: { variant, title, body, linkUrl: readHttpUrl(row, 'link_url') },
+        timestamp: timestamp ?? 0,
+    };
+}
+
 function formatFarcasterRow(row: V2NotificationRow, notificationType: number, timestamp: number | undefined) {
     const formatted = formatFireflyNotification('', {
         notificationType,
@@ -129,6 +164,10 @@ export function formatUnifiedNotificationRow(row: V2NotificationRow): Notificati
                 timestamp: timestamp ?? 0,
             };
         }
+        case 'announcement':
+            return formatAnnouncementRow(row, 'announcement', timestamp, notificationId);
+        case 'unknown':
+            return formatAnnouncementRow(row, 'fallback', timestamp, notificationId);
         case 'swapQuote': {
             if (!user) return null;
             return {
@@ -174,16 +213,11 @@ export function formatUnifiedNotificationRow(row: V2NotificationRow): Notificati
                         timestamp: timestamp ?? 0,
                     } satisfies PolymarketRewardNotification;
                 }
-                case NotificationType.Tips: {
-                    if (!readString(row, 'tx_hash')) return null;
-                    return {
-                        source: Source.Firefly,
-                        notificationId,
-                        type: NotificationType.Tips,
-                        data: row as unknown as TipsNotification['data'],
-                        timestamp: timestamp ?? 0,
-                    } satisfies TipsNotification;
-                }
+                case NotificationType.Tips:
+                    // Tips keep coming from the v1 endpoint, which carries the tip
+                    // context this row lacks; the All tab merges that source, so
+                    // rendering the v2 row too would duplicate it.
+                    return null;
                 case NotificationType.LikeSwap: {
                     // The stored anchor is `reaction_id` on the legacy shape and
                     // `post_id` (the swap tx hash) on rows from the current
@@ -220,6 +254,9 @@ export function formatUnifiedNotificationRow(row: V2NotificationRow): Notificati
                         timestamp: timestamp ?? 0,
                     } satisfies UnifiedNotification;
                 }
+                case NotificationType.Announcement:
+                    // Announcements resolve to their own kind, never to `firefly`.
+                    return null;
                 case NotificationType.Schedule:
                     // Schedule notifications keep coming from the per-task v1
                     // endpoint, which carries the draft content this row lacks.
