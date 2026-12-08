@@ -7919,9 +7919,6 @@ msgstr "分享链接无法预加载"
 msgid "Scheduled Post"
 msgstr "定时帖"
 
-msgid "Connect your wallet to unlock all features"
-msgstr "连接钱包以解锁全部功能"
-
 msgid "Suspected malicious address found."
 msgstr "发现疑似恶意地址。"
 

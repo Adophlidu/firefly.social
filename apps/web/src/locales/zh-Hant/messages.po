@@ -7919,9 +7919,6 @@ msgstr "分享連結無法預覽"
 msgid "Scheduled Post"
 msgstr "預約貼文"
 
-msgid "Connect your wallet to unlock all features"
-msgstr "連接錢包以解鎖所有功能"
-
 msgid "Suspected malicious address found."
 msgstr "發現疑似惡意地址。"
 

@@ -7919,9 +7919,6 @@ msgstr "공유 링크 미리보기를 찾을 수 없습니다"
 msgid "Scheduled Post"
 msgstr "예약 게시물"
 
-msgid "Connect your wallet to unlock all features"
-msgstr "지갑을 연결하여 모든 기능을 사용하세요"
-
 msgid "Suspected malicious address found."
 msgstr "악성 주소가 의심됩니다."
 

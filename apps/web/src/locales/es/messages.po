@@ -7961,9 +7961,6 @@ msgstr "No se encontró una vista previa para el enlace compartido"
 msgid "Scheduled Post"
 msgstr "Publicación Programada"
 
-msgid "Connect your wallet to unlock all features"
-msgstr "Conecta tu monedero para desbloquear todas las funciones"
-
 msgid "Suspected malicious address found."
 msgstr "Se ha detectado una dirección posiblemente maliciosa."
 

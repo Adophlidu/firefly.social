@@ -7919,9 +7919,6 @@ msgstr "共有リンクのプレビューが見つかりません"
 msgid "Scheduled Post"
 msgstr "予約投稿"
 
-msgid "Connect your wallet to unlock all features"
-msgstr "ウォレットを接続して全機能をロック解除"
-
 msgid "Suspected malicious address found."
 msgstr "疑わしい悪意のあるアドレスが検出されました。"
 

@@ -7960,9 +7960,6 @@ msgstr "No preview found for shared link"
 msgid "Scheduled Post"
 msgstr "Scheduled Post"
 
-msgid "Connect your wallet to unlock all features"
-msgstr "Connect your wallet to unlock all features"
-
 msgid "Suspected malicious address found."
 msgstr "Suspected malicious address found."
 
