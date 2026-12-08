@@ -73,10 +73,5 @@
         "staging": "https://onramp.firefly.social",
         "canary": "https://onramp.firefly.social",
         "production": "https://onramp.firefly.social"
-    },
-    "/firefly-is-back": {
-        "staging": "https://firefly-campaigns.vercel.app/campaigns-iframe/firefly-is-back",
-        "canary": "https://firefly-campaigns.vercel.app/campaigns-iframe/firefly-is-back",
-        "production": "https://firefly-campaigns.firefly.social/campaigns-iframe/firefly-is-back"
     }
 }
