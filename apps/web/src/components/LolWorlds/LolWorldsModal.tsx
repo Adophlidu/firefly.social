@@ -10,7 +10,7 @@ export const LolWorldsModal = memo(function LolWorldsModal() {
     return (
         <RoutedActivityIframeModal
             dark
-            src={urlcat(SITE_URL, '/lol-worlds-iframe')}
+            src={urlcat(SITE_URL, '/campaigns-iframe/lol-worlds')}
             title="LoL Worlds 2026 Prediction"
         />
     );

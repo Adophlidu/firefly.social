@@ -9,7 +9,7 @@ One Next.js app that hosts every new Firefly campaign. The root `AGENTS.md` desc
 - `theme.css` is Tailwind v4 with `source(none)` + `@source './'`: only classes inside the campaign folder are generated.
 - i18n is **next-intl**, not Lingui: `messages/{en,zh-Hans,zh-Hant}.json` per campaign, same keys in each.
 - Env comes from `@dimensiondev/envs/campaigns`, shared by all campaigns. Keep new keys optional, or one campaign's missing key breaks the others' build.
-- Telemetry: `src/shared/telemetry.ts` has the events every campaign reports; the `activity` parameter tells campaigns apart.
+- Telemetry: `src/shared/telemetry.ts` has the events every campaign reports; the `activity` parameter tells campaigns apart. `lol-worlds` keeps its own enum from when it was a separate app (dictionary platform `lol-worlds-2026`).
 
 ## Start a campaign
 
@@ -25,9 +25,10 @@ The backend `offline_time` replaces the page on firefly.social with the "ended" 
 
 ## Campaigns to borrow from
 
-| Folder | What it has                                                                                                                                                  |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `gta6` | Polymarket market cards with live odds (no sign-in), odds ticker, countdown that follows the backend activity, CSS-only motion with reduced-motion fallbacks |
+| Folder       | What it has                                                                                                                                                                                                                         |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gta6`       | Polymarket market cards with live odds (no sign-in), odds ticker, countdown that follows the backend activity, CSS-only motion with reduced-motion fallbacks                                                                        |
+| `lol-worlds` | Points contest: sign-up dialog with a wallet balance check, personal dashboard, paginated leaderboard with an own-rank bar, prize table, esports match list with live Polymarket prices over WebSocket. Backend: `/v1/lol-worlds/*` |
 
 ## Deploy
 

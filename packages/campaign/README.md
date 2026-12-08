@@ -1,6 +1,6 @@
 # @dimensiondev/campaign
 
-The runtime shared by Firefly's campaign microsites (`apps/campaigns`, `apps/lol-worlds-2026`, `apps/cs2-major-2026`; `apps/hotpot` uses only its `bridge/` helpers). It ships source (no build step); Next transpiles it. Layer 1.5: only apps import it.
+The runtime shared by Firefly's campaign microsites (`apps/campaigns`, `apps/cs2-major-2026`; `apps/hotpot` uses only its `bridge/` helpers). It ships source (no build step); Next transpiles it. Layer 1.5: only apps import it.
 
 New campaigns are folders in `apps/campaigns`; the older ones are Next.js sites with their own Vercel project and `basePath`. Either way the page is embedded on firefly.social through an apps/web rewrite and opened top-level inside the Firefly app WebView. Everything that does not depend on the campaign itself lives here; an app keeps only its pages, components, campaign services, telemetry events, messages and theme.
 

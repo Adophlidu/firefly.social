@@ -26,6 +26,7 @@
         { "path": "../../packages/constants" },
         { "path": "../../packages/enums" },
         { "path": "../../packages/envs" },
+        { "path": "../../packages/exception-tracker" },
         { "path": "../../packages/icons" },
         { "path": "../../packages/iframe-bridge" },
         { "path": "../../packages/native-bridge" },
