@@ -38,7 +38,7 @@ describe('resolveSignedOutPromo', () => {
         '/perpetuals/BTC',
         '/world-cup',
         '/firefly-hotpot',
-        '/firefly-is-back',
+        '/event/firefly-is-back',
         '/intent/compose',
         '/event/fifa',
         '/profile',

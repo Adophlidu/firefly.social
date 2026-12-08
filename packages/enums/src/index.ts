@@ -305,7 +305,6 @@ export enum PageRoute {
     Signup = '/signup',
     WorldCup = '/world-cup',
     FireflyHotpot = '/firefly-hotpot',
-    FireflyIsBack = '/firefly-is-back',
     PredictionCategory = '/predictions/category',
     Perpetuals = '/perpetuals',
     PrivacyPolicy = '/privacy-policy',

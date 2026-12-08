@@ -67,6 +67,17 @@ export const redirectsConfig: NonNullable<NextConfig['redirects']> = async () =>
             destination: '/:locale/posts',
             permanent: true,
         },
+        // The compensation notice had its own route before it became a regular campaign.
+        {
+            source: '/firefly-is-back',
+            destination: '/event/firefly-is-back',
+            permanent: false,
+        },
+        {
+            source: '/:locale(en|es|ja|ko|zh-Hans|zh-Hant)/firefly-is-back',
+            destination: '/:locale/event/firefly-is-back',
+            permanent: false,
+        },
         // Campaigns that had their own app before apps/campaigns. The backend activity's
         // `iframe` field still holds the old path.
         {

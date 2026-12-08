@@ -8,10 +8,13 @@ vi.mock('#/constants/campaignDock.js', () => ({
 }));
 
 describe('isCampaignDockEntryHidden', () => {
-    test.each(['/event/new-campaign', '/firefly-is-back', '/firefly-hotpot'])('hides both on %s by default', (path) => {
-        expect(isCampaignDockEntryHidden(path, 'wallet')).toBe(true);
-        expect(isCampaignDockEntryHidden(path, 'ai')).toBe(true);
-    });
+    test.each(['/event/new-campaign', '/event/firefly-is-back', '/firefly-hotpot'])(
+        'hides both on %s by default',
+        (path) => {
+            expect(isCampaignDockEntryHidden(path, 'wallet')).toBe(true);
+            expect(isCampaignDockEntryHidden(path, 'ai')).toBe(true);
+        },
+    );
 
     test('shows only the entry a campaign turned on', () => {
         expect(isCampaignDockEntryHidden('/event/with-wallet', 'wallet')).toBe(false);

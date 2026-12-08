@@ -206,7 +206,7 @@ describe('ChatMiniPanelHost', () => {
             ['on the full chat', () => (pathnameState.initial = '/chat')],
             ['on a locale-prefixed thread of the full chat', () => (pathnameState.initial = '/en/chat/abc')],
             ['on a campaign event page', () => (pathnameState.initial = '/event/cs2')],
-            ['on the Firefly is BACK notice', () => (pathnameState.initial = '/firefly-is-back')],
+            ['on the Firefly is BACK notice', () => (pathnameState.initial = '/event/firefly-is-back')],
             ['on a locale-prefixed campaign event page', () => (pathnameState.initial = '/zh-Hans/event/lol-worlds')],
             ['below the floating-window cutoff', () => (viewportState.current = false)],
             ['on a page that cannot host floating windows', () => (canHostState.current = false)],

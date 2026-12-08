@@ -9,26 +9,30 @@ const { getFireflyActivityList } = vi.hoisted(() => ({ getFireflyActivityList: v
 vi.mock('#/providers/firefly/activity/getFireflyActivityList.js', () => ({ getFireflyActivityList }));
 
 describe('getAdvertisements', () => {
-    it('lists the compensation notice before the activity banners', async () => {
+    it('links a campaign banner to its event page', async () => {
         getFireflyActivityList.mockResolvedValue({
             data: [
-                { name: 'cs2', status: ActivityStatus.Active, web_banner_url: 'https://media.firefly.land/cs2.png' },
+                {
+                    name: 'firefly-is-back',
+                    iframe: '/campaigns-iframe/firefly-is-back',
+                    status: ActivityStatus.Active,
+                    web_banner_url: 'https://media.firefly.land/notice.png',
+                },
             ],
         });
 
         const ads = await getAdvertisements();
 
         expect(ads.map((ad) => ad.image)).toEqual([
-            '/image/advertisement/firefly-is-back.webp',
-            'https://media.firefly.land/cs2.png',
+            'https://media.firefly.land/notice.png',
             FALLBACK_ADVERTISEMENT.image,
         ]);
-        expect(ads[0].link).toBe('/firefly-is-back');
+        expect(ads[0].link).toBe('/event/firefly-is-back');
     });
 
-    it('still lists the notice when the activity list fails', async () => {
+    it('falls back to the static ad when the activity list fails', async () => {
         getFireflyActivityList.mockRejectedValue(new Error('down'));
 
-        expect((await getAdvertisements())[0].link).toBe('/firefly-is-back');
+        expect(await getAdvertisements()).toEqual([FALLBACK_ADVERTISEMENT]);
     });
 });

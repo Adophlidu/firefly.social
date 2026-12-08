@@ -23,7 +23,7 @@ describe('walletDockPaths', () => {
         expect(isWalletOnDemandPath('/chat/abc')).toBe(true);
         expect(isWalletOnDemandPath('/event/cs2')).toBe(true);
         expect(isWalletOnDemandPath('/event/new-campaign')).toBe(true);
-        expect(isWalletOnDemandPath('/firefly-is-back')).toBe(true);
+        expect(isWalletOnDemandPath('/event/firefly-is-back')).toBe(true);
         expect(isWalletOnDemandPath('/events')).toBe(false);
         expect(isWalletOnDemandPath('/')).toBe(false);
     });

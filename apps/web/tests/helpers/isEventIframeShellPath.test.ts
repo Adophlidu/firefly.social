@@ -9,7 +9,7 @@ describe('isEventIframeShellPath', () => {
         '/event/ti2026',
         '/event/some-campaign',
         '/firefly-hotpot',
-        '/firefly-is-back',
+        '/event/firefly-is-back',
     ])('treats %s as an iframe shell', (pathname) => {
         expect(isEventIframeShellPath(pathname)).toBe(true);
     });
