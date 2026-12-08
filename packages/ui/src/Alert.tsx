@@ -1,3 +1,5 @@
+'use client';
+
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
