@@ -4,6 +4,7 @@ import { Source } from '@dimensiondev/enums';
 import { compact } from 'lodash-es';
 
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { getFireflyLensProfileIdentity } from '#/providers/telemetry/getProfileEventParameters.js';
 import type { ComposeEventParameters } from '#/providers/types/Telemetry.js';
 import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
 import type { CompositePost } from '#/types/compose.js';
@@ -21,7 +22,9 @@ export function getComposeEventParameters(
     post: CompositePost,
     { draftId, scheduleId, thread = [post], availableSources = [], isCrossQuote = false }: Options = {},
 ): Omit<ComposeEventParameters, 'firefly_account_id'> {
-    const lensProfile = getCurrentProfileFromStorage(Source.Lens);
+    const lensProfile = post.useFireflyLensAccount
+        ? getFireflyLensProfileIdentity()
+        : getCurrentProfileFromStorage(Source.Lens);
     const farcasterProfile = getCurrentProfileFromStorage(Source.Farcaster);
     const xProfile = getCurrentProfileFromStorage(Source.Twitter);
     const bskyProfile = getCurrentProfileFromStorage(Source.Bsky);
@@ -40,7 +43,7 @@ export function getComposeEventParameters(
     return {
         include_lens_post: hasLens,
         lens_id: lensProfile?.profileId,
-        lens_handle: lensProfile?.handle,
+        lens_handle: lensProfile?.handle || undefined,
         lens_post_ids: hasLens ? compact(thread?.map((p) => p.postId[Source.Lens] ?? undefined)) : [],
 
         include_farcaster_cast: hasFarcaster,

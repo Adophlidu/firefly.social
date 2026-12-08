@@ -11,8 +11,10 @@ import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromSto
 import { logger } from '#/libs/Logger.js';
 import { reportPostCreation } from '#/providers/firefly/report/reportPostCreation.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import { fireflyLensSessionHolder } from '#/providers/firefly-lens/SessionHolder.js';
 import type { ReportCrossPostResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
+import { useFireflyLensProfileStore } from '#/store/useProfileStore/useFireflyLensProfileStore.js';
 import type { CompositePost } from '#/types/compose.js';
 
 interface Report {
@@ -45,6 +47,18 @@ function resolvePlatformType(post: CompositePost) {
     return compact(['text', post.videos.length ? 'video' : null, post.images.length ? 'image' : null]);
 }
 
+function resolveReportProfileId(source: SocialSource, post: CompositePost): string | undefined {
+    if (source === Source.Lens && post.useFireflyLensAccount) {
+        return (
+            useFireflyLensProfileStore.getState().currentProfile?.profileId ??
+            getCurrentProfileFromStorage(Source.FireflyLens)?.profileId ??
+            fireflyLensSessionHolder.session?.profileId
+        );
+    }
+
+    return getCurrentProfileFromStorage(source)?.profileId;
+}
+
 async function report(post: CompositePost) {
     // a post shared across multiple platforms will have the same relation ID
     const relationId = crypto.randomUUID();
@@ -54,7 +68,7 @@ async function report(post: CompositePost) {
             const postId = post.postId[x];
             if (!postId) return null;
 
-            const profileId = getCurrentProfileFromStorage(x)?.profileId;
+            const profileId = resolveReportProfileId(x, post);
             if (!profileId) return null;
 
             return {

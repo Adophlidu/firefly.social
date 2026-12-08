@@ -110,7 +110,9 @@ export function captureComposeEvent(type: ComposeType, post: CompositePost, opti
 
                         await TelemetryProvider.captureEvent(
                             getPostEventId(type, source, post),
-                            getPostEventParameters(parentPost),
+                            getPostEventParameters(parentPost, {
+                                useFireflyLensAccount: post.useFireflyLensAccount,
+                            }),
                         );
                         return;
                     }

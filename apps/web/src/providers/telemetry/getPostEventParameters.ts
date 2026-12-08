@@ -4,10 +4,11 @@ import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTable
 import { UnreachableError } from '@dimensiondev/utils/error';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
-import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import {
     getProfileEventParameters,
     getSelfProfileEventParameters,
+    type ProfileEventOptions,
+    resolveSelfProfileIdentity,
 } from '#/providers/telemetry/getProfileEventParameters.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import {
@@ -71,9 +72,9 @@ export function getPostEventId(type: ComposeType, source: SocialSource, post: Co
     }
 }
 
-export function getSelfPostEventParameters(post: Post) {
+export function getSelfPostEventParameters(post: Post, options?: ProfileEventOptions) {
     const { source, postId } = post;
-    const parameters = getSelfProfileEventParameters(source);
+    const parameters = getSelfProfileEventParameters(source, options);
 
     switch (source) {
         case Source.Farcaster:
@@ -102,11 +103,11 @@ export function getSelfPostEventParameters(post: Post) {
     }
 }
 
-export function getPostEventParameters(post: Post) {
+export function getPostEventParameters(post: Post, options?: ProfileEventOptions) {
     const { source, postId, author } = post;
-    const parameters = getProfileEventParameters(author);
+    const parameters = getProfileEventParameters(author, options);
 
-    const selfProfile = getCurrentProfileFromStorage(source);
+    const selfProfile = resolveSelfProfileIdentity(source, options);
     const isSelf = selfProfile?.profileId === author.profileId;
 
     switch (source) {
