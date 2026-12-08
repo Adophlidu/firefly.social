@@ -4,6 +4,7 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Switch } from '@dimensiondev/ui/Switch';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 
@@ -101,6 +102,7 @@ export function SecuritySettings() {
                         tone="none"
                         className="relative cursor-pointer bg-ui-v2-surface-elevated data-[checked]:bg-ui-v2-action-primary dark:data-[checked]:bg-ui-v2-action-primary"
                         thumbClassName="pointer-events-none bg-white shadow-sm dark:bg-white"
+                        aria-label={t`Enable authentication`}
                         checked={enabled}
                         onChange={togglePinCode}
                     />

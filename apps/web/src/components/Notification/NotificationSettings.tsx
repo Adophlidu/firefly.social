@@ -152,7 +152,12 @@ export function NotificationSettings({ tab }: { tab: NotificationSettingsTab }) 
                         <span className="text-sm font-semibold">
                             <Trans>Quality filter</Trans>
                         </span>
-                        <Switch checked={enableQualityFilter} onChange={onSwitch} size="sm" />
+                        <Switch
+                            aria-label={t`Quality filter`}
+                            checked={enableQualityFilter}
+                            onChange={onSwitch}
+                            size="sm"
+                        />
                     </div>
                 ) : null}
                 {menuItems.length > 0 ? (

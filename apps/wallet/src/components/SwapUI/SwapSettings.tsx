@@ -2,6 +2,7 @@ import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Input, inputFieldClassName } from '@dimensiondev/ui/Input';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { memo, useCallback, useState } from 'react';
@@ -135,6 +136,7 @@ export const SwapSettings = memo(function SwapSettings({ trigger }: SwapSettings
                                         tone="none"
                                         className="relative cursor-pointer bg-third data-[checked]:bg-main dark:data-[checked]:bg-primaryBottom"
                                         thumbClassName="pointer-events-none shadow-sm dark:bg-third"
+                                        aria-label={t`Auto`}
                                         checked={isAuto}
                                         onChange={handleAutoToggle}
                                     />
@@ -185,6 +187,7 @@ export const SwapSettings = memo(function SwapSettings({ trigger }: SwapSettings
                                     tone="none"
                                     className="relative cursor-pointer bg-third data-[checked]:bg-main dark:data-[checked]:bg-primaryBottom"
                                     thumbClassName="pointer-events-none shadow-sm dark:bg-third"
+                                    aria-label={t`Enable skip reviews`}
                                     checked={skipReview}
                                     onChange={setSkipReview}
                                 />

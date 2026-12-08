@@ -116,7 +116,7 @@ export const formControlsCategory: CatalogCategory = {
             slug: 'setting-row',
             title: 'Setting Row',
             description:
-                'Live @dimensiondev/ui/SettingRow — one settings line: bold title and a text-second description on the left (min-w-0 flex-1, wrapping freely, never truncated), the control on the right (shrink-0, vertically centred). Use it for every switch, checkbox or button row in settings so a long description wraps instead of being cut off next to the control on narrow screens (#11852).',
+                'Live @dimensiondev/ui/SettingRow — one settings line: bold title and a text-second description on the left (min-w-0 flex-1, wrapping freely, never truncated), the control on the right (shrink-0, vertically centred). A Switch or Checkbox inside takes its accessible name from the title, so it needs no aria-label. Use it for every switch, checkbox or button row in settings so a long description wraps instead of being cut off next to the control on narrow screens (#11852).',
             examples: [
                 {
                     render: (

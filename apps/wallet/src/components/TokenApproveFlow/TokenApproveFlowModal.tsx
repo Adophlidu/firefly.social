@@ -419,6 +419,7 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
                                         <Switch
                                             size="md"
                                             tone="none"
+                                            aria-label={t`Unlimited Amount`}
                                             checked={customUnlimited}
                                             onChange={setCustomUnlimited}
                                             disabled={metaLoading}
