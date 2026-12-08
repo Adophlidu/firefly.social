@@ -1,6 +1,6 @@
 import '#/app/hotpot/theme.css';
 
-import { LOCALE_COOKIE } from '@dimensiondev/campaign/i18n/locale';
+import { APP_LOCALE_CHOICE_COOKIE, LOCALE_COOKIE } from '@dimensiondev/campaign/i18n/locale';
 import { cn } from '@dimensiondev/utils/cn';
 import type { Metadata } from 'next';
 import { cookies, headers } from 'next/headers.js';
@@ -8,7 +8,7 @@ import type { ReactNode } from 'react';
 
 import { LanguageSwitcher } from '#/app/hotpot/components/LanguageSwitcher.js';
 import { hotpotFontClassName } from '#/app/hotpot/fonts.js';
-import { HOTPOT_LOCALE_COOKIE, resolveHotpotLocale } from '#/app/hotpot/locale.js';
+import { resolveHotpotLocale } from '#/app/hotpot/locale.js';
 import { messages } from '#/app/hotpot/messages/index.js';
 import { CampaignDocument } from '#/shared/CampaignDocument.js';
 
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default async function Layout({ children }: { children: ReactNode }) {
     const cookieStore = await cookies();
     const locale = resolveHotpotLocale(
-        [cookieStore.get(HOTPOT_LOCALE_COOKIE)?.value, cookieStore.get(LOCALE_COOKIE)?.value],
+        [cookieStore.get(APP_LOCALE_CHOICE_COOKIE)?.value, cookieStore.get(LOCALE_COOKIE)?.value],
         (await headers()).get('Accept-Language'),
     );
 

@@ -8,6 +8,7 @@ One Next.js app that hosts every new Firefly campaign. The root `AGENTS.md` desc
 - Import images from the campaign folder (`import hero from '#/app/<slug>/images/hero.jpg'`) instead of using `public/`, so they stay with it and get the `basePath` for free.
 - `theme.css` is Tailwind v4 with `source(none)` + `@source './'`: only classes inside the campaign folder are generated.
 - i18n is **next-intl**, not Lingui: `messages/{en,zh-Hans,zh-Hant}.json` per campaign, same keys in each. A campaign with more languages passes its own `locale` to `CampaignDocument` (see `hotpot`).
+- An on-page language switcher switches the whole site, never only the campaign: call `switchSiteLocale` from `@dimensiondev/campaign/i18n/switchSiteLocale`, then `router.refresh()`, and resolve the locale from `APP_LOCALE_CHOICE_COOKIE`, then `LOCALE_COOKIE`. No language cookie of the campaign's own.
 - Env comes from `@dimensiondev/envs/campaigns`, shared by all campaigns. Keep new keys optional, or one campaign's missing key breaks the others' build.
 - Telemetry: `src/shared/telemetry.ts` has the events every campaign reports; the `activity` parameter tells campaigns apart. `lol-worlds` keeps its own enum from when it was a separate app (dictionary platform `lol-worlds-2026`).
 

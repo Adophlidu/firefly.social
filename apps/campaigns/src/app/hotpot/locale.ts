@@ -1,8 +1,5 @@
 import { Locale } from '@dimensiondev/enums';
 
-/** The page's own language choice, which wins over the one shared with firefly.social. */
-export const HOTPOT_LOCALE_COOKIE = 'hotpot-locale';
-
 /** Best-effort match of language tags (cookie values or `Accept-Language`) against our supported locales. */
 function matchSupportedLocale(tags: readonly string[]): Locale | null {
     const supported = Object.values(Locale);

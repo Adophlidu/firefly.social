@@ -7,6 +7,9 @@ export const defaultLocale: Locale = 'en';
 /** Name of apps/web's locale cookie, shared with the embed through the same-origin rewrite. */
 export const LOCALE_COOKIE = 'locale';
 
+/** The language picked with a campaign's switcher inside the Firefly app. Wins over the app's language. */
+export const APP_LOCALE_CHOICE_COOKIE = 'campaign-app-locale-choice';
+
 export function resolveLanguageLocale(language: string | undefined): Locale {
     if (!language) return defaultLocale;
     const lang = language.toLowerCase();
