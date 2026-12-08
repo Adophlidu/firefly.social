@@ -1744,6 +1744,9 @@ msgstr "发送中"
 msgid "{0} reposts"
 msgstr "{0} 转发"
 
+msgid "Sign in with the Firefly app?"
+msgstr "使用 Firefly App 登录？"
+
 msgid "The author has disabled comments on this post."
 msgstr "作者已禁用此帖子的评论功能。"
 
@@ -9173,6 +9176,9 @@ msgstr "你正在尝试连接与当前Firefly活跃账户不一致的其他账�
 
 msgid "Post, like, or comment on anything"
 msgstr "发布、点赞或评论任意内容"
+
+msgid "Continue only if you just confirmed this sign-in in your Firefly app. If someone sent you this link, cancel."
+msgstr "仅当您刚刚在 Firefly App 中确认了此次登录时才继续。如果这个链接是别人发给您的，请取消。"
 
 msgid "No transfers in the last 90 days"
 msgstr "过去 90 天没有转账"

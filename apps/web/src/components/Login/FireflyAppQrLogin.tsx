@@ -18,6 +18,7 @@ import urlcat from 'urlcat';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { openAppSchemes } from '#/helpers/openAppSchemes.js';
 import { resolveScanCallbackURL } from '#/helpers/resolveScanCallbackURL.js';
+import { rememberScanLoginIntent } from '#/helpers/scanLoginIntent.js';
 import { usePollingAppScanLogin } from '#/hooks/usePollingAppScanLogin.js';
 import { getDesktopLinkInfo } from '#/providers/firefly/endpoint/getDesktopLinkInfo.js';
 import { rememberSignupReturnStep } from '#/services/resolveSignupReturnPath.js';
@@ -140,8 +141,9 @@ export const FireflyAppQrLogin = memo(function FireflyAppQrLogin({
     return (
         <>
             {isMobile ? (
-                schemaURL && callbackURL ? (
+                linkInfoData && schemaURL && callbackURL ? (
                     <SchemaLink
+                        session={linkInfoData.session}
                         url={schemaURL}
                         callbackURL={callbackURL}
                         auto={autoOpenApp}
@@ -227,12 +229,14 @@ export const FireflyAppQrLogin = memo(function FireflyAppQrLogin({
 });
 
 function SchemaLink({
+    session,
     url,
     callbackURL,
     auto,
     returnStep,
     onLeave,
 }: {
+    session: string;
     url: string;
     callbackURL: string;
     auto: boolean;
@@ -245,6 +249,7 @@ function SchemaLink({
     const openApp = async () => {
         setOpening(true);
         rememberSignupReturnStep(returnStep);
+        rememberScanLoginIntent(session);
         await openAppSchemes({
             [DeviceType.IOS]: url,
             [DeviceType.Android]: url,

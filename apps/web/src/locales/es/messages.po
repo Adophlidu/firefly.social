@@ -1754,6 +1754,9 @@ msgstr "Enviando"
 msgid "{0} reposts"
 msgstr "{0} reposts"
 
+msgid "Sign in with the Firefly app?"
+msgstr "¿Iniciar sesión con la app de Firefly?"
+
 msgid "The author has disabled comments on this post."
 msgstr "El autor ha desactivado los comentarios en esta publicación."
 
@@ -9218,6 +9221,9 @@ msgstr "Estás intentando conectar una cuenta diferente de la que está actualme
 
 msgid "Post, like, or comment on anything"
 msgstr "Publica, dale a me gusta o comenta lo que quieras"
+
+msgid "Continue only if you just confirmed this sign-in in your Firefly app. If someone sent you this link, cancel."
+msgstr "Continúa solo si acabas de confirmar este inicio de sesión en tu app de Firefly. Si alguien te envió este enlace, cancela."
 
 msgid "No transfers in the last 90 days"
 msgstr "Sin transferencias en los últimos 90 días"

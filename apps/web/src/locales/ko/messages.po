@@ -1744,6 +1744,9 @@ msgstr "전송 중"
 msgid "{0} reposts"
 msgstr "리포스트 {0}"
 
+msgid "Sign in with the Firefly app?"
+msgstr "Firefly 앱으로 로그인하시겠습니까?"
+
 msgid "The author has disabled comments on this post."
 msgstr "작성자가 이 게시물의 댓글을 비활성화했습니다."
 
@@ -9173,6 +9176,9 @@ msgstr "Firefly에서 현재 활성화된 계정과 다른 계정을 연결하�
 
 msgid "Post, like, or comment on anything"
 msgstr "무엇이든 게시하거나 좋아요·댓글을 남겨 보세요"
+
+msgid "Continue only if you just confirmed this sign-in in your Firefly app. If someone sent you this link, cancel."
+msgstr "방금 Firefly 앱에서 이 로그인을 승인한 경우에만 계속하세요. 다른 사람이 보낸 링크라면 취소하세요."
 
 msgid "No transfers in the last 90 days"
 msgstr "지난 90일 동안 이체가 없습니다"

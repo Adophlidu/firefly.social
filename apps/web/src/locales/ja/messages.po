@@ -1744,6 +1744,9 @@ msgstr "送信中"
 msgid "{0} reposts"
 msgstr "{0} リポスト"
 
+msgid "Sign in with the Firefly app?"
+msgstr "Firefly アプリでログインしますか？"
+
 msgid "The author has disabled comments on this post."
 msgstr "投稿者がこの投稿のコメントを無効にしています。"
 
@@ -9173,6 +9176,9 @@ msgstr "Firefly で現在アクティブなアカウントとは異なるアカ�
 
 msgid "Post, like, or comment on anything"
 msgstr "投稿・いいね・コメントをしてみましょう"
+
+msgid "Continue only if you just confirmed this sign-in in your Firefly app. If someone sent you this link, cancel."
+msgstr "Firefly アプリでこのログインを承認した直後の場合のみ続行してください。このリンクが誰かから送られてきたものであれば、キャンセルしてください。"
 
 msgid "No transfers in the last 90 days"
 msgstr "過去90日間の送金はありません"

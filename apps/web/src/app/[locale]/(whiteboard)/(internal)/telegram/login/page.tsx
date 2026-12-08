@@ -4,7 +4,6 @@ import { useRouter } from '@bprogress/next';
 import FullLogo from '@dimensiondev/assets/logo-full.svg';
 import { AsyncStatus, SessionType, Source } from '@dimensiondev/enums';
 import { useAsync } from '@dimensiondev/hooks/useAsync';
-import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { delay } from '@dimensiondev/utils/delay';
 import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
@@ -13,6 +12,7 @@ import dayjs from 'dayjs';
 import { useSearchParams } from 'next/navigation.js';
 import { Suspense, useMemo, useRef, useState } from 'react';
 
+import { ConfirmLoginLink } from '#/components/Login/ConfirmLoginLink.js';
 import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
 import { FireflyAlreadyBoundError } from '#/constants/error.js';
 import { createDummyProfileFromThirdPartySession } from '#/helpers/createDummyProfile.js';
@@ -164,41 +164,26 @@ function TelegramLoginPage() {
 
     if (os === 'web' && confirm) {
         return (
-            <div className="absolute inset-0 flex flex-col items-center gap-10 bg-white px-9 pt-20 text-black dark:bg-black dark:text-white md:pt-[124px]">
-                <FullLogo width={240} height={240} />
-                <div className="flex w-full flex-col gap-6 md:max-w-[343px]">
-                    <div className="flex flex-col gap-2 text-center">
-                        <h1 className="text-xl font-bold">
-                            {confirm.kind === 'bind' ? (
-                                <Trans>Connect Telegram?</Trans>
-                            ) : (
-                                <Trans>Sign in with Telegram?</Trans>
-                            )}
-                        </h1>
-                        <p className="text-medium text-second">
-                            {confirm.kind === 'bind' ? (
-                                <Trans>
-                                    This connects a Telegram account to your Firefly account. Continue only if you just
-                                    started this from Firefly. If someone sent you this link, cancel.
-                                </Trans>
-                            ) : (
-                                <Trans>
-                                    Continue only if you just chose Telegram on Firefly to sign in. If someone sent you
-                                    this link, cancel.
-                                </Trans>
-                            )}
-                        </p>
-                    </div>
-                    <div className="flex flex-col-reverse gap-3 md:flex-row">
-                        <ActionButton variant="secondary" onClick={() => confirm.resolve(false)}>
-                            <Trans>Cancel</Trans>
-                        </ActionButton>
-                        <ActionButton onClick={() => confirm.resolve(true)}>
-                            <Trans>Continue</Trans>
-                        </ActionButton>
-                    </div>
-                </div>
-            </div>
+            <ConfirmLoginLink
+                title={
+                    confirm.kind === 'bind' ? <Trans>Connect Telegram?</Trans> : <Trans>Sign in with Telegram?</Trans>
+                }
+                description={
+                    confirm.kind === 'bind' ? (
+                        <Trans>
+                            This connects a Telegram account to your Firefly account. Continue only if you just started
+                            this from Firefly. If someone sent you this link, cancel.
+                        </Trans>
+                    ) : (
+                        <Trans>
+                            Continue only if you just chose Telegram on Firefly to sign in. If someone sent you this
+                            link, cancel.
+                        </Trans>
+                    )
+                }
+                onCancel={() => confirm.resolve(false)}
+                onContinue={() => confirm.resolve(true)}
+            />
         );
     }
 
