@@ -1,0 +1,21 @@
+{
+    "title": "Firefly Services Fully Restored",
+    "description": "Firefly is back now. View wallet address updates and full compensation details.",
+    "heading": "Firefly is BACK",
+    "intro": "Full service has been restored following a comprehensive security upgrade. Please review your updated wallet addresses and our user compensation plan below.",
+    "addressUpdate": {
+        "title": "Wallet & Account Address Update",
+        "badge": "Action Required",
+        "body": "To safeguard user assets and eliminate all potential risks, your <strong>Firefly Wallet (Token Account)</strong>, <strong>Predict Account</strong>, and <strong>Perps Account</strong> have all been rotated to new addresses. All previous deposit and transfer addresses are permanently retired—please double-check your new address before sending any funds.",
+        "accounts": {
+            "token": "Token Account",
+            "predict": "Predict Account",
+            "perps": "Perps Account"
+        }
+    },
+    "compensation": {
+        "title": "20% Extra Compensation Plan",
+        "badge": "Token Account Asset Only",
+        "body": "For affected users holding assets valued at over $1 in their <strong>Firefly Wallet (Token Account only)</strong>, we will provide <strong>100%</strong> reimbursement of the original lost amount for each asset, plus an additional <strong>20%</strong> compensation, returning 1.2x the lost amount. Any bonus amount that is not a whole multiple of a token's smallest unit will be rounded up to the nearest smallest unit."
+    }
+}

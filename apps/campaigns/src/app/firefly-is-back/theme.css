@@ -1,0 +1,35 @@
+/* Scan only this folder, so no other campaign's classes end up in this stylesheet. */
+@import 'tailwindcss' source(none);
+@source './';
+
+@theme inline {
+    --font-sans: var(--font-instrument-sans-nf), var(--font-cjk), sans-serif;
+    --font-display: var(--font-space-grotesk-nf), var(--font-cjk), sans-serif;
+}
+
+/* `<html lang>` follows the locale, so Traditional Chinese gets TC glyph forms. */
+:root {
+    --font-cjk: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC';
+}
+
+:root:lang(zh-TW) {
+    --font-cjk: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC';
+}
+
+@theme {
+    --color-ink: #181c1b;
+    --color-ink-muted: #3e4947;
+    --color-line: #bdc9c6;
+    --color-badge: #e6e9e7;
+    --color-notice: #3dc233;
+    --color-notice-line: #b80938;
+}
+
+html {
+    color-scheme: light;
+}
+
+body {
+    background: #fff;
+    color: var(--color-ink);
+}

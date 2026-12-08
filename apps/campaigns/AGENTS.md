@@ -25,14 +25,15 @@ The backend `offline_time` replaces the page on firefly.social with the "ended" 
 
 ## Campaigns to borrow from
 
-| Folder       | What it has                                                                                                                                                                                                                         |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `gta6`       | Polymarket market cards with live odds (no sign-in), odds ticker, countdown that follows the backend activity, CSS-only motion with reduced-motion fallbacks                                                                        |
-| `hotpot`     | Quest giveaway: follow and share quests on X through the web and native bridges, step roadmap, winners per draw round, voucher dialog with a QR code to save, on-page switcher for six languages. Notes in its `README.md`          |
-| `lol-worlds` | Points contest: sign-up dialog with a wallet balance check, personal dashboard, paginated leaderboard with an own-rank bar, prize table, esports match list with live Polymarket prices over WebSocket. Backend: `/v1/lol-worlds/*` |
+| Folder            | What it has                                                                                                                                                                                                                         |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `firefly-is-back` | Static notice (FW-8448), no sign-in and no data: opens in English, on-page switcher for Chinese. The smallest example                                                                                                               |
+| `gta6`            | Polymarket market cards with live odds (no sign-in), odds ticker, countdown that follows the backend activity, CSS-only motion with reduced-motion fallbacks                                                                        |
+| `hotpot`          | Quest giveaway: follow and share quests on X through the web and native bridges, step roadmap, winners per draw round, voucher dialog with a QR code to save, on-page switcher for six languages. Notes in its `README.md`          |
+| `lol-worlds`      | Points contest: sign-up dialog with a wallet balance check, personal dashboard, paginated leaderboard with an own-rank bar, prize table, esports match list with live Polymarket prices over WebSocket. Backend: `/v1/lol-worlds/*` |
 
 ## Deploy
 
 One Vercel project, `firefly-social-campaigns` (`firefly-campaigns.firefly.social`), whose production branch is `main`: a merge is live at once, with no pick into `released`.
 
-Vercel root directory is `apps/campaigns`. `vercel.json` runs a filtered pnpm install (avoids GitHub Packages deps the app does not need) and `.vercel-config/setup.sh` builds the workspace packages that export `dist/` before `next build`. Ignored Build Step is `npx turbo-ignore`, so pushes that do not touch this app or its workspace dependencies skip the deploy.
+Vercel root directory is `apps/campaigns`. `vercel.json` runs a filtered pnpm install (avoids GitHub Packages deps the app does not need) and `.vercel-config/setup.sh` builds the workspace packages that export `dist/` before `next build`. Ignored Build Step builds only `main` and `released`, like the other projects, so PR branches get no preview.

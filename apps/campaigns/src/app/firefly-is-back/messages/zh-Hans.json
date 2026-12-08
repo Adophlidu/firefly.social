@@ -1,0 +1,21 @@
+{
+    "title": "Firefly 服务已全面恢复",
+    "description": "经过全面安全升级，Firefly 现已恢复服务。查看钱包地址更新说明及完整赔付细则。",
+    "heading": "Firefly is BACK",
+    "intro": "经过全面的安全升级，Firefly 现已全面恢复服务。请查阅以下钱包地址更新说明及受影响用户赔付方案。",
+    "addressUpdate": {
+        "title": "钱包与账户地址更换说明",
+        "badge": "转账前请核对",
+        "body": "为保障用户资产安全并彻底消除潜在隐患，您的 <strong>Firefly 钱包（代币账号）</strong>、<strong>预测账号</strong>与<strong>永续账号</strong>均已更换全新地址。此前所有用于转账的旧钱包地址已永久停用，转账前请务必再次核对最新地址。",
+        "accounts": {
+            "token": "代币账号",
+            "predict": "预测账号",
+            "perps": "永续账号"
+        }
+    },
+    "compensation": {
+        "title": "20% 额外赔付方案",
+        "badge": "仅代币账号资产",
+        "body": "对于在 <strong>Firefly 钱包（仅限代币账户）</strong>中持有价值超过 $1 资产的受影响用户，我们将按每种资产的原损失数量 <strong>100%</strong> 全额赔付，并额外提供 <strong>20%</strong> 的补偿，即按原损失数量的 1.2 倍进行赔付。如加赔数量不足该代币最小单位的整数倍，则向上取整至最小单位。"
+    }
+}
