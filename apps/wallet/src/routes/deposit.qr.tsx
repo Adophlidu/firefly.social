@@ -1,3 +1,4 @@
+import { cn } from '@dimensiondev/utils/cn';
 import { privyVisibleChains } from '@dimensiondev/web3/chains/eth';
 import { getChainInfo } from '@dimensiondev/web3/chains/getChainInfo';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
@@ -5,7 +6,7 @@ import { solana } from '@dimensiondev/web3/chains/sol';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import {
     DepositAccountRow,
@@ -61,6 +62,7 @@ function DepositQrPage() {
     const search = Route.useSearch();
     const navigate = useNavigate();
     const account = search.account ?? 'tokens';
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
     const { evmAddress, solanaAddress } = useEmbeddedWalletAddresses();
 
     const isWhitelist = isWhitelistDepositAccount(account);
@@ -99,7 +101,12 @@ function DepositQrPage() {
                 <NavigationBar onClose={exitDeposit}>
                     <Trans>Deposit via Crypto</Trans>
                 </NavigationBar>
-                <div className="no-scrollbar flex w-full flex-1 flex-col gap-4 overflow-y-auto p-4">
+                <div
+                    className={cn(
+                        'no-scrollbar flex w-full flex-1 flex-col gap-4 p-4',
+                        isMenuOpen ? 'overflow-y-hidden' : 'overflow-y-auto',
+                    )}
+                >
                     <DepositQrPanel
                         chains={TOKENS_QR_CHAINS}
                         selectedChainId={chainId}
@@ -107,6 +114,7 @@ function DepositQrPage() {
                             navigate({ to: '/deposit/qr', search: { account, chain: next }, replace: true })
                         }
                         address={address}
+                        onMenuOpenChange={setIsMenuOpen}
                     />
                     <div className="flex w-full flex-col px-2">
                         <DepositAddressBlock address={address} />
@@ -153,6 +161,7 @@ function WhitelistQr({
     onRetryAddress: () => void;
 }) {
     const navigate = useNavigate();
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
     const policy = getWhitelistDepositPolicy(account);
 
     // The dropdown only offers chains this account's address covers — switching
@@ -192,7 +201,12 @@ function WhitelistQr({
             <NavigationBar onClose={() => navigate({ to: '/', replace: true })}>
                 <Trans>Deposit via Crypto</Trans>
             </NavigationBar>
-            <div className="no-scrollbar flex w-full flex-1 flex-col gap-4 overflow-y-auto p-4">
+            <div
+                className={cn(
+                    'no-scrollbar flex w-full flex-1 flex-col gap-4 p-4',
+                    isMenuOpen ? 'overflow-y-hidden' : 'overflow-y-auto',
+                )}
+            >
                 {isAddressError ? (
                     // Without an address the QR is pointless; offer a retry instead of the
                     // eternal spinners (FW-8270).
@@ -237,6 +251,7 @@ function WhitelistQr({
                         }}
                         address={address}
                         tokenSymbol={selectedToken?.token_symbol}
+                        onMenuOpenChange={setIsMenuOpen}
                     />
                 )}
                 <div className="flex w-full flex-col px-2">
