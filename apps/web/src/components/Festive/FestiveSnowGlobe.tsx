@@ -2,9 +2,8 @@
 
 import { memo, useEffect, useRef } from 'react';
 
-import { createClickStreak, createKeySequence, isEasterEggKey } from '#/helpers/festiveEasterEgg.js';
+import { createClickStreak, createKeySequence, createRateLimiter, isEasterEggKey } from '#/helpers/festiveEasterEgg.js';
 import { emitFestiveBlizzard, FESTIVE_BLIZZARD_DURATION_MS } from '#/helpers/festiveEvents.js';
-import { createRateLimiter } from '#/helpers/festiveSound.js';
 
 /**
  * The sidebar logo link. `data-festive="logo"` is the stable hook (requested from the logo's
@@ -15,7 +14,6 @@ const LOGO_SELECTOR = '[data-festive="logo"], [data-sidebar] header a[aria-label
 interface Props {
     /** False on calm routes (trading, charts): the egg does nothing there, like the blizzard itself. */
     enabled?: boolean;
-    onShake?: () => void;
 }
 
 /**
@@ -24,7 +22,7 @@ interface Props {
  * frost vignette at the edges of the screen, like looking into a shaken globe. The page itself is
  * never transformed: moving the app root would break every fixed element inside it.
  */
-export const FestiveSnowGlobe = memo(function FestiveSnowGlobe({ enabled = true, onShake }: Props) {
+export const FestiveSnowGlobe = memo(function FestiveSnowGlobe({ enabled = true }: Props) {
     const overlayRef = useRef<HTMLDivElement>(null);
     // A ref, so a route change does not re-attach the listeners or reset the click streak.
     const enabledRef = useRef(enabled);
@@ -44,7 +42,6 @@ export const FestiveSnowGlobe = memo(function FestiveSnowGlobe({ enabled = true,
             if (!enabledRef.current) return;
             if (!allow(performance.now())) return;
             emitFestiveBlizzard();
-            onShake?.();
             const overlay = overlayRef.current;
             if (!overlay || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             // Restart the CSS animation: drop the attribute, force a style flush, set it again.
@@ -84,7 +81,7 @@ export const FestiveSnowGlobe = memo(function FestiveSnowGlobe({ enabled = true,
             document.removeEventListener('click', onClick);
             document.removeEventListener('keydown', onKeyDown);
         };
-    }, [onShake]);
+    }, []);
 
     return (
         <div ref={overlayRef} aria-hidden className="festive-globe">

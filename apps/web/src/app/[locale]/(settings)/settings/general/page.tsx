@@ -8,10 +8,9 @@ import { SettingRow } from '@dimensiondev/ui/SettingRow';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { ThemeOptionCard, type ThemeOptionVariant } from '@dimensiondev/ui/ThemeOptionCard';
 import { cn } from '@dimensiondev/utils/cn';
-import { FESTIVE_SKIN_CHANGE_EVENT, isFestiveSkinAvailable } from '@dimensiondev/utils/festiveSkin';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { Trans } from '@lingui/react/macro';
-import { type ReactNode, useSyncExternalStore } from 'react';
+import type { ReactNode } from 'react';
 
 import { changeCookies } from '#/actions/changeCookies.js';
 import { SettingsSection } from '#/app/[locale]/(settings)/components/Section.js';
@@ -31,31 +30,9 @@ function GroupHeader({ title, description }: { title: ReactNode; description: Re
     );
 }
 
-function subscribeFestiveAvailability(onChange: () => void) {
-    // The QA preview key arrives through `storage`; the season itself turns over at midnight,
-    // when FestiveSkinSync flips the attribute and announces it.
-    window.addEventListener('storage', onChange);
-    window.addEventListener(FESTIVE_SKIN_CHANGE_EVENT, onChange);
-    return () => {
-        window.removeEventListener('storage', onChange);
-        window.removeEventListener(FESTIVE_SKIN_CHANGE_EVENT, onChange);
-    };
-}
-
-/** Client-only: the season follows the visitor's local calendar, so the server renders `false`. */
-function useFestiveSkinAvailable() {
-    return useSyncExternalStore(
-        subscribeFestiveAvailability,
-        () => isFestiveSkinAvailable(),
-        () => false,
-    );
-}
-
 function SeasonalSettings() {
     const preference = useFestiveSkinStore.use.preference();
     const setPreference = useFestiveSkinStore.use.setPreference();
-    const sound = useFestiveSkinStore.use.sound();
-    const setSound = useFestiveSkinStore.use.setSound();
     const skinOn = preference !== 'off';
 
     return (
@@ -68,16 +45,10 @@ function SeasonalSettings() {
                 <SettingRow
                     className="px-4 py-3"
                     title={<Trans>Christmas skin</Trans>}
-                    description={<Trans>A winter look for Firefly, until January 2.</Trans>}
+                    description={<Trans>A winter look for Firefly over the holidays.</Trans>}
                     control={
                         <Switch checked={skinOn} onChange={(checked) => setPreference(checked ? 'auto' : 'off')} />
                     }
-                />
-                <SettingRow
-                    className="px-4 py-3"
-                    title={<Trans>Sound effects</Trans>}
-                    description={<Trans>Soft sounds for the skin's festive moments.</Trans>}
-                    control={<Switch checked={skinOn ? sound : false} disabled={!skinOn} onChange={setSound} />}
                 />
             </div>
         </section>
@@ -100,7 +71,6 @@ export default function General() {
     const setDisplayCurrency = useDisplayCurrencyStore.use.setDisplayCurrency();
     const displayCurrency = useDisplayCurrencyStore.use.currency();
     const locale = useLocale();
-    const festiveSkinAvailable = useFestiveSkinAvailable();
 
     return (
         <SettingsSection title={<Trans>General</Trans>}>
@@ -127,7 +97,7 @@ export default function General() {
                     </div>
                 </section>
 
-                {festiveSkinAvailable ? <SeasonalSettings /> : null}
+                <SeasonalSettings />
 
                 <section className="flex flex-col gap-4">
                     <GroupHeader

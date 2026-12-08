@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { createClickStreak, createKeySequence, isEasterEggKey } from '#/helpers/festiveEasterEgg.js';
+import { createClickStreak, createKeySequence, createRateLimiter, isEasterEggKey } from '#/helpers/festiveEasterEgg.js';
 
 const plain = { altKey: false, ctrlKey: false, metaKey: false };
 
@@ -50,5 +50,15 @@ describe('isEasterEggKey', () => {
         expect(isEasterEggKey({ key: 's', ...plain }, { tagName: 'DIV', isContentEditable: true })).toBe(false);
         expect(isEasterEggKey({ key: 's', ...plain }, { tagName: 'SPAN', closest: () => ({}) })).toBe(false);
         expect(isEasterEggKey({ key: 's', ...plain }, { tagName: 'BUTTON', closest: () => null })).toBe(true);
+    });
+});
+
+describe('createRateLimiter', () => {
+    it('lets one call through per interval', () => {
+        const allow = createRateLimiter(120);
+        expect(allow(1000)).toBe(true);
+        expect(allow(1050)).toBe(false);
+        expect(allow(1119)).toBe(false);
+        expect(allow(1120)).toBe(true);
     });
 });

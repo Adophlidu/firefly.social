@@ -3,7 +3,7 @@ import { isFestiveSkinApplied } from '@dimensiondev/utils/festiveSkin';
 
 /**
  * Window events of the Christmas skin's moments. Call sites only dispatch: the listeners live in
- * `FestiveExtras`, which loads only while the skin is on, so outside the season every emitter is a
+ * `FestiveExtras`, which loads only while the skin is on, so with the skin off every emitter is a
  * no-op and nothing is downloaded for them.
  */
 

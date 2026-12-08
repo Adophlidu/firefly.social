@@ -3577,6 +3577,9 @@ msgstr "オーナーは残高を変更できません"
 msgid "Search predictions"
 msgstr "予測を検索"
 
+msgid "A winter look for Firefly over the holidays."
+msgstr "ホリデーシーズンに合わせて、Firefly を冬の装いに。"
+
 msgid "Post Restriction"
 msgstr "投稿制限"
 
@@ -5004,9 +5007,6 @@ msgstr "愛情"
 msgid "Show more users"
 msgstr "ユーザーをもっと表示"
 
-msgid "A winter look for Firefly, until January 2."
-msgstr "1月2日まで、Firefly が冬の装いに。"
-
 msgid "View detail"
 msgstr "詳細を表示"
 
@@ -5841,9 +5841,6 @@ msgstr "すべて削除"
 msgid "Searching tokens"
 msgstr "トークンを検索中"
 
-msgid "Soft sounds for the skin's festive moments."
-msgstr "季節の演出に合わせて、やさしいサウンドを鳴らします。"
-
 msgid "The contract owner has the authority to modify the balance of tokens at other addresses, which may result in a loss of assets."
 msgstr "コントラクトオーナーは他のアドレスのトークン残高を変更する権限があり、資産の損失につながる可能性があります。"
 
@@ -6100,9 +6097,6 @@ msgstr "{sourceName} で #{0} を追加しました"
 
 msgid "Instructions"
 msgstr "指示"
-
-msgid "Sound effects"
-msgstr "効果音"
 
 msgid "Video volume"
 msgstr "動画の音量"

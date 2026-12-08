@@ -3592,6 +3592,9 @@ msgstr "Owner can't change balance"
 msgid "Search predictions"
 msgstr "Search predictions"
 
+msgid "A winter look for Firefly over the holidays."
+msgstr "A winter look for Firefly over the holidays."
+
 msgid "Post Restriction"
 msgstr "Post Restriction"
 
@@ -5030,9 +5033,6 @@ msgstr "Love"
 msgid "Show more users"
 msgstr "Show more users"
 
-msgid "A winter look for Firefly, until January 2."
-msgstr "A winter look for Firefly, until January 2."
-
 msgid "View detail"
 msgstr "View detail"
 
@@ -5873,9 +5873,6 @@ msgstr "Delete all"
 msgid "Searching tokens"
 msgstr "Searching tokens"
 
-msgid "Soft sounds for the skin's festive moments."
-msgstr "Soft sounds for the skin's festive moments."
-
 msgid "The contract owner has the authority to modify the balance of tokens at other addresses, which may result in a loss of assets."
 msgstr "The contract owner has the authority to modify the balance of tokens at other addresses, which may result in a loss of assets."
 
@@ -6132,9 +6129,6 @@ msgstr "Added #{0} on {sourceName}"
 
 msgid "Instructions"
 msgstr "Instructions"
-
-msgid "Sound effects"
-msgstr "Sound effects"
 
 msgid "Video volume"
 msgstr "Video volume"

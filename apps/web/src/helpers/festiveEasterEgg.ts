@@ -61,3 +61,13 @@ export function isEasterEggKey(event: KeyLike, target: TargetLike | null): boole
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return false;
     return !target.closest?.('[contenteditable=""], [contenteditable="true"], [role="textbox"]');
 }
+
+/** Returns `true` when at least `minIntervalMs` passed since the last accepted call. */
+export function createRateLimiter(minIntervalMs: number) {
+    let last = Number.NEGATIVE_INFINITY;
+    return (now: number) => {
+        if (now - last < minIntervalMs) return false;
+        last = now;
+        return true;
+    };
+}

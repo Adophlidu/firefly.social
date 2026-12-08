@@ -17,8 +17,8 @@ const FestiveExtras = dynamic(() => import('#/components/Festive/FestiveExtras.j
 
 /**
  * Mount point of the Christmas skin in `LayoutBody`. `FestiveSkinSync` always runs so the
- * `<html data-skin>` attribute follows the visitor's preference and the calendar; the layers
- * load only while the skin is on, so the rest of the year pays for none of them.
+ * `<html data-skin>` attribute follows the visitor's preference; the layers
+ * load only while the skin is on, so a visitor who switched it off pays for none of them.
  */
 export const FestiveRoot = memo(function FestiveRoot() {
     const active = useFestiveSkin();

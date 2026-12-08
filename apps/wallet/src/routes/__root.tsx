@@ -106,7 +106,7 @@ function RootDocument({ children }: { children: ReactNode }) {
                 <HeadContent />
                 <ScriptOnce>{THEME_INIT_SCRIPT}</ScriptOnce>
                 {/* Pre-paint: the Christmas skin's <html data-skin="xmas">, decided like apps/web from
-                    the local calendar and the preference apps/web keeps in the shared localStorage,
+                    the preference apps/web keeps in the shared localStorage,
                     so the embedded wallet's first paint already matches the page around it. */}
                 <ScriptOnce>{FESTIVE_SKIN_INIT_SCRIPT}</ScriptOnce>
             </head>

@@ -2,9 +2,7 @@
 
 import {
     applyFestiveSkin,
-    FESTIVE_SKIN_PREVIEW_KEY,
     FESTIVE_SKIN_STORAGE_KEY,
-    msUntilNextLocalMidnight,
     readFestiveSkinPreference,
     resolveFestiveSkinActive,
 } from '@dimensiondev/utils/festiveSkin';
@@ -19,11 +17,9 @@ import { useFestiveSkinStore } from '#/store/useFestiveSkinStore.js';
  *
  * Re-evaluates when
  * - the store changes in this tab (the Settings switch),
- * - another tab, or the parent/iframe document, writes the preference or the QA preview key
- *   (`storage` fires only in the other documents of the origin, so the store is rehydrated),
- * - the calendar crosses into or out of the season while the tab stays open (a timer to the next
- *   local midnight, re-armed each time; background tabs throttle timers, so becoming visible
- *   re-checks too).
+ * - another tab, or the parent/iframe document, writes the preference (`storage` fires only in
+ *   the other documents of the origin, so the store is rehydrated),
+ * - the tab becomes visible again, in case an event was missed in the background.
  */
 export const FestiveSkinSync = memo(function FestiveSkinSync() {
     useEffect(() => {
@@ -46,28 +42,17 @@ export const FestiveSkinSync = memo(function FestiveSkinSync() {
             sync();
         };
 
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const armMidnight = () => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                sync();
-                armMidnight();
-            }, msUntilNextLocalMidnight());
-        };
-
         const onStorage = (event: StorageEvent) => {
             // `key` is null when the whole storage was cleared.
             if (event.key === FESTIVE_SKIN_STORAGE_KEY || event.key === null) {
                 // Rehydration replaces the state, which triggers the store subscription below.
                 void useFestiveSkinStore.persist.rehydrate();
             }
-            if (event.key === FESTIVE_SKIN_PREVIEW_KEY || event.key === null) sync();
         };
 
         const onVisibilityChange = () => {
             if (document.visibilityState !== 'visible') return;
             sync();
-            armMidnight();
         };
 
         const unsubscribeStore = useFestiveSkinStore.subscribe(onStoreChange);
@@ -76,10 +61,8 @@ export const FestiveSkinSync = memo(function FestiveSkinSync() {
         document.addEventListener('visibilitychange', onVisibilityChange);
 
         sync();
-        armMidnight();
 
         return () => {
-            clearTimeout(timer);
             unsubscribeStore();
             unsubscribeHydration();
             window.removeEventListener('storage', onStorage);

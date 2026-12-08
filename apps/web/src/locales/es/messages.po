@@ -3593,6 +3593,9 @@ msgstr "El propietario no puede cambiar el saldo"
 msgid "Search predictions"
 msgstr "Sugerencias de búsqueda"
 
+msgid "A winter look for Firefly over the holidays."
+msgstr "Un aspecto invernal para Firefly durante las fiestas."
+
 msgid "Post Restriction"
 msgstr "Restricción de publicación"
 
@@ -5031,9 +5034,6 @@ msgstr "Amor"
 msgid "Show more users"
 msgstr "Mostrar más usuarios"
 
-msgid "A winter look for Firefly, until January 2."
-msgstr "Un look invernal para Firefly hasta el 2 de enero."
-
 msgid "View detail"
 msgstr "Ver detalle"
 
@@ -5874,9 +5874,6 @@ msgstr "Eliminar todo"
 msgid "Searching tokens"
 msgstr "Buscando tokens"
 
-msgid "Soft sounds for the skin's festive moments."
-msgstr "Sonidos suaves para los momentos festivos del aspecto."
-
 msgid "The contract owner has the authority to modify the balance of tokens at other addresses, which may result in a loss of assets."
 msgstr "El propietario del contrato tiene la autoridad para modificar el saldo de tokens en otras direcciones, lo que puede resultar en una pérdida de activos."
 
@@ -6133,9 +6130,6 @@ msgstr "Agregaste #{0} en {sourceName}"
 
 msgid "Instructions"
 msgstr "Instrucciones"
-
-msgid "Sound effects"
-msgstr "Efectos de sonido"
 
 msgid "Video volume"
 msgstr "Volumen del vídeo"

@@ -3577,6 +3577,9 @@ msgstr "擁有者無法變更餘額"
 msgid "Search predictions"
 msgstr "搜尋預測"
 
+msgid "A winter look for Firefly over the holidays."
+msgstr "為 Firefly 換上節日期間的冬日新裝。"
+
 msgid "Post Restriction"
 msgstr "發文限制"
 
@@ -5004,9 +5007,6 @@ msgstr "愛心"
 msgid "Show more users"
 msgstr "顯示更多用戶"
 
-msgid "A winter look for Firefly, until January 2."
-msgstr "為 Firefly 換上冬日新裝，持續到 1 月 2 日。"
-
 msgid "View detail"
 msgstr "查看詳情"
 
@@ -5841,9 +5841,6 @@ msgstr "全部刪除"
 msgid "Searching tokens"
 msgstr "搜尋代幣中"
 
-msgid "Soft sounds for the skin's festive moments."
-msgstr "為聖誕裝扮的節日時刻配上輕柔音效。"
-
 msgid "The contract owner has the authority to modify the balance of tokens at other addresses, which may result in a loss of assets."
 msgstr "合約所有者有權修改其他地址代幣餘額，可能導致資產損失。"
 
@@ -6100,9 +6097,6 @@ msgstr "在 {sourceName} 新增了 #{0}"
 
 msgid "Instructions"
 msgstr "指令"
-
-msgid "Sound effects"
-msgstr "音效"
 
 msgid "Video volume"
 msgstr "影片音量"
