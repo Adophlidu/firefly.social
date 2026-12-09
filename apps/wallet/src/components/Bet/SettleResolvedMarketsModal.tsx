@@ -250,6 +250,8 @@ export function SettleResolvedMarketsModal({
                     {sharePayload ? (
                         <>
                             <button
+                                type="button"
+                                aria-label={t`Share`}
                                 onClick={() => setOpen(true)}
                                 className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ui-v2-surface-elevated text-ui-v2-text-primary"
                             >

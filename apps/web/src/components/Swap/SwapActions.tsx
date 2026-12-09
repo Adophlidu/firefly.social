@@ -168,6 +168,7 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
                     >
                         <Tooltip placement="top" content={<Trans>Repost</Trans>}>
                             <ClickableButton
+                                aria-label={t`Repost`}
                                 loading={handleMirrorLoading}
                                 className="inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-secondarySuccess/[.20] hover:text-secondarySuccess"
                                 onClick={handleMirror}

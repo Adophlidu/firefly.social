@@ -12,6 +12,7 @@ import { unreachable } from '@dimensiondev/utils/unreachable';
 import type { HTMLProps } from 'react';
 
 import { PredictionCrypto } from '#/constants/bets.js';
+import { CRYPTO_DISPLAY_NAME } from '#/helpers/prediction/category/cryptoCoinPatterns.js';
 import { resolveCryptoColor } from '#/providers/prediction/resolveCryptoColor.js';
 
 interface CryptoIconButtonProps {
@@ -51,6 +52,8 @@ export function CryptoIconButton({ crypto, selected, onClick }: CryptoIconButton
 
     return (
         <ClickableButton
+            aria-label={CRYPTO_DISPLAY_NAME[crypto]}
+            aria-pressed={selected}
             onClick={onClick}
             className={cn(
                 'flex size-7 items-center justify-center rounded-md hover:bg-[--crypto-bg] hover:text-[--crypto-color]',

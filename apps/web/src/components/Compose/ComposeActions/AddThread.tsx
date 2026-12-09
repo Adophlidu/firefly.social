@@ -4,6 +4,7 @@ import { MAX_POST_SIZE_PER_THREAD } from '@dimensiondev/envs/web';
 import { AddCircleIcon } from '@dimensiondev/icons/AddCircleIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -42,6 +43,7 @@ export const AddThread = memo(function AddThread() {
                     disabled={posts.length >= MAX_POST_SIZE_PER_THREAD}
                 >
                     <ClickableButton
+                        aria-label={t`Add`}
                         className="text-main"
                         disabled={posts.length >= MAX_POST_SIZE_PER_THREAD}
                         onClick={() => {

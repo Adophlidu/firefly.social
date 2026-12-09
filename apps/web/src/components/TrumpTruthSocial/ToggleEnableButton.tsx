@@ -7,6 +7,7 @@ import { useHover } from '@dimensiondev/hooks/useHover';
 import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useLayoutEffect, useRef } from 'react';
 
@@ -79,7 +80,11 @@ export const ToggleEnableButton = memo<ToggleEnableButtonProps>(function ToggleE
                 <Trans>Truth Social</Trans>
             </SourceTab>
             {isActive || isHover ? (
-                <ClickableButton className="absolute -right-1 top-0 size-[18px]" onClick={handleClick}>
+                <ClickableButton
+                    aria-label={t`Remove Truth Social`}
+                    className="absolute -right-1 top-0 size-[18px]"
+                    onClick={handleClick}
+                >
                     <CloseCircleIcon width={18} height={18} className="text-highlight" />
                 </ClickableButton>
             ) : null}

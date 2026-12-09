@@ -8,6 +8,7 @@ import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
+import { t } from '@lingui/core/macro';
 import { compact } from 'lodash-es';
 import {
     type ChangeEvent,
@@ -158,6 +159,7 @@ export const AvatarSelector = memo<AvatarSelectorProps>(function AvatarSelector(
                         ) : null
                     ) : (
                         <ClickableButton
+                            aria-label={avatarType === 'random' ? t`Refresh` : t`Upload photo`}
                             className="absolute bottom-0.5 right-1.5 size-7 rounded-full border-2 border-white bg-[#5E69FF] text-white"
                             onClick={onAvatarMenuClick}
                         >
