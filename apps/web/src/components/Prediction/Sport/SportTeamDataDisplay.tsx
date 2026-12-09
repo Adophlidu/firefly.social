@@ -37,16 +37,7 @@ interface SportTeamDataDisplayProps {
 }
 
 function TeamDataLogoImage({ src, alt, className }: ColorInitialImageProps) {
-    return (
-        <Image
-            src={src}
-            alt={alt}
-            width={48}
-            height={48}
-            className={cn(className, 'rounded-lg object-contain')}
-            fallback="square"
-        />
-    );
+    return <Image src={src} alt={alt} width={48} height={48} className={className} fallback="square" />;
 }
 
 function TeamColumn({

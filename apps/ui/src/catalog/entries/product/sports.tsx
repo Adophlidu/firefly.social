@@ -14,6 +14,12 @@ import { SportLineSelectorDemo } from '#/components/catalog/product/sports/Sport
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
 import { SwatchGrid } from '#/components/catalog/shared/SwatchGrid.js';
 
+const DARK_LOGO_DATA_URI =
+    'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="%23000" d="M16 2 28 16 16 30 4 16Z"/><circle cx="16" cy="16" r="3" fill="%23ef4444"/></svg>';
+
+const LIGHT_LOGO_DATA_URI =
+    'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><text x="16" y="21" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="14" fill="%23fff">1W</text></svg>';
+
 export const sportsCategory: CatalogCategory = {
     slug: 'sports',
     section: 'product',
@@ -24,11 +30,25 @@ export const sportsCategory: CatalogCategory = {
             slug: 'color-initial',
             title: 'Color Initial',
             description:
-                'Live @dimensiondev/ui/ColorInitial — a team mark: logo when available, otherwise initials from label on the team colour with readable text computed inside. Size and shape come from className.',
+                'Live @dimensiondev/ui/ColorInitial — a team mark: logo (with a dark-mode white backdrop so dark logos stay legible) when available, otherwise initials from label on the team colour with readable text computed inside. Size and shape come from className.',
             examples: [
                 {
                     render: (
                         <SwatchGrid>
+                            <Swatch label="dark logo">
+                                <ColorInitial
+                                    label="OT2"
+                                    logo={DARK_LOGO_DATA_URI}
+                                    className="size-12 rounded-lg text-xl font-bold"
+                                />
+                            </Swatch>
+                            <Swatch label="white logo">
+                                <ColorInitial
+                                    label="1WIN"
+                                    logo={LIGHT_LOGO_DATA_URI}
+                                    className="size-12 rounded-lg text-xl font-bold"
+                                />
+                            </Swatch>
                             <Swatch label="initial">
                                 <ColorInitial
                                     color="#E74C3C"

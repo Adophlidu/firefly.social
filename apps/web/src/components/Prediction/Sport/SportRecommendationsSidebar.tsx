@@ -2,6 +2,7 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { Badge } from '@dimensiondev/ui/Badge';
+import { ColorInitial, type ColorInitialImageProps } from '@dimensiondev/ui/ColorInitial';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
@@ -69,6 +70,10 @@ function getFinishedScoreLabel(model: PredictionSportsCellViewModel): string {
     return '';
 }
 
+function RecommendationLogoImage({ src, alt, className }: ColorInitialImageProps) {
+    return <Image src={src} alt={alt} width={48} height={48} className={className} fallback="square" />;
+}
+
 function TeamColumn({ team }: { team: PredictionSportsTeamForUI }) {
     const resolveTeamName = useLocalizedSportsTeamName();
 
@@ -83,22 +88,13 @@ function TeamColumn({ team }: { team: PredictionSportsTeamForUI }) {
     return (
         <Tooltip content={tooltipContent} placement="top">
             <div className="flex w-12 shrink-0 flex-col items-center gap-2">
-                {team.logo ? (
-                    <div className="overflow-hidden rounded-lg">
-                        <Image
-                            src={team.logo}
-                            alt=""
-                            width={48}
-                            height={48}
-                            className="size-12 object-contain"
-                            fallback="square"
-                        />
-                    </div>
-                ) : (
-                    <span className="flex size-12 items-center justify-center rounded-lg bg-bg text-sm font-semibold text-second">
-                        {label[0]}
-                    </span>
-                )}
+                <ColorInitial
+                    color={team.color}
+                    label={label}
+                    logo={team.logo}
+                    ImageComponent={RecommendationLogoImage}
+                    className="size-12 rounded-lg text-sm font-semibold"
+                />
                 <span className="w-full truncate text-center text-xs font-semibold uppercase leading-4 text-main">
                     {label}
                 </span>

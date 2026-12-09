@@ -127,7 +127,12 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
             name: 'tintLogoBackground',
             type: 'boolean',
             default: 'false',
-            description: 'When a logo is shown, tint the box with the team colour at low opacity',
+            description: 'When a logo is shown, layer a low-opacity team colour tint over the logo container',
+        },
+        {
+            name: 'onLogoError',
+            type: '() => void',
+            description: 'Called if the logo image fails to load',
         },
         {
             name: 'uppercase',

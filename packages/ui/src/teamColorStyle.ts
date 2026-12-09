@@ -33,10 +33,12 @@ export function teamColorSoftStyle(color: string | undefined, fallback = '#8B5CF
 
 /**
  * Low-opacity tint behind a logo (SportTeamDisplay): team colour at ~8% opacity.
+ * Uses a gradient layer so it sits over ColorInitial's dark-mode backdrop
+ * instead of replacing it.
  */
 export function teamColorTintStyle(color: string | undefined, fallback = '#f0f0f0'): CSSProperties {
     const valid = isValidHexColor(color) ? color.trim() : fallback;
     return {
-        backgroundColor: `${valid}15`,
+        backgroundImage: `linear-gradient(${valid}15, ${valid}15)`,
     };
 }

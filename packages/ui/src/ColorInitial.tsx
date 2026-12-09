@@ -6,6 +6,7 @@ export interface ColorInitialImageProps {
     src: string;
     alt: string;
     className?: string;
+    onError?: () => void;
 }
 
 export interface ColorInitialProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'color' | 'children'> {
@@ -25,13 +26,16 @@ export interface ColorInitialProps extends Omit<HTMLAttributes<HTMLSpanElement>,
     tintLogoBackground?: boolean;
     /** Optional image element (e.g. Next Image with `fallback="square"`). */
     ImageComponent?: ComponentType<ColorInitialImageProps>;
+    /** Called when the logo image fails to load. */
+    onLogoError?: () => void;
     /** When true, uppercases the visible initial(s). Default false so raw characters show. */
     uppercase?: boolean;
 }
 
 /**
- * Round or square team mark: a logo when available, otherwise an initial on the team colour
- * with readable text computed inside. Size and shape come from `className`.
+ * Round or square team mark: a logo (with a dark-mode white backdrop)
+ * when available, otherwise an initial on the team colour with readable text
+ * computed inside. Size and shape come from `className`.
  */
 export const ColorInitial = memo(function ColorInitial({
     color,
@@ -42,6 +46,7 @@ export const ColorInitial = memo(function ColorInitial({
     logoScale = 1,
     tintLogoBackground = false,
     ImageComponent,
+    onLogoError,
     uppercase = false,
     className,
     style,
@@ -52,12 +57,10 @@ export const ColorInitial = memo(function ColorInitial({
     const initial = uppercase ? rawInitial.toUpperCase() : rawInitial;
     const hasColor = isValidHexColor(color);
     const fill = hasColor ? color.trim() : fallbackColor;
-    // With a logo + tint: team colour at ~8% opacity; missing colour uses the solid fallback (SportTeamDisplay).
-    const colorStyle = logo
-        ? tintLogoBackground
-            ? hasColor
-                ? teamColorTintStyle(color)
-                : { backgroundColor: fallbackColor }
+    const hasLogo = !!logo;
+    const colorStyle = hasLogo
+        ? tintLogoBackground && hasColor
+            ? teamColorTintStyle(color)
             : undefined
         : teamColorStyle(fill, fallbackColor);
     const logoClassName = logoScale < 1 ? 'object-contain' : 'size-full object-contain';
@@ -66,7 +69,13 @@ export const ColorInitial = memo(function ColorInitial({
     return (
         <span
             {...rest}
-            className={cn('inline-flex shrink-0 items-center justify-center overflow-hidden', className)}
+            className={cn(
+                'inline-flex shrink-0 items-center justify-center overflow-hidden',
+                hasLogo && tintLogoBackground && !hasColor ? 'bg-black/[0.06]' : undefined,
+                hasLogo ? 'dark:bg-white' : undefined,
+                hasLogo && logoScale >= 1 ? 'dark:p-1' : undefined,
+                className,
+            )}
             style={colorStyle ? { ...colorStyle, ...style } : style}
         >
             {logo ? (
@@ -74,16 +83,32 @@ export const ColorInitial = memo(function ColorInitial({
                     logoScale < 1 ? (
                         <span className="flex size-full items-center justify-center">
                             <span className="relative block" style={logoStyle}>
-                                <ImageComponent src={logo} alt={trimmed || ''} className="size-full object-contain" />
+                                <ImageComponent
+                                    src={logo}
+                                    alt={trimmed || ''}
+                                    className="size-full object-contain"
+                                    onError={onLogoError}
+                                />
                             </span>
                         </span>
                     ) : (
-                        <ImageComponent src={logo} alt={trimmed || ''} className={logoClassName} />
+                        <ImageComponent
+                            src={logo}
+                            alt={trimmed || ''}
+                            className={logoClassName}
+                            onError={onLogoError}
+                        />
                     )
                 ) : (
                     // Logos come from third-party sports CDNs outside the Next image allowlist.
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={logo} alt={trimmed || ''} className={logoClassName} style={logoStyle} />
+                    <img
+                        src={logo}
+                        alt={trimmed || ''}
+                        className={logoClassName}
+                        style={logoStyle}
+                        onError={onLogoError}
+                    />
                 )
             ) : (
                 <span aria-hidden="true">{initial}</span>

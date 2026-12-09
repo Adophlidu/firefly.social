@@ -1,5 +1,6 @@
 'use client';
 
+import { ColorInitial, type ColorInitialImageProps } from '@dimensiondev/ui/ColorInitial';
 import { cn } from '@dimensiondev/utils/cn';
 import { memo, useCallback, useEffect, useState } from 'react';
 
@@ -14,10 +15,21 @@ interface SportTeamAvatarProps {
     className?: string;
 }
 
-function getInitial(label: string | undefined): string {
-    const text = label?.trim();
-    if (!text) return '?';
-    return text[0].toUpperCase();
+function TeamAvatarLogoImage({ src, alt, className, onError }: ColorInitialImageProps) {
+    return (
+        <span className="relative block size-full">
+            <Image
+                unoptimized={false}
+                quality={75}
+                fill
+                sizes="48px"
+                src={src}
+                alt={alt}
+                className={className}
+                onError={onError}
+            />
+        </span>
+    );
 }
 
 export const SportTeamAvatar = memo<SportTeamAvatarProps>(function SportTeamAvatar({
@@ -29,7 +41,7 @@ export const SportTeamAvatar = memo<SportTeamAvatarProps>(function SportTeamAvat
     className,
 }) {
     const [imageLoadFailed, setImageLoadFailed] = useState(!logo);
-    const label = abbreviation || name;
+    const label = abbreviation || name || '?';
     const showPlaceholder = !logo || imageLoadFailed;
 
     useEffect(() => {
@@ -41,39 +53,15 @@ export const SportTeamAvatar = memo<SportTeamAvatarProps>(function SportTeamAvat
     }, []);
 
     return (
-        <div
-            className={cn(
-                'relative shrink-0 overflow-hidden rounded-lg',
-                showPlaceholder && !color ? 'bg-bg' : '',
-                className,
-            )}
-            style={{
-                width: size,
-                height: size,
-                backgroundColor: showPlaceholder && color ? color : undefined,
-            }}
-        >
-            {showPlaceholder ? (
-                <span
-                    className={cn(
-                        'flex size-full items-center justify-center text-xs font-bold',
-                        color ? 'text-white' : 'text-second',
-                    )}
-                    aria-hidden
-                >
-                    {getInitial(label)}
-                </span>
-            ) : (
-                <Image
-                    unoptimized={false}
-                    quality={75}
-                    fill
-                    src={logo}
-                    alt=""
-                    className="object-cover"
-                    onError={handleError}
-                />
-            )}
-        </div>
+        <ColorInitial
+            color={color}
+            label={label}
+            logo={showPlaceholder ? undefined : logo}
+            uppercase
+            ImageComponent={TeamAvatarLogoImage}
+            onLogoError={handleError}
+            className={cn('rounded-lg text-xs font-bold', className)}
+            style={{ width: size, height: size }}
+        />
     );
 });
