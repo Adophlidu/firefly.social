@@ -3,7 +3,7 @@ import type { LayoutProps } from '@dimensiondev/types';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { first } from 'lodash-es';
 import { cacheLife } from 'next/cache.js';
-import { redirect, RedirectType } from 'next/navigation.js';
+import { notFound, redirect, RedirectType } from 'next/navigation.js';
 import urlcat from 'urlcat';
 
 import { ProjectTrendingList } from '#/components/ProjectTrendingList.js';
@@ -27,6 +27,8 @@ async function getCachedEventSlugList() {
 export default async function Page(props: Props) {
     const { explore } = await props.params;
 
+    // An unknown type has no default source, so the redirect below would point back at this page.
+    if (!Object.values(ExploreType).includes(explore)) notFound();
     if (explore === ExploreType.Projects) return <ProjectTrendingList />;
     if (explore === ExploreType.TruthSocial) return <TrumpTruthSocialPosts />;
     if (explore === ExploreType.Prediction) {
