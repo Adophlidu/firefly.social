@@ -27,6 +27,8 @@ interface ShareActionProps {
     shareImage?: PolymarketShareImagePayload | null;
     /** Overrides the trigger box (size, radius, hover colors), e.g. to match an `IconButton` in a page header. */
     buttonClassName?: string;
+    /** `lg` (24px) matches the other icons in a page header. */
+    iconSize?: 'md' | 'lg';
 }
 
 export const ShareAction = memo(function ShareAction({
@@ -36,6 +38,7 @@ export const ShareAction = memo(function ShareAction({
     cellType,
     shareImage,
     buttonClassName,
+    iconSize,
 }: ShareActionProps) {
     const { t } = useLingui();
 
@@ -57,7 +60,7 @@ export const ShareAction = memo(function ShareAction({
                         buttonClassName,
                     )}
                 >
-                    <ShareButtonWithAnimation />
+                    <ShareButtonWithAnimation size={iconSize} />
                 </motion.span>
             }
         >

@@ -435,7 +435,7 @@ import { ClearButton } from '@dimensiondev/ui/ClearButton';
             slug: 'share-button-with-animation',
             title: 'Share Button With Animation',
             description:
-                'Live @dimensiondev/ui/ShareButtonWithAnimation — the paper-airplane icon in the post action bar; animates via ShareButtonWithAnimationContext when the parent row is hovered. Hover the box below.',
+                'Live @dimensiondev/ui/ShareButtonWithAnimation — the paper-airplane icon in the post action bar; animates via ShareButtonWithAnimationContext when the parent row is hovered. `size="lg"` (24px) matches the other icons in a page header. Hover the box below.',
             examples: [
                 {
                     render: <ShareButtonWithAnimationDemo />,

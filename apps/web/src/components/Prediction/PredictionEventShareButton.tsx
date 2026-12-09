@@ -30,6 +30,7 @@ export const PredictionEventShareButton = memo(function PredictionEventShareButt
             cellType="Prediction"
             link={longUrl}
             register={register}
+            iconSize="lg"
             buttonClassName={DETAIL_HEADER_ACTION_CLASS_NAME}
         />
     );
