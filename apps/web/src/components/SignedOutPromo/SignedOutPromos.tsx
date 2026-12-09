@@ -17,5 +17,7 @@ export const SignedOutPromos = memo(function SignedOutPromos() {
 
     const source = promo.page === 'profile' || promo.page === 'post' ? pathname.split('/')[2] : undefined;
 
-    return promo.banner ? <SignedOutSignupBanner key={promo.key} page={promo.page} source={source} /> : null;
+    return promo.banner ? (
+        <SignedOutSignupBanner key={promo.key} promoKey={promo.key} page={promo.page} source={source} />
+    ) : null;
 });

@@ -18,8 +18,16 @@ import {
 /** How far the visitor scrolls before the banner slides in. Once shown it stays, even back at the top. */
 const REVEAL_AFTER_PX = 400;
 
+/**
+ * Pages whose banner has shown in this visit. The banner mounts again when the visitor comes back to
+ * such a page, and its pad must be there before the browser restores the scroll position.
+ */
+const revealedPromoKeys = new Set<string>();
+
 interface SignedOutSignupBannerProps {
     page: SignedOutPromoPage;
+    /** `SignedOutPromo.key` of the page. */
+    promoKey: string;
     /** The source segment of a profile or post URL, for telemetry. */
     source?: string;
 }
@@ -30,11 +38,16 @@ interface SignedOutSignupBannerProps {
  * brings the visitor back here when it is done. It stays hidden until the visitor has scrolled
  * REVEAL_AFTER_PX into the page, then animates in and stays for the rest of the visit.
  */
-export const SignedOutSignupBanner = memo(function SignedOutSignupBanner({ page, source }: SignedOutSignupBannerProps) {
+export const SignedOutSignupBanner = memo(function SignedOutSignupBanner({
+    page,
+    promoKey,
+    source,
+}: SignedOutSignupBannerProps) {
     const state = useSignedInSlotState(useIsSignedIn());
     const dockRef = useRef<HTMLDivElement>(null);
     const exposedRef = useRef(false);
-    const [revealed, setRevealed] = useState(false);
+    // Empty until the first page shows its banner, so the hydration render still starts hidden.
+    const [revealed, setRevealed] = useState(() => revealedPromoKeys.has(promoKey));
     const { scrollY } = useScroll();
 
     // `change` only fires on movement, so also read the position a restored scroll starts at.
@@ -44,6 +57,10 @@ export const SignedOutSignupBanner = memo(function SignedOutSignupBanner({ page,
     useMotionValueEvent(scrollY, 'change', (value) => {
         if (value > REVEAL_AFTER_PX) setRevealed(true);
     });
+
+    useEffect(() => {
+        if (revealed) revealedPromoKeys.add(promoKey);
+    }, [revealed, promoKey]);
 
     // Count an impression the first time the banner is actually shown, not on mount.
     useEffect(() => {
