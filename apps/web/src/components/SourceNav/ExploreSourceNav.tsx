@@ -4,6 +4,7 @@ import { EXPLORE_SOURCES } from '@dimensiondev/constants/computed';
 import { type ExploreSource, type ExploreSourceInURL, ExploreType, Source, TrendingType } from '@dimensiondev/enums';
 import { NetworkType } from '@dimensiondev/enums';
 import { cn } from '@dimensiondev/utils/cn';
+import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { solana } from '@dimensiondev/web3/chains/sol';
 import { resolveExploreSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { omit } from 'lodash-es';
@@ -71,12 +72,14 @@ export const ExploreSourceNav = memo<Props>(function ExploreSourceNav({ explore,
         [explore],
     );
 
-    if (!sources?.length) return null;
+    // The source comes from the URL and may be unknown; the page below shows not found then.
+    const currentSource = runInSafe(() => resolveExploreSource(source));
+    if (!currentSource || !sources?.length) return null;
 
     return (
         <div className={cn('flex items-center justify-between', rest.className)}>
             <SourceNav
-                source={resolveExploreSource(source)}
+                source={currentSource}
                 sources={sources}
                 urlResolver={(source) => resolveExploreUrl(explore, source)}
                 nameResolver={customNameResolver}
