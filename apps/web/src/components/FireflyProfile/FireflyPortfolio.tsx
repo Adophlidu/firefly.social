@@ -212,6 +212,7 @@ export function FireflyPortfolio() {
                     value={address ? values.perps : undefined}
                     account={summary?.perps}
                     loading={loading}
+                    href={evmAddress ? RouteResolver.perpsProfile(evmAddress) : undefined}
                     onClick={open('/perps')}
                 />
                 {/* Cards has no portfolio bucket yet (FW-8362), so it stays out of production. */}

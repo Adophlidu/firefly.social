@@ -64,6 +64,9 @@ export class RouteResolver {
     static perpsProfile(address: string, tab?: 'positions' | 'trades') {
         return urlcat('/perps/profile/:address', { address, tab });
     }
+    static perpsLeaderboard() {
+        return '/perps/leaderboard';
+    }
     static betsEventDetail(
         platform: PredictionPlatform,
         eventId: string,

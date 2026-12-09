@@ -1,13 +1,14 @@
 'use client';
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
 import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { formatPerpsPercent } from '@dimensiondev/perps-core/utils';
 import { Badge } from '@dimensiondev/ui/Badge';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { PerpsCoinIcon } from '@dimensiondev/ui/PerpsCoinIcon';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
@@ -81,7 +82,7 @@ const PositionCard = memo(function PositionCard({ position, szDecimals, owner }:
     return (
         <div className="flex flex-col gap-3 rounded-2xl bg-bg p-3">
             <div className="flex items-center gap-2">
-                <PerpsCoinIcon coin={position.coin} name={coinName} size={32} />
+                <PerpsCoinIcon coin={position.coin} name={coinName} size={28} />
                 {/* The badges wrap under the name on a narrow card instead of squeezing it out. */}
                 <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-1">
                     <span className="truncate text-[15px] font-semibold leading-[22px] text-main">{coinName}</span>
@@ -93,17 +94,32 @@ const PositionCard = memo(function PositionCard({ position, szDecimals, owner }:
                         {position.leverage.type === 'isolated' ? <Trans>Isolated</Trans> : <Trans>Cross</Trans>}
                     </Badge>
                 </div>
-                {/* Opens the order form on the same market and side. */}
-                <ClickableButton
-                    className="shrink-0 rounded-full bg-main px-3 py-1.5 text-xs font-bold leading-4 text-primaryBottom"
-                    disabled={tradeLoading}
-                    onClick={handleTrade}
-                >
-                    <Trans>Trade</Trans>
-                </ClickableButton>
+                <div className="flex shrink-0 items-center gap-1">
+                    {/* Opens the order form on the same market and side. */}
+                    <Tooltip placement="top" content={<Trans>Trade</Trans>}>
+                        <button
+                            type="button"
+                            aria-label={t`Trade`}
+                            className="inline-flex size-7 shrink-0 items-center justify-center rounded-full hover:bg-commonWarn/20 disabled:opacity-50"
+                            disabled={tradeLoading}
+                            onClick={handleTrade}
+                        >
+                            <LightningIcon variant="filled" color="#ffb100" width={18} height={18} />
+                        </button>
+                    </Tooltip>
+                    {owner ? (
+                        <PerpsPositionShareButton
+                            position={position}
+                            markPrice={markPrice.isFinite() ? markPrice.toFixed() : undefined}
+                            szDecimals={szDecimals}
+                            address={owner.address}
+                            owner={owner}
+                        />
+                    ) : null}
+                </div>
             </div>
             {/* Three fixed columns: long numbers are abbreviated so they never run into each other. */}
-            <dl className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)] gap-3 text-sm font-semibold tabular-nums leading-5">
+            <dl className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)] gap-3 text-sm font-semibold tabular-nums leading-5">
                 <PositionStat
                     label={
                         <>
@@ -125,38 +141,14 @@ const PositionCard = memo(function PositionCard({ position, szDecimals, owner }:
                 </PositionStat>
                 <PositionStat label={<Trans>Entry Price</Trans>}>
                     <dd className="truncate text-main">{formatPositionPrice(position.entryPx)}</dd>
-                    <dd className="flex flex-wrap gap-x-1 text-xs font-medium leading-4 text-second">
-                        <span className="whitespace-nowrap">
-                            <Trans>Liq. Price</Trans>
-                        </span>
-                        <span className="whitespace-nowrap">{formatPositionPrice(position.liquidationPx)}</span>
-                    </dd>
                 </PositionStat>
                 <PositionStat align="end" label={<Trans>PnL</Trans>}>
                     <dd
                         className={cn('max-w-full truncate', isLoss ? 'text-danger' : 'text-success')}
                         title={pnl.exact}
                     >
-                        {pnl.display}
-                    </dd>
-                    <dd
-                        className={cn(
-                            'flex items-center gap-1 text-xs font-medium leading-4',
-                            roe.isNegative() ? 'text-danger' : 'text-success',
-                        )}
-                    >
-                        {roe.isNegative() ? '-' : '+'}
-                        {formatPerpsPercent(roe.abs().toFixed())}
-                        {owner ? (
-                            <PerpsPositionShareButton
-                                className="-my-1.5 -mr-1.5"
-                                position={position}
-                                markPrice={markPrice.isFinite() ? markPrice.toFixed() : undefined}
-                                szDecimals={szDecimals}
-                                address={owner.address}
-                                owner={owner}
-                            />
-                        ) : null}
+                        {pnl.display}({roe.isNegative() ? '-' : '+'}
+                        {formatPerpsPercent(roe.abs().toFixed())})
                     </dd>
                 </PositionStat>
             </dl>

@@ -3,7 +3,13 @@ import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { HistoryIcon } from '@dimensiondev/icons/HistoryIcon';
-import { encodePerpsIntent, type PerpsIntent } from '@dimensiondev/iframe-bridge';
+import { LeaderboardIcon } from '@dimensiondev/icons/LeaderboardIcon';
+import {
+    encodePerpsIntent,
+    IframeBridgeMethod,
+    iframeBridgeProvider,
+    type PerpsIntent,
+} from '@dimensiondev/iframe-bridge';
 import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
 import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '@dimensiondev/perps/perpsAccountOrdering';
 import { perpsAggregatedFillsQueryKey } from '@dimensiondev/perps/perpsAccountSubscriptions';
@@ -42,7 +48,7 @@ import { MaskedValue } from '#/components/FireflyWallet/MaskedValue.js';
 import { PortfolioCard } from '#/components/FireflyWallet/PortfolioCard.js';
 import { TabEmptyState } from '#/components/FireflyWallet/TabEmptyState.js';
 import { TransferExploreButtons } from '#/components/FireflyWallet/TransferExploreButtons.js';
-import { NavigationBar } from '#/components/NavigationBar.js';
+import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
 import { computeUnifiedAccountRisk } from '#/components/Perps/computeUnifiedAccountRisk.js';
 import { isClosePositionOpenOrder } from '#/components/Perps/openOrderPresentation.js';
 import { openPerpsMarketOnWeb, toPerpsMarketPath } from '#/components/Perps/openPerpsMarketOnWeb.js';
@@ -343,6 +349,18 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                 <h1 className="text-lg font-semibold">
                     <Trans>Perpetuals</Trans>
                 </h1>
+                <NavigationBarRight className="gap-2">
+                    <IconButton
+                        icon={LeaderboardIcon}
+                        label={t`Leaderboard`}
+                        size="lg"
+                        onClick={() => {
+                            iframeBridgeProvider.request(IframeBridgeMethod.NAVIGATE, {
+                                path: '/perps/leaderboard',
+                            });
+                        }}
+                    />
+                </NavigationBarRight>
             </NavigationBar>
 
             <main className="flex shrink-0 flex-col px-4 pb-6">
@@ -352,6 +370,22 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                         isLoading={isBalanceLoading}
                         address={address ?? undefined}
                         accountType="perps"
+                        label={
+                            address ? (
+                                <button
+                                    type="button"
+                                    className="inline-flex items-center gap-0.5 text-sm font-medium leading-5 text-second transition-colors hover:text-main"
+                                    onClick={() => {
+                                        iframeBridgeProvider.request(IframeBridgeMethod.NAVIGATE, {
+                                            path: `/perps/profile/${address}`,
+                                        });
+                                    }}
+                                >
+                                    <Trans>Portfolio</Trans>
+                                    <ChevronRightIcon className="size-4" />
+                                </button>
+                            ) : undefined
+                        }
                         labelExtra={
                             <div className="flex items-center gap-1 whitespace-nowrap text-sm leading-5">
                                 <span className="font-medium text-ui-v2-text-tertiary">

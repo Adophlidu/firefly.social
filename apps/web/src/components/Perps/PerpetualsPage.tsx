@@ -316,8 +316,8 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
 
     useEffect(() => {
         if (!accountAddress) return;
-        // Comments and Top Traders have no per-tab analytics; only the trading tabs report.
-        if (accountTab === PERPS_TAKES_TAB || accountTab === 'traders') return;
+        // Comments has no per-tab analytics; only the trading tabs report.
+        if (accountTab === PERPS_TAKES_TAB) return;
         const eventId =
             accountTab === 'positions'
                 ? EventId.PERPS_POSITIONS_LIST_OPEN_SUCCESS

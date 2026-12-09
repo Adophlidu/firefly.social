@@ -58,7 +58,6 @@ import { FillDirectionLabel, OrderDirectionLabel, OrderTypeLabel } from '#/compo
 import { PerpsPositionShareButton } from '#/components/Perps/PerpsPositionShareButton.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { PerpsTakes } from '#/components/Perps/PerpsTakes.js';
-import { PerpsTopTraders } from '#/components/Perps/PerpsTopTraders.js';
 import { PerpsTpslDetailsModal } from '#/components/Perps/PerpsTpslDetailsModal.js';
 import { buildTradingHistoryFinancials } from '#/components/Perps/tradingHistoryPresentation.js';
 import { TakesFilterButton } from '#/components/Takes/TakesFilterButton.js';
@@ -148,7 +147,6 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
         { id: 'orders' as const, label: <Trans>Open Orders</Trans> },
         { id: 'history' as const, label: <Trans>Trading History</Trans> },
         { id: PERPS_TAKES_TAB, label: <Trans>Takes</Trans> },
-        { id: 'traders' as const, label: <Trans>Top Traders</Trans> },
     ].filter((item) => FEATURE_FLAGS.takes || item.id !== PERPS_TAKES_TAB);
     // On a phone the tabs scroll sideways; a tab selected from a link or by an order must not start out of view.
     // Only the list is scrolled: scrollIntoView would also pull the page down to the panel on load.
@@ -1042,7 +1040,6 @@ function AuthenticatedPanels({
                 </EmptyState>
             ) : null}
             {tab === PERPS_TAKES_TAB ? <PerpsTakes coin={coin} /> : null}
-            {tab === 'traders' ? <PerpsTopTraders /> : null}
             {!activeQuery?.isLoading && !activeQuery?.error && tab === 'orders' ? (
                 orders.length ? (
                     <>
@@ -1801,17 +1798,15 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
         <section
             className={cn(
                 styles.accountPanel,
-                tab === PERPS_TAKES_TAB || tab === 'traders'
+                tab === PERPS_TAKES_TAB
                     ? 'bg-primaryBottom text-main'
                     : 'h-[209px] overflow-hidden bg-primaryBottom text-main',
             )}
         >
             <AccountTabs tab={tab} counts={{ positions: 0, orders: 0 }} onChange={onTabChange} />
             {tab === PERPS_TAKES_TAB ? (
-                // Comments and Top Traders are the tabs that work without a connected wallet.
+                // Comments is the tab that works without a connected wallet.
                 <PerpsTakes coin={coin} />
-            ) : tab === 'traders' ? (
-                <PerpsTopTraders />
             ) : (
                 <>
                     <div className={cn(styles.accountTable, 'overflow-auto')}>

@@ -490,10 +490,6 @@ msgstr "{0} 位正在收听"
 msgid "No trades found"
 msgstr "暂无成交"
 
-#. placeholder {0}: order.triggerPx
-msgid "Trigger {0}"
-msgstr "触发价 {0}"
-
 msgid "No muted accounts"
 msgstr "暂无已隐藏的账号"
 
@@ -546,9 +542,6 @@ msgstr "兑换码已兑换。"
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "总计({0})"
-
-msgid "Orders"
-msgstr "委托"
 
 msgid "1H Moneyline"
 msgstr "1H 独赢"
@@ -834,10 +827,6 @@ msgid "Member"
 msgid_plural "Members"
 msgstr[0] "成员"
 
-#. placeholder {0}: presentation.price
-msgid "Price {0}"
-msgstr "价格 {0}"
-
 msgid "Scroll tabs right"
 msgstr "向右滚动标签"
 
@@ -1023,9 +1012,6 @@ msgstr "抄底区间"
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "你领取的 {amount} {symbol} 已转入你的 <0>Firefly 钱包</0>。"
 
-msgid "Margin usage"
-msgstr "保证金使用率"
-
 msgid "Rewards"
 msgstr "奖励"
 
@@ -1172,9 +1158,6 @@ msgstr "窃取攻击。"
 
 msgid "{displayCoin} price chart"
 msgstr "{displayCoin} 价格图表"
-
-msgid "7d PnL"
-msgstr "7 日盈亏"
 
 msgid "Failed to like snapshot."
 msgstr "取消点赞失败。"
@@ -1520,9 +1503,6 @@ msgstr "播放视频"
 
 msgid "Connect Telegram?"
 msgstr "绑定 Telegram？"
-
-msgid "Trading stats"
-msgstr "交易统计"
 
 #. placeholder {0}: post.stats.quotes
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bquote%7D+other+%7Bquotes%7D%7D&pluralize_on=0
@@ -2088,6 +2068,9 @@ msgstr[0] "# 日"
 msgid "Article unliked."
 msgstr "已取消点赞。"
 
+msgid "Order Price"
+msgstr "委托价格"
+
 msgid "Cloud Draft"
 msgstr "云端草稿"
 
@@ -2251,6 +2234,9 @@ msgstr "访问 mask.io"
 
 msgid "Queried 1 social network"
 msgstr "已查询 1 个社交网络"
+
+msgid "Most Traded"
+msgstr "交易最多"
 
 msgid "No bookmarked proposals yet"
 msgstr "暂无收藏的提案"
@@ -2608,14 +2594,15 @@ msgstr "对话宽度"
 msgid "No polymarket event found."
 msgstr "未找到相关的 Polymarket 事件。"
 
-msgid "{payments} payments"
-msgstr "{payments} 笔"
-
 msgid "Wins"
 msgstr "胜利"
 
 msgid "Bracket"
 msgstr "淘汰赛"
+
+#. placeholder {0}: placement.rank
+msgid "#{0} Leaderboard"
+msgstr "#{0} 排行榜"
 
 msgid "Making 1 wallet lookup"
 msgstr "正在查询 1 个钱包"
@@ -3017,11 +3004,6 @@ msgstr "交易次数"
 msgid "Move every chat to Archived chats."
 msgstr "将所有聊天移至已归档的聊天。"
 
-#. placeholder {0}: formatPerpsMarketUsd(longNotional).display
-#. placeholder {1}: formatPerpsMarketUsd(shortNotional).display
-msgid "{0} long · {1} short"
-msgstr "多 {0} · 空 {1}"
-
 msgid "Sign in via Firefly App"
 msgstr "通过 Firefly App 登录"
 
@@ -3069,9 +3051,6 @@ msgstr "红包仅支持 {0}"
 
 msgid "Your account is requesting to sign in to mobile. Please confirm that the device is with you and that it is you who is signing in"
 msgstr "您的账户正请求登录移动端。请确认该设备就在您身边，且为您本人正在进行登录操作"
-
-msgid "Liquidation"
-msgstr "强平"
 
 msgid "Failed to like the post."
 msgstr "点赞失败。"
@@ -3122,9 +3101,6 @@ msgstr "已结束："
 
 msgid "User Name should not exceed {extra} characters"
 msgstr "用户名长度不能超过 {extra} 个字符"
-
-msgid "Open orders"
-msgstr "当前委托"
 
 msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "未能在 Firefly 上取消关注 @{handleOrEnsOrAddress}。"
@@ -3508,6 +3484,9 @@ msgstr "平仓订单已提交。"
 msgid "Remove from Bookmarks"
 msgstr "取消收藏"
 
+msgid "Show size in {name}"
+msgstr "以 {name} 显示数量"
+
 msgid "Article"
 msgstr "文章"
 
@@ -3638,9 +3617,6 @@ msgstr "暗网交易。"
 
 msgid "Don't have an invite code? <0>Join the waitlist</0>"
 msgstr "没有邀请码？<0>加入候补名单</0>"
-
-msgid "Transfers"
-msgstr "转账"
 
 msgid "Resolution"
 msgstr "结算结果"
@@ -3903,9 +3879,6 @@ msgstr "重新连接"
 msgid "No suspected malicious behavior found."
 msgstr "未发现疑似恶意行为。"
 
-msgid "24h PnL"
-msgstr "24 小时盈亏"
-
 msgid "Chains"
 msgstr "链"
 
@@ -4104,9 +4077,6 @@ msgstr "内部服务错误。请稍后重试。"
 msgid "Some search results could not be loaded."
 msgstr "部分搜索结果无法加载。"
 
-msgid "Vault deposit"
-msgstr "金库存入"
-
 msgid "No cybercrime involved."
 msgstr "不涉及网络犯罪。"
 
@@ -4134,9 +4104,6 @@ msgstr "未找到 {0} 的连接器"
 #. placeholder {0}: channel.id
 msgid "Unmute /{0}"
 msgstr "取消隐藏 /{0}"
-
-msgid "Sent"
-msgstr "转出"
 
 msgid "Reply notifications"
 msgstr "回复通知"
@@ -4216,9 +4183,6 @@ msgstr "图片"
 
 msgid "Failed to delete post."
 msgstr "删除帖子失败。"
-
-msgid "No funding in the last 24 hours"
-msgstr "过去 24 小时没有资金费"
 
 msgid "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
 msgstr "未包含隐藏所有者功能。如果存在隐藏所有者，项目所有者可能有能力控制合约。"
@@ -4752,9 +4716,6 @@ msgstr "限制：<0>每日 {0} 帖</0>，间隔 {1} 秒（适用于帖子、回�
 msgid "Platform fee"
 msgstr "平台费用"
 
-msgid "Vault withdrawal"
-msgstr "金库取出"
-
 msgid "Asset-Backed Stablecoins"
 msgstr "资产抵押稳定币"
 
@@ -4816,6 +4777,9 @@ msgstr "没有找到检索所有权的功能"
 msgid "Share Image"
 msgstr "分享图片"
 
+msgid "Win Rate"
+msgstr "胜率"
+
 msgid "No verified addresses found"
 msgstr "未找到验证地址"
 
@@ -4860,9 +4824,6 @@ msgstr "抱歉，您输入的服务提供商无效"
 
 msgid "Your vote is in!"
 msgstr "投票成功！"
-
-msgid "Top Traders"
-msgstr "顶级交易员"
 
 msgid "Send"
 msgstr "发送"
@@ -5569,9 +5530,6 @@ msgstr "添加"
 msgid "Expired"
 msgstr "已过期"
 
-msgid "Funding, last 24 hours"
-msgstr "过去 24 小时资金费"
-
 #. placeholder {0}: formatFileSize(maxGifSize)
 msgid "Failed to upload. Gif size exceeds {0}"
 msgstr "上传失败。动图超过最大限制 {0}"
@@ -5761,6 +5719,9 @@ msgstr "在 {0} 上回复失败。"
 
 msgid "Opening 1 site preview"
 msgstr "正在打开 1 个站点预览"
+
+msgid "Margin Usage"
+msgstr "保证金使用率"
 
 msgid "Failed to load this article"
 msgstr "加载这篇文章失败"
@@ -5992,9 +5953,6 @@ msgstr "钱包余额"
 msgid "Saved on {0}"
 msgstr "已保存在 {0}"
 
-msgid "All-time PnL"
-msgstr "历史盈亏"
-
 msgid "No Farcaster notifications yet"
 msgstr "暂无 Farcaster 通知"
 
@@ -6180,9 +6138,6 @@ msgstr "没有发现可以暂停交易的代码。"
 msgid "PnL"
 msgstr "盈亏"
 
-msgid "Trade history"
-msgstr "交易历史"
-
 msgid "Show size in USD"
 msgstr "以 USD 显示数量"
 
@@ -6333,9 +6288,6 @@ msgstr "已扣手续费"
 
 msgid "Firefly Rewards"
 msgstr "Firefly 奖励"
-
-msgid "Withdraw"
-msgstr "提现"
 
 msgid "The external reference price reported to Hyperliquid."
 msgstr "报告给 Hyperliquid 的外部参考价格。"
@@ -6562,9 +6514,6 @@ msgstr "发送打赏失败。"
 msgid "Sat"
 msgstr "六"
 
-msgid "Perps to Spot"
-msgstr "合约转现货"
-
 msgid "Both Teams Destroy Barracks"
 msgstr "双方均摧毁兵营"
 
@@ -6606,9 +6555,6 @@ msgstr "此帖子的转发已受限。"
 
 msgid "This article is no longer available"
 msgstr "文章已不存在"
-
-msgid "30d PnL"
-msgstr "30 日盈亏"
 
 msgid "Team to Advance"
 msgstr "球队晋级"
@@ -7315,9 +7261,6 @@ msgstr "询问这个市场"
 msgid "Assess the claims and risks"
 msgstr "评估其中的观点与风险"
 
-msgid "Data from Hyperliquid."
-msgstr "数据来自 Hyperliquid。"
-
 msgid "No bookmarked articles yet"
 msgstr "暂无收藏的文章"
 
@@ -7590,6 +7533,7 @@ msgstr "市场分类"
 
 #. placeholder {0}: formatPerpsMarketUsd(market.volume).display
 #. placeholder {0}: volume.display
+#. placeholder {0}: volumeText.display
 msgid "Vol {0}"
 msgstr "成交量 {0}"
 
@@ -7620,9 +7564,6 @@ msgstr "连接已经超时。请稍后重试。"
 
 msgid "Updating todos"
 msgstr "正在更新待办"
-
-msgid "* Only the earliest payments of the period could be read."
-msgstr "* 仅读取到该时段最早的部分记录。"
 
 msgid "Failed to disconnect"
 msgstr "断开绑定失败"
@@ -7666,6 +7607,9 @@ msgstr "难过"
 
 msgid "Remove {choice} from ranking"
 msgstr "从排名中移除 {choice}"
+
+msgid "Trading Stats"
+msgstr "交易统计"
 
 msgid "Reload page"
 msgstr "重新加载页面"
@@ -7846,6 +7790,9 @@ msgstr "正在解读卦象…"
 msgid "Daily"
 msgstr "每日"
 
+msgid "Perps Leaderboard"
+msgstr "合约排行榜"
+
 msgid "Final results"
 msgstr "最终结果"
 
@@ -7995,9 +7942,6 @@ msgstr "搜索圈子"
 
 msgid "No open orders"
 msgstr "暂无委托订单"
-
-msgid "Trader"
-msgstr "交易员"
 
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "获取助记词失败，请重试。"
@@ -8305,9 +8249,6 @@ msgstr "Firefly 钱包"
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "您的登录流程已中断，请重试"
 
-msgid "Reward"
-msgstr "奖励"
-
 msgid "Access Denied"
 msgstr "访问被拒绝"
 
@@ -8535,9 +8476,6 @@ msgstr "对代币的交易次数没有限制。但诈骗代币的交易次数可
 
 msgid "Select Token"
 msgstr "选择代币"
-
-msgid "Most traded"
-msgstr "常交易"
 
 #. placeholder {0}: formatPolymarketNumber(position.shares, { symbol: null })
 #. placeholder {0}: formatPolymarketNumber(totalBought, { symbol: null })
@@ -8852,9 +8790,6 @@ msgstr "卖出"
 
 msgid "Top 21-40"
 msgstr "前 21-40"
-
-msgid "All time"
-msgstr "全部"
 
 msgid "Terms of Service"
 msgstr "服务条款"
@@ -9189,9 +9124,6 @@ msgstr "发布、点赞或评论任意内容"
 msgid "Continue only if you just confirmed this sign-in in your Firefly app. If someone sent you this link, cancel."
 msgstr "仅当您刚刚在 Firefly App 中确认了此次登录时才继续。如果这个链接是别人发给您的，请取消。"
 
-msgid "No transfers in the last 90 days"
-msgstr "过去 90 天没有转账"
-
 #. placeholder {0}: profile.handle
 msgid "Failed to block @{0} on {sourceName}."
 msgstr "在 {sourceName} 上屏蔽 @{0} 失败。"
@@ -9272,9 +9204,6 @@ msgstr "加载中..."
 
 msgid "Your session has expired. Please sign in again."
 msgstr "您的会话已过期。请重新登录。"
-
-msgid "Spot to Perps"
-msgstr "现货转合约"
 
 msgid "Connections"
 msgstr "连接"
@@ -9521,6 +9450,9 @@ msgstr "成功"
 
 msgid "The contract owner has restrictions on selling."
 msgstr "合约所有者对销售有限制。"
+
+msgid "Filled"
+msgstr "已成交"
 
 msgid "Likes"
 msgstr "点赞"

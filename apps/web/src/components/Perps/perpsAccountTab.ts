@@ -6,7 +6,7 @@ import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 /** The Takes tab; its `?accountTab=` value stays `comments` so old links keep opening it. */
 export const PERPS_TAKES_TAB = 'comments';
 
-const PERPS_ACCOUNT_TABS = ['positions', 'orders', 'history', PERPS_TAKES_TAB, 'traders'] as const;
+const PERPS_ACCOUNT_TABS = ['positions', 'orders', 'history', PERPS_TAKES_TAB] as const;
 
 export type PerpsAccountTab = (typeof PERPS_ACCOUNT_TABS)[number];
 

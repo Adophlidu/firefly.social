@@ -41,7 +41,7 @@ export const PerpsPnlChart = memo(function PerpsPnlChart({ address }: { address:
         { value: 'day', label: t`24h` },
         { value: 'week', label: t`7d` },
         { value: 'month', label: t`30d` },
-        { value: 'allTime', label: t`All time` },
+        { value: 'allTime', label: t`All` },
     ];
     const positive = (series?.change ?? 0) >= 0;
     const headline =

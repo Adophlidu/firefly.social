@@ -494,10 +494,6 @@ msgstr "{0} oyentes"
 msgid "No trades found"
 msgstr "No se encontraron operaciones"
 
-#. placeholder {0}: order.triggerPx
-msgid "Trigger {0}"
-msgstr "Activación {0}"
-
 msgid "No muted accounts"
 msgstr "No hay cuentas silenciadas"
 
@@ -550,9 +546,6 @@ msgstr "Código canjeado."
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "Total ({0})"
-
-msgid "Orders"
-msgstr "Órdenes"
 
 msgid "1H Moneyline"
 msgstr "1H Apuesta al ganador"
@@ -840,10 +833,6 @@ msgid_plural "Members"
 msgstr[0] "Miembro"
 msgstr[1] "Miembros"
 
-#. placeholder {0}: presentation.price
-msgid "Price {0}"
-msgstr "Precio {0}"
-
 msgid "Scroll tabs right"
 msgstr "Desplazar pestañas a la derecha"
 
@@ -1030,9 +1019,6 @@ msgstr "Zona de suelo"
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "Has reclamado {amount} {symbol} a tu <0>Firefly Wallet</0>."
 
-msgid "Margin usage"
-msgstr "Uso de margen"
-
 msgid "Rewards"
 msgstr "Recompensas"
 
@@ -1179,9 +1165,6 @@ msgstr "Ataque de robo."
 
 msgid "{displayCoin} price chart"
 msgstr "Gráfico de precio de {displayCoin}"
-
-msgid "7d PnL"
-msgstr "PnL 7 d"
 
 msgid "Failed to like snapshot."
 msgstr "No se pudo marcar la instantánea con Me gusta."
@@ -1529,9 +1512,6 @@ msgstr "Reproducir vídeo"
 
 msgid "Connect Telegram?"
 msgstr "¿Conectar Telegram?"
-
-msgid "Trading stats"
-msgstr "Estadísticas de trading"
 
 #. placeholder {0}: post.stats.quotes
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bquote%7D+other+%7Bquotes%7D%7D&pluralize_on=0
@@ -2099,6 +2079,9 @@ msgstr[1] "# días"
 msgid "Article unliked."
 msgstr "Ya no me gusta el artículo."
 
+msgid "Order Price"
+msgstr "Precio de orden"
+
 msgid "Cloud Draft"
 msgstr "Borrador en la nube"
 
@@ -2262,6 +2245,9 @@ msgstr "Visitar mask.io"
 
 msgid "Queried 1 social network"
 msgstr "Consultó 1 red social"
+
+msgid "Most Traded"
+msgstr "Más operados"
 
 msgid "No bookmarked proposals yet"
 msgstr "Aún no hay propuestas guardadas"
@@ -2620,14 +2606,15 @@ msgstr "Ancho de la conversación"
 msgid "No polymarket event found."
 msgstr "No se encontró evento de polymarket."
 
-msgid "{payments} payments"
-msgstr "{payments} pagos"
-
 msgid "Wins"
 msgstr "Victorias"
 
 msgid "Bracket"
 msgstr "Cuadro"
+
+#. placeholder {0}: placement.rank
+msgid "#{0} Leaderboard"
+msgstr "#{0} Clasificación"
 
 msgid "Making 1 wallet lookup"
 msgstr "Consultando 1 wallet"
@@ -3030,11 +3017,6 @@ msgstr "Operaciones"
 msgid "Move every chat to Archived chats."
 msgstr "Mueve todos los chats a Chats archivados."
 
-#. placeholder {0}: formatPerpsMarketUsd(longNotional).display
-#. placeholder {1}: formatPerpsMarketUsd(shortNotional).display
-msgid "{0} long · {1} short"
-msgstr "{0} en largo · {1} en corto"
-
 msgid "Sign in via Firefly App"
 msgstr "Iniciar sesión vía Firefly App"
 
@@ -3082,9 +3064,6 @@ msgstr "El botín de la suerte solo está disponible en {0}"
 
 msgid "Your account is requesting to sign in to mobile. Please confirm that the device is with you and that it is you who is signing in"
 msgstr "Su cuenta está solicitando iniciar sesión en el móvil. Por favor confirme que el dispositivo está con usted y que es usted quien inicia sesión"
-
-msgid "Liquidation"
-msgstr "Liquidación"
 
 msgid "Failed to like the post."
 msgstr "No se pudo dar Me gusta a la publicación."
@@ -3135,9 +3114,6 @@ msgstr "Finalizado: "
 
 msgid "User Name should not exceed {extra} characters"
 msgstr "El nombre de usuario no debe exceder {extra} caracteres"
-
-msgid "Open orders"
-msgstr "Órdenes abiertas"
 
 msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "No se pudo dejar de seguir a {handleOrEnsOrAddress} en Firefly."
@@ -3524,6 +3500,9 @@ msgstr "Órdenes de cierre enviadas."
 msgid "Remove from Bookmarks"
 msgstr "Eliminar de Marcadores"
 
+msgid "Show size in {name}"
+msgstr "Mostrar tamaño en {name}"
+
 msgid "Article"
 msgstr "Artículo"
 
@@ -3655,9 +3634,6 @@ msgstr "Transacciones Darkweb."
 
 msgid "Don't have an invite code? <0>Join the waitlist</0>"
 msgstr "¿No tienes un código de invitación? <0>Únete a la lista de espera</0>"
-
-msgid "Transfers"
-msgstr "Transferencias"
 
 msgid "Resolution"
 msgstr "Resolución"
@@ -3921,9 +3897,6 @@ msgstr "Reconectar"
 msgid "No suspected malicious behavior found."
 msgstr "No se ha detectado comportamiento posiblemente malicioso."
 
-msgid "24h PnL"
-msgstr "PnL 24 h"
-
 msgid "Chains"
 msgstr "Cadenas"
 
@@ -4124,9 +4097,6 @@ msgstr "Error interno del servidor. Por favor, inténtelo de nuevo más tarde."
 msgid "Some search results could not be loaded."
 msgstr "Algunos resultados de la búsqueda no se pudieron cargar."
 
-msgid "Vault deposit"
-msgstr "Depósito en bóveda"
-
 msgid "No cybercrime involved."
 msgstr "No hay ciberdelitos involucrados."
 
@@ -4155,9 +4125,6 @@ msgstr "No se encontró ningún conector para {0}"
 #. placeholder {0}: channel.id
 msgid "Unmute /{0}"
 msgstr "Dejar de silenciar /{0}"
-
-msgid "Sent"
-msgstr "Enviado"
 
 msgid "Reply notifications"
 msgstr "Notificaciones de respuesta"
@@ -4237,9 +4204,6 @@ msgstr "Imagen"
 
 msgid "Failed to delete post."
 msgstr "No se pudo eliminar la publicación."
-
-msgid "No funding in the last 24 hours"
-msgstr "Sin financiación en las últimas 24 horas"
 
 msgid "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
 msgstr "La función de propietario oculto no está incluida. Si existe un propietario oculto, el propietario del proyecto puede tener la capacidad de controlar el contrato."
@@ -4777,9 +4741,6 @@ msgstr "Límites: <0>{0} publicaciones/día</0> con intervalos de {1} segundos (
 msgid "Platform fee"
 msgstr "Tarifa de plataforma"
 
-msgid "Vault withdrawal"
-msgstr "Retiro de bóveda"
-
 msgid "Asset-Backed Stablecoins"
 msgstr "Stablecoins respaldadas por activos"
 
@@ -4841,6 +4802,9 @@ msgstr "No se encontró ninguna función que recupere la propiedad"
 msgid "Share Image"
 msgstr "Compartir imagen"
 
+msgid "Win Rate"
+msgstr "Tasa de acierto"
+
 msgid "No verified addresses found"
 msgstr "No se encontraron direcciones verificadas"
 
@@ -4886,9 +4850,6 @@ msgstr "Lo sentimos, el proveedor que ingresaste no es válido"
 
 msgid "Your vote is in!"
 msgstr "¡Tu voto ha sido registrado!"
-
-msgid "Top Traders"
-msgstr "Mejores traders"
 
 msgid "Send"
 msgstr "Enviar"
@@ -5600,9 +5561,6 @@ msgstr "Añadir"
 msgid "Expired"
 msgstr "Caducado"
 
-msgid "Funding, last 24 hours"
-msgstr "Financiación, últimas 24 horas"
-
 #. placeholder {0}: formatFileSize(maxGifSize)
 msgid "Failed to upload. Gif size exceeds {0}"
 msgstr "No se pudo subir. El tamaño del Gif supera {0}"
@@ -5794,6 +5752,9 @@ msgstr "No se pudo responder en {0}."
 
 msgid "Opening 1 site preview"
 msgstr "Abriendo 1 vista previa"
+
+msgid "Margin Usage"
+msgstr "Uso de margen"
 
 msgid "Failed to load this article"
 msgstr "No se pudo cargar este artículo"
@@ -6025,9 +5986,6 @@ msgstr "Saldo de wallet"
 msgid "Saved on {0}"
 msgstr "Guardado el {0}"
 
-msgid "All-time PnL"
-msgstr "PnL histórico"
-
 msgid "No Farcaster notifications yet"
 msgstr "Aún no hay notificaciones de Farcaster"
 
@@ -6214,9 +6172,6 @@ msgstr "No se encontraron códigos para suspender la negociación."
 msgid "PnL"
 msgstr "PyG"
 
-msgid "Trade history"
-msgstr "Historial de operaciones"
-
 msgid "Show size in USD"
 msgstr "Mostrar tamaño en USD"
 
@@ -6369,9 +6324,6 @@ msgstr "Después de comisiones"
 
 msgid "Firefly Rewards"
 msgstr "Recompensas de Firefly"
-
-msgid "Withdraw"
-msgstr "Retiro"
 
 msgid "The external reference price reported to Hyperliquid."
 msgstr "El precio de referencia externo reportado a Hyperliquid."
@@ -6600,9 +6552,6 @@ msgstr "No se pudo enviar la propina."
 msgid "Sat"
 msgstr "Sáb"
 
-msgid "Perps to Spot"
-msgstr "De perpetuos a spot"
-
 msgid "Both Teams Destroy Barracks"
 msgstr "Ambos equipos destruyen barracones"
 
@@ -6645,9 +6594,6 @@ msgstr "Las republicaciones están restringidas para esta publicación."
 
 msgid "This article is no longer available"
 msgstr "Este artículo ya no está disponible"
-
-msgid "30d PnL"
-msgstr "PnL 30 d"
 
 msgid "Team to Advance"
 msgstr "Equipo que avanza"
@@ -7356,9 +7302,6 @@ msgstr "Pregunta sobre este mercado"
 msgid "Assess the claims and risks"
 msgstr "Evalúa las afirmaciones y los riesgos"
 
-msgid "Data from Hyperliquid."
-msgstr "Datos de Hyperliquid."
-
 msgid "No bookmarked articles yet"
 msgstr "Aún no hay artículos guardados"
 
@@ -7632,6 +7575,7 @@ msgstr "Categorías de mercado"
 
 #. placeholder {0}: formatPerpsMarketUsd(market.volume).display
 #. placeholder {0}: volume.display
+#. placeholder {0}: volumeText.display
 msgid "Vol {0}"
 msgstr "Vol. {0}"
 
@@ -7662,9 +7606,6 @@ msgstr "La conexión ha caducado. Vuelva a intentarlo más tarde."
 
 msgid "Updating todos"
 msgstr "Actualizando tareas"
-
-msgid "* Only the earliest payments of the period could be read."
-msgstr "* Solo se pudieron leer los primeros pagos del periodo."
 
 msgid "Failed to disconnect"
 msgstr "Error al desconectar"
@@ -7708,6 +7649,9 @@ msgstr "Tristeza"
 
 msgid "Remove {choice} from ranking"
 msgstr "Quitar {choice} de la clasificación"
+
+msgid "Trading Stats"
+msgstr "Estadísticas de trading"
 
 msgid "Reload page"
 msgstr "Recargar página"
@@ -7888,6 +7832,9 @@ msgstr "Decodificando el signo…"
 msgid "Daily"
 msgstr "Diario"
 
+msgid "Perps Leaderboard"
+msgstr "Clasificación de Perps"
+
 msgid "Final results"
 msgstr "Resultados finales"
 
@@ -8037,9 +7984,6 @@ msgstr "Buscar clubes"
 
 msgid "No open orders"
 msgstr "Sin órdenes abiertas"
-
-msgid "Trader"
-msgstr "Trader"
 
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "No se pudo obtener la frase de recuperación. Vuelva a intentarlo."
@@ -8348,9 +8292,6 @@ msgstr "Cartera Firefly"
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "Su proceso de inicio de sesión se interrumpió, por favor inténtelo de nuevo"
 
-msgid "Reward"
-msgstr "Recompensa"
-
 msgid "Access Denied"
 msgstr "Acceso Denegado"
 
@@ -8578,9 +8519,6 @@ msgstr "No hay límite en el número de transacciones de tokens. El número de t
 
 msgid "Select Token"
 msgstr "Seleccionar Token"
-
-msgid "Most traded"
-msgstr "Más operados"
 
 #. placeholder {0}: formatPolymarketNumber(position.shares, { symbol: null })
 #. placeholder {0}: formatPolymarketNumber(totalBought, { symbol: null })
@@ -8897,9 +8835,6 @@ msgstr "Vender"
 
 msgid "Top 21-40"
 msgstr "Top 21-40"
-
-msgid "All time"
-msgstr "Todo"
 
 msgid "Terms of Service"
 msgstr "Términos de Servicio"
@@ -9234,9 +9169,6 @@ msgstr "Publica, dale a me gusta o comenta lo que quieras"
 msgid "Continue only if you just confirmed this sign-in in your Firefly app. If someone sent you this link, cancel."
 msgstr "Continúa solo si acabas de confirmar este inicio de sesión en tu app de Firefly. Si alguien te envió este enlace, cancela."
 
-msgid "No transfers in the last 90 days"
-msgstr "Sin transferencias en los últimos 90 días"
-
 #. placeholder {0}: profile.handle
 msgid "Failed to block @{0} on {sourceName}."
 msgstr "No se pudo bloquear a @{0} en {sourceName}."
@@ -9318,9 +9250,6 @@ msgstr "Cargando..."
 
 msgid "Your session has expired. Please sign in again."
 msgstr "Tu sesión ha caducado. Inicia sesión de nuevo."
-
-msgid "Spot to Perps"
-msgstr "De spot a perpetuos"
 
 msgid "Connections"
 msgstr "Conexiones"
@@ -9569,6 +9498,9 @@ msgstr "Éxito"
 
 msgid "The contract owner has restrictions on selling."
 msgstr "El propietario del contrato tiene restricciones sobre la venta."
+
+msgid "Filled"
+msgstr "Completado"
 
 msgid "Likes"
 msgstr "Me gusta"

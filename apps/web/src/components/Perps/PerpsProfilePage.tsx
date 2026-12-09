@@ -20,7 +20,7 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useQueryState } from 'nuqs';
 import { parseAsStringEnum } from 'nuqs/server';
-import { memo, type ReactNode, useMemo } from 'react';
+import { memo, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 
 import { DetailHeader } from '#/components/DetailHeader.js';
 import { PerpsPositionsList } from '#/components/FireflyProfile/FireflyPerps.js';
@@ -36,9 +36,7 @@ import { fetchPerpsLeaderboard, PERPS_LEADERBOARD_STALE_MS } from '#/components/
 import { formatPerpsMarketUsd, formatPerpsPnlUsd } from '#/components/Perps/perpsNumberPresentation.js';
 import { PerpsPnlChart } from '#/components/Perps/PerpsPnlChart.js';
 import {
-    PerpsFundingList,
     PerpsOpenOrdersList,
-    PerpsTransfersList,
     RecentTradeRow,
     resolvePerpsSignClassName,
 } from '#/components/Perps/PerpsProfileActivity.js';
@@ -50,7 +48,6 @@ import { Link } from '#/esm/Link.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isSocialSource } from '#/helpers/isSource.js';
-import type { PerpsLeaderboardWindow } from '#/helpers/perps/buildPerpsLeaderboard.js';
 import {
     computePerpsExposure,
     type PerpsDirectionBias,
@@ -90,9 +87,16 @@ interface StatProps {
 
 function Stat({ label, note, className, children }: StatProps) {
     return (
-        <div className={cn('flex min-w-0 flex-col gap-1 rounded-xl bg-primaryBottom p-3', className)}>
-            <dt className="truncate text-xs leading-4 text-second">{label}</dt>
-            <dd className="truncate text-lg font-bold tabular-nums leading-6 text-main">{children}</dd>
+        <div
+            className={cn(
+                'flex min-h-[100px] min-w-0 flex-col justify-between gap-1 rounded-xl bg-primaryBottom p-3',
+                className,
+            )}
+        >
+            <div className="flex min-w-0 flex-col gap-1">
+                <dt className="truncate text-xs leading-4 text-second">{label}</dt>
+                <dd className="truncate text-lg font-bold tabular-nums leading-6 text-main">{children}</dd>
+            </div>
             {note ? <dd className="text-xs leading-4 text-second">{note}</dd> : null}
         </div>
     );
@@ -131,30 +135,35 @@ const TraitsCard = memo(function TraitsCard({ traits }: { traits: PerpsTradingTr
         <section className="flex flex-col gap-3 rounded-2xl bg-bg p-3 md:p-4">
             <header className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-1">
                 <SectionTitle>
-                    <Trans>Trading stats</Trans>
+                    <Trans>Trading Stats</Trans>
                 </SectionTitle>
-                <p className="text-xs leading-4 text-third">
-                    {date === undefined ? null : (
-                        <>
-                            <Trans>
-                                Last {fills} fills since {date}
-                            </Trans>
-                            {' · '}
-                        </>
-                    )}
-                    <Trans>Data from Hyperliquid.</Trans>
-                </p>
+                {date === undefined ? null : (
+                    <p className="text-xs leading-4 text-third">
+                        <Trans>
+                            Last {fills} fills since {date}
+                        </Trans>
+                    </p>
+                )}
             </header>
-            <dl className="grid grid-cols-2 gap-2">
-                <Stat
-                    label={<Trans>Win rate</Trans>}
-                    note={closedTrades ? <Trans>{closedTrades} closed trades</Trans> : undefined}
-                >
-                    {winRate === undefined ? '--' : formatPerpsPercent(winRate * 100)}
+            <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="flex min-h-[76px] min-w-0 flex-col justify-between gap-1.5 rounded-xl bg-primaryBottom p-3">
+                    <dt className="truncate text-xs leading-4 text-second">
+                        <Trans>Win Rate</Trans>
+                    </dt>
+                    <dd className="flex min-w-0 items-baseline justify-between gap-2">
+                        <span className="truncate text-lg font-bold tabular-nums leading-6 text-main">
+                            {winRate === undefined ? '--' : formatPerpsPercent(winRate * 100)}
+                        </span>
+                        {closedTrades ? (
+                            <span className="shrink-0 text-xs leading-4 text-second">
+                                <Trans>{closedTrades} closed trades</Trans>
+                            </span>
+                        ) : null}
+                    </dd>
                     {winRate === undefined || !recentResults.length ? null : (
                         // One block per recent closing order, oldest on the left: green won, red lost.
-                        <span
-                            className="mt-1.5 flex gap-0.5"
+                        <dd
+                            className="flex gap-0.5"
                             title={t`Latest ${recentResults.length} closed trades, oldest first`}
                         >
                             {recentResults.map((won, index) => (
@@ -163,20 +172,34 @@ const TraitsCard = memo(function TraitsCard({ traits }: { traits: PerpsTradingTr
                                     className={cn('h-1.5 min-w-0 flex-1 rounded-full', won ? 'bg-success' : 'bg-fail')}
                                 />
                             ))}
-                        </span>
+                        </dd>
                     )}
-                </Stat>
-                <Stat label={<Trans>Realized PnL</Trans>} note={<Trans>After fees</Trans>}>
-                    <span className={resolvePerpsSignClassName(realizedPnl)} title={pnl.exact}>
-                        {pnl.display}
-                    </span>
-                </Stat>
+                </div>
+                <div className="flex min-h-[76px] min-w-0 flex-col justify-between gap-1.5 rounded-xl bg-primaryBottom p-3">
+                    <dt className="truncate text-xs leading-4 text-second">
+                        <Trans>Realized PnL</Trans>
+                    </dt>
+                    <dd className="flex min-w-0 items-baseline justify-between gap-2">
+                        <span
+                            className={cn(
+                                'truncate text-lg font-bold tabular-nums leading-6',
+                                resolvePerpsSignClassName(realizedPnl),
+                            )}
+                            title={pnl.exact}
+                        >
+                            {pnl.display}
+                        </span>
+                        <span className="shrink-0 text-xs leading-4 text-second">
+                            <Trans>After fees</Trans>
+                        </span>
+                    </dd>
+                </div>
             </dl>
             {topCoins.length ? (
                 <div className="flex flex-col gap-2 rounded-xl bg-primaryBottom p-3">
                     <span className="flex justify-between text-xs leading-4 text-second">
                         <span>
-                            <Trans>Most traded</Trans>
+                            <Trans>Most Traded</Trans>
                         </span>
                         <span>
                             <Trans>Realized PnL</Trans>
@@ -224,8 +247,6 @@ enum PerpsProfileTab {
     Positions = 'positions',
     Orders = 'orders',
     Trades = 'trades',
-    Funding = 'funding',
-    Transfers = 'transfers',
 }
 
 const PERPS_PROFILE_TABS = Object.values(PerpsProfileTab);
@@ -235,22 +256,6 @@ function usePerpsProfileTab() {
         'tab',
         parseAsStringEnum(PERPS_PROFILE_TABS).withDefault(PerpsProfileTab.Positions),
     );
-}
-
-function LeaderboardWindowLabel({ window }: { window: PerpsLeaderboardWindow }) {
-    switch (window) {
-        case 'day':
-            return <Trans>24h PnL</Trans>;
-        case 'week':
-            return <Trans>7d PnL</Trans>;
-        case 'month':
-            return <Trans>30d PnL</Trans>;
-        case 'allTime':
-            return <Trans>All-time PnL</Trans>;
-        default:
-            safeUnreachable(window);
-            return null;
-    }
 }
 
 /** Where the name links: the linked Firefly or social profile, else the wallet profile. */
@@ -304,9 +309,9 @@ const PerpsProfileIdentity = memo(function PerpsProfileIdentity({ address }: { a
                     >
                         {name}
                     </Link>
-                    {placement.rank && placement.window ? (
+                    {placement.rank ? (
                         <Badge tone="highlight" title={t`Hyperliquid PnL leaderboard`}>
-                            #{placement.rank} <LeaderboardWindowLabel window={placement.window} />
+                            <Trans>#{placement.rank} Leaderboard</Trans>
                         </Badge>
                     ) : null}
                 </div>
@@ -381,7 +386,7 @@ const ExposureCard = memo(function ExposureCard({ exposure }: { exposure: PerpsE
                 {leverage === undefined ? '--' : `${leverage.toFixed(1)}x`}
             </Stat>
             <Stat
-                label={<Trans>Margin usage</Trans>}
+                label={<Trans>Margin Usage</Trans>}
                 note={
                     freeMargin === undefined ? undefined : (
                         <Trans>{formatPerpsMarketUsd(freeMargin).display} free</Trans>
@@ -406,10 +411,10 @@ const ExposureCard = memo(function ExposureCard({ exposure }: { exposure: PerpsE
                 className="col-span-2 md:col-span-1"
                 label={<Trans>Direction</Trans>}
                 note={
-                    <Trans>
-                        {formatPerpsMarketUsd(longNotional).display} long ·{' '}
-                        {formatPerpsMarketUsd(shortNotional).display} short
-                    </Trans>
+                    <span className="flex items-center justify-between gap-2 tabular-nums">
+                        <span>{formatPerpsMarketUsd(longNotional).display}</span>
+                        <span>{formatPerpsMarketUsd(shortNotional).display}</span>
+                    </span>
                 }
             >
                 {bias === undefined || longShare === undefined ? (
@@ -447,16 +452,12 @@ function PerpsProfileTabLabel({ tab, count }: { tab: PerpsProfileTab; count?: nu
         case PerpsProfileTab.Orders:
             return (
                 <>
-                    <Trans>Orders</Trans>
+                    <Trans>Open Orders</Trans>
                     {suffix}
                 </>
             );
         case PerpsProfileTab.Trades:
-            return <Trans>Trade history</Trans>;
-        case PerpsProfileTab.Funding:
-            return <Trans>Funding</Trans>;
-        case PerpsProfileTab.Transfers:
-            return <Trans>Transfers</Trans>;
+            return <Trans>Trading History</Trans>;
         default:
             safeUnreachable(tab);
             return null;
@@ -481,7 +482,7 @@ function PerpsProfileTabContent({ tab, address, orders, recentTrades, isTradesLo
         case PerpsProfileTab.Trades:
             if (isTradesLoading) return <Loading />;
             return recentTrades.length ? (
-                <ul aria-label={t`Trade history`} className="divide-y divide-line">
+                <ul aria-label={t`Trading History`} className="divide-y divide-line">
                     {recentTrades.map((trade) => (
                         <RecentTradeRow key={trade.key} trade={trade} />
                     ))}
@@ -489,10 +490,6 @@ function PerpsProfileTabContent({ tab, address, orders, recentTrades, isTradesLo
             ) : (
                 <NoResultsFallback size="md" message={<Trans>No trades yet</Trans>} />
             );
-        case PerpsProfileTab.Funding:
-            return <PerpsFundingList address={address} />;
-        case PerpsProfileTab.Transfers:
-            return <PerpsTransfersList address={address} />;
         default:
             safeUnreachable(tab);
             return null;
@@ -554,7 +551,7 @@ const PerpsProfileContent = memo(function PerpsProfileContent({ address }: { add
             <UnderlineTabs
                 sticky={false}
                 className={cn(
-                    'sticky z-30',
+                    'sticky z-30 md:top-[60px]',
                     IS_APPLE && IS_SAFARI
                         ? 'top-[calc(var(--mobile-header-offset,54px)-1px)]'
                         : 'top-[var(--mobile-header-offset,54px)]',
@@ -595,10 +592,47 @@ const PerpsProfileContent = memo(function PerpsProfileContent({ address }: { add
  * public API, so it works for any address, signed in or not.
  */
 export function PerpsProfilePage({ address }: { address: string }) {
+    const { placement, name } = usePerpsTraderIdentity(address);
+    const identityRef = useRef<HTMLDivElement>(null);
+    const [showStickyTitle, setShowStickyTitle] = useState(false);
+
+    useEffect(() => {
+        const element = identityRef.current;
+        if (!element || typeof IntersectionObserver === 'undefined') return;
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                setShowStickyTitle(!entry.isIntersecting);
+            },
+            { rootMargin: '-60px 0px 0px 0px', threshold: 0 },
+        );
+        observer.observe(element);
+        return () => observer.disconnect();
+    }, []);
+
     return (
         <div>
-            <DetailHeader />
-            <PerpsProfileIdentity address={address} />
+            <DetailHeader
+                bordered={showStickyTitle}
+                title={
+                    showStickyTitle ? (
+                        <span className="flex min-w-0 items-center gap-3">
+                            <span className="truncate">{name}</span>
+                            {placement.rank ? (
+                                <Badge
+                                    tone="highlight"
+                                    className="shrink-0 font-medium"
+                                    title={t`Hyperliquid PnL leaderboard`}
+                                >
+                                    <Trans>#{placement.rank} Leaderboard</Trans>
+                                </Badge>
+                            ) : null}
+                        </span>
+                    ) : undefined
+                }
+            />
+            <div ref={identityRef}>
+                <PerpsProfileIdentity address={address} />
+            </div>
             <PerpsProfileContent address={address} />
         </div>
     );
