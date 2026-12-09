@@ -9,9 +9,14 @@ vi.mock('@dimensiondev/ui/ClickableButton', () => ({
 vi.mock('#/components/Link.js', () => ({
     Link: ({ children }: { children: ReactNode }) => createElement('a', null, children),
 }));
-vi.mock('#/components/Prediction/PredictionBookmarkButton.js', () => ({ PredictionBookmarkButton: () => null }));
+vi.mock('#/components/Prediction/PredictionBookmarkButton.js', () => ({
+    PredictionBookmarkButton: () => createElement('span', { 'data-testid': 'prediction-bookmark' }),
+}));
 vi.mock('#/components/Prediction/PredictionEventImage.js', () => ({ PredictionEventImage: () => null }));
-vi.mock('#/components/Prediction/Sport/SportBetItem.js', () => ({ SportBetItem: () => null }));
+vi.mock('#/components/Prediction/Sport/SportBetItem.js', () => ({
+    SportBetItem: ({ hideBookmark }: { hideBookmark?: boolean }) =>
+        createElement('div', { 'data-sport-hide-bookmark': String(!!hideBookmark) }),
+}));
 vi.mock('#/components/RedPacket/Timer.js', () => ({ Timer: () => null }));
 vi.mock('#/fonts/bedStead/index.js', () => ({ bedStead: { className: 'bedstead' } }));
 vi.mock('#/helpers/openPredictionPage.js', () => ({ openPredictionPage: vi.fn() }));
@@ -55,8 +60,14 @@ function event(markets: BetsMarketDataForUI[], overrides: Partial<BetsEventDataF
     } as BetsEventDataForUI;
 }
 
-function render(data: BetsEventDataForUI) {
-    return renderToStaticMarkup(createElement(BetItem, { event: data, platform: PredictionPlatform.Polymarket }));
+function render(data: BetsEventDataForUI, options?: { hideBookmark?: boolean }) {
+    return renderToStaticMarkup(
+        createElement(BetItem, {
+            event: data,
+            platform: PredictionPlatform.Polymarket,
+            hideBookmark: options?.hideBookmark,
+        }),
+    );
 }
 
 describe('BetItem (FW-8380)', () => {
@@ -96,5 +107,19 @@ describe('BetItem (FW-8380)', () => {
         expect(html).not.toContain('62,800');
         expect(html).not.toContain('others');
         expect(html).not.toContain('Vol.');
+    });
+
+    test('renders the event bookmark button by default and hides it when hideBookmark is set', () => {
+        const data = event([market('m', ['0.899', '0.101'])]);
+        expect(render(data)).toContain('data-testid="prediction-bookmark"');
+        expect(render(data, { hideBookmark: true })).not.toContain('data-testid="prediction-bookmark"');
+    });
+
+    test('forwards hideBookmark to SportBetItem for sport events', () => {
+        const sportEvent = event([market('m', ['0.5', '0.5'])], {
+            sportData: {} as BetsEventDataForUI['sportData'],
+        });
+        expect(render(sportEvent)).toContain('data-sport-hide-bookmark="false"');
+        expect(render(sportEvent, { hideBookmark: true })).toContain('data-sport-hide-bookmark="true"');
     });
 });

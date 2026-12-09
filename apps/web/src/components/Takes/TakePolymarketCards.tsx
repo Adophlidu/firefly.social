@@ -37,7 +37,7 @@ export const TakePolymarketMarketCard = memo(function TakePolymarketMarketCard({
 
     return (
         <div onClick={stopPropagation} data-testid="take-card-polymarket-market">
-            <BetItem event={event} platform={event.platform} openLinkInNewTab={false} />
+            <BetItem event={event} platform={event.platform} openLinkInNewTab={false} hideBookmark />
         </div>
     );
 });

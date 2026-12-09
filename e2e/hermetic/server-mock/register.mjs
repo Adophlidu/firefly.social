@@ -14,6 +14,8 @@ import {
     nitterTweetStatusResponse,
     polymarketEventResponse,
     postStateResponse,
+    PREDICTION_TAKE_POST_ID,
+    predictionTakePost,
     profileInfoResponse,
     TAKE_POST_ID,
     takePost,
@@ -67,9 +69,14 @@ async function resolveMock(input, init) {
 
     if (url.origin === LENS_API && url.pathname === '/graphql') {
         const body = await requestBody(input, init);
-        if (!body.includes(TAKE_POST_ID)) return null;
+        const fixture = body.includes(TAKE_POST_ID)
+            ? takePost()
+            : body.includes(PREDICTION_TAKE_POST_ID)
+              ? predictionTakePost()
+              : null;
+        if (!fixture) return null;
         const { operationName } = JSON.parse(body);
-        if (operationName === 'FireflyLensPost') return { data: { value: takePost() } };
+        if (operationName === 'FireflyLensPost') return { data: { value: fixture } };
         if (operationName === 'FireflyLensPostReferences') {
             return { data: { postReferences: { items: [], pageInfo: { next: null, prev: null } } } };
         }

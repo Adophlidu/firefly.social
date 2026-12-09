@@ -324,7 +324,7 @@ test('Firefly-Lens-only Take publish, reply, and share emit backend reports and 
 
     // 3. Click Share on the existing Take cell as a Firefly-Lens-only user.
     await expect(dialog).toBeHidden({ timeout: 15_000 });
-    await existingTake.locator('footer').getByRole('button', { name: 'More', exact: true }).click();
+    await existingTake.locator('footer').getByRole('button', { name: 'Share', exact: true }).click();
 
     await expect
         .poll(async () => (await readDataLayerEvents(page)).find((event) => event.name === 'lens_post_share_success'), {

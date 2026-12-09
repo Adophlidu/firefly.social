@@ -14,11 +14,15 @@ import type { Post } from '#/providers/types/SocialMedia.js';
 /** A reply has no deeper nesting: Like, Tips and Share only. */
 const REPLY_ACTIONS_MASK = { ...TAKE_ACTIONS_MASK, comment: true };
 
-/** Every Take and plain comment: no @handle and no non-Firefly source icon. */
-const STRIPPED_HEADER = { hideHeaderHandle: true, hideNonFireflySourceIcon: true } satisfies PostPresentation;
+/** Every Take and plain comment: no @handle, no more menu and no non-Firefly source icon. */
+const STRIPPED_HEADER = {
+    hideHeaderHandle: true,
+    hideMoreMenu: true,
+    hideNonFireflySourceIcon: true,
+} satisfies PostPresentation;
 
-/** Plain comments and every reply also drop the more menu and show the Like count. */
-const PLAIN_COMMENT = { ...STRIPPED_HEADER, hideMoreMenu: true, showLikeCount: true } satisfies PostPresentation;
+/** Plain comments and every reply also show the Like count. */
+const PLAIN_COMMENT = { ...STRIPPED_HEADER, showLikeCount: true } satisfies PostPresentation;
 
 export type TakePresentationRequest =
     /** A Take in a list (`TakeCell`). */

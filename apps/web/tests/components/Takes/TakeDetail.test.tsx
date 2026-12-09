@@ -129,6 +129,7 @@ describe('PostDetailPost', () => {
                 indentDetailBody: true,
                 showHeaderDate: true,
                 hideHeaderHandle: true,
+                hideMoreMenu: true,
                 hideNonFireflySourceIcon: true,
             },
         });

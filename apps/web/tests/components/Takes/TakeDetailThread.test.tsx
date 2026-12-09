@@ -81,7 +81,11 @@ describe('ThreadBody above a reply', () => {
         render(<ThreadBody post={lensPost(LTP1_SPEC_EXAMPLES.s8_9_8.envelope)} isDetail />);
         expect(screen.getByText('take-badge')).toBeTruthy();
         expect(screen.getByTestId('take-quoted-card').textContent).toBe('card:hyperliquid-perp-trade');
-        expect(mocks.headerProps[0]).toMatchObject({ hideHeaderHandle: true, hideNonFireflySourceIcon: true });
+        expect(mocks.headerProps[0]).toMatchObject({
+            hideHeaderHandle: true,
+            hideMoreMenu: true,
+            hideNonFireflySourceIcon: true,
+        });
         expect(mocks.actionsProps[0]).toMatchObject({
             actionsMask: TAKE_ACTIONS_MASK,
             showLikeCount: true,

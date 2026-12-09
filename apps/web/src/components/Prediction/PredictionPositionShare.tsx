@@ -6,7 +6,7 @@ import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
@@ -30,9 +30,12 @@ export const PredictionPositionShareButton = memo(function PredictionPositionSha
     payload,
     className,
 }: PredictionPositionShareButtonProps) {
+    const { t } = useLingui();
+
     return (
         <MoreActionMenu
             className={className}
+            buttonProps={{ 'aria-label': t`Share` }}
             tooltip={<Trans>Share</Trans>}
             button={
                 <span

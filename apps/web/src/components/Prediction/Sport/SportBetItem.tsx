@@ -17,6 +17,7 @@ interface SportBetItemProps {
     openLinkInNewTab?: boolean;
     onLinkClick?: () => void;
     prefetch?: boolean;
+    hideBookmark?: boolean;
 }
 
 export const SportBetItem = memo(function SportBetItem({
@@ -26,6 +27,7 @@ export const SportBetItem = memo(function SportBetItem({
     openLinkInNewTab = true,
     onLinkClick,
     prefetch,
+    hideBookmark = false,
 }: SportBetItemProps) {
     const eventSlug = event.slug || event.id;
     const isMultiMarket = event.markets.length > 1;
@@ -43,7 +45,7 @@ export const SportBetItem = memo(function SportBetItem({
         >
             <div className="flex items-start justify-between gap-2">
                 <SportActivityCell event={event} />
-                {platform === PredictionPlatform.Polymarket ? (
+                {platform === PredictionPlatform.Polymarket && !hideBookmark ? (
                     <PredictionBookmarkButton
                         eventId={event.id}
                         eventSlug={eventSlug}

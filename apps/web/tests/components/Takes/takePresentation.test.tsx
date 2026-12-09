@@ -51,6 +51,7 @@ describe('getTakePresentation', () => {
         ).toEqual({
             presentation: {
                 hideHeaderHandle: true,
+                hideMoreMenu: true,
                 hideNonFireflySourceIcon: true,
                 showLikeCount: true,
                 headerBadge: authorBadge(post),
@@ -76,6 +77,7 @@ describe('getTakePresentation', () => {
         expect(normalize(getTakePresentation({ variant: 'detail', post, context }))).toEqual({
             presentation: {
                 hideHeaderHandle: true,
+                hideMoreMenu: true,
                 hideNonFireflySourceIcon: true,
                 showHeaderDate: true,
                 indentDetailBody: true,
@@ -96,6 +98,7 @@ describe('getTakePresentation', () => {
         expect(normalize(getTakePresentation({ variant: 'thread', post, context }))).toEqual({
             presentation: {
                 hideHeaderHandle: true,
+                hideMoreMenu: true,
                 hideNonFireflySourceIcon: true,
                 headerBadge: authorBadge(post),
                 actionsMask: TAKE_ACTIONS_MASK,

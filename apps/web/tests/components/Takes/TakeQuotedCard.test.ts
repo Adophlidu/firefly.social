@@ -26,7 +26,8 @@ vi.mock('@tanstack/react-query', () => ({
     }),
 }));
 vi.mock('#/components/BetItem.js', () => ({
-    BetItem: ({ event }: { event: { title: string } }) => createElement('div', null, `BetItem ${event.title}`),
+    BetItem: ({ event, hideBookmark }: { event: { title: string }; hideBookmark?: boolean }) =>
+        createElement('div', { 'data-hide-bookmark': String(!!hideBookmark) }, `BetItem ${event.title}`),
 }));
 vi.mock('#/components/EmbedCards/TokenCard.js', () => ({
     TokenCard: ({ address, coingeckoId }: { address: string; coingeckoId?: string }) =>
@@ -131,7 +132,9 @@ describe('polymarket-market', () => {
         cleanup();
         mocks.event = event;
         render(createElement(TakeQuotedCard, { context }));
-        expect(screen.getByText('BetItem Presidential Election Winner 2028')).toBeTruthy();
+        const betItem = screen.getByText('BetItem Presidential Election Winner 2028');
+        expect(betItem).toBeTruthy();
+        expect(betItem.getAttribute('data-hide-bookmark')).toBe('true');
     });
 
     test('showTargetCard=false hides it', () => {

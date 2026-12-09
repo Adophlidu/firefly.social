@@ -28,6 +28,10 @@ export const PROBE_DISPLAY_NAME = 'Hermetic probe';
 export const TAKE_POST_ID = '990000000000000001';
 export const TAKE_POST_CONTENT = 'Hermetic Take on the ETH perps market.';
 
+/** A Polymarket market Take on Lens, referencing LONG_EVENT_* so its quoted card renders on SSR and client. */
+export const PREDICTION_TAKE_POST_ID = '990000000000000002';
+export const PREDICTION_TAKE_POST_CONTENT = 'Hermetic Take on the long-slug prediction event.';
+
 /** A Polymarket event whose slug is longer than an `lpt1/item/` key allows (40 characters). */
 export const LONG_EVENT_SLUG = 'will-the-hermetic-e2e-suite-run-in-ci-before-the-end-of-2026';
 export const LONG_EVENT_ID = '990001';
@@ -226,6 +230,52 @@ export function takePost() {
         root: null,
         quoteOf: null,
         commentOn: null,
+    };
+}
+
+/** A Lens post carrying a Polymarket market context for LONG_EVENT_*. */
+export function predictionTakePost() {
+    return {
+        ...takePost(),
+        id: PREDICTION_TAKE_POST_ID,
+        slug: PREDICTION_TAKE_POST_ID,
+        metadata: {
+            __typename: 'TextOnlyMetadata',
+            content: PREDICTION_TAKE_POST_CONTENT,
+            locale: 'en-US',
+            tags: [
+                'ltp1',
+                'ltp1/category/prediction-market',
+                'ltp1/platform/polymarket',
+                'ltp1/type/polymarket-market',
+            ],
+            attributes: [
+                {
+                    key: 'ltp1.context',
+                    value: JSON.stringify({
+                        version: '1.0',
+                        contexts: [
+                            {
+                                type: 'polymarket-market',
+                                id: `polymarket:event:${LONG_EVENT_ID}`,
+                                platform: 'polymarket',
+                                categories: ['prediction-market'],
+                                data: {
+                                    market: {
+                                        id: LONG_EVENT_ID,
+                                        slug: LONG_EVENT_SLUG,
+                                        title: LONG_EVENT_TITLE,
+                                        icon: IMAGE,
+                                        version: 'v1',
+                                        gameId: '',
+                                    },
+                                },
+                            },
+                        ],
+                    }),
+                },
+            ],
+        },
     };
 }
 

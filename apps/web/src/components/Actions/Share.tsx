@@ -5,7 +5,7 @@ import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { type HTMLProps, memo } from 'react';
 import urlcat from 'urlcat';
@@ -26,6 +26,7 @@ interface ShareProps extends HTMLProps<HTMLDivElement> {
 }
 
 export const Share = memo<ShareProps>(function Share({ post, disabled = false, className }) {
+    const { t } = useLingui();
     const baseUrl = urlcat(SITE_URL, getPostUrl(post));
     const longUrl = useShareUrl(baseUrl);
     const { register } = useShortShareUrl(longUrl);
@@ -36,6 +37,7 @@ export const Share = memo<ShareProps>(function Share({ post, disabled = false, c
             source={post.source}
             disabled={disabled}
             buttonClassName="!text-second"
+            buttonProps={{ 'aria-label': t`Share` }}
             tooltip={<Trans>Share</Trans>}
             tooltipProps={{ disabled }}
             button={

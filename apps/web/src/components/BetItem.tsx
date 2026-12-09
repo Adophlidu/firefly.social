@@ -78,6 +78,7 @@ interface BetItemProps {
     openLinkInNewTab?: boolean;
     onLinkClick?: () => void;
     prefetch?: boolean;
+    hideBookmark?: boolean;
 }
 
 interface PredictionOutcomeButtonProps {
@@ -118,6 +119,7 @@ export const BetItem = memo(function BetItem({
     openLinkInNewTab = true,
     onLinkClick,
     prefetch,
+    hideBookmark = false,
 }: BetItemProps) {
     const endTime = event.endTime;
     const eventSlug = event.slug || event.id;
@@ -179,6 +181,7 @@ export const BetItem = memo(function BetItem({
                 openLinkInNewTab={openLinkInNewTab}
                 onLinkClick={onLinkClick}
                 prefetch={prefetch}
+                hideBookmark={hideBookmark}
             />
         );
     }
@@ -345,7 +348,7 @@ export const BetItem = memo(function BetItem({
                     ) : null}
                 </div>
             </Link>
-            {platform === PredictionPlatform.Polymarket ? (
+            {platform === PredictionPlatform.Polymarket && !hideBookmark ? (
                 <div className="pointer-events-auto absolute right-4 top-4 z-10">
                     <PredictionBookmarkButton
                         eventId={event.id}
