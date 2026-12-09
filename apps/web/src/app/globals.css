@@ -760,6 +760,12 @@ html[data-chat-lifted] .ambient-background {
     background-color: rgb(var(--color-bottom));
 }
 
+/* The Christmas skin brings its own snow, so the glows and sparks step aside. Only the children:
+   the container is still the opaque base of fullscreen chat (above). */
+html[data-skin='xmas'] .ambient-background > * {
+    display: none;
+}
+
 .ambient-background-leave {
     opacity: 0;
     transition: opacity 2s ease-out;

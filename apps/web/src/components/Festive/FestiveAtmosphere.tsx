@@ -23,7 +23,7 @@ function readAppShellSpan(): ReadingSpan | null {
  * The Christmas skin's living backdrop in apps/web: aurora or winter-morning sky, three-layer
  * snowfall and warm firefly lights. Lazy-loaded by `FestiveRoot` only while the skin is on; the
  * layers themselves mount on <body> (see @dimensiondev/ui/festive/FestiveSnowfall for the stacking).
- * Trading and chart routes get the calm mood; chat keeps its own atmosphere (`resolveFestiveRouteMood`).
+ * Trading and chart routes get the calm mood; chat gets only the calm snow (`resolveFestiveRouteMood`).
  * The mood is also published as `<html data-festive-mood>`, so the chrome decorations that only
  * belong on full-mood routes (aside snow drifts and holly, the header strand) can key off it in CSS.
  */

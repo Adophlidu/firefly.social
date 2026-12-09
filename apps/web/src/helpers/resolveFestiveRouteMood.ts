@@ -7,8 +7,8 @@ import { isEventIframeShellPath } from '#/helpers/isEventIframeShellPath.js';
  * - `full`: snow in three layers (one in front of the content), gold lights, aurora.
  * - `calm`: trading, charts, order forms and prediction prices. Nothing in front of the content,
  *   no gold lights (they could read as a price signal), thinner snow, no sky glow, no blizzard.
- * - `chat`: the AI chat paints its own atmosphere (AmbientBackground), so the skin adds no sky and no
- *   lights on top of it and keeps only the calm snow.
+ * - `chat`: the AI chat keeps only the calm snow, with no sky and no lights. Its own atmosphere
+ *   (AmbientBackground) is hidden while the skin is on (globals.css).
  */
 export type FestiveRouteMood = 'full' | 'calm' | 'chat';
 
