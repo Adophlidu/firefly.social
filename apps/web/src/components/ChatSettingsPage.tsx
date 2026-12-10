@@ -683,6 +683,8 @@ export const ChatSettingsContent = memo(function ChatSettingsContent({
                 { id: 'usage', icon: GaugeIcon, label: t`Usage` },
                 { id: 'memory', icon: BrainIcon, label: t`Memory` },
                 { id: 'privacy', icon: LockIcon, label: t`Privacy` },
+                // Shown only where the agent gives each user one shared computer.
+                ...(sandboxResetSupported ? [{ id: 'computer', icon: DesktopIcon, label: t`Computer` } as const] : []),
             ],
         },
         {
@@ -692,8 +694,6 @@ export const ChatSettingsContent = memo(function ChatSettingsContent({
                 // Skills is hidden in production until it's ready to ship.
                 ...(IS_PRODUCTION ? [] : [{ id: 'skills', icon: DocumentTextIcon, label: t`Skills` } as const]),
                 { id: 'connections', icon: LinkIcon, label: t`Connections` },
-                // Shown only where the agent gives each user one shared computer.
-                ...(sandboxResetSupported ? [{ id: 'computer', icon: DesktopIcon, label: t`Computer` } as const] : []),
             ],
         },
     ] as const;
