@@ -42,6 +42,7 @@ export const ToggleEnableButton = memo<ToggleEnableButtonProps>(function ToggleE
             title: <Trans>Remove Truth Social</Trans>,
             variant: 'normal',
             enableCloseButton: false,
+            enableCancelButton: true,
             content: (
                 <div className="text-main">
                     <Trans>
