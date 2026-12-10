@@ -248,7 +248,7 @@ export const PerpsInfoPanel = memo(function PerpsInfoPanel({
             </div>
 
             {activeTab === 'favorites' ? (
-                <div className="flex min-h-0 flex-1 flex-col py-1">
+                <div className="flex min-h-0 flex-1 flex-col">
                     {!isLoggedIn ? (
                         <NoResultsFallback
                             size="sm"
@@ -355,7 +355,7 @@ export const PerpsInfoPanel = memo(function PerpsInfoPanel({
                             <Trans>Price / 24h</Trans>
                         </SortHeader>
                     </div>
-                    <div className="flex min-h-0 flex-1 flex-col py-1">
+                    <div className="flex min-h-0 flex-1 flex-col">
                         {categoryMarkets.length ? (
                             <VirtualList
                                 virtuosoRef={marketListRef}
