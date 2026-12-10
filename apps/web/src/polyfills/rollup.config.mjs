@@ -21,7 +21,10 @@ writeFileSync(new URL('./core-js.js', import.meta.url), core_js_modules.join('\n
 export default defineConfig({
     output: {
         file: './public/js/polyfills/base.js',
-        format: 'es',
+        // The file is loaded as a classic script, where top-level declarations of an
+        // ES-format bundle become globals: core-js's internal `Node` replaced
+        // `window.Node` and broke every `instanceof Node` check on the page.
+        format: 'iife',
         generatedCode: 'es2015',
     },
     plugins: [
