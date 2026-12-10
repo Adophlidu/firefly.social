@@ -19,7 +19,8 @@ export const BUTTON_RULES: readonly GuidelineRule[] = [
         detail: (
             <>
                 <code>primary</code> for the action the user came to do, at most one per group; <code>secondary</code>{' '}
-                for Cancel, Back or Skip, placed before the primary; <code>danger</code> / <code>success</code> for
+                for Cancel, Back or Skip, placed before the primary, and for an on/off toggle, which passes{' '}
+                <code>aria-pressed</code> to get its filled on state; <code>danger</code> / <code>success</code> for
                 destructive or confirm-buy actions; <code>dangerSoft</code> / <code>successSoft</code> for the tinted
                 prediction buy pair; <code>soft</code> for a team-tint sport chip; <code>draw</code> /{' '}
                 <code>neutral</code> for gray sport chips. Pass <code>color</code> for a team-coloured fill — readable

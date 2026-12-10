@@ -119,9 +119,8 @@ html:has([data-app-shell-wide]) {
         --wallet-dock-height: max(480px, calc(100dvh - 6rem));
     }
 
-    /* A card like the terminal's other three: their border, and no drawer shadow. */
+    /* A card like the terminal's other three: no drawer shadow (its border-line already matches). */
     html:has([data-app-shell-wide]) [data-wallet-dock='open'] [data-wallet-panel] {
-        border-color: var(--color-line2);
         box-shadow: none;
     }
 }

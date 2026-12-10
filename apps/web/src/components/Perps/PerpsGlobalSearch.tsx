@@ -169,7 +169,7 @@ export const PerpsGlobalSearch = memo(function PerpsGlobalSearch({
                 <div
                     role="listbox"
                     aria-label={t`Perps market search results`}
-                    className="absolute inset-x-0 top-full z-dropdown mt-1.5 overflow-hidden rounded-2xl border border-secondaryLine bg-bgModal p-1.5 shadow-popover dark:shadow-none"
+                    className="absolute inset-x-0 top-full z-dropdown mt-1.5 overflow-hidden rounded-2xl border border-secondaryLine bg-bgModal py-1.5 shadow-popover dark:shadow-none"
                 >
                     {results.length ? (
                         <VirtualList

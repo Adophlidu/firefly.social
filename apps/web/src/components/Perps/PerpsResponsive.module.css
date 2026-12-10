@@ -496,7 +496,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
-    border-top: 1px solid var(--color-line2);
+    border-top: 1px solid var(--color-line);
     background: rgb(var(--color-bottom) / 94%);
     padding: 0.625rem 0.75rem calc(0.625rem + env(safe-area-inset-bottom));
     box-shadow: 0 -0.5rem 1.5rem rgb(var(--color-main) / 8%);
@@ -691,7 +691,7 @@
     /*
      * The terminal's surfaces: a white top bar (header and hot markets), then three cards (info
      * panel, market bar with chart, account panel) on a tinted canvas, 0.5rem apart. The cards
-     * carry the stronger line2 border; the faint line colour only divides things inside a card.
+     * carry the site's line border, the same colour that divides things inside a card.
      * The open order panel is the fourth card (the wallet drawer, see globals.css).
      */
     .page {
@@ -712,7 +712,7 @@
 
     .hotMarkets {
         height: 2rem;
-        border-bottom-color: var(--color-line2);
+        border-bottom-color: var(--color-line);
     }
 
     .desktopHeaderSearch {
@@ -746,7 +746,7 @@
         min-height: 0;
         flex: 0 0 clamp(18rem, 22cqi, 20rem);
         overflow: hidden;
-        border: 1px solid var(--color-line2);
+        border: 1px solid var(--color-line);
         border-radius: 0.75rem;
     }
 
@@ -793,8 +793,7 @@
         justify-content: flex-start;
         gap: 1rem;
         overflow: hidden;
-        border: 1px solid var(--color-line2);
-        border-bottom-color: var(--color-line);
+        border: 1px solid var(--color-line);
         border-radius: 0.75rem 0.75rem 0 0;
         background: rgb(var(--color-bottom));
         padding: 0 0.75rem;
@@ -862,7 +861,7 @@
         flex: 1 1 0;
         flex-wrap: nowrap;
         column-gap: 0.75rem;
-        border-left: 1px solid var(--color-line2);
+        border-left: 1px solid var(--color-line);
         overflow: hidden;
         padding: 0 0.75rem;
         container: perps-rail / inline-size;
@@ -945,7 +944,7 @@
         flex: 1 1 0;
         flex-direction: row;
         overflow: hidden;
-        border: 1px solid var(--color-line2);
+        border: 1px solid var(--color-line);
         border-top: 0;
         border-radius: 0 0 0.75rem 0.75rem;
         background: rgb(var(--color-bottom));
@@ -971,7 +970,7 @@
         flex: 0 0 auto;
         flex-direction: column;
         overflow: hidden;
-        border: 1px solid var(--color-line2);
+        border: 1px solid var(--color-line);
         border-radius: 0.75rem;
     }
 

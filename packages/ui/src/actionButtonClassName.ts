@@ -87,7 +87,9 @@ const actionButton = cva('flex w-full flex-1 items-center justify-center gap-1 r
         },
         variant: {
             primary: 'bg-main text-primaryBottom',
-            secondary: 'border-main text-fourMain border border-opacity-40',
+            // A toggle (`aria-pressed`) fills and firms its border while on, so on and off differ.
+            secondary:
+                'border-main text-fourMain aria-pressed:bg-lightBg aria-pressed:text-main aria-pressed:border-opacity-100 border border-opacity-40',
             danger: 'bg-dangerSolid text-white',
             success: 'bg-successSolid text-white',
             successSoft: 'bg-success/20 text-success',
