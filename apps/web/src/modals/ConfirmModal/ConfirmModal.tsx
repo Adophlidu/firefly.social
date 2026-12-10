@@ -52,7 +52,7 @@ export function ConfirmModal({ ref }: Props) {
                     props.title || <Trans>Confirmation</Trans>
                 )
             }
-            enableClose={props.enableCloseButton ? 'mobile' : false}
+            enableClose={props.enableCloseButton ? 'escape' : false}
             className={cn(
                 'bg-bgModal',
                 props.resetSize ? '' : 'w-[320px] max-w-[clamp(386px,90vw,95vw)] md:w-[355px]',

@@ -61,9 +61,12 @@ const RULES: readonly GuidelineRule[] = [
                 <code>onBack</code>), never both. Back is for a step inside the modal; the first step closes. It is one
                 button that turns from close into back, so keep the same title bar mounted across steps and switch the
                 two props instead of rendering a second header. One header action goes in <code>titleActions</code> as
-                an <code>IconButton size=&quot;lg&quot;</code> with a <code>label</code>; never a bare clickable icon. A
-                short confirm dialog may pass <code>enableClose=&quot;mobile&quot;</code>: close shows on the bottom
-                sheet and hides from <code>md</code> up, where the Cancel button, Escape and the backdrop close it.
+                an <code>IconButton size=&quot;lg&quot;</code> with a <code>label</code>; never a bare clickable icon.
+                Below <code>md</code> a <code>ModalPanel</code> is a bottom sheet and hides close, since the drag handle
+                and backdrop dismiss it; back still shows. A modal with <code>disableBackdropClose</code> keeps close on
+                the sheet (<code>sheetClose</code> on a bare <code>ModalTitle</code>). A short confirm dialog passes{' '}
+                <code>enableClose=&quot;escape&quot;</code>: no close button at any size, since its Cancel button,
+                Escape and the backdrop close it.
             </>
         ),
     },
