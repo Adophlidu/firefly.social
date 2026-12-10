@@ -87,7 +87,7 @@ const CONSTRUCTION: Principle[] = [
 const STYLE_RULES = [
     {
         title: 'Outline and filled',
-        body: 'Every glyph ships both styles. Outline is the default; filled is the selected / active state of the same glyph (tab bars, toggled actions). The filled style is the outline silhouette made solid, with inner details knocked out at stroke width. Line-only glyphs (arrows, chevrons, check) look the same in both.',
+        body: 'Every glyph ships both styles. Outline is the default; filled is the selected / active state of the same glyph (tab bars, toggled actions). The filled style is the outline silhouette made solid, with inner details knocked out at stroke width. Line-only glyphs (arrows, chevrons, check) look the same in both, and a few panel toggles are outline-only.',
     },
     {
         title: 'currentColor only',

@@ -127,6 +127,8 @@ import { MusicIcon } from '#/MusicIcon.js';
 import { MusicOffIcon } from '#/MusicOffIcon.js';
 import { NotificationIcon } from '#/NotificationIcon.js';
 import { NotificationUnreadIcon } from '#/NotificationUnreadIcon.js';
+import { OrderBookCollapsedIcon } from '#/OrderBookCollapsedIcon.js';
+import { OrderBookExpandedIcon } from '#/OrderBookExpandedIcon.js';
 import { OrderBookIcon } from '#/OrderBookIcon.js';
 import { PaletteIcon } from '#/PaletteIcon.js';
 import { PauseIcon } from '#/PauseIcon.js';
@@ -973,6 +975,20 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         figma: 'icon/order book',
         category: 'commerce',
         keywords: ['orderbook'],
+    },
+    {
+        name: 'order-book-collapsed',
+        component: OrderBookCollapsedIcon,
+        source: 'firefly',
+        category: 'commerce',
+        keywords: ['orderbook', 'hidden', 'panel', 'sidebar', 'show', 'expand'],
+    },
+    {
+        name: 'order-book-expanded',
+        component: OrderBookExpandedIcon,
+        source: 'firefly',
+        category: 'commerce',
+        keywords: ['orderbook', 'shown', 'panel', 'sidebar', 'hide', 'collapse'],
     },
     {
         name: 'palette',

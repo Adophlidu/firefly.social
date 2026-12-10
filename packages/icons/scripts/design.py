@@ -30,6 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ICONS = {}
 
 
+# `filled=False`: outline-only, no svg/filled file (the `filled` variant renders the outline).
 def icon(name, category, keywords=(), filled=None):
     def register(fn):
         ICONS[name] = dict(parts=fn, category=category, keywords=list(keywords), filled=filled)
@@ -924,13 +925,38 @@ def _():
     return [mark(d) for d in _WALLET_STROKES] + [mark(_WALLET_CHECK)]
 
 
+# `order-book` (Figma) while the book is hidden: the same frame and left panel, the right panel's
+# menu lines swapped for a left arrow (bring it back), with `arrow-left`'s 45° head scaled down.
+@icon('order-book-collapsed', 'commerce', ['orderbook', 'hidden', 'panel', 'sidebar', 'show', 'expand'], filled=False)
+def _():
+    return [
+        mark('M12 5H3V19H12M12 5V19M12 5H21V19H12'),
+        mark('M18.5 12H14.25M16.5 9.75L14.25 12L16.5 14.25'),
+    ]
+
+
+# `order-book` while the book is shown: the same drawing with the arrow pointing right (fold it away),
+# the mirror of `order-book-collapsed`.
+@icon('order-book-expanded', 'commerce', ['orderbook', 'shown', 'panel', 'sidebar', 'hide', 'collapse'], filled=False)
+def _():
+    return [
+        mark('M12 5H3V19H12M12 5V19M12 5H21V19H12'),
+        mark('M14.25 12H18.5M16.25 9.75L18.5 12L16.25 14.25'),
+    ]
+
 def build():
     meta = {}
     for name, spec in ICONS.items():
         parts = spec['parts']()
-        outline, filled = render(parts, spec['filled'])
+        outline_only = spec['filled'] is False
+        outline, filled = render(parts, None if outline_only else spec['filled'])
         for style, doc in (('outline', outline), ('filled', filled)):
-            with open(os.path.join(ROOT, 'svg', style, f'{name}.svg'), 'w') as f:
+            path = os.path.join(ROOT, 'svg', style, f'{name}.svg')
+            if style == 'filled' and outline_only:
+                if os.path.exists(path):
+                    os.remove(path)
+                continue
+            with open(path, 'w') as f:
                 f.write(doc)
         meta[name] = dict(source='firefly', category=spec['category'], keywords=spec['keywords'])
     with open(os.path.join(ROOT, 'scripts', 'designed.json'), 'w') as f:

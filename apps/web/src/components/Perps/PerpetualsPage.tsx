@@ -7,6 +7,8 @@ import { ChevronDoubleLeftIcon } from '@dimensiondev/icons/ChevronDoubleLeftIcon
 import { ChevronDoubleRightIcon } from '@dimensiondev/icons/ChevronDoubleRightIcon';
 import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
+import { OrderBookCollapsedIcon } from '@dimensiondev/icons/OrderBookCollapsedIcon';
+import { OrderBookExpandedIcon } from '@dimensiondev/icons/OrderBookExpandedIcon';
 import {
     encodePerpsIntent,
     IframeBridgeMethod,
@@ -23,7 +25,6 @@ import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { PerpsMetric } from '@dimensiondev/ui/PerpsMetric';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -1063,34 +1064,16 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                                         </span>
                                     }
                                 />
-                                <Tooltip
-                                    content={orderBookOpen ? t`Hide order book` : t`Show order book`}
-                                    placement="bottom"
-                                >
-                                    <ActionButton
-                                        variant="ghost"
-                                        size="sm"
-                                        data-testid="perps-order-book-toggle"
-                                        aria-expanded={orderBookOpen}
-                                        aria-pressed={orderBookOpen}
-                                        aria-label={orderBookOpen ? t`Hide order book` : t`Show order book`}
-                                        className="min-w-0 gap-1.5 px-3"
-                                        onClick={toggleOrderBook}
-                                    >
-                                        {orderBookOpen ? (
-                                            <ChevronDoubleRightIcon className="size-4" />
-                                        ) : (
-                                            <ChevronDoubleLeftIcon className="size-4" />
-                                        )}
-                                        <span className={styles.orderBookToggleLabel}>
-                                            {orderBookOpen ? (
-                                                <Trans>Hide order book</Trans>
-                                            ) : (
-                                                <Trans>Show order book</Trans>
-                                            )}
-                                        </span>
-                                    </ActionButton>
-                                </Tooltip>
+                                <IconButton
+                                    icon={orderBookOpen ? OrderBookExpandedIcon : OrderBookCollapsedIcon}
+                                    label={orderBookOpen ? t`Hide order book` : t`Show order book`}
+                                    size="sm"
+                                    tooltipProps={{ placement: 'bottom' }}
+                                    data-testid="perps-order-book-toggle"
+                                    aria-expanded={orderBookOpen}
+                                    aria-pressed={orderBookOpen}
+                                    onClick={toggleOrderBook}
+                                />
                                 <ActionButton
                                     variant="success"
                                     size="sm"

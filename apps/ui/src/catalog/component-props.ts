@@ -14,7 +14,7 @@ export const COMPONENT_PROPS: Record<string, PropMetadata[]> = {
     'action-button': [
         {
             name: 'variant',
-            type: '"primary" | "secondary" | "ghost" | "danger" | "success" | "successSoft" | "dangerSoft" | "soft" | "neutral" | "draw"',
+            type: '"primary" | "secondary" | "danger" | "success" | "successSoft" | "dangerSoft" | "soft" | "neutral" | "draw"',
             default: '"primary"',
             description:
                 'Button variant: primary for the main action, secondary for cancel/back, danger/success for solid outcomes, *Soft for tinted prediction buys, soft for team-tint chips, draw/neutral for gray sport chips',

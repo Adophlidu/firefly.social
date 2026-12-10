@@ -588,5 +588,15 @@
         "source": "firefly",
         "category": "commerce",
         "keywords": ["verified", "trusted", "certified"]
+    },
+    "order-book-collapsed": {
+        "source": "firefly",
+        "category": "commerce",
+        "keywords": ["orderbook", "hidden", "panel", "sidebar", "show", "expand"]
+    },
+    "order-book-expanded": {
+        "source": "firefly",
+        "category": "commerce",
+        "keywords": ["orderbook", "shown", "panel", "sidebar", "hide", "collapse"]
     }
 }

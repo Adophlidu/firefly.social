@@ -1,7 +1,5 @@
 import '@dimensiondev/ui/Tooltip.css';
 
-import { ChevronDoubleLeftIcon } from '@dimensiondev/icons/ChevronDoubleLeftIcon';
-import { ChevronDoubleRightIcon } from '@dimensiondev/icons/ChevronDoubleRightIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { FlagIcon } from '@dimensiondev/icons/FlagIcon';
 import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
@@ -45,18 +43,6 @@ export const buttonsCategory: CatalogCategory = {
                             </Swatch>
                             <Swatch label="secondary" className="w-full">
                                 <ActionButton variant="secondary">Cancel</ActionButton>
-                            </Swatch>
-                            <Swatch label="ghost" className="w-full">
-                                <div className="flex w-full gap-2">
-                                    <ActionButton variant="ghost" size="sm" aria-pressed={false}>
-                                        <ChevronDoubleLeftIcon className="size-4" />
-                                        Show order book
-                                    </ActionButton>
-                                    <ActionButton variant="ghost" size="sm" aria-pressed>
-                                        <ChevronDoubleRightIcon className="size-4" />
-                                        Hide order book
-                                    </ActionButton>
-                                </div>
                             </Swatch>
                             <Swatch label="danger" className="w-full">
                                 <ActionButton variant="danger">Delete</ActionButton>
@@ -110,10 +96,6 @@ export const buttonsCategory: CatalogCategory = {
 
 <ActionButton variant="primary">Continue</ActionButton>
 <ActionButton variant="secondary">Cancel</ActionButton>
-<ActionButton variant="ghost" size="sm" aria-pressed={orderBookOpen}>
-    {orderBookOpen ? <ChevronDoubleRightIcon className="size-4" /> : <ChevronDoubleLeftIcon className="size-4" />}
-    {orderBookOpen ? 'Hide order book' : 'Show order book'}
-</ActionButton>
 <ActionButton variant="danger">Delete</ActionButton>
 <ActionButton variant="success">Buy Yes</ActionButton>
 <ActionButton variant="successSoft">Buy Yes</ActionButton>

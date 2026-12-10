@@ -1167,12 +1167,8 @@
 /* From 1280px the open wallet drawer (385px, flush with the right edge) sits beside the terminal
    instead of over the chart and the account panel; the drawer takes the same height in globals.css. */
 @media (min-width: 1280px) {
-    /* On a small laptop the metrics need the room more than the toggle needs its words. */
+    /* On a small laptop the metrics need the room. */
     @container perps (max-width: 84rem) {
-        .orderBookToggleLabel {
-            display: none;
-        }
-
         .marketBar {
             gap: 0.5rem;
         }
@@ -1184,13 +1180,6 @@
         .marketBarActions .marketBarTradeButton {
             min-width: 0;
             padding-inline: 0.75rem;
-        }
-    }
-
-    /* With the order panel open the metrics need the room more than the toggle needs its words. */
-    @container perps (max-width: 112.5rem) {
-        :global(html:has([data-wallet-dock='open'])) .orderBookToggleLabel {
-            display: none;
         }
     }
 

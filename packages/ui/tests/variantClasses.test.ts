@@ -52,7 +52,6 @@ const sizes: ActionButtonSize[] = [
 const variants: ActionButtonVariant[] = [
     'primary',
     'secondary',
-    'ghost',
     'danger',
     'success',
     'successSoft',

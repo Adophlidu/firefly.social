@@ -16,7 +16,7 @@ Every UI icon in Firefly comes from `@dimensiondev/icons`. A new glyph either co
 
 - Never add an external icon package, a loose `.svg` icon in an app, or inline `<svg>` icon JSX. Brand marks (chains, tokens, platforms, partners), illustrations and OG backgrounds are not icons; they stay in `@dimensiondev/assets` or `public/`.
 - One concept, one icon. Search the set before adding (step 1); add keywords to an existing icon rather than a near-duplicate.
-- Every icon ships `outline` and `filled`. Filled is the selected / active state of the same glyph, not a different drawing.
+- Every icon ships `outline` and `filled`. Filled is the selected / active state of the same glyph, not a different drawing. Exception: a glyph whose solid form reads poorly may be outline-only (`@icon(..., filled=False)`, no `svg/filled` file); its `filled` variant renders the outline.
 - 24 grid, 1.75 stroke, `currentColor` only. Full construction rules: [references/guidelines.md](references/guidelines.md).
 - `svg/**` and `scripts/*.json|*.py` are the source of truth; `src/*Icon.tsx` and `src/manifest.ts` are generated. Never hand-edit generated files.
 

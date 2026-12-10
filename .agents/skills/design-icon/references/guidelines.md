@@ -35,7 +35,7 @@ The library is built from the brand's visual language: the ◼︎ square from th
 
 - **Outline** (default): the stroked glyph.
 - **Filled** (selected / active): the outline silhouette made solid; inner details are knocked out at 1.75 width. Marks that sit outside the silhouette stay strokes. Line-only glyphs (arrows, chevrons, check, add) are identical in both styles.
-- Do not invent a different drawing for filled. If a glyph has no meaningful solid form, filled may equal outline.
+- Do not invent a different drawing for filled. If a glyph has no meaningful solid form, filled may equal outline, or the glyph may be outline-only (no `svg/filled` file, `@icon(..., filled=False)` in `design.py`).
 
 ## Colour
 

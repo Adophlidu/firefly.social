@@ -1,7 +1,8 @@
-// Turns svg/{outline,filled}/<name>.svg into src/<Name>Icon.tsx and src/manifest.ts.
+// Turns svg/{outline,filled}/<name>.svg into src/<Name>Icon.tsx and src/manifest.ts. A glyph with no
+// svg/filled file is outline-only: its `filled` variant renders the outline.
 // Metadata comes from scripts/figma.json (Figma library) and scripts/designed.json
 // (written by scripts/design.py). Run: node packages/icons/scripts/generate.mjs
-import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -66,7 +67,8 @@ for (const name of names) {
     if (!meta[name]) throw new Error(`${name}: missing from scripts/figma.json and scripts/designed.json`);
     const component = `${pascal(name)}Icon`;
     const outline = toJsx(join(root, 'svg/outline', `${name}.svg`));
-    const filled = toJsx(join(root, 'svg/filled', `${name}.svg`));
+    const filledFile = join(root, 'svg/filled', `${name}.svg`);
+    const filled = existsSync(filledFile) ? toJsx(filledFile) : outline;
     const args = outline === filled ? `\n    ${outline},\n` : `\n    ${outline},\n    ${filled},\n`;
     writeFileSync(
         join(src, `${component}.tsx`),
