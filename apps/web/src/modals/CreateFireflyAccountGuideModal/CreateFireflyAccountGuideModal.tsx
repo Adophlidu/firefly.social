@@ -20,10 +20,10 @@ export function CreateFireflyAccountGuideModal({ ref }: Props) {
             <div>
                 <div className="relative flex max-h-[75vh] w-[90vw] max-w-[512px] flex-col gap-5 rounded-md bg-bgModal p-3 text-medium text-lightMain shadow-popover transition-all md:gap-10 md:rounded-3xl md:p-8">
                     <div className="shrink-0">
-                        <h2 className="text-2xl font-bold !leading-[29px] text-lightTextMain">
+                        <h2 className="text-2xl font-bold !leading-[29px] text-main">
                             <Trans>Create your Firefly Profile</Trans>
                         </h2>
-                        <p className="mt-2 text-lg tracking-tight text-[#6b6b6b]">
+                        <p className="mt-2 text-lg tracking-tight text-second">
                             <Trans>One Firefly account manages all your social accounts</Trans>
                         </p>
                     </div>
@@ -32,13 +32,12 @@ export function CreateFireflyAccountGuideModal({ ref }: Props) {
                     </div>
                     <div className="h-12 w-full shrink-0 text-center">
                         <SquareButton
-                            colorMode="dark"
                             onClick={() => {
                                 dispatch?.close();
                                 location.href = PageRoute.Signup;
                             }}
                         >
-                            <span className="text-base font-medium text-white">
+                            <span className="text-base font-medium text-primaryBottom">
                                 <Trans>Let's go!</Trans>
                             </span>
                         </SquareButton>
