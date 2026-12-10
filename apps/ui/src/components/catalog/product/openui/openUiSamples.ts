@@ -400,6 +400,42 @@ a = ActionChips(["Show the risks", "Compare with Solana"])
 s = Sources([s1])
 s1 = Source("DefiLlama yields", "https://defillama.com/yields")`;
 
+const STAT_SPARKLINE = `root = Box([s])
+s = Stats([eth, tvl, fees])
+eth = Stat("ETH", "$3,412", "+4.2% 7d", "up", [3120, 3180, 3150, 3260, 3300, 3290, 3412])
+tvl = Stat("Base TVL", "$1.8B", null, null, [1.2, 1.3, 1.45, 1.5, 1.7, 1.8], "$1.2B")
+fees = Stat("Fees 24h", "$410K", "-12%", "down", [520, 500, 470, 455, 430, 410])`;
+
+const TABLE_STATUS = `root = Box([t])
+t = Table(["Feature", "Free", "Pro", "Team"], [r1, r2, r3, r4], "Pro")
+r1 = {cells: [{value: "Price alerts"}, {value: "3", status: "partial"}, {value: "", status: "yes"}, {value: "", status: "yes"}]}
+r2 = {cells: [{value: "API access"}, {value: "", status: "no"}, {value: "10K/day", status: "yes"}, {value: "Unlimited", status: "yes"}]}
+r3 = {cells: [{value: "Copy trading"}, {value: "", status: "no"}, {value: "", status: "yes"}, {value: "", status: "yes"}]}
+r4 = {cells: [{value: "Shared wallets"}, {value: "", status: "no"}, {value: "", status: "no"}, {value: "", status: "yes"}]}`;
+
+const BAR_LIST = `root = Box([h, b])
+h = Text("Net ETH inflows, 24h", "semibold")
+b = BarList([{label: "Binance", value: 42.1, display: "$42.1M"}, {label: "Coinbase", value: 28.4, display: "$28.4M"}, {label: "OKX", value: 12.9, display: "$12.9M"}, {label: "Bybit", value: 6.2, display: "$6.2M"}, {label: "Kraken", value: 1.4, display: "$1.4M", color: "warning"}])`;
+
+const SCORECARD = `root = Box([c])
+c = Card([t, cap, b])
+t = Title("74 / 100", "lg")
+cap = Caption("Overall: moderate risk")
+b = BarList([{label: "Contract security", value: 88, display: "88", color: "success"}, {label: "Liquidity depth", value: 71, display: "71"}, {label: "Holder concentration", value: 42, display: "42", color: "warning"}, {label: "Team transparency", value: 30, display: "30", color: "danger"}])`;
+
+const COUNTDOWN = `root = Box([r])
+r = Row([a, b])
+a = Countdown("2027-03-01T00:00:00Z", "ARB unlock, 92.65M tokens")
+b = Countdown("2025-01-01T00:00:00Z", "Last cycle's unlock")`;
+
+const CHECKLIST = `root = Box([t, c])
+t = Text("Before you bridge", "semibold")
+c = Checklist(["Keep some ETH on the destination chain for gas", "Check the bridge contract on the token page", "Send a small test amount first", "Save the transaction hash"])`;
+
+const COPY_BLOCK = `root = Box([a, b])
+a = CopyBlock("pnpm add @dimensiondev/ui", "Install")
+b = CopyBlock("{\\n  \\"chainId\\": 8453,\\n  \\"rpc\\": \\"https://mainnet.base.org\\",\\n  \\"explorer\\": \\"https://basescan.org\\",\\n  \\"contracts\\": {\\n    \\"usdc\\": \\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\\",\\n    \\"weth\\": \\"0x4200000000000000000000000000000000000006\\",\\n    \\"aero\\": \\"0x940181a94A35A4569E4529A3CDfB74e38FD98631\\",\\n    \\"cbbtc\\": \\"0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf\\",\\n    \\"morpho\\": \\"0xBAa5CC21fd487B8Fcc2F632f3F4E8D37262a0842\\"\\n  },\\n  \\"blockTime\\": 2,\\n  \\"finality\\": \\"~2s soft, ~13min L1\\"\\n}", "Base network config")`;
+
 export const OPENUI_PROGRAMS = {
     headline: HEADLINE,
     textStyles: TEXT_STYLES,
@@ -446,6 +482,13 @@ export const OPENUI_PROGRAMS = {
     collapsible: COLLAPSIBLE,
     actionChips: ACTION_CHIPS,
     sources: SOURCES,
+    statSparkline: STAT_SPARKLINE,
+    tableStatus: TABLE_STATUS,
+    barList: BAR_LIST,
+    scorecard: SCORECARD,
+    countdown: COUNTDOWN,
+    checklist: CHECKLIST,
+    copyBlock: COPY_BLOCK,
 } as const;
 
 /** Whole replies, as the agent streams them. */
@@ -547,6 +590,13 @@ ${fence(BLOCKS_IN_CARD)}`,
     sources: `ETH ETFs had their biggest day yet.
 
 ${fence(SOURCES)}`,
+    statSparkline: fence(STAT_SPARKLINE),
+    tableStatus: fence(TABLE_STATUS),
+    barList: fence(BAR_LIST),
+    scorecard: fence(SCORECARD),
+    countdown: fence(COUNTDOWN),
+    checklist: fence(CHECKLIST),
+    copyBlock: fence(COPY_BLOCK),
     recipeCompare: `Base pays the most on stablecoins right now, with less depth behind it.
 
 ${fence(RECIPE_COMPARE)}`,

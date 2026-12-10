@@ -5671,6 +5671,10 @@ msgstr "草稿"
 msgid "Liquidated"
 msgstr "已強平"
 
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "已完成 {done}/{0}"
+
 msgid "Sign Message"
 msgstr "簽署訊息"
 
@@ -8183,6 +8187,9 @@ msgstr "訂單簿"
 msgid "{0}h: {1}m: {2}s"
 msgstr "{0}時： {1}分： {2}秒"
 
+msgid "Seconds"
+msgstr "秒"
+
 msgid "Top traders (accounts)"
 msgstr "大戶（帳戶數）"
 
@@ -8793,6 +8800,9 @@ msgstr "連接 {displayName} 失敗"
 
 msgid "Graph"
 msgstr "圖表"
+
+msgid "Partly"
+msgstr "部分"
 
 msgid "Failed to load holders"
 msgstr "載入擁有者失敗"

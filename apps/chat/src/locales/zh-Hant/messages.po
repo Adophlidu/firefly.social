@@ -183,6 +183,9 @@ msgstr "今天有哪些重要的 Web3 和加密新聞？它們為什麼重要？
 msgid "No bookmarks yet"
 msgstr "暫無收藏"
 
+msgid "No"
+msgstr "否"
+
 msgid "Previous month"
 msgstr "上個月"
 
@@ -580,6 +583,9 @@ msgstr "讀讀 Vitalik 的新文章"
 
 msgid "Failed to load GIFs"
 msgstr "載入 GIF 失敗"
+
+msgid "Minutes"
+msgstr "分鐘"
 
 msgid "Host"
 msgstr "主持人"
@@ -1174,6 +1180,9 @@ msgstr "查一下 \"uni\" 的 TVL。"
 msgid "Not staked"
 msgstr "未質押"
 
+msgid "Days"
+msgstr "天"
+
 msgid "Skill Mode"
 msgstr "技能模式"
 
@@ -1464,6 +1473,9 @@ msgstr "結束 {exitCode}"
 msgid "Over the {0} limit"
 msgstr "超出 {0} 的字數上限"
 
+msgid "Yes"
+msgstr "是"
+
 msgid "Hide results"
 msgstr "收起結果"
 
@@ -1546,6 +1558,10 @@ msgstr[0] "# 則貼文：{label}"
 
 msgid "Which lending protocols on Base have the largest TVL?"
 msgstr "Base 鏈上 TVL 最大的借貸協議有哪些？"
+
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "已完成 {done}/{0}"
 
 msgid "Updated {updated}"
 msgstr "更新於 {updated}"
@@ -2233,6 +2249,9 @@ msgstr "提問"
 msgid "It can't take new messages. Start a new chat to continue."
 msgstr "無法接收新訊息。請開始新對話以繼續。"
 
+msgid "Seconds"
+msgstr "秒"
+
 msgid "Top traders (accounts)"
 msgstr "大戶（帳戶數）"
 
@@ -2373,6 +2392,9 @@ msgstr "DEX 交易量排名"
 
 msgid "Rank chains by TVL"
 msgstr "各鏈 TVL 排名"
+
+msgid "Partly"
+msgstr "部分"
 
 msgid "Paste an Etherscan link and get a plain-language summary."
 msgstr "貼一個 Etherscan 連結，用白話講清楚。"
@@ -2525,6 +2547,9 @@ msgstr "暫停 GIF"
 
 msgid "Could not create the share link."
 msgstr "無法建立分享連結。"
+
+msgid "Hours"
+msgstr "小時"
 
 msgid "Close"
 msgstr "關閉"

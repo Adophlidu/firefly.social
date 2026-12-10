@@ -247,6 +247,9 @@ msgstr "No bookmarks yet"
 msgid "EVM & Solana"
 msgstr "EVM & Solana"
 
+msgid "No"
+msgstr "No"
+
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "Minimum {MINIMUM_WITHDRAWAL} USDC"
 
@@ -863,6 +866,9 @@ msgstr "Manage your risk on individual positions by restricting the amount of ma
 
 msgid "Failed to load GIFs"
 msgstr "Failed to load GIFs"
+
+msgid "Minutes"
+msgstr "Minutes"
 
 msgid "Host"
 msgstr "Host"
@@ -1713,6 +1719,9 @@ msgstr "Unlimited {0}"
 msgid "Order expires at {dayEtDateText} ET."
 msgstr "Order expires at {dayEtDateText} ET."
 
+msgid "Days"
+msgstr "Days"
+
 msgid "Skill Mode"
 msgstr "Skill Mode"
 
@@ -2126,6 +2135,9 @@ msgstr "exit {exitCode}"
 msgid "Over the {0} limit"
 msgstr "Over the {0} limit"
 
+msgid "Yes"
+msgstr "Yes"
+
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "Price below {0}"
@@ -2269,6 +2281,10 @@ msgid "# post for {label}"
 msgid_plural "# posts for {label}"
 msgstr[0] "# post for {label}"
 msgstr[1] "# posts for {label}"
+
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "{done} of {0} done"
 
 msgid "Sign Message"
 msgstr "Sign Message"
@@ -3234,6 +3250,9 @@ msgstr "Your transaction failed."
 msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
 msgstr "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
 
+msgid "Seconds"
+msgstr "Seconds"
+
 msgid "Top traders (accounts)"
 msgstr "Top traders (accounts)"
 
@@ -3471,6 +3490,9 @@ msgstr "Firefly Perpetuals only supports Unified Account. After switching, your 
 msgid "Close all"
 msgstr "Close all"
 
+msgid "Partly"
+msgstr "Partly"
+
 msgid "This market may have been removed or the link is invalid."
 msgstr "This market may have been removed or the link is invalid."
 
@@ -3696,6 +3718,9 @@ msgstr "You lost"
 
 msgid "Pause GIF"
 msgstr "Pause GIF"
+
+msgid "Hours"
+msgstr "Hours"
 
 msgid "There are no positions to close."
 msgstr "There are no positions to close."

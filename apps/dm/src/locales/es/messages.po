@@ -140,6 +140,9 @@ msgstr "Es perezosa"
 msgid "No bookmarks yet"
 msgstr "Aún no hay marcadores"
 
+msgid "No"
+msgstr "No"
+
 msgid "Previous month"
 msgstr "Mes anterior"
 
@@ -479,6 +482,9 @@ msgstr "Pago solicitado"
 
 msgid "Failed to load GIFs"
 msgstr "No se pudieron cargar los GIF"
+
+msgid "Minutes"
+msgstr "Minutos"
 
 msgid "Host"
 msgstr "Anfitrión"
@@ -977,6 +983,9 @@ msgstr "Prueba con otro nombre o inicia una nueva conversación."
 msgid "Not staked"
 msgstr "Sin stakear"
 
+msgid "Days"
+msgstr "Días"
+
 msgid "Skill Mode"
 msgstr "Modo de la habilidad"
 
@@ -1190,6 +1199,9 @@ msgstr "salida {exitCode}"
 msgid "Over the {0} limit"
 msgstr "Supera el límite de {0}"
 
+msgid "Yes"
+msgstr "Sí"
+
 msgid "Hide results"
 msgstr "Ocultar resultados"
 
@@ -1257,6 +1269,10 @@ msgstr[1] "# publicaciones de {label}"
 
 msgid "Search by name, handle, ENS or address"
 msgstr "Buscar por nombre, handle, ENS o dirección"
+
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "{done} de {0} hechos"
 
 msgid "Sign Message"
 msgstr "Firmar mensaje"
@@ -1740,6 +1756,9 @@ msgstr "Consultó 1 dato on-chain"
 msgid "Ask Question"
 msgstr "Hacer una pregunta"
 
+msgid "Seconds"
+msgstr "Segundos"
+
 msgid "Top traders (accounts)"
 msgstr "Top traders (cuentas)"
 
@@ -1843,6 +1862,9 @@ msgstr "Pulsa Tab para seleccionar el comando resaltado"
 
 msgid "Spender"
 msgstr "Gastador"
+
+msgid "Partly"
+msgstr "Parcialmente"
 
 msgid "Followers"
 msgstr "Seguidores"
@@ -1964,6 +1986,9 @@ msgstr "Solicitado"
 
 msgid "Pause GIF"
 msgstr "Pausar GIF"
+
+msgid "Hours"
+msgstr "Horas"
 
 msgid "Close"
 msgstr "Cerrar"

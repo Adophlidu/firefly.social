@@ -245,6 +245,9 @@ msgstr "ブックマークはまだありません"
 msgid "EVM & Solana"
 msgstr "EVM と Solana"
 
+msgid "No"
+msgstr "いいえ"
+
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "最低{MINIMUM_WITHDRAWAL} USDC"
 
@@ -859,6 +862,9 @@ msgstr "各ポジションに割り当てる証拠金額を制限することで
 
 msgid "Failed to load GIFs"
 msgstr "GIF を読み込めませんでした"
+
+msgid "Minutes"
+msgstr "分"
 
 msgid "Host"
 msgstr "ホスト"
@@ -1704,6 +1710,9 @@ msgstr "無制限 {0}"
 msgid "Order expires at {dayEtDateText} ET."
 msgstr "注文は東部時間 {dayEtDateText} に期限切れになります。"
 
+msgid "Days"
+msgstr "日"
+
 msgid "Skill Mode"
 msgstr "スキルのモード"
 
@@ -2115,6 +2124,9 @@ msgstr "終了 {exitCode}"
 msgid "Over the {0} limit"
 msgstr ""
 
+msgid "Yes"
+msgstr "はい"
+
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "価格が{0}を下回る"
@@ -2256,6 +2268,10 @@ msgstr "承認して取引を開始"
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
 msgstr[0] "{label} の投稿 # 件"
+
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "{0} 件中 {done} 件完了"
 
 msgid "Sign Message"
 msgstr "メッセージに署名"
@@ -3219,6 +3235,9 @@ msgstr "トランザクションが失敗しました。"
 msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
 msgstr "時価総額 {formattedMarketCap}、24 時間の変動 {formattedPriceChange}"
 
+msgid "Seconds"
+msgstr "秒"
+
 msgid "Top traders (accounts)"
 msgstr "トップトレーダー（口座数）"
 
@@ -3455,6 +3474,9 @@ msgstr "Firefly Perpetualsは統合アカウントのみをサポートしてい
 msgid "Close all"
 msgstr "すべて決済"
 
+msgid "Partly"
+msgstr "一部"
+
 msgid "This market may have been removed or the link is invalid."
 msgstr "このマーケットは削除されたか、リンクが無効です。"
 
@@ -3680,6 +3702,9 @@ msgstr "損失"
 
 msgid "Pause GIF"
 msgstr "GIFを一時停止"
+
+msgid "Hours"
+msgstr "時間"
 
 msgid "There are no positions to close."
 msgstr "決済するポジションはありません。"

@@ -5671,6 +5671,10 @@ msgstr "下書き"
 msgid "Liquidated"
 msgstr "清算済み"
 
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "{0} 件中 {done} 件完了"
+
 msgid "Sign Message"
 msgstr "メッセージに署名"
 
@@ -8183,6 +8187,9 @@ msgstr "オーダーブック"
 msgid "{0}h: {1}m: {2}s"
 msgstr "{0}時: {1}分: {2}秒"
 
+msgid "Seconds"
+msgstr "秒"
+
 msgid "Top traders (accounts)"
 msgstr "トップトレーダー（口座数）"
 
@@ -8793,6 +8800,9 @@ msgstr "{displayName} に接続できませんでした"
 
 msgid "Graph"
 msgstr "グラフ"
+
+msgid "Partly"
+msgstr "一部"
 
 msgid "Failed to load holders"
 msgstr "ホルダーを読み込めませんでした"

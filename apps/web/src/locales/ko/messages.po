@@ -5671,6 +5671,10 @@ msgstr "임시 저장"
 msgid "Liquidated"
 msgstr "청산됨"
 
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "{0}개 중 {done}개 완료"
+
 msgid "Sign Message"
 msgstr "메시지 서명"
 
@@ -8183,6 +8187,9 @@ msgstr "호가창"
 msgid "{0}h: {1}m: {2}s"
 msgstr "{0}시: {1}분: {2}초"
 
+msgid "Seconds"
+msgstr "초"
+
 msgid "Top traders (accounts)"
 msgstr "상위 트레이더 (계정)"
 
@@ -8793,6 +8800,9 @@ msgstr "{displayName} 연결에 실패했습니다"
 
 msgid "Graph"
 msgstr "그래프"
+
+msgid "Partly"
+msgstr "부분적"
 
 msgid "Failed to load holders"
 msgstr "보유자를 불러오지 못했습니다"

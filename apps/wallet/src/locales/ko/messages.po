@@ -245,6 +245,9 @@ msgstr "아직 북마크가 없어요"
 msgid "EVM & Solana"
 msgstr "EVM 및 Solana"
 
+msgid "No"
+msgstr "아니요"
+
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "최소 {MINIMUM_WITHDRAWAL} USDC"
 
@@ -859,6 +862,9 @@ msgstr "각 포지션에 할당되는 마진의 양을 제한하여 개별 포�
 
 msgid "Failed to load GIFs"
 msgstr "GIF를 불러오지 못했습니다"
+
+msgid "Minutes"
+msgstr "분"
 
 msgid "Host"
 msgstr "호스트"
@@ -1704,6 +1710,9 @@ msgstr "무제한 {0}"
 msgid "Order expires at {dayEtDateText} ET."
 msgstr "주문은 동부시간 {dayEtDateText}에 만료됩니다."
 
+msgid "Days"
+msgstr "일"
+
 msgid "Skill Mode"
 msgstr "스킬 모드"
 
@@ -2115,6 +2124,9 @@ msgstr "종료 {exitCode}"
 msgid "Over the {0} limit"
 msgstr ""
 
+msgid "Yes"
+msgstr "예"
+
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "가격이 {0} 미만"
@@ -2256,6 +2268,10 @@ msgstr "승인하고 거래 시작"
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
 msgstr[0] "{label}의 게시물 #개"
+
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "{0}개 중 {done}개 완료"
 
 msgid "Sign Message"
 msgstr "메시지 서명"
@@ -3219,6 +3235,9 @@ msgstr "트랜잭션이 실패했습니다."
 msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
 msgstr "시가총액 {formattedMarketCap}; 24시간 변동 {formattedPriceChange}"
 
+msgid "Seconds"
+msgstr "초"
+
 msgid "Top traders (accounts)"
 msgstr "상위 트레이더 (계정)"
 
@@ -3455,6 +3474,9 @@ msgstr "Firefly Perpetuals는 통합 계정만 지원합니다. 전환 후 현�
 msgid "Close all"
 msgstr "전체 종료"
 
+msgid "Partly"
+msgstr "부분적"
+
 msgid "This market may have been removed or the link is invalid."
 msgstr "이 마켓이 삭제되었거나 링크가 유효하지 않을 수 있습니다."
 
@@ -3680,6 +3702,9 @@ msgstr "손실"
 
 msgid "Pause GIF"
 msgstr "GIF 일시정지"
+
+msgid "Hours"
+msgstr "시간"
 
 msgid "There are no positions to close."
 msgstr "청산할 포지션이 없습니다."

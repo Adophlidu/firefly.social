@@ -247,6 +247,9 @@ msgstr "Aún no hay marcadores"
 msgid "EVM & Solana"
 msgstr "EVM y Solana"
 
+msgid "No"
+msgstr "No"
+
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "Mínimo {MINIMUM_WITHDRAWAL} USDC"
 
@@ -863,6 +866,9 @@ msgstr "Gestiona el riesgo de cada posición individual limitando la cantidad de
 
 msgid "Failed to load GIFs"
 msgstr "No se pudieron cargar los GIF"
+
+msgid "Minutes"
+msgstr "Minutos"
 
 msgid "Host"
 msgstr "Anfitrión"
@@ -1713,6 +1719,9 @@ msgstr "Ilimitado {0}"
 msgid "Order expires at {dayEtDateText} ET."
 msgstr "La orden caduca el {dayEtDateText} ET."
 
+msgid "Days"
+msgstr "Días"
+
 msgid "Skill Mode"
 msgstr "Modo de la habilidad"
 
@@ -2126,6 +2135,9 @@ msgstr "salida {exitCode}"
 msgid "Over the {0} limit"
 msgstr ""
 
+msgid "Yes"
+msgstr "Sí"
+
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "Precio inferior a {0}"
@@ -2269,6 +2281,10 @@ msgid "# post for {label}"
 msgid_plural "# posts for {label}"
 msgstr[0] "# publicación de {label}"
 msgstr[1] "# publicaciones de {label}"
+
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "{done} de {0} hechos"
 
 msgid "Sign Message"
 msgstr "Firmar mensaje"
@@ -3234,6 +3250,9 @@ msgstr "Su transacción falló."
 msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
 msgstr "Capitalización de mercado {formattedMarketCap}; variación de 24 horas {formattedPriceChange}"
 
+msgid "Seconds"
+msgstr "Segundos"
+
 msgid "Top traders (accounts)"
 msgstr "Top traders (cuentas)"
 
@@ -3471,6 +3490,9 @@ msgstr "Firefly Perpetuals solo admite la Cuenta unificada. Después del cambio,
 msgid "Close all"
 msgstr "Cerrar todo"
 
+msgid "Partly"
+msgstr "Parcialmente"
+
 msgid "This market may have been removed or the link is invalid."
 msgstr "Es posible que este mercado haya sido eliminado o que el enlace no sea válido."
 
@@ -3696,6 +3718,9 @@ msgstr "Perdió"
 
 msgid "Pause GIF"
 msgstr "Pausar GIF"
+
+msgid "Hours"
+msgstr "Horas"
 
 msgid "There are no positions to close."
 msgstr "No hay posiciones que cerrar."

@@ -138,6 +138,9 @@ msgstr "敷衍了事"
 msgid "No bookmarks yet"
 msgstr "暂无收藏"
 
+msgid "No"
+msgstr "否"
+
 msgid "Previous month"
 msgstr "上个月"
 
@@ -475,6 +478,9 @@ msgstr "已请求支付"
 
 msgid "Failed to load GIFs"
 msgstr "加载 GIF 失败"
+
+msgid "Minutes"
+msgstr "分钟"
 
 msgid "Host"
 msgstr "主持人"
@@ -969,6 +975,9 @@ msgstr "请尝试其他名称或发起新会话。"
 msgid "Not staked"
 msgstr "未质押"
 
+msgid "Days"
+msgstr "天"
+
 msgid "Skill Mode"
 msgstr "技能模式"
 
@@ -1180,6 +1189,9 @@ msgstr "退出 {exitCode}"
 msgid "Over the {0} limit"
 msgstr "超出 {0} 的字数上限"
 
+msgid "Yes"
+msgstr "是"
+
 msgid "Hide results"
 msgstr "收起结果"
 
@@ -1244,6 +1256,10 @@ msgstr[0] "# 篇帖子：{label}"
 
 msgid "Search by name, handle, ENS or address"
 msgstr "搜索名称、用户名、ENS 或地址"
+
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "已完成 {done}/{0}"
 
 msgid "Sign Message"
 msgstr "签名消息"
@@ -1724,6 +1740,9 @@ msgstr "已查询 1 次链上数据"
 msgid "Ask Question"
 msgstr "提问"
 
+msgid "Seconds"
+msgstr "秒"
+
 msgid "Top traders (accounts)"
 msgstr "大户（账户数）"
 
@@ -1826,6 +1845,9 @@ msgstr "按 Tab 键选择高亮的命令"
 
 msgid "Spender"
 msgstr "授权对象"
+
+msgid "Partly"
+msgstr "部分"
 
 msgid "Followers"
 msgstr "关注者"
@@ -1947,6 +1969,9 @@ msgstr "已请求"
 
 msgid "Pause GIF"
 msgstr "暂停 GIF"
+
+msgid "Hours"
+msgstr "小时"
 
 msgid "Close"
 msgstr "关闭"

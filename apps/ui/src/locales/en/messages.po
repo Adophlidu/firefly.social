@@ -131,6 +131,9 @@ msgstr "Being lazy"
 msgid "No bookmarks yet"
 msgstr "No bookmarks yet"
 
+msgid "No"
+msgstr "No"
+
 msgid "Previous month"
 msgstr "Previous month"
 
@@ -419,6 +422,9 @@ msgstr "Get Profile"
 
 msgid "Failed to load GIFs"
 msgstr "Failed to load GIFs"
+
+msgid "Minutes"
+msgstr "Minutes"
 
 msgid "Host"
 msgstr "Host"
@@ -842,6 +848,9 @@ msgstr "Reload"
 msgid "Not staked"
 msgstr "Not staked"
 
+msgid "Days"
+msgstr "Days"
+
 msgid "Skill Mode"
 msgstr "Skill Mode"
 
@@ -1034,6 +1043,9 @@ msgstr "exit {exitCode}"
 msgid "Over the {0} limit"
 msgstr "Over the {0} limit"
 
+msgid "Yes"
+msgstr "Yes"
+
 msgid "Hide results"
 msgstr "Hide results"
 
@@ -1088,6 +1100,10 @@ msgid "# post for {label}"
 msgid_plural "# posts for {label}"
 msgstr[0] "# post for {label}"
 msgstr[1] "# posts for {label}"
+
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "{done} of {0} done"
 
 msgid "Sign Message"
 msgstr "Sign Message"
@@ -1502,6 +1518,9 @@ msgstr "Made 1 on-chain lookup"
 msgid "Ask Question"
 msgstr "Ask Question"
 
+msgid "Seconds"
+msgstr "Seconds"
+
 msgid "Top traders (accounts)"
 msgstr "Top traders (accounts)"
 
@@ -1590,6 +1609,9 @@ msgstr "Press Tab to select the highlighted command"
 
 msgid "Spender"
 msgstr "Spender"
+
+msgid "Partly"
+msgstr "Partly"
 
 msgid "Followers"
 msgstr "Followers"
@@ -1696,6 +1718,9 @@ msgstr "GIFs"
 
 msgid "Pause GIF"
 msgstr "Pause GIF"
+
+msgid "Hours"
+msgstr "Hours"
 
 msgid "Close"
 msgstr "Close"

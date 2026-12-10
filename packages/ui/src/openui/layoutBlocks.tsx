@@ -1,6 +1,9 @@
 'use client';
 
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { cn } from '@dimensiondev/utils/cn';
+import { Trans } from '@lingui/react/macro';
 import { z } from 'zod/v4';
 
 import { defineComponent } from '#/openui/reactLang.js';
@@ -88,6 +91,29 @@ export const Callout = defineComponent({
 interface TableCell {
     value: string;
     color?: string;
+    status?: string;
+}
+
+const STATUS_TONE: Record<string, string> = { yes: 'success', no: 'danger', partial: 'warning' };
+
+/** A ✓, ✗ or partial mark before a cell's text; its meaning is read out, not its shape. */
+function StatusMark({ status }: { status: string | undefined }) {
+    const tone = status === undefined ? undefined : STATUS_TONE[status];
+    if (!tone) return null;
+    return (
+        <span className={cn('inline-flex shrink-0 items-center', toneClass(tone, 'text'))}>
+            {status === 'yes' ? (
+                <CheckIcon width={16} height={16} aria-hidden />
+            ) : status === 'no' ? (
+                <CloseIcon width={16} height={16} aria-hidden />
+            ) : (
+                <span className="bg-warn h-0.5 w-2.5 rounded-full" aria-hidden />
+            )}
+            <span className="sr-only">
+                {status === 'yes' ? <Trans>Yes</Trans> : status === 'no' ? <Trans>No</Trans> : <Trans>Partly</Trans>}
+            </span>
+        </span>
+    );
 }
 
 /**
@@ -110,7 +136,7 @@ function openUiTableRows(rows: unknown, columnCount: number): TableCell[][] {
 export const Table = defineComponent({
     name: 'Table',
     description:
-        'A table comparing 3 or more tokens, wallets or outcomes on the same 2 to 6 columns, such as {cells: [{value: "ETH"}, {value: "$3,120"}, {value: "+2.1%", color: "success"}]} per row, 2 to 8 rows. Use it for comparing multiple items (3+ rows) across the same attributes (2+ columns). Every cell is a plain string copied from a tool result; `color` tints it: success is good, danger is bad, warning needs care. Each row has exactly one cell per column, or it is dropped. Cells never hold other nodes. Use a Row of two Cards to compare two things, KeyValue for the details of one thing, DataChart for a series over time, and EntityList for a list of entities the reader can open. Do not use Table for lists with one column or comparisons with only two rows.',
+        'A table comparing 3 or more tokens, wallets or outcomes on the same 2 to 6 columns, such as {cells: [{value: "ETH"}, {value: "$3,120"}, {value: "+2.1%", color: "success"}]} per row, 2 to 8 rows. Use it for comparing multiple items (3+ rows) across the same attributes (2+ columns). Every cell is a plain string copied from a tool result; `color` tints it: success is good, danger is bad, warning needs care. For a feature comparison, the `status` of a cell puts a mark before its text: yes is ✓, no is ✗, partial is a dash; the value can then be "" or a short qualifier. `highlight` is the header of the recommended column, which is tinted. Each row has exactly one cell per column, or it is dropped. Cells never hold other nodes. Use a Row of two Cards to compare two things, KeyValue for the details of one thing, DataChart for a series over time, and EntityList for a list of entities the reader can open. Do not use Table for lists with one column or comparisons with only two rows.',
     props: z.object({
         columns: z.array(z.string()),
         rows: z.array(
@@ -119,10 +145,12 @@ export const Table = defineComponent({
                     z.object({
                         value: z.string(),
                         color: TONE.optional(),
+                        status: z.enum(['yes', 'no', 'partial']).optional(),
                     }),
                 ),
             }),
         ),
+        highlight: z.string().optional(),
     }),
     component: ({ props }) => {
         const columns = Array.isArray(props.columns)
@@ -131,6 +159,8 @@ export const Table = defineComponent({
         if (columns.length < 2 || columns.length > MAX_TABLE_COLUMNS) return null;
         const rows = openUiTableRows(props.rows, columns.length);
         if (!rows.length) return null;
+        const highlighted = typeof props.highlight === 'string' ? columns.indexOf(props.highlight) : -1;
+        const tint = (index: number) => (index === highlighted ? 'bg-bg' : '');
 
         return (
             // A table wider than the reply scrolls on its own instead of widening the block.
@@ -143,8 +173,14 @@ export const Table = defineComponent({
                                     key={index}
                                     scope="col"
                                     className={cn(
-                                        'text-second whitespace-nowrap px-2 pb-2 text-xs font-medium leading-4 first:pl-0 last:pr-0',
+                                        'whitespace-nowrap px-2 pb-2 text-xs leading-4 first:pl-0 last:pr-0',
                                         index === 0 ? 'text-start' : 'text-end',
+                                        // Every header drops together, so the tinted one keeps the baseline.
+                                        highlighted >= 0 ? 'pt-2' : '',
+                                        index === highlighted
+                                            ? 'text-main rounded-t-lg font-semibold first:pl-2 last:pr-2'
+                                            : 'text-second font-medium',
+                                        tint(index),
                                     )}
                                 >
                                     {column}
@@ -164,9 +200,23 @@ export const Table = defineComponent({
                                                 ? 'text-start font-medium [overflow-wrap:anywhere]'
                                                 : 'whitespace-nowrap text-end tabular-nums',
                                             toneClass(cell.color, 'text'),
+                                            index === highlighted ? 'first:pl-2 last:pr-2' : '',
+                                            tint(index),
                                         )}
                                     >
-                                        {cell.value}
+                                        {cell.status ? (
+                                            <span
+                                                className={cn(
+                                                    'inline-flex items-center gap-1.5',
+                                                    index === 0 ? '' : 'flex-row-reverse',
+                                                )}
+                                            >
+                                                <StatusMark status={cell.status} />
+                                                {cell.value}
+                                            </span>
+                                        ) : (
+                                            cell.value
+                                        )}
                                     </td>
                                 ))}
                             </tr>

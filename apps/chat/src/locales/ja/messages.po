@@ -183,6 +183,9 @@ msgstr "今日の Web3 と暗号資産のトップニュースは何ですか？
 msgid "No bookmarks yet"
 msgstr "ブックマークはまだありません"
 
+msgid "No"
+msgstr "いいえ"
+
 msgid "Previous month"
 msgstr "前の月"
 
@@ -580,6 +583,9 @@ msgstr "Vitalik の最新記事を読む"
 
 msgid "Failed to load GIFs"
 msgstr "GIF を読み込めませんでした"
+
+msgid "Minutes"
+msgstr "分"
 
 msgid "Host"
 msgstr "ホスト"
@@ -1174,6 +1180,9 @@ msgstr "「uni」の TVL を確認。"
 msgid "Not staked"
 msgstr "未ステーキング"
 
+msgid "Days"
+msgstr "日"
+
 msgid "Skill Mode"
 msgstr "スキルのモード"
 
@@ -1464,6 +1473,9 @@ msgstr "終了 {exitCode}"
 msgid "Over the {0} limit"
 msgstr "{0} の文字数制限を超えています"
 
+msgid "Yes"
+msgstr "はい"
+
 msgid "Hide results"
 msgstr "結果を隠す"
 
@@ -1546,6 +1558,10 @@ msgstr[0] "{label} の投稿 # 件"
 
 msgid "Which lending protocols on Base have the largest TVL?"
 msgstr "Base 上で TVL が最も大きいレンディングプロトコルはどれですか？"
+
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "{0} 件中 {done} 件完了"
 
 msgid "Updated {updated}"
 msgstr "{updated}に更新"
@@ -2233,6 +2249,9 @@ msgstr "質問する"
 msgid "It can't take new messages. Start a new chat to continue."
 msgstr "新しいメッセージは送信できません。続けるには新しいチャットを開始してください。"
 
+msgid "Seconds"
+msgstr "秒"
+
 msgid "Top traders (accounts)"
 msgstr "トップトレーダー（口座数）"
 
@@ -2373,6 +2392,9 @@ msgstr "取引高上位の DEX"
 
 msgid "Rank chains by TVL"
 msgstr "チェーン別 TVL ランキング"
+
+msgid "Partly"
+msgstr "一部"
 
 msgid "Paste an Etherscan link and get a plain-language summary."
 msgstr "Etherscan のリンクを貼るだけで、わかりやすく要約。"
@@ -2525,6 +2547,9 @@ msgstr "GIFを一時停止"
 
 msgid "Could not create the share link."
 msgstr "共有リンクを作成できませんでした。"
+
+msgid "Hours"
+msgstr "時間"
 
 msgid "Close"
 msgstr "閉じる"

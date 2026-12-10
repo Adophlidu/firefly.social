@@ -2,7 +2,7 @@
     "root": "Box",
     "components": {
         "Box": {
-            "signature": "Box(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | Card | Row | Col | Collapsible | Tabs)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Box(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | BarList | Countdown | Checklist | CopyBlock | Card | Row | Col | Collapsible | Tabs)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "The root of every block. Stacks its children vertically; `align` places them on the horizontal axis."
         },
         "Row": {
@@ -10,7 +10,7 @@
             "description": "Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values, or 2 cards: a third card does not fit on the line."
         },
         "Col": {
-            "signature": "Col(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | Collapsible)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Col(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | BarList | Countdown | Checklist | CopyBlock | Collapsible)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "Stacks its children vertically inside a Row: one column of a side-by-side comparison."
         },
         "Title": {
@@ -26,7 +26,7 @@
             "description": "One small secondary line under a Title or Text: the breakdown, unit or qualifier. Plain text. Use size \"xs\" for metadata such as the data source or an as-of date."
         },
         "Card": {
-            "signature": "Card(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | Collapsible)[])",
+            "signature": "Card(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | BarList | Countdown | Checklist | CopyBlock | Collapsible)[])",
             "description": "A bordered surface that groups a few layout nodes into one unit: a title, a line of Stats, a Badge. Holds layout nodes only, never an entity card. Put two in a Row to compare two things."
         },
         "Stats": {
@@ -34,8 +34,8 @@
             "description": "A row of 2 to 4 Stat figures in equal columns, wrapping on narrow screens. Use it for the handful of numbers that describe one thing: market cap, volume, the 24h range."
         },
         "Stat": {
-            "signature": "Stat(label: string, value: string, change?: string, trend?: \"up\" | \"down\" | \"neutral\")",
-            "description": "One labelled figure inside Stats: a short label, its value, and optionally how it changed. `change` is another quantity than the value, such as \"+2.8% 24h\" under a price: never the value again, never the word up or down. `trend` colours the change: up is green, down is red."
+            "signature": "Stat(label: string, value: string, change?: string, trend?: \"up\" | \"down\" | \"neutral\", points?: number[], from?: string)",
+            "description": "One labelled figure inside Stats: a short label, its value, and optionally how it changed. `change` is another quantity than the value, such as \"+2.8% 24h\" under a price: never the value again, never the word up or down. `trend` colours the change: up is green, down is red. `points` is the recent series behind the value, oldest first, drawn as a small line next to it (7 to 30 numbers from a tool result). `from` is the earlier value when the figure is a before and after, such as \"$1.2M\" for last week, shown as \"$1.2M → value\"."
         },
         "KeyValue": {
             "signature": "KeyValue(items: KeyValueItem[])",
@@ -86,8 +86,8 @@
             "description": "One or two sentences of plain text on a tinted surface, for the thing the reader must see before acting: an unverified contract, high slippage, stale data, a market that resolves soon. `title` is an optional short lead. `tone`: warning needs care, danger is a risk of loss, success is good news, neutral is a plain note. Use it for one important warning or note. Use Badge instead for a one-to-three-word verdict; use at most one Callout per block. Do not use Callout for every paragraph or for general information."
         },
         "Table": {
-            "signature": "Table(columns: string[], rows: {cells: {value: string, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\"}[]}[])",
-            "description": "A table comparing 3 or more tokens, wallets or outcomes on the same 2 to 6 columns, such as {cells: [{value: \"ETH\"}, {value: \"$3,120\"}, {value: \"+2.1%\", color: \"success\"}]} per row, 2 to 8 rows. Use it for comparing multiple items (3+ rows) across the same attributes (2+ columns). Every cell is a plain string copied from a tool result; `color` tints it: success is good, danger is bad, warning needs care. Each row has exactly one cell per column, or it is dropped. Cells never hold other nodes. Use a Row of two Cards to compare two things, KeyValue for the details of one thing, DataChart for a series over time, and EntityList for a list of entities the reader can open. Do not use Table for lists with one column or comparisons with only two rows."
+            "signature": "Table(columns: string[], rows: {cells: {value: string, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\", status?: \"yes\" | \"no\" | \"partial\"}[]}[], highlight?: string)",
+            "description": "A table comparing 3 or more tokens, wallets or outcomes on the same 2 to 6 columns, such as {cells: [{value: \"ETH\"}, {value: \"$3,120\"}, {value: \"+2.1%\", color: \"success\"}]} per row, 2 to 8 rows. Use it for comparing multiple items (3+ rows) across the same attributes (2+ columns). Every cell is a plain string copied from a tool result; `color` tints it: success is good, danger is bad, warning needs care. For a feature comparison, the `status` of a cell puts a mark before its text: yes is ✓, no is ✗, partial is a dash; the value can then be \"\" or a short qualifier. `highlight` is the header of the recommended column, which is tinted. Each row has exactly one cell per column, or it is dropped. Cells never hold other nodes. Use a Row of two Cards to compare two things, KeyValue for the details of one thing, DataChart for a series over time, and EntityList for a list of entities the reader can open. Do not use Table for lists with one column or comparisons with only two rows."
         },
         "Stack": {
             "signature": "Stack(items: {label: string, value: number, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\"}[])",
@@ -102,11 +102,11 @@
             "description": "Two to four views of the same question, one shown at a time: the same metrics on ETH, Base and Solana, or price, on-chain and sentiment views of one token. Each TabItem holds what a Box would. Use it instead of a long reply that lists every view; never for a single view."
         },
         "TabItem": {
-            "signature": "TabItem(label: string, children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | Collapsible | Card | Row)[])",
+            "signature": "TabItem(label: string, children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | BarList | Countdown | Checklist | CopyBlock | Collapsible | Card | Row)[])",
             "description": "One view of Tabs: a label of one to three words, such as a chain name or \"On-chain\", and the nodes shown when it is selected."
         },
         "Collapsible": {
-            "signature": "Collapsible(title: string, children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources)[], open?: boolean)",
+            "signature": "Collapsible(title: string, children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | BarList | Countdown | Checklist | CopyBlock)[], open?: boolean)",
             "description": "A titled section that starts folded: the reader opens it for detail most do not need first, such as the calculation behind a number, the full risk terms or the on-chain evidence. `title` says what is inside. Set `open` to true only when the detail matters as much as the summary. Several in a row make an accordion."
         },
         "ActionChips": {
@@ -120,6 +120,22 @@
         "Source": {
             "signature": "Source(title: string, url: string)",
             "description": "One source in Sources: a short title, such as the article headline or the outlet name, and its https URL copied from a tool result. The link shows its real hostname."
+        },
+        "BarList": {
+            "signature": "BarList(items: {label: string, value: number, display?: string, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\"}[])",
+            "description": "A ranked list of up to 8 rows, each a label, a horizontal bar and a figure on the right: top inflows, where the volume is, a fee breakdown, or per-dimension scores from 0 to 100 (security, liquidity, activity) under a Title with the overall verdict. `value` sets the bar length against the largest row; `display` is the formatted figure (\"$12.4M\", \"82/100\"), the value itself when left out. `color` tints a bar: success is good, danger is bad, warning needs care. Order rows as they should read, usually largest first. Use Stack instead for parts of one whole."
+        },
+        "Countdown": {
+            "signature": "Countdown(time: string, label?: string)",
+            "description": "A live countdown to one moment, so the time left stays right whenever the reply is read: a funding settlement, a subscription renewal, a proposal or claim deadline, a token unlock. `time` is an ISO 8601 timestamp with its offset, such as \"2026-12-31T00:00:00Z\", copied or computed from a tool result. `label` says what happens then. Once it has passed it says the moment has passed. Use Title instead for a duration that is not tied to a moment."
+        },
+        "Checklist": {
+            "signature": "Checklist(items: string[])",
+            "description": "Up to 10 steps or checks the reader ticks off as they go: a security self-check, a setup guide, what to prepare before a trade. Each item is one short sentence of plain text. Ticks stay on this page only. Use List for points that are only read, and Timeline for dated events."
+        },
+        "CopyBlock": {
+            "signature": "CopyBlock(text: string, title?: string)",
+            "description": "A block of text the reader will paste somewhere, with a copy button: a command, a contract snippet, JSON, a config or an address list. `text` keeps its line breaks and is shown as is, in monospace. `title` names what it is, such as \"Install\" or \"ABI\". Long text starts folded. Use KeyValueItem with copy for a single value in a list of facts."
         },
         "TokenCard": {
             "signature": "TokenCard(coingecko_id?: string, chain_id?: number, address?: string, symbol?: string)",
@@ -223,7 +239,11 @@
                 "Collapsible",
                 "ActionChips",
                 "Sources",
-                "Source"
+                "Source",
+                "BarList",
+                "Countdown",
+                "Checklist",
+                "CopyBlock"
             ]
         },
         {
@@ -346,6 +366,18 @@
             "Source": {
                 "$ref": "#/$defs/Source"
             },
+            "BarList": {
+                "$ref": "#/$defs/BarList"
+            },
+            "Countdown": {
+                "$ref": "#/$defs/Countdown"
+            },
+            "Checklist": {
+                "$ref": "#/$defs/Checklist"
+            },
+            "CopyBlock": {
+                "$ref": "#/$defs/CopyBlock"
+            },
             "TokenCard": {
                 "$ref": "#/$defs/TokenCard"
             },
@@ -429,6 +461,10 @@
             "ActionChips",
             "Sources",
             "Source",
+            "BarList",
+            "Countdown",
+            "Checklist",
+            "CopyBlock",
             "TokenCard",
             "PriceChart",
             "PerpsCard",
@@ -560,6 +596,18 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Sources"
+                                },
+                                {
+                                    "$ref": "#/$defs/BarList"
+                                },
+                                {
+                                    "$ref": "#/$defs/Countdown"
+                                },
+                                {
+                                    "$ref": "#/$defs/Checklist"
+                                },
+                                {
+                                    "$ref": "#/$defs/CopyBlock"
                                 },
                                 {
                                     "$ref": "#/$defs/Card"
@@ -1440,6 +1488,15 @@
                             "down",
                             "neutral"
                         ]
+                    },
+                    "points": {
+                        "type": "array",
+                        "items": {
+                            "type": "number"
+                        }
+                    },
+                    "from": {
+                        "type": "string"
                     }
                 },
                 "required": [
@@ -1447,7 +1504,7 @@
                     "value"
                 ],
                 "additionalProperties": false,
-                "description": "One labelled figure inside Stats: a short label, its value, and optionally how it changed. `change` is another quantity than the value, such as \"+2.8% 24h\" under a price: never the value again, never the word up or down. `trend` colours the change: up is green, down is red."
+                "description": "One labelled figure inside Stats: a short label, its value, and optionally how it changed. `change` is another quantity than the value, such as \"+2.8% 24h\" under a price: never the value again, never the word up or down. `trend` colours the change: up is green, down is red. `points` is the recent series behind the value, oldest first, drawn as a small line next to it (7 to 30 numbers from a tool result). `from` is the earlier value when the figure is a before and after, such as \"$1.2M\" for last week, shown as \"$1.2M → value\"."
             },
             "KeyValue": {
                 "type": "object",
@@ -1633,6 +1690,14 @@
                                                     "danger",
                                                     "warning"
                                                 ]
+                                            },
+                                            "status": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "yes",
+                                                    "no",
+                                                    "partial"
+                                                ]
                                             }
                                         },
                                         "required": [
@@ -1647,6 +1712,9 @@
                             ],
                             "additionalProperties": false
                         }
+                    },
+                    "highlight": {
+                        "type": "string"
                     }
                 },
                 "required": [
@@ -1654,7 +1722,7 @@
                     "rows"
                 ],
                 "additionalProperties": false,
-                "description": "A table comparing 3 or more tokens, wallets or outcomes on the same 2 to 6 columns, such as {cells: [{value: \"ETH\"}, {value: \"$3,120\"}, {value: \"+2.1%\", color: \"success\"}]} per row, 2 to 8 rows. Use it for comparing multiple items (3+ rows) across the same attributes (2+ columns). Every cell is a plain string copied from a tool result; `color` tints it: success is good, danger is bad, warning needs care. Each row has exactly one cell per column, or it is dropped. Cells never hold other nodes. Use a Row of two Cards to compare two things, KeyValue for the details of one thing, DataChart for a series over time, and EntityList for a list of entities the reader can open. Do not use Table for lists with one column or comparisons with only two rows."
+                "description": "A table comparing 3 or more tokens, wallets or outcomes on the same 2 to 6 columns, such as {cells: [{value: \"ETH\"}, {value: \"$3,120\"}, {value: \"+2.1%\", color: \"success\"}]} per row, 2 to 8 rows. Use it for comparing multiple items (3+ rows) across the same attributes (2+ columns). Every cell is a plain string copied from a tool result; `color` tints it: success is good, danger is bad, warning needs care. For a feature comparison, the `status` of a cell puts a mark before its text: yes is ✓, no is ✗, partial is a dash; the value can then be \"\" or a short qualifier. `highlight` is the header of the recommended column, which is tinted. Each row has exactly one cell per column, or it is dropped. Cells never hold other nodes. Use a Row of two Cards to compare two things, KeyValue for the details of one thing, DataChart for a series over time, and EntityList for a list of entities the reader can open. Do not use Table for lists with one column or comparisons with only two rows."
             },
             "Gauge": {
                 "type": "object",
@@ -1755,6 +1823,95 @@
                 "additionalProperties": false,
                 "description": "One source in Sources: a short title, such as the article headline or the outlet name, and its https URL copied from a tool result. The link shows its real hostname."
             },
+            "BarList": {
+                "type": "object",
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "label": {
+                                    "type": "string"
+                                },
+                                "value": {
+                                    "type": "number"
+                                },
+                                "display": {
+                                    "type": "string"
+                                },
+                                "color": {
+                                    "type": "string",
+                                    "enum": [
+                                        "neutral",
+                                        "success",
+                                        "danger",
+                                        "warning"
+                                    ]
+                                }
+                            },
+                            "required": [
+                                "label",
+                                "value"
+                            ],
+                            "additionalProperties": false
+                        }
+                    }
+                },
+                "required": [
+                    "items"
+                ],
+                "additionalProperties": false,
+                "description": "A ranked list of up to 8 rows, each a label, a horizontal bar and a figure on the right: top inflows, where the volume is, a fee breakdown, or per-dimension scores from 0 to 100 (security, liquidity, activity) under a Title with the overall verdict. `value` sets the bar length against the largest row; `display` is the formatted figure (\"$12.4M\", \"82/100\"), the value itself when left out. `color` tints a bar: success is good, danger is bad, warning needs care. Order rows as they should read, usually largest first. Use Stack instead for parts of one whole."
+            },
+            "Countdown": {
+                "type": "object",
+                "properties": {
+                    "time": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "time"
+                ],
+                "additionalProperties": false,
+                "description": "A live countdown to one moment, so the time left stays right whenever the reply is read: a funding settlement, a subscription renewal, a proposal or claim deadline, a token unlock. `time` is an ISO 8601 timestamp with its offset, such as \"2026-12-31T00:00:00Z\", copied or computed from a tool result. `label` says what happens then. Once it has passed it says the moment has passed. Use Title instead for a duration that is not tied to a moment."
+            },
+            "Checklist": {
+                "type": "object",
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "items"
+                ],
+                "additionalProperties": false,
+                "description": "Up to 10 steps or checks the reader ticks off as they go: a security self-check, a setup guide, what to prepare before a trade. Each item is one short sentence of plain text. Ticks stay on this page only. Use List for points that are only read, and Timeline for dated events."
+            },
+            "CopyBlock": {
+                "type": "object",
+                "properties": {
+                    "text": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "text"
+                ],
+                "additionalProperties": false,
+                "description": "A block of text the reader will paste somewhere, with a copy button: a command, a contract snippet, JSON, a config or an address list. `text` keeps its line breaks and is shown as is, in monospace. `title` names what it is, such as \"Install\" or \"ABI\". Long text starts folded. Use KeyValueItem with copy for a single value in a list of facts."
+            },
             "Card": {
                 "type": "object",
                 "properties": {
@@ -1815,6 +1972,18 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Sources"
+                                },
+                                {
+                                    "$ref": "#/$defs/BarList"
+                                },
+                                {
+                                    "$ref": "#/$defs/Countdown"
+                                },
+                                {
+                                    "$ref": "#/$defs/Checklist"
+                                },
+                                {
+                                    "$ref": "#/$defs/CopyBlock"
                                 },
                                 {
                                     "$ref": "#/$defs/Collapsible"
@@ -1892,6 +2061,18 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Sources"
+                                },
+                                {
+                                    "$ref": "#/$defs/BarList"
+                                },
+                                {
+                                    "$ref": "#/$defs/Countdown"
+                                },
+                                {
+                                    "$ref": "#/$defs/Checklist"
+                                },
+                                {
+                                    "$ref": "#/$defs/CopyBlock"
                                 }
                             ]
                         }
@@ -2132,6 +2313,18 @@
                                     "$ref": "#/$defs/Sources"
                                 },
                                 {
+                                    "$ref": "#/$defs/BarList"
+                                },
+                                {
+                                    "$ref": "#/$defs/Countdown"
+                                },
+                                {
+                                    "$ref": "#/$defs/Checklist"
+                                },
+                                {
+                                    "$ref": "#/$defs/CopyBlock"
+                                },
+                                {
                                     "$ref": "#/$defs/Collapsible"
                                 }
                             ]
@@ -2282,6 +2475,18 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Sources"
+                                },
+                                {
+                                    "$ref": "#/$defs/BarList"
+                                },
+                                {
+                                    "$ref": "#/$defs/Countdown"
+                                },
+                                {
+                                    "$ref": "#/$defs/Checklist"
+                                },
+                                {
+                                    "$ref": "#/$defs/CopyBlock"
                                 },
                                 {
                                     "$ref": "#/$defs/Collapsible"

@@ -245,6 +245,9 @@ msgstr "暂无收藏"
 msgid "EVM & Solana"
 msgstr "EVM 和 Solana"
 
+msgid "No"
+msgstr "否"
+
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "最低 {MINIMUM_WITHDRAWAL} USDC"
 
@@ -859,6 +862,9 @@ msgstr "通过限制分配给每个仓位的保证金数量来管理单个仓位
 
 msgid "Failed to load GIFs"
 msgstr "加载 GIF 失败"
+
+msgid "Minutes"
+msgstr "分钟"
 
 msgid "Host"
 msgstr "主持人"
@@ -1704,6 +1710,9 @@ msgstr "无限 {0}"
 msgid "Order expires at {dayEtDateText} ET."
 msgstr "订单将于美东时间 {dayEtDateText} 到期。"
 
+msgid "Days"
+msgstr "天"
+
 msgid "Skill Mode"
 msgstr "技能模式"
 
@@ -2115,6 +2124,9 @@ msgstr "退出 {exitCode}"
 msgid "Over the {0} limit"
 msgstr ""
 
+msgid "Yes"
+msgstr "是"
+
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "价格低于 {0}"
@@ -2256,6 +2268,10 @@ msgstr "授权并开始交易"
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
 msgstr[0] "# 篇帖子：{label}"
+
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "已完成 {done}/{0}"
 
 msgid "Sign Message"
 msgstr "签名消息"
@@ -3219,6 +3235,9 @@ msgstr "您的交易失败。"
 msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
 msgstr "市值 {formattedMarketCap}；24 小时涨跌 {formattedPriceChange}"
 
+msgid "Seconds"
+msgstr "秒"
+
 msgid "Top traders (accounts)"
 msgstr "大户（账户数）"
 
@@ -3455,6 +3474,9 @@ msgstr "Firefly 合约仅支持统一账户。切换后，你的现货余额可�
 msgid "Close all"
 msgstr "全部平仓"
 
+msgid "Partly"
+msgstr "部分"
+
 msgid "This market may have been removed or the link is invalid."
 msgstr "该市场可能已被移除或链接失效。"
 
@@ -3680,6 +3702,9 @@ msgstr "亏损"
 
 msgid "Pause GIF"
 msgstr "暂停 GIF"
+
+msgid "Hours"
+msgstr "小时"
 
 msgid "There are no positions to close."
 msgstr "当前没有可平仓的仓位。"

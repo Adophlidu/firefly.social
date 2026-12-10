@@ -138,6 +138,9 @@ msgstr "手を抜いている"
 msgid "No bookmarks yet"
 msgstr "ブックマークはまだありません"
 
+msgid "No"
+msgstr "いいえ"
+
 msgid "Previous month"
 msgstr "前の月"
 
@@ -475,6 +478,9 @@ msgstr "支払いをリクエスト済み"
 
 msgid "Failed to load GIFs"
 msgstr "GIF を読み込めませんでした"
+
+msgid "Minutes"
+msgstr "分"
 
 msgid "Host"
 msgstr "ホスト"
@@ -969,6 +975,9 @@ msgstr "別の名前を試すか、新しい会話を開始してください。
 msgid "Not staked"
 msgstr "未ステーキング"
 
+msgid "Days"
+msgstr "日"
+
 msgid "Skill Mode"
 msgstr "スキルのモード"
 
@@ -1180,6 +1189,9 @@ msgstr "終了 {exitCode}"
 msgid "Over the {0} limit"
 msgstr "{0} の文字数制限を超えています"
 
+msgid "Yes"
+msgstr "はい"
+
 msgid "Hide results"
 msgstr "結果を隠す"
 
@@ -1244,6 +1256,10 @@ msgstr[0] "{label} の投稿 # 件"
 
 msgid "Search by name, handle, ENS or address"
 msgstr "名前、ハンドル、ENS、またはアドレスで検索"
+
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "{0} 件中 {done} 件完了"
 
 msgid "Sign Message"
 msgstr "メッセージに署名"
@@ -1724,6 +1740,9 @@ msgstr "オンチェーン照会を 1 件実行しました"
 msgid "Ask Question"
 msgstr "質問する"
 
+msgid "Seconds"
+msgstr "秒"
+
 msgid "Top traders (accounts)"
 msgstr "トップトレーダー（口座数）"
 
@@ -1826,6 +1845,9 @@ msgstr "Tab キーでハイライト中のコマンドを選択"
 
 msgid "Spender"
 msgstr "支出者"
+
+msgid "Partly"
+msgstr "一部"
 
 msgid "Followers"
 msgstr "フォロワー"
@@ -1947,6 +1969,9 @@ msgstr "リクエスト済み"
 
 msgid "Pause GIF"
 msgstr "GIFを一時停止"
+
+msgid "Hours"
+msgstr "時間"
 
 msgid "Close"
 msgstr "閉じる"

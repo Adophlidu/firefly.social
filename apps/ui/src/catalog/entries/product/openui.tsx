@@ -92,7 +92,7 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
             slug: 'openui-data',
             title: 'Data',
             description:
-                'Nodes that present figures and facts: Stats of Stat for 2–4 headline numbers, Badge for a one-word verdict, Callout for the sentence to read before acting, Progress for one share, Stack for the parts of a whole, Range for where a value sits between two ends, KeyValue for a list of details, Table for 3 or more things on the same columns, and Gauge for one reading on a 0–100 dial. Every figure is copied from a tool result. None of them is a card: they never count toward the four-card budget.',
+                'Nodes that present figures and facts: Stats of Stat for 2–4 headline numbers, Badge for a one-word verdict, Callout for the sentence to read before acting, Progress for one share, Stack for the parts of a whole, Range for where a value sits between two ends, KeyValue for a list of details, Table for 3 or more things on the same columns (with ✓/✗ status cells and a highlighted column), Gauge for one reading on a 0–100 dial, BarList for a ranking or per-dimension scores, and Countdown for the time left to a moment. Every figure is copied from a tool result. None of them is a card: they never count toward the four-card budget.',
             examples: [
                 demo(
                     'stats + progress',
@@ -168,6 +168,31 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                     'Table(columns, rows): 2–6 header strings, then 2–8 rows of {cells: {value, color?}[]}. Cells are plain strings; a row whose cell count differs from the columns is dropped. For two things use a Row of Cards, for a series use DataChart.',
                     'table',
                 ),
+                demo(
+                    'table status + highlight',
+                    'A cell may carry status: yes (✓), no (✗) or partial (dash), with its value "" or a short qualifier; the mark is read out as Yes, No or Partly. Table(columns, rows, highlight?) tints the column whose header equals highlight, for the recommended option.',
+                    'tableStatus',
+                ),
+                demo(
+                    'stat sparkline + before',
+                    'Stat(label, value, change?, trend?, points?, from?). points draws a small line of the recent series, coloured by trend, or by where the series went when there is no trend. from prints the earlier value as "from → value".',
+                    'statSparkline',
+                ),
+                demo(
+                    'bar list',
+                    'BarList(items) of up to 8 {label, value, display?, color?}: bars scaled to the largest value, display is the printed figure. Negative or unlabelled rows are dropped; all zeros draws nothing.',
+                    'barList',
+                ),
+                demo(
+                    'scorecard',
+                    'A Title and Caption for the overall verdict over a BarList of 0–100 scores: the scorecard without a dedicated node.',
+                    'scorecard',
+                ),
+                demo(
+                    'countdown',
+                    "Countdown(time, label?): ticks every second to an ISO 8601 time and prints the moment in the reader's locale. A time that has passed says Ended; one Date cannot read draws nothing.",
+                    'countdown',
+                ),
             ],
         },
         {
@@ -201,6 +226,16 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                     'pros and cons',
                     'Two Lists, each in a Col of a Row, then a Callout: the pros/cons answer without a dedicated node.',
                     'prosCons',
+                ),
+                demo(
+                    'checklist',
+                    'Checklist(items) of up to 10 strings the reader ticks off. Ticks live in the page only and reset on reload.',
+                    'checklist',
+                ),
+                demo(
+                    'copy block',
+                    'CopyBlock(text, title?): monospace text with its line breaks and a copy button. Past 12 lines it starts folded behind Show more.',
+                    'copyBlock',
                 ),
             ],
         },

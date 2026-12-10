@@ -5704,6 +5704,10 @@ msgstr "Borradores"
 msgid "Liquidated"
 msgstr "Liquidado"
 
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "{done} de {0} hechos"
+
 msgid "Sign Message"
 msgstr "Firmar mensaje"
 
@@ -8225,6 +8229,9 @@ msgstr "Libro de órdenes"
 msgid "{0}h: {1}m: {2}s"
 msgstr "{0}h: {1}m: {2}s"
 
+msgid "Seconds"
+msgstr "Segundos"
+
 msgid "Top traders (accounts)"
 msgstr "Top traders (cuentas)"
 
@@ -8838,6 +8845,9 @@ msgstr "No se pudo conectar {displayName}"
 
 msgid "Graph"
 msgstr "Gráfico"
+
+msgid "Partly"
+msgstr "Parcialmente"
 
 msgid "Failed to load holders"
 msgstr "No se pudieron cargar los titulares"

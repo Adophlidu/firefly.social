@@ -9,6 +9,15 @@ import { CopyTextButton } from '#/CopyTextButton.js';
 import { InsideLayoutCardContext } from '#/openui/cardBudget.js';
 import { openUiCards } from '#/openui/cards.js';
 import { Callout, List, ListItem, Range, Stack, Table } from '#/openui/layoutBlocks.js';
+import {
+    BarList,
+    Checklist,
+    CopyBlock,
+    Countdown,
+    seriesTrend,
+    Sparkline,
+    sparklinePoints,
+} from '#/openui/layoutData.js';
 import { Divider, Gauge, Link, Timeline, TimelineItem } from '#/openui/layoutExtras.js';
 import { ActionChips, OpenUiCollapsible, OpenUiTabs, Source, Sources, tabItemsOf } from '#/openui/layoutInteractive.js';
 import { createLibrary, defineComponent } from '#/openui/reactLang.js';
@@ -20,7 +29,8 @@ import { lookup, TONE, toneClass } from '#/openui/tone.js';
  * `Col`, `Title`, `Text`, `Caption`, `Card`, `Badge`) so the vocabulary is a published one;
  * `KeyValue`, `Timeline`, `Gauge`, `Divider` and `Link` are ours (see `layoutExtras.tsx`), and so are
  * `List`, `Callout`, `Table`, `Stack` and `Range` (see `layoutBlocks.tsx`), and so are `Tabs`, `Collapsible`,
- * `ActionChips` and `Sources` (see `layoutInteractive.tsx`).
+ * `ActionChips` and `Sources` (see `layoutInteractive.tsx`), and `BarList`, `Countdown`, `Checklist` and
+ * `CopyBlock` (see `layoutData.tsx`).
  * Arguments are positional in OpenUI Lang: the order of the keys in each
  * `props` object is the wire order, so append new props at the end and never
  * reorder.
@@ -211,15 +221,24 @@ function statChange(props: { value: string; change?: string; trend?: string }): 
 const Stat = defineComponent({
     name: 'Stat',
     description:
-        'One labelled figure inside Stats: a short label, its value, and optionally how it changed. `change` is another quantity than the value, such as "+2.8% 24h" under a price: never the value again, never the word up or down. `trend` colours the change: up is green, down is red.',
+        'One labelled figure inside Stats: a short label, its value, and optionally how it changed. `change` is another quantity than the value, such as "+2.8% 24h" under a price: never the value again, never the word up or down. `trend` colours the change: up is green, down is red. `points` is the recent series behind the value, oldest first, drawn as a small line next to it (7 to 30 numbers from a tool result). `from` is the earlier value when the figure is a before and after, such as "$1.2M" for last week, shown as "$1.2M → value".',
     props: z.object({
         label: z.string(),
         value: z.string(),
         change: z.string().optional(),
         trend: z.enum(['up', 'down', 'neutral']).optional(),
+        points: z.array(z.number()).optional(),
+        from: z.string().optional(),
     }),
     component: ({ props }) => {
         const { change, trend } = statChange(props);
+        const points = sparklinePoints(props.points);
+        // Without a trend the line takes its colour from where the series went.
+        const lineTrend = trend ?? seriesTrend(points);
+        const from =
+            typeof props.from === 'string' && props.from.trim() && props.from.trim() !== props.value.trim()
+                ? props.from.trim()
+                : undefined;
         return (
             <div className="flex min-w-0 flex-col">
                 <span className="text-second truncate text-xs leading-5" title={props.label}>
@@ -227,6 +246,7 @@ const Stat = defineComponent({
                 </span>
                 {/* A long figure wraps inside its column instead of running over the next one. */}
                 <span className="text-main break-words text-base font-semibold tabular-nums leading-6">
+                    {from ? <span className="text-second font-normal">{from} → </span> : null}
                     {props.value}
                 </span>
                 {change ? (
@@ -239,6 +259,8 @@ const Stat = defineComponent({
                         {change}
                     </span>
                 ) : null}
+                {/* Its own line: beside the value it would squeeze a figure in a narrow column. */}
+                <Sparkline points={points} className={cn('mt-1', lookup(TREND_COLOR, lineTrend, 'neutral'))} />
             </div>
         );
     },
@@ -368,6 +390,10 @@ const blockRefs = [
     Divider.ref,
     ActionChips.ref,
     Sources.ref,
+    BarList.ref,
+    Countdown.ref,
+    Checklist.ref,
+    CopyBlock.ref,
 ] as const;
 
 const Collapsible = defineComponent({
@@ -523,6 +549,10 @@ const LAYOUT_COMPONENTS = [
     ActionChips,
     Sources,
     Source,
+    BarList,
+    Countdown,
+    Checklist,
+    CopyBlock,
 ];
 const LAYOUT_GROUP = { name: 'Layout', components: LAYOUT_COMPONENTS.map((component) => component.name) };
 

@@ -5703,6 +5703,10 @@ msgstr "Drafts"
 msgid "Liquidated"
 msgstr "Liquidated"
 
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "{done} of {0} done"
+
 msgid "Sign Message"
 msgstr "Sign Message"
 
@@ -8224,6 +8228,9 @@ msgstr "Order Book"
 msgid "{0}h: {1}m: {2}s"
 msgstr "{0}h: {1}m: {2}s"
 
+msgid "Seconds"
+msgstr "Seconds"
+
 msgid "Top traders (accounts)"
 msgstr "Top traders (accounts)"
 
@@ -8837,6 +8844,9 @@ msgstr "Failed to connect {displayName}"
 
 msgid "Graph"
 msgstr "Graph"
+
+msgid "Partly"
+msgstr "Partly"
 
 msgid "Failed to load holders"
 msgstr "Failed to load holders"

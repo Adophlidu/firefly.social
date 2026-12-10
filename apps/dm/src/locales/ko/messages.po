@@ -138,6 +138,9 @@ msgstr "성의 없음"
 msgid "No bookmarks yet"
 msgstr "아직 북마크가 없어요"
 
+msgid "No"
+msgstr "아니요"
+
 msgid "Previous month"
 msgstr "이전 달"
 
@@ -475,6 +478,9 @@ msgstr "결제 요청됨"
 
 msgid "Failed to load GIFs"
 msgstr "GIF를 불러오지 못했습니다"
+
+msgid "Minutes"
+msgstr "분"
 
 msgid "Host"
 msgstr "호스트"
@@ -969,6 +975,9 @@ msgstr "다른 이름을 시도하거나 새 대화를 시작하세요."
 msgid "Not staked"
 msgstr "미스테이킹"
 
+msgid "Days"
+msgstr "일"
+
 msgid "Skill Mode"
 msgstr "스킬 모드"
 
@@ -1180,6 +1189,9 @@ msgstr "종료 {exitCode}"
 msgid "Over the {0} limit"
 msgstr "{0} 글자 수 제한을 초과했습니다"
 
+msgid "Yes"
+msgstr "예"
+
 msgid "Hide results"
 msgstr "결과 숨기기"
 
@@ -1244,6 +1256,10 @@ msgstr[0] "{label}의 게시물 #개"
 
 msgid "Search by name, handle, ENS or address"
 msgstr "이름, 핸들, ENS 또는 주소로 검색"
+
+#. placeholder {0}: items.length
+msgid "{done} of {0} done"
+msgstr "{0}개 중 {done}개 완료"
 
 msgid "Sign Message"
 msgstr "메시지 서명"
@@ -1724,6 +1740,9 @@ msgstr "온체인 조회 1회를 완료함"
 msgid "Ask Question"
 msgstr "질문하기"
 
+msgid "Seconds"
+msgstr "초"
+
 msgid "Top traders (accounts)"
 msgstr "상위 트레이더 (계정)"
 
@@ -1826,6 +1845,9 @@ msgstr "Tab 키를 눌러 강조된 명령어 선택"
 
 msgid "Spender"
 msgstr "지출자"
+
+msgid "Partly"
+msgstr "부분적"
 
 msgid "Followers"
 msgstr "팔로워"
@@ -1947,6 +1969,9 @@ msgstr "요청됨"
 
 msgid "Pause GIF"
 msgstr "GIF 일시정지"
+
+msgid "Hours"
+msgstr "시간"
 
 msgid "Close"
 msgstr "닫기"
