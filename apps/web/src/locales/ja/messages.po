@@ -3829,7 +3829,7 @@ msgid "Exploring 1 source"
 msgstr "1 件のソースを探索中"
 
 msgid "All files and installed software on your computer will be permanently deleted and running tasks will be stopped. Save anything you need to the file library first."
-msgstr"コンピューター上のすべてのファイルとインストール済みのソフトウェアは完全に削除され、実行中のタスクは停止されます。必要なものは先にファイルライブラリに保存してください。"
+msgstr "コンピューター上のすべてのファイルとインストール済みのソフトウェアは完全に削除され、実行中のタスクは停止されます。必要なものは先にファイルライブラリに保存してください。"
 
 msgid "Full"
 msgstr "フル"

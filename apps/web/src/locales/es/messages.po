@@ -3847,7 +3847,7 @@ msgid "Exploring 1 source"
 msgstr "Explorando 1 fuente"
 
 msgid "All files and installed software on your computer will be permanently deleted and running tasks will be stopped. Save anything you need to the file library first."
-msgstr"Todos los archivos y el software instalado en tu ordenador se eliminarán de forma permanente y las tareas en curso se detendrán. Guarda primero lo que necesites en la biblioteca de archivos."
+msgstr "Todos los archivos y el software instalado en tu ordenador se eliminarán de forma permanente y las tareas en curso se detendrán. Guarda primero lo que necesites en la biblioteca de archivos."
 
 msgid "Full"
 msgstr "Completo"

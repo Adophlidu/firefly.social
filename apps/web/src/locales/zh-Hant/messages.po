@@ -3829,7 +3829,7 @@ msgid "Exploring 1 source"
 msgstr "正在探索 1 個來源"
 
 msgid "All files and installed software on your computer will be permanently deleted and running tasks will be stopped. Save anything you need to the file library first."
-msgstr"電腦上的所有檔案和安裝的軟體都會被永久刪除，正在執行的任務也會被中斷。請先把需要的檔案存到檔案庫。"
+msgstr "電腦上的所有檔案和安裝的軟體都會被永久刪除，正在執行的任務也會被中斷。請先把需要的檔案存到檔案庫。"
 
 msgid "Full"
 msgstr "完整的"

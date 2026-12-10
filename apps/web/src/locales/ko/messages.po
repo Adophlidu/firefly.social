@@ -3829,7 +3829,7 @@ msgid "Exploring 1 source"
 msgstr "소스 1개 탐색 중"
 
 msgid "All files and installed software on your computer will be permanently deleted and running tasks will be stopped. Save anything you need to the file library first."
-msgstr"컴퓨터의 모든 파일과 설치된 소프트웨어가 영구적으로 삭제되고 실행 중인 작업이 중지됩니다. 필요한 항목은 먼저 파일 라이브러리에 저장하세요."
+msgstr "컴퓨터의 모든 파일과 설치된 소프트웨어가 영구적으로 삭제되고 실행 중인 작업이 중지됩니다. 필요한 항목은 먼저 파일 라이브러리에 저장하세요."
 
 msgid "Full"
 msgstr "전체"
