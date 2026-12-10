@@ -120,12 +120,14 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
                 {/* With a badge, the name keeps priority: below 620px the badge and time wrap under it
                     when they do not fit, from 620px they share the row and the badge truncates. */}
                 <div
+                    data-post-author-row={badge ? 'badge' : ''}
                     className={cn('flex max-w-full flex-1 items-center overflow-hidden', {
                         'max-[619px]:flex-wrap': !!badge,
                     })}
                 >
                     <ProfileTippy identity={identity} disabled={post.isTruthSocial}>
                         <Link
+                            data-post-author-name=""
                             href={profileLink}
                             className={cn('mr-1 truncate text-medium font-bold leading-5 text-main hover:underline', {
                                 'max-w-full shrink-0 min-[620px]:max-w-[60%]': !!badge,

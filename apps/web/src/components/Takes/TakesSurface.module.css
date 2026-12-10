@@ -28,6 +28,19 @@
     flex: 1 1 0%;
 }
 
+/*
+ * The header picks "badge on the name's row" by viewport width, which a wide screen always
+ * passes even though this panel is narrow: the position badge then shrank to nothing. Here the
+ * badge and time wrap under the name when they do not fit, and the name may use the whole row.
+ */
+.compact :global([data-post-header] [data-post-author-row='badge']) {
+    flex-wrap: wrap;
+}
+
+.compact :global([data-post-header] [data-post-author-row='badge'] [data-post-author-name]) {
+    max-width: 100%;
+}
+
 /* Replies keep a visible nesting cue now that their indent is small. */
 .compact :global([data-take-replies='closed']) {
     margin-left: 0;
