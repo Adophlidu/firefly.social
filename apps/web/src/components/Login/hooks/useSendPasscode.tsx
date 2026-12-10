@@ -13,11 +13,13 @@ import { generateEmailOTP } from '#/providers/firefly/auth/generateEmailOTP.js';
 const RESEND_COOLDOWN_SECONDS = 60;
 
 /**
- * Sends a one-time passcode to an email address, then holds a 60s cooldown before the next send.
- * Resolves to `true` once the code is on its way; a failure is reported as a toast.
+ * Sends a one-time passcode to an email address, then holds a 60s cooldown before resending
+ * to the same address. Resolves to `true` once a code is on its way to `email`; a failure is
+ * reported as a toast.
  */
 export function useSendPasscode() {
     const [secondsLeft, setSecondsLeft] = useState(0);
+    const [sentTo, setSentTo] = useState<string | null>(null);
 
     useInterval(
         () => {
@@ -28,9 +30,11 @@ export function useSendPasscode() {
 
     const [{ loading }, send] = useAsyncFn(
         async (email: string) => {
-            if (secondsLeft > 0) return false;
+            // the code sent moments ago is still valid; a different address gets its own code now
+            if (secondsLeft > 0 && email === sentTo) return true;
             try {
                 await generateEmailOTP(email);
+                setSentTo(email);
                 setSecondsLeft(RESEND_COOLDOWN_SECONDS);
                 return true;
             } catch (error) {
@@ -49,7 +53,7 @@ export function useSendPasscode() {
                 return false;
             }
         },
-        [secondsLeft],
+        [secondsLeft, sentTo],
     );
 
     return { sending: loading, secondsLeft, send };

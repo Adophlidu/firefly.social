@@ -112,8 +112,9 @@ export function SnackbarProvider({
 
         if (!targetId) return;
 
-        // Mark the snackbar as closing to trigger the fade animation
-        setItems((prev) => prev.map((s) => (s.id === targetId ? { ...s, isClosing: true } : s)));
+        // Mark the snackbar as closing to trigger the fade animation. Callers pass either the
+        // generated id or the `key` they enqueued with (closeSnackbar({ key }) in apps/web).
+        setItems((prev) => prev.map((s) => (s.id === targetId || s.key === targetId ? { ...s, isClosing: true } : s)));
     }, []);
 
     const closeAllSnackbars = useCallback(() => {
