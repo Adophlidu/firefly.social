@@ -6,6 +6,7 @@ import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { PollIcon } from '@dimensiondev/icons/PollIcon';
 import { SubtractSquareIcon } from '@dimensiondev/icons/SubtractSquareIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { formInputClassName } from '@dimensiondev/ui/FormInput';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
@@ -77,12 +78,14 @@ export const PollCreatorCard = memo<PollCreatorCardProps>(function PollCreatorCa
             <div>
                 {poll.options.map((option, index) => (
                     <div
-                        className="mt-4 flex h-12 items-center rounded-2xl bg-lightBg px-3.5 text-medium text-lightMain"
+                        className={formInputClassName({
+                            className: 'mt-4 flex items-center gap-2 focus-within:ring-2 focus-within:ring-highlight',
+                        })}
                         key={option.id}
                     >
-                        <div className="h-full w-[calc(100%_-_22px)]">
+                        <div className="h-full min-w-0 flex-1">
                             <input
-                                className="size-full border-0 bg-transparent placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0"
+                                className="size-full border-none bg-transparent p-0 text-base text-main outline-none placeholder:text-secondary focus:ring-0"
                                 value={option.label}
                                 placeholder={t`Choice ${index + 1}`}
                                 aria-label={t`Choice ${index + 1}`}

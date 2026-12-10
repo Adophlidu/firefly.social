@@ -2,7 +2,7 @@
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useInterval } from '@dimensiondev/hooks/useInterval';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { FireflyApiError } from '@dimensiondev/utils/error';
 import { Trans } from '@lingui/react/macro';
@@ -67,15 +67,17 @@ export function SendPasscodeButton({ email, disabled, onSent }: Props) {
     }, [secondsLeft, email, isFirstSendCode, onSent]);
 
     return (
-        <ClickableButton
+        <ActionButton
+            variant="secondary"
+            size="lg"
+            className="w-auto flex-none whitespace-nowrap"
             loading={loading}
             onClick={handleSendPasscode}
             disabled={secondsLeft > 0 || loading || disabled}
-            className="whitespace-nowrap rounded-lg border border-main bg-transparent px-[22px] py-[5px] text-small font-bold leading-6 text-main"
             onlyLoading
         >
             {loading ? (
-                <LoadingIcon className="size-[18px] text-primaryBottom" />
+                <LoadingIcon className="size-[18px]" />
             ) : secondsLeft > 0 ? (
                 `${secondsLeft}s`
             ) : isFirstSendCode ? (
@@ -83,6 +85,6 @@ export function SendPasscodeButton({ email, disabled, onSent }: Props) {
             ) : (
                 <Trans>Resend</Trans>
             )}
-        </ClickableButton>
+        </ActionButton>
     );
 }

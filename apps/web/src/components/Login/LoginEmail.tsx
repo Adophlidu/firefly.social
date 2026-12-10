@@ -7,6 +7,7 @@ import { LockIcon } from '@dimensiondev/icons/LockIcon';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
+import { formInputClassName } from '@dimensiondev/ui/FormInput';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
 import { t } from '@lingui/core/macro';
@@ -110,8 +111,13 @@ export function LoginEmail() {
                 </Trans>
             </h2>
             <div className="flex w-[300px] flex-col gap-5 max-md:w-full">
-                <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl border border-fieldBorder bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
-                    <MailIcon width={18} height={18} className="absolute left-3 shrink-0" />
+                <div
+                    className={formInputClassName({
+                        className:
+                            'group flex grow items-center gap-2 px-3 focus-within:ring-2 focus-within:ring-highlight',
+                    })}
+                >
+                    <MailIcon width={18} height={18} className="shrink-0 text-second" />
                     <input
                         ref={emailRef}
                         disabled={loading}
@@ -126,14 +132,14 @@ export function LoginEmail() {
                         spellCheck="false"
                         placeholder={t`Your email address`}
                         aria-label={t`Your email address`}
-                        className="w-full border-0 bg-transparent py-2 pl-9 pr-10 text-base leading-6 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input md:text-sm"
+                        className="min-w-0 flex-1 border-none bg-transparent p-0 text-base text-main outline-none placeholder:text-secondary focus:ring-0"
                         value={email}
                         onChange={(ev) => setEmail(ev.currentTarget.value)}
                     />
                     {email ? (
                         <ClearButton
                             type="button"
-                            className="absolute right-3 hidden group-focus-within:inline-flex group-hover:inline-flex"
+                            className="hidden shrink-0 group-focus-within:inline-flex group-hover:inline-flex"
                             IconProps={{ className: 'group-hover:text-highlight group-focus-within:text-highlight' }}
                             size="sm"
                             onClick={() => {
@@ -144,8 +150,13 @@ export function LoginEmail() {
                     ) : null}
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                    <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl border border-fieldBorder bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
-                        <LockIcon width={18} height={18} className="absolute left-3 shrink-0" />
+                    <div
+                        className={formInputClassName({
+                            className:
+                                'group flex grow items-center gap-2 px-3 focus-within:ring-2 focus-within:ring-highlight',
+                        })}
+                    >
+                        <LockIcon width={18} height={18} className="shrink-0 text-second" />
                         <input
                             ref={passcodeRef}
                             disabled={loading}
@@ -160,14 +171,14 @@ export function LoginEmail() {
                             spellCheck="false"
                             placeholder={t`One-time passcode`}
                             aria-label={t`One-time passcode`}
-                            className="w-full border-0 bg-transparent py-2 pl-9 pr-10 text-base leading-6 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input md:text-sm"
+                            className="min-w-0 flex-1 border-none bg-transparent p-0 text-base text-main outline-none placeholder:text-secondary focus:ring-0"
                             value={passcode}
                             onChange={(ev) => setPasscode(ev.currentTarget.value)}
                         />
                         {passcode ? (
                             <ClearButton
                                 type="button"
-                                className="absolute right-3 hidden group-focus-within:inline-flex group-hover:inline-flex"
+                                className="hidden shrink-0 group-focus-within:inline-flex group-hover:inline-flex"
                                 IconProps={{
                                     className: 'group-hover:text-highlight group-focus-within:text-highlight',
                                 }}

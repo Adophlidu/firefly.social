@@ -2,6 +2,7 @@
 
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { formTextareaClassName } from '@dimensiondev/ui/FormTextarea';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { type FormEvent, memo, useState } from 'react';
 
@@ -39,7 +40,7 @@ export const LoginFarcasterRecoveryPhrase = memo(function LoginFarcasterRecovery
             </p>
             <textarea
                 // 16px on phones so iOS Safari does not zoom in on focus (#11829 SU8)
-                className="h-32 w-full resize-none rounded-xl border border-fieldBorder bg-lightBg p-3 text-base text-main ring-highlight placeholder:text-secondary focus:bg-bottom focus:outline-0 focus:ring-1 dark:text-input md:text-sm"
+                className={formTextareaClassName({ className: 'h-32 resize-none' })}
                 value={mnemonic}
                 onChange={(event) => setMnemonic(event.target.value)}
                 placeholder={t`Recovery phrase`}

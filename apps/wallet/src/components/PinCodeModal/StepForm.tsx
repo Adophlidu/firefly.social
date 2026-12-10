@@ -1,3 +1,4 @@
+import { formInputClassName } from '@dimensiondev/ui/FormInput';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { t } from '@lingui/core/macro';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
@@ -53,7 +54,7 @@ export const StepForm = memo<StepFormProps>(function StepForm({ onSuccess }) {
         <div className="w-full px-5">
             {step === PinCodeAction.SetEmail ? (
                 <input
-                    className="h-12 w-full rounded-lg border border-third px-4 text-base"
+                    className={formInputClassName()}
                     placeholder={t`Email`}
                     type="email"
                     readOnly={isBusy}

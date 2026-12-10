@@ -7,12 +7,13 @@ import { DocumentTextIcon } from '@dimensiondev/icons/DocumentTextIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Badge } from '@dimensiondev/ui/Badge';
+import { formInputClassName } from '@dimensiondev/ui/FormInput';
+import { formTextareaClassName } from '@dimensiondev/ui/FormTextarea';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
-import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useState } from 'react';
 
@@ -29,9 +30,6 @@ import { type ChatSkill, createChatSkill } from '#/providers/firefly/agent/ChatS
 
 /** `list`, the create form, or one skill by name. */
 type SkillsView = { kind: 'list' } | { kind: 'create' } | { kind: 'skill'; name: string };
-
-const fieldClassName =
-    'rounded-lg border border-main border-opacity-40 bg-primaryBottom px-3 py-2 text-base text-main outline-none focus:border-main md:text-sm';
 
 function Field({ label, hint, children }: { label: ReactNode; hint?: ReactNode; children: ReactNode }) {
     return (
@@ -118,7 +116,7 @@ const SkillForm = memo(function SkillForm({
                         spellCheck={false}
                         placeholder="weekly-report"
                         onChange={(event) => setName(event.target.value.toLowerCase())}
-                        className={fieldClassName}
+                        className={formInputClassName({ error: nameInvalid })}
                     />
                 </Field>
                 <Field
@@ -135,7 +133,7 @@ const SkillForm = memo(function SkillForm({
                         rows={10}
                         placeholder={t`What Firefly AI should do, step by step. Markdown works.`}
                         onChange={(event) => setInstructions(event.target.value)}
-                        className={cn(fieldClassName, 'resize-y font-mono text-base leading-5 md:text-xs')}
+                        className={formTextareaClassName({ className: 'resize-y font-mono leading-5 md:text-xs' })}
                     />
                 </Field>
                 {error ? <p className="text-xs text-danger">{error}</p> : null}

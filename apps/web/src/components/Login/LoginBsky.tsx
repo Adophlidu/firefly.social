@@ -11,6 +11,7 @@ import { LockIcon } from '@dimensiondev/icons/LockIcon';
 import { ShieldCheckIcon } from '@dimensiondev/icons/ShieldCheckIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
+import { formInputClassName } from '@dimensiondev/ui/FormInput';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
@@ -260,8 +261,13 @@ export function LoginBsky() {
                     <Trans>Enter your username and password to sign in instantly</Trans>
                 </h2>
 
-                <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl border border-fieldBorder bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
-                    <AtIcon width={18} height={18} className="absolute left-3 shrink-0" />
+                <div
+                    className={formInputClassName({
+                        className:
+                            'group flex grow items-center gap-2 px-3 focus-within:ring-2 focus-within:ring-highlight',
+                    })}
+                >
+                    <AtIcon width={18} height={18} className="shrink-0 text-second" />
                     <input
                         disabled={loading}
                         type="text"
@@ -269,14 +275,14 @@ export function LoginBsky() {
                         autoComplete="off"
                         spellCheck="false"
                         placeholder={t`Username or email address`}
-                        className="w-full border-0 bg-transparent py-2 pl-9 pr-10 text-base leading-6 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input md:text-sm"
+                        className="min-w-0 flex-1 border-none bg-transparent p-0 text-base text-main outline-none placeholder:text-secondary focus:ring-0"
                         {...register('account', { required: true })}
                     />
                     {account ? (
                         <ClearButton
                             tabIndex={-1}
                             type="button"
-                            className="absolute right-3 hidden group-focus-within:inline-flex group-hover:inline-flex"
+                            className="hidden shrink-0 group-focus-within:inline-flex group-hover:inline-flex"
                             IconProps={{ className: 'group-hover:text-highlight group-focus-within:text-highlight' }}
                             size="sm"
                             onClick={() => {
@@ -287,22 +293,27 @@ export function LoginBsky() {
                         />
                     ) : null}
                 </div>
-                <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl border border-fieldBorder bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
-                    <LockIcon width={18} height={18} className="absolute left-3 shrink-0" />
+                <div
+                    className={formInputClassName({
+                        className:
+                            'group flex grow items-center gap-2 px-3 focus-within:ring-2 focus-within:ring-highlight',
+                    })}
+                >
+                    <LockIcon width={18} height={18} className="shrink-0 text-second" />
                     <input
                         disabled={loading}
                         type={showPassword ? 'text' : 'password'}
                         autoComplete="off"
                         spellCheck="false"
                         placeholder={t`Account or App Password`}
-                        className="w-full border-0 bg-transparent py-2 pl-9 pr-[4.5rem] text-base leading-6 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input md:text-sm"
+                        className="min-w-0 flex-1 border-none bg-transparent p-0 text-base text-main outline-none placeholder:text-secondary focus:ring-0"
                         {...register('password', { required: true })}
                     />
                     {password ? (
                         <ClearButton
                             tabIndex={-1}
                             type="button"
-                            className="absolute right-10 hidden group-focus-within:inline-flex group-hover:inline-flex"
+                            className="hidden shrink-0 group-focus-within:inline-flex group-hover:inline-flex"
                             IconProps={{ className: 'group-hover:text-highlight group-focus-within:text-highlight' }}
                             size="sm"
                             onClick={() => {
@@ -317,58 +328,65 @@ export function LoginBsky() {
                         icon={showPassword ? EyeOffIcon : EyeIcon}
                         label={showPassword ? t`Hide password` : t`Show password`}
                         size="sm"
-                        className="absolute right-3"
+                        className="shrink-0"
                         iconProps={{
                             className: 'text-main group-hover:text-highlight group-focus-within:text-highlight',
                         }}
                         onClick={() => setShowPassword((show) => !show)}
                     />
                 </div>
-                <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl border border-fieldBorder bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
-                    <ServiceUrlIcon className="absolute left-3 size-[18px] shrink-0" />
-                    <input
-                        disabled={loading}
-                        type="text"
-                        autoComplete="off"
-                        spellCheck="false"
-                        placeholder={DEFAULT_SERVICE_URL}
-                        className={cn(
-                            'w-full border-0 bg-transparent py-2 pl-9 pr-10 text-base leading-6 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input md:text-sm',
-                            {
-                                'pointer-events-none opacity-0': !editServiceUrl,
-                            },
-                        )}
-                        onFocus={() => {
-                            setEditServiceUrl(true);
-                            if (show2FAInput) reset2FAFlow();
-                        }}
-                        {...register('serviceUrl', {
-                            required: true,
-                            onBlur: () => {
-                                setEditServiceUrl(false);
-                            },
-                        })}
-                    />
-                    <span
-                        className={cn(
-                            'absolute w-full border-0 bg-transparent py-2 pl-9 text-left text-base leading-6 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input md:text-sm',
-                            {
-                                hidden: editServiceUrl,
-                            },
-                        )}
-                        onClick={async () => {
-                            setEditServiceUrl(true);
-                            setFocus('serviceUrl');
-                        }}
-                    >
-                        {parseUrl(serviceUrl || DEFAULT_SERVICE_URL)?.hostname}
-                    </span>
+                <div
+                    className={formInputClassName({
+                        className:
+                            'group flex grow items-center gap-2 px-3 focus-within:ring-2 focus-within:ring-highlight',
+                    })}
+                >
+                    <ServiceUrlIcon className="size-[18px] shrink-0 text-second" />
+                    <div className="relative min-w-0 flex-1">
+                        <input
+                            disabled={loading}
+                            type="text"
+                            autoComplete="off"
+                            spellCheck="false"
+                            placeholder={DEFAULT_SERVICE_URL}
+                            className={cn(
+                                'w-full border-none bg-transparent p-0 text-base text-main outline-none placeholder:text-secondary focus:ring-0',
+                                {
+                                    'pointer-events-none opacity-0': !editServiceUrl,
+                                },
+                            )}
+                            onFocus={() => {
+                                setEditServiceUrl(true);
+                                if (show2FAInput) reset2FAFlow();
+                            }}
+                            {...register('serviceUrl', {
+                                required: true,
+                                onBlur: () => {
+                                    setEditServiceUrl(false);
+                                },
+                            })}
+                        />
+                        <span
+                            className={cn(
+                                'absolute inset-0 flex items-center overflow-hidden whitespace-nowrap text-left text-base text-main',
+                                {
+                                    hidden: editServiceUrl,
+                                },
+                            )}
+                            onClick={async () => {
+                                setEditServiceUrl(true);
+                                setFocus('serviceUrl');
+                            }}
+                        >
+                            {parseUrl(serviceUrl || DEFAULT_SERVICE_URL)?.hostname}
+                        </span>
+                    </div>
 
                     {serviceUrl ? (
                         <ClearButton
                             tabIndex={-1}
                             type="button"
-                            className="absolute right-3 hidden group-focus-within:inline-flex group-hover:inline-flex"
+                            className="hidden shrink-0 group-focus-within:inline-flex group-hover:inline-flex"
                             IconProps={{ className: 'group-hover:text-highlight group-focus-within:text-highlight' }}
                             size="sm"
                             onClick={async () => {
@@ -381,22 +399,27 @@ export function LoginBsky() {
                     ) : null}
                 </div>
                 {show2FAInput ? (
-                    <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl border border-fieldBorder bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
-                        <ShieldCheckIcon width={18} height={18} className="absolute left-3 shrink-0" />
+                    <div
+                        className={formInputClassName({
+                            className:
+                                'group flex grow items-center gap-2 px-3 focus-within:ring-2 focus-within:ring-highlight',
+                        })}
+                    >
+                        <ShieldCheckIcon width={18} height={18} className="shrink-0 text-second" />
                         <input
                             disabled={loading}
                             type="text"
                             autoComplete="one-time-code"
                             spellCheck="false"
                             placeholder={t`2FA confirmation code`}
-                            className="w-full border-0 bg-transparent py-2 pl-9 pr-10 text-base leading-6 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input md:text-sm"
+                            className="min-w-0 flex-1 border-none bg-transparent p-0 text-base text-main outline-none placeholder:text-secondary focus:ring-0"
                             {...register('authFactorToken')}
                         />
                         {watch('authFactorToken') ? (
                             <ClearButton
                                 tabIndex={-1}
                                 type="button"
-                                className="absolute right-3 hidden group-focus-within:inline-flex group-hover:inline-flex"
+                                className="hidden shrink-0 group-focus-within:inline-flex group-hover:inline-flex"
                                 IconProps={{
                                     className: 'group-hover:text-highlight group-focus-within:text-highlight',
                                 }}

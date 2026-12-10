@@ -4,6 +4,25 @@ import { type FieldPath, type FieldValues, type RegisterOptions, useFormContext,
 
 import { useFormControlA11y } from '#/formControlA11y.js';
 
+/**
+ * The multi-line twin of `formInputClassName`: same fill, radius, focus ring and error border,
+ * with `py-3` instead of a fixed height. Export the class so a plain `<textarea>` outside
+ * react-hook-form can match without copying utilities.
+ */
+export function formTextareaClassName({
+    error,
+    className,
+}: {
+    error?: boolean;
+    className?: string;
+} = {}) {
+    return cn(
+        'bg-bg text-main placeholder:text-secondary focus-visible:ring-highlight w-full rounded-2xl border border-transparent px-4 py-3 text-base outline-none ring-0 duration-100 focus:bg-transparent focus-visible:ring-2',
+        error ? 'border-danger focus:shadow-inputDanger focus:ring-fail/50' : 'focus:ring-highlight/50',
+        className,
+    );
+}
+
 interface TextareaProps<
     TFieldValues extends FieldValues = FieldValues,
     TFieldName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
@@ -31,11 +50,7 @@ export function FormTextarea<
     return (
         <div className="relative w-full">
             <textarea
-                className={cn(
-                    'bg-bg text-main placeholder:text-secondary focus-visible:ring-highlight w-full rounded-2xl border border-transparent px-4 py-3 text-base outline-none ring-0 duration-100 focus:bg-transparent focus-visible:ring-2',
-                    invalid ? 'border-danger focus:shadow-inputDanger focus:ring-fail/50' : 'focus:ring-highlight/50',
-                    className,
-                )}
+                className={formTextareaClassName({ error: invalid, className })}
                 autoComplete="off"
                 spellCheck="false"
                 {...a11y}
