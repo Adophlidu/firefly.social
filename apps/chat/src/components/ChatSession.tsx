@@ -905,11 +905,10 @@ export function ChatSession({
 
                 <div
                     className={cn({
-                        'relative flex w-full flex-col items-center px-4 pb-4 md:px-6': hasMessages,
+                        'relative flex w-full flex-col items-center px-4 pb-2 md:px-6': hasMessages,
                         // Size containment gives the blank frame a definite height so the padding below
                         // can use cqh. Recent artifacts and starter prompts then scroll inside this frame.
                         'flex min-h-0 flex-1 flex-col overflow-y-auto px-4 [container-type:size]': !hasMessages,
-                        'pb-3': hasMessages && mini,
                     })}
                 >
                     <div
