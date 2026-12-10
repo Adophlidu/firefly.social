@@ -5,10 +5,19 @@ import { memo, useEffect, useState } from 'react';
 
 import { OPENUI_SAMPLES } from '#/components/catalog/product/openui/openUiSamples.js';
 
-export const OpenUiReplyDemo = memo(function OpenUiReplyDemo({ source }: { source: string }) {
+/** `followups` stands in for the chat's send box, so ActionChips draw and a tap shows what would be sent. */
+export const OpenUiReplyDemo = memo(function OpenUiReplyDemo({
+    source,
+    followups = false,
+}: {
+    source: string;
+    followups?: boolean;
+}) {
+    const [sent, setSent] = useState<string>();
     return (
         <div className="w-full min-w-0">
-            <OpenUiReply>{source}</OpenUiReply>
+            <OpenUiReply onSendFollowup={followups ? setSent : undefined}>{source}</OpenUiReply>
+            {sent ? <p>Would send: {sent}</p> : null}
         </div>
     );
 });

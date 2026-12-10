@@ -939,6 +939,9 @@ msgstr "淨值"
 msgid "What happened in this transaction? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 msgstr "這筆交易發生了什麼？0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 
+msgid "Suggested follow-ups"
+msgstr "推薦追問"
+
 msgid "Send Solana Transaction"
 msgstr "發送 Solana 交易"
 

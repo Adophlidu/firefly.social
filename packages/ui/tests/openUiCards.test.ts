@@ -145,6 +145,13 @@ describe('OpenUiBlock', () => {
         expect(cards(render(tokens(['a', 'b', 'c', 'd', 'e', 'f'])))).toBe(4);
     });
 
+    it('counts the cards in every tab, shown or not, against the cap', () => {
+        const program =
+            'root = Box([t])\nt = Tabs([x, y])\nx = TabItem("One", [a, b, c])\ny = TabItem("Two", [d, e, f])\n' +
+            ['a', 'b', 'c', 'd', 'e', 'f'].map((name) => `${name} = TokenCard("${name}")`).join('\n');
+        expect(cards(render(program))).toBe(4);
+    });
+
     it("counts the cards of the reply's earlier programs against the cap", () => {
         expect(cards(render(tokens(['d', 'e', 'f']), { preceding: [tokens(['a', 'b', 'c'])] }))).toBe(1);
         expect(cards(render(tokens(['e']), { preceding: [tokens(['a', 'b']), tokens(['c', 'd'])] }))).toBe(0);

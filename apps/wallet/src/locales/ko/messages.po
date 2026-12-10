@@ -1381,6 +1381,9 @@ msgstr "익절 또는 손절 가격을 입력하세요."
 msgid "Net worth"
 msgstr "순자산"
 
+msgid "Suggested follow-ups"
+msgstr "추천 후속 질문"
+
 msgid "Send Amount"
 msgstr "보낼 금액"
 

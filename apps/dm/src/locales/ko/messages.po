@@ -780,6 +780,9 @@ msgstr "OKX 연결"
 msgid "Net worth"
 msgstr "순자산"
 
+msgid "Suggested follow-ups"
+msgstr "추천 후속 질문"
+
 msgid "Send Solana Transaction"
 msgstr "Solana 트랜잭션 전송"
 

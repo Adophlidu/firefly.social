@@ -1386,6 +1386,9 @@ msgstr "Enter a take-profit or stop-loss price."
 msgid "Net worth"
 msgstr "Net worth"
 
+msgid "Suggested follow-ups"
+msgstr "Suggested follow-ups"
+
 msgid "Send Amount"
 msgstr "Send Amount"
 

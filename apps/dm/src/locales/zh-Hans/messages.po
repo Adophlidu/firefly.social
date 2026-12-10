@@ -780,6 +780,9 @@ msgstr "连接 OKX"
 msgid "Net worth"
 msgstr "净值"
 
+msgid "Suggested follow-ups"
+msgstr "推荐追问"
+
 msgid "Send Solana Transaction"
 msgstr "发送 Solana 交易"
 

@@ -10,6 +10,7 @@ import { InsideLayoutCardContext } from '#/openui/cardBudget.js';
 import { openUiCards } from '#/openui/cards.js';
 import { Callout, List, ListItem, Range, Stack, Table } from '#/openui/layoutBlocks.js';
 import { Divider, Gauge, Link, Timeline, TimelineItem } from '#/openui/layoutExtras.js';
+import { ActionChips, OpenUiCollapsible, OpenUiTabs, Source, Sources, tabItemsOf } from '#/openui/layoutInteractive.js';
 import { createLibrary, defineComponent } from '#/openui/reactLang.js';
 import { lookup, TONE, toneClass } from '#/openui/tone.js';
 
@@ -18,7 +19,8 @@ import { lookup, TONE, toneClass } from '#/openui/tone.js';
  * domain cards. Layout names and props follow ChatKit widgets (`Box`, `Row`,
  * `Col`, `Title`, `Text`, `Caption`, `Card`, `Badge`) so the vocabulary is a published one;
  * `KeyValue`, `Timeline`, `Gauge`, `Divider` and `Link` are ours (see `layoutExtras.tsx`), and so are
- * `List`, `Callout`, `Table`, `Stack` and `Range` (see `layoutBlocks.tsx`).
+ * `List`, `Callout`, `Table`, `Stack` and `Range` (see `layoutBlocks.tsx`), and so are `Tabs`, `Collapsible`,
+ * `ActionChips` and `Sources` (see `layoutInteractive.tsx`).
  * Arguments are positional in OpenUI Lang: the order of the keys in each
  * `props` object is the wire order, so append new props at the end and never
  * reorder.
@@ -364,14 +366,34 @@ const blockRefs = [
     Table.ref,
     Gauge.ref,
     Divider.ref,
+    ActionChips.ref,
+    Sources.ref,
 ] as const;
+
+const Collapsible = defineComponent({
+    name: 'Collapsible',
+    description:
+        'A titled section that starts folded: the reader opens it for detail most do not need first, such as the calculation behind a number, the full risk terms or the on-chain evidence. `title` says what is inside. Set `open` to true only when the detail matters as much as the summary. Several in a row make an accordion.',
+    props: z.object({
+        title: z.string(),
+        children: z.array(z.union([...textRefs, ...blockRefs])),
+        open: z.boolean().optional(),
+    }),
+    component: ({ props, renderNode }) => (
+        <Container className="flex w-full min-w-0">
+            <OpenUiCollapsible title={typeof props.title === 'string' ? props.title : ''} open={props.open === true}>
+                {renderNode(props.children)}
+            </OpenUiCollapsible>
+        </Container>
+    ),
+});
 
 const Card = defineComponent({
     name: 'Card',
     description:
         'A bordered surface that groups a few layout nodes into one unit: a title, a line of Stats, a Badge. Holds layout nodes only, never an entity card. Put two in a Row to compare two things.',
     props: z.object({
-        children: z.array(z.union([...textRefs, ...blockRefs])),
+        children: z.array(z.union([...textRefs, ...blockRefs, Collapsible.ref])),
     }),
     component: ({ props, renderNode }) => (
         // `data-openui-card`: a Row gives it a card's minimum width, not a number's.
@@ -388,7 +410,7 @@ const Col = defineComponent({
     name: 'Col',
     description: 'Stacks its children vertically inside a Row: one column of a side-by-side comparison.',
     props: z.object({
-        children: z.array(z.union([...leafRefs, ...blockRefs])),
+        children: z.array(z.union([...leafRefs, ...blockRefs, Collapsible.ref])),
         align: ALIGN.optional(),
     }),
     component: ({ props, renderNode }) => (
@@ -427,11 +449,39 @@ const Row = defineComponent({
     ),
 });
 
+const TabItem = defineComponent({
+    name: 'TabItem',
+    description:
+        'One view of Tabs: a label of one to three words, such as a chain name or "On-chain", and the nodes shown when it is selected.',
+    props: z.object({
+        label: z.string(),
+        children: z.array(z.union([...leafRefs, ...blockRefs, Collapsible.ref, Card.ref, Row.ref])),
+    }),
+    // Drawn by Tabs, which reads its label and children; on its own it is just its children.
+    component: ({ props, renderNode }) => (
+        <Container className="flex w-full min-w-0 flex-col gap-2">{renderNode(props.children)}</Container>
+    ),
+});
+
+const Tabs = defineComponent({
+    name: 'Tabs',
+    description:
+        'Two to four views of the same question, one shown at a time: the same metrics on ETH, Base and Solana, or price, on-chain and sentiment views of one token. Each TabItem holds what a Box would. Use it instead of a long reply that lists every view; never for a single view.',
+    props: z.object({
+        children: z.array(TabItem.ref),
+    }),
+    component: ({ props, renderNode }) => (
+        <Container className="flex w-full min-w-0">
+            <OpenUiTabs items={tabItemsOf(props.children)} renderPanel={renderNode} />
+        </Container>
+    ),
+});
+
 const Box = defineComponent({
     name: 'Box',
     description: 'The root of every block. Stacks its children vertically; `align` places them on the horizontal axis.',
     props: z.object({
-        children: z.array(z.union([...leafRefs, ...blockRefs, Card.ref, Row.ref, Col.ref])),
+        children: z.array(z.union([...leafRefs, ...blockRefs, Card.ref, Row.ref, Col.ref, Collapsible.ref, Tabs.ref])),
         align: ALIGN.optional(),
     }),
     component: ({ props, renderNode }) => (
@@ -467,6 +517,12 @@ const LAYOUT_COMPONENTS = [
     Table,
     Stack,
     Range,
+    Tabs,
+    TabItem,
+    Collapsible,
+    ActionChips,
+    Sources,
+    Source,
 ];
 const LAYOUT_GROUP = { name: 'Layout', components: LAYOUT_COMPONENTS.map((component) => component.name) };
 

@@ -939,6 +939,9 @@ msgstr "순자산"
 msgid "What happened in this transaction? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 msgstr "이 트랜잭션에서 무슨 일이 있었나요? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 
+msgid "Suggested follow-ups"
+msgstr "추천 후속 질문"
+
 msgid "Send Solana Transaction"
 msgstr "Solana 트랜잭션 전송"
 

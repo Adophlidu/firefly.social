@@ -6,18 +6,23 @@ type ProgramKey = keyof typeof OPENUI_PROGRAMS;
 type SampleKey = keyof typeof OPENUI_SAMPLES;
 
 /** One example: the reply rendered live, and the program it contains as Usage. */
-function demo(label: string, description: string, key: ProgramKey & SampleKey) {
+function demo(label: string, description: string, key: ProgramKey & SampleKey, followups = false) {
     return {
         label,
         description,
-        render: <OpenUiReplyDemo source={OPENUI_SAMPLES[key]} />,
+        render: <OpenUiReplyDemo source={OPENUI_SAMPLES[key]} followups={followups} />,
         usage: fence(OPENUI_PROGRAMS[key]),
     };
 }
 
 /** A whole reply, several programs between prose: Usage shows the reply as the agent writes it. */
-function recipe(label: string, description: string, key: SampleKey) {
-    return { label, description, render: <OpenUiReplyDemo source={OPENUI_SAMPLES[key]} />, usage: OPENUI_SAMPLES[key] };
+function recipe(label: string, description: string, key: SampleKey, followups = false) {
+    return {
+        label,
+        description,
+        render: <OpenUiReplyDemo source={OPENUI_SAMPLES[key]} followups={followups} />,
+        usage: OPENUI_SAMPLES[key],
+    };
 }
 
 export const openUiCategory: CatalogCategory = {
@@ -214,6 +219,27 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
             ],
         },
         {
+            slug: 'openui-interactive',
+            title: 'Tabs, folds & follow-ups',
+            description:
+                "Tabs(children) shows two to four TabItem(label, children) views one at a time; every panel stays mounted, and the cards in all of them count against the reply's four. Collapsible(title, children, open?) is a native details element that starts folded; several in a row make an accordion. ActionChips(items) are up to four follow-up questions (each at most 60 characters) sent as the next user message: only the latest reply can send, so they draw nothing in older replies, shared threads or anywhere OpenUiReply has no onSendFollowup. Sources(items) lists Source(title, url) links under an answer: https only, with the real hostname shown and no favicon fetched.",
+            examples: [
+                demo('tabs', 'One fee comparison, a tab per chain.', 'tabs'),
+                demo('collapsible', 'A headline number with the calculation and the risks folded away.', 'collapsible'),
+                demo(
+                    'action chips',
+                    'Follow-ups under a reply; tap one to see what would be sent.',
+                    'actionChips',
+                    true,
+                ),
+                demo(
+                    'sources',
+                    'Sources under a summary. The javascript: source is dropped; the others show their hostname.',
+                    'sources',
+                ),
+            ],
+        },
+        {
             slug: 'openui-cards',
             title: 'Cards',
             description:
@@ -302,6 +328,12 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                     'market mood',
                     'A Gauge for sentiment, then a ranked EntityList: two programs in one reply.',
                     'recipeSentiment',
+                ),
+                recipe(
+                    'compare across chains',
+                    'Tabs for each chain, a Collapsible for the why, then ActionChips and Sources to close the block.',
+                    'recipeCompare',
+                    true,
                 ),
                 recipe('what it looks like', 'An ImageGallery between two paragraphs.', 'gallery'),
                 recipe(

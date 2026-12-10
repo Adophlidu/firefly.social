@@ -1,9 +1,10 @@
 'use client';
 
-import { memo, useMemo } from 'react';
+import { memo, useContext, useMemo } from 'react';
 
 import { MAX_OPENUI_CARDS_PER_REPLY, OpenUiCardBudgetContext, openUiCardKey } from '#/openui/cardBudget.js';
 import { openUiCards } from '#/openui/cards.js';
+import { OpenUiFollowupContext } from '#/openui/followupContext.js';
 import { fireflyOpenUiLayoutLibrary, fireflyOpenUiLibrary } from '#/openui/library.js';
 import { createParser, Renderer } from '#/openui/reactLang.js';
 import { SilentErrorBoundary } from '#/SilentErrorBoundary.js';
@@ -62,29 +63,37 @@ function cardKeysOf(program: string): string[] {
     return keys;
 }
 
-const CONTAINERS = new Set(['Box', 'Row', 'Col', 'Card']);
+const CONTAINERS = new Set(['Box', 'Row', 'Col', 'Card', 'Tabs', 'TabItem', 'Collapsible']);
 
 /** True when `node` puts something on screen once the cards outside `budget` are left out. */
-function drawsAnything(node: unknown, budget: ReadonlySet<string>, insideLayoutCard = false): boolean {
-    if (Array.isArray(node)) return node.some((child) => drawsAnything(child, budget, insideLayoutCard));
+function drawsAnything(
+    node: unknown,
+    budget: ReadonlySet<string>,
+    canFollowup: boolean,
+    insideLayoutCard = false,
+): boolean {
+    if (Array.isArray(node)) return node.some((child) => drawsAnything(child, budget, canFollowup, insideLayoutCard));
     if (node === null || typeof node !== 'object') return false;
     const element = node as ElementLike;
     if (element.type !== 'element' || typeof element.typeName !== 'string') return false;
     const props = (element.props ?? {}) as Record<string, unknown>;
     const toolName = TOOL_BY_COMPONENT.get(element.typeName);
     if (toolName) return !insideLayoutCard && budget.has(openUiCardKey(toolName, props));
+    // ActionChips draw nothing without somewhere to send the message.
+    if (element.typeName === 'ActionChips') return canFollowup;
     if (!CONTAINERS.has(element.typeName)) return true;
-    return drawsAnything(props.children, budget, insideLayoutCard || element.typeName === 'Card');
+    return drawsAnything(props.children, budget, canFollowup, insideLayoutCard || element.typeName === 'Card');
 }
 
 /**
  * True for a settled program whose cards are all past the reply's cap and that
- * holds nothing else: its root would mount empty and still take a block's margins.
+ * holds nothing else (ActionChips with nowhere to send count as nothing): its root
+ * would mount empty and still take a block's margins.
  */
-function isEmptyBlock(program: string, budget: ReadonlySet<string>): boolean {
+function isEmptyBlock(program: string, budget: ReadonlySet<string>, canFollowup: boolean): boolean {
     try {
         const { root } = parser.parse(program);
-        return root ? !drawsAnything(root, budget) : false;
+        return root ? !drawsAnything(root, budget, canFollowup) : false;
     } catch {
         return false;
     }
@@ -107,7 +116,11 @@ export const OpenUiBlock = memo(function OpenUiBlock({
         const used = precedingPrograms.reduce((count, earlier) => count + cardKeysOf(earlier).length, 0);
         return new Set(cardKeysOf(program).slice(0, Math.max(0, MAX_OPENUI_CARDS_PER_REPLY - used)));
     }, [program, streaming, precedingPrograms]);
-    const empty = useMemo(() => (budget ? isEmptyBlock(program, budget) : false), [program, budget]);
+    const canFollowup = useContext(OpenUiFollowupContext) !== undefined;
+    const empty = useMemo(
+        () => (budget ? isEmptyBlock(program, budget, canFollowup) : false),
+        [program, budget, canFollowup],
+    );
 
     if (empty) return null;
 

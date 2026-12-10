@@ -785,6 +785,9 @@ msgstr "Conectar OKX"
 msgid "Net worth"
 msgstr "Patrimonio"
 
+msgid "Suggested follow-ups"
+msgstr "Preguntas sugeridas"
+
 msgid "Send Solana Transaction"
 msgstr "Enviar transacción de Solana"
 

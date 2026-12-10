@@ -340,6 +340,66 @@ tb = Table(["Pool", "Liquidity", "24h"], [
 
 /** Bare programs, for the Usage blocks. */
 
+const TABS = `root = Box([h, t])
+h = Text("USDC transfer cost by chain", "semibold")
+t = Tabs([eth, base, sol])
+eth = TabItem("Ethereum", [ethStats, ethNote])
+ethStats = Stats([ethFee, ethTime])
+ethFee = Stat("Fee", "$1.84", "+12% 24h", "up")
+ethTime = Stat("Finality", "~13 min")
+ethNote = Caption("Gas 9 gwei at 14:00 UTC", null, "xs")
+base = TabItem("Base", [baseStats])
+baseStats = Stats([baseFee, baseTime])
+baseFee = Stat("Fee", "$0.004")
+baseTime = Stat("Finality", "~2 s")
+sol = TabItem("Solana", [solStats])
+solStats = Stats([solFee, solTime])
+solFee = Stat("Fee", "$0.0006")
+solTime = Stat("Finality", "~13 s")`;
+
+const COLLAPSIBLE = `root = Box([t, c, math, risks])
+t = Title("$41,820", "lg")
+c = Caption("Liquidation price, 10x long BTC from $45,600")
+math = Collapsible("How it is calculated", [k])
+k = KeyValue([k1, k2, k3])
+k1 = KeyValueItem("Entry", "$45,600")
+k2 = KeyValueItem("Initial margin", "10%")
+k3 = KeyValueItem("Maintenance margin", "0.5%")
+risks = Collapsible("Risks", [l])
+l = List([l1, l2])
+l1 = ListItem("Funding is paid every 8 hours and moves your liquidation price.", "warning")
+l2 = ListItem("A wick through the price closes the whole position.", "danger")`;
+
+const ACTION_CHIPS = `root = Box([t, a])
+t = Text("ETH is up 3.2% today on ETF inflows.")
+a = ActionChips(["Compare with SOL", "Show the 30-day chart", "Draft a post about it"])`;
+
+const SOURCES = `root = Box([l, s])
+l = List([l1, l2])
+l1 = ListItem("Spot ETH ETFs took in $420M on Tuesday, the most since launch.", "success")
+l2 = ListItem("Analysts tie the flows to the staking approval.")
+s = Sources([s1, s2, s3])
+s1 = Source("ETH ETFs log record inflows", "https://www.coindesk.com/markets/eth-etf-inflows")
+s2 = Source("The Block", "https://www.theblock.co/data/etfs")
+s3 = Source("Refused", "javascript:alert(1)")`;
+
+const RECIPE_COMPARE = `root = Box([h, t, more, a, s])
+h = Text("Stablecoin yield on three chains", "semibold")
+t = Tabs([eth, base])
+eth = TabItem("Ethereum", [ethStats])
+ethStats = Stats([e1, e2])
+e1 = Stat("Best APY · Aave v3", "5.1%")
+e2 = Stat("TVL", "$2.4B")
+base = TabItem("Base", [baseStats])
+baseStats = Stats([b1, b2])
+b1 = Stat("Best APY · Morpho", "7.8%")
+b2 = Stat("TVL", "$310M")
+more = Collapsible("Why Base pays more", [why])
+why = Text("Lending demand on Base outruns its deposits, and incentive programs top up the rate.")
+a = ActionChips(["Show the risks", "Compare with Solana"])
+s = Sources([s1])
+s1 = Source("DefiLlama yields", "https://defillama.com/yields")`;
+
 export const OPENUI_PROGRAMS = {
     headline: HEADLINE,
     textStyles: TEXT_STYLES,
@@ -382,6 +442,10 @@ export const OPENUI_PROGRAMS = {
     badgeClipped: BADGE_CLIPPED,
     gaugeRowThree: GAUGE_ROW_THREE,
     blocksInCard: BLOCKS_IN_CARD,
+    tabs: TABS,
+    collapsible: COLLAPSIBLE,
+    actionChips: ACTION_CHIPS,
+    sources: SOURCES,
 } as const;
 
 /** Whole replies, as the agent streams them. */
@@ -477,6 +541,15 @@ ${fence(PROS_CONS)}`,
     blocksInCard: `NEWT is a three-day-old token, so treat every number below with care.
 
 ${fence(BLOCKS_IN_CARD)}`,
+    tabs: fence(TABS),
+    collapsible: fence(COLLAPSIBLE),
+    actionChips: fence(ACTION_CHIPS),
+    sources: `ETH ETFs had their biggest day yet.
+
+${fence(SOURCES)}`,
+    recipeCompare: `Base pays the most on stablecoins right now, with less depth behind it.
+
+${fence(RECIPE_COMPARE)}`,
     streaming: `Ethereum beat Bitcoin over the month.
 
 ${fence(COMPARISON)}

@@ -2,7 +2,7 @@
     "root": "Box",
     "components": {
         "Box": {
-            "signature": "Box(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | Card | Row | Col)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Box(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | Card | Row | Col | Collapsible | Tabs)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "The root of every block. Stacks its children vertically; `align` places them on the horizontal axis."
         },
         "Row": {
@@ -10,7 +10,7 @@
             "description": "Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values, or 2 cards: a third card does not fit on the line."
         },
         "Col": {
-            "signature": "Col(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Col(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | Collapsible)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "Stacks its children vertically inside a Row: one column of a side-by-side comparison."
         },
         "Title": {
@@ -26,7 +26,7 @@
             "description": "One small secondary line under a Title or Text: the breakdown, unit or qualifier. Plain text. Use size \"xs\" for metadata such as the data source or an as-of date."
         },
         "Card": {
-            "signature": "Card(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider)[])",
+            "signature": "Card(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | Collapsible)[])",
             "description": "A bordered surface that groups a few layout nodes into one unit: a title, a line of Stats, a Badge. Holds layout nodes only, never an entity card. Put two in a Row to compare two things."
         },
         "Stats": {
@@ -96,6 +96,30 @@
         "Range": {
             "signature": "Range(min: number, max: number, value: number, label?: string, unit?: string)",
             "description": "A marker showing where one value sits between a low and a high end: a 24h low and high around the price, a liquidation price against the mark price. Use it when the position between two bounds matters. `min`, `max` and `value` are numbers copied from a tool result; `label` names the reading and `unit` is a suffix such as \"USD\" or \"%\". Use it instead of three Stats when the position matters; use Progress for a share of 100 and Gauge for a 0 to 100 score. Do not use Range for a single value without meaningful bounds."
+        },
+        "Tabs": {
+            "signature": "Tabs(children: TabItem[])",
+            "description": "Two to four views of the same question, one shown at a time: the same metrics on ETH, Base and Solana, or price, on-chain and sentiment views of one token. Each TabItem holds what a Box would. Use it instead of a long reply that lists every view; never for a single view."
+        },
+        "TabItem": {
+            "signature": "TabItem(label: string, children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | Collapsible | Card | Row)[])",
+            "description": "One view of Tabs: a label of one to three words, such as a chain name or \"On-chain\", and the nodes shown when it is selected."
+        },
+        "Collapsible": {
+            "signature": "Collapsible(title: string, children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources)[], open?: boolean)",
+            "description": "A titled section that starts folded: the reader opens it for detail most do not need first, such as the calculation behind a number, the full risk terms or the on-chain evidence. `title` says what is inside. Set `open` to true only when the detail matters as much as the summary. Several in a row make an accordion."
+        },
+        "ActionChips": {
+            "signature": "ActionChips(items: string[])",
+            "description": "Up to 4 short follow-up questions the user can tap to send as their next message, such as \"Compare with SOL\" or \"Show 30-day chart\". Write each in the user's voice and language, under 60 characters. Put it at the end of a block, once per reply. Use Link instead to open a page."
+        },
+        "Sources": {
+            "signature": "Sources(items: Source[])",
+            "description": "The sources an answer is built from, as a row of links under it: news, research, posts or Takes it summarises. Up to 8 Source items, each a URL from a tool result, never one you made up. Put it last in the block."
+        },
+        "Source": {
+            "signature": "Source(title: string, url: string)",
+            "description": "One source in Sources: a short title, such as the article headline or the outlet name, and its https URL copied from a tool result. The link shows its real hostname."
         },
         "TokenCard": {
             "signature": "TokenCard(coingecko_id?: string, chain_id?: number, address?: string, symbol?: string)",
@@ -193,7 +217,13 @@
                 "Callout",
                 "Table",
                 "Stack",
-                "Range"
+                "Range",
+                "Tabs",
+                "TabItem",
+                "Collapsible",
+                "ActionChips",
+                "Sources",
+                "Source"
             ]
         },
         {
@@ -298,6 +328,24 @@
             "Range": {
                 "$ref": "#/$defs/Range"
             },
+            "Tabs": {
+                "$ref": "#/$defs/Tabs"
+            },
+            "TabItem": {
+                "$ref": "#/$defs/TabItem"
+            },
+            "Collapsible": {
+                "$ref": "#/$defs/Collapsible"
+            },
+            "ActionChips": {
+                "$ref": "#/$defs/ActionChips"
+            },
+            "Sources": {
+                "$ref": "#/$defs/Sources"
+            },
+            "Source": {
+                "$ref": "#/$defs/Source"
+            },
             "TokenCard": {
                 "$ref": "#/$defs/TokenCard"
             },
@@ -375,6 +423,12 @@
             "Table",
             "Stack",
             "Range",
+            "Tabs",
+            "TabItem",
+            "Collapsible",
+            "ActionChips",
+            "Sources",
+            "Source",
             "TokenCard",
             "PriceChart",
             "PerpsCard",
@@ -502,6 +556,12 @@
                                     "$ref": "#/$defs/Divider"
                                 },
                                 {
+                                    "$ref": "#/$defs/ActionChips"
+                                },
+                                {
+                                    "$ref": "#/$defs/Sources"
+                                },
+                                {
                                     "$ref": "#/$defs/Card"
                                 },
                                 {
@@ -509,6 +569,12 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Col"
+                                },
+                                {
+                                    "$ref": "#/$defs/Collapsible"
+                                },
+                                {
+                                    "$ref": "#/$defs/Tabs"
                                 }
                             ]
                         }
@@ -1640,6 +1706,55 @@
                 "additionalProperties": false,
                 "description": "A thin horizontal rule between two groups of nodes, such as the numbers and the details of a Card."
             },
+            "ActionChips": {
+                "type": "object",
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "items"
+                ],
+                "additionalProperties": false,
+                "description": "Up to 4 short follow-up questions the user can tap to send as their next message, such as \"Compare with SOL\" or \"Show 30-day chart\". Write each in the user's voice and language, under 60 characters. Put it at the end of a block, once per reply. Use Link instead to open a page."
+            },
+            "Sources": {
+                "type": "object",
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/$defs/Source"
+                        }
+                    }
+                },
+                "required": [
+                    "items"
+                ],
+                "additionalProperties": false,
+                "description": "The sources an answer is built from, as a row of links under it: news, research, posts or Takes it summarises. Up to 8 Source items, each a URL from a tool result, never one you made up. Put it last in the block."
+            },
+            "Source": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "title",
+                    "url"
+                ],
+                "additionalProperties": false,
+                "description": "One source in Sources: a short title, such as the article headline or the outlet name, and its https URL copied from a tool result. The link shows its real hostname."
+            },
             "Card": {
                 "type": "object",
                 "properties": {
@@ -1694,6 +1809,15 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Divider"
+                                },
+                                {
+                                    "$ref": "#/$defs/ActionChips"
+                                },
+                                {
+                                    "$ref": "#/$defs/Sources"
+                                },
+                                {
+                                    "$ref": "#/$defs/Collapsible"
                                 }
                             ]
                         }
@@ -1704,6 +1828,84 @@
                 ],
                 "additionalProperties": false,
                 "description": "A bordered surface that groups a few layout nodes into one unit: a title, a line of Stats, a Badge. Holds layout nodes only, never an entity card. Put two in a Row to compare two things."
+            },
+            "Collapsible": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string"
+                    },
+                    "children": {
+                        "type": "array",
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/Title"
+                                },
+                                {
+                                    "$ref": "#/$defs/Text"
+                                },
+                                {
+                                    "$ref": "#/$defs/Caption"
+                                },
+                                {
+                                    "$ref": "#/$defs/Badge"
+                                },
+                                {
+                                    "$ref": "#/$defs/Progress"
+                                },
+                                {
+                                    "$ref": "#/$defs/Stack"
+                                },
+                                {
+                                    "$ref": "#/$defs/Range"
+                                },
+                                {
+                                    "$ref": "#/$defs/Link"
+                                },
+                                {
+                                    "$ref": "#/$defs/Stats"
+                                },
+                                {
+                                    "$ref": "#/$defs/KeyValue"
+                                },
+                                {
+                                    "$ref": "#/$defs/Timeline"
+                                },
+                                {
+                                    "$ref": "#/$defs/List"
+                                },
+                                {
+                                    "$ref": "#/$defs/Callout"
+                                },
+                                {
+                                    "$ref": "#/$defs/Table"
+                                },
+                                {
+                                    "$ref": "#/$defs/Gauge"
+                                },
+                                {
+                                    "$ref": "#/$defs/Divider"
+                                },
+                                {
+                                    "$ref": "#/$defs/ActionChips"
+                                },
+                                {
+                                    "$ref": "#/$defs/Sources"
+                                }
+                            ]
+                        }
+                    },
+                    "open": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "title",
+                    "children"
+                ],
+                "additionalProperties": false,
+                "description": "A titled section that starts folded: the reader opens it for detail most do not need first, such as the calculation behind a number, the full risk terms or the on-chain evidence. `title` says what is inside. Set `open` to true only when the detail matters as much as the summary. Several in a row make an accordion."
             },
             "Row": {
                 "type": "object",
@@ -1922,6 +2124,15 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Divider"
+                                },
+                                {
+                                    "$ref": "#/$defs/ActionChips"
+                                },
+                                {
+                                    "$ref": "#/$defs/Sources"
+                                },
+                                {
+                                    "$ref": "#/$defs/Collapsible"
                                 }
                             ]
                         }
@@ -1940,6 +2151,157 @@
                 ],
                 "additionalProperties": false,
                 "description": "Stacks its children vertically inside a Row: one column of a side-by-side comparison."
+            },
+            "Tabs": {
+                "type": "object",
+                "properties": {
+                    "children": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/$defs/TabItem"
+                        }
+                    }
+                },
+                "required": [
+                    "children"
+                ],
+                "additionalProperties": false,
+                "description": "Two to four views of the same question, one shown at a time: the same metrics on ETH, Base and Solana, or price, on-chain and sentiment views of one token. Each TabItem holds what a Box would. Use it instead of a long reply that lists every view; never for a single view."
+            },
+            "TabItem": {
+                "type": "object",
+                "properties": {
+                    "label": {
+                        "type": "string"
+                    },
+                    "children": {
+                        "type": "array",
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/Title"
+                                },
+                                {
+                                    "$ref": "#/$defs/Text"
+                                },
+                                {
+                                    "$ref": "#/$defs/Caption"
+                                },
+                                {
+                                    "$ref": "#/$defs/Badge"
+                                },
+                                {
+                                    "$ref": "#/$defs/Progress"
+                                },
+                                {
+                                    "$ref": "#/$defs/Stack"
+                                },
+                                {
+                                    "$ref": "#/$defs/Range"
+                                },
+                                {
+                                    "$ref": "#/$defs/Link"
+                                },
+                                {
+                                    "$ref": "#/$defs/TokenCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/PriceChart"
+                                },
+                                {
+                                    "$ref": "#/$defs/PerpsCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/PredictionEvent"
+                                },
+                                {
+                                    "$ref": "#/$defs/PredictionTrader"
+                                },
+                                {
+                                    "$ref": "#/$defs/ArticleCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/WalletCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/TransactionCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/SocialPost"
+                                },
+                                {
+                                    "$ref": "#/$defs/SocialProfile"
+                                },
+                                {
+                                    "$ref": "#/$defs/SocialChannel"
+                                },
+                                {
+                                    "$ref": "#/$defs/SandboxPreview"
+                                },
+                                {
+                                    "$ref": "#/$defs/ImageGallery"
+                                },
+                                {
+                                    "$ref": "#/$defs/DataChart"
+                                },
+                                {
+                                    "$ref": "#/$defs/KnowledgeCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/EntityList"
+                                },
+                                {
+                                    "$ref": "#/$defs/PostDraft"
+                                },
+                                {
+                                    "$ref": "#/$defs/Stats"
+                                },
+                                {
+                                    "$ref": "#/$defs/KeyValue"
+                                },
+                                {
+                                    "$ref": "#/$defs/Timeline"
+                                },
+                                {
+                                    "$ref": "#/$defs/List"
+                                },
+                                {
+                                    "$ref": "#/$defs/Callout"
+                                },
+                                {
+                                    "$ref": "#/$defs/Table"
+                                },
+                                {
+                                    "$ref": "#/$defs/Gauge"
+                                },
+                                {
+                                    "$ref": "#/$defs/Divider"
+                                },
+                                {
+                                    "$ref": "#/$defs/ActionChips"
+                                },
+                                {
+                                    "$ref": "#/$defs/Sources"
+                                },
+                                {
+                                    "$ref": "#/$defs/Collapsible"
+                                },
+                                {
+                                    "$ref": "#/$defs/Card"
+                                },
+                                {
+                                    "$ref": "#/$defs/Row"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "required": [
+                    "label",
+                    "children"
+                ],
+                "additionalProperties": false,
+                "description": "One view of Tabs: a label of one to three words, such as a chain name or \"On-chain\", and the nodes shown when it is selected."
             }
         }
     },

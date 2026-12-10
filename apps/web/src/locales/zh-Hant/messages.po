@@ -3484,6 +3484,9 @@ msgstr "暫無交易記錄"
 msgid "Net worth"
 msgstr "淨值"
 
+msgid "Suggested follow-ups"
+msgstr "推薦追問"
+
 msgid "Semifinals"
 msgstr "半決賽"
 

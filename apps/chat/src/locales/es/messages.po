@@ -945,6 +945,9 @@ msgstr "Patrimonio"
 msgid "What happened in this transaction? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 msgstr "¿Qué pasó en esta transacción? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 
+msgid "Suggested follow-ups"
+msgstr "Preguntas sugeridas"
+
 msgid "Send Solana Transaction"
 msgstr "Enviar transacción de Solana"
 

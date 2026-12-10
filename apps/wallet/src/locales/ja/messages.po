@@ -1381,6 +1381,9 @@ msgstr "利確または損切り価格を入力してください。"
 msgid "Net worth"
 msgstr "純資産"
 
+msgid "Suggested follow-ups"
+msgstr "おすすめの質問"
+
 msgid "Send Amount"
 msgstr "送金額"
 

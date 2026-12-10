@@ -5,6 +5,7 @@ import { lazy, memo, Suspense, useMemo } from 'react';
 import { RenderClientToolContext } from '#/ClientToolCard.js';
 import { stripFireflyUiComments } from '#/fireflyUi.js';
 import { Markdown, type MarkdownProps } from '#/Markdown.js';
+import { OpenUiFollowupContext } from '#/openui/followupContext.js';
 import { type OpenUiSegment, splitOpenUiBlocks } from '#/openui/splitOpenUiBlocks.js';
 import { rewriteSearchCitations } from '#/searchCitations.js';
 
@@ -27,6 +28,8 @@ function precedingPrograms(segments: readonly OpenUiSegment[]): ReadonlyArray<re
 export interface OpenUiReplyProps extends MarkdownProps {
     /** False leaves the reply to OpenUI: no Firefly cards in blocks and no `firefly-ui` cards in the prose. */
     fireflyCards?: boolean;
+    /** Sends an ActionChips label as the next user message. Without it the chips are not drawn. */
+    onSendFollowup?: (text: string) => void;
 }
 
 /**
@@ -39,6 +42,7 @@ export const OpenUiReply = memo(function OpenUiReply({
     streaming = false,
     citationTurns,
     fireflyCards = true,
+    onSendFollowup,
     ...markdownProps
 }: OpenUiReplyProps) {
     // Cite tokens are numbered in order of first appearance. The prose is split
@@ -53,7 +57,7 @@ export const OpenUiReply = memo(function OpenUiReply({
     const last = segments.length - 1;
 
     return (
-        <>
+        <OpenUiFollowupContext.Provider value={onSendFollowup}>
             {segments.map((segment, index) =>
                 segment.type === 'openui' ? (
                     // A card inside a block honours the same host overrides as one in a markdown reply.
@@ -79,6 +83,6 @@ export const OpenUiReply = memo(function OpenUiReply({
                     {''}
                 </Markdown>
             ) : null}
-        </>
+        </OpenUiFollowupContext.Provider>
     );
 });

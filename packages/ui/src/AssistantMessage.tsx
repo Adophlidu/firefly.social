@@ -156,9 +156,13 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
  * by the OpenUI pipeline, anything else by the markdown one. Reading it off the
  * text keeps old threads right after the user switches the format setting.
  */
-function ReplyBody({ fireflyCards, ...props }: MarkdownProps & { fireflyCards: boolean }) {
+function ReplyBody({
+    fireflyCards,
+    onSendFollowup,
+    ...props
+}: MarkdownProps & { fireflyCards: boolean; onSendFollowup?: (text: string) => void }) {
     return isOpenUiReply(props.children, props.streaming) ? (
-        <OpenUiReply {...props} fireflyCards={fireflyCards} />
+        <OpenUiReply {...props} fireflyCards={fireflyCards} onSendFollowup={onSendFollowup} />
     ) : (
         <Markdown {...props} />
     );
@@ -285,6 +289,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                             citationTurns={citationTurns}
                             renderClientTool={renderClientTool}
                             fireflyCards={fireflyCards}
+                            onSendFollowup={failure ? undefined : onSendFollowup}
                             fireflyLinks
                         >
                             {part.text}

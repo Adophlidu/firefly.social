@@ -3499,6 +3499,9 @@ msgstr "No trading history"
 msgid "Net worth"
 msgstr "Net worth"
 
+msgid "Suggested follow-ups"
+msgstr "Suggested follow-ups"
+
 msgid "Semifinals"
 msgstr "Semifinals"
 

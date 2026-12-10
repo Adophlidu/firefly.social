@@ -3500,6 +3500,9 @@ msgstr "Sin historial de operaciones"
 msgid "Net worth"
 msgstr "Patrimonio"
 
+msgid "Suggested follow-ups"
+msgstr "Preguntas sugeridas"
+
 msgid "Semifinals"
 msgstr "Semifinales"
 

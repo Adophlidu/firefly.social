@@ -785,6 +785,9 @@ msgstr "Connect OKX"
 msgid "Net worth"
 msgstr "Net worth"
 
+msgid "Suggested follow-ups"
+msgstr "Suggested follow-ups"
+
 msgid "Send Solana Transaction"
 msgstr "Send Solana Transaction"
 

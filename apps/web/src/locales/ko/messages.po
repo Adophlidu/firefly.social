@@ -3484,6 +3484,9 @@ msgstr "거래 내역이 없습니다"
 msgid "Net worth"
 msgstr "순자산"
 
+msgid "Suggested follow-ups"
+msgstr "추천 후속 질문"
+
 msgid "Semifinals"
 msgstr "4강"
 

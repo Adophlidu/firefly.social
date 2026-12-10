@@ -3484,6 +3484,9 @@ msgstr "取引履歴はありません"
 msgid "Net worth"
 msgstr "純資産"
 
+msgid "Suggested follow-ups"
+msgstr "おすすめの質問"
+
 msgid "Semifinals"
 msgstr "ベスト4"
 

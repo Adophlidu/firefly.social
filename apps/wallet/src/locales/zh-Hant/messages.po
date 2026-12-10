@@ -1381,6 +1381,9 @@ msgstr "請輸入止盈或止損價格。"
 msgid "Net worth"
 msgstr "淨值"
 
+msgid "Suggested follow-ups"
+msgstr "推薦追問"
+
 msgid "Send Amount"
 msgstr "發送金額"
 

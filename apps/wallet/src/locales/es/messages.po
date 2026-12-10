@@ -1386,6 +1386,9 @@ msgstr "Introduce un precio de toma de ganancias o de límite de pérdidas."
 msgid "Net worth"
 msgstr "Patrimonio"
 
+msgid "Suggested follow-ups"
+msgstr "Preguntas sugeridas"
+
 msgid "Send Amount"
 msgstr "Importe a enviar"
 
