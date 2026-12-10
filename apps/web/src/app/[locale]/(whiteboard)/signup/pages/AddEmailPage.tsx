@@ -13,8 +13,8 @@ import { LoginButton } from '#/app/[locale]/(whiteboard)/components/Signup/Login
 import { ShadowInAndOut } from '#/app/[locale]/(whiteboard)/components/Signup/ShadowInAndOut.js';
 import { SignupEmailStep } from '#/app/[locale]/(whiteboard)/signup/components/SignupEmailStep.js';
 import { queryClient } from '#/configs/queryClient.js';
-import { hasEmailConnection } from '#/helpers/resolveNextSignupStep.js';
 import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
+import { hasEmailConnection } from '#/helpers/resolveNextSignupStep.js';
 import { useAllConnections } from '#/hooks/useAllConnections.js';
 
 interface AddEmailPageProps {
