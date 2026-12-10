@@ -120,6 +120,12 @@ interface MessageListProps {
     className?: string;
 }
 
+// Keep a day label that opens the latest question in view with it.
+function latestTurnAnchor(userMessage: Element) {
+    const previous = userMessage.previousElementSibling;
+    return previous?.getAttribute('role') === 'separator' ? previous : userMessage;
+}
+
 export const MessageList = memo(function MessageList({
     messages,
     events,
@@ -150,6 +156,10 @@ export const MessageList = memo(function MessageList({
     const containerRef = useRef<HTMLDivElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);
     const lastUserMessageRef = useRef<HTMLDivElement>(null);
+    // Blank room under the latest turn so a new question can scroll to the top of the
+    // viewport and its reply streams into view below it, instead of opening at the fold.
+    const reserveRef = useRef<HTMLDivElement>(null);
+    const reserveActiveRef = useRef(false);
     // Follow the live tail unless the user has scrolled away to read earlier content.
     const followingRef = useRef(true);
     const programmaticScrollRef = useRef(false);
@@ -240,14 +250,32 @@ export const MessageList = memo(function MessageList({
     const showThinking = thinkingPlacement !== null;
     const thinkingIndicator = <ThinkingIndicator />;
 
+    // Sized directly on the node so a pin in the same frame already sees the new scrollHeight.
+    // Shrinks to zero once the reply outgrows the viewport.
+    const syncReserve = useCallback(() => {
+        const container = containerRef.current;
+        const content = contentRef.current;
+        const reserve = reserveRef.current;
+        if (!container || !content || !reserve) return;
+        const userMessage = lastUserMessageRef.current;
+        if (!reserveActiveRef.current || !userMessage) {
+            reserve.style.height = '0px';
+            return;
+        }
+        const turnHeight =
+            content.getBoundingClientRect().bottom - latestTurnAnchor(userMessage).getBoundingClientRect().top;
+        reserve.style.height = `${Math.max(0, container.clientHeight - turnHeight)}px`;
+    }, []);
+
     const pinToBottom = useCallback(() => {
+        syncReserve();
         if (!followingRef.current || userScrollingRef.current) return;
         const container = containerRef.current;
         if (!container) return;
         programmaticScrollRef.current = true;
         container.scrollTop = container.scrollHeight;
         programmaticScrollRef.current = false;
-    }, []);
+    }, [syncReserve]);
 
     const scrollToBottom = useCallback(() => {
         syncFollowing(true);
@@ -370,6 +398,7 @@ export const MessageList = memo(function MessageList({
         };
         const observer = new ResizeObserver(() => {
             if (skipPinRef.current) {
+                syncReserve();
                 skipPinRef.current = false;
                 const distance = container.scrollHeight - container.scrollTop - container.clientHeight;
                 syncFollowing(distance <= FOLLOW_THRESHOLD_PX);
@@ -396,7 +425,7 @@ export const MessageList = memo(function MessageList({
             syncActiveTurn.cancel();
             syncThreadSize.cancel();
         };
-    }, [pinToBottom, syncActiveTurn, syncFollowing, syncThreadSize]);
+    }, [pinToBottom, syncActiveTurn, syncFollowing, syncReserve, syncThreadSize]);
 
     useLayoutEffect(() => {
         if (userMessageCount > prevUserMessageCount.current) {
@@ -407,9 +436,9 @@ export const MessageList = memo(function MessageList({
             // reply can fill in below it. Follow stays on, so once that reply grows
             // past the fold we pin again instead of leaving it off-screen.
             if (container && userMessage && userMessageCount > 1) {
-                // Keep a day label that opens this question in view with it.
-                const previous = userMessage.previousElementSibling;
-                const anchor = previous?.getAttribute('role') === 'separator' ? previous : userMessage;
+                reserveActiveRef.current = true;
+                syncReserve();
+                const anchor = latestTurnAnchor(userMessage);
                 const nextTop =
                     container.scrollTop + (anchor.getBoundingClientRect().top - container.getBoundingClientRect().top);
                 programmaticScrollRef.current = true;
@@ -422,7 +451,13 @@ export const MessageList = memo(function MessageList({
         prevUserMessageCount.current = userMessageCount;
         syncActiveTurn();
         syncThreadSize();
-    }, [userMessageCount, pinToBottom, syncActiveTurn, syncFollowing, syncThreadSize]);
+    }, [userMessageCount, pinToBottom, syncActiveTurn, syncFollowing, syncReserve, syncThreadSize]);
+
+    // A thread opened from history starts flush with its last reply.
+    useLayoutEffect(() => {
+        reserveActiveRef.current = false;
+        syncReserve();
+    }, [sessionId, syncReserve]);
 
     // ResizeObserver misses some stream steps — a finished tool row is the same
     // height as a running one, then tokens appear below the fold. Pin on each
@@ -591,6 +626,7 @@ export const MessageList = memo(function MessageList({
                         </div>
                     ) : null}
                 </div>
+                <div ref={reserveRef} aria-hidden className="h-0 shrink-0" />
             </div>
             {onAskSelection ? <SelectionAskButton containerRef={containerRef} onAsk={onAskSelection} /> : null}
             {showQuickNav ? (
