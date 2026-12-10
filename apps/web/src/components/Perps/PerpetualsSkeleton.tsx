@@ -22,9 +22,12 @@ export function PerpetualsSkeleton() {
                 role="status"
                 className={cn(styles.page, 'min-h-screen w-full overflow-x-hidden bg-primaryBottom')}
             >
-                <header className={cn(styles.pageHeader, 'flex items-center justify-between')}>
+                <header className={styles.pageHeader}>
                     <Skeleton className="h-6 w-28" />
-                    <div className="flex items-center gap-2">
+                    <div className={styles.desktopHeaderSearch}>
+                        <Skeleton className="h-9 w-full rounded-xl" />
+                    </div>
+                    <div className="flex items-center gap-2 justify-self-end">
                         <Skeleton className="h-9 w-16 max-sm:hidden" />
                         <Skeleton className="h-8 w-20" />
                     </div>

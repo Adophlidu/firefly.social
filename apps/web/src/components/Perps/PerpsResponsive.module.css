@@ -13,6 +13,9 @@
 }
 
 .pageHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     min-height: 3.5rem;
     height: auto;
     gap: 0.5rem;
@@ -699,7 +702,10 @@
         padding-bottom: 0;
     }
 
+    /* Equal side columns keep the search centred while the title and account widths settle. */
     .pageHeader {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(12rem, 24rem) minmax(0, 1fr);
         height: 3rem;
         min-height: 3rem;
         gap: 1rem;
@@ -713,9 +719,7 @@
 
     .desktopHeaderSearch {
         display: flex;
-        min-width: 12rem;
-        max-width: 24rem;
-        flex: 1 1 auto;
+        min-width: 0;
         justify-content: center;
     }
 
@@ -773,6 +777,7 @@
     .desktopAccountSummary {
         display: flex;
         align-items: center;
+        justify-self: end;
         gap: 0.5rem;
     }
 

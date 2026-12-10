@@ -784,7 +784,7 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
     return (
         <div className={styles.shell}>
             <div className={cn(styles.page, 'min-h-screen w-full overflow-x-clip bg-primaryBottom text-main')}>
-                <header className={cn(styles.pageHeader, 'flex items-center justify-between border-b border-line')}>
+                <header className={cn(styles.pageHeader, 'border-b border-line')}>
                     {/* Phones only: (perps) has no NavigatorBar, so open the drawer like Settings/Chat. */}
                     <div className="flex shrink-0 items-center gap-2">
                         <IconButton
