@@ -97,7 +97,7 @@ export const ModalTitle = memo(function ModalTitle({
                     disabled={buttonDisabled}
                     data-leading={enableClose ? 'close' : 'back'}
                     onClick={() => (enableClose ? onClose?.() : onBack?.())}
-                    className={cn('group/leading text-main', mobileOnly && 'md:hidden')}
+                    className={cn('group/leading text-main', { 'md:hidden': !!mobileOnly })}
                 />
             ) : null}
             <div className="text-main h-6 min-w-0 shrink grow basis-0 text-center text-lg font-bold leading-snug">
@@ -105,11 +105,9 @@ export const ModalTitle = memo(function ModalTitle({
             </div>
             {actions || enableClose || enableBack ? (
                 <div
-                    className={cn(
-                        'flex shrink-0 items-center justify-end',
-                        wideActions ? 'h-8 gap-2' : 'size-8',
-                        mobileOnly && !actions && 'md:hidden',
-                    )}
+                    className={cn('flex shrink-0 items-center justify-end', wideActions ? 'h-8 gap-2' : 'size-8', {
+                        'md:hidden': !!mobileOnly && !actions,
+                    })}
                 >
                     {actions}
                 </div>
