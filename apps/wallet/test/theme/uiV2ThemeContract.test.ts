@@ -8,6 +8,7 @@ function readWalletFile(path: string): string {
 }
 
 const uiV2Theme = readWalletFile('src/styles/ui-v2.css');
+const uiV2ThemeWithoutComments = uiV2Theme.replace(/\/\*[\s\S]*?\*\//gu, '');
 const tailwindConfig = readWalletFile('tailwind.config.cjs');
 const selectTokenRoute = readWalletFile('src/routes/swap.select-token.tsx');
 const migratedComponents = [
@@ -23,27 +24,27 @@ describe('wallet UI v2 theme contract', () => {
     it('keeps the new palette scoped and independent from legacy variables', () => {
         expect(uiV2Theme).toContain('.ui-v2 {');
         expect(uiV2Theme).toContain('.dark .ui-v2 {');
-        expect(uiV2Theme).not.toContain('var(--color-');
-        expect(uiV2Theme).not.toMatch(/\s--color-/u);
+        expect(uiV2ThemeWithoutComments).not.toContain('var(--color-');
+        expect(uiV2ThemeWithoutComments).not.toMatch(/\s--color-/u);
     });
 
     it('maps the dark palette from the current design system', () => {
-        expect(uiV2Theme).toContain('--ui-v2-surface-background: 8 9 10;');
-        expect(uiV2Theme).toContain('--ui-v2-surface-base: 20 23 26;');
-        expect(uiV2Theme).toContain('--ui-v2-surface-elevated: 34 38 42;');
-        expect(uiV2Theme).toContain('--ui-v2-text-primary: 234 237 240;');
-        expect(uiV2Theme).toContain('--ui-v2-text-tertiary: 93 100 108;');
-        expect(uiV2Theme).toContain('--ui-v2-text-accent: 239 105 172;');
-        expect(uiV2Theme).toContain('--ui-v2-text-success: 62 211 151;');
-        expect(uiV2Theme).toContain('--ui-v2-border-subtle: 34 38 42;');
+        expect(uiV2Theme).toContain('--ui-v2-surface-background: 3 3 3;');
+        expect(uiV2Theme).toContain('--ui-v2-surface-base: 23 23 23;');
+        expect(uiV2Theme).toContain('--ui-v2-surface-elevated: 36 36 36;');
+        expect(uiV2Theme).toContain('--ui-v2-text-primary: 245 245 245;');
+        expect(uiV2Theme).toContain('--ui-v2-text-tertiary: 129 129 129;');
+        expect(uiV2Theme).toContain('--ui-v2-text-accent: 146 80 255;');
+        expect(uiV2Theme).toContain('--ui-v2-text-success: 61 194 51;');
+        expect(uiV2Theme).toContain('--ui-v2-border-subtle: 48 48 48;');
     });
 
     it('keeps the light palette independent from the legacy theme', () => {
-        expect(uiV2Theme).toContain('--ui-v2-surface-background: 246 248 250;');
-        expect(uiV2Theme).toContain('--ui-v2-surface-neutral: 8 9 10;');
-        expect(uiV2Theme).toContain('--ui-v2-surface-elevated: 234 237 240;');
-        expect(uiV2Theme).toContain('--ui-v2-text-secondary: 62 69 75;');
-        expect(uiV2Theme).toContain('--ui-v2-text-accent: 236 78 157;');
+        expect(uiV2Theme).toContain('--ui-v2-surface-background: 255 255 255;');
+        expect(uiV2Theme).toContain('--ui-v2-surface-neutral: 7 16 27;');
+        expect(uiV2Theme).toContain('--ui-v2-surface-elevated: 245 245 245;');
+        expect(uiV2Theme).toContain('--ui-v2-text-secondary: 102 102 102;');
+        expect(uiV2Theme).toContain('--ui-v2-text-accent: 146 80 255;');
     });
 
     it('exposes only namespaced Tailwind colors to migrated components', () => {
