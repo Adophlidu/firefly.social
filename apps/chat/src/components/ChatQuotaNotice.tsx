@@ -71,7 +71,7 @@ export const ChatQuotaNotice = memo(function ChatQuotaNotice({
             )}
         >
             <AlertCircleIcon width={16} height={16} className="shrink-0" aria-hidden />
-            <p>
+            <p className="whitespace-nowrap">
                 <QuotaMessage block={block} onRedeem={onRedeem} />
                 {block === QuotaBlock.Unavailable ? (
                     <>
