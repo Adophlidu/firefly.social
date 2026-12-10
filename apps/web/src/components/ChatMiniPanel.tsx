@@ -380,7 +380,6 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                             label={t`New chat`}
                             size="md"
                             shape="circle"
-                            className="border border-secondaryLine bg-bg"
                             onClick={startNewChat}
                         />
                         <IconButton
@@ -388,7 +387,6 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                             label={t`Open full chat`}
                             size="md"
                             shape="circle"
-                            className="border border-secondaryLine bg-bg"
                             // A first turn still streaming has no thread to continue yet, and the
                             // blank full chat would unmount this frame mid-reply.
                             disabled={isStreaming ? sessionId === null : false}

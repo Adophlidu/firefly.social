@@ -47,8 +47,6 @@ interface DockPanelProps {
     children: ReactNode;
 }
 
-const TITLE_BUTTON_CLASS = 'border border-secondaryLine bg-bg';
-
 /**
  * Shared chrome of the windows docked in the bottom-right corner beside the Firefly Wallet drawer:
  * the wallet's container, a 385px section with the wallet-style 56px title bar at the column the
@@ -185,7 +183,6 @@ export const DockPanel = memo(function DockPanel({
                                 label={t`Minimize`}
                                 size="md"
                                 shape="circle"
-                                className={TITLE_BUTTON_CLASS}
                                 onClick={handleMinimize}
                             />
                             {onClose ? (
@@ -194,7 +191,6 @@ export const DockPanel = memo(function DockPanel({
                                     label={t`Close`}
                                     size="md"
                                     shape="circle"
-                                    className={TITLE_BUTTON_CLASS}
                                     onClick={onClose}
                                 />
                             ) : null}
