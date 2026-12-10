@@ -1059,6 +1059,9 @@ msgstr "피드백을 저장하지 못했습니다."
 msgid "Failed to load"
 msgstr "불러오지 못했습니다"
 
+msgid "Out of AI credits"
+msgstr "AI 크레딧이 없습니다"
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
@@ -1733,6 +1736,9 @@ msgstr "BTC 선물 미결제약정"
 
 msgid "Full screen"
 msgstr "전체 화면"
+
+msgid "Chat is unavailable"
+msgstr "채팅을 사용할 수 없습니다"
 
 msgid "This month's top Polymarket earners"
 msgstr "이번 달 Polymarket 수익 1위"

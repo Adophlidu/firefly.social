@@ -1059,6 +1059,9 @@ msgstr "无法保存你的反馈。"
 msgid "Failed to load"
 msgstr "加载失败"
 
+msgid "Out of AI credits"
+msgstr "AI 额度已用完"
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
@@ -1733,6 +1736,9 @@ msgstr "BTC 期货持仓量"
 
 msgid "Full screen"
 msgstr "全屏"
+
+msgid "Chat is unavailable"
+msgstr "聊天暂不可用"
 
 msgid "This month's top Polymarket earners"
 msgstr "本月 Polymarket 收益榜"

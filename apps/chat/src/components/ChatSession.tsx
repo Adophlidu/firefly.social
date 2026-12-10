@@ -88,6 +88,7 @@ import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
 import { type ChatModelId, DEFAULT_CHAT_MODEL_ID, resolveChatModelIdForTier } from '#/lib/models.js';
 import { isAlreadyBlankChat } from '#/lib/newChat.js';
 import { answerFromComposer } from '#/lib/pendingQuestion.js';
+import { QuotaBlock } from '#/lib/quotaBlock.js';
 import { getRegenerateTurn, REGENERATE_CLIENT_CONTEXT } from '#/lib/regenerate.js';
 import { isTelegramSession } from '#/lib/sessionChannel.js';
 import { isSessionEndedError } from '#/lib/sessionEnded.js';
@@ -771,8 +772,7 @@ export function ChatSession({
 
     const quotaNotice = quotaBlock ? (
         <ChatQuotaNotice
-            className="max-w-2xl"
-            // The composer stays locked; the tip sits above it in a thread and under it in a blank chat.
+            // The composer stays locked; the tip takes the row under the input.
             block={quotaBlock}
             onRedeem={embedded ? () => requestHostOpenSettings('redeem') : undefined}
             onRetry={dismissQuotaError}
@@ -789,6 +789,10 @@ export function ChatSession({
             inputHistory={inputHistory}
             isIncognito={isIncognito}
             disabled={quotaBlock !== null}
+            disabledNotice={quotaNotice}
+            disabledPlaceholder={
+                quotaBlock === QuotaBlock.InsufficientCredits ? t`Out of AI credits` : t`Chat is unavailable`
+            }
             isBusy={isBusy}
             // An ended session takes no send; the notice in the thread says why.
             isSendLocked={isSendLocked || isSessionEnded}
@@ -932,9 +936,7 @@ export function ChatSession({
                                 {isIncognito ? <Trans>You're incognito</Trans> : <Trans>Web3, answered.</Trans>}
                             </h1>
                         )}
-                        {hasMessages && quotaNotice && !isReadOnly ? (
-                            <div className="mb-2 flex w-full justify-center">{quotaNotice}</div>
-                        ) : hasMessages && !isArchived ? (
+                        {hasMessages && quotaBlock && !isReadOnly ? null : hasMessages && !isArchived ? (
                             <ChatUsageLine
                                 usageCommandNotice={usageCommandNotice}
                                 usageWarning={usageWarning}
@@ -964,11 +966,9 @@ export function ChatSession({
                             composerInput
                         )}
                         {hasMessages ? null : isIncognito ? (
-                            (quotaNotice ?? (
-                                <p className="max-w-md text-center text-caption text-second">
-                                    <Trans>Firefly AI can't use your wallet, memory, or history here.</Trans>
-                                </p>
-                            ))
+                            <p className="max-w-md text-center text-caption text-second">
+                                <Trans>Firefly AI can't use your wallet, memory, or history here.</Trans>
+                            </p>
                         ) : (
                             <>
                                 {/* Mini has no artifact library, so starter prompts show without waiting on it. */}
@@ -981,17 +981,17 @@ export function ChatSession({
                                         onHasItems={handleRecentArtifacts}
                                     />
                                 )}
-                                {quotaNotice ??
-                                    (mini ? (
-                                        <StarterPromptList
-                                            className="max-w-2xl"
-                                            onSelect={handleSendFollowup}
-                                            pageContext={pageContext}
-                                            onSelectPagePrompt={handleSelectPagePrompt}
-                                        />
-                                    ) : hasRecentArtifacts === false ? (
-                                        <StarterPrompts className="max-w-2xl" onSelect={handleSendFollowup} />
-                                    ) : null)}
+                                {/* Locked by quota: prompts can't be sent; the composer says why. */}
+                                {quotaBlock ? null : mini ? (
+                                    <StarterPromptList
+                                        className="max-w-2xl"
+                                        onSelect={handleSendFollowup}
+                                        pageContext={pageContext}
+                                        onSelectPagePrompt={handleSelectPagePrompt}
+                                    />
+                                ) : hasRecentArtifacts === false ? (
+                                    <StarterPrompts className="max-w-2xl" onSelect={handleSendFollowup} />
+                                ) : null}
                             </>
                         )}
                     </div>

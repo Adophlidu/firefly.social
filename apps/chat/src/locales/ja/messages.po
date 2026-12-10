@@ -1059,6 +1059,9 @@ msgstr "フィードバックを保存できませんでした。"
 msgid "Failed to load"
 msgstr "読み込みに失敗しました"
 
+msgid "Out of AI credits"
+msgstr "AIクレジットがありません"
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
@@ -1733,6 +1736,9 @@ msgstr "BTC 先物の建玉"
 
 msgid "Full screen"
 msgstr "全画面表示"
+
+msgid "Chat is unavailable"
+msgstr "チャットは利用できません"
 
 msgid "This month's top Polymarket earners"
 msgstr "今月の Polymarket 稼ぎ頭"

@@ -7,7 +7,7 @@ import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatInput } from '@dimensiondev/ui/ChatInput';
 import { ClientToolCard } from '@dimensiondev/ui/ClientToolCard';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { memo, type RefObject } from 'react';
+import { memo, type ReactNode, type RefObject } from 'react';
 
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
 import { ChatModelSwitch } from '#/components/ChatModelSwitch.js';
@@ -24,6 +24,10 @@ interface ChatComposerProps {
     isIncognito: boolean;
     /** Over quota: nothing can be typed or sent. */
     disabled: boolean;
+    /** Why the composer is disabled; replaces the row under the input. */
+    disabledNotice?: ReactNode;
+    /** The input's placeholder while disabled. */
+    disabledPlaceholder?: string;
     /** A turn the person can stop is running. */
     isBusy: boolean;
     /** Sending is refused without a turn to stop (a quiet resume). */
@@ -46,6 +50,8 @@ export const ChatComposer = memo(function ChatComposer({
     inputHistory,
     isIncognito,
     disabled,
+    disabledNotice,
+    disabledPlaceholder,
     isBusy,
     isSendLocked,
     onSend,
@@ -119,7 +125,9 @@ export const ChatComposer = memo(function ChatComposer({
             {disclaimer}
         </>
     ) : null;
-    const footer = mini ? (
+    const footer = disabledNotice ? (
+        disabledNotice
+    ) : mini ? (
         disclaimer
     ) : modelSwitch ? (
         <>
@@ -136,7 +144,13 @@ export const ChatComposer = memo(function ChatComposer({
                 autoFocus
                 filled={hasMessages}
                 dashed={isIncognito}
-                placeholder={hasMessages && !quote ? t`Ask anything, or type / for commands` : undefined}
+                placeholder={
+                    disabled && disabledPlaceholder
+                        ? disabledPlaceholder
+                        : hasMessages && !quote
+                          ? t`Ask anything, or type / for commands`
+                          : undefined
+                }
                 value={value}
                 onChange={composer.setValue}
                 disabled={disabled}
@@ -165,7 +179,8 @@ export const ChatComposer = memo(function ChatComposer({
                 onRemoveQuote={() => composer.setQuote(null)}
                 history={inputHistory}
             />
-            {footer ? <div className="flex items-center gap-2 px-4">{footer}</div> : null}
+            {/* min-h-8 keeps a notice row as tall as the attach/model-switch row it replaces. */}
+            {footer ? <div className="flex min-h-8 items-center gap-2 px-4">{footer}</div> : null}
         </div>
     );
 });
