@@ -277,7 +277,7 @@ export const SignRequestReviewModal = createCallable<SignRequestReviewModalProps
                             />
                         </div>
 
-                        <div className="flex w-full flex-col gap-3 rounded-2xl border border-secondaryLine p-3">
+                        <div className="flex w-full flex-col gap-3 rounded-2xl border border-line p-3">
                             <SummaryRow label={t`Requested by`}>{origin.label}</SummaryRow>
                             {summary.kind === 'personalSign' || summary.kind === 'typedData' ? (
                                 <SummaryRow label={t`Chain`}>

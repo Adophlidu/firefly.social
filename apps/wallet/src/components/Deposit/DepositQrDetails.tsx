@@ -22,7 +22,7 @@ import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions
 export const DepositAddressBlock = memo(function DepositAddressBlock({ address }: { address: string | null }) {
     const [copied, handleCopy] = useCopyText(address ?? '');
     return (
-        <div className="flex w-full flex-col gap-2 border-b border-ui-v2-border-subtle py-2">
+        <div className="flex w-full flex-col gap-2 border-b border-line py-2">
             <p className="text-small font-medium leading-4 text-ui-v2-text-tertiary">
                 <Trans>Deposit address</Trans>
             </p>

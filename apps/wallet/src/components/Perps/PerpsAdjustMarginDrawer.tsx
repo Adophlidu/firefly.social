@@ -120,7 +120,7 @@ export function PerpsAdjustMarginDrawer({
                     </strong>
                 </div>
 
-                <div className="overflow-hidden rounded-2xl border border-secondaryLine py-3">
+                <div className="overflow-hidden rounded-2xl border border-line py-3">
                     <div className="space-y-1 px-3">
                         <div className="flex min-h-10 items-center justify-between gap-2">
                             <span className="shrink-0 text-small font-medium leading-[17px] text-second">
@@ -180,7 +180,7 @@ export function PerpsAdjustMarginDrawer({
                             }
                         />
                     </div>
-                    <div className="my-1 border-t border-secondaryLine" />
+                    <div className="my-1 border-t border-line" />
                     <div className="px-3">
                         <MarginValueRow
                             label={<Trans>New Total</Trans>}

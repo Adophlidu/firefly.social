@@ -156,7 +156,7 @@ export const HostTransactionReviewModal = createCallable<HostTransactionReviewMo
                             />
                         </div>
 
-                        <div className="flex w-full flex-col gap-3 rounded-2xl border border-secondaryLine p-3">
+                        <div className="flex w-full flex-col gap-3 rounded-2xl border border-line p-3">
                             <Row label={t`Wallet`}>{shortAddress(walletAddress)}</Row>
                             {transfer ? (
                                 <>

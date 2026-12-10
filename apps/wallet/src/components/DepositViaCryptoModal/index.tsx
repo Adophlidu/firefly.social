@@ -98,7 +98,7 @@ function SelectorCard({ icon, title, disabled, open, onToggle, children }: Selec
                 disabled={disabled}
                 onClick={onToggle}
                 className={cn(
-                    'border-line2 flex w-full items-center justify-between rounded-2xl border px-3 py-2 text-left transition-colors',
+                    'flex w-full items-center justify-between rounded-2xl border border-line px-3 py-2 text-left transition-colors',
                     disabled ? 'cursor-default' : 'hover:bg-lightBg',
                 )}
             >
@@ -126,7 +126,7 @@ function OptionMenu({ children }: { children: React.ReactNode }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.12 }}
-            className="no-scrollbar border-line2 absolute inset-x-0 top-full z-30 mt-1 max-h-[240px] overflow-y-auto rounded-xl border bg-primaryBottom shadow-[0_8px_64px_0_rgba(0,0,0,0.12)]"
+            className="no-scrollbar absolute inset-x-0 top-full z-30 mt-1 max-h-[240px] overflow-y-auto rounded-xl border border-line bg-primaryBottom shadow-[0_8px_64px_0_rgba(0,0,0,0.12)]"
         >
             {children}
         </motion.div>

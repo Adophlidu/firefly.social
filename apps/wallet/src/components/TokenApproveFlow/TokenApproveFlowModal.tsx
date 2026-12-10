@@ -301,7 +301,7 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
 
                         {view === 'summary' ? (
                             <>
-                                <div className="flex w-full flex-col gap-3 rounded-2xl border border-secondaryLine p-3">
+                                <div className="flex w-full flex-col gap-3 rounded-2xl border border-line p-3">
                                     <SummaryRow label={t`Wallet`}>
                                         <span>{shortAddress(walletAddress)}</span>
                                     </SummaryRow>

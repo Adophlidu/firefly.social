@@ -658,7 +658,7 @@ export function SelectTokenPage() {
                                             <CheckCircleIcon variant="filled" className="ml-auto size-6" />
                                         ) : null}
                                     </button>
-                                    <div className="h-px bg-ui-v2-border-subtle" />
+                                    <div className="h-px bg-line" />
                                     {stockSupportedChains.map((chain) => (
                                         <button
                                             key={chain.chainId}
@@ -740,7 +740,7 @@ export function SelectTokenPage() {
                                                 <CheckCircleIcon variant="filled" className="ml-auto size-6" />
                                             ) : null}
                                         </button>
-                                        <div className="h-px bg-ui-v2-border-subtle" />
+                                        <div className="h-px bg-line" />
                                         {filteredSupportedChains.map((chain) => (
                                             <button
                                                 key={chain.chainId}

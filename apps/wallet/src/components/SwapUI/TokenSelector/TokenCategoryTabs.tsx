@@ -37,7 +37,7 @@ export const TokenCategoryTabs = memo(function TokenCategoryTabs({
         <TabBar value={value} onValueChange={handleValueChange} className={cn('w-full', className)}>
             <TabBarList
                 aria-label={t`Token categories`}
-                className={cn(UNDERLINE_TAB_LIST_CLASS_NAME, 'ml-0 w-full border-b border-ui-v2-border-subtle px-1')}
+                className={cn(UNDERLINE_TAB_LIST_CLASS_NAME, 'ml-0 w-full border-b border-line px-1')}
             >
                 <TabBarItem value={TokenCategory.Crypto} className={UNDERLINE_TAB_ITEM_CLASS_NAME}>
                     <Trans>Crypto</Trans>

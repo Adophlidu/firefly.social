@@ -445,7 +445,7 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({
                 </section>
 
                 <section>
-                    <div className="sticky top-11 z-10 -mx-4 border-b border-ui-v2-border-subtle bg-ui-v2-surface-background px-4">
+                    <div className="sticky top-11 z-10 -mx-4 border-b border-line bg-ui-v2-surface-background px-4">
                         <TabBar
                             value={tab}
                             onValueChange={(value) => setTab(value as PerpsAccountTab)}

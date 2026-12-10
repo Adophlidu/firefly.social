@@ -70,7 +70,7 @@ export function QuickBuyConfirmDialog({
                         <Trans>Low on balance? Your Firefly Wallet can automatically cover the rest.</Trans>
                     </div>
 
-                    <div className="border-line-2 w-full rounded-2xl border py-3">
+                    <div className="w-full rounded-2xl border border-line py-3">
                         <div className="w-full space-y-4 px-3">
                             <div className="flex w-full items-center justify-between gap-3">
                                 <div className="text-small leading-6 text-second">
@@ -96,7 +96,7 @@ export function QuickBuyConfirmDialog({
                             </div>
                         </div>
 
-                        <div className="border-b-line-2 my-3 h-0 w-full border-b" />
+                        <div className="my-3 h-0 w-full border-b border-b-line" />
 
                         <div className="flex w-full items-center justify-between gap-3 px-3">
                             <div className="text-small leading-6 text-second">

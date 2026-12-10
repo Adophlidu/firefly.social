@@ -126,7 +126,7 @@ export function SecuritySettings() {
                 </div>
                 <ClickableButton
                     disabled={disabled || resetEmailLoading}
-                    className="h-12 w-full border-t border-ui-v2-border-subtle px-3 text-left text-sm font-medium text-ui-v2-text-primary"
+                    className="h-12 w-full border-t border-line px-3 text-left text-sm font-medium text-ui-v2-text-primary"
                     onClick={resetEmail}
                 >
                     <Trans>Change Email</Trans>

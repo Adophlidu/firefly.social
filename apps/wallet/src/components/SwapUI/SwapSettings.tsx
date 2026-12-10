@@ -143,7 +143,7 @@ export const SwapSettings = memo(function SwapSettings({ trigger }: SwapSettings
                                 </div>
 
                                 {!isAuto ? (
-                                    <div className="box-border flex flex-col rounded-lg border border-secondaryLine bg-white px-3 py-1 dark:bg-bg02">
+                                    <div className="box-border flex flex-col rounded-lg border border-line bg-white px-3 py-1 dark:bg-bg02">
                                         <span className="inline-block h-4 shrink-0 text-xs leading-4 text-secondary">
                                             <Trans>Custom (0.5-100%)</Trans>
                                         </span>

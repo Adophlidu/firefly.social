@@ -60,7 +60,7 @@ const TradingHistoryCard = memo(function TradingHistoryCard({
     const coinDisplayName = toPerpsCoinDisplayName(fill.coin);
 
     return (
-        <article className="rounded-xl border border-[#f5f5f5] bg-white p-4 text-lightTextMain dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-50">
+        <article className="rounded-xl border border-line bg-white p-4 text-lightTextMain dark:bg-neutral-950 dark:text-neutral-50">
             <div className="flex items-center gap-2">
                 <PerpsCoinIcon coin={fill.coin} name={coinDisplayName} size={36} />
                 <div className="min-w-0 flex-1">
@@ -118,7 +118,7 @@ const AccountActivityCard = memo(function AccountActivityCard({
     const ActivityIcon = isWithdrawal ? ArrowUpCircleIcon : ArrowDownCircleIcon;
 
     return (
-        <article className="flex items-center gap-2 rounded-xl border border-[#f5f5f5] bg-white p-3 text-lightTextMain dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-50">
+        <article className="flex items-center gap-2 rounded-xl border border-line bg-white p-3 text-lightTextMain dark:bg-neutral-950 dark:text-neutral-50">
             <span className="flex size-10 shrink-0 items-center justify-center">
                 <ActivityIcon className="size-6" />
             </span>

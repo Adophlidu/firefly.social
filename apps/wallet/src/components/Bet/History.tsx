@@ -96,7 +96,7 @@ export function History({ initialTab }: { initialTab?: 'closed-positions' | 'tra
 
     return (
         <div className="w-full">
-            <div className="sticky top-11 z-10 mt-2 flex w-full items-center border-b border-ui-v2-border-subtle bg-ui-v2-surface-background px-4">
+            <div className="sticky top-11 z-10 mt-2 flex w-full items-center border-b border-line bg-ui-v2-surface-background px-4">
                 <TabBar className="min-w-0 flex-1" value={tab} onValueChange={(value) => setTab(value as HistoryTab)}>
                     <TabBarList className={cn(UNDERLINE_TAB_LIST_CLASS_NAME, 'w-full')}>
                         <TabBarItem value={HistoryTab.ClosedPositions} className={UNDERLINE_TAB_ITEM_CLASS_NAME}>

@@ -43,7 +43,7 @@ export const PerpsPoweredBy = memo(function PerpsPoweredBy({ address, feeRate }:
             </button>
             <Drawer open={open} onOpenChange={setOpen}>
                 <DrawerContent
-                    className="mx-auto w-full max-w-[800px] rounded-t-[36px] border border-secondaryLine bg-bgModal text-main shadow-[0_16px_20px_rgba(0,0,0,0.1)] dark:shadow-none"
+                    className="mx-auto w-full max-w-[800px] rounded-t-[36px] border border-line bg-bgModal text-main shadow-[0_16px_20px_rgba(0,0,0,0.1)] dark:shadow-none"
                     bodyClassName="px-4 pb-6"
                 >
                     <div className="mx-auto mb-4 mt-2 h-1 w-10 rounded-full bg-third" />

@@ -30,7 +30,7 @@ function OptionMenu({ children }: { children: ReactNode }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.12 }}
-            className="no-scrollbar absolute inset-x-0 top-full z-30 mt-1 max-h-[240px] overflow-y-auto overscroll-contain rounded-xl border border-ui-v2-border-subtle bg-ui-v2-surface-base shadow-[0_8px_64px_0_rgba(0,0,0,0.12)]"
+            className="no-scrollbar absolute inset-x-0 top-full z-30 mt-1 max-h-[240px] overflow-y-auto overscroll-contain rounded-xl border border-line bg-ui-v2-surface-base shadow-[0_8px_64px_0_rgba(0,0,0,0.12)]"
         >
             {children}
         </motion.div>

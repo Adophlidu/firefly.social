@@ -77,7 +77,7 @@ function TokensLayout() {
                 <TabBar
                     value={pathname}
                     onValueChange={(path) => navigate({ to: path, resetScroll: false })}
-                    className="sticky top-11 z-10 mt-2 w-full border-b border-ui-v2-border-subtle bg-ui-v2-surface-background px-4"
+                    className="sticky top-11 z-10 mt-2 w-full border-b border-line bg-ui-v2-surface-background px-4"
                 >
                     <TabBarList className={cn(UNDERLINE_TAB_LIST_CLASS_NAME, 'w-full')}>
                         {tabs.map(({ path, label }) => (
