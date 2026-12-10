@@ -3,7 +3,7 @@
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
-import { type HTMLProps, memo, useRef } from 'react';
+import { type HTMLProps, memo, useCallback, useRef } from 'react';
 
 export interface SearchInputProps extends HTMLProps<HTMLInputElement> {
     onClear?: () => void;
@@ -24,6 +24,15 @@ export const SearchInput = memo(function SearchInput({
     ...rest
 }: SearchInputProps) {
     const inputRef = useRef<HTMLInputElement>(null);
+    // The caller's ref and the one the clear button uses both point at the input.
+    const setInputRef = useCallback(
+        (node: HTMLInputElement | null) => {
+            inputRef.current = node;
+            if (typeof ref === 'function') ref(node);
+            else if (ref) ref.current = node;
+        },
+        [ref],
+    );
 
     return (
         <label className="relative flex w-full flex-1 items-center">
@@ -32,7 +41,7 @@ export const SearchInput = memo(function SearchInput({
                 name="searchText"
                 autoComplete="off"
                 spellCheck="false"
-                ref={inputRef}
+                ref={setInputRef}
                 {...rest}
                 className={cn(
                     'placeholder:text-secondary dark:text-input w-full border-0 bg-transparent py-2 text-base md:text-sm md:leading-6',

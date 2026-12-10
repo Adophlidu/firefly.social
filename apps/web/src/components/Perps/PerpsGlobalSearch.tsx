@@ -16,6 +16,7 @@ import {
     type PerpsMarketCellItem,
     PerpsMarketListCell,
 } from '#/components/Perps/PerpsMarketListCell.js';
+import { isSearchShortcut } from '#/helpers/isSearchShortcut.js';
 
 interface Props {
     markets: PerpsMarketCellItem[];
@@ -84,6 +85,24 @@ export const PerpsGlobalSearch = memo(function PerpsGlobalSearch({
         return () => document.removeEventListener('mousedown', handlePointerDown);
     }, [open]);
 
+    // `/` or ⌘K / Ctrl+K focuses the search from anywhere on the page. A hidden copy of the
+    // search (the other breakpoint's header) and an open modal leave the key alone.
+    useEffect(() => {
+        const handleShortcut = (event: globalThis.KeyboardEvent) => {
+            if (event.defaultPrevented) return;
+            const input = inputRef.current;
+            if (!input || input.offsetParent === null) return;
+            if (!isSearchShortcut(event, event.target instanceof Element ? (event.target as HTMLElement) : null))
+                return;
+            if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+            event.preventDefault();
+            input.focus();
+            input.select();
+        };
+        document.addEventListener('keydown', handleShortcut);
+        return () => document.removeEventListener('keydown', handleShortcut);
+    }, []);
+
     const handleSelect = useCallback(
         (coin: string) => {
             onSelect(coin);
@@ -97,6 +116,8 @@ export const PerpsGlobalSearch = memo(function PerpsGlobalSearch({
     const handleKeyDown = useCallback(
         (event: KeyboardEvent<HTMLInputElement>) => {
             if (event.key === 'Escape') {
+                // A search input clears itself on Escape, and that change would reopen the list.
+                event.preventDefault();
                 setOpen(false);
                 inputRef.current?.blur();
                 return;
@@ -163,6 +184,15 @@ export const PerpsGlobalSearch = memo(function PerpsGlobalSearch({
                         inputRef.current?.focus();
                     }}
                 />
+                {/* The shortcut hint steps aside once the box is in use. */}
+                {!open && !query ? (
+                    <kbd
+                        aria-hidden
+                        className="shrink-0 rounded border border-line px-1.5 font-sans text-xs leading-5 text-third max-md:hidden"
+                    >
+                        /
+                    </kbd>
+                ) : null}
             </div>
 
             {open ? (
