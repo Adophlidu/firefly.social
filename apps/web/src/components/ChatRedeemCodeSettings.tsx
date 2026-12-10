@@ -132,7 +132,7 @@ export const ChatRedeemCodeSettings = memo(function ChatRedeemCodeSettings({ onB
                     <Trans>Enter a code to add more AI usage.</Trans>
                 </p>
                 <ChatInviteCodeForm
-                    inline
+                    variant="settings"
                     inputLabel={t`Redeem code`}
                     placeholder={t`Enter code here`}
                     submitLabel={<Trans>Redeem</Trans>}
