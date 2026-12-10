@@ -297,6 +297,9 @@ msgstr "Denunciar a @{0}"
 msgid "Muted"
 msgstr "Silenciado"
 
+msgid "Failed to reset your computer."
+msgstr "No se pudo restablecer tu ordenador."
+
 msgid "Trades in the last hour compared with the hourly average of the past day"
 msgstr "Operaciones de la última hora frente al promedio por hora del último día"
 
@@ -684,6 +687,9 @@ msgstr "No se pudo seguir a @{handle} en X."
 msgid "The sign-in with X did not complete."
 msgstr "El inicio de sesión con X no se completó."
 
+msgid "Replaces it with a new computer. Clears a full disk; all files and installed software are deleted."
+msgstr "Lo sustituye por un ordenador nuevo. Libera un disco lleno; se eliminan todos los archivos y el software instalado."
+
 msgid "Comment on X always"
 msgstr "Comentar siempre en X"
 
@@ -892,6 +898,9 @@ msgstr "Transmisión no disponible."
 msgid "native token"
 msgstr "token nativo"
 
+msgid "All files and installed software on your computer will be permanently deleted and can't be recovered. Save anything you need to the file library first."
+msgstr "Todos los archivos y el software instalado en tu ordenador se eliminarán de forma permanente y no se podrán recuperar. Guarda antes en la biblioteca de archivos lo que necesites."
+
 msgid "No financial crime found."
 msgstr "No se detectó delito financiero."
 
@@ -969,6 +978,9 @@ msgstr "Firmar un mensaje"
 
 msgid "The token can be bought."
 msgstr "El token se puede comprar."
+
+msgid "Your computer is shared by all your chats. It's cleared after 30 days without use, so keep important files in the file library."
+msgstr "Todos tus chats comparten tu ordenador. Se vacía tras 30 días sin uso, así que guarda los archivos importantes en la biblioteca de archivos."
 
 msgid "Failed to like swap."
 msgstr "No se pudo dar Me gusta al intercambio."
@@ -1397,6 +1409,9 @@ msgstr "Liquidez"
 msgid "Name"
 msgstr "Nombre"
 
+msgid "Restart"
+msgstr "Reiniciar"
+
 msgid "Checking risk"
 msgstr "Comprobando riesgo"
 
@@ -1779,6 +1794,9 @@ msgstr "Ambos Equipos Matan al Dragón"
 
 msgid "Won"
 msgstr "Ganado"
+
+msgid "Computer"
+msgstr "Ordenador"
 
 msgid "Redeem code"
 msgstr "Código de canje"
@@ -2661,6 +2679,9 @@ msgstr "Tamaño"
 msgid "Block"
 msgstr "Bloque"
 
+msgid "Restart computer?"
+msgstr "¿Reiniciar el ordenador?"
+
 msgid "{token} at {price}"
 msgstr "{token} a {price}"
 
@@ -2783,6 +2804,9 @@ msgstr "Descarga tu memoria como un .zip de archivos Markdown."
 
 msgid "Connect Wallet"
 msgstr "Conectar billetera"
+
+msgid "Rebuild"
+msgstr "Reconstruir"
 
 msgid "Both Teams To Score - 1st Half"
 msgstr "Ambos equipos marcan - 1.ª parte"
@@ -3261,6 +3285,9 @@ msgstr "Avanza"
 
 msgid "Total Gains"
 msgstr "Ganancias Totales"
+
+msgid "Delete everything on your computer?"
+msgstr "¿Borrar todo lo que hay en tu ordenador?"
 
 msgid "Today"
 msgstr "Hoy"
@@ -5135,6 +5162,9 @@ msgstr "Equilibrado"
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "No se pudo seguir a {displayName} en {sourceName}."
 
+msgid "Computer restarted"
+msgstr "Ordenador reiniciado"
+
 msgid "<0/> Loading"
 msgstr "<0/> Cargando"
 
@@ -5764,6 +5794,9 @@ msgstr "Contraseña de la cuenta o de la aplicación"
 
 msgid "Total amount shared among all winners"
 msgstr "Cantidad total compartida entre todos los ganadores"
+
+msgid "Running tasks will be stopped. Your files are kept."
+msgstr "Las tareas en curso se detendrán. Tus archivos se conservan."
 
 msgid "Post details"
 msgstr "Detalles de la publicación"
@@ -6546,6 +6579,9 @@ msgstr "No se pudo cargar la vista previa"
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "Esta cuenta de Bluesky ya está vinculada a otra cuenta de Firefly."
 
+msgid "Computer rebuilt"
+msgstr "Ordenador reconstruido"
+
 msgid "Failed to send tip."
 msgstr "No se pudo enviar la propina."
 
@@ -6818,6 +6854,9 @@ msgstr "Truth Social"
 msgid "Expires {expiresLabel}"
 msgstr "Caduca el {expiresLabel}"
 
+msgid "Can't reset your computer right now. Try again later."
+msgstr "No se puede restablecer tu ordenador ahora mismo. Inténtalo más tarde."
+
 msgid "Connect an account"
 msgstr "Conectar una cuenta"
 
@@ -6948,6 +6987,9 @@ msgstr "Mostrar más tokens con saldos pequeños"
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
 msgstr "Miembro de <0>/{0}</0>"
+
+msgid "Running tasks will be stopped and you'll get a brand-new, empty computer."
+msgstr "Las tareas en curso se detendrán y tendrás un ordenador nuevo y vacío."
 
 msgid "24h Vol"
 msgstr "Vol 24h"
@@ -7402,6 +7444,9 @@ msgstr "Publicar tu respuesta"
 
 msgid "Final"
 msgstr "Final"
+
+msgid "Rebuild computer?"
+msgstr "¿Reconstruir el ordenador?"
 
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "Necesitas conectar tu cuenta de {sourceName} para usar esta función."
@@ -7893,6 +7938,9 @@ msgstr "Tono"
 msgid "Pending"
 msgstr "Pendiente"
 
+msgid "Fixes a stuck computer. Running tasks stop; your files are kept."
+msgstr "Soluciona un ordenador bloqueado. Las tareas en curso se detienen; tus archivos se conservan."
+
 msgid "Only people followed by the author can comment on this post."
 msgstr "Solo las personas a las que sigue el autor pueden comentar esta publicación."
 
@@ -8187,6 +8235,9 @@ msgstr "Buena respuesta"
 
 msgid "Ask about this token"
 msgstr "Pregunta sobre este token"
+
+msgid "You don't have a computer yet. Nothing to reset."
+msgstr "Todavía no tienes un ordenador. No hay nada que restablecer."
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "El propietario del contrato tiene restricciones sobre el periodo de enfriamiento de negociación."

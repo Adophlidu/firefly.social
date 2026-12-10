@@ -296,6 +296,9 @@ msgstr "Report @{0}"
 msgid "Muted"
 msgstr "Muted"
 
+msgid "Failed to reset your computer."
+msgstr "Failed to reset your computer."
+
 msgid "Trades in the last hour compared with the hourly average of the past day"
 msgstr "Trades in the last hour compared with the hourly average of the past day"
 
@@ -683,6 +686,9 @@ msgstr "Failed to follow @{handle} on X."
 msgid "The sign-in with X did not complete."
 msgstr "The sign-in with X did not complete."
 
+msgid "Replaces it with a new computer. Clears a full disk; all files and installed software are deleted."
+msgstr "Replaces it with a new computer. Clears a full disk; all files and installed software are deleted."
+
 msgid "Comment on X always"
 msgstr "Comment on X always"
 
@@ -891,6 +897,9 @@ msgstr "Stream unavailable."
 msgid "native token"
 msgstr "native token"
 
+msgid "All files and installed software on your computer will be permanently deleted and can't be recovered. Save anything you need to the file library first."
+msgstr "All files and installed software on your computer will be permanently deleted and can't be recovered. Save anything you need to the file library first."
+
 msgid "No financial crime found."
 msgstr "No financial crime found."
 
@@ -968,6 +977,9 @@ msgstr "Sign a message"
 
 msgid "The token can be bought."
 msgstr "The token can be bought."
+
+msgid "Your computer is shared by all your chats. It's cleared after 30 days without use, so keep important files in the file library."
+msgstr "Your computer is shared by all your chats. It's cleared after 30 days without use, so keep important files in the file library."
 
 msgid "Failed to like swap."
 msgstr "Failed to like swap."
@@ -1396,6 +1408,9 @@ msgstr "Liquidity"
 msgid "Name"
 msgstr "Name"
 
+msgid "Restart"
+msgstr "Restart"
+
 msgid "Checking risk"
 msgstr "Checking risk"
 
@@ -1778,6 +1793,9 @@ msgstr "Both Teams Slay Dragon"
 
 msgid "Won"
 msgstr "Won"
+
+msgid "Computer"
+msgstr "Computer"
 
 msgid "Redeem code"
 msgstr "Redeem code"
@@ -2660,6 +2678,9 @@ msgstr "Size"
 msgid "Block"
 msgstr "Block"
 
+msgid "Restart computer?"
+msgstr "Restart computer?"
+
 msgid "{token} at {price}"
 msgstr "{token} at {price}"
 
@@ -2782,6 +2803,9 @@ msgstr "Download your memory as a .zip of Markdown files."
 
 msgid "Connect Wallet"
 msgstr "Connect Wallet"
+
+msgid "Rebuild"
+msgstr "Rebuild"
 
 msgid "Both Teams To Score - 1st Half"
 msgstr "Both Teams To Score - 1st Half"
@@ -3260,6 +3284,9 @@ msgstr "Advancing"
 
 msgid "Total Gains"
 msgstr "Total Gains"
+
+msgid "Delete everything on your computer?"
+msgstr "Delete everything on your computer?"
 
 msgid "Today"
 msgstr "Today"
@@ -5134,6 +5161,9 @@ msgstr "Balanced"
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "Failed to follow {displayName} on {sourceName}."
 
+msgid "Computer restarted"
+msgstr "Computer restarted"
+
 msgid "<0/> Loading"
 msgstr "<0/> Loading"
 
@@ -5763,6 +5793,9 @@ msgstr "Account or App Password"
 
 msgid "Total amount shared among all winners"
 msgstr "Total amount shared among all winners"
+
+msgid "Running tasks will be stopped. Your files are kept."
+msgstr "Running tasks will be stopped. Your files are kept."
 
 msgid "Post details"
 msgstr "Post details"
@@ -6545,6 +6578,9 @@ msgstr "Failed to load preview"
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "This Bluesky account is already linked to another Firefly account."
 
+msgid "Computer rebuilt"
+msgstr "Computer rebuilt"
+
 msgid "Failed to send tip."
 msgstr "Failed to send tip."
 
@@ -6817,6 +6853,9 @@ msgstr "Truth Social"
 msgid "Expires {expiresLabel}"
 msgstr "Expires {expiresLabel}"
 
+msgid "Can't reset your computer right now. Try again later."
+msgstr "Can't reset your computer right now. Try again later."
+
 msgid "Connect an account"
 msgstr "Connect an account"
 
@@ -6947,6 +6986,9 @@ msgstr "Show more tokens with small balances"
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
 msgstr "Member of <0>/{0}</0>"
+
+msgid "Running tasks will be stopped and you'll get a brand-new, empty computer."
+msgstr "Running tasks will be stopped and you'll get a brand-new, empty computer."
 
 msgid "24h Vol"
 msgstr "24h Vol"
@@ -7401,6 +7443,9 @@ msgstr "Post your reply"
 
 msgid "Final"
 msgstr "Final"
+
+msgid "Rebuild computer?"
+msgstr "Rebuild computer?"
 
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "You need to connect your {sourceName} account to use this feature."
@@ -7892,6 +7937,9 @@ msgstr "Tone"
 msgid "Pending"
 msgstr "Pending"
 
+msgid "Fixes a stuck computer. Running tasks stop; your files are kept."
+msgstr "Fixes a stuck computer. Running tasks stop; your files are kept."
+
 msgid "Only people followed by the author can comment on this post."
 msgstr "Only people followed by the author can comment on this post."
 
@@ -8186,6 +8234,9 @@ msgstr "Good response"
 
 msgid "Ask about this token"
 msgstr "Ask about this token"
+
+msgid "You don't have a computer yet. Nothing to reset."
+msgstr "You don't have a computer yet. Nothing to reset."
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "The contract owner has restrictions on trading cooldown."

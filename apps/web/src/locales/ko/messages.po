@@ -293,6 +293,9 @@ msgstr "@{0} 신고"
 msgid "Muted"
 msgstr "숨겨짐"
 
+msgid "Failed to reset your computer."
+msgstr "컴퓨터를 초기화하지 못했습니다."
+
 msgid "Trades in the last hour compared with the hourly average of the past day"
 msgstr "최근 1시간 체결 건수와 지난 하루 시간당 평균의 비교"
 
@@ -679,6 +682,9 @@ msgstr "X에서 @{handle} 팔로우에 실패했습니다."
 msgid "The sign-in with X did not complete."
 msgstr "X 로그인이 완료되지 않았습니다."
 
+msgid "Replaces it with a new computer. Clears a full disk; all files and installed software are deleted."
+msgstr "새 컴퓨터로 교체합니다. 디스크가 가득 찼을 때 사용하세요. 모든 파일과 설치된 소프트웨어가 삭제됩니다."
+
 msgid "Comment on X always"
 msgstr "X에 항상 댓글 달기"
 
@@ -886,6 +892,9 @@ msgstr "스트림을 재생할 수 없습니다."
 msgid "native token"
 msgstr "네이티브 토큰"
 
+msgid "All files and installed software on your computer will be permanently deleted and can't be recovered. Save anything you need to the file library first."
+msgstr "컴퓨터의 모든 파일과 설치된 소프트웨어가 영구적으로 삭제되며 복구할 수 없습니다. 필요한 항목은 먼저 파일 라이브러리에 저장하세요."
+
 msgid "No financial crime found."
 msgstr "금융 범죄가 발견되지 않았습니다."
 
@@ -962,6 +971,9 @@ msgstr "메시지 서명"
 
 msgid "The token can be bought."
 msgstr "이 토큰은 구매할 수 있습니다."
+
+msgid "Your computer is shared by all your chats. It's cleared after 30 days without use, so keep important files in the file library."
+msgstr "컴퓨터는 모든 채팅에서 공유됩니다. 30일 동안 사용하지 않으면 비워지므로 중요한 파일은 파일 라이브러리에 보관하세요."
 
 msgid "Failed to like swap."
 msgstr "스왑 좋아요에 실패했습니다."
@@ -1388,6 +1400,9 @@ msgstr "유동성"
 msgid "Name"
 msgstr "이름"
 
+msgid "Restart"
+msgstr "다시 시작"
+
 msgid "Checking risk"
 msgstr "위험 확인 중"
 
@@ -1769,6 +1784,9 @@ msgstr "양 팀 드래곤 처치"
 
 msgid "Won"
 msgstr "승리"
+
+msgid "Computer"
+msgstr "컴퓨터"
 
 msgid "Redeem code"
 msgstr "코드 사용"
@@ -2649,6 +2667,9 @@ msgstr "수량"
 msgid "Block"
 msgstr "블록"
 
+msgid "Restart computer?"
+msgstr "컴퓨터를 다시 시작할까요?"
+
 msgid "{token} at {price}"
 msgstr "{token}, 체결가 {price}"
 
@@ -2771,6 +2792,9 @@ msgstr "메모리를 Markdown 파일 .zip으로 다운로드합니다."
 
 msgid "Connect Wallet"
 msgstr "지갑 연결"
+
+msgid "Rebuild"
+msgstr "재구성"
 
 msgid "Both Teams To Score - 1st Half"
 msgstr "양 팀 득점 - 전반"
@@ -3246,6 +3270,9 @@ msgstr "진출"
 
 msgid "Total Gains"
 msgstr "총 수익"
+
+msgid "Delete everything on your computer?"
+msgstr "컴퓨터의 모든 항목을 삭제할까요?"
 
 msgid "Today"
 msgstr "오늘"
@@ -5106,6 +5133,9 @@ msgstr "균형"
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "{sourceName}에서 {displayName}님을 팔로우하지 못했습니다."
 
+msgid "Computer restarted"
+msgstr "컴퓨터를 다시 시작했습니다"
+
 msgid "<0/> Loading"
 msgstr "<0/> 로딩 중"
 
@@ -5731,6 +5761,9 @@ msgstr "계정 또는 앱 비밀번호"
 
 msgid "Total amount shared among all winners"
 msgstr "모든 수령자가 나눠 가질 총 금액"
+
+msgid "Running tasks will be stopped. Your files are kept."
+msgstr "실행 중인 작업이 중단됩니다. 파일은 유지됩니다."
 
 msgid "Post details"
 msgstr "게시물 상세"
@@ -6508,6 +6541,9 @@ msgstr "미리보기를 불러오지 못했습니다"
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "이 Bluesky 계정은 이미 다른 Firefly 계정에 연결되어 있습니다."
 
+msgid "Computer rebuilt"
+msgstr "컴퓨터를 재구성했습니다"
+
 msgid "Failed to send tip."
 msgstr "팁 전송에 실패했습니다."
 
@@ -6778,6 +6814,9 @@ msgstr "Truth Social"
 msgid "Expires {expiresLabel}"
 msgstr "{expiresLabel}에 만료"
 
+msgid "Can't reset your computer right now. Try again later."
+msgstr "지금은 컴퓨터를 초기화할 수 없습니다. 잠시 후 다시 시도하세요."
+
 msgid "Connect an account"
 msgstr "계정 연결"
 
@@ -6908,6 +6947,9 @@ msgstr "소액 잔액 토큰 더 보기"
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
 msgstr "<0>/{0}</0> 멤버"
+
+msgid "Running tasks will be stopped and you'll get a brand-new, empty computer."
+msgstr "실행 중인 작업이 중단되고 비어 있는 새 컴퓨터로 바뀝니다."
 
 msgid "24h Vol"
 msgstr "24시간 거래량"
@@ -7361,6 +7403,9 @@ msgstr "답글 게시"
 
 msgid "Final"
 msgstr "결승"
+
+msgid "Rebuild computer?"
+msgstr "컴퓨터를 재구성할까요?"
 
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "이 기능을 사용하려면 {sourceName} 계정을 연결해야 합니다."
@@ -7851,6 +7896,9 @@ msgstr "어조"
 msgid "Pending"
 msgstr "대기 중"
 
+msgid "Fixes a stuck computer. Running tasks stop; your files are kept."
+msgstr "멈춘 컴퓨터를 복구합니다. 실행 중인 작업은 중단되고 파일은 유지됩니다."
+
 msgid "Only people followed by the author can comment on this post."
 msgstr "작성자가 팔로우한 사람만 이 게시물에 댓글을 달 수 있습니다."
 
@@ -8145,6 +8193,9 @@ msgstr "좋은 응답"
 
 msgid "Ask about this token"
 msgstr "이 토큰에 대해 질문하기"
+
+msgid "You don't have a computer yet. Nothing to reset."
+msgstr "아직 컴퓨터가 없습니다. 초기화할 필요가 없습니다."
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "컨트랙트 소유자에게 거래 쿨다운 제한이 있습니다."

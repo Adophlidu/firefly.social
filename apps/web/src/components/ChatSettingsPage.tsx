@@ -7,6 +7,7 @@ import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { useInterval } from '@dimensiondev/hooks/useInterval';
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { BrainIcon } from '@dimensiondev/icons/BrainIcon';
+import { DesktopIcon } from '@dimensiondev/icons/DesktopIcon';
 import { DocumentTextIcon } from '@dimensiondev/icons/DocumentTextIcon';
 import { GaugeIcon } from '@dimensiondev/icons/GaugeIcon';
 import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
@@ -38,6 +39,7 @@ import { memo, useEffect, useState } from 'react';
 import { changeCookies } from '#/actions/changeCookies.js';
 import { ChatAppearanceSettings } from '#/components/ChatAppearanceSettings.js';
 import { ChatArchivedSessions } from '#/components/ChatArchivedSessions.js';
+import { ChatComputerSettings } from '#/components/ChatComputerSettings.js';
 import { ChatConnectionsSettings } from '#/components/ChatConnectionsSettings.js';
 import { ChatMemorySettings } from '#/components/ChatMemorySettings.js';
 import { ChatRedeemCodeSettings } from '#/components/ChatRedeemCodeSettings.js';
@@ -59,6 +61,7 @@ import {
 import { enqueueInfoMessage, enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { invalidateAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
 import { useChatMonthlyUsage } from '#/hooks/useChatMonthlyUsage.js';
+import { useChatSandboxResetSupported } from '#/hooks/useChatSandboxReset.js';
 import { CHAT_SHARES_QUERY_KEY, invalidateChatSessions } from '#/hooks/useChatSessions.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { supportedLocales } from '#/i18n/core.js';
@@ -664,6 +667,7 @@ export const ChatSettingsContent = memo(function ChatSettingsContent({
     const { t } = useLingui();
     const [section, setSection] = useState<SettingsSection>(() => resolveSettingsSection(initialSection));
     const [query, setQuery] = useState('');
+    const sandboxResetSupported = useChatSandboxResetSupported();
 
     useEffect(() => {
         void invalidateAiQuota();
@@ -688,6 +692,8 @@ export const ChatSettingsContent = memo(function ChatSettingsContent({
                 // Skills is hidden in production until it's ready to ship.
                 ...(IS_PRODUCTION ? [] : [{ id: 'skills', icon: DocumentTextIcon, label: t`Skills` } as const]),
                 { id: 'connections', icon: LinkIcon, label: t`Connections` },
+                // Shown only where the agent gives each user one shared computer.
+                ...(sandboxResetSupported ? [{ id: 'computer', icon: DesktopIcon, label: t`Computer` } as const] : []),
             ],
         },
     ] as const;
@@ -759,6 +765,10 @@ export const ChatSettingsContent = memo(function ChatSettingsContent({
             ) : section === 'skills' ? (
                 <ChatSettingsPanel>
                     <ChatSkillsSettings />
+                </ChatSettingsPanel>
+            ) : section === 'computer' ? (
+                <ChatSettingsPanel>
+                    <ChatComputerSettings />
                 </ChatSettingsPanel>
             ) : section === 'connections' ? (
                 <ChatSettingsPanel>

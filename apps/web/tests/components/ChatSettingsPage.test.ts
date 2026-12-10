@@ -21,6 +21,7 @@ const {
     deleteAllChatSessions,
     invalidateChatSessions,
     invalidateQueries,
+    sandboxResetSupported,
 } = vi.hoisted(() => ({
     quota: { data: undefined as unknown, error: null as unknown, isLoading: false, refetch: vi.fn() },
     invalidateAiQuota: vi.fn(),
@@ -32,6 +33,7 @@ const {
     deleteAllChatSessions: vi.fn(),
     invalidateChatSessions: vi.fn(),
     invalidateQueries: vi.fn(),
+    sandboxResetSupported: { value: false },
 }));
 
 vi.mock('@lingui/core/macro', () => ({
@@ -54,6 +56,8 @@ vi.mock('#/components/ChatConnectionsSettings.js', () => ({
     ChatConnectionsSettings: () => 'connections-section',
 }));
 vi.mock('#/components/ChatSharedLinks.js', () => ({ ChatSharedLinks: () => 'shared-section' }));
+vi.mock('#/components/ChatComputerSettings.js', () => ({ ChatComputerSettings: () => 'computer-section' }));
+vi.mock('#/hooks/useChatSandboxReset.js', () => ({ useChatSandboxResetSupported: () => sandboxResetSupported.value }));
 vi.mock('#/helpers/enqueueMessage.js', () => ({ enqueueInfoMessage, enqueueSuccessMessage, enqueueMessageFromError }));
 vi.mock('#/controllers/openConfirmModal.js', () => ({ openAndWaitForCloseConfirmModal }));
 vi.mock('#/libs/ChatSessionsApi.js', () => ({ archiveAllChatSessions, deleteAllChatSessions }));
@@ -105,6 +109,7 @@ afterEach(() => {
     cleanup();
     vi.clearAllMocks();
     quota.data = undefined;
+    sandboxResetSupported.value = false;
     localStorage.clear();
 });
 
@@ -214,6 +219,17 @@ describe('ChatSettingsPage', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'Usage' }));
         expect(screen.getByRole('button', { name: 'Redeem' })).toBeTruthy();
+    });
+
+    test('shows Computer only when the agent supports resetting it', () => {
+        renderPage();
+        expect(screen.queryByRole('button', { name: 'Computer' })).toBeNull();
+        cleanup();
+
+        sandboxResetSupported.value = true;
+        renderPage();
+        fireEvent.click(screen.getByRole('button', { name: 'Computer' }));
+        expect(screen.getByText('computer-section')).toBeTruthy();
     });
 
     test('opens archived chats from Privacy and forwards its actions', () => {

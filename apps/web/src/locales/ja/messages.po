@@ -293,6 +293,9 @@ msgstr "@{0} を報告"
 msgid "Muted"
 msgstr "ミュート済み"
 
+msgid "Failed to reset your computer."
+msgstr "コンピューターのリセットに失敗しました。"
+
 msgid "Trades in the last hour compared with the hourly average of the past day"
 msgstr "直近1時間の取引件数と過去1日の1時間あたり平均との比較"
 
@@ -679,6 +682,9 @@ msgstr "X で @{handle} のフォローに失敗しました。"
 msgid "The sign-in with X did not complete."
 msgstr "Xでのサインインが完了しませんでした。"
 
+msgid "Replaces it with a new computer. Clears a full disk; all files and installed software are deleted."
+msgstr "新しいコンピューターに置き換えます。ディスクの空きがない場合に有効です。すべてのファイルとインストール済みのソフトウェアは削除されます。"
+
 msgid "Comment on X always"
 msgstr "Xに常にコメントする"
 
@@ -886,6 +892,9 @@ msgstr "ストリームを再生できません。"
 msgid "native token"
 msgstr "ネイティブトークン"
 
+msgid "All files and installed software on your computer will be permanently deleted and can't be recovered. Save anything you need to the file library first."
+msgstr "コンピューター上のすべてのファイルとインストール済みのソフトウェアが完全に削除され、復元できません。必要なものは先にファイルライブラリに保存してください。"
+
 msgid "No financial crime found."
 msgstr "金融犯罪は検出されませんでした。"
 
@@ -962,6 +971,9 @@ msgstr "メッセージに署名"
 
 msgid "The token can be bought."
 msgstr "このトークンは購入可能です。"
+
+msgid "Your computer is shared by all your chats. It's cleared after 30 days without use, so keep important files in the file library."
+msgstr "コンピューターはすべてのチャットで共有されます。30 日間使用しないと消去されるため、重要なファイルはファイルライブラリに保存してください。"
 
 msgid "Failed to like swap."
 msgstr "スワップへのいいねに失敗しました。"
@@ -1388,6 +1400,9 @@ msgstr "流動性"
 msgid "Name"
 msgstr "名前"
 
+msgid "Restart"
+msgstr "再起動"
+
 msgid "Checking risk"
 msgstr "リスクを確認中"
 
@@ -1769,6 +1784,9 @@ msgstr "両チームがドラゴンを討伐"
 
 msgid "Won"
 msgstr "勝利"
+
+msgid "Computer"
+msgstr "コンピューター"
 
 msgid "Redeem code"
 msgstr "引き換えコード"
@@ -2649,6 +2667,9 @@ msgstr "数量"
 msgid "Block"
 msgstr "ブロック"
 
+msgid "Restart computer?"
+msgstr "コンピューターを再起動しますか？"
+
 msgid "{token} at {price}"
 msgstr "{token}、約定価格 {price}"
 
@@ -2771,6 +2792,9 @@ msgstr "メモリを Markdown ファイルの .zip としてダウンロード�
 
 msgid "Connect Wallet"
 msgstr "ウォレットを接続"
+
+msgid "Rebuild"
+msgstr "再構築"
 
 msgid "Both Teams To Score - 1st Half"
 msgstr "両チーム得点 - 前半"
@@ -3246,6 +3270,9 @@ msgstr "勝ち上がり"
 
 msgid "Total Gains"
 msgstr "総利益"
+
+msgid "Delete everything on your computer?"
+msgstr "コンピューター上のすべてを削除しますか？"
 
 msgid "Today"
 msgstr "今日"
@@ -5106,6 +5133,9 @@ msgstr "バランス"
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "{sourceName} で {displayName} をフォローできませんでした。"
 
+msgid "Computer restarted"
+msgstr "コンピューターを再起動しました"
+
 msgid "<0/> Loading"
 msgstr "<0/> 読み込み中"
 
@@ -5731,6 +5761,9 @@ msgstr "アカウントまたはアプリパスワード"
 
 msgid "Total amount shared among all winners"
 msgstr "全当選者で共有する総額"
+
+msgid "Running tasks will be stopped. Your files are kept."
+msgstr "実行中のタスクは中断されます。ファイルは保持されます。"
 
 msgid "Post details"
 msgstr "投稿詳細"
@@ -6508,6 +6541,9 @@ msgstr "プレビューを読み込めませんでした"
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "この Bluesky アカウントは既に別の Firefly アカウントにリンクされています。"
 
+msgid "Computer rebuilt"
+msgstr "コンピューターを再構築しました"
+
 msgid "Failed to send tip."
 msgstr "チップの送信に失敗しました。"
 
@@ -6778,6 +6814,9 @@ msgstr "Truth Social"
 msgid "Expires {expiresLabel}"
 msgstr "有効期限 {expiresLabel}"
 
+msgid "Can't reset your computer right now. Try again later."
+msgstr "現在コンピューターをリセットできません。しばらくしてからもう一度お試しください。"
+
 msgid "Connect an account"
 msgstr "アカウントを連携"
 
@@ -6908,6 +6947,9 @@ msgstr "少額残高のトークンをもっと表示"
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
 msgstr "<0>/{0}</0> のメンバー"
+
+msgid "Running tasks will be stopped and you'll get a brand-new, empty computer."
+msgstr "実行中のタスクは中断され、新しい空のコンピューターに置き換わります。"
 
 msgid "24h Vol"
 msgstr "24時間取引量"
@@ -7361,6 +7403,9 @@ msgstr "返信を投稿"
 
 msgid "Final"
 msgstr "決勝"
+
+msgid "Rebuild computer?"
+msgstr "コンピューターを再構築しますか？"
 
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "この機能を使用するには {sourceName} アカウントを接続する必要があります。"
@@ -7851,6 +7896,9 @@ msgstr "トーン"
 msgid "Pending"
 msgstr "保留中"
 
+msgid "Fixes a stuck computer. Running tasks stop; your files are kept."
+msgstr "動かなくなったコンピューターを復旧します。実行中のタスクは中断され、ファイルは保持されます。"
+
 msgid "Only people followed by the author can comment on this post."
 msgstr "作者がフォローしている人のみがこの投稿にコメントできます。"
 
@@ -8145,6 +8193,9 @@ msgstr "良い回答"
 
 msgid "Ask about this token"
 msgstr "このトークンについて質問"
+
+msgid "You don't have a computer yet. Nothing to reset."
+msgstr "まだコンピューターがありません。リセットする必要はありません。"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "コントラクトオーナーは取引クールダウンに制限を設けています。"

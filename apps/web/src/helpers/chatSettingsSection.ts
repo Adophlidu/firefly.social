@@ -6,6 +6,7 @@ export const CHAT_SETTINGS_NAV_SECTIONS = [
     'privacy',
     'skills',
     'connections',
+    'computer',
 ] as const;
 
 export type ChatSettingsNavSection = (typeof CHAT_SETTINGS_NAV_SECTIONS)[number];
