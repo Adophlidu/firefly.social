@@ -20,11 +20,7 @@ import { FireflyAlreadyBoundError } from '#/constants/error.js';
 import { EMAIL_REGEX } from '#/constants/regexp.js';
 import { openBindConflictModal } from '#/controllers/openBindConflictModal.js';
 import { closeLoginModal } from '#/controllers/openLoginModal.js';
-import {
-    enqueueForbiddenMessage,
-    enqueueMessageFromError,
-    enqueueSuccessMessage,
-} from '#/helpers/enqueueMessage.js';
+import { enqueueForbiddenMessage, enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { createAccountByPasscode } from '#/providers/email/createAccountByPasscode.js';
 import type { ThirdPartySession } from '#/providers/third-party/Session.js';
 import { thirdPartySessionHolder } from '#/providers/third-party/SessionHolder.js';
