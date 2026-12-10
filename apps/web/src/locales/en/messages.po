@@ -1253,9 +1253,6 @@ msgstr "This event has ended.<0/>Stay tuned for what's next!"
 msgid "Edit TP/SL"
 msgstr "Edit TP/SL"
 
-msgid "Sorry, the email you entered is invalid"
-msgstr "Sorry, the email you entered is invalid"
-
 msgid "Interests"
 msgstr "Interests"
 
@@ -2933,6 +2930,9 @@ msgstr "Anonymous"
 msgid "Only club members can reply to this post."
 msgstr "Only club members can reply to this post."
 
+msgid "We sent a code to {email}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
+msgstr "We sent a code to {email}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
+
 #. placeholder {0}: ended.outcome
 msgid "Ended: <0>{0}</0> won"
 msgstr "Ended: <0>{0}</0> won"
@@ -3568,6 +3568,9 @@ msgstr "Saved {savedAt}"
 msgid "GIF by @{handle}"
 msgstr "GIF by @{handle}"
 
+msgid "Change email"
+msgstr "Change email"
+
 msgid "Theme"
 msgstr "Theme"
 
@@ -3741,9 +3744,6 @@ msgstr "Failed to sign in with Firefly Wallet."
 
 msgid "The passwords you entered don’t match. Please try again."
 msgstr "The passwords you entered don’t match. Please try again."
-
-msgid "One-time passcode sent to you"
-msgstr "One-time passcode sent to you"
 
 msgid "Failed to show more."
 msgstr "Failed to show more."
@@ -4788,6 +4788,9 @@ msgstr "No trending projects"
 msgid "GIF count limit reached"
 msgstr "GIF count limit reached"
 
+msgid "6-digit code"
+msgstr "6-digit code"
+
 msgid "Opening Firefly Wallet"
 msgstr "Opening Firefly Wallet"
 
@@ -4943,6 +4946,9 @@ msgstr "Like your prediction"
 
 msgid "Trading History"
 msgstr "Trading History"
+
+msgid "Enter a valid email address, like name@example.com"
+msgstr "Enter a valid email address, like name@example.com"
 
 msgid "Loading account data…"
 msgstr "Loading account data…"
@@ -5651,6 +5657,9 @@ msgstr "No financial crime involved."
 msgid "OKX API FAQ"
 msgstr "OKX API FAQ"
 
+msgid "Resend code"
+msgstr "Resend code"
+
 msgid "New skill"
 msgstr "New skill"
 
@@ -5845,9 +5854,6 @@ msgstr "Assuming circulating supply = total supply (includes locked, excludes bu
 
 msgid "Date"
 msgstr "Date"
-
-msgid "Resend"
-msgstr "Resend"
 
 msgid "Schedule Post"
 msgstr "Schedule Post"
@@ -6487,9 +6493,6 @@ msgstr "Inhibitor Handicap"
 msgid "No price history yet"
 msgstr "No price history yet"
 
-msgid "Sorry, the passcode you entered is invalid"
-msgstr "Sorry, the passcode you entered is invalid"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Your post will be shared anonymously through:<0/>X (Twitter): <1>@anoncast_</1><2/>Farcaster: <3>@anoncast</3> / <4>@anonworld</4><5>Limits: <6>{0} posts/day</6> with {1}-minute intervals (applies to posts, replies, and quotes).</5><7>Posts are anonymized using secure algorithms (takes a few minutes). Do not share sensitive content.</7>"
@@ -6550,6 +6553,9 @@ msgstr "Install Skill"
 
 msgid "ALL"
 msgstr "ALL"
+
+msgid "Send code"
+msgstr "Send code"
 
 msgid "About Mark"
 msgstr "About Mark"
@@ -7185,6 +7191,9 @@ msgstr "No mentions yet"
 msgid "Final review"
 msgstr "Final review"
 
+msgid "Resend in {secondsLeft}s"
+msgstr "Resend in {secondsLeft}s"
+
 msgid "Failed to unhide token."
 msgstr "Failed to unhide token."
 
@@ -7462,9 +7471,6 @@ msgstr "UID: {0}"
 
 msgid "Owner can set a different tax rate for every assigned address."
 msgstr "Owner can set a different tax rate for every assigned address."
-
-msgid "Sent to {sentTo}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
-msgstr "Sent to {sentTo}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
 
 msgid "Game Winner"
 msgstr "Game Winner"
@@ -7999,6 +8005,9 @@ msgstr "Total Games"
 
 msgid "Successfully bound Lens manager."
 msgstr "Successfully bound Lens manager."
+
+msgid "Enter the 6-digit code from the email"
+msgstr "Enter the 6-digit code from the email"
 
 msgid "Input {input} · Output {output} · Cached {cached}"
 msgstr "Input {input} · Output {output} · Cached {cached}"

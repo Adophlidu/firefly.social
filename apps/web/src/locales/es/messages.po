@@ -1254,9 +1254,6 @@ msgstr "Este evento ha terminado.<0/>¡Mantente atento a lo que sigue!"
 msgid "Edit TP/SL"
 msgstr "Editar TP/SL"
 
-msgid "Sorry, the email you entered is invalid"
-msgstr "Lo sentimos, el correo electrónico que ingresaste no es válido"
-
 msgid "Interests"
 msgstr "Intereses"
 
@@ -2934,6 +2931,9 @@ msgstr "Anónimo"
 msgid "Only club members can reply to this post."
 msgstr "Solo los miembros del club pueden responder a esta publicación."
 
+msgid "We sent a code to {email}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
+msgstr "Enviamos un código a {email}. Puede tardar hasta un minuto en llegar; si no lo ves, revisa la carpeta de spam."
+
 #. placeholder {0}: ended.outcome
 msgid "Ended: <0>{0}</0> won"
 msgstr "Finalizado: ganó <0>{0}</0>"
@@ -3569,6 +3569,9 @@ msgstr "Guardada el {savedAt}"
 msgid "GIF by @{handle}"
 msgstr ""
 
+msgid "Change email"
+msgstr "Cambiar correo"
+
 msgid "Theme"
 msgstr "Tema"
 
@@ -3742,9 +3745,6 @@ msgstr "No se pudo iniciar sesión con Firefly Wallet."
 
 msgid "The passwords you entered don’t match. Please try again."
 msgstr "Las contraseñas que ingresaste no coinciden. Por favor, inténtalo de nuevo."
-
-msgid "One-time passcode sent to you"
-msgstr "Código de un solo uso enviado a usted"
 
 msgid "Failed to show more."
 msgstr "No se pudo mostrar más."
@@ -4789,6 +4789,9 @@ msgstr "No hay proyectos en tendencia"
 msgid "GIF count limit reached"
 msgstr "Límite de GIF alcanzado"
 
+msgid "6-digit code"
+msgstr "Código de 6 dígitos"
+
 msgid "Opening Firefly Wallet"
 msgstr "Abriendo Cartera Firefly"
 
@@ -4944,6 +4947,9 @@ msgstr "Les gusta tu predicción"
 
 msgid "Trading History"
 msgstr "Historial de operaciones"
+
+msgid "Enter a valid email address, like name@example.com"
+msgstr "Introduce un correo válido, como name@example.com"
 
 msgid "Loading account data…"
 msgstr "Cargando datos de la cuenta…"
@@ -5652,6 +5658,9 @@ msgstr "No hay delitos financieros involucrados."
 msgid "OKX API FAQ"
 msgstr "Preguntas frecuentes sobre la API de OKX"
 
+msgid "Resend code"
+msgstr "Reenviar código"
+
 msgid "New skill"
 msgstr "Nueva habilidad"
 
@@ -5846,9 +5855,6 @@ msgstr "Suponiendo oferta en circulación = oferta total (incluye bloqueadas, ex
 
 msgid "Date"
 msgstr "Fecha"
-
-msgid "Resend"
-msgstr "Reenviar"
 
 msgid "Schedule Post"
 msgstr "Programar Publicación"
@@ -6488,9 +6494,6 @@ msgstr "Hándicap de inhibidores"
 msgid "No price history yet"
 msgstr "Aún no hay historial de precios"
 
-msgid "Sorry, the passcode you entered is invalid"
-msgstr "Lo sentimos, el código que ingresaste no es válido"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Your post will be shared anonymously through:<0/>X (Twitter): <1>@anoncast_</1><2/>Farcaster: <3>@anoncast</3> / <4>@anonworld</4><5>Limits: <6>{0} posts/day</6> with {1}-minute intervals (applies to posts, replies, and quotes).</5><7>Posts are anonymized using secure algorithms (takes a few minutes). Do not share sensitive content.</7>"
@@ -6551,6 +6554,9 @@ msgstr "Instalar habilidad"
 
 msgid "ALL"
 msgstr "TODOS"
+
+msgid "Send code"
+msgstr "Enviar código"
 
 msgid "About Mark"
 msgstr "Acerca del precio de marca"
@@ -7186,6 +7192,9 @@ msgstr "Aún no hay menciones"
 msgid "Final review"
 msgstr "Revisión final"
 
+msgid "Resend in {secondsLeft}s"
+msgstr "Reenviar en {secondsLeft} s"
+
 msgid "Failed to unhide token."
 msgstr "No se pudo mostrar el token."
 
@@ -7463,9 +7472,6 @@ msgstr "ID de usuario: {0}"
 
 msgid "Owner can set a different tax rate for every assigned address."
 msgstr "El propietario puede establecer una tasa impositiva distinta para cada dirección asignada."
-
-msgid "Sent to {sentTo}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
-msgstr "Enviado a {sentTo}. Puede tardar hasta un minuto en llegar; si no lo ves, revisa la carpeta de spam."
 
 msgid "Game Winner"
 msgstr "Ganador del juego"
@@ -8000,6 +8006,9 @@ msgstr "Juegos totales"
 
 msgid "Successfully bound Lens manager."
 msgstr "Administrador de Lens vinculado correctamente."
+
+msgid "Enter the 6-digit code from the email"
+msgstr "Introduce el código de 6 dígitos del correo"
 
 msgid "Input {input} · Output {output} · Cached {cached}"
 msgstr "Entrada {input} · Salida {output} · En caché {cached}"

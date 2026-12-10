@@ -1247,9 +1247,6 @@ msgstr "このイベントは終了しました。<0/>次のイベントをお�
 msgid "Edit TP/SL"
 msgstr "TP/SLを編集"
 
-msgid "Sorry, the email you entered is invalid"
-msgstr "入力したメールアドレスが無効です"
-
 msgid "Interests"
 msgstr "興味"
 
@@ -2921,6 +2918,9 @@ msgstr "匿名"
 msgid "Only club members can reply to this post."
 msgstr "クラブメンバーのみがこの投稿に返信できます。"
 
+msgid "We sent a code to {email}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
+msgstr "{email} にコードを送信しました。届くまで最大1分ほどかかる場合があります。見つからない場合は迷惑メールフォルダをご確認ください。"
+
 #. placeholder {0}: ended.outcome
 msgid "Ended: <0>{0}</0> won"
 msgstr "終了: <0>{0}</0> の勝利"
@@ -3553,6 +3553,9 @@ msgstr "{savedAt} に保存"
 msgid "GIF by @{handle}"
 msgstr ""
 
+msgid "Change email"
+msgstr "メールアドレスを変更"
+
 msgid "Theme"
 msgstr "テーマ"
 
@@ -3725,9 +3728,6 @@ msgstr "Firefly ウォレットでのログインに失敗しました。"
 
 msgid "The passwords you entered don’t match. Please try again."
 msgstr "入力したパスワードが一致しません。もう一度お試しください。"
-
-msgid "One-time passcode sent to you"
-msgstr "ワンタイムパスコードを送信しました"
 
 msgid "Failed to show more."
 msgstr "さらに表示できませんでした。"
@@ -4764,6 +4764,9 @@ msgstr "トレンドのプロジェクトはありません"
 msgid "GIF count limit reached"
 msgstr "GIF 数の上限に達しました"
 
+msgid "6-digit code"
+msgstr "6桁のコード"
+
 msgid "Opening Firefly Wallet"
 msgstr "Firefly ウォレットを開いています"
 
@@ -4918,6 +4921,9 @@ msgstr "あなたの予測にいいね"
 
 msgid "Trading History"
 msgstr "取引履歴"
+
+msgid "Enter a valid email address, like name@example.com"
+msgstr "name@example.com のような有効なメールアドレスを入力してください"
 
 msgid "Loading account data…"
 msgstr "アカウントデータを読み込み中…"
@@ -5619,6 +5625,9 @@ msgstr "金融犯罪は関与していません。"
 msgid "OKX API FAQ"
 msgstr "OKX API よくある質問"
 
+msgid "Resend code"
+msgstr "コードを再送信"
+
 msgid "New skill"
 msgstr "新しいスキル"
 
@@ -5813,9 +5822,6 @@ msgstr "流通供給量 = 総供給量と仮定（ロック分を含み、バー
 
 msgid "Date"
 msgstr "日付"
-
-msgid "Resend"
-msgstr "再送信"
 
 msgid "Schedule Post"
 msgstr "投稿を予約"
@@ -6451,9 +6457,6 @@ msgstr "インヒビターハンディキャップ"
 msgid "No price history yet"
 msgstr "価格履歴はまだありません"
 
-msgid "Sorry, the passcode you entered is invalid"
-msgstr "申し訳ありません。入力したパスコードは無効です"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Your post will be shared anonymously through:<0/>X (Twitter): <1>@anoncast_</1><2/>Farcaster: <3>@anoncast</3> / <4>@anonworld</4><5>Limits: <6>{0} posts/day</6> with {1}-minute intervals (applies to posts, replies, and quotes).</5><7>Posts are anonymized using secure algorithms (takes a few minutes). Do not share sensitive content.</7>"
@@ -6514,6 +6517,9 @@ msgstr "スキルをインストール"
 
 msgid "ALL"
 msgstr "すべて"
+
+msgid "Send code"
+msgstr "コードを送信"
 
 msgid "About Mark"
 msgstr "マーク価格について"
@@ -7145,6 +7151,9 @@ msgstr "まだメンションはありません"
 msgid "Final review"
 msgstr "最終レビュー"
 
+msgid "Resend in {secondsLeft}s"
+msgstr "{secondsLeft}秒後に再送信"
+
 msgid "Failed to unhide token."
 msgstr "トークンの非表示を解除できませんでした。"
 
@@ -7421,9 +7430,6 @@ msgstr "UID: {0}"
 
 msgid "Owner can set a different tax rate for every assigned address."
 msgstr "オーナーは各指定アドレスに異なる税率を設定できます。"
-
-msgid "Sent to {sentTo}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
-msgstr "{sentTo} に送信しました。届くまで最大 1 分ほどかかる場合があります。見当たらない場合は迷惑メールフォルダを確認してください。"
 
 msgid "Game Winner"
 msgstr "ゲームの勝者"
@@ -7958,6 +7964,9 @@ msgstr "合計ゲーム"
 
 msgid "Successfully bound Lens manager."
 msgstr "Lens マネージャーのバインドに成功しました。"
+
+msgid "Enter the 6-digit code from the email"
+msgstr "メールに記載された6桁のコードを入力してください"
 
 msgid "Input {input} · Output {output} · Cached {cached}"
 msgstr "入力 {input} · 出力 {output} · キャッシュ {cached}"

@@ -1247,9 +1247,6 @@ msgstr "此活動已結束。<0/>敬請期待後續動向！"
 msgid "Edit TP/SL"
 msgstr "編輯 TP/SL"
 
-msgid "Sorry, the email you entered is invalid"
-msgstr "抱歉，您輸入的電子郵件無效"
-
 msgid "Interests"
 msgstr "興趣"
 
@@ -2921,6 +2918,9 @@ msgstr "匿名"
 msgid "Only club members can reply to this post."
 msgstr "只有群組成員才能回覆此貼文。"
 
+msgid "We sent a code to {email}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
+msgstr "我們已向 {email} 傳送驗證碼。最多可能需要一分鐘送達；如果沒有收到，請檢查垃圾郵件資料夾。"
+
 #. placeholder {0}: ended.outcome
 msgid "Ended: <0>{0}</0> won"
 msgstr "已結束：<0>{0}</0> 勝出"
@@ -3553,6 +3553,9 @@ msgstr "儲存於 {savedAt}"
 msgid "GIF by @{handle}"
 msgstr ""
 
+msgid "Change email"
+msgstr "更換電子郵件"
+
 msgid "Theme"
 msgstr "主題"
 
@@ -3725,9 +3728,6 @@ msgstr "透過Firefly錢包登入失敗。"
 
 msgid "The passwords you entered don’t match. Please try again."
 msgstr "密碼錯誤，請重試。"
-
-msgid "One-time passcode sent to you"
-msgstr "已向您發送一次性驗證碼"
 
 msgid "Failed to show more."
 msgstr "顯示更多內容失敗。"
@@ -4764,6 +4764,9 @@ msgstr "暫無熱門項目"
 msgid "GIF count limit reached"
 msgstr "達到 GIF 數量上限"
 
+msgid "6-digit code"
+msgstr "6 位數驗證碼"
+
 msgid "Opening Firefly Wallet"
 msgstr "正在開啟 Firefly 錢包"
 
@@ -4918,6 +4921,9 @@ msgstr "喜歡您的預測"
 
 msgid "Trading History"
 msgstr "交易記錄"
+
+msgid "Enter a valid email address, like name@example.com"
+msgstr "請輸入有效的電子郵件地址，例如 name@example.com"
 
 msgid "Loading account data…"
 msgstr "正在載入帳戶資料…"
@@ -5619,6 +5625,9 @@ msgstr "未涉及金融犯罪"
 msgid "OKX API FAQ"
 msgstr "OKX API 常見問題"
 
+msgid "Resend code"
+msgstr "重新傳送驗證碼"
+
 msgid "New skill"
 msgstr "新增技能"
 
@@ -5813,9 +5822,6 @@ msgstr "假設流通量 = 總量（含鎖定部分，不含銷毀部分）"
 
 msgid "Date"
 msgstr "日期"
-
-msgid "Resend"
-msgstr "重新發布"
 
 msgid "Schedule Post"
 msgstr "預約貼文"
@@ -6451,9 +6457,6 @@ msgstr "抑制器讓分"
 msgid "No price history yet"
 msgstr "暫無價格歷史"
 
-msgid "Sorry, the passcode you entered is invalid"
-msgstr "抱歉，您輸入的驗證碼無效"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Your post will be shared anonymously through:<0/>X (Twitter): <1>@anoncast_</1><2/>Farcaster: <3>@anoncast</3> / <4>@anonworld</4><5>Limits: <6>{0} posts/day</6> with {1}-minute intervals (applies to posts, replies, and quotes).</5><7>Posts are anonymized using secure algorithms (takes a few minutes). Do not share sensitive content.</7>"
@@ -6514,6 +6517,9 @@ msgstr "安裝技能"
 
 msgid "ALL"
 msgstr "全部"
+
+msgid "Send code"
+msgstr "傳送驗證碼"
 
 msgid "About Mark"
 msgstr "關於標記價格"
@@ -7145,6 +7151,9 @@ msgstr "暫無提及"
 msgid "Final review"
 msgstr "最終審核"
 
+msgid "Resend in {secondsLeft}s"
+msgstr "{secondsLeft} 秒後重新傳送"
+
 msgid "Failed to unhide token."
 msgstr "取消隱藏代幣失敗。"
 
@@ -7421,9 +7430,6 @@ msgstr "UID: {0}"
 
 msgid "Owner can set a different tax rate for every assigned address."
 msgstr "擁有者可以為每個指定地址設定不同的稅率。"
-
-msgid "Sent to {sentTo}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
-msgstr "已傳送至 {sentTo}。郵件最多可能需要一分鐘才能送達；如未收到，請檢查垃圾郵件。"
 
 msgid "Game Winner"
 msgstr "單局勝者"
@@ -7958,6 +7964,9 @@ msgstr "總局數"
 
 msgid "Successfully bound Lens manager."
 msgstr "已成功綁定 Lens 管理器。"
+
+msgid "Enter the 6-digit code from the email"
+msgstr "請輸入郵件中的 6 位數驗證碼"
 
 msgid "Input {input} · Output {output} · Cached {cached}"
 msgstr "輸入 {input} · 輸出 {output} · 快取 {cached}"
