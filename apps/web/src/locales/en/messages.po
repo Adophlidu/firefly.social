@@ -80,6 +80,9 @@ msgstr "Send a tip"
 msgid "Invalid cast link."
 msgstr "Invalid cast link."
 
+msgid "Collapse info panel"
+msgstr "Collapse info panel"
+
 msgid "Sort by"
 msgstr "Sort by"
 
@@ -185,9 +188,6 @@ msgstr "Followed @{0} on {sourceName}"
 msgid "Edit & publish"
 msgstr "Edit & publish"
 
-msgid "Unpin {marketDisplayName}"
-msgstr "Unpin {marketDisplayName}"
-
 msgid "No quotes yet"
 msgstr "No quotes yet"
 
@@ -206,6 +206,9 @@ msgid "Follower"
 msgid_plural "Followers"
 msgstr[0] "Follower"
 msgstr[1] "Followers"
+
+msgid "No favorite markets yet"
+msgstr "No favorite markets yet"
 
 msgid "Failed to sign in."
 msgstr "Failed to sign in."
@@ -226,11 +229,17 @@ msgstr "Projects"
 msgid "Do you want to retry with the full or remaining content?"
 msgstr "Do you want to retry with the full or remaining content?"
 
+msgid "Leaderboard timeframe"
+msgstr "Leaderboard timeframe"
+
 msgid "Connected wallets"
 msgstr "Connected wallets"
 
 msgid "Stealing attack found."
 msgstr "Stealing attack found."
+
+msgid "Failed to load leaderboard"
+msgstr "Failed to load leaderboard"
 
 msgid "Please switch the wallet you want to connect"
 msgstr "Please switch the wallet you want to connect"
@@ -1057,6 +1066,9 @@ msgstr "{formatted} raw units"
 msgid "All outcomes"
 msgstr "All outcomes"
 
+msgid "Market Takes"
+msgstr "Market Takes"
+
 msgid "Failed to add wallet"
 msgstr "Failed to add wallet"
 
@@ -1361,6 +1373,9 @@ msgstr "Tokens"
 msgid "Tower Handicap"
 msgstr "Tower Handicap"
 
+msgid "Expand info panel"
+msgstr "Expand info panel"
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+unread+message%7D+other+%7B%23+unread+messages%7D%7D&pluralize_on=count
 msgid "# unread message"
 msgid_plural "# unread messages"
@@ -1460,6 +1475,9 @@ msgstr "Bookmarks"
 msgid "Under"
 msgstr "Under"
 
+msgid "No traders found"
+msgstr "No traders found"
+
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Binance BTC Long/Short Ratio (4h)"
 
@@ -1552,6 +1570,9 @@ msgstr "Delete memory “{title}”?"
 
 msgid "[Video]"
 msgstr "[Video]"
+
+msgid "Perps market search results"
+msgstr "Perps market search results"
 
 msgid "Document"
 msgstr "Document"
@@ -1996,6 +2017,9 @@ msgstr "Get Profile"
 msgid "Conversation with {panelTitle}"
 msgstr "Conversation with {panelTitle}"
 
+msgid "Add {coinDisplayName} to favorites"
+msgstr "Add {coinDisplayName} to favorites"
+
 msgid "Failed to load GIFs"
 msgstr "Failed to load GIFs"
 
@@ -2166,9 +2190,6 @@ msgstr "Edit margin"
 
 msgid "No activity yet"
 msgstr "No activity yet"
-
-msgid "Failed to pin market"
-msgstr "Failed to pin market"
 
 msgid "User Name is not available"
 msgstr "User Name is not available"
@@ -2608,6 +2629,9 @@ msgstr "View match"
 msgid "Failed to bookmark article."
 msgstr "Failed to bookmark article."
 
+msgid "Perps markets"
+msgstr "Perps markets"
+
 msgid "Transcript width"
 msgstr "Transcript width"
 
@@ -2623,6 +2647,9 @@ msgstr "Bracket"
 #. placeholder {0}: placement.rank
 msgid "#{0} Leaderboard"
 msgstr "#{0} Leaderboard"
+
+msgid "No recent trades"
+msgstr "No recent trades"
 
 msgid "Making 1 wallet lookup"
 msgstr "Making 1 wallet lookup"
@@ -2848,6 +2875,9 @@ msgstr[1] "# minutes left"
 msgid "Followed {0} of {1}. Try the rest again."
 msgstr "Followed {0} of {1}. Try the rest again."
 
+msgid "Hide order book"
+msgstr "Hide order book"
+
 msgid "No trades from people you follow yet"
 msgstr "No trades from people you follow yet"
 
@@ -3036,6 +3066,9 @@ msgstr "Move every chat to Archived chats."
 
 msgid "Sign in via Firefly App"
 msgstr "Sign in via Firefly App"
+
+msgid "Resize chart and account panel"
+msgstr "Resize chart and account panel"
 
 msgid "Failed to disconnect {displayName}"
 msgstr "Failed to disconnect {displayName}"
@@ -3785,9 +3818,6 @@ msgstr "The transaction is in progress."
 msgid "{teamName} 1H Totals"
 msgstr "{teamName} 1H Totals"
 
-msgid "Unpin {selectedMarketDisplayName}"
-msgstr "Unpin {selectedMarketDisplayName}"
-
 msgid "There is no proxy in the contract. The proxy contract means contract owner can modify the function of the token and possibly effect the price."
 msgstr "There is no proxy in the contract. The proxy contract means contract owner can modify the function of the token and possibly effect the price."
 
@@ -4117,6 +4147,9 @@ msgstr "Internal Server Error. Please try again later."
 msgid "Some search results could not be loaded."
 msgstr "Some search results could not be loaded."
 
+msgid "Price / 24h"
+msgstr "Price / 24h"
+
 msgid "No cybercrime involved."
 msgstr "No cybercrime involved."
 
@@ -4235,6 +4268,12 @@ msgstr "Trending"
 msgid "Post as"
 msgstr "Post as"
 
+msgid "Drag to resize, double-click to reset"
+msgstr "Drag to resize, double-click to reset"
+
+msgid "Sort leaderboard by"
+msgstr "Sort leaderboard by"
+
 msgid "New chat"
 msgstr "New chat"
 
@@ -4262,6 +4301,9 @@ msgstr "Data"
 
 msgid "Refresh QR code"
 msgstr "Refresh QR code"
+
+msgid "Sign in to view favorite markets"
+msgstr "Sign in to view favorite markets"
 
 msgid "Gasless"
 msgstr "Gasless"
@@ -4447,6 +4489,9 @@ msgstr "Used 1 tool"
 msgid "Sign in with recovery phrase"
 msgstr "Sign in with recovery phrase"
 
+msgid "Failed to add market to favorites"
+msgstr "Failed to add market to favorites"
+
 msgid "Recipient"
 msgstr "Recipient"
 
@@ -4578,6 +4623,9 @@ msgstr "Barrack Handicap"
 
 msgid "Decrypt"
 msgstr "Decrypt"
+
+msgid "Buy and sell ratio"
+msgstr "Buy and sell ratio"
 
 msgid "Sign to Confirm"
 msgstr "Sign to Confirm"
@@ -5035,9 +5083,6 @@ msgstr "<0>{0}</0> <1>reposted</1>"
 msgid "Followed /{0} on {sourceName}"
 msgstr "Followed /{0} on {sourceName}"
 
-msgid "Last Price"
-msgstr "Last Price"
-
 msgid "Collect Post"
 msgstr "Collect Post"
 
@@ -5173,6 +5218,9 @@ msgstr "Net Worth"
 msgid "Pinned"
 msgstr "Pinned"
 
+msgid "Loading leaderboard"
+msgstr "Loading leaderboard"
+
 msgid "This chat will move to Archived chats. You can still open it there."
 msgstr "This chat will move to Archived chats. You can still open it there."
 
@@ -5214,6 +5262,9 @@ msgstr "The contract owner may contain the authority to modify the transaction t
 
 msgid "All Wallets"
 msgstr "All Wallets"
+
+msgid "Remove {coinDisplayName} from favorites"
+msgstr "Remove {coinDisplayName} from favorites"
 
 msgid "Recovery phrase"
 msgstr "Recovery phrase"
@@ -5669,6 +5720,9 @@ msgstr "Failed to verify password."
 msgid "Any Player Rampage"
 msgstr "Any Player Rampage"
 
+msgid "Information panels"
+msgstr "Information panels"
+
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
 msgstr "{0} likes"
@@ -5713,6 +5767,9 @@ msgstr "Follow"
 
 msgid "Repost"
 msgstr "Repost"
+
+msgid "Failed to remove market from favorites"
+msgstr "Failed to remove market from favorites"
 
 msgid "Address verified on Farcaster"
 msgstr "Address verified on Farcaster"
@@ -5946,6 +6003,9 @@ msgstr "Chain ID"
 msgid "List Memories"
 msgstr "List Memories"
 
+msgid "Search Perps markets"
+msgstr "Search Perps markets"
+
 msgid "Connect the required social profile to select."
 msgstr "Connect the required social profile to select."
 
@@ -6039,9 +6099,6 @@ msgstr "Dex"
 
 msgid "Add another option"
 msgstr "Add another option"
-
-msgid "Pin {selectedMarketDisplayName}"
-msgstr "Pin {selectedMarketDisplayName}"
 
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} turned in"
@@ -6225,8 +6282,14 @@ msgstr[1] "# Attention items"
 msgid "Failed to load shared chats"
 msgstr "Failed to load shared chats"
 
+msgid "Favorite markets"
+msgstr "Favorite markets"
+
 msgid "Open Firefly App"
 msgstr "Open Firefly App"
+
+msgid "Perps market information"
+msgstr "Perps market information"
 
 msgid "Hide more comments"
 msgstr "Hide more comments"
@@ -6777,6 +6840,9 @@ msgstr "Korean Won (KRW)"
 msgid "Failed to switch account."
 msgstr "Failed to switch account."
 
+msgid "Add {selectedCoinDisplayName} to favorites"
+msgstr "Add {selectedCoinDisplayName} to favorites"
+
 msgid "Currency"
 msgstr "Currency"
 
@@ -7038,9 +7104,6 @@ msgid_plural "# Risky items"
 msgstr[0] "# Risky item"
 msgstr[1] "# Risky items"
 
-msgid "8h Funding"
-msgstr "8h Funding"
-
 msgid "{teamName} Totals"
 msgstr "{teamName} Totals"
 
@@ -7139,6 +7202,9 @@ msgstr "Reposts"
 
 msgid "Privacy"
 msgstr "Privacy"
+
+msgid "Market / Vol"
+msgstr "Market / Vol"
 
 msgid "<0/> and <1/> liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
 msgstr "<0/> and <1/> liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
@@ -7316,6 +7382,9 @@ msgstr "This wallet has been flagged as compromised. Please do not trust or inte
 msgid "Sold"
 msgstr "Sold"
 
+msgid "Remove {selectedCoinDisplayName} from favorites"
+msgstr "Remove {selectedCoinDisplayName} from favorites"
+
 msgid "Wallet"
 msgstr "Wallet"
 
@@ -7330,6 +7399,9 @@ msgstr "Failed to read avatar file, please try again."
 
 msgid "My Accounts"
 msgstr "My Accounts"
+
+msgid "Recent trades"
+msgstr "Recent trades"
 
 msgid "Telegram"
 msgstr "Telegram"
@@ -7548,6 +7620,9 @@ msgstr "Sold"
 msgid "swap.feed.action.swapped"
 msgstr "Swapped"
 
+msgid "Pnl"
+msgstr "Pnl"
+
 msgid "Users"
 msgstr "Users"
 
@@ -7591,9 +7666,6 @@ msgstr "Failed to reconnect. Please scan another QR code to establish a new conn
 
 msgid "Failed to delete chats."
 msgstr "Failed to delete chats."
-
-msgid "Pin {marketDisplayName}"
-msgstr "Pin {marketDisplayName}"
 
 msgid "Closed PNL"
 msgstr "Closed PNL"
@@ -7644,6 +7716,9 @@ msgstr "Remove Truth Social"
 
 msgid "Reports"
 msgstr "Reports"
+
+msgid "Market details"
+msgstr "Market details"
 
 msgid "The connection has timed out. Please try again later."
 msgstr "The connection has timed out. Please try again later."
@@ -7719,6 +7794,9 @@ msgstr "Post has been encrypted"
 
 msgid "Select market"
 msgstr "Select market"
+
+msgid "Leaderboard"
+msgstr "Leaderboard"
 
 msgid "firefly.eth swapped 1850 USDC for 0.5 ETH"
 msgstr "firefly.eth swapped 1850 USDC for 0.5 ETH"
@@ -8399,6 +8477,9 @@ msgstr "Nashor Handicap"
 msgid "Connected wallet"
 msgstr "Connected wallet"
 
+msgid "Failed to load recent trades"
+msgstr "Failed to load recent trades"
+
 msgid "Feed refreshed"
 msgstr "Feed refreshed"
 
@@ -8768,6 +8849,9 @@ msgstr "This grants {0} the right to move this token out of the wallet without a
 msgid "Search channel"
 msgstr "Search channel"
 
+msgid "Favorites"
+msgstr "Favorites"
+
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "This can’t be undone and you’ll lose your draft."
 
@@ -8837,6 +8921,9 @@ msgstr "Account Value"
 msgid "Continue"
 msgstr "Continue"
 
+msgid "Search Perps markets..."
+msgstr "Search Perps markets..."
+
 msgid "The scheduled time to send this post can be set up to 7 days in advance."
 msgstr "The scheduled time to send this post can be set up to 7 days in advance."
 
@@ -8888,6 +8975,9 @@ msgstr "Sell"
 
 msgid "Top 21-40"
 msgstr "Top 21-40"
+
+msgid "Show order book"
+msgstr "Show order book"
 
 msgid "Terms of Service"
 msgstr "Terms of Service"
@@ -8946,9 +9036,6 @@ msgstr "Approve {who} to spend an UNLIMITED amount of the token at {0}"
 
 msgid "No results for \"{keyword}\""
 msgstr "No results for \"{keyword}\""
-
-msgid "Ask AI"
-msgstr "Ask AI"
 
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
@@ -9164,6 +9251,9 @@ msgstr "Enter your username and password to sign in instantly"
 
 msgid "No one you follow has traded this token"
 msgstr "No one you follow has traded this token"
+
+msgid "Margin Used"
+msgstr "Margin Used"
 
 msgid "Failed to create schedule post."
 msgstr "Failed to create schedule post."
@@ -9385,11 +9475,11 @@ msgstr "Show only the reply, with one line of progress while it works"
 msgid "Tip liked."
 msgstr "Tip liked."
 
-msgid "Failed to unpin market"
-msgstr "Failed to unpin market"
-
 msgid "Trades"
 msgstr "Trades"
+
+msgid "Loading recent trades"
+msgstr "Loading recent trades"
 
 msgid "Unmute video"
 msgstr "Unmute video"
@@ -9467,9 +9557,6 @@ msgstr "<0>change</0> wallet or <1>sign up</1> on Firefly"
 
 msgid "View engagements"
 msgstr "View engagements"
-
-msgid "Search markets"
-msgstr "Search markets"
 
 #. placeholder {0}: token.amount ? formatTokenItemAmount(token.amount) : '-'
 #. placeholder {1}: token.symbol?.toUpperCase()

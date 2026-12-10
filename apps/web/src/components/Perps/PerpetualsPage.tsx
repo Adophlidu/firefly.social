@@ -1,7 +1,13 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
+import { PageRoute } from '@dimensiondev/enums';
+import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
+import { ChevronDoubleLeftIcon } from '@dimensiondev/icons/ChevronDoubleLeftIcon';
+import { ChevronDoubleRightIcon } from '@dimensiondev/icons/ChevronDoubleRightIcon';
+import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
+import { OrderBookIcon } from '@dimensiondev/icons/OrderBookIcon';
 import {
     encodePerpsIntent,
     IframeBridgeMethod,
@@ -14,9 +20,11 @@ import {
 } from '@dimensiondev/iframe-bridge';
 import { formatPerpsFunding, formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
 import { type PerpsAddress, usePerpsClient } from '@dimensiondev/perps-react';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { PerpsMetric } from '@dimensiondev/ui/PerpsMetric';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -24,10 +32,21 @@ import { useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import { useSearchParams } from 'next/navigation.js';
 import { useQueryState } from 'nuqs';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+    type CSSProperties,
+    type KeyboardEvent as ReactKeyboardEvent,
+    memo,
+    type PointerEvent as ReactPointerEvent,
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+} from 'react';
 
 import { AskChatButton } from '#/components/AskChatButton.js';
-import { toPerpsMarketDisplayName, toRawPerpsMarketName } from '#/components/Perps/marketSelection.js';
+import { usePerpsFavorites } from '#/components/Perps/hooks/usePerpsFavorites.js';
+import { toPerpsCoinDisplayName, toRawPerpsMarketName } from '#/components/Perps/marketSelection.js';
 import { createPerpsOrderBookIntent } from '#/components/Perps/orderBookIntent.js';
 import { PerpsAccountHeader } from '#/components/Perps/PerpsAccountHeader.js';
 import { PerpsAccountPanels } from '#/components/Perps/PerpsAccountPanels.js';
@@ -38,19 +57,32 @@ import {
     resolvePerpsMarketPath,
 } from '#/components/Perps/perpsAccountTab.js';
 import { PerpsChart } from '#/components/Perps/PerpsChart.js';
+import { PerpsCompactLeaderboard } from '#/components/Perps/PerpsCompactLeaderboard.js';
+import { PerpsGlobalSearch } from '#/components/Perps/PerpsGlobalSearch.js';
 import { PerpsHotMarkets } from '#/components/Perps/PerpsHotMarkets.js';
 import { fetchPerpsHotMarkets, PERPS_HOT_MARKETS_REFRESH_MS } from '#/components/Perps/perpsHotMarketsQuery.js';
+import { PerpsInfoPanel } from '#/components/Perps/PerpsInfoPanel.js';
+import {
+    type PerpsInfoTab,
+    readPerpsLayoutPreferences,
+    writePerpsLayoutPreferences,
+} from '#/components/Perps/perpsLayoutPreferences.js';
+import { PerpsLiveTradesPanel } from '#/components/Perps/PerpsLiveTradesPanel.js';
 import { PerpsMarketSelector } from '#/components/Perps/PerpsMarketSelector.js';
 import { formatPerpsMarketUsd } from '#/components/Perps/perpsNumberPresentation.js';
 import { PerpsOrderBook } from '#/components/Perps/PerpsOrderBook.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { PerpsRollingNumber } from '#/components/Perps/PerpsRollingNumber.js';
+import { PerpsTakes } from '#/components/Perps/PerpsTakes.js';
 import { perpsTradeParser } from '#/components/Perps/perpsTradeParam.js';
 import { usePerpsAccountSubscriptions } from '#/components/Perps/usePerpsAccountSubscriptions.js';
 import { usePerpsMarketData } from '#/components/Perps/usePerpsMarketData.js';
 import { usePerpsMutationSubscriber } from '#/components/Perps/usePerpsMutationSubscriber.js';
+import { TakesFilterButton } from '#/components/Takes/TakesFilterButton.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { openLoginModal } from '#/controllers/openLoginModal.js';
+import { markOrderPanelOpenedByTerminal } from '#/helpers/perpsOrderPanel.js';
 import { perpsToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
@@ -65,10 +97,32 @@ import {
 } from '#/providers/telemetry/capturePerpsEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
-type WorkspaceTab = 'chart' | 'order-book' | 'details';
+type WorkspaceTab = 'chart' | 'order-book' | 'trades' | 'takes' | 'leaderboard' | 'details';
+
+const ACCOUNT_PANEL_HEIGHT_STORAGE_KEY = 'firefly:perps:account-panel-height';
+const DEFAULT_ACCOUNT_PANEL_HEIGHT = 200;
+const MIN_ACCOUNT_PANEL_HEIGHT = 140;
+/** From here the page is the terminal (PerpsResponsive.module.css), with a column for the open order panel. */
+const ORDER_PANEL_COLUMN_QUERY = '(min-width: 1280px)';
+/** From here the chart keeps a useful width with the order book and the order panel both open. */
+const ORDER_BOOK_DEFAULT_OPEN_QUERY = '(min-width: 1680px)';
+/** Under this width the info panel yields to the open order panel. */
+const NARROW_TERMINAL_QUERY = '(max-width: 1679px)';
+/** From here the terminal opens the order panel by itself: narrower, the chart would be left too little. */
+const ORDER_PANEL_AUTO_OPEN_QUERY = '(min-width: 1440px)';
+const MIN_WORKSPACE_HEIGHT = 260;
+const MARKET_BAR_HEIGHT = 56;
+
+function clampAccountPanelHeight(height: number, containerHeight?: number) {
+    const maxHeight = containerHeight
+        ? Math.max(MIN_ACCOUNT_PANEL_HEIGHT, containerHeight - MARKET_BAR_HEIGHT - MIN_WORKSPACE_HEIGHT)
+        : 520;
+    return Math.round(Math.min(maxHeight, Math.max(MIN_ACCOUNT_PANEL_HEIGHT, height)));
+}
 
 interface Props {
     coin: string;
@@ -251,20 +305,39 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
     const searchParams = useSearchParams();
     const { updateSidebarOpen } = useNavigatorState();
     const openFireflyWalletWhenReady = useOpenFireflyWalletWhenReady();
-    const selectedMarketDisplayName = toPerpsMarketDisplayName(selectedCoin);
+    const selectedCoinDisplayName = toPerpsCoinDisplayName(selectedCoin);
     const { coinInfo, isLoading: isMarketsLoading, markets, rawCoin, error } = usePerpsMarketData(selectedCoin);
     const { evm: privyEvmAddress } = usePrivyAddresses();
     const accountAddress = privyEvmAddress as PerpsAddress | undefined;
     const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('chart');
+    const [infoPanelOpen, setInfoPanelOpen] = useState(true);
+    const [infoTab, setInfoTab] = useState<PerpsInfoTab>('markets');
+    const [orderBookOpen, setOrderBookOpen] = useState(false);
+    const [accountPanelHeight, setAccountPanelHeight] = useState(DEFAULT_ACCOUNT_PANEL_HEIGHT);
+    const [isResizingAccountPanel, setIsResizingAccountPanel] = useState(false);
+    const tradingColumnRef = useRef<HTMLDivElement>(null);
+    const resizeDragRef = useRef<{ startY: number; startHeight: number; latestHeight: number } | null>(null);
     const [accountTab, setAccountTab] = useQueryState('accountTab', perpsAccountTabParser);
     const [tradeSide, setTradeSide] = useQueryState('trade', perpsTradeParser);
     const isLogin = useIsLoginFirefly();
-    const [selectedFavorite, setSelectedFavorite] = useState(false);
+    const {
+        favorites,
+        isFavorite,
+        isLoggedIn: isFavoritesLoggedIn,
+        isPending: isFavoritePending,
+        toggleFavorite,
+    } = usePerpsFavorites();
+    const selectedFavorite = isFavorite(selectedCoin);
     const tradeBarRef = useRef<HTMLDivElement>(null);
     useMobileBottomBarInset(tradeBarRef);
     const telemetryMaxLeverage = coinInfo?.maxLeverage;
     const telemetryToken = formatPerpsTelemetryToken(selectedCoin, telemetryMaxLeverage);
     const telemetrySource = parsePerpsMarketSource(searchParams.get('source'));
+
+    // Legacy ?accountTab=comments deep links open the Takes tab in the left info panel (desktop)
+    // and workspace tabs (mobile), while the bottom account panel stays on a trading tab.
+    const resolvedAccountTab: PerpsAccountTab = accountTab === PERPS_TAKES_TAB ? 'positions' : accountTab;
+
     const annotationQuery = useQuery({
         queryKey: ['hyperliquid', 'perp-annotation', rawCoin],
         queryFn: ({ signal }) => client.info.perpAnnotation({ coin: rawCoin }, signal),
@@ -316,7 +389,6 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
 
     useEffect(() => {
         if (!accountAddress) return;
-        // Comments has no per-tab analytics; only the trading tabs report.
         if (accountTab === PERPS_TAKES_TAB) return;
         const eventId =
             accountTab === 'positions'
@@ -331,9 +403,9 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
         (coin: string) => {
             const nextSearchParams = new URLSearchParams(searchParams);
             nextSearchParams.set('source', 'perps detail');
-            router.replace(resolvePerpsMarketPath(coin, accountTab, nextSearchParams));
+            router.replace(resolvePerpsMarketPath(coin, resolvedAccountTab, nextSearchParams));
         },
-        [accountTab, router, searchParams],
+        [resolvedAccountTab, router, searchParams],
     );
 
     const handleWalletIntent = useCallback(
@@ -448,9 +520,7 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
         [handleWalletIntent, selectedCoin, selectedFavorite],
     );
 
-    // Tell the wallet which market this page shows, on arrival and on every switch. An order form
-    // left open on another market follows; any other wallet page ignores it. Sent only once the
-    // wallet can receive it: before that there is no open form to correct.
+    // Tell the wallet which market this page shows, on arrival and on every switch.
     const isWalletAuthorized = useFireflyWalletStore((state) => state.isAuthorized);
     useEffect(() => {
         if (!isWalletAuthorized) return;
@@ -465,13 +535,9 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                 { type: data.type, data },
                 { targetIframeId: FIREFLY_WALLET_IFRAME_ID },
             )
-            // A wallet deployed before this message existed rejects it; nothing here depends on the answer.
             .catch(() => {});
     }, [isWalletAuthorized, selectedCoin, selectedFavorite]);
 
-    // A shared ?trade=long|short link opens the order form on that side. A signed-out visitor
-    // sees the market first; the form opens once they have signed in. The param is consumed
-    // once, so a reload or a market switch does not reopen the form.
     const consumedTradeSideRef = useRef(false);
     useEffect(() => {
         if (!tradeSide || !isLogin || consumedTradeSideRef.current) return;
@@ -480,14 +546,13 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
         if (tradeSide === 'long') buyIntent();
         else sellIntent();
     }, [buyIntent, isLogin, sellIntent, setTradeSide, tradeSide]);
-    // Next hides this page instead of unmounting it, so the next visit's link needs a fresh guard. Not
-    // reset when the param clears: it flips back for a moment while the URL updates.
     useEffect(
         () => () => {
             consumedTradeSideRef.current = false;
         },
         [],
     );
+
     const handleOrderBookPriceSelect = useCallback(
         (limitPrice: string, side: 'ask' | 'bid') =>
             void handleWalletIntent(
@@ -501,12 +566,227 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
         [handleWalletIntent, selectedCoin, selectedFavorite],
     );
 
+    const toggleOrderBook = useCallback(() => {
+        setOrderBookOpen((current) => {
+            writePerpsLayoutPreferences({ orderBookOpen: !current });
+            return !current;
+        });
+    }, []);
+
+    // Below this width the info panel, the chart and the order panel do not fit side by side: while
+    // the order panel is open the info panel steps aside, unless the trader asks for it back.
+    const isOrderPanelOpen = useGlobalState.use.fireflyWalletIsOpen();
+    const isNarrowTerminal = useMediaQuery(NARROW_TERMINAL_QUERY);
+    const [infoPanelKept, setInfoPanelKept] = useState(false);
+    const isInfoPanelSqueezed = isOrderPanelOpen && isNarrowTerminal && !infoPanelKept;
+    const infoPanelShown = infoPanelOpen && !isInfoPanelSqueezed;
+    useEffect(() => {
+        if (!isOrderPanelOpen) setInfoPanelKept(false);
+    }, [isOrderPanelOpen]);
+    const toggleInfoPanel = useCallback(() => {
+        if (isInfoPanelSqueezed) {
+            setInfoPanelKept(true);
+            setInfoPanelOpen(true);
+            return;
+        }
+        setInfoPanelOpen((current) => {
+            writePerpsLayoutPreferences({ infoPanelOpen: !current });
+            return !current;
+        });
+    }, [isInfoPanelSqueezed]);
+
+    const handleInfoTabChange = useCallback((tab: PerpsInfoTab) => {
+        setInfoTab(tab);
+        writePerpsLayoutPreferences({ infoTab: tab });
+    }, []);
+
+    // The panels come back the way the trader left them. Without a saved choice the order book
+    // opens only where the chart stays wide next to it.
+    useEffect(() => {
+        const saved = readPerpsLayoutPreferences();
+        if (saved.infoPanelOpen !== undefined) setInfoPanelOpen(saved.infoPanelOpen);
+        if (saved.infoTab) setInfoTab(saved.infoTab);
+        setOrderBookOpen(saved.orderBookOpen ?? window.matchMedia(ORDER_BOOK_DEFAULT_OPEN_QUERY).matches);
+    }, []);
+    // Declared after the restore above on purpose: both run when the page is shown, and the link wins.
+    useEffect(() => {
+        if (accountTab !== PERPS_TAKES_TAB || !FEATURE_FLAGS.takes) return;
+        setInfoPanelOpen(true);
+        setInfoTab('takes');
+        setWorkspaceTab('takes');
+    }, [accountTab]);
+
+    // On a wide screen the order panel is part of the terminal: it opens with the page, on the
+    // order form of this market, until the trader closes it there. A `?trade=` link opens it itself.
+    const wasOrderPanelOpenRef = useRef(isOrderPanelOpen);
+    const orderPanelOpenTriedRef = useRef(false);
+    useEffect(() => {
+        // A hidden page is shown again with its refs intact, and the drawer may have changed meanwhile.
+        wasOrderPanelOpenRef.current = useGlobalState.getState().fireflyWalletIsOpen;
+        return () => {
+            // Let the page open the panel once more the next time it is shown.
+            orderPanelOpenTriedRef.current = false;
+        };
+    }, []);
+    useEffect(() => {
+        if (orderPanelOpenTriedRef.current || !isLogin || !accountAddress || tradeSide) return;
+        orderPanelOpenTriedRef.current = true;
+        if (!window.matchMedia(ORDER_PANEL_AUTO_OPEN_QUERY).matches) return;
+        if (readPerpsLayoutPreferences().orderPanelClosed) return;
+        if (useGlobalState.getState().fireflyWalletIsOpen) return;
+        markOrderPanelOpenedByTerminal(true);
+        buyIntent();
+    }, [accountAddress, buyIntent, isLogin, tradeSide]);
+    useEffect(() => {
+        // This render can be behind the store (the effect above has just opened the drawer, or the
+        // page is being shown again): the render that follows carries the real change.
+        if (useGlobalState.getState().fireflyWalletIsOpen !== isOrderPanelOpen) return;
+        if (wasOrderPanelOpenRef.current === isOrderPanelOpen) return;
+        wasOrderPanelOpenRef.current = isOrderPanelOpen;
+        if (!window.location.pathname.includes(PageRoute.Perpetuals)) return;
+        if (!isOrderPanelOpen) {
+            markOrderPanelOpenedByTerminal(false);
+            return;
+        }
+        // Opening it is a choice to have it. Closing is remembered where the trader does it (the
+        // drawer's own button): a filled order, the composer and a route change close it too.
+        if (window.matchMedia(ORDER_PANEL_COLUMN_QUERY).matches) {
+            writePerpsLayoutPreferences({ orderPanelClosed: false });
+        }
+    }, [isOrderPanelOpen]);
+
+    useEffect(() => {
+        try {
+            const saved = Number(window.localStorage.getItem(ACCOUNT_PANEL_HEIGHT_STORAGE_KEY));
+            if (Number.isFinite(saved) && saved >= MIN_ACCOUNT_PANEL_HEIGHT) {
+                setAccountPanelHeight(clampAccountPanelHeight(saved, tradingColumnRef.current?.clientHeight));
+                setIsAccountPanelSized(true);
+            }
+        } catch {
+            // Ignore storage access failures in restricted environments.
+        }
+    }, []);
+
+    // An empty account panel shrinks to its minimum until the trader sizes it; a drag or an arrow
+    // key starts from the height on screen, which is then theirs.
+    const [isAccountPanelSized, setIsAccountPanelSized] = useState(false);
+    const accountPanelSlotRef = useRef<HTMLDivElement>(null);
+    const readAccountPanelHeight = useCallback(
+        () => Math.round(accountPanelSlotRef.current?.getBoundingClientRect().height ?? accountPanelHeight),
+        [accountPanelHeight],
+    );
+    const persistAccountPanelHeight = useCallback((height: number) => {
+        setIsAccountPanelSized(true);
+
+        try {
+            window.localStorage.setItem(ACCOUNT_PANEL_HEIGHT_STORAGE_KEY, String(height));
+        } catch {
+            // Ignore storage access failures.
+        }
+    }, []);
+
+    const handleResizePointerDown = useCallback(
+        (event: ReactPointerEvent<HTMLDivElement>) => {
+            event.preventDefault();
+            event.currentTarget.setPointerCapture(event.pointerId);
+            const height = readAccountPanelHeight();
+            resizeDragRef.current = { startY: event.clientY, startHeight: height, latestHeight: height };
+            setAccountPanelHeight(height);
+            setIsAccountPanelSized(true);
+            setIsResizingAccountPanel(true);
+        },
+        [readAccountPanelHeight],
+    );
+
+    const handleResizePointerMove = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
+        const drag = resizeDragRef.current;
+        if (!drag) return;
+        const containerHeight = tradingColumnRef.current?.clientHeight;
+        const nextHeight = clampAccountPanelHeight(drag.startHeight + (drag.startY - event.clientY), containerHeight);
+        drag.latestHeight = nextHeight;
+        setAccountPanelHeight(nextHeight);
+    }, []);
+
+    const handleResizePointerEnd = useCallback(
+        (event: ReactPointerEvent<HTMLDivElement>) => {
+            const drag = resizeDragRef.current;
+            if (!drag) return;
+            resizeDragRef.current = null;
+            if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+                event.currentTarget.releasePointerCapture(event.pointerId);
+            }
+            setIsResizingAccountPanel(false);
+            persistAccountPanelHeight(drag.latestHeight);
+        },
+        [persistAccountPanelHeight],
+    );
+
+    const handleResizeReset = useCallback(() => {
+        const nextHeight = clampAccountPanelHeight(
+            DEFAULT_ACCOUNT_PANEL_HEIGHT,
+            tradingColumnRef.current?.clientHeight,
+        );
+        setAccountPanelHeight(nextHeight);
+        setIsAccountPanelSized(false);
+
+        try {
+            window.localStorage.removeItem(ACCOUNT_PANEL_HEIGHT_STORAGE_KEY);
+        } catch {
+            // Ignore storage access failures.
+        }
+    }, []);
+
+    const handleResizeKeyDown = useCallback(
+        (event: ReactKeyboardEvent<HTMLDivElement>) => {
+            const containerHeight = tradingColumnRef.current?.clientHeight;
+            if (event.key === 'ArrowUp') {
+                event.preventDefault();
+                const next = clampAccountPanelHeight(readAccountPanelHeight() + 24, containerHeight);
+                setAccountPanelHeight(next);
+                persistAccountPanelHeight(next);
+            } else if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                const next = clampAccountPanelHeight(readAccountPanelHeight() - 24, containerHeight);
+                setAccountPanelHeight(next);
+                persistAccountPanelHeight(next);
+            } else if (event.key === 'Enter' || event.key === 'Home') {
+                event.preventDefault();
+                handleResizeReset();
+            }
+        },
+        [handleResizeReset, persistAccountPanelHeight, readAccountPanelHeight],
+    );
+
+    const mobileWorkspaceTabs = useMemo(
+        () => [
+            { id: 'chart' as const, label: <Trans>Chart</Trans>, controls: 'perps-chart-panel' },
+            { id: 'order-book' as const, label: <Trans>Order Book</Trans>, controls: 'perps-order-book-panel' },
+            { id: 'trades' as const, label: <Trans>Trades</Trans>, controls: 'perps-trades-panel' },
+            ...(FEATURE_FLAGS.takes
+                ? [{ id: 'takes' as const, label: <Trans>Takes</Trans>, controls: 'perps-takes-panel' }]
+                : []),
+            { id: 'leaderboard' as const, label: <Trans>Leaderboard</Trans>, controls: 'perps-leaderboard-panel' },
+            { id: 'details' as const, label: <Trans>Details</Trans>, controls: 'perps-details-panel' },
+        ],
+        [],
+    );
+
+    const globalSearchProps = {
+        markets,
+        selectedCoin,
+        favorites,
+        favoriteDisabled: isFavoritePending,
+        isLoading: isMarketsLoading,
+        onSelect: handleSelectMarket,
+        onToggleFavorite: toggleFavorite,
+    };
+
     return (
         <div className={styles.shell}>
-            <div className={cn(styles.page, 'min-h-screen w-full overflow-x-hidden bg-primaryBottom text-main')}>
-                <header className={cn(styles.pageHeader, 'flex items-center justify-between')}>
+            <div className={cn(styles.page, 'min-h-screen w-full overflow-x-clip bg-primaryBottom text-main')}>
+                <header className={cn(styles.pageHeader, 'flex items-center justify-between border-b border-line')}>
                     {/* Phones only: (perps) has no NavigatorBar, so open the drawer like Settings/Chat. */}
-                    <div className="flex min-w-0 items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-2">
                         <IconButton
                             icon={MenuIcon}
                             label={t`Menu`}
@@ -515,169 +795,34 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                             onClick={() => updateSidebarOpen(true)}
                         />
                         <h1 className={cn(styles.pageTitle, 'font-bold')}>
-                            <Trans>Perpetuals</Trans>
+                            <Trans>Perps</Trans>
                         </h1>
+                        <AskChatButton
+                            kind="perps"
+                            pageContext
+                            getTool={() => perpsToChatClientTool(toRawPerpsMarketName(selectedCoin))}
+                            className={styles.marketAskAi}
+                            buttonClassName={cn(styles.marketAskAiButton, 'text-main')}
+                            label={
+                                <span className={styles.marketAskAiLabel}>
+                                    <Trans>Firefly AI</Trans>
+                                </span>
+                            }
+                        />
+                    </div>
+                    <div className={styles.desktopHeaderSearch}>
+                        <PerpsGlobalSearch {...globalSearchProps} />
                     </div>
                     <PerpsAccountHeader
                         address={accountAddress}
                         onIntent={(intent) => void handleWalletIntent(intent)}
                     />
                 </header>
-                <div className={cn(styles.marketBar, 'border-b border-line')}>
-                    <div className={styles.marketPrimary}>
-                        <PerpsMarketSelector
-                            markets={markets}
-                            selectedCoin={selectedCoin}
-                            leverage={metricValues.leverage}
-                            isLoading={isMarketsLoading}
-                            description={annotationQuery.data?.description}
-                            hotCoins={hotCoins}
-                            onSelect={handleSelectMarket}
-                            onSelectedFavoriteChange={setSelectedFavorite}
-                            action={
-                                <AskChatButton
-                                    kind="perps"
-                                    pageContext
-                                    getTool={() => perpsToChatClientTool(toRawPerpsMarketName(selectedCoin))}
-                                    className={styles.marketAskAi}
-                                    buttonClassName={cn(styles.marketAskAiButton, 'text-main')}
-                                    label={
-                                        <span className={styles.marketAskAiLabel}>
-                                            <Trans>Ask AI</Trans>
-                                        </span>
-                                    }
-                                />
-                            }
-                        />
-                        <div className={styles.mobileMarketSummary}>
-                            <div className={styles.mobilePriceSummary}>
-                                <span className={styles.mobilePrice}>
-                                    {isMarketLoading ? (
-                                        <Skeleton className="h-7 w-28" />
-                                    ) : (
-                                        <PerpsRollingNumber
-                                            value={metricValues.mark}
-                                            numericValue={metricValues.markNumeric}
-                                        />
-                                    )}
-                                </span>
-                                {isMarketLoading ? (
-                                    <Skeleton className="h-5 w-20" />
-                                ) : (
-                                    <span
-                                        className={cn(
-                                            styles.mobileChange,
-                                            change === undefined
-                                                ? 'text-second'
-                                                : change >= 0
-                                                  ? 'text-success'
-                                                  : 'text-fail',
-                                        )}
-                                    >
-                                        <PerpsRollingNumber
-                                            value={metricValues.change}
-                                            numericValue={metricValues.changeNumeric}
-                                        />
-                                    </span>
-                                )}
-                            </div>
-                        </div>
-                    </div>
-                    <div className={styles.metricRail}>
-                        <div className={cn(styles.mobileDuplicateMetric, styles.markMetric)}>
-                            <PerpsMetric
-                                label={<Trans>Mark</Trans>}
-                                value={
-                                    isMarketLoading ? (
-                                        <Skeleton className="h-5 w-20" />
-                                    ) : (
-                                        <PerpsRollingNumber
-                                            value={metricValues.mark}
-                                            numericValue={metricValues.markNumeric}
-                                        />
-                                    )
-                                }
-                                valueClassName={styles.markMetricValue}
-                                helpLabel={t`About Mark`}
-                                description={
-                                    <Trans>The fair price used for margin and liquidation calculations.</Trans>
-                                }
-                            />
-                        </div>
-                        <PerpsMetric
-                            label={<Trans>Oracle</Trans>}
-                            value={
-                                isMarketLoading ? (
-                                    <Skeleton className="h-5 w-16" />
-                                ) : (
-                                    <PerpsRollingNumber
-                                        value={metricValues.oracle}
-                                        numericValue={metricValues.oracleNumeric}
-                                    />
-                                )
-                            }
-                            valueClassName="min-w-14"
-                            helpLabel={t`About Oracle`}
-                            description={<Trans>The external reference price reported to Hyperliquid.</Trans>}
-                        />
-                        <div className={styles.mobileDuplicateMetric}>
-                            <PerpsMetric
-                                label={<Trans>24h Change</Trans>}
-                                value={
-                                    isMarketLoading ? (
-                                        <Skeleton className="h-5 w-28" />
-                                    ) : (
-                                        <PerpsRollingNumber
-                                            value={metricValues.change}
-                                            numericValue={metricValues.changeNumeric}
-                                        />
-                                    )
-                                }
-                                valueClassName={cn(
-                                    'min-w-28',
-                                    change === undefined ? 'text-main' : change >= 0 ? 'text-success' : 'text-fail',
-                                )}
-                            />
-                        </div>
-                        <PerpsMetric
-                            label={<Trans>24h Volume</Trans>}
-                            value={
-                                isMarketLoading ? (
-                                    <Skeleton className="h-5 w-24" />
-                                ) : (
-                                    <PerpsRollingNumber
-                                        value={metricValues.volume.display}
-                                        numericValue={metricValues.volumeNumeric}
-                                    />
-                                )
-                            }
-                            valueClassName="min-w-24"
-                            valueTitle={metricValues.volume.exact}
-                        />
-                        <PerpsMetric
-                            label={<Trans>Open Interest</Trans>}
-                            value={
-                                isMarketLoading ? (
-                                    <Skeleton className="h-5 w-24" />
-                                ) : (
-                                    <PerpsRollingNumber
-                                        value={metricValues.interest.display}
-                                        numericValue={metricValues.interestNumeric}
-                                    />
-                                )
-                            }
-                            valueClassName="min-w-24"
-                            valueTitle={metricValues.interest.exact}
-                            helpLabel={t`About Open Interest`}
-                            description={<Trans>The notional value of currently open contracts.</Trans>}
-                        />
-                        <PerpsFundingMetric funding={coinInfo?.assetCtx?.funding} isLoading={isMarketLoading} />
-                        <span data-testid="perps-market-metric" className="sr-only">
-                            <Trans>Maximum leverage</Trans>
-                            <span data-testid="perps-market-metric-value">{metricValues.leverage}</span>
-                        </span>
-                    </div>
+
+                <div className={cn(styles.mobileSearchBar, 'border-b border-line px-3 py-2')}>
+                    <PerpsGlobalSearch {...globalSearchProps} />
                 </div>
+
                 <PerpsHotMarkets
                     hotMarkets={hotMarketsQuery.data}
                     markets={markets}
@@ -685,6 +830,7 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                     isLoading={hotMarketsQuery.isPending}
                     onSelect={handleSelectMarket}
                 />
+
                 {error ? (
                     <div
                         role="status"
@@ -693,102 +839,446 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                         <Trans>Live market updates are reconnecting.</Trans>
                     </div>
                 ) : null}
-                <div className={styles.workspaceTabs} role="tablist" aria-label={t`Market view`}>
-                    <button
-                        type="button"
-                        role="tab"
-                        aria-selected={workspaceTab === 'chart'}
-                        aria-controls="perps-chart-panel"
-                        className={styles.workspaceTab}
-                        onClick={() => setWorkspaceTab('chart')}
-                    >
-                        <Trans>Chart</Trans>
-                    </button>
-                    <button
-                        type="button"
-                        role="tab"
-                        aria-selected={workspaceTab === 'order-book'}
-                        aria-controls="perps-order-book-panel"
-                        className={styles.workspaceTab}
-                        onClick={() => setWorkspaceTab('order-book')}
-                    >
-                        <Trans>Order Book</Trans>
-                    </button>
-                    <button
-                        type="button"
-                        role="tab"
-                        aria-selected={workspaceTab === 'details'}
-                        aria-controls="perps-details-panel"
-                        className={styles.workspaceTab}
-                        onClick={() => setWorkspaceTab('details')}
-                    >
-                        <Trans>Details</Trans>
-                    </button>
-                </div>
-                <div
-                    className={cn(styles.workspace, {
-                        [styles.workspaceDetails]: workspaceTab === 'details',
-                    })}
-                >
-                    <div
-                        id="perps-chart-panel"
-                        role="tabpanel"
-                        className={cn(styles.workspacePane, styles.chartPane, {
-                            [styles.workspacePaneActive]: workspaceTab === 'chart',
-                        })}
-                    >
-                        <PerpsChart
-                            coin={rawCoin}
-                            szDecimals={coinInfo?.szDecimals}
-                            displayCoin={selectedMarketDisplayName}
-                            address={accountAddress}
-                            telemetryToken={telemetryToken}
-                            onIntent={handleWalletIntent}
-                        />
-                    </div>
-                    <div
-                        id="perps-order-book-panel"
-                        role="tabpanel"
-                        className={cn(styles.workspacePane, styles.orderBookPane, {
-                            [styles.workspacePaneActive]: workspaceTab === 'order-book',
-                        })}
-                    >
-                        <PerpsOrderBook
-                            coin={rawCoin}
-                            szDecimals={coinInfo?.szDecimals}
-                            onBuy={buyIntent}
-                            onSell={sellIntent}
-                            onSelectPrice={handleOrderBookPriceSelect}
-                        />
-                    </div>
-                    {workspaceTab === 'details' ? (
-                        <div
-                            id="perps-details-panel"
-                            role="tabpanel"
-                            className={cn(styles.workspacePane, styles.marketDetailsPane, styles.workspacePaneActive)}
-                        >
-                            <PerpsMarketDetails
-                                mark={metricValues.mark}
-                                oracle={metricValues.oracle}
-                                volume={metricValues.volume}
-                                interest={metricValues.interest}
-                                funding={coinInfo?.assetCtx?.funding}
-                                description={annotationQuery.data?.description}
-                                isDescriptionLoading={annotationQuery.isLoading}
+
+                <div className={styles.desktopMain}>
+                    {infoPanelShown ? (
+                        <div className={styles.leftInfoPane}>
+                            <PerpsInfoPanel
+                                activeTab={infoTab}
+                                onTabChange={handleInfoTabChange}
+                                markets={markets}
+                                selectedCoin={selectedCoin}
+                                rawCoin={rawCoin}
+                                szDecimals={coinInfo?.szDecimals}
+                                hotCoins={hotCoins}
+                                isMarketsLoading={isMarketsLoading}
+                                favorites={favorites}
+                                isLoggedIn={isFavoritesLoggedIn}
+                                favoriteDisabled={isFavoritePending}
+                                onSelectMarket={handleSelectMarket}
+                                onToggleFavorite={toggleFavorite}
                             />
                         </div>
                     ) : null}
+
+                    <div
+                        ref={tradingColumnRef}
+                        className={styles.tradingColumn}
+                        data-account-panel-sized={isAccountPanelSized ? '' : undefined}
+                        style={{ '--account-panel-height': `${accountPanelHeight}px` } as CSSProperties}
+                    >
+                        <div className={cn(styles.marketBar, 'border-b border-line')}>
+                            <div className={styles.marketPrimary}>
+                                <div className="flex min-w-0 items-center gap-2">
+                                    <IconButton
+                                        icon={infoPanelShown ? ChevronDoubleLeftIcon : ChevronDoubleRightIcon}
+                                        label={infoPanelShown ? t`Collapse info panel` : t`Expand info panel`}
+                                        size="sm"
+                                        className={styles.infoPanelToggle}
+                                        onClick={toggleInfoPanel}
+                                    />
+                                    <PerpsMarketSelector
+                                        markets={markets}
+                                        selectedCoin={selectedCoin}
+                                        leverage={metricValues.leverage}
+                                        isLoading={isMarketsLoading}
+                                        description={annotationQuery.data?.description}
+                                        hotCoins={hotCoins}
+                                        favorites={favorites}
+                                        selectedFavorite={selectedFavorite}
+                                        isLoggedIn={isFavoritesLoggedIn}
+                                        favoriteDisabled={isFavoritePending}
+                                        onSelect={handleSelectMarket}
+                                        onToggleFavorite={toggleFavorite}
+                                    />
+                                </div>
+                                <div className={styles.mobileMarketSummary}>
+                                    <div className={styles.mobilePriceSummary}>
+                                        <span className={styles.mobilePrice}>
+                                            {isMarketLoading ? (
+                                                <Skeleton className="h-7 w-28" />
+                                            ) : (
+                                                <PerpsRollingNumber
+                                                    value={metricValues.mark}
+                                                    numericValue={metricValues.markNumeric}
+                                                />
+                                            )}
+                                        </span>
+                                        {isMarketLoading ? (
+                                            <Skeleton className="h-5 w-20" />
+                                        ) : (
+                                            <span
+                                                className={cn(
+                                                    styles.mobileChange,
+                                                    change === undefined
+                                                        ? 'text-second'
+                                                        : change >= 0
+                                                          ? 'text-success'
+                                                          : 'text-fail',
+                                                )}
+                                            >
+                                                <PerpsRollingNumber
+                                                    value={metricValues.change}
+                                                    numericValue={metricValues.changeNumeric}
+                                                />
+                                            </span>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                            <div className={cn(styles.metricRail, 'no-scrollbar')}>
+                                <div className={cn(styles.mobileDuplicateMetric, 'shrink-0')}>
+                                    <PerpsMetric
+                                        label={<Trans>Mark</Trans>}
+                                        value={
+                                            isMarketLoading ? (
+                                                <Skeleton className="h-6 w-24" />
+                                            ) : (
+                                                <PerpsRollingNumber
+                                                    value={metricValues.mark}
+                                                    numericValue={metricValues.markNumeric}
+                                                />
+                                            )
+                                        }
+                                        valueClassName={styles.markMetricValue}
+                                        helpLabel={t`About Mark`}
+                                        description={
+                                            <Trans>The fair price used for margin and liquidation calculations.</Trans>
+                                        }
+                                    />
+                                </div>
+                                <div className={cn(styles.mobileDuplicateMetric, 'shrink-0')}>
+                                    <PerpsMetric
+                                        label={<Trans>24h Change</Trans>}
+                                        value={
+                                            isMarketLoading ? (
+                                                <Skeleton className="h-5 w-28" />
+                                            ) : (
+                                                <PerpsRollingNumber
+                                                    value={metricValues.change}
+                                                    numericValue={metricValues.changeNumeric}
+                                                />
+                                            )
+                                        }
+                                        valueClassName={cn(
+                                            'whitespace-nowrap',
+                                            change === undefined
+                                                ? 'text-main'
+                                                : change >= 0
+                                                  ? 'text-success'
+                                                  : 'text-fail',
+                                        )}
+                                    />
+                                </div>
+                                <div className={cn(styles.oracleMetric, 'shrink-0')}>
+                                    <PerpsMetric
+                                        label={<Trans>Oracle</Trans>}
+                                        value={
+                                            isMarketLoading ? (
+                                                <Skeleton className="h-5 w-16" />
+                                            ) : (
+                                                <PerpsRollingNumber
+                                                    value={metricValues.oracle}
+                                                    numericValue={metricValues.oracleNumeric}
+                                                />
+                                            )
+                                        }
+                                        valueClassName="whitespace-nowrap"
+                                        helpLabel={t`About Oracle`}
+                                        description={
+                                            <Trans>The external reference price reported to Hyperliquid.</Trans>
+                                        }
+                                    />
+                                </div>
+                                <div className={cn(styles.volumeMetric, 'shrink-0')}>
+                                    <PerpsMetric
+                                        label={<Trans>24h Volume</Trans>}
+                                        value={
+                                            isMarketLoading ? (
+                                                <Skeleton className="h-5 w-24" />
+                                            ) : (
+                                                <PerpsRollingNumber
+                                                    value={metricValues.volume.display}
+                                                    numericValue={metricValues.volumeNumeric}
+                                                />
+                                            )
+                                        }
+                                        valueClassName="whitespace-nowrap"
+                                        valueTitle={metricValues.volume.exact}
+                                    />
+                                </div>
+                                <div className={cn(styles.openInterestMetric, 'shrink-0')}>
+                                    <PerpsMetric
+                                        label={<Trans>Open Interest</Trans>}
+                                        value={
+                                            isMarketLoading ? (
+                                                <Skeleton className="h-5 w-24" />
+                                            ) : (
+                                                <PerpsRollingNumber
+                                                    value={metricValues.interest.display}
+                                                    numericValue={metricValues.interestNumeric}
+                                                />
+                                            )
+                                        }
+                                        valueClassName="whitespace-nowrap"
+                                        valueTitle={metricValues.interest.exact}
+                                        helpLabel={t`About Open Interest`}
+                                        description={<Trans>The notional value of currently open contracts.</Trans>}
+                                    />
+                                </div>
+                                <div className={cn(styles.fundingMetric, 'shrink-0')}>
+                                    <PerpsFundingMetric
+                                        funding={coinInfo?.assetCtx?.funding}
+                                        isLoading={isMarketLoading}
+                                    />
+                                </div>
+                                <span data-testid="perps-market-metric" className="sr-only">
+                                    <Trans>Maximum leverage</Trans>
+                                    <span data-testid="perps-market-metric-value">{metricValues.leverage}</span>
+                                </span>
+                            </div>
+                            <div className={styles.marketBarActions}>
+                                <IconButton
+                                    icon={InfoCircleIcon}
+                                    label={t`Market details`}
+                                    size="sm"
+                                    tooltipProps={{ placement: 'bottom' }}
+                                    tooltip={
+                                        <span className="grid grid-cols-[auto_auto] gap-x-4 gap-y-1 text-left tabular-nums">
+                                            <span>
+                                                <Trans>Oracle</Trans>
+                                            </span>
+                                            <span className="text-right">{metricValues.oracle}</span>
+                                            <span>
+                                                <Trans>24h Volume</Trans>
+                                            </span>
+                                            <span className="text-right">{metricValues.volume.display}</span>
+                                            <span>
+                                                <Trans>Open Interest</Trans>
+                                            </span>
+                                            <span className="text-right">{metricValues.interest.display}</span>
+                                            <span>
+                                                <Trans>Maximum leverage</Trans>
+                                            </span>
+                                            <span className="text-right">{metricValues.leverage}</span>
+                                        </span>
+                                    }
+                                />
+                                <Tooltip
+                                    content={orderBookOpen ? t`Hide order book` : t`Show order book`}
+                                    placement="bottom"
+                                >
+                                    <ActionButton
+                                        variant="secondary"
+                                        size="sm"
+                                        data-testid="perps-order-book-toggle"
+                                        aria-expanded={orderBookOpen}
+                                        aria-pressed={orderBookOpen}
+                                        aria-label={orderBookOpen ? t`Hide order book` : t`Show order book`}
+                                        className="min-w-0 gap-1.5 px-3"
+                                        onClick={toggleOrderBook}
+                                    >
+                                        <OrderBookIcon className="size-4" />
+                                        <span className={styles.orderBookToggleLabel}>
+                                            {orderBookOpen ? (
+                                                <Trans>Hide order book</Trans>
+                                            ) : (
+                                                <Trans>Show order book</Trans>
+                                            )}
+                                        </span>
+                                    </ActionButton>
+                                </Tooltip>
+                                <ActionButton
+                                    variant="success"
+                                    size="sm"
+                                    aria-label={t`Buy / Long`}
+                                    className={cn(styles.marketBarTradeButton, 'min-w-[72px] px-4')}
+                                    onClick={buyIntent}
+                                >
+                                    <Trans>Long</Trans>
+                                </ActionButton>
+                                <ActionButton
+                                    variant="danger"
+                                    size="sm"
+                                    aria-label={t`Sell / Short`}
+                                    className={cn(styles.marketBarTradeButton, 'min-w-[72px] px-4')}
+                                    onClick={sellIntent}
+                                >
+                                    <Trans>Short</Trans>
+                                </ActionButton>
+                            </div>
+                        </div>
+
+                        <div
+                            className={cn(styles.workspaceTabs, 'no-scrollbar')}
+                            role="tablist"
+                            aria-label={t`Market view`}
+                        >
+                            {mobileWorkspaceTabs.map((item) => (
+                                <button
+                                    key={item.id}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={workspaceTab === item.id}
+                                    aria-controls={item.controls}
+                                    className={styles.workspaceTab}
+                                    onClick={() => setWorkspaceTab(item.id)}
+                                >
+                                    {item.label}
+                                </button>
+                            ))}
+                        </div>
+
+                        <div
+                            className={cn(styles.workspace, {
+                                [styles.workspaceAutoHeight]: workspaceTab === 'details' || workspaceTab === 'takes',
+                            })}
+                        >
+                            <div
+                                id="perps-chart-panel"
+                                role="tabpanel"
+                                className={cn(styles.workspacePane, styles.chartPane, {
+                                    [styles.workspacePaneActive]: workspaceTab === 'chart',
+                                })}
+                            >
+                                <PerpsChart
+                                    coin={rawCoin}
+                                    szDecimals={coinInfo?.szDecimals}
+                                    displayCoin={selectedCoinDisplayName}
+                                    address={accountAddress}
+                                    telemetryToken={telemetryToken}
+                                    onIntent={handleWalletIntent}
+                                />
+                            </div>
+                            {orderBookOpen || workspaceTab === 'order-book' ? (
+                                <div
+                                    id="perps-order-book-panel"
+                                    role="tabpanel"
+                                    className={cn(styles.workspacePane, styles.orderBookPane, {
+                                        [styles.workspacePaneActive]: workspaceTab === 'order-book',
+                                        [styles.orderBookPaneDesktopVisible]: orderBookOpen,
+                                    })}
+                                >
+                                    <PerpsOrderBook
+                                        coin={rawCoin}
+                                        szDecimals={coinInfo?.szDecimals}
+                                        onSelectPrice={handleOrderBookPriceSelect}
+                                    />
+                                </div>
+                            ) : null}
+                            {workspaceTab === 'trades' ? (
+                                <div
+                                    id="perps-trades-panel"
+                                    role="tabpanel"
+                                    className={cn(
+                                        styles.workspacePane,
+                                        styles.mobileOnlyPane,
+                                        styles.workspacePaneActive,
+                                        'overflow-y-auto',
+                                    )}
+                                >
+                                    <PerpsLiveTradesPanel coin={rawCoin} szDecimals={coinInfo?.szDecimals} enabled />
+                                </div>
+                            ) : null}
+                            {workspaceTab === 'takes' && FEATURE_FLAGS.takes ? (
+                                <div
+                                    id="perps-takes-panel"
+                                    role="tabpanel"
+                                    className={cn(
+                                        styles.workspacePane,
+                                        styles.mobileOnlyPane,
+                                        styles.marketDetailsPane,
+                                        styles.workspacePaneActive,
+                                    )}
+                                >
+                                    <div className="flex h-10 items-center justify-between border-b border-line px-3">
+                                        <span className="text-xs font-semibold text-second">
+                                            <Trans>Market Takes</Trans>
+                                        </span>
+                                        <TakesFilterButton surface="perps" />
+                                    </div>
+                                    <PerpsTakes coin={rawCoin} />
+                                </div>
+                            ) : null}
+                            {workspaceTab === 'leaderboard' ? (
+                                <div
+                                    id="perps-leaderboard-panel"
+                                    role="tabpanel"
+                                    className={cn(
+                                        styles.workspacePane,
+                                        styles.mobileOnlyPane,
+                                        styles.workspacePaneActive,
+                                        'flex flex-col',
+                                    )}
+                                >
+                                    <PerpsCompactLeaderboard />
+                                </div>
+                            ) : null}
+                            {workspaceTab === 'details' ? (
+                                <div
+                                    id="perps-details-panel"
+                                    role="tabpanel"
+                                    className={cn(
+                                        styles.workspacePane,
+                                        styles.mobileOnlyPane,
+                                        styles.marketDetailsPane,
+                                        styles.workspacePaneActive,
+                                    )}
+                                >
+                                    <PerpsMarketDetails
+                                        mark={metricValues.mark}
+                                        oracle={metricValues.oracle}
+                                        volume={metricValues.volume}
+                                        interest={metricValues.interest}
+                                        funding={coinInfo?.assetCtx?.funding}
+                                        description={annotationQuery.data?.description}
+                                        isDescriptionLoading={annotationQuery.isLoading}
+                                    />
+                                </div>
+                            ) : null}
+                        </div>
+
+                        <div
+                            role="separator"
+                            tabIndex={0}
+                            aria-orientation="horizontal"
+                            aria-label={t`Resize chart and account panel`}
+                            aria-valuenow={accountPanelHeight}
+                            aria-valuemin={MIN_ACCOUNT_PANEL_HEIGHT}
+                            title={t`Drag to resize, double-click to reset`}
+                            className={cn(styles.workspaceResizeHandle, 'group')}
+                            onPointerDown={handleResizePointerDown}
+                            onPointerMove={handleResizePointerMove}
+                            onPointerUp={handleResizePointerEnd}
+                            onPointerCancel={handleResizePointerEnd}
+                            onDoubleClick={handleResizeReset}
+                            onKeyDown={handleResizeKeyDown}
+                        >
+                            <span
+                                aria-hidden
+                                className={cn(
+                                    'h-[3px] w-8 rounded-full transition-colors',
+                                    isResizingAccountPanel
+                                        ? 'bg-highlight'
+                                        : 'bg-secondaryLine group-hover:bg-highlight/70 group-focus-visible:bg-highlight',
+                                )}
+                            />
+                        </div>
+
+                        <div ref={accountPanelSlotRef} className={styles.accountPanelSlot}>
+                            <PerpsAccountPanels
+                                address={accountAddress}
+                                markPriceByCoin={markPriceByCoin}
+                                tab={resolvedAccountTab}
+                                onTabChange={handleAccountTabChange}
+                                onIntent={(intent) => void handleWalletIntent(intent)}
+                                onModifyOrder={handleModifyOrder}
+                                onSelectMarket={handleSelectMarket}
+                            />
+                        </div>
+                    </div>
                 </div>
-                <PerpsAccountPanels
-                    address={accountAddress}
-                    coin={toRawPerpsMarketName(selectedCoin)}
-                    markPriceByCoin={markPriceByCoin}
-                    tab={accountTab}
-                    onTabChange={handleAccountTabChange}
-                    onIntent={(intent) => void handleWalletIntent(intent)}
-                    onModifyOrder={handleModifyOrder}
-                    onSelectMarket={handleSelectMarket}
-                />
+
                 <div ref={tradeBarRef} className={styles.mobileTradeBar} aria-label={t`Trade actions`}>
                     <button
                         type="button"

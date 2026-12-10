@@ -22,6 +22,7 @@ export const BRIDGE_FRAME_PERMISSIONS: Readonly<Record<BridgeFrameKind, readonly
         IframeBridgeMethod.FIREFLY_WALLET_CONFETTI,
         IframeBridgeMethod.FIREFLY_WALLET_GENERATE_SHARE_IMAGE,
         IframeBridgeMethod.FIREFLY_WALLET_READ_CLIPBOARD,
+        IframeBridgeMethod.FIREFLY_WALLET_PERPS_ORDER_FORM,
     ],
     dm: [
         IframeBridgeMethod.LOGIN,

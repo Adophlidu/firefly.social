@@ -27,6 +27,7 @@ import {
     usePerpsClient,
     usePerpsMarkets,
 } from '@dimensiondev/perps-react';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
@@ -48,7 +49,7 @@ import {
     normalizeOpenOrderEditInput,
 } from '#/components/Perps/openOrderEdit.js';
 import { getOpenOrderPresentation, getOpenOrderTpslChildren } from '#/components/Perps/openOrderPresentation.js';
-import { PERPS_TAKES_TAB, type PerpsAccountTab } from '#/components/Perps/perpsAccountTab.js';
+import type { PerpsAccountTab } from '#/components/Perps/perpsAccountTab.js';
 import {
     formatPerpsFundingPaymentUsd,
     formatPerpsMarginUsd,
@@ -57,18 +58,13 @@ import {
 import { FillDirectionLabel, OrderDirectionLabel, OrderTypeLabel } from '#/components/Perps/PerpsOrderLabels.js';
 import { PerpsPositionShareButton } from '#/components/Perps/PerpsPositionShareButton.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
-import { PerpsTakes } from '#/components/Perps/PerpsTakes.js';
 import { PerpsTpslDetailsModal } from '#/components/Perps/PerpsTpslDetailsModal.js';
 import { buildTradingHistoryFinancials } from '#/components/Perps/tradingHistoryPresentation.js';
-import { TakesFilterButton } from '#/components/Takes/TakesFilterButton.js';
-import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 
 interface Props {
     address?: PerpsAddress;
-    /** Raw Hyperliquid coin name ("BTC") — scopes the Comments tab to the market. */
-    coin: string;
     markPriceByCoin: ReadonlyMap<string, string>;
     tab: PerpsAccountTab;
     onTabChange: (tab: PerpsAccountTab) => void;
@@ -104,8 +100,30 @@ function formatDateTime(timestamp: number) {
     return dateTimeFormatter.format(timestamp);
 }
 
-function EmptyState({ children }: { children: React.ReactNode }) {
-    return <NoResultsFallback size="sm" fill className="h-[120px]" message={children} />;
+/**
+ * `settled` marks a list that is really empty (not loading, not failed): on the desktop terminal
+ * the account panel then shrinks to its minimum and gives the height to the chart
+ * (`.accountPanelSlot` in the stylesheet).
+ */
+function EmptyState({
+    children,
+    settled = false,
+    action,
+}: {
+    children: React.ReactNode;
+    settled?: boolean;
+    action?: React.ReactNode;
+}) {
+    return (
+        <NoResultsFallback
+            size="sm"
+            fill
+            action={action}
+            data-perps-account-empty={settled ? '' : undefined}
+            className="min-h-[72px] flex-1"
+            message={children}
+        />
+    );
 }
 
 function TriggerConditionLabel({ condition }: { condition: string }) {
@@ -139,15 +157,42 @@ interface TabsProps {
     tab: PerpsAccountTab;
     counts: Record<'positions' | 'orders', number>;
     onChange: (tab: PerpsAccountTab) => void;
+    /** The account's figures, at the end of the tab row on desktop. */
+    summary?: React.ReactNode;
 }
 
-function AccountTabs({ tab, counts, onChange }: TabsProps) {
+function SummaryFigure({ label, value, className }: { label: React.ReactNode; value: string; className?: string }) {
+    return (
+        <span className="flex items-baseline gap-1.5 whitespace-nowrap">
+            <span className="text-second">{label}</span>
+            <span className={cn('font-semibold tabular-nums', className ?? 'text-main')}>{value}</span>
+        </span>
+    );
+}
+
+/** Margin in use and open PnL; the account value and cash are in the page header. */
+function AccountSummary({ positions }: { positions: PerpsAccountData['assetPositions'] }) {
+    const margin = positions.reduce((sum, { position }) => sum.plus(position.marginUsed), new BigNumber(0));
+    const pnl = positions.reduce((sum, { position }) => sum.plus(position.unrealizedPnl), new BigNumber(0));
+    const pnlText = `${pnl.isNegative() ? '-' : pnl.isZero() ? '' : '+'}${formatPerpsUsd(pnl.abs().toFixed())}`;
+    return (
+        <div className={styles.accountSummary}>
+            <SummaryFigure label={<Trans>Margin Used</Trans>} value={formatPerpsUsd(margin.toFixed())} />
+            <SummaryFigure
+                label={<Trans>Unrealized PnL</Trans>}
+                value={pnlText}
+                className={pnl.isZero() ? undefined : pnl.isNegative() ? 'text-fail' : 'text-success'}
+            />
+        </div>
+    );
+}
+
+function AccountTabs({ tab, counts, onChange, summary }: TabsProps) {
     const tabs = [
         { id: 'positions' as const, label: <Trans>Positions</Trans> },
         { id: 'orders' as const, label: <Trans>Open Orders</Trans> },
         { id: 'history' as const, label: <Trans>Trading History</Trans> },
-        { id: PERPS_TAKES_TAB, label: <Trans>Takes</Trans> },
-    ].filter((item) => FEATURE_FLAGS.takes || item.id !== PERPS_TAKES_TAB);
+    ];
     // On a phone the tabs scroll sideways; a tab selected from a link or by an order must not start out of view.
     // Only the list is scrolled: scrollIntoView would also pull the page down to the panel on load.
     const containerRef = useRef<HTMLDivElement>(null);
@@ -167,7 +212,7 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
             >
                 <TabBarList
                     aria-label={t`Perpetuals account`}
-                    className={cn(styles.accountTabs, 'h-12 min-w-0 flex-1 items-start border-b border-line')}
+                    className={cn(styles.accountTabs, 'min-w-0 flex-1 items-start border-b border-line')}
                 >
                     {tabs.map((item) => (
                         <TabBarItem
@@ -184,11 +229,7 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
                         </TabBarItem>
                     ))}
                 </TabBarList>
-                {tab === PERPS_TAKES_TAB ? (
-                    <div className="flex h-12 shrink-0 items-center border-b border-line pr-2">
-                        <TakesFilterButton surface="perps" />
-                    </div>
-                ) : null}
+                {summary}
             </TabBar>
         </div>
     );
@@ -894,7 +935,6 @@ const MobileHistoryCards = memo(function MobileHistoryCards({
 
 function AuthenticatedPanels({
     address,
-    coin,
     markPriceByCoin,
     tab,
     onTabChange,
@@ -1026,7 +1066,12 @@ function AuthenticatedPanels({
 
     return (
         <section className={cn(styles.accountPanel, 'bg-primaryBottom text-main')}>
-            <AccountTabs tab={tab} counts={counts} onChange={onTabChange} />
+            <AccountTabs
+                tab={tab}
+                counts={counts}
+                summary={<AccountSummary positions={positions} />}
+                onChange={onTabChange}
+            />
             {activeQuery?.isLoading ? (
                 <EmptyState>
                     <Trans>Loading account data…</Trans>
@@ -1039,7 +1084,6 @@ function AuthenticatedPanels({
                     </span>
                 </EmptyState>
             ) : null}
-            {tab === PERPS_TAKES_TAB ? <PerpsTakes coin={coin} /> : null}
             {!activeQuery?.isLoading && !activeQuery?.error && tab === 'orders' ? (
                 orders.length ? (
                     <>
@@ -1329,7 +1373,7 @@ function AuthenticatedPanels({
                         </div>
                     </>
                 ) : (
-                    <EmptyState>
+                    <EmptyState settled>
                         <Trans>No open orders</Trans>
                     </EmptyState>
                 )
@@ -1621,7 +1665,20 @@ function AuthenticatedPanels({
                         </div>
                     </>
                 ) : (
-                    <EmptyState>
+                    <EmptyState
+                        settled
+                        action={
+                            <span className={styles.emptyAction}>
+                                <ActionButton
+                                    variant="secondary"
+                                    size="sm"
+                                    onClick={() => onIntent({ kind: 'deposit' })}
+                                >
+                                    <Trans>Deposit</Trans>
+                                </ActionButton>
+                            </span>
+                        }
+                    >
                         <Trans>No open positions</Trans>
                     </EmptyState>
                 )
@@ -1753,7 +1810,7 @@ function AuthenticatedPanels({
                         </div>
                     </>
                 ) : (
-                    <EmptyState>
+                    <EmptyState settled>
                         <Trans>No trading history</Trans>
                     </EmptyState>
                 )
@@ -1771,7 +1828,6 @@ function AuthenticatedPanels({
 
 export const PerpsAccountPanels = memo(function PerpsAccountPanels({
     address,
-    coin,
     markPriceByCoin,
     tab,
     onTabChange,
@@ -1785,7 +1841,6 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
         return (
             <AuthenticatedPanels
                 address={address}
-                coin={coin}
                 markPriceByCoin={markPriceByCoin}
                 tab={tab}
                 onTabChange={onTabChange}
@@ -1795,75 +1850,56 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
             />
         );
     return (
-        <section
-            className={cn(
-                styles.accountPanel,
-                tab === PERPS_TAKES_TAB
-                    ? 'bg-primaryBottom text-main'
-                    : 'h-[209px] overflow-hidden bg-primaryBottom text-main',
-            )}
-        >
+        <section className={cn(styles.accountPanel, 'bg-primaryBottom text-main')}>
             <AccountTabs tab={tab} counts={{ positions: 0, orders: 0 }} onChange={onTabChange} />
-            {tab === PERPS_TAKES_TAB ? (
-                // Comments is the tab that works without a connected wallet.
-                <PerpsTakes coin={coin} />
-            ) : (
-                <>
-                    <div className={cn(styles.accountTable, 'overflow-auto')}>
-                        <table
-                            className={cn(
-                                styles.unauthenticatedAccountTable,
-                                'w-full table-fixed text-left text-small',
-                            )}
-                        >
-                            <thead className="h-[41px] border-b border-line text-second">
-                                <tr>
-                                    <th className="px-4 font-normal">
-                                        <Trans>Date</Trans>
-                                    </th>
-                                    <th className="font-normal">
-                                        <Trans>Type</Trans>
-                                    </th>
-                                    <th className="font-normal">
-                                        <Trans>Market</Trans>
-                                    </th>
-                                    <th className="font-normal">
-                                        <Trans>Size</Trans>
-                                    </th>
-                                    <th className="font-normal">
-                                        <Trans>Original Size</Trans>
-                                    </th>
-                                    <th className="font-normal">
-                                        <Trans>Value</Trans>
-                                    </th>
-                                    <th className="font-normal">
-                                        <Trans>Price</Trans>
-                                    </th>
-                                    <th className="font-normal">
-                                        <Trans>Trigger Conditions</Trans>
-                                    </th>
-                                    <th className="font-normal">
-                                        <Trans>TP/SL</Trans>
-                                    </th>
-                                </tr>
-                            </thead>
-                        </table>
-                    </div>
-                    <EmptyState>
-                        <button
-                            type="button"
-                            className="font-semibold text-highlight"
-                            onClick={() => onIntent({ kind: 'account' })}
-                        >
-                            {isLoginFirefly ? (
-                                <Trans>Connect your wallet to view positions</Trans>
-                            ) : (
-                                <Trans>Sign in to view positions</Trans>
-                            )}
-                        </button>
-                    </EmptyState>
-                </>
-            )}
+            <div className="shrink-0 overflow-x-auto">
+                <table className={cn(styles.unauthenticatedAccountTable, 'w-full table-fixed text-left text-small')}>
+                    <thead className="h-[41px] border-b border-line text-second">
+                        <tr>
+                            <th className="px-4 font-normal">
+                                <Trans>Date</Trans>
+                            </th>
+                            <th className="font-normal">
+                                <Trans>Type</Trans>
+                            </th>
+                            <th className="font-normal">
+                                <Trans>Market</Trans>
+                            </th>
+                            <th className="font-normal">
+                                <Trans>Size</Trans>
+                            </th>
+                            <th className="font-normal">
+                                <Trans>Original Size</Trans>
+                            </th>
+                            <th className="font-normal">
+                                <Trans>Value</Trans>
+                            </th>
+                            <th className="font-normal">
+                                <Trans>Price</Trans>
+                            </th>
+                            <th className="font-normal">
+                                <Trans>Trigger Conditions</Trans>
+                            </th>
+                            <th className="font-normal">
+                                <Trans>TP/SL</Trans>
+                            </th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <EmptyState>
+                <button
+                    type="button"
+                    className="font-semibold text-highlight"
+                    onClick={() => onIntent({ kind: 'account' })}
+                >
+                    {isLoginFirefly ? (
+                        <Trans>Connect your wallet to view positions</Trans>
+                    ) : (
+                        <Trans>Sign in to view positions</Trans>
+                    )}
+                </button>
+            </EmptyState>
         </section>
     );
 });

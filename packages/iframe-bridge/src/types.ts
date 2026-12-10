@@ -223,6 +223,12 @@ export enum IframeBridgeMethod {
      * asks the host, whose read goes through the normal prompt (and is silent once granted).
      */
     FIREFLY_WALLET_READ_CLIPBOARD = 'firefly_wallet_read_clipboard',
+    /**
+     * Wallet iframe tells the host whether the perps order form is on screen. The perps terminal
+     * hides its own Long / Short while the form shows, and brings them back when the trader leaves
+     * the form for another wallet page, where they are the way back to it.
+     */
+    FIREFLY_WALLET_PERPS_ORDER_FORM = 'firefly_wallet_perps_order_form',
 
     // firefly.social/dm-iframe
     /**
@@ -460,6 +466,9 @@ export interface IframeBridgeRequestArguments {
         params: PolymarketShareBridgeParams;
     };
     [IframeBridgeMethod.FIREFLY_WALLET_READ_CLIPBOARD]: {};
+    [IframeBridgeMethod.FIREFLY_WALLET_PERPS_ORDER_FORM]: {
+        open: boolean;
+    };
 }
 
 /**
@@ -544,4 +553,5 @@ export interface IframeBridgeResponseResult {
      * answerable null rather than a rejection, so the iframe can toast on it.
      */
     [IframeBridgeMethod.FIREFLY_WALLET_READ_CLIPBOARD]: { text: string | null };
+    [IframeBridgeMethod.FIREFLY_WALLET_PERPS_ORDER_FORM]: void;
 }

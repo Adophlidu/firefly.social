@@ -36,8 +36,9 @@ import { memo, type MouseEvent, useCallback, useEffect, useMemo, useRef, useStat
 import { createVisibleDataFeed } from '#/components/Perps/createVisibleDataFeed.js';
 import { toDisplayPerpsMarketName } from '#/components/Perps/marketSelection.js';
 import { resolvePerpsChartChangeType } from '#/components/Perps/perpsChartTelemetry.js';
-import { FIREFLY_DARK_KLINE_THEME, FIREFLY_LIGHT_KLINE_THEME } from '#/components/Perps/perpsKlineTheme.js';
+import { resolvePerpsKlineTheme } from '#/components/Perps/perpsKlineTheme.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
+import { useFestiveSkin } from '#/hooks/useFestiveSkin.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { capturePerpsEvent } from '#/providers/telemetry/capturePerpsEvent.js';
@@ -133,7 +134,7 @@ export const PerpsChart = memo(function PerpsChart({
     const chartMessages = useMemo(() => resolveKlineMessages(locale), [locale]);
     const [chartApi, setChartApi] = useState<ChartApi | null>(null);
     const datafeed = useMemo(() => createVisibleDataFeed(createHyperliquidDataFeed(client)), [client]);
-    const theme = isDarkMode ? FIREFLY_DARK_KLINE_THEME : FIREFLY_LIGHT_KLINE_THEME;
+    const theme = resolvePerpsKlineTheme(isDarkMode, useFestiveSkin());
     const dexes = useMemo(() => getPerpsDexes(markets.data), [markets.data]);
     const accountQueries = useQueries({
         queries: dexes.map((dex) => ({

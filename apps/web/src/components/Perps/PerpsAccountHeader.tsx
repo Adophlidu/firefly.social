@@ -26,10 +26,10 @@ function AuthenticatedSummary({ address, onIntent }: Required<Props>) {
                     className="rounded-xl px-2 py-1 text-center outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight"
                     onClick={() => onIntent({ kind: 'account' })}
                 >
-                    <span className="block text-xs leading-[14px] text-third">
+                    <span className="block text-xs leading-[14px] text-second">
                         <Trans>Portfolio</Trans>
                     </span>
-                    <span className="block text-sm font-semibold leading-5 text-highlight">
+                    <span className="block text-sm font-semibold tabular-nums leading-5 text-main">
                         {isLoading ? '$--' : formatPerpsAccountBalance(accountValue)}
                     </span>
                 </button>
@@ -39,10 +39,10 @@ function AuthenticatedSummary({ address, onIntent }: Required<Props>) {
                     className="rounded-xl px-2 py-1 text-center outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight"
                     onClick={() => onIntent({ kind: 'account' })}
                 >
-                    <span className="block text-xs leading-[14px] text-third">
+                    <span className="block text-xs leading-[14px] text-second">
                         <Trans>Cash</Trans>
                     </span>
-                    <span className="block text-sm font-semibold leading-5 text-highlight">
+                    <span className="block text-sm font-semibold tabular-nums leading-5 text-main">
                         {isLoading ? '$--' : formatPerpsAccountBalance(withdrawable)}
                     </span>
                 </button>
@@ -60,7 +60,7 @@ function AuthenticatedSummary({ address, onIntent }: Required<Props>) {
                     <span className="block truncate text-caption leading-[13px] text-third">
                         <Trans>Portfolio</Trans>
                     </span>
-                    <span className="block truncate text-sm font-semibold leading-5 text-highlight">
+                    <span className="block truncate text-sm font-semibold tabular-nums leading-5 text-main">
                         {isLoading ? '$--' : formatPerpsAccountBalance(accountValue)}
                     </span>
                 </button>
@@ -87,10 +87,10 @@ export const PerpsAccountHeader = memo(function PerpsAccountHeader({ address, on
                     className="rounded-xl px-2 py-1 text-center outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight"
                     onClick={() => onIntent({ kind: 'account' })}
                 >
-                    <span className="block text-xs leading-[14px] text-third">
+                    <span className="block text-xs leading-[14px] text-second">
                         <Trans>Portfolio</Trans>
                     </span>
-                    <span className="block text-sm font-semibold leading-5 text-highlight">$--</span>
+                    <span className="block text-sm font-semibold tabular-nums leading-5 text-main">$--</span>
                 </button>
                 <button
                     type="button"
@@ -98,10 +98,10 @@ export const PerpsAccountHeader = memo(function PerpsAccountHeader({ address, on
                     className="rounded-xl px-2 py-1 text-center outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight"
                     onClick={() => onIntent({ kind: 'account' })}
                 >
-                    <span className="block text-xs leading-[14px] text-third">
+                    <span className="block text-xs leading-[14px] text-second">
                         <Trans>Cash</Trans>
                     </span>
-                    <span className="block text-sm font-semibold leading-5 text-highlight">$--</span>
+                    <span className="block text-sm font-semibold tabular-nums leading-5 text-main">$--</span>
                 </button>
                 <ActionButton size="sm" className="min-w-0" onClick={() => onIntent({ kind: 'deposit' })}>
                     <Trans>Deposit</Trans>
@@ -117,7 +117,7 @@ export const PerpsAccountHeader = memo(function PerpsAccountHeader({ address, on
                     <span className="block text-caption leading-[13px] text-third">
                         <Trans>Portfolio</Trans>
                     </span>
-                    <span className="block text-sm font-semibold leading-5 text-highlight">$--</span>
+                    <span className="block text-sm font-semibold tabular-nums leading-5 text-main">$--</span>
                 </button>
                 <button
                     type="button"

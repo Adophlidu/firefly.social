@@ -104,6 +104,28 @@ html[data-session='1'] [data-signed-out-only] {
     }
 }
 
+/* The perps terminal's app shell spans the viewport (AppShell sets data-app-shell-wide), so the
+   dock's containers (wallet drawer, launchers) follow it to the right edge. From 1280px the open
+   wallet drawer is the terminal's fourth card, in the column reserved for it: 0.5rem from the right
+   and bottom edges, and as tall as the other cards, which start under the page header, the hot
+   markets row and the canvas padding (3rem + 2rem + 0.5rem, PerpsResponsive.module.css). */
+html:has([data-app-shell-wide]) {
+    --app-frame-max-width: 100%;
+}
+
+@media (min-width: 1280px) {
+    html:has([data-app-shell-wide]) {
+        --wallet-dock-offset: 0.5rem;
+        --wallet-dock-height: max(480px, calc(100dvh - 6rem));
+    }
+
+    /* A card like the terminal's other three: their border, and no drawer shadow. */
+    html:has([data-app-shell-wide]) [data-wallet-dock='open'] [data-wallet-panel] {
+        border-color: var(--color-line2);
+        box-shadow: none;
+    }
+}
+
 /* The route progress bar's wrapper ships without a position, so its z-index does nothing. Once done()
    fades it out, opacity < 1 turns the wrapper into a stacking context at z-index 0 and the bar
    drops under the `relative z-10` app shell, leaving only the transparent side columns showing it.

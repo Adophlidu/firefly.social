@@ -6,12 +6,14 @@ export interface AppShellMode {
     /** The centered 1265px frame; off for the pages that render edge to edge. */
     frame: boolean;
     sidebar: AppShellSidebar;
+    /** The frame spans the viewport instead of stopping at 1265px (the perps trading terminal). */
+    wide?: boolean;
 }
 
 const BARE: AppShellMode = { frame: false, sidebar: 'none' };
 const FRAME: AppShellMode = { frame: true, sidebar: 'none' };
 const EXPANDED: AppShellMode = { frame: true, sidebar: 'expanded' };
-const COMPACT: AppShellMode = { frame: true, sidebar: 'compact' };
+const TERMINAL: AppShellMode = { frame: true, sidebar: 'compact', wide: true };
 
 /**
  * Which chrome the app shell renders for the current route, from the router's
@@ -32,6 +34,6 @@ export function resolveAppShellMode(segments: readonly string[], agent: Agent | 
     if (agent === Agent.FireflyApp) return FRAME;
     // A Farcaster frame embeds the campaign page bare (see EventLayoutBody).
     if (agent === Agent.FarcasterFrame && group === '(event)') return FRAME;
-    if (group === '(perps)') return COMPACT;
+    if (group === '(perps)') return TERMINAL;
     return EXPANDED;
 }

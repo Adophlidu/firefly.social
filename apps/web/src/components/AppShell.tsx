@@ -109,8 +109,12 @@ export const AppShell = memo(function AppShell({ children }: AppShellProps) {
         <div
             data-app-shell={sidebar}
             data-sidebar-motion={moving ? '' : undefined}
+            // The dock (wallet drawer, launchers) reads this through --app-frame-max-width in
+            // globals.css, so its container follows the frame to the viewport edge.
+            data-app-shell-wide={mode.wide ? '' : undefined}
             className={cn(
-                'm-auto flex w-full [--sidebar-width:0px] md:min-h-screen md:[--sidebar-expanded-width:235px] lg:w-[1265px] lg:transition-[width] lg:duration-300 lg:ease-in-out lg:[--sidebar-expanded-width:289px] lg:[&:has([data-media-viewer])]:w-full',
+                'm-auto flex w-full [--sidebar-width:0px] md:min-h-screen md:[--sidebar-expanded-width:235px] lg:transition-[width] lg:duration-300 lg:ease-in-out lg:[--sidebar-expanded-width:289px] lg:[&:has([data-media-viewer])]:w-full',
+                mode.wide ? 'lg:w-full' : 'lg:w-[1265px]',
                 SIDEBAR_WIDTH[sidebar],
             )}
         >

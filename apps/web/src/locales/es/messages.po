@@ -81,6 +81,9 @@ msgstr "Enviar propina"
 msgid "Invalid cast link."
 msgstr "Enlace de transmisión inválido."
 
+msgid "Collapse info panel"
+msgstr "Contraer panel de información"
+
 msgid "Sort by"
 msgstr "Ordenar por"
 
@@ -186,9 +189,6 @@ msgstr "Seguiste a @{0} en {sourceName}"
 msgid "Edit & publish"
 msgstr ""
 
-msgid "Unpin {marketDisplayName}"
-msgstr "Desanclar {marketDisplayName}"
-
 msgid "No quotes yet"
 msgstr "Aún no hay citas"
 
@@ -207,6 +207,9 @@ msgid "Follower"
 msgid_plural "Followers"
 msgstr[0] "Seguidor"
 msgstr[1] "Seguidores"
+
+msgid "No favorite markets yet"
+msgstr "Aún no hay mercados favoritos"
 
 msgid "Failed to sign in."
 msgstr "No se pudo iniciar sesión."
@@ -227,11 +230,17 @@ msgstr "Proyectos"
 msgid "Do you want to retry with the full or remaining content?"
 msgstr "¿Quieres reintentar con el contenido completo o el restante?"
 
+msgid "Leaderboard timeframe"
+msgstr "Periodo de la clasificación"
+
 msgid "Connected wallets"
 msgstr "Billeteras conectadas"
 
 msgid "Stealing attack found."
 msgstr "Ataque de robo detectado."
+
+msgid "Failed to load leaderboard"
+msgstr "Error al cargar la clasificación"
 
 msgid "Please switch the wallet you want to connect"
 msgstr "Por favor, cambie la cartera que desea conectar"
@@ -1058,6 +1067,9 @@ msgstr "{formatted} unidades base"
 msgid "All outcomes"
 msgstr "Todos los resultados"
 
+msgid "Market Takes"
+msgstr "Opiniones del mercado"
+
 msgid "Failed to add wallet"
 msgstr "No se pudo agregar el monedero"
 
@@ -1362,6 +1374,9 @@ msgstr "Tokens"
 msgid "Tower Handicap"
 msgstr "Handicap de la Torre"
 
+msgid "Expand info panel"
+msgstr "Expandir panel de información"
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+unread+message%7D+other+%7B%23+unread+messages%7D%7D&pluralize_on=count
 msgid "# unread message"
 msgid_plural "# unread messages"
@@ -1461,6 +1476,9 @@ msgstr "Marcadores"
 msgid "Under"
 msgstr "Menos"
 
+msgid "No traders found"
+msgstr "No se encontraron traders"
+
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Ratio long/short de BTC en Binance (4 h)"
 
@@ -1553,6 +1571,9 @@ msgstr "¿Eliminar la memoria “{title}”?"
 
 msgid "[Video]"
 msgstr "[Vídeo]"
+
+msgid "Perps market search results"
+msgstr "Resultados de búsqueda de mercados Perps"
 
 msgid "Document"
 msgstr "Documento"
@@ -1997,6 +2018,9 @@ msgstr "Obtener perfil"
 msgid "Conversation with {panelTitle}"
 msgstr "Conversación con {panelTitle}"
 
+msgid "Add {coinDisplayName} to favorites"
+msgstr "Añadir {coinDisplayName} a favoritos"
+
 msgid "Failed to load GIFs"
 msgstr "No se pudieron cargar los GIF"
 
@@ -2167,9 +2191,6 @@ msgstr "Editar margen"
 
 msgid "No activity yet"
 msgstr "Sin actividad aún"
-
-msgid "Failed to pin market"
-msgstr "No se pudo anclar el mercado"
 
 msgid "User Name is not available"
 msgstr "Nombre de Usuario no está disponible"
@@ -2609,6 +2630,9 @@ msgstr "Ver partido"
 msgid "Failed to bookmark article."
 msgstr "No se pudo marcar el artículo como favorito."
 
+msgid "Perps markets"
+msgstr "Mercados Perps"
+
 msgid "Transcript width"
 msgstr "Ancho de la conversación"
 
@@ -2624,6 +2648,9 @@ msgstr "Cuadro"
 #. placeholder {0}: placement.rank
 msgid "#{0} Leaderboard"
 msgstr "#{0} Clasificación"
+
+msgid "No recent trades"
+msgstr "No hay operaciones recientes"
 
 msgid "Making 1 wallet lookup"
 msgstr "Consultando 1 wallet"
@@ -2849,6 +2876,9 @@ msgstr[1] "# minutos restantes"
 msgid "Followed {0} of {1}. Try the rest again."
 msgstr "Has seguido a {0} de {1}. Vuelve a intentarlo con el resto."
 
+msgid "Hide order book"
+msgstr "Ocultar libro de órdenes"
+
 msgid "No trades from people you follow yet"
 msgstr "Aún no hay operaciones de las personas que sigues"
 
@@ -3037,6 +3067,9 @@ msgstr "Mueve todos los chats a Chats archivados."
 
 msgid "Sign in via Firefly App"
 msgstr "Iniciar sesión vía Firefly App"
+
+msgid "Resize chart and account panel"
+msgstr "Redimensionar gráfico y panel de cuenta"
 
 msgid "Failed to disconnect {displayName}"
 msgstr "No se pudo desconectar {displayName}"
@@ -3786,9 +3819,6 @@ msgstr "La transacción está en curso."
 msgid "{teamName} 1H Totals"
 msgstr "Totales 1H de {teamName}"
 
-msgid "Unpin {selectedMarketDisplayName}"
-msgstr "Desanclar {selectedMarketDisplayName}"
-
 msgid "There is no proxy in the contract. The proxy contract means contract owner can modify the function of the token and possibly effect the price."
 msgstr "No hay proxy en el contrato. El contrato proxy significa que el propietario del contrato puede modificar la función del token y posiblemente afectar el precio."
 
@@ -4118,6 +4148,9 @@ msgstr "Error interno del servidor. Por favor, inténtelo de nuevo más tarde."
 msgid "Some search results could not be loaded."
 msgstr "Algunos resultados de la búsqueda no se pudieron cargar."
 
+msgid "Price / 24h"
+msgstr "Precio / 24 h"
+
 msgid "No cybercrime involved."
 msgstr "No hay ciberdelitos involucrados."
 
@@ -4236,6 +4269,12 @@ msgstr "Tendencias"
 msgid "Post as"
 msgstr "Publicar como"
 
+msgid "Drag to resize, double-click to reset"
+msgstr "Arrastra para redimensionar, doble clic para restablecer"
+
+msgid "Sort leaderboard by"
+msgstr "Ordenar clasificación por"
+
 msgid "New chat"
 msgstr "Nuevo chat"
 
@@ -4263,6 +4302,9 @@ msgstr "Datos"
 
 msgid "Refresh QR code"
 msgstr "Actualizar código QR"
+
+msgid "Sign in to view favorite markets"
+msgstr "Inicia sesión para ver mercados favoritos"
 
 msgid "Gasless"
 msgstr "Sin gas"
@@ -4448,6 +4490,9 @@ msgstr "Usó 1 herramienta"
 msgid "Sign in with recovery phrase"
 msgstr "Iniciar sesión con frase de recuperación"
 
+msgid "Failed to add market to favorites"
+msgstr "Error al añadir mercado a favoritos"
+
 msgid "Recipient"
 msgstr "Destinatario"
 
@@ -4579,6 +4624,9 @@ msgstr "Hándicap de barracones"
 
 msgid "Decrypt"
 msgstr "Descifrar"
+
+msgid "Buy and sell ratio"
+msgstr "Proporción de compra y venta"
 
 msgid "Sign to Confirm"
 msgstr "Firmar para confirmar"
@@ -5036,9 +5084,6 @@ msgstr "<0>{0}</0> <1>republicó</1>"
 msgid "Followed /{0} on {sourceName}"
 msgstr "Seguiste a /{0} en {sourceName}"
 
-msgid "Last Price"
-msgstr "Último precio"
-
 msgid "Collect Post"
 msgstr "Coleccionar publicación"
 
@@ -5174,6 +5219,9 @@ msgstr "Patrimonio neto"
 msgid "Pinned"
 msgstr "Anclado"
 
+msgid "Loading leaderboard"
+msgstr "Cargando clasificación"
+
 msgid "This chat will move to Archived chats. You can still open it there."
 msgstr "Este chat se moverá a Chats archivados. Podrás seguir abriéndolo allí."
 
@@ -5215,6 +5263,9 @@ msgstr "El propietario del contrato puede tener la autoridad para modificar el i
 
 msgid "All Wallets"
 msgstr "Todas las billeteras"
+
+msgid "Remove {coinDisplayName} from favorites"
+msgstr "Quitar {coinDisplayName} de favoritos"
 
 msgid "Recovery phrase"
 msgstr "Frase de recuperación"
@@ -5670,6 +5721,9 @@ msgstr "No se pudo verificar la contraseña."
 msgid "Any Player Rampage"
 msgstr "Cualquier jugador hace Rampage"
 
+msgid "Information panels"
+msgstr "Paneles de información"
+
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
 msgstr "{0} me gusta"
@@ -5714,6 +5768,9 @@ msgstr "Seguir"
 
 msgid "Repost"
 msgstr "Republicar"
+
+msgid "Failed to remove market from favorites"
+msgstr "Error al quitar mercado de favoritos"
 
 msgid "Address verified on Farcaster"
 msgstr "Dirección verificada en Farcaster"
@@ -5947,6 +6004,9 @@ msgstr "ID de cadena"
 msgid "List Memories"
 msgstr "Listar recuerdos"
 
+msgid "Search Perps markets"
+msgstr "Buscar mercados Perps"
+
 msgid "Connect the required social profile to select."
 msgstr "Conecta el perfil social requerido para seleccionar."
 
@@ -6040,9 +6100,6 @@ msgstr "Dex"
 
 msgid "Add another option"
 msgstr "Agregar otra opción"
-
-msgid "Pin {selectedMarketDisplayName}"
-msgstr "Anclar {selectedMarketDisplayName}"
 
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} turned in"
@@ -6226,8 +6283,14 @@ msgstr[1] "# Elementos de atención"
 msgid "Failed to load shared chats"
 msgstr "No se pudieron cargar los chats compartidos"
 
+msgid "Favorite markets"
+msgstr "Mercados favoritos"
+
 msgid "Open Firefly App"
 msgstr "Abrir la app de Firefly"
+
+msgid "Perps market information"
+msgstr "Información del mercado Perps"
 
 msgid "Hide more comments"
 msgstr "Ocultar más comentarios"
@@ -6778,6 +6841,9 @@ msgstr "Won coreano (KRW)"
 msgid "Failed to switch account."
 msgstr "No se pudo cambiar de cuenta."
 
+msgid "Add {selectedCoinDisplayName} to favorites"
+msgstr "Añadir {selectedCoinDisplayName} a favoritos"
+
 msgid "Currency"
 msgstr "Moneda"
 
@@ -7039,9 +7105,6 @@ msgid_plural "# Risky items"
 msgstr[0] "# Elemento riesgoso"
 msgstr[1] "# Elementos riesgosos"
 
-msgid "8h Funding"
-msgstr "Financiación 8h"
-
 msgid "{teamName} Totals"
 msgstr "Totales de {teamName}"
 
@@ -7140,6 +7203,9 @@ msgstr "Republicaciones"
 
 msgid "Privacy"
 msgstr "Privacidad"
+
+msgid "Market / Vol"
+msgstr "Mercado / Vol."
 
 msgid "<0/> and <1/> liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
 msgstr "A <0/> y <1/> les gustó tu <2>{itemType, select, article {artículo} betActivity {actividad de apuestas} daoActivity {actividad de DAO} other {contenido}}</2>"
@@ -7317,6 +7383,9 @@ msgstr "Esta cartera ha sido marcada como comprometida. Por favor, no confíes n
 msgid "Sold"
 msgstr "Vendido"
 
+msgid "Remove {selectedCoinDisplayName} from favorites"
+msgstr "Quitar {selectedCoinDisplayName} de favoritos"
+
 msgid "Wallet"
 msgstr "Billetera"
 
@@ -7331,6 +7400,9 @@ msgstr ""
 
 msgid "My Accounts"
 msgstr "Mis Cuentas"
+
+msgid "Recent trades"
+msgstr "Operaciones recientes"
 
 msgid "Telegram"
 msgstr "Telegram"
@@ -7549,6 +7621,9 @@ msgstr "Vendido"
 msgid "swap.feed.action.swapped"
 msgstr "Intercambiado"
 
+msgid "Pnl"
+msgstr "PnL"
+
 msgid "Users"
 msgstr "Usuarios"
 
@@ -7592,9 +7667,6 @@ msgstr "No se pudo reconectar. Por favor, escanee otro código QR para establece
 
 msgid "Failed to delete chats."
 msgstr "No se pudieron eliminar los chats."
-
-msgid "Pin {marketDisplayName}"
-msgstr "Anclar {marketDisplayName}"
 
 msgid "Closed PNL"
 msgstr "PNL realizado"
@@ -7645,6 +7717,9 @@ msgstr "Eliminar Truth Social"
 
 msgid "Reports"
 msgstr "Informes"
+
+msgid "Market details"
+msgstr "Detalles del mercado"
 
 msgid "The connection has timed out. Please try again later."
 msgstr "La conexión ha caducado. Vuelva a intentarlo más tarde."
@@ -7720,6 +7795,9 @@ msgstr "La publicación ha sido cifrada"
 
 msgid "Select market"
 msgstr "Seleccionar mercado"
+
+msgid "Leaderboard"
+msgstr "Clasificación"
 
 msgid "firefly.eth swapped 1850 USDC for 0.5 ETH"
 msgstr "firefly.eth intercambió 1850 USDC por 0.5 ETH"
@@ -8400,6 +8478,9 @@ msgstr "Hándicap de Nashor"
 msgid "Connected wallet"
 msgstr "Billetera conectada"
 
+msgid "Failed to load recent trades"
+msgstr "Error al cargar operaciones recientes"
+
 msgid "Feed refreshed"
 msgstr "Feed actualizado"
 
@@ -8769,6 +8850,9 @@ msgstr "Esto otorga a {0} el derecho de retirar este token de la cartera sin otr
 msgid "Search channel"
 msgstr "Buscar canal"
 
+msgid "Favorites"
+msgstr "Favoritos"
+
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "Esto no se puede deshacer y perderás tu borrador."
 
@@ -8838,6 +8922,9 @@ msgstr "Valor de la cuenta"
 msgid "Continue"
 msgstr "Continuar"
 
+msgid "Search Perps markets..."
+msgstr "Buscar mercados Perps..."
+
 msgid "The scheduled time to send this post can be set up to 7 days in advance."
 msgstr "La hora programada para enviar esta publicación puede configurarse con hasta 7 días de antelación."
 
@@ -8889,6 +8976,9 @@ msgstr "Vender"
 
 msgid "Top 21-40"
 msgstr "Top 21-40"
+
+msgid "Show order book"
+msgstr "Mostrar libro de órdenes"
 
 msgid "Terms of Service"
 msgstr "Términos de Servicio"
@@ -8947,9 +9037,6 @@ msgstr "Aprobar que {who} gaste una cantidad ILIMITADA del token en {0}"
 
 msgid "No results for \"{keyword}\""
 msgstr "No hay resultados para \"{keyword}\""
-
-msgid "Ask AI"
-msgstr "Preguntar a la IA"
 
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "Si esta función existe, es posible que el propietario del proyecto recupere la propiedad incluso después de haberla cedido"
@@ -9165,6 +9252,9 @@ msgstr "Introduce tu nombre de usuario y contraseña para iniciar sesión al ins
 
 msgid "No one you follow has traded this token"
 msgstr "Nadie a quien sigues ha comerciado con este token"
+
+msgid "Margin Used"
+msgstr "Margen usado"
 
 msgid "Failed to create schedule post."
 msgstr "No se pudo crear la publicación programada."
@@ -9386,11 +9476,11 @@ msgstr "Muestra solo la respuesta, con una línea de progreso mientras trabaja"
 msgid "Tip liked."
 msgstr "Consejo marcado como me gusta."
 
-msgid "Failed to unpin market"
-msgstr "No se pudo desanclar el mercado"
-
 msgid "Trades"
 msgstr "Operaciones"
+
+msgid "Loading recent trades"
+msgstr "Cargando operaciones recientes"
 
 msgid "Unmute video"
 msgstr "Activar sonido del vídeo"
@@ -9468,9 +9558,6 @@ msgstr "<0>cambiar</0> cartera o <1>registrarse</1> en Firefly"
 
 msgid "View engagements"
 msgstr "Ver interacciones"
-
-msgid "Search markets"
-msgstr "Buscar mercados"
 
 #. placeholder {0}: token.amount ? formatTokenItemAmount(token.amount) : '-'
 #. placeholder {1}: token.symbol?.toUpperCase()

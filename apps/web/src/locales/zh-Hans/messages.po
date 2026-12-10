@@ -78,6 +78,9 @@ msgstr "发送打赏"
 msgid "Invalid cast link."
 msgstr "无效的链接"
 
+msgid "Collapse info panel"
+msgstr "收起资讯面板"
+
 msgid "Sort by"
 msgstr "排序方式"
 
@@ -183,9 +186,6 @@ msgstr "已在 {sourceName} 上关注 @{0}"
 msgid "Edit & publish"
 msgstr ""
 
-msgid "Unpin {marketDisplayName}"
-msgstr "取消置顶 {marketDisplayName}"
-
 msgid "No quotes yet"
 msgstr "暂无引用"
 
@@ -203,6 +203,9 @@ msgstr "删除收藏失败 {0}"
 msgid "Follower"
 msgid_plural "Followers"
 msgstr[0] "关注者"
+
+msgid "No favorite markets yet"
+msgstr "暂无收藏市场"
 
 msgid "Failed to sign in."
 msgstr "登录失败。"
@@ -223,11 +226,17 @@ msgstr "项目"
 msgid "Do you want to retry with the full or remaining content?"
 msgstr "你想尝试重新发布全部内容，还是仅发布剩余部分？"
 
+msgid "Leaderboard timeframe"
+msgstr "排行榜时间范围"
+
 msgid "Connected wallets"
 msgstr "已绑定的钱包"
 
 msgid "Stealing attack found."
 msgstr "发现盗窃攻击。"
+
+msgid "Failed to load leaderboard"
+msgstr "加载排行榜失败"
 
 msgid "Please switch the wallet you want to connect"
 msgstr "请切换你要连接的钱包"
@@ -1051,6 +1060,9 @@ msgstr "{formatted}（原始单位）"
 msgid "All outcomes"
 msgstr "全部结果"
 
+msgid "Market Takes"
+msgstr "市场观点"
+
 msgid "Failed to add wallet"
 msgstr "添加钱包失败"
 
@@ -1354,6 +1366,9 @@ msgstr "代币"
 msgid "Tower Handicap"
 msgstr "防御塔让分"
 
+msgid "Expand info panel"
+msgstr "展开资讯面板"
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+unread+message%7D+other+%7B%23+unread+messages%7D%7D&pluralize_on=count
 msgid "# unread message"
 msgid_plural "# unread messages"
@@ -1452,6 +1467,9 @@ msgstr "收藏夹"
 msgid "Under"
 msgstr "小"
 
+msgid "No traders found"
+msgstr "暂无交易员数据"
+
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Binance BTC 多空比（4 小时）"
 
@@ -1543,6 +1561,9 @@ msgstr "删除记忆“{title}”？"
 
 msgid "[Video]"
 msgstr "[视频]"
+
+msgid "Perps market search results"
+msgstr "永续合约市场搜索结果"
 
 msgid "Document"
 msgstr "文档"
@@ -1987,6 +2008,9 @@ msgstr "获取资料"
 msgid "Conversation with {panelTitle}"
 msgstr "与 {panelTitle} 的对话"
 
+msgid "Add {coinDisplayName} to favorites"
+msgstr "收藏 {coinDisplayName}"
+
 msgid "Failed to load GIFs"
 msgstr "加载 GIF 失败"
 
@@ -2156,9 +2180,6 @@ msgstr "编辑保证金"
 
 msgid "No activity yet"
 msgstr "这里空空如也"
-
-msgid "Failed to pin market"
-msgstr "置顶市场失败"
 
 msgid "User Name is not available"
 msgstr "用户名不可用"
@@ -2597,6 +2618,9 @@ msgstr "查看比赛"
 msgid "Failed to bookmark article."
 msgstr "收藏文章失败。"
 
+msgid "Perps markets"
+msgstr "永续合约市场"
+
 msgid "Transcript width"
 msgstr "对话宽度"
 
@@ -2612,6 +2636,9 @@ msgstr "淘汰赛"
 #. placeholder {0}: placement.rank
 msgid "#{0} Leaderboard"
 msgstr "#{0} 排行榜"
+
+msgid "No recent trades"
+msgstr "暂无实时成交"
 
 msgid "Making 1 wallet lookup"
 msgstr "正在查询 1 个钱包"
@@ -2836,6 +2863,9 @@ msgstr[0] "剩余 # 分钟"
 msgid "Followed {0} of {1}. Try the rest again."
 msgstr "已关注 {1} 个中的 {0} 个，其余请重试。"
 
+msgid "Hide order book"
+msgstr "隐藏订单簿"
+
 msgid "No trades from people you follow yet"
 msgstr "暂无你关注的人的交易"
 
@@ -3024,6 +3054,9 @@ msgstr "将所有聊天移至已归档的聊天。"
 
 msgid "Sign in via Firefly App"
 msgstr "通过 Firefly App 登录"
+
+msgid "Resize chart and account panel"
+msgstr "调整图表与账户面板高度"
 
 msgid "Failed to disconnect {displayName}"
 msgstr "断开 {displayName} 失败"
@@ -3769,9 +3802,6 @@ msgstr "交易正在进行中。"
 msgid "{teamName} 1H Totals"
 msgstr "{teamName} 上半场总分"
 
-msgid "Unpin {selectedMarketDisplayName}"
-msgstr "取消置顶 {selectedMarketDisplayName}"
-
 msgid "There is no proxy in the contract. The proxy contract means contract owner can modify the function of the token and possibly effect the price."
 msgstr "合约中没有代理。代理意味着合约所有者可以修改代币的功能，并可能影响价格。"
 
@@ -4098,6 +4128,9 @@ msgstr "内部服务错误。请稍后重试。"
 msgid "Some search results could not be loaded."
 msgstr "部分搜索结果无法加载。"
 
+msgid "Price / 24h"
+msgstr "价格 / 24h"
+
 msgid "No cybercrime involved."
 msgstr "不涉及网络犯罪。"
 
@@ -4215,6 +4248,12 @@ msgstr "热门"
 msgid "Post as"
 msgstr "发布身份"
 
+msgid "Drag to resize, double-click to reset"
+msgstr "拖动调整高度，双击恢复默认"
+
+msgid "Sort leaderboard by"
+msgstr "排行榜排序方式"
+
 msgid "New chat"
 msgstr "新对话"
 
@@ -4242,6 +4281,9 @@ msgstr "数据"
 
 msgid "Refresh QR code"
 msgstr "刷新二维码"
+
+msgid "Sign in to view favorite markets"
+msgstr "登录后查看收藏市场"
 
 msgid "Gasless"
 msgstr "免 Gas"
@@ -4425,6 +4467,9 @@ msgstr "已使用 1 个工具"
 msgid "Sign in with recovery phrase"
 msgstr "使用助记词登录"
 
+msgid "Failed to add market to favorites"
+msgstr "收藏市场失败"
+
 msgid "Recipient"
 msgstr "接收方"
 
@@ -4555,6 +4600,9 @@ msgstr "兵营让分"
 
 msgid "Decrypt"
 msgstr "解密"
+
+msgid "Buy and sell ratio"
+msgstr "买卖占比"
 
 msgid "Sign to Confirm"
 msgstr "签名确认"
@@ -5009,9 +5057,6 @@ msgstr "<0>{0}</0> <1>转发了</1>"
 msgid "Followed /{0} on {sourceName}"
 msgstr "在 {sourceName} 关注了 /{0}"
 
-msgid "Last Price"
-msgstr "最新价格"
-
 msgid "Collect Post"
 msgstr "铸造收集帖子"
 
@@ -5145,6 +5190,9 @@ msgstr "净资产"
 msgid "Pinned"
 msgstr "已置顶"
 
+msgid "Loading leaderboard"
+msgstr "正在加载排行榜"
+
 msgid "This chat will move to Archived chats. You can still open it there."
 msgstr "此聊天将移至已归档的聊天，你仍可以在那里打开它。"
 
@@ -5186,6 +5234,9 @@ msgstr "合约所有人也许拥有修改交易费用的权力。如果交易费
 
 msgid "All Wallets"
 msgstr "所有钱包"
+
+msgid "Remove {coinDisplayName} from favorites"
+msgstr "取消收藏 {coinDisplayName}"
 
 msgid "Recovery phrase"
 msgstr "助记词"
@@ -5637,6 +5688,9 @@ msgstr "密码验证失败。"
 msgid "Any Player Rampage"
 msgstr "任意玩家狂暴"
 
+msgid "Information panels"
+msgstr "资讯面板"
+
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
 msgstr "{0} 点赞"
@@ -5681,6 +5735,9 @@ msgstr "关注"
 
 msgid "Repost"
 msgstr "转发"
+
+msgid "Failed to remove market from favorites"
+msgstr "取消收藏市场失败"
 
 msgid "Address verified on Farcaster"
 msgstr "Farcaster 上已验证地址"
@@ -5914,6 +5971,9 @@ msgstr "链 ID"
 msgid "List Memories"
 msgstr "列出记忆"
 
+msgid "Search Perps markets"
+msgstr "搜索永续合约市场"
+
 msgid "Connect the required social profile to select."
 msgstr "连接所需的社交账号以进行选择"
 
@@ -6007,9 +6067,6 @@ msgstr "Dex 代币"
 
 msgid "Add another option"
 msgstr "添加另一个选项"
-
-msgid "Pin {selectedMarketDisplayName}"
-msgstr "置顶 {selectedMarketDisplayName}"
 
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} turned in"
@@ -6191,8 +6248,14 @@ msgstr[0] "# 中风险项"
 msgid "Failed to load shared chats"
 msgstr "加载已分享对话失败"
 
+msgid "Favorite markets"
+msgstr "收藏市场"
+
 msgid "Open Firefly App"
 msgstr "打开 Firefly 应用"
+
+msgid "Perps market information"
+msgstr "永续合约市场资讯"
 
 msgid "Hide more comments"
 msgstr "隐藏更多评论"
@@ -6738,6 +6801,9 @@ msgstr "韩元 (KRW)"
 msgid "Failed to switch account."
 msgstr "切换账号失败。"
 
+msgid "Add {selectedCoinDisplayName} to favorites"
+msgstr "收藏 {selectedCoinDisplayName}"
+
 msgid "Currency"
 msgstr "货币"
 
@@ -6998,9 +7064,6 @@ msgid "# Risky item"
 msgid_plural "# Risky items"
 msgstr[0] "# 高风险项"
 
-msgid "8h Funding"
-msgstr "8小时资金费"
-
 msgid "{teamName} Totals"
 msgstr "{teamName} 总分"
 
@@ -7099,6 +7162,9 @@ msgstr "转发"
 
 msgid "Privacy"
 msgstr "隐私"
+
+msgid "Market / Vol"
+msgstr "市场 / 成交量"
 
 msgid "<0/> and <1/> liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
 msgstr "<0/> 和 <1/> 点赞了你的<2>{itemType, select, article {文章} betActivity {投注动态} daoActivity {DAO 活动} other {内容}}</2>"
@@ -7276,6 +7342,9 @@ msgstr "该钱包已被标记为存在安全风险。请不要信任或与其进
 msgid "Sold"
 msgstr "已售出"
 
+msgid "Remove {selectedCoinDisplayName} from favorites"
+msgstr "取消收藏 {selectedCoinDisplayName}"
+
 msgid "Wallet"
 msgstr "钱包"
 
@@ -7290,6 +7359,9 @@ msgstr ""
 
 msgid "My Accounts"
 msgstr "我的账户"
+
+msgid "Recent trades"
+msgstr "实时成交"
 
 msgid "Telegram"
 msgstr "Telegram"
@@ -7507,6 +7579,9 @@ msgstr "已卖出"
 msgid "swap.feed.action.swapped"
 msgstr "已兑换"
 
+msgid "Pnl"
+msgstr "盈亏"
+
 msgid "Users"
 msgstr "用户"
 
@@ -7550,9 +7625,6 @@ msgstr "重连失败，请重新扫描二维码建立连接。"
 
 msgid "Failed to delete chats."
 msgstr "删除聊天失败。"
-
-msgid "Pin {marketDisplayName}"
-msgstr "置顶 {marketDisplayName}"
 
 msgid "Closed PNL"
 msgstr "已实现盈亏"
@@ -7603,6 +7675,9 @@ msgstr "移除Truth Social"
 
 msgid "Reports"
 msgstr "举报"
+
+msgid "Market details"
+msgstr "市场详情"
 
 msgid "The connection has timed out. Please try again later."
 msgstr "连接已经超时。请稍后重试。"
@@ -7678,6 +7753,9 @@ msgstr "帖子已经被加密"
 
 msgid "Select market"
 msgstr "选择市场"
+
+msgid "Leaderboard"
+msgstr "排行榜"
 
 msgid "firefly.eth swapped 1850 USDC for 0.5 ETH"
 msgstr "firefly.eth 将 1850 USDC 兑换为 0.5 ETH"
@@ -8357,6 +8435,9 @@ msgstr "纳什男爵让分"
 msgid "Connected wallet"
 msgstr "已关联钱包"
 
+msgid "Failed to load recent trades"
+msgstr "加载实时成交失败"
+
 msgid "Feed refreshed"
 msgstr "列表已更新"
 
@@ -8724,6 +8805,9 @@ msgstr "这将授予 {0} 在无需再次确认的情况下将此代币转出钱�
 msgid "Search channel"
 msgstr "搜索圈子"
 
+msgid "Favorites"
+msgstr "收藏"
+
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "此操作无法撤销，您将丢失您的草稿。"
 
@@ -8793,6 +8877,9 @@ msgstr "账户价值"
 msgid "Continue"
 msgstr "继续"
 
+msgid "Search Perps markets..."
+msgstr "搜索永续合约市场..."
+
 msgid "The scheduled time to send this post can be set up to 7 days in advance."
 msgstr "定时帖的发布时间最多可设置在 7 天内。"
 
@@ -8844,6 +8931,9 @@ msgstr "卖出"
 
 msgid "Top 21-40"
 msgstr "前 21-40"
+
+msgid "Show order book"
+msgstr "显示订单簿"
 
 msgid "Terms of Service"
 msgstr "服务条款"
@@ -8902,9 +8992,6 @@ msgstr "授权 {who} 支出位于 {0} 的代币的无限额度"
 
 msgid "No results for \"{keyword}\""
 msgstr "未找到与 \"{keyword}\" 相关的结果"
-
-msgid "Ask AI"
-msgstr "问问 AI"
 
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "如果该功能存在，项目方即使放弃所有权后仍可能重新获得控制权"
@@ -9120,6 +9207,9 @@ msgstr "请输入用户名和密码以立即登录"
 
 msgid "No one you follow has traded this token"
 msgstr "你关注的人没有交易过这个代币"
+
+msgid "Margin Used"
+msgstr "已用保证金"
 
 msgid "Failed to create schedule post."
 msgstr "创建定时帖失败。"
@@ -9340,11 +9430,11 @@ msgstr "只显示回复，处理中以一行显示进度"
 msgid "Tip liked."
 msgstr "已点赞。"
 
-msgid "Failed to unpin market"
-msgstr "取消置顶市场失败"
-
 msgid "Trades"
 msgstr "交易"
+
+msgid "Loading recent trades"
+msgstr "正在加载实时成交"
 
 msgid "Unmute video"
 msgstr "取消视频静音"
@@ -9421,9 +9511,6 @@ msgstr "在 Firefly 上 <0>更换</0> 钱包或 <1>注册</1>"
 
 msgid "View engagements"
 msgstr "查看互动"
-
-msgid "Search markets"
-msgstr "搜索市场"
 
 #. placeholder {0}: token.amount ? formatTokenItemAmount(token.amount) : '-'
 #. placeholder {1}: token.symbol?.toUpperCase()

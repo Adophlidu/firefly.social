@@ -17,6 +17,8 @@ import { buildLtp1PerpsTakePayload } from '#/helpers/takes/takePayloads.js';
 interface PerpsTakesProps {
     /** Raw Hyperliquid coin name ("BTC") — names the market in the envelope + position pill. */
     coin: string;
+    /** Optional scrollable container when rendered inside a fixed-height side panel. */
+    scrollParent?: HTMLElement | null;
 }
 
 /**
@@ -27,7 +29,7 @@ interface PerpsTakesProps {
  * and the envelope's market id need the coin's global asset index, so the section
  * waits for the shared markets query (cold load only).
  */
-export const PerpsTakes = memo(function PerpsTakes({ coin }: PerpsTakesProps) {
+export const PerpsTakes = memo(function PerpsTakes({ coin, scrollParent }: PerpsTakesProps) {
     const position = usePerpsReplyPosition(coin);
     const markets = usePerpsMarkets();
 
@@ -39,7 +41,7 @@ export const PerpsTakes = memo(function PerpsTakes({ coin }: PerpsTakesProps) {
 
     return (
         <Suspense fallback={<Loading />}>
-            <PerpsTakesSection coin={coin} assetIndex={assetIndex} position={position} />
+            <PerpsTakesSection coin={coin} assetIndex={assetIndex} position={position} scrollParent={scrollParent} />
         </Suspense>
     );
 });
@@ -48,10 +50,12 @@ const PerpsTakesSection = memo(function PerpsTakesSection({
     coin,
     assetIndex,
     position,
+    scrollParent,
 }: {
     coin: string;
     assetIndex: number;
     position: Ltp1PerpsPosition | null;
+    scrollParent?: HTMLElement | null;
 }) {
     const entityTag = useMemo(() => ltp1PerpsEntityTag(assetIndex), [assetIndex]);
     const queryFilter = useMemo(() => ltp1PerpsQueryFilter(entityTag, coin), [entityTag, coin]);
@@ -77,6 +81,7 @@ const PerpsTakesSection = memo(function PerpsTakesSection({
             target={target}
             filterSurface="perps"
             replyComposeOptions={replyComposeOptions}
+            scrollParent={scrollParent}
         />
     );
 });

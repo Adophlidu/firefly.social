@@ -6,6 +6,7 @@ import { PerpsCoinIcon } from '@dimensiondev/ui/PerpsCoinIcon';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
+import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import {
@@ -80,15 +81,15 @@ const HotMarketChip = memo(function HotMarketChip({ hotMarket, market, selected,
             tabIndex={duplicate ? -1 : undefined}
             aria-current={selected ? 'true' : undefined}
             className={cn(
-                'flex h-7 shrink-0 items-center gap-1.5 rounded-lg px-2 text-[13px] leading-[18px] hover:bg-lightBg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-highlight',
+                'flex h-6 shrink-0 items-center gap-1.5 rounded-md px-2 text-xs leading-4 hover:bg-lightBg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-highlight',
                 { 'bg-lightBg': selected },
             )}
             onClick={() => onSelect(toDisplayPerpsMarketName(hotMarket.coin))}
         >
             <PerpsCoinIcon aria-hidden coin={hotMarket.coin} name={name} size={16} />
-            <span className="font-bold text-main">{name}</span>
+            <span className="font-semibold text-main">{name}</span>
             {change === undefined ? null : (
-                <span className={change >= 0 ? 'text-success' : 'text-fail'}>
+                <span className={cn('tabular-nums', change >= 0 ? 'text-success' : 'text-fail')}>
                     {formatPerpsPercent(change, { signed: true })}
                 </span>
             )}
@@ -156,13 +157,16 @@ export const PerpsHotMarkets = memo(function PerpsHotMarkets({
         <div
             role="group"
             aria-label={t`Hot markets`}
-            className="flex h-10 shrink-0 items-center border-b border-line pl-3"
+            className={cn(styles.hotMarkets, 'flex shrink-0 items-center border-b border-line pl-3')}
         >
-            <FireIcon variant="filled" className="mr-1 size-4 shrink-0 text-warn" />
+            <span className="mr-2 flex shrink-0 items-center gap-1 text-xs font-semibold leading-4 text-second">
+                <FireIcon variant="filled" className="size-3.5 text-warn" />
+                <Trans>Hot</Trans>
+            </span>
             {isLoading ? (
                 <div className="flex min-w-0 flex-1 gap-1 overflow-hidden">
                     {SKELETON_KEYS.map((key) => (
-                        <Skeleton key={key} className="h-6 w-28 shrink-0 rounded-lg" />
+                        <Skeleton key={key} className="h-5 w-28 shrink-0 rounded-md" />
                     ))}
                 </div>
             ) : (

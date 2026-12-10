@@ -1,6 +1,6 @@
 'use client';
 
-import { NetworkType, STATUS } from '@dimensiondev/enums';
+import { NetworkType, PageRoute, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
@@ -32,8 +32,10 @@ import type { Address } from 'viem';
 
 import { FireflyWalletOpening } from '#/components/FireflyWalletOpening.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { writePerpsLayoutPreferences } from '#/components/Perps/perpsLayoutPreferences.js';
 import { FIREFLY_WALLET_IFRAME_ID, FIREFLY_WALLET_IFRAME_SRC } from '#/constants/fireflyWallet.js';
 import { usePathname } from '#/esm/navigation.js';
+import { takeOrderPanelOpenedByTerminal } from '#/helpers/perpsOrderPanel.js';
 import { reconnectPrivyWallet } from '#/helpers/reconnectPrivyWallet.js';
 import { DOCK_LG_BREAKPOINT } from '#/helpers/resolveDockLayout.js';
 import {
@@ -89,6 +91,7 @@ const BRIDGE_REQUEST_TIMEOUT_MS = 4_000;
 export function FireflyWallet() {
     const isLogin = useIsLoginFirefly();
     const isOpen = useGlobalState.use.fireflyWalletIsOpen();
+    const isPerpsOrderFormOpen = useGlobalState.use.perpsOrderFormIsOpen();
     const { isCreatedPrivyWallet, isResolving: isResolvingPrivyWallet } = useIsCreatedPrivyWallet();
     const pathname = usePathname();
     useResumePendingPrediction(pathname);
@@ -123,6 +126,9 @@ export function FireflyWallet() {
         // domain), so contentWindow.location.reload() throws a SecurityError there. Reassigning
         // src reloads the frame without touching its window.
         if (iframe) iframe.src = FIREFLY_WALLET_IFRAME_SRC;
+        // The reloaded wallet starts on its home page, and a document that is torn down cannot
+        // report that it left the order form.
+        useGlobalState.getState().updatePerpsOrderFormIsOpen(false);
         hasWalletErrorRef.current = false;
         lastReloadAtRef.current = Date.now();
     }, []);
@@ -208,6 +214,16 @@ export function FireflyWallet() {
             updateFireflyWalletIsOpen(false);
         }
     }, [isWalletDisabledPath, isOpen, updateFireflyWalletIsOpen]);
+
+    // The perps terminal opens the drawer by itself on wide screens; that drawer stays on perps.
+    const isPerpsPath = pathname.startsWith(PageRoute.Perpetuals);
+    // Signing out removes the wallet frame without a word from it.
+    useEffect(() => {
+        if (!isLogin) useGlobalState.getState().updatePerpsOrderFormIsOpen(false);
+    }, [isLogin]);
+    useUpdateEffect(() => {
+        if (!isPerpsPath && takeOrderPanelOpenedByTerminal()) updateFireflyWalletIsOpen(false);
+    }, [isPerpsPath, updateFireflyWalletIsOpen]);
 
     // These pages hide the closed wallet like a disabled path, but may open it on demand: a perps
     // card on chat opens the order form, CS2 My Rewards opens the reward history (FW-8430, FW-8437).
@@ -404,8 +420,11 @@ export function FireflyWallet() {
             <div
                 // The layer switches at once, never eased through the values in between.
                 style={{ transition: 'all 100ms ease, z-index 0s' }}
+                // The perps terminal reserves a column for the open drawer (PerpsResponsive.module.css).
+                data-wallet-dock={isOpen ? 'open' : 'closed'}
+                data-perps-order-form={isPerpsOrderFormOpen ? '' : undefined}
                 className={cn(
-                    'fixed bottom-0 left-1/2 h-0 w-full max-w-[1265px] -translate-x-1/2 duration-100',
+                    'fixed bottom-0 left-1/2 h-0 w-full max-w-[var(--app-frame-max-width,1265px)] -translate-x-1/2 duration-100',
                     // While a closing drawer is still moving it sits at the dock's own z-39: mounted
                     // after the dock, it paints over the launchers gliding back, and stays below
                     // modals (z-40) opened in the same click (the composer closes the wallet). An
@@ -424,6 +443,7 @@ export function FireflyWallet() {
                     aria-label={isMobile ? 'Firefly Wallet' : undefined}
                     aria-modal={isMobile || undefined}
                     aria-hidden={isMobile ? !isOpen : undefined}
+                    data-wallet-panel=""
                     onTransitionEnd={handleDrawerTransitionEnd}
                     // Collapsed into its button it is invisible, yet its title-bar buttons stayed
                     // in the tab order (a 3px "Open Firefly Wallet" stop beside the real button).
@@ -432,7 +452,7 @@ export function FireflyWallet() {
                         drawerMotion ? { ...drawerMotion.shell, pointerEvents: isOpen ? undefined : 'none' } : undefined
                     }
                     className={cn(
-                        'absolute bottom-0 right-4 z-50 size-[calc(100%-32px)] h-[600px] max-w-[385px] origin-bottom-right overflow-hidden rounded-xl border border-line bg-lightBottom bg-bottom pt-14 text-main shadow-lg duration-300 dark:bg-darkBottom max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:max-h-[calc(100dvh-24px)] max-md:w-full max-md:max-w-none max-md:origin-bottom max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pb-[env(safe-area-inset-bottom)] max-md:pt-8 lg:right-0',
+                        'absolute bottom-[var(--wallet-dock-offset,0px)] right-4 z-50 size-[calc(100%-32px)] h-[var(--wallet-dock-height,600px)] max-w-[385px] origin-bottom-right overflow-hidden rounded-xl border border-line bg-lightBottom bg-bottom pt-14 text-main shadow-lg duration-300 dark:bg-darkBottom max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:max-h-[calc(100dvh-24px)] max-md:w-full max-md:max-w-none max-md:origin-bottom max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pb-[env(safe-area-inset-bottom)] max-md:pt-8 lg:right-[var(--wallet-dock-offset,0px)]',
                         {
                             // Hidden by translation at every width, never scale(0): iOS WebKit
                             // suspends iframes composited at zero scale (iPad band).
@@ -552,8 +572,11 @@ export function FireflyWallet() {
                                 iconProps={{ className: cn({ 'rotate-180': !isOpen }) }}
                                 className="border border-secondaryLine bg-bg"
                                 onClick={() => {
-                                    if (isOpen) updateFireflyWalletIsOpen(false);
-                                    else void handleOpenWallet();
+                                    if (isOpen) {
+                                        // On the perps terminal this is the trader closing the order panel.
+                                        if (isPerpsPath) writePerpsLayoutPreferences({ orderPanelClosed: true });
+                                        updateFireflyWalletIsOpen(false);
+                                    } else void handleOpenWallet();
                                 }}
                             />
                         </div>

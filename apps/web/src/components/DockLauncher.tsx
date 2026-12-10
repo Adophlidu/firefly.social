@@ -106,7 +106,7 @@ export const DockLauncher = memo(function DockLauncher({
 export const DockContainer = memo(function DockContainer({ children }: { children: ReactNode }) {
     return (
         // --dock-inset mirrors the wallet drawer's `right-4 lg:right-0`.
-        <div className="pointer-events-none fixed bottom-0 left-1/2 z-[39] h-0 w-full max-w-[1265px] -translate-x-1/2 [--dock-inset:16px] max-md:hidden lg:[--dock-inset:0px]">
+        <div className="pointer-events-none fixed bottom-0 left-1/2 z-[39] h-0 w-full max-w-[var(--app-frame-max-width,1265px)] -translate-x-1/2 [--dock-inset:16px] max-md:hidden lg:[--dock-inset:0px]">
             {children}
         </div>
     );

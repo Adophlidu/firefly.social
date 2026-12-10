@@ -6,6 +6,7 @@ import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { StarIcon } from '@dimensiondev/icons/StarIcon';
 import { SubtractIcon } from '@dimensiondev/icons/SubtractIcon';
 import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
+import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import {
     buildPerpsOrderRequest,
     type ComputeMethod,
@@ -184,6 +185,17 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
 
     useEffect(() => {
         markPerpsOrderDraftReturned();
+    }, []);
+
+    // The host's perps terminal hides its own Long / Short while this form is on screen. Outside
+    // an iframe there is no host to tell.
+    useEffect(() => {
+        const report = (open: boolean) =>
+            iframeBridgeProvider
+                .request(IframeBridgeMethod.FIREFLY_WALLET_PERPS_ORDER_FORM, { open })
+                .catch(() => undefined);
+        void report(true);
+        return () => void report(false);
     }, []);
 
     useEffect(() => {

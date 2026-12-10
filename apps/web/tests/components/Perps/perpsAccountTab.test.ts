@@ -7,8 +7,8 @@ describe('perps account tab routing', () => {
         expect(perpsAccountTabParser.parseServerSide(tab)).toBe(tab);
     });
 
-    it.each([null, undefined, '', 'invalid'])('falls back to orders for %s', (tab) => {
-        expect(perpsAccountTabParser.parseServerSide(tab ?? undefined)).toBe('orders');
+    it.each([null, undefined, '', 'invalid'])('falls back to positions for %s', (tab) => {
+        expect(perpsAccountTabParser.parseServerSide(tab ?? undefined)).toBe('positions');
     });
 
     it('preserves the tab while encoding the next market', () => {

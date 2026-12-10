@@ -78,6 +78,9 @@ msgstr "チップを送る"
 msgid "Invalid cast link."
 msgstr "無効なリンクです。"
 
+msgid "Collapse info panel"
+msgstr "情報パネルを折りたたむ"
+
 msgid "Sort by"
 msgstr "並べ替え"
 
@@ -183,9 +186,6 @@ msgstr "{sourceName} で @{0} をフォローしました"
 msgid "Edit & publish"
 msgstr ""
 
-msgid "Unpin {marketDisplayName}"
-msgstr "{marketDisplayName} のピン留めを解除"
-
 msgid "No quotes yet"
 msgstr "引用はまだありません"
 
@@ -203,6 +203,9 @@ msgstr "ブックマークの削除に失敗しました。{0}"
 msgid "Follower"
 msgid_plural "Followers"
 msgstr[0] "フォロワー"
+
+msgid "No favorite markets yet"
+msgstr "お気に入りの市場はまだありません"
 
 msgid "Failed to sign in."
 msgstr "ログインに失敗しました。"
@@ -223,11 +226,17 @@ msgstr "プロジェクト"
 msgid "Do you want to retry with the full or remaining content?"
 msgstr "全てのコンテンツで再試行しますか、それとも残りの部分だけ送信しますか？"
 
+msgid "Leaderboard timeframe"
+msgstr "リーダーボードの期間"
+
 msgid "Connected wallets"
 msgstr "接続済みウォレット"
 
 msgid "Stealing attack found."
 msgstr "窃取攻撃が検出されました。"
+
+msgid "Failed to load leaderboard"
+msgstr "リーダーボードの読み込みに失敗しました"
 
 msgid "Please switch the wallet you want to connect"
 msgstr "接続するウォレットを切り替えてください"
@@ -1051,6 +1060,9 @@ msgstr "{formatted}（最小単位）"
 msgid "All outcomes"
 msgstr "すべての結果"
 
+msgid "Market Takes"
+msgstr "マーケットの投稿"
+
 msgid "Failed to add wallet"
 msgstr "ウォレットの追加に失敗しました"
 
@@ -1354,6 +1366,9 @@ msgstr "トークン"
 msgid "Tower Handicap"
 msgstr "タワーハンディキャップ"
 
+msgid "Expand info panel"
+msgstr "情報パネルを展開"
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+unread+message%7D+other+%7B%23+unread+messages%7D%7D&pluralize_on=count
 msgid "# unread message"
 msgid_plural "# unread messages"
@@ -1452,6 +1467,9 @@ msgstr "ブックマーク"
 msgid "Under"
 msgstr "アンダー"
 
+msgid "No traders found"
+msgstr "トレーダーが見つかりません"
+
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Binance BTC ロング/ショート比率（4時間）"
 
@@ -1543,6 +1561,9 @@ msgstr "メモリ「{title}」を削除しますか？"
 
 msgid "[Video]"
 msgstr "[動画]"
+
+msgid "Perps market search results"
+msgstr "パーペチュアル市場の検索結果"
 
 msgid "Document"
 msgstr "ドキュメント"
@@ -1987,6 +2008,9 @@ msgstr "プロフィールを取得"
 msgid "Conversation with {panelTitle}"
 msgstr "{panelTitle}との会話"
 
+msgid "Add {coinDisplayName} to favorites"
+msgstr "{coinDisplayName}をお気に入りに追加"
+
 msgid "Failed to load GIFs"
 msgstr "GIF を読み込めませんでした"
 
@@ -2156,9 +2180,6 @@ msgstr "証拠金を編集"
 
 msgid "No activity yet"
 msgstr "まだアクティビティがありません"
-
-msgid "Failed to pin market"
-msgstr "マーケットのピン留めに失敗しました"
 
 msgid "User Name is not available"
 msgstr "ユーザー名は使用できません"
@@ -2597,6 +2618,9 @@ msgstr "試合を表示"
 msgid "Failed to bookmark article."
 msgstr "記事のブックマークに失敗しました。"
 
+msgid "Perps markets"
+msgstr "パーペチュアル市場"
+
 msgid "Transcript width"
 msgstr "会話の幅"
 
@@ -2612,6 +2636,9 @@ msgstr "トーナメント"
 #. placeholder {0}: placement.rank
 msgid "#{0} Leaderboard"
 msgstr "#{0} ランキング"
+
+msgid "No recent trades"
+msgstr "最近の取引はありません"
 
 msgid "Making 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行中"
@@ -2836,6 +2863,9 @@ msgstr[0] "残り # 分"
 msgid "Followed {0} of {1}. Try the rest again."
 msgstr "{1} 件中 {0} 件をフォローしました。残りはもう一度お試しください。"
 
+msgid "Hide order book"
+msgstr "オーダーブックを非表示"
+
 msgid "No trades from people you follow yet"
 msgstr "フォロー中のユーザーの取引はまだありません"
 
@@ -3024,6 +3054,9 @@ msgstr "すべてのチャットをアーカイブされたチャットに移動
 
 msgid "Sign in via Firefly App"
 msgstr "Firefly アプリでログイン"
+
+msgid "Resize chart and account panel"
+msgstr "チャートとアカウントパネルの高さを調整"
 
 msgid "Failed to disconnect {displayName}"
 msgstr "{displayName} の接続を解除できませんでした"
@@ -3769,9 +3802,6 @@ msgstr "取引が進行中です。"
 msgid "{teamName} 1H Totals"
 msgstr "{teamName} 前半合計"
 
-msgid "Unpin {selectedMarketDisplayName}"
-msgstr "{selectedMarketDisplayName} のピン留めを解除"
-
 msgid "There is no proxy in the contract. The proxy contract means contract owner can modify the function of the token and possibly effect the price."
 msgstr "コントラクトにプロキシはありません。プロキシコントラクトは、コントラクトオーナーがトークンの機能を変更し、価格に影響を与える可能性があることを意味します。"
 
@@ -4098,6 +4128,9 @@ msgstr "内部サーバーエラー。後でもう一度お試しください。
 msgid "Some search results could not be loaded."
 msgstr "一部の検索結果を読み込めませんでした。"
 
+msgid "Price / 24h"
+msgstr "価格 / 24時間"
+
 msgid "No cybercrime involved."
 msgstr "サイバー犯罪は関与していません。"
 
@@ -4215,6 +4248,12 @@ msgstr "トレンド"
 msgid "Post as"
 msgstr "投稿するアカウント"
 
+msgid "Drag to resize, double-click to reset"
+msgstr "ドラッグでサイズ変更、ダブルクリックでリセット"
+
+msgid "Sort leaderboard by"
+msgstr "リーダーボードの並び替え"
+
 msgid "New chat"
 msgstr "新しいチャット"
 
@@ -4242,6 +4281,9 @@ msgstr "データ"
 
 msgid "Refresh QR code"
 msgstr "QRコードを更新"
+
+msgid "Sign in to view favorite markets"
+msgstr "サインインしてお気に入りの市場を表示"
 
 msgid "Gasless"
 msgstr "ガス代無料"
@@ -4425,6 +4467,9 @@ msgstr "ツールを 1 件使用しました"
 msgid "Sign in with recovery phrase"
 msgstr "リカバリーフレーズでログイン"
 
+msgid "Failed to add market to favorites"
+msgstr "お気に入りへの追加に失敗しました"
+
 msgid "Recipient"
 msgstr "受取人"
 
@@ -4555,6 +4600,9 @@ msgstr "兵舎ハンディキャップ"
 
 msgid "Decrypt"
 msgstr "復号化"
+
+msgid "Buy and sell ratio"
+msgstr "売買比率"
 
 msgid "Sign to Confirm"
 msgstr "署名して確認"
@@ -5009,9 +5057,6 @@ msgstr "<0>{0}</0> <1>がリポストしました</1>"
 msgid "Followed /{0} on {sourceName}"
 msgstr "{sourceName} で /{0} をフォローしました"
 
-msgid "Last Price"
-msgstr "最終価格"
-
 msgid "Collect Post"
 msgstr "投稿をコレクト"
 
@@ -5145,6 +5190,9 @@ msgstr "純資産"
 msgid "Pinned"
 msgstr "ピン留め済み"
 
+msgid "Loading leaderboard"
+msgstr "リーダーボードを読み込み中"
+
 msgid "This chat will move to Archived chats. You can still open it there."
 msgstr "このチャットはアーカイブされたチャットに移動します。そこから引き続き開けます。"
 
@@ -5186,6 +5234,9 @@ msgstr "コントラクトオーナーは取引税を変更する権限を持っ
 
 msgid "All Wallets"
 msgstr "全ウォレット"
+
+msgid "Remove {coinDisplayName} from favorites"
+msgstr "{coinDisplayName}をお気に入りから削除"
 
 msgid "Recovery phrase"
 msgstr "リカバリーフレーズ"
@@ -5637,6 +5688,9 @@ msgstr "パスワードの検証に失敗しました。"
 msgid "Any Player Rampage"
 msgstr "いずれかの選手がランページ"
 
+msgid "Information panels"
+msgstr "情報パネル"
+
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
 msgstr "{0} いいね"
@@ -5681,6 +5735,9 @@ msgstr "フォロー"
 
 msgid "Repost"
 msgstr "リポスト"
+
+msgid "Failed to remove market from favorites"
+msgstr "お気に入りからの削除に失敗しました"
 
 msgid "Address verified on Farcaster"
 msgstr "Farcaster で認証済みアドレス"
@@ -5914,6 +5971,9 @@ msgstr "チェーン ID"
 msgid "List Memories"
 msgstr "記憶一覧"
 
+msgid "Search Perps markets"
+msgstr "パーペチュアル市場を検索"
+
 msgid "Connect the required social profile to select."
 msgstr "選択するには必要なソーシャルプロフィールを接続してください。"
 
@@ -6007,9 +6067,6 @@ msgstr "Dex"
 
 msgid "Add another option"
 msgstr "別のオプションを追加"
-
-msgid "Pin {selectedMarketDisplayName}"
-msgstr "{selectedMarketDisplayName} をピン留め"
 
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} turned in"
@@ -6191,8 +6248,14 @@ msgstr[0] "# 注意項目"
 msgid "Failed to load shared chats"
 msgstr "共有チャットを読み込めませんでした"
 
+msgid "Favorite markets"
+msgstr "お気に入りの市場"
+
 msgid "Open Firefly App"
 msgstr "Fireflyアプリを開く"
+
+msgid "Perps market information"
+msgstr "パーペチュアル市場情報"
 
 msgid "Hide more comments"
 msgstr "コメントを折りたたむ"
@@ -6738,6 +6801,9 @@ msgstr "韓国ウォン (KRW)"
 msgid "Failed to switch account."
 msgstr "アカウントを切り替えられませんでした。"
 
+msgid "Add {selectedCoinDisplayName} to favorites"
+msgstr "{selectedCoinDisplayName}をお気に入りに追加"
+
 msgid "Currency"
 msgstr "通貨"
 
@@ -6998,9 +7064,6 @@ msgid "# Risky item"
 msgid_plural "# Risky items"
 msgstr[0] "# 高リスク項目"
 
-msgid "8h Funding"
-msgstr "8時間ファンディング"
-
 msgid "{teamName} Totals"
 msgstr "{teamName} 合計"
 
@@ -7099,6 +7162,9 @@ msgstr "リポスト"
 
 msgid "Privacy"
 msgstr "プライバシー"
+
+msgid "Market / Vol"
+msgstr "マーケット / 出来高"
 
 msgid "<0/> and <1/> liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
 msgstr "<0/> と <1/> があなたの<2>{itemType, select, article {記事} betActivity {ベット活動} daoActivity {DAOアクティビティ} other {コンテンツ}}</2>にいいねしました"
@@ -7276,6 +7342,9 @@ msgstr "このウォレットは侵害されたとフラグが付けられてい
 msgid "Sold"
 msgstr "売却済み"
 
+msgid "Remove {selectedCoinDisplayName} from favorites"
+msgstr "{selectedCoinDisplayName}をお気に入りから削除"
+
 msgid "Wallet"
 msgstr "ウォレット"
 
@@ -7290,6 +7359,9 @@ msgstr ""
 
 msgid "My Accounts"
 msgstr "マイアカウント"
+
+msgid "Recent trades"
+msgstr "最近の取引"
 
 msgid "Telegram"
 msgstr "Telegram"
@@ -7507,6 +7579,9 @@ msgstr "売却済み"
 msgid "swap.feed.action.swapped"
 msgstr "スワップ済み"
 
+msgid "Pnl"
+msgstr "損益"
+
 msgid "Users"
 msgstr "ユーザー"
 
@@ -7550,9 +7625,6 @@ msgstr "再接続に失敗しました。新しい接続を確立するには別
 
 msgid "Failed to delete chats."
 msgstr "チャットを削除できませんでした。"
-
-msgid "Pin {marketDisplayName}"
-msgstr "{marketDisplayName} をピン留め"
 
 msgid "Closed PNL"
 msgstr "確定損益"
@@ -7603,6 +7675,9 @@ msgstr "Truth Social を削除"
 
 msgid "Reports"
 msgstr "報告"
+
+msgid "Market details"
+msgstr "マーケット詳細"
 
 msgid "The connection has timed out. Please try again later."
 msgstr "接続がタイムアウトしました。後でもう一度お試しください。"
@@ -7678,6 +7753,9 @@ msgstr "投稿は暗号化されました"
 
 msgid "Select market"
 msgstr "マーケットを選択"
+
+msgid "Leaderboard"
+msgstr "リーダーボード"
 
 msgid "firefly.eth swapped 1850 USDC for 0.5 ETH"
 msgstr "firefly.eth が 1850 USDC を 0.5 ETH にスワップしました"
@@ -8357,6 +8435,9 @@ msgstr "ナッシャーハンディキャップ"
 msgid "Connected wallet"
 msgstr "接続済みウォレット"
 
+msgid "Failed to load recent trades"
+msgstr "最近の取引の読み込みに失敗しました"
+
 msgid "Feed refreshed"
 msgstr "フィードを更新しました"
 
@@ -8724,6 +8805,9 @@ msgstr "これにより {0} は追加の確認なしにこのトークンをウ�
 msgid "Search channel"
 msgstr "チャンネルを検索"
 
+msgid "Favorites"
+msgstr "お気に入り"
+
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "この操作は元に戻せず、下書きが失われます。"
 
@@ -8793,6 +8877,9 @@ msgstr "口座残高"
 msgid "Continue"
 msgstr "続ける"
 
+msgid "Search Perps markets..."
+msgstr "パーペチュアル市場を検索..."
+
 msgid "The scheduled time to send this post can be set up to 7 days in advance."
 msgstr "この投稿の送信予定時刻は最大7日前まで設定できます。"
 
@@ -8844,6 +8931,9 @@ msgstr "売却"
 
 msgid "Top 21-40"
 msgstr "21〜40 位"
+
+msgid "Show order book"
+msgstr "オーダーブックを表示"
 
 msgid "Terms of Service"
 msgstr "利用規約"
@@ -8902,9 +8992,6 @@ msgstr "{who} が {0} のトークンを無制限に使用することを承認"
 
 msgid "No results for \"{keyword}\""
 msgstr "\"{keyword}\" の検索結果がありません"
-
-msgid "Ask AI"
-msgstr "AI に聞く"
 
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "この機能が存在する場合、プロジェクトオーナーは所有権を放棄した後でも所有権を取り戻す可能性があります"
@@ -9120,6 +9207,9 @@ msgstr "ユーザー名とパスワードを入力してすぐにサインイン
 
 msgid "No one you follow has traded this token"
 msgstr "フォローしている人はこのトークンを取引していません"
+
+msgid "Margin Used"
+msgstr "使用中の証拠金"
 
 msgid "Failed to create schedule post."
 msgstr "予約投稿の作成に失敗しました。"
@@ -9340,11 +9430,11 @@ msgstr "返信のみを表示し、処理中は進行状況を1行で表示"
 msgid "Tip liked."
 msgstr "チップにいいねしました。"
 
-msgid "Failed to unpin market"
-msgstr "マーケットのピン留め解除に失敗しました"
-
 msgid "Trades"
 msgstr "取引"
+
+msgid "Loading recent trades"
+msgstr "最近の取引を読み込み中"
 
 msgid "Unmute video"
 msgstr "動画のミュートを解除"
@@ -9421,9 +9511,6 @@ msgstr "Firefly でウォレットを<0>変更</0>するか <1>登録</1>"
 
 msgid "View engagements"
 msgstr "エンゲージメントを表示"
-
-msgid "Search markets"
-msgstr "マーケットを検索"
 
 #. placeholder {0}: token.amount ? formatTokenItemAmount(token.amount) : '-'
 #. placeholder {1}: token.symbol?.toUpperCase()

@@ -16,11 +16,17 @@ import { useGlobalState } from '#/store/useGlobalStore.js';
 export const FireflyWalletOpening = memo(function FireflyWalletOpening() {
     const { t } = useLingui();
     return (
-        <div className="fixed bottom-0 left-1/2 z-50 h-0 w-full max-w-[1265px] -translate-x-1/2">
+        <div
+            // Same markers as the real drawer, so a page that makes room for the open wallet (the
+            // perps terminal) already does while it loads instead of sitting underneath it.
+            data-wallet-dock="open"
+            className="fixed bottom-0 left-1/2 z-50 h-0 w-full max-w-[var(--app-frame-max-width,1265px)] -translate-x-1/2"
+        >
             <div
                 role="status"
+                data-wallet-panel=""
                 aria-label={t`Opening Firefly Wallet`}
-                className="absolute bottom-0 right-4 z-50 h-[600px] w-[calc(100%-32px)] max-w-[385px] overflow-hidden rounded-xl border border-line bg-lightBottom pt-14 text-main shadow-lg dark:bg-darkBottom max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:w-full max-md:max-w-none max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pt-8 lg:right-0"
+                className="absolute bottom-[var(--wallet-dock-offset,0px)] right-4 z-50 h-[var(--wallet-dock-height,600px)] w-[calc(100%-32px)] max-w-[385px] overflow-hidden rounded-xl border border-line bg-lightBottom pt-14 text-main shadow-lg dark:bg-darkBottom max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:w-full max-md:max-w-none max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pt-8 lg:right-[var(--wallet-dock-offset,0px)]"
             >
                 {/* Desktop title bar; mobile sheet is handle-only (matches FireflyWallet). */}
                 <div className="absolute left-0 top-0 hidden h-14 w-full items-center whitespace-nowrap border-b border-b-line px-5 text-medium font-medium md:flex">

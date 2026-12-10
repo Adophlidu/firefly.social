@@ -6,6 +6,7 @@ import {
     DEFAULT_PERPS_MARKET,
     filterAndOrderPerpsMarkets,
     resolvePerpsMarketRouteParam,
+    sortPerpsMarkets,
     toPerpsCoinDisplayName,
     toPerpsMarketDisplayName,
     toPerpsMarketPath,
@@ -113,5 +114,31 @@ describe('Perpetuals market selection contract', () => {
         expect(toPerpsMarketPath('BTC-USDC')).toBe('/perpetuals/BTC'); // ASSERTION (frozen)
         expect(toPerpsMarketPath('xyz:TSLA-USDC')).toBe('/perpetuals/xyz%3ATSLA'); // ASSERTION (frozen)
         expect(toPerpsMarketPath('BTC-USDC', 'following')).toBe('/perpetuals/BTC?source=following'); // ASSERTION (frozen)
+    });
+});
+
+describe('sortPerpsMarkets', () => {
+    const rows = [
+        { coin: 'A', volume: '10', priceChangeRatio: 0.02 },
+        { coin: 'B', volume: undefined, priceChangeRatio: undefined },
+        { coin: 'C', volume: '300', priceChangeRatio: -0.05 },
+        { coin: 'D', volume: '20', priceChangeRatio: 0.1 },
+    ];
+    const order = (key: 'volume' | 'change', descending: boolean) =>
+        sortPerpsMarkets(rows, { key, descending }).map((row) => row.coin);
+
+    it('orders by volume in both directions', () => {
+        expect(order('volume', true)).toEqual(['C', 'D', 'A', 'B']);
+        expect(order('volume', false)).toEqual(['A', 'D', 'C', 'B']);
+    });
+
+    it('orders by 24h change and keeps markets without a value last', () => {
+        expect(order('change', true)).toEqual(['D', 'A', 'C', 'B']);
+        expect(order('change', false)).toEqual(['C', 'A', 'D', 'B']);
+    });
+
+    it('does not reorder the input', () => {
+        order('volume', true);
+        expect(rows.map((row) => row.coin)).toEqual(['A', 'B', 'C', 'D']);
     });
 });

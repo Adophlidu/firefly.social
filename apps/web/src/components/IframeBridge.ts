@@ -561,6 +561,9 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
                 { targetIframeId: FIREFLY_WALLET_IFRAME_ID },
             );
         },
+        [IframeBridgeMethod.FIREFLY_WALLET_PERPS_ORDER_FORM]: async (params) => {
+            useGlobalState.getState().updatePerpsOrderFormIsOpen(params.open);
+        },
         [IframeBridgeMethod.FIREFLY_WALLET_CONFETTI]: async () => {
             // Render confetti from the host document so it spans the full viewport;
             // a canvas drawn inside the wallet iframe is clipped to the iframe's box.

@@ -8,7 +8,7 @@ import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { FilterPopover } from '#/components/FilterPopover.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
@@ -27,8 +27,6 @@ import { usePerpsOrderBook } from '#/components/Perps/usePerpsOrderBook.js';
 interface Props {
     coin: string;
     szDecimals?: number;
-    onBuy: () => void;
-    onSell: () => void;
     onSelectPrice(price: string, side: 'ask' | 'bid'): void;
 }
 
@@ -38,6 +36,10 @@ interface SelectOption<T extends string | number> {
 }
 
 const BOOK_SKELETON_KEYS = ['b0', 'b1', 'b2', 'b3', 'b4'] as const;
+const MAX_BOOK_LEVELS = 10;
+const MIN_BOOK_LEVELS = 3;
+const MIN_ROW_HEIGHT_PX = 20;
+const SPREAD_ROW_HEIGHT_PX = 44;
 
 interface OrderBookSelectProps<T extends string | number> {
     label: string;
@@ -102,7 +104,10 @@ interface BookRowsProps {
 const BookRows = memo(function BookRows({ rows, side, unit, szDecimals, onSelectPrice }: BookRowsProps) {
     return (
         <div
-            className={cn('flex min-h-0 flex-1 flex-col', side === 'ask' ? styles.orderBookAsks : styles.orderBookBids)}
+            className={cn(
+                'flex min-h-0 flex-1 flex-col overflow-hidden',
+                side === 'ask' ? styles.orderBookAsks : styles.orderBookBids,
+            )}
         >
             {rows.map((level, index) => {
                 const displayPrice = szDecimals === undefined ? level.px : formatPerpsPrice(level.px, szDecimals);
@@ -166,8 +171,6 @@ interface PerpsOrderBookContentProps extends Props {
 const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
     coin,
     szDecimals,
-    onBuy,
-    onSell,
     onSelectPrice,
     retryAttempt,
     stepIndex,
@@ -178,9 +181,28 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
     onUnitChange,
 }: PerpsOrderBookContentProps) {
     const coinDisplayName = toPerpsCoinDisplayName(coin);
-    const { book, levels, isLoading, error } = usePerpsOrderBook(coin, stepIndex, 10);
-    const asks = useMemo(() => [...levels.asks].reverse(), [levels.asks]);
-    const bids = levels.bids;
+    const levelsAreaRef = useRef<HTMLDivElement>(null);
+    const [visibleLevels, setVisibleLevels] = useState(MAX_BOOK_LEVELS);
+    const { book, levels, isLoading, error } = usePerpsOrderBook(coin, stepIndex, MAX_BOOK_LEVELS);
+
+    useEffect(() => {
+        const element = levelsAreaRef.current;
+        if (!element || typeof ResizeObserver === 'undefined') return;
+        const measure = () => {
+            const available = element.clientHeight - SPREAD_ROW_HEIGHT_PX;
+            const perSide = Math.floor(available / 2 / MIN_ROW_HEIGHT_PX);
+            setVisibleLevels(Math.max(MIN_BOOK_LEVELS, Math.min(MAX_BOOK_LEVELS, perSide)));
+        };
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(element);
+        return () => observer.disconnect();
+    }, []);
+
+    // Keep the levels closest to the spread when vertical space shrinks:
+    // best asks sit at the bottom of the ask list; best bids sit at the top of the bid list.
+    const asks = useMemo(() => [...levels.asks.slice(0, visibleLevels)].reverse(), [levels.asks, visibleLevels]);
+    const bids = useMemo(() => levels.bids.slice(0, visibleLevels), [levels.bids, visibleLevels]);
     const presentation = useMemo(() => buildOrderBookPresentation(asks, bids, unit), [asks, bids, unit]);
     const referencePrice = Number(bids[0]?.px || asks.at(-1)?.px);
     const referencePriceMagnitude = referencePrice > 0 ? Math.floor(Math.log10(referencePrice)) : undefined;
@@ -215,27 +237,9 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
         <section
             data-testid="perps-order-book"
             aria-label={t`Order Book`}
-            className={cn(styles.orderBook, 'flex shrink-0 flex-col border-y border-line bg-primaryBottom')}
+            className={cn(styles.orderBook, 'flex shrink-0 flex-col border-b border-line bg-primaryBottom')}
         >
-            <div className={cn(styles.orderBookActions, 'shrink-0')}>
-                <button
-                    type="button"
-                    aria-label={t`Buy / Long`}
-                    className="h-11 rounded-lg bg-successSolid text-sm font-bold leading-5 text-white outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-highlight"
-                    onClick={onBuy}
-                >
-                    <Trans>Buy/Long</Trans>
-                </button>
-                <button
-                    type="button"
-                    aria-label={t`Sell / Short`}
-                    className="h-11 rounded-lg bg-fail text-sm font-bold leading-5 text-white outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-highlight"
-                    onClick={onSell}
-                >
-                    <Trans>Sell/Short</Trans>
-                </button>
-            </div>
-            <div className={cn(styles.orderBookBody, 'flex min-h-0 flex-1 flex-col')}>
+            <div className={cn(styles.orderBookBody, 'flex min-h-0 flex-1 flex-col pt-2')}>
                 <div className="flex h-6 gap-3">
                     <OrderBookSelect<number>
                         label={t`Select price aggregation`}
@@ -261,68 +265,70 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
                         <Trans>Total ({unit === 'USDC' ? 'USDC' : coinDisplayName})</Trans>
                     </span>
                 </div>
-                {isLoading ? (
-                    <div role="status" className="flex min-h-0 flex-1 flex-col gap-1.5 py-1">
-                        <span className="sr-only">
-                            <Trans>Loading order book…</Trans>
-                        </span>
-                        {BOOK_SKELETON_KEYS.map((key) => (
-                            <Skeleton key={`ask-${key}`} className="h-4 w-full" />
-                        ))}
-                        <Skeleton className="my-1 h-9 w-full" />
-                        {BOOK_SKELETON_KEYS.map((key) => (
-                            <Skeleton key={`bid-${key}`} className="h-4 w-full" />
-                        ))}
-                    </div>
-                ) : null}
-                {error ? (
-                    <LoadErrorFallback
-                        role="alert"
-                        size="sm"
-                        fill
-                        message={<Trans>Failed to load the order book</Trans>}
-                        onRetry={onRetry}
-                    />
-                ) : null}
-                {!isLoading && !error ? (
-                    <>
-                        <BookRows
-                            rows={presentation.asks}
-                            side="ask"
-                            unit={unit}
-                            szDecimals={szDecimals}
-                            onSelectPrice={onSelectPrice}
-                        />
-                        <div className="my-1 flex h-9 shrink-0 items-center justify-center bg-lightBg px-2 text-xs leading-[14px] text-main">
-                            <span className="flex items-center gap-2 text-second">
-                                <Trans>Spread</Trans>
-                                <span className="tabular-nums text-main">
-                                    {presentation.spread === undefined || szDecimals === undefined
-                                        ? '--'
-                                        : formatPerpsPrice(presentation.spread, szDecimals)}
-                                </span>
-                                <span className="tabular-nums text-main">
-                                    {presentation.spreadPercent === undefined
-                                        ? '--'
-                                        : formatPerpsPercent(presentation.spreadPercent, {
-                                              decimalPlaces: 3,
-                                              minimumDecimalPlaces: 3,
-                                          })}
-                                </span>
+                <div ref={levelsAreaRef} className="flex min-h-0 flex-1 flex-col overflow-hidden">
+                    {isLoading ? (
+                        <div role="status" className="flex min-h-0 flex-1 flex-col gap-1.5 py-1">
+                            <span className="sr-only">
+                                <Trans>Loading order book…</Trans>
                             </span>
+                            {BOOK_SKELETON_KEYS.map((key) => (
+                                <Skeleton key={`ask-${key}`} className="h-4 w-full" />
+                            ))}
+                            <Skeleton className="my-1 h-9 w-full" />
+                            {BOOK_SKELETON_KEYS.map((key) => (
+                                <Skeleton key={`bid-${key}`} className="h-4 w-full" />
+                            ))}
                         </div>
-                        <BookRows
-                            rows={presentation.bids}
-                            side="bid"
-                            unit={unit}
-                            szDecimals={szDecimals}
-                            onSelectPrice={onSelectPrice}
+                    ) : null}
+                    {error ? (
+                        <LoadErrorFallback
+                            role="alert"
+                            size="sm"
+                            fill
+                            message={<Trans>Failed to load the order book</Trans>}
+                            onRetry={onRetry}
                         />
-                    </>
-                ) : null}
-                {!isLoading && !error && asks.length === 0 && bids.length === 0 ? (
-                    <NoResultsFallback size="sm" fill message={<Trans>No order book data</Trans>} />
-                ) : null}
+                    ) : null}
+                    {!isLoading && !error ? (
+                        <>
+                            <BookRows
+                                rows={presentation.asks}
+                                side="ask"
+                                unit={unit}
+                                szDecimals={szDecimals}
+                                onSelectPrice={onSelectPrice}
+                            />
+                            <div className="my-1 flex h-9 shrink-0 items-center justify-center bg-lightBg px-2 text-xs leading-[14px] text-main">
+                                <span className="flex items-center gap-2 text-second">
+                                    <Trans>Spread</Trans>
+                                    <span className="tabular-nums text-main">
+                                        {presentation.spread === undefined || szDecimals === undefined
+                                            ? '--'
+                                            : formatPerpsPrice(presentation.spread, szDecimals)}
+                                    </span>
+                                    <span className="tabular-nums text-main">
+                                        {presentation.spreadPercent === undefined
+                                            ? '--'
+                                            : formatPerpsPercent(presentation.spreadPercent, {
+                                                  decimalPlaces: 3,
+                                                  minimumDecimalPlaces: 3,
+                                              })}
+                                    </span>
+                                </span>
+                            </div>
+                            <BookRows
+                                rows={presentation.bids}
+                                side="bid"
+                                unit={unit}
+                                szDecimals={szDecimals}
+                                onSelectPrice={onSelectPrice}
+                            />
+                        </>
+                    ) : null}
+                    {!isLoading && !error && asks.length === 0 && bids.length === 0 ? (
+                        <NoResultsFallback size="sm" fill message={<Trans>No order book data</Trans>} />
+                    ) : null}
+                </div>
             </div>
         </section>
     );

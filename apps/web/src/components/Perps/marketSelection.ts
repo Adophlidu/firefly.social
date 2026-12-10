@@ -33,6 +33,30 @@ export function filterAndOrderPerpsMarkets<T extends PerpsMarketSelectionItem>(
     return [...favorites, ...filtered.filter(({ favorite }) => !favorite)];
 }
 
+export type PerpsMarketSortKey = 'volume' | 'change';
+
+export interface PerpsMarketSort {
+    key: PerpsMarketSortKey;
+    descending: boolean;
+}
+
+/** Orders markets by 24h volume or 24h change; a market without the value goes last either way. */
+export function sortPerpsMarkets<T extends { volume?: string; priceChangeRatio?: number }>(
+    markets: T[],
+    { key, descending }: PerpsMarketSort,
+): T[] {
+    const read = (market: T) => {
+        const value = key === 'volume' ? Number(market.volume) : market.priceChangeRatio;
+        return value === undefined || Number.isNaN(value) ? undefined : value;
+    };
+    return markets.toSorted((first, second) => {
+        const a = read(first);
+        const b = read(second);
+        if (a === undefined || b === undefined) return a === b ? 0 : a === undefined ? 1 : -1;
+        return descending ? b - a : a - b;
+    });
+}
+
 export function toRawPerpsMarketName(coin: string) {
     return coin.endsWith('-USDC') ? coin.slice(0, -5) : coin;
 }

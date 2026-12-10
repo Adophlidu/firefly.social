@@ -41,6 +41,8 @@ export interface TakesSurfaceProps {
     filterSurface?: TakesFilterSurface;
     /** Called after a Take is published from the inline composer. */
     onSent?: () => void;
+    /** Optional scrollable container for panels that scroll independently of the window. */
+    scrollParent?: HTMLElement | null;
 }
 
 /**
@@ -61,6 +63,7 @@ export const TakesSurface = memo(function TakesSurface({
     acceptItem,
     filterSurface,
     onSent,
+    scrollParent,
 }: TakesSurfaceProps) {
     const query = useMemo(() => ({ kind: 'surface', tags: queryFilter }) as const, [queryFilter]);
     const surface = useMemo<TakesListSurface>(
@@ -91,6 +94,7 @@ export const TakesSurface = memo(function TakesSurface({
                 emptyMessage={emptyMessage}
                 replyComposeOptions={replyComposeOptions}
                 surface={surface}
+                scrollParent={scrollParent}
             />
         </div>
     );

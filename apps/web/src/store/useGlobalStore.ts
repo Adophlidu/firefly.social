@@ -26,6 +26,10 @@ interface GlobalState {
     fireflyWalletIsOpen: boolean;
     updateFireflyWalletIsOpen: (isOpen: boolean) => void;
 
+    /** The wallet drawer is showing the perps order form (reported by the wallet iframe). */
+    perpsOrderFormIsOpen: boolean;
+    updatePerpsOrderFormIsOpen: (isOpen: boolean) => void;
+
     directMessagePanelIsOpen: boolean;
     updateDirectMessagePanelIsOpen: (isOpen: boolean) => void;
 
@@ -78,6 +82,13 @@ const useGlobalStateBase = create<GlobalState, [['zustand/persist', unknown], ['
             updateFireflyWalletIsOpen(isOpen) {
                 set((state) => {
                     state.fireflyWalletIsOpen = isOpen;
+                });
+            },
+
+            perpsOrderFormIsOpen: false,
+            updatePerpsOrderFormIsOpen(isOpen) {
+                set((state) => {
+                    state.perpsOrderFormIsOpen = isOpen;
                 });
             },
 

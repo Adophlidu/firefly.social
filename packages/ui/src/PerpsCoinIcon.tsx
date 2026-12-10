@@ -3,7 +3,7 @@
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { resolvePerpsMarketIconBackground, resolvePerpsMarketIconUrl } from '@dimensiondev/perps-core/utils';
 import { cn } from '@dimensiondev/utils/cn';
-import { type HTMLAttributes, memo } from 'react';
+import { type HTMLAttributes, memo, useEffect, useRef } from 'react';
 
 export interface PerpsCoinIconProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
     /** Raw Hyperliquid market name: `BTC`, `BTC-USDC`, or `xyz:TSLA` for a builder-deployed dex. */
@@ -29,6 +29,15 @@ export const PerpsCoinIcon = memo(function PerpsCoinIcon({
     ...rest
 }: PerpsCoinIconProps) {
     const resource = useResourceFallback([logo ?? undefined, resolvePerpsMarketIconUrl(coin)]);
+    const imgRef = useRef<HTMLImageElement>(null);
+
+    // If the image finished loading during SSR before hydration attached onLoad, settle immediately.
+    useEffect(() => {
+        const img = imgRef.current;
+        if (!img || !resource.loading || !img.complete) return;
+        if (img.naturalWidth > 0) resource.onLoad();
+        else resource.onError();
+    }, [resource]);
 
     return (
         <span
@@ -40,6 +49,7 @@ export const PerpsCoinIcon = memo(function PerpsCoinIcon({
                 // Coin icons come from Hyperliquid, which is not in the Next image allowlist.
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
+                    ref={imgRef}
                     src={resource.src}
                     alt=""
                     width={size}

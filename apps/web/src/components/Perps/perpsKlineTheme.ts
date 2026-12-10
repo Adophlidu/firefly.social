@@ -51,3 +51,27 @@ export const FIREFLY_DARK_KLINE_THEME: KlineTheme = {
     drawingHandle: '#ffffff',
     orderLine: '#ac9df6',
 };
+
+/**
+ * The chart paints its own background on a canvas, so it cannot follow `--color-bottom`. These
+ * are that token's values under the Christmas skin (packages/design/styles/festive.css); without
+ * them the chart sits on the card as a slab of a different colour. Everything else is shared:
+ * the skin leaves trading colours alone.
+ */
+const FESTIVE_LIGHT_BACKGROUND = '#fbfdff';
+const FESTIVE_DARK_BACKGROUND = '#060e18';
+
+const FIREFLY_FESTIVE_LIGHT_KLINE_THEME: KlineTheme = {
+    ...FIREFLY_LIGHT_KLINE_THEME,
+    background: FESTIVE_LIGHT_BACKGROUND,
+};
+
+const FIREFLY_FESTIVE_DARK_KLINE_THEME: KlineTheme = {
+    ...FIREFLY_DARK_KLINE_THEME,
+    background: FESTIVE_DARK_BACKGROUND,
+};
+
+export function resolvePerpsKlineTheme(isDarkMode: boolean, isFestiveSkin: boolean): KlineTheme {
+    if (isFestiveSkin) return isDarkMode ? FIREFLY_FESTIVE_DARK_KLINE_THEME : FIREFLY_FESTIVE_LIGHT_KLINE_THEME;
+    return isDarkMode ? FIREFLY_DARK_KLINE_THEME : FIREFLY_LIGHT_KLINE_THEME;
+}

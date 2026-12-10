@@ -56,11 +56,28 @@ export const perpsCategory: CatalogCategory = {
                             <Swatch label="not pinned">
                                 <PerpsPinButton pinned={false} label="Pin market" className="size-5" />
                             </Swatch>
+                            <Swatch label="star (favorited)">
+                                <PerpsPinButton
+                                    variant="star"
+                                    pinned
+                                    label="Remove from favorites"
+                                    className="size-5"
+                                />
+                            </Swatch>
+                            <Swatch label="star (not favorited)">
+                                <PerpsPinButton
+                                    variant="star"
+                                    pinned={false}
+                                    label="Add to favorites"
+                                    className="size-5"
+                                />
+                            </Swatch>
                         </>
                     ),
                     usage: `import { PerpsPinButton } from '@dimensiondev/ui/PerpsPinButton';
 
-<PerpsPinButton pinned={isPinned} label={isPinned ? 'Unpin market' : 'Pin market'} onClick={toggle} />`,
+<PerpsPinButton pinned={isPinned} label={isPinned ? 'Unpin market' : 'Pin market'} onClick={toggle} />
+<PerpsPinButton variant="star" pinned={isFavorite} label={isFavorite ? 'Remove favorite' : 'Favorite'} onClick={toggle} />`,
                 },
             ],
         },

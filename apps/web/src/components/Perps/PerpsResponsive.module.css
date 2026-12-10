@@ -19,12 +19,60 @@
     padding-inline: 0.75rem;
 }
 
+.desktopHeaderSearch {
+    display: none;
+}
+
+.hotMarkets {
+    height: 2.5rem;
+}
+
+.marketBarActions {
+    display: none;
+}
+
+.mobileSearchBar {
+    display: block;
+}
+
+.desktopMain {
+    display: block;
+    min-width: 0;
+}
+
+.leftInfoPane {
+    display: none;
+}
+
+.tradingColumn {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+}
+
+.infoPanelToggle {
+    display: none;
+}
+
+.workspaceResizeHandle {
+    display: none;
+}
+
+.accountPanelSlot {
+    display: block;
+}
+
 .pageTitle {
     font-size: 1.125rem;
     line-height: 1.5rem;
 }
 
 .desktopAccountSummary {
+    display: none;
+}
+
+.accountSummary {
     display: none;
 }
 
@@ -129,16 +177,6 @@
     display: none;
 }
 
-.marketCopy {
-    display: grid;
-    min-width: 0;
-    grid-template-columns: minmax(0, auto) auto;
-    grid-template-rows: auto auto;
-    align-items: center;
-    column-gap: 0.25rem;
-    text-align: left;
-}
-
 .marketName {
     grid-column: 1;
     grid-row: 1;
@@ -151,11 +189,6 @@
     grid-row: 2;
     width: max-content;
     margin-top: 0.125rem;
-}
-
-.marketArrow {
-    grid-column: 2;
-    grid-row: 1;
 }
 
 .mobilePriceSummary {
@@ -192,16 +225,16 @@
     line-height: 1rem;
 }
 
+.mobileDuplicateMetric {
+    display: none;
+}
+
 .metricRail {
     display: none;
     min-width: 0;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.25rem;
     padding: 0.25rem 0.5rem 0.5rem;
-}
-
-.mobileDuplicateMetric {
-    display: none;
 }
 
 /* Hot markets strip: a marquee where a pointer can stop it, a row to swipe elsewhere. */
@@ -256,9 +289,11 @@
 }
 
 .workspaceTabs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
     height: 2.75rem;
+    align-items: center;
+    gap: 0.25rem;
+    overflow-x: auto;
     border-bottom: 1px solid var(--color-line);
     background: rgb(var(--color-bottom));
     padding: 0.25rem 0.75rem;
@@ -266,10 +301,14 @@
 
 .workspaceTab {
     position: relative;
+    flex: 0 0 auto;
+    height: 2rem;
     border-radius: 0.5rem;
+    padding-inline: 0.75rem;
     color: var(--color-third);
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 700;
+    white-space: nowrap;
     outline: none;
 }
 
@@ -287,7 +326,7 @@
     min-width: 0;
 }
 
-.workspaceDetails {
+.workspaceAutoHeight {
     height: auto;
 }
 
@@ -621,11 +660,6 @@
     min-width: 48rem;
 }
 
-.marketPopover {
-    max-height: min(34rem, calc(100dvh - 5rem));
-    padding: 1rem;
-}
-
 .mobileMarketSheet {
     position: fixed;
     right: 0;
@@ -653,86 +687,90 @@
     padding: 0 1rem;
 }
 
-.mobileMarketCategoryGrid {
-    display: grid;
-    height: 3.25rem;
-    flex-shrink: 0;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    align-items: stretch;
-    border-bottom: 1px solid var(--color-line);
-    margin-top: 0.5rem;
-}
-
-.mobileMarketCategoryButton {
-    display: flex;
-    width: 100%;
-    min-width: 0;
-    height: 100%;
-    align-items: center;
-    justify-content: center;
-    gap: 0.25rem;
-    border-bottom: 0.1875rem solid transparent;
-    padding: 0 0.25rem;
-    color: rgb(var(--color-second));
-    font-size: 0.875rem;
-    font-weight: 500;
-    outline: none;
-}
-
-.mobileMarketCategoryButton:focus-visible {
-    box-shadow: inset 0 0 0 2px rgb(var(--color-highlight));
-}
-
-.mobileMarketCategoryButtonActive {
-    border-bottom-color: rgb(var(--color-highlight));
-    color: rgb(var(--color-highlight));
-}
-
-.mobileMarketTableViewport,
-.mobileMarketTable {
-    display: flex;
-    min-height: 0;
-    flex: 1;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-.mobileMarketList {
-    min-height: 0;
-    max-height: none;
-    flex: 1;
-    overscroll-behavior: contain;
-}
-
-.marketTable {
-    min-width: 0;
-}
-
-.marketGrid {
-    grid-template-columns: minmax(0, 1fr) 6rem !important;
-}
-
-.marketGrid > :nth-child(n + 3) {
-    display: none;
-}
-
-@container perps (min-width: 56.25rem) {
+@media (min-width: 1280px) {
+    /*
+     * The terminal's surfaces: a white top bar (header and hot markets), then three cards (info
+     * panel, market bar with chart, account panel) on a tinted canvas, 0.5rem apart. The cards
+     * carry the stronger line2 border; the faint line colour only divides things inside a card.
+     * The open order panel is the fourth card (the wallet drawer, see globals.css).
+     */
     .page {
         position: relative;
-        border-right: 1px solid var(--color-line);
-        /* Clears the dock's two stacked 48px launchers (wallet, Firefly AI): 16 + 48 + 12 + 48 + 16. */
-        padding-bottom: 8.75rem;
+        display: flex;
+        height: 100dvh;
+        flex-direction: column;
+        overflow: hidden;
+        padding-bottom: 0;
     }
 
     .pageHeader {
-        height: 3.75rem;
-        min-height: 3.75rem;
-        padding: 0.625rem 1rem 0;
+        height: 3rem;
+        min-height: 3rem;
+        gap: 1rem;
+        padding: 0 1rem;
+    }
+
+    .hotMarkets {
+        height: 2rem;
+        border-bottom-color: var(--color-line2);
+    }
+
+    .desktopHeaderSearch {
+        display: flex;
+        min-width: 12rem;
+        max-width: 24rem;
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .mobileSearchBar {
+        display: none;
+    }
+
+    .desktopMain {
+        display: flex;
+        min-height: 0;
+        min-width: 0;
+        flex: 1 1 0;
+        gap: 0.5rem;
+        overflow: hidden;
+        background: var(--color-light-bg);
+        padding: 0.5rem;
+    }
+
+    .leftInfoPane {
+        display: flex;
+        /* 18rem is what the five tabs (star, Perps, Trades, Takes, Leaderboard) need side by side. */
+        width: clamp(18rem, 22cqi, 20rem);
+        height: 100%;
+        min-height: 0;
+        flex: 0 0 clamp(18rem, 22cqi, 20rem);
+        overflow: hidden;
+        border: 1px solid var(--color-line2);
+        border-radius: 0.75rem;
+    }
+
+    .tradingColumn {
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+        padding-bottom: 0;
+    }
+
+    .infoPanelToggle {
+        display: inline-flex;
+    }
+
+    .marketBarActions {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 0.5rem;
     }
 
     .pageTitle {
         display: block;
-        font-size: 1.25rem;
+        font-size: 1.125rem;
         line-height: 1.5rem;
     }
 
@@ -746,33 +784,38 @@
         display: none;
     }
 
+    /* The market bar and the chart workspace are one card: the bar has its top half of the frame. */
     .marketBar {
         display: flex;
-        height: 3.5625rem;
-        min-height: 3.5625rem;
+        height: 3.5rem;
+        min-height: 3.5rem;
         align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
+        justify-content: flex-start;
+        gap: 1rem;
         overflow: hidden;
-        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--color-line2);
+        border-bottom-color: var(--color-line);
+        border-radius: 0.75rem 0.75rem 0 0;
+        background: rgb(var(--color-bottom));
+        padding: 0 0.75rem;
     }
 
     .marketPrimary {
         min-width: 0;
         max-width: 100%;
-        flex: 0 1 auto;
-        gap: 0;
+        flex: 0 0 auto;
+        gap: 1rem;
         padding: 0;
     }
 
     .marketSelectorRow {
         width: auto;
-        gap: 0.25rem;
+        gap: 0.5rem;
     }
 
     .marketFavorite {
-        width: 1.25rem;
-        height: 1.25rem;
+        width: 1rem;
+        height: 1rem;
     }
 
     .marketAskAi {
@@ -791,23 +834,13 @@
         white-space: nowrap;
     }
 
-    .marketCopy {
-        display: flex;
-        align-items: center;
-        gap: 0.25rem;
-    }
-
     .marketName {
-        font-size: 1.5rem;
-        line-height: 2.25rem;
+        font-size: 1.125rem;
+        line-height: 1.5rem;
     }
 
     .marketLeverage {
         margin-top: 0;
-    }
-
-    .marketIcon {
-        display: none;
     }
 
     .mobilePriceSummary {
@@ -818,22 +851,87 @@
         display: none;
     }
 
+    /*
+     * The rail shows whole metrics or none. Price, change and funding always stay; as the bar
+     * narrows the rest leave one at a time (oracle, then open interest, then volume), still in the
+     * page for assistive technology. The widths are the rail's content box: the sum of the metrics that remain.
+     */
     .metricRail {
         display: flex;
-        width: auto;
-        flex: 0 0 auto;
+        min-width: 0;
+        flex: 1 1 0;
         flex-wrap: nowrap;
-        column-gap: 0.5rem;
-        overflow: visible;
-        padding: 0;
+        column-gap: 0.75rem;
+        border-left: 1px solid var(--color-line2);
+        overflow: hidden;
+        padding: 0 0.75rem;
+        container: perps-rail / inline-size;
     }
 
     .mobileDuplicateMetric {
         display: block;
+        order: -2;
     }
 
-    .markMetric {
-        padding-left: 0;
+    .fundingMetric {
+        order: -1;
+    }
+
+    .oracleMetric {
+        order: 1;
+    }
+
+    /*
+     * A metric that does not fit leaves the row whole. It stays readable to screen readers (and
+     * in the Market details tooltip); its help button would be a tab stop nobody can see.
+     */
+    @container perps-rail (max-width: 42.75rem) {
+        .oracleMetric {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+
+        .oracleMetric button {
+            visibility: hidden;
+        }
+    }
+
+    @container perps-rail (max-width: 37.5rem) {
+        .openInterestMetric {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+
+        .openInterestMetric button {
+            visibility: hidden;
+        }
+    }
+
+    @container perps-rail (max-width: 31rem) {
+        .volumeMetric {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+
+        .volumeMetric button {
+            visibility: hidden;
+        }
+    }
+
+    /* The live price leads the bar: the one number larger than the rest. */
+    .metricRail .markMetricValue {
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.5rem;
     }
 
     .workspaceTabs {
@@ -842,8 +940,44 @@
 
     .workspace {
         display: flex;
-        height: clamp(30rem, calc(100dvh - 18rem), 43rem);
+        min-height: 16.25rem;
+        height: auto;
+        flex: 1 1 0;
         flex-direction: row;
+        overflow: hidden;
+        border: 1px solid var(--color-line2);
+        border-top: 0;
+        border-radius: 0 0 0.75rem 0.75rem;
+        background: rgb(var(--color-bottom));
+    }
+
+    /* The gap between the chart card and the account card is the handle. */
+    .workspaceResizeHandle {
+        display: flex;
+        height: 0.5rem;
+        flex: 0 0 auto;
+        cursor: row-resize;
+        align-items: center;
+        justify-content: center;
+        outline: none;
+        touch-action: none;
+        user-select: none;
+    }
+
+    .accountPanelSlot {
+        display: flex;
+        height: var(--account-panel-height, 12.5rem);
+        min-height: 8.75rem;
+        flex: 0 0 auto;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--color-line2);
+        border-radius: 0.75rem;
+    }
+
+    /* Nothing to list: the panel keeps its minimum and the chart takes the rest, until the trader sizes it. */
+    .tradingColumn:not([data-account-panel-sized]) .accountPanelSlot:has([data-perps-account-empty]) {
+        height: 8.75rem;
     }
 
     .workspacePane,
@@ -857,17 +991,26 @@
     }
 
     .orderBookPane {
+        display: none;
         width: clamp(15.75rem, 23cqi, 19rem);
         flex: 0 0 clamp(15.75rem, 23cqi, 19rem);
     }
 
+    .orderBookPaneDesktopVisible {
+        display: flex;
+    }
+
+    .mobileOnlyPane,
     .marketDetailsPane {
         display: none;
     }
 
     .chart {
         height: 100%;
-        border-right-width: 1px;
+    }
+
+    .orderBookPaneDesktopVisible {
+        border-left: 1px solid var(--color-line);
     }
 
     .chartDesktopTools,
@@ -895,28 +1038,43 @@
         height: 3.75rem;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.5rem;
-        padding: 0.5rem 1rem 0.5rem 0.75rem;
+        padding: 0.5rem 0.75rem;
     }
 
     .orderBookBody {
         margin-top: 0;
-        padding: 0 1rem 0 0.75rem;
+        padding: 0 0.75rem 0.5rem;
     }
 
     .mobileTradeBar {
         display: none;
     }
 
+    .accountSummary {
+        display: flex;
+        height: 2.5rem;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 1.25rem;
+        border-bottom: 1px solid var(--color-line);
+        padding: 0 0.75rem;
+        font-size: 0.75rem;
+        line-height: 1rem;
+    }
+
+    /* The same strip as the info panel's tabs: 2.5rem tall, 13px semibold. */
     .accountTabs {
-        gap: 2rem;
+        gap: 0.5rem;
         overflow-x: visible;
-        padding-inline: 1rem;
+        padding-inline: 0.5rem;
     }
 
     .accountTabs .accountTab {
+        height: 2.5rem;
         flex: 0 0 auto;
-        padding-inline: 0;
-        font-size: 1rem;
+        padding-inline: 0.5rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
     }
 
     .desktopAccountTable {
@@ -937,8 +1095,19 @@
     }
 
     .accountPanel {
-        min-height: 13rem;
-        border-top: 1px solid var(--color-line);
+        display: flex;
+        height: 100%;
+        min-height: 0;
+        flex: 1 1 0;
+        flex-direction: column;
+        overflow: hidden;
+        border-top: 0;
+    }
+
+    .accountTable {
+        min-height: 0;
+        max-height: none;
+        flex: 1 1 0;
     }
 }
 
@@ -1005,24 +1174,57 @@
     }
 }
 
-/*
- * PopoverPanel is portaled outside .shell, so it cannot inherit the perps
- * container query. Use the viewport for the popover's desktop table layout.
- */
-@media (min-width: 56.25rem) {
-    .marketPopover {
-        padding: 1.5rem;
+/* From 1280px the open wallet drawer (385px, flush with the right edge) sits beside the terminal
+   instead of over the chart and the account panel; the drawer takes the same height in globals.css. */
+@media (min-width: 1280px) {
+    /* On a small laptop the metrics need the room more than the toggle needs its words. */
+    @container perps (max-width: 84rem) {
+        .orderBookToggleLabel {
+            display: none;
+        }
+
+        .marketBar {
+            gap: 0.5rem;
+        }
+
+        .marketBarActions {
+            gap: 0.375rem;
+        }
+
+        .marketBarActions .marketBarTradeButton {
+            min-width: 0;
+            padding-inline: 0.75rem;
+        }
     }
 
-    .marketTable {
-        min-width: 51.25rem;
+    /* With the order panel open the metrics need the room more than the toggle needs its words. */
+    @container perps (max-width: 112.5rem) {
+        :global(html:has([data-wallet-dock='open'])) .orderBookToggleLabel {
+            display: none;
+        }
     }
 
-    .marketGrid {
-        grid-template-columns: 16rem 5rem 9.375rem 6rem 8rem 8rem !important;
+    /*
+     * The order form has its own Buy / Sell. Once the trader leaves the form for another wallet
+     * page the bar's buttons return: they are the way back to it.
+     */
+    :global(html:has([data-wallet-dock='open'][data-perps-order-form])) .marketBarTradeButton {
+        display: none;
     }
 
-    .marketGrid > :nth-child(n + 3) {
-        display: initial;
+    /* One Deposit is enough beside the order panel's own. */
+    :global(html:has([data-wallet-dock='open'])) .emptyAction {
+        display: none;
+    }
+
+    /* The wallet launcher sits on the canvas corner: keep the account card's last column clear of it. */
+    :global(html:has([data-wallet-dock='closed'])) .accountPanelSlot {
+        background: rgb(var(--color-bottom));
+        padding-right: 3rem;
+    }
+
+    :global(html:has([data-wallet-dock='open'])) .desktopMain {
+        /* The drawer's 385px, the gap before it and the canvas padding after it. */
+        padding-right: calc(385px + 1rem);
     }
 }

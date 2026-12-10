@@ -30,8 +30,6 @@ describe('Perpetuals order book interactions', () => {
             createElement(PerpsOrderBook, {
                 coin: 'BTC',
                 szDecimals: 5,
-                onBuy: vi.fn(),
-                onSell: vi.fn(),
                 onSelectPrice,
             }),
         );
@@ -48,8 +46,6 @@ describe('Perpetuals order book interactions', () => {
             createElement(PerpsOrderBook, {
                 coin: 'BTC',
                 szDecimals: 5,
-                onBuy: vi.fn(),
-                onSell: vi.fn(),
                 onSelectPrice: vi.fn(),
             }),
         );

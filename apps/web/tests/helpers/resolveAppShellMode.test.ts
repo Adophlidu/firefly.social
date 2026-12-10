@@ -10,10 +10,11 @@ describe('resolveAppShellMode', () => {
         }
     });
 
-    it('collapses the sidebar for perpetuals', () => {
+    it('collapses the sidebar and widens the frame for perpetuals', () => {
         expect(resolveAppShellMode(['(perps)', 'perps', '[market]'], Agent.Browser)).toEqual({
             frame: true,
             sidebar: 'compact',
+            wide: true,
         });
     });
 

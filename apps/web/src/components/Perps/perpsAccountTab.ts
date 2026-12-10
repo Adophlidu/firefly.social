@@ -17,7 +17,7 @@ const selectableTabs = FEATURE_FLAGS.takes
     : PERPS_ACCOUNT_TABS.filter((tab) => tab !== PERPS_TAKES_TAB);
 
 export const perpsAccountTabParser = parseAsStringEnum<PerpsAccountTab>(selectableTabs)
-    .withDefault('orders')
+    .withDefault('positions')
     .withOptions({ history: 'replace', shallow: true });
 
 export function resolvePerpsMarketPath(

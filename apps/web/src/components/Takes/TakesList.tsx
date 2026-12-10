@@ -46,6 +46,8 @@ export interface TakesListProps extends Pick<UseTakesOptions, 'queryKey' | 'quer
      * match its sibling tabs; left out (`lg`) on full-page feeds such as Following.
      */
     emptySize?: NoResultsFallbackSize;
+    /** Optional scrollable container for panels that scroll independently of the window. */
+    scrollParent?: HTMLElement | null;
 }
 
 function renderItem(
@@ -99,6 +101,7 @@ export const TakesList = memo(function TakesList({
     surface,
     emptyOnError = false,
     emptySize,
+    scrollParent,
 }: TakesListProps) {
     const badgeTarget = useMemo(() => resolvePageBadgeTarget(surface?.target), [surface?.target]);
     const queryResult = useTakes({
@@ -119,7 +122,9 @@ export const TakesList = memo(function TakesList({
             loadingFallback={<FeedLoadingIndicator />}
             VirtualListProps={{
                 listKey,
-                useWindowScroll: true,
+                ...(scrollParent
+                    ? { customScrollParent: scrollParent, useWindowScroll: false }
+                    : { useWindowScroll: true }),
                 computeItemKey: (index, item) => `${item.post.postId}-${index}`,
                 itemContent: (index, item) => renderItem(item, replyComposeOptions, surface, badgeTarget),
             }}

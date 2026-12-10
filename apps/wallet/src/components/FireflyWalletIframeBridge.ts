@@ -264,6 +264,10 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
             [IframeBridgeMethod.FIREFLY_WALLET_REFRESH]: async () => {
                 await queryClient.invalidateQueries();
             },
+            [IframeBridgeMethod.FIREFLY_WALLET_PERPS_ORDER_FORM]: async () => {
+                // Host-only: the wallet reports its order form to the host, never the other way.
+                throw new Error('Not implemented');
+            },
             [IframeBridgeMethod.FIREFLY_WALLET_CONFETTI]: async () => {
                 // Host-only: confetti is rendered by the host document so it can cover the full viewport.
                 throw new Error('Not implemented');

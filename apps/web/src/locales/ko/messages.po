@@ -78,6 +78,9 @@ msgstr "팁 보내기"
 msgid "Invalid cast link."
 msgstr "유효하지 않은 링크입니다."
 
+msgid "Collapse info panel"
+msgstr "정보 패널 접기"
+
 msgid "Sort by"
 msgstr "정렬 기준"
 
@@ -183,9 +186,6 @@ msgstr "{sourceName}에서 @{0}을(를) 팔로우했습니다"
 msgid "Edit & publish"
 msgstr ""
 
-msgid "Unpin {marketDisplayName}"
-msgstr "{marketDisplayName} 고정 해제"
-
 msgid "No quotes yet"
 msgstr "아직 인용이 없어요"
 
@@ -203,6 +203,9 @@ msgstr "북마크 삭제에 실패했습니다. {0}"
 msgid "Follower"
 msgid_plural "Followers"
 msgstr[0] "팔로워"
+
+msgid "No favorite markets yet"
+msgstr "즐겨찾는 마켓이 없습니다"
 
 msgid "Failed to sign in."
 msgstr "로그인에 실패했습니다."
@@ -223,11 +226,17 @@ msgstr "프로젝트"
 msgid "Do you want to retry with the full or remaining content?"
 msgstr "전체 내용 또는 남은 내용으로 다시 시도하시겠습니까?"
 
+msgid "Leaderboard timeframe"
+msgstr "리더보드 기간"
+
 msgid "Connected wallets"
 msgstr "연결된 지갑"
 
 msgid "Stealing attack found."
 msgstr "탈취 공격이 발견되었습니다."
+
+msgid "Failed to load leaderboard"
+msgstr "리더보드를 불러오지 못했습니다"
 
 msgid "Please switch the wallet you want to connect"
 msgstr "연결하려는 지갑으로 전환하세요"
@@ -1051,6 +1060,9 @@ msgstr "{formatted} (최소 단위)"
 msgid "All outcomes"
 msgstr "모든 결과"
 
+msgid "Market Takes"
+msgstr "마켓 의견"
+
 msgid "Failed to add wallet"
 msgstr "지갑 추가에 실패했습니다"
 
@@ -1354,6 +1366,9 @@ msgstr "토큰"
 msgid "Tower Handicap"
 msgstr "타워 핸디캡"
 
+msgid "Expand info panel"
+msgstr "정보 패널 펼치기"
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+unread+message%7D+other+%7B%23+unread+messages%7D%7D&pluralize_on=count
 msgid "# unread message"
 msgid_plural "# unread messages"
@@ -1452,6 +1467,9 @@ msgstr "북마크"
 msgid "Under"
 msgstr "언더"
 
+msgid "No traders found"
+msgstr "트레이더가 없습니다"
+
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Binance BTC 롱/숏 비율 (4시간)"
 
@@ -1543,6 +1561,9 @@ msgstr "메모리 “{title}”을(를) 삭제할까요?"
 
 msgid "[Video]"
 msgstr "[동영상]"
+
+msgid "Perps market search results"
+msgstr "무기한 선물 마켓 검색 결과"
 
 msgid "Document"
 msgstr "문서"
@@ -1987,6 +2008,9 @@ msgstr "프로필 가져오기"
 msgid "Conversation with {panelTitle}"
 msgstr "{panelTitle}님과의 대화"
 
+msgid "Add {coinDisplayName} to favorites"
+msgstr "{coinDisplayName} 즐겨찾기 추가"
+
 msgid "Failed to load GIFs"
 msgstr "GIF를 불러오지 못했습니다"
 
@@ -2156,9 +2180,6 @@ msgstr "마진 수정"
 
 msgid "No activity yet"
 msgstr "아직 활동이 없습니다"
-
-msgid "Failed to pin market"
-msgstr "마켓 고정에 실패했습니다"
 
 msgid "User Name is not available"
 msgstr "사용자 이름을 사용할 수 없습니다"
@@ -2597,6 +2618,9 @@ msgstr "경기 보기"
 msgid "Failed to bookmark article."
 msgstr "아티클 북마크에 실패했습니다."
 
+msgid "Perps markets"
+msgstr "무기한 선물 마켓"
+
 msgid "Transcript width"
 msgstr "대화 너비"
 
@@ -2612,6 +2636,9 @@ msgstr "토너먼트"
 #. placeholder {0}: placement.rank
 msgid "#{0} Leaderboard"
 msgstr "#{0} 리더보드"
+
+msgid "No recent trades"
+msgstr "최근 체결 내역이 없습니다"
 
 msgid "Making 1 wallet lookup"
 msgstr "지갑 조회 1회 진행 중"
@@ -2836,6 +2863,9 @@ msgstr[0] "# 분 남음"
 msgid "Followed {0} of {1}. Try the rest again."
 msgstr "{1}개 중 {0}개를 팔로우했습니다. 나머지는 다시 시도해 주세요."
 
+msgid "Hide order book"
+msgstr "호가창 숨기기"
+
 msgid "No trades from people you follow yet"
 msgstr "아직 팔로우한 사람의 거래가 없어요"
 
@@ -3024,6 +3054,9 @@ msgstr "모든 채팅을 보관된 채팅으로 이동합니다."
 
 msgid "Sign in via Firefly App"
 msgstr "Firefly 앱으로 로그인"
+
+msgid "Resize chart and account panel"
+msgstr "차트 및 계정 패널 높이 조정"
 
 msgid "Failed to disconnect {displayName}"
 msgstr "{displayName} 연결 해제에 실패했습니다"
@@ -3769,9 +3802,6 @@ msgstr "거래가 진행 중입니다."
 msgid "{teamName} 1H Totals"
 msgstr "{teamName} 전반 합계"
 
-msgid "Unpin {selectedMarketDisplayName}"
-msgstr "{selectedMarketDisplayName} 고정 해제"
-
 msgid "There is no proxy in the contract. The proxy contract means contract owner can modify the function of the token and possibly effect the price."
 msgstr "컨트랙트에 프록시가 없습니다. 프록시 컨트랙트는 컨트랙트 소유자가 토큰 기능을 수정하여 가격에 영향을 줄 수 있음을 의미합니다."
 
@@ -4098,6 +4128,9 @@ msgstr "내부 서버 오류입니다. 나중에 다시 시도해 주세요."
 msgid "Some search results could not be loaded."
 msgstr "일부 검색 결과를 불러올 수 없습니다."
 
+msgid "Price / 24h"
+msgstr "가격 / 24시간"
+
 msgid "No cybercrime involved."
 msgstr "사이버 범죄가 관련되어 있지 않습니다."
 
@@ -4215,6 +4248,12 @@ msgstr "인기"
 msgid "Post as"
 msgstr "게시 계정"
 
+msgid "Drag to resize, double-click to reset"
+msgstr "드래그하여 크기 조정, 더블 클릭하여 초기화"
+
+msgid "Sort leaderboard by"
+msgstr "리더보드 정렬 기준"
+
 msgid "New chat"
 msgstr "새 채팅"
 
@@ -4242,6 +4281,9 @@ msgstr "데이터"
 
 msgid "Refresh QR code"
 msgstr "QR 코드 새로고침"
+
+msgid "Sign in to view favorite markets"
+msgstr "로그인하여 즐겨찾는 마켓 보기"
 
 msgid "Gasless"
 msgstr "가스비 무료"
@@ -4425,6 +4467,9 @@ msgstr "도구 1개를 사용함"
 msgid "Sign in with recovery phrase"
 msgstr "복구 구문으로 로그인"
 
+msgid "Failed to add market to favorites"
+msgstr "즐겨찾기 추가에 실패했습니다"
+
 msgid "Recipient"
 msgstr "받는 사람"
 
@@ -4555,6 +4600,9 @@ msgstr "막사 핸디캡"
 
 msgid "Decrypt"
 msgstr "복호화"
+
+msgid "Buy and sell ratio"
+msgstr "매수/매도 비율"
 
 msgid "Sign to Confirm"
 msgstr "서명하여 확인"
@@ -5009,9 +5057,6 @@ msgstr "<0>{0}</0> <1>리포스트함</1>"
 msgid "Followed /{0} on {sourceName}"
 msgstr "{sourceName}에서 /{0} 팔로우함"
 
-msgid "Last Price"
-msgstr "최근 체결가"
-
 msgid "Collect Post"
 msgstr "게시물 수집"
 
@@ -5145,6 +5190,9 @@ msgstr "순자산"
 msgid "Pinned"
 msgstr "고정됨"
 
+msgid "Loading leaderboard"
+msgstr "리더보드 불러오는 중"
+
 msgid "This chat will move to Archived chats. You can still open it there."
 msgstr "이 채팅은 보관된 채팅으로 이동합니다. 그곳에서 계속 열 수 있습니다."
 
@@ -5186,6 +5234,9 @@ msgstr "컨트랙트 소유자가 거래 세금을 수정할 권한을 가질 �
 
 msgid "All Wallets"
 msgstr "모든 지갑"
+
+msgid "Remove {coinDisplayName} from favorites"
+msgstr "{coinDisplayName} 즐겨찾기 해제"
 
 msgid "Recovery phrase"
 msgstr "복구 문구"
@@ -5637,6 +5688,9 @@ msgstr "비밀번호 확인에 실패했습니다."
 msgid "Any Player Rampage"
 msgstr "임의 선수 램페이지"
 
+msgid "Information panels"
+msgstr "정보 패널"
+
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
 msgstr "좋아요 {0}"
@@ -5681,6 +5735,9 @@ msgstr "팔로우"
 
 msgid "Repost"
 msgstr "리포스트"
+
+msgid "Failed to remove market from favorites"
+msgstr "즐겨찾기 해제에 실패했습니다"
 
 msgid "Address verified on Farcaster"
 msgstr "Farcaster에서 인증된 주소"
@@ -5914,6 +5971,9 @@ msgstr "체인 ID"
 msgid "List Memories"
 msgstr "기억 목록"
 
+msgid "Search Perps markets"
+msgstr "무기한 선물 마켓 검색"
+
 msgid "Connect the required social profile to select."
 msgstr "선택하려면 필요한 소셜 프로필을 연결하세요."
 
@@ -6007,9 +6067,6 @@ msgstr "Dex"
 
 msgid "Add another option"
 msgstr "옵션 추가"
-
-msgid "Pin {selectedMarketDisplayName}"
-msgstr "{selectedMarketDisplayName} 고정"
 
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} turned in"
@@ -6191,8 +6248,14 @@ msgstr[0] "# 주의 항목"
 msgid "Failed to load shared chats"
 msgstr "공유된 채팅을 불러오지 못했습니다"
 
+msgid "Favorite markets"
+msgstr "즐겨찾는 마켓"
+
 msgid "Open Firefly App"
 msgstr "Firefly 앱 열기"
+
+msgid "Perps market information"
+msgstr "무기한 선물 마켓 정보"
 
 msgid "Hide more comments"
 msgstr "댓글 더 접기"
@@ -6738,6 +6801,9 @@ msgstr "한국 원화 (KRW)"
 msgid "Failed to switch account."
 msgstr "계정을 전환하지 못했습니다."
 
+msgid "Add {selectedCoinDisplayName} to favorites"
+msgstr "{selectedCoinDisplayName} 즐겨찾기 추가"
+
 msgid "Currency"
 msgstr "통화"
 
@@ -6998,9 +7064,6 @@ msgid "# Risky item"
 msgid_plural "# Risky items"
 msgstr[0] "# 위험 항목"
 
-msgid "8h Funding"
-msgstr "8시간 펀딩비"
-
 msgid "{teamName} Totals"
 msgstr "{teamName} 합계"
 
@@ -7099,6 +7162,9 @@ msgstr "리포스트"
 
 msgid "Privacy"
 msgstr "개인정보"
+
+msgid "Market / Vol"
+msgstr "마켓 / 거래량"
 
 msgid "<0/> and <1/> liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
 msgstr "<0/>님과 <1/>님이 회원님의 <2>{itemType, select, article {아티클} betActivity {베팅 활동} daoActivity {DAO 활동} other {콘텐츠}}</2>에 좋아요를 눌렀습니다"
@@ -7276,6 +7342,9 @@ msgstr "이 지갑은 손상된 것으로 표시되었습니다. 신뢰하거나
 msgid "Sold"
 msgstr "매도함"
 
+msgid "Remove {selectedCoinDisplayName} from favorites"
+msgstr "{selectedCoinDisplayName} 즐겨찾기 해제"
+
 msgid "Wallet"
 msgstr "지갑"
 
@@ -7290,6 +7359,9 @@ msgstr ""
 
 msgid "My Accounts"
 msgstr "내 계정"
+
+msgid "Recent trades"
+msgstr "최근 체결"
 
 msgid "Telegram"
 msgstr "Telegram"
@@ -7507,6 +7579,9 @@ msgstr "매도함"
 msgid "swap.feed.action.swapped"
 msgstr "스왑함"
 
+msgid "Pnl"
+msgstr "손익"
+
 msgid "Users"
 msgstr "사용자"
 
@@ -7550,9 +7625,6 @@ msgstr "다시 연결하지 못했습니다. 새 QR 코드를 스캔하여 연�
 
 msgid "Failed to delete chats."
 msgstr "채팅을 삭제하지 못했습니다."
-
-msgid "Pin {marketDisplayName}"
-msgstr "{marketDisplayName} 고정"
 
 msgid "Closed PNL"
 msgstr "실현 손익"
@@ -7603,6 +7675,9 @@ msgstr "Truth Social 제거"
 
 msgid "Reports"
 msgstr "신고"
+
+msgid "Market details"
+msgstr "마켓 상세"
 
 msgid "The connection has timed out. Please try again later."
 msgstr "연결 시간이 초과되었습니다. 나중에 다시 시도해 주세요."
@@ -7678,6 +7753,9 @@ msgstr "게시물이 암호화되었습니다"
 
 msgid "Select market"
 msgstr "마켓 선택"
+
+msgid "Leaderboard"
+msgstr "리더보드"
 
 msgid "firefly.eth swapped 1850 USDC for 0.5 ETH"
 msgstr "firefly.eth가 1850 USDC를 0.5 ETH로 스왑했습니다"
@@ -8357,6 +8435,9 @@ msgstr "내셔 핸디캡"
 msgid "Connected wallet"
 msgstr "연결된 지갑"
 
+msgid "Failed to load recent trades"
+msgstr "최근 체결을 불러오지 못했습니다"
+
 msgid "Feed refreshed"
 msgstr "피드를 새로 고쳤습니다"
 
@@ -8724,6 +8805,9 @@ msgstr "이렇게 하면 {0}이(가) 추가 확인 없이 이 토큰을 지갑�
 msgid "Search channel"
 msgstr "채널 검색"
 
+msgid "Favorites"
+msgstr "즐겨찾기"
+
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "이 작업은 취소할 수 없으며 초안이 사라집니다."
 
@@ -8793,6 +8877,9 @@ msgstr "계정 가치"
 msgid "Continue"
 msgstr "계속"
 
+msgid "Search Perps markets..."
+msgstr "무기한 선물 마켓 검색..."
+
 msgid "The scheduled time to send this post can be set up to 7 days in advance."
 msgstr "이 게시물의 예약 전송 시간은 최대 7일 전까지 설정할 수 있습니다."
 
@@ -8844,6 +8931,9 @@ msgstr "판매"
 
 msgid "Top 21-40"
 msgstr "21-40위"
+
+msgid "Show order book"
+msgstr "호가창 보기"
 
 msgid "Terms of Service"
 msgstr "서비스 약관"
@@ -8902,9 +8992,6 @@ msgstr "{who}이(가) {0} 주소의 토큰을 무제한으로 사용하도록 �
 
 msgid "No results for \"{keyword}\""
 msgstr "\"{keyword}\"에 대한 결과가 없습니다"
-
-msgid "Ask AI"
-msgstr "AI에게 묻기"
 
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "이 기능이 존재하면 프로젝트 소유자가 소유권을 포기한 후에도 다시 획득할 수 있습니다"
@@ -9120,6 +9207,9 @@ msgstr "사용자 이름과 비밀번호를 입력하여 즉시 로그인"
 
 msgid "No one you follow has traded this token"
 msgstr "팔로우한 사람 중 이 토큰을 거래한 사람이 없습니다"
+
+msgid "Margin Used"
+msgstr "사용 마진"
 
 msgid "Failed to create schedule post."
 msgstr "예약 게시물 생성에 실패했습니다."
@@ -9340,11 +9430,11 @@ msgstr "답변만 표시하고, 작업 중에는 진행 상황을 한 줄로 보
 msgid "Tip liked."
 msgstr "팁에 좋아요를 눌렀습니다."
 
-msgid "Failed to unpin market"
-msgstr "마켓 고정 해제에 실패했습니다"
-
 msgid "Trades"
 msgstr "거래"
+
+msgid "Loading recent trades"
+msgstr "최근 체결 불러오는 중"
 
 msgid "Unmute video"
 msgstr "동영상 음소거 해제"
@@ -9421,9 +9511,6 @@ msgstr "Firefly에서 지갑을 <0>변경</0>하거나 <1>가입</1>"
 
 msgid "View engagements"
 msgstr "참여 보기"
-
-msgid "Search markets"
-msgstr "마켓 검색"
 
 #. placeholder {0}: token.amount ? formatTokenItemAmount(token.amount) : '-'
 #. placeholder {1}: token.symbol?.toUpperCase()
