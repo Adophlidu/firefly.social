@@ -30,11 +30,13 @@ export function useSendPasscode() {
 
     const [{ loading }, send] = useAsyncFn(
         async (email: string) => {
-            // the code sent moments ago is still valid; a different address gets its own code now
-            if (secondsLeft > 0 && email === sentTo) return true;
+            // the code sent moments ago is still valid; a different address gets its own code now.
+            // Addresses compare case-insensitively: A@example.com and a@example.com are one inbox.
+            const address = email.trim().toLowerCase();
+            if (secondsLeft > 0 && address === sentTo) return true;
             try {
                 await generateEmailOTP(email);
-                setSentTo(email);
+                setSentTo(address);
                 setSecondsLeft(RESEND_COOLDOWN_SECONDS);
                 return true;
             } catch (error) {

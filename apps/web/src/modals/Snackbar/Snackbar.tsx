@@ -19,7 +19,8 @@ export function Snackbar({ ref }: Props) {
             else enqueueSnackbar(props as SnackbarMessage);
         },
         onClose: async (props) => {
-            closeSnackbar(props.key);
+            // closeSnackbar() without props closes the oldest snackbar
+            closeSnackbar(props?.key);
         },
     });
 
