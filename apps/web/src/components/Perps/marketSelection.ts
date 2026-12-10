@@ -8,6 +8,8 @@ export interface PerpsMarketSelectionItem {
     favoritedAt?: number;
     categories?: string[];
     isBackendListed?: boolean;
+    /** Delisted on Hyperliquid: no candles and no new orders, so it is not offered for selection. */
+    isDelisted?: boolean;
 }
 
 export type PerpsMarketCategory = string;
@@ -18,12 +20,14 @@ export function filterAndOrderPerpsMarkets<T extends PerpsMarketSelectionItem>(
     category: PerpsMarketCategory = 'all',
 ): T[] {
     const normalizedQuery = query.trim().toLowerCase();
+    // A delisted market stays only as a favorite, so it can still be found and unstarred.
+    const tradable = markets.filter(({ favorite, isDelisted }) => favorite || !isDelisted);
     const scoped =
         category === 'favorites'
-            ? markets.filter(({ favorite }) => favorite)
+            ? tradable.filter(({ favorite }) => favorite)
             : category === 'all'
-              ? markets.filter(({ favorite, isBackendListed = true }) => favorite || isBackendListed)
-              : markets.filter(({ categories }) => categories?.includes(category));
+              ? tradable.filter(({ favorite, isBackendListed = true }) => favorite || isBackendListed)
+              : tradable.filter(({ categories }) => categories?.includes(category));
     const filtered = normalizedQuery
         ? scoped.filter(({ coin }) => coin.toLowerCase().includes(normalizedQuery))
         : scoped;

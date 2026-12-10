@@ -17,6 +17,8 @@ export interface PerpsMarketCellItem {
     lastPrice?: string;
     priceChangeRatio?: number;
     volume?: string;
+    /** Delisted on Hyperliquid; `filterAndOrderPerpsMarkets` leaves it out unless it is a favorite. */
+    isDelisted?: boolean;
 }
 
 interface Props extends PerpsMarketCellItem {

@@ -116,6 +116,8 @@ export function usePerpsMarketData(selectedCoin: string) {
             const openInterest = new BigNumber(info.assetCtx?.openInterest ?? '');
             return {
                 coin: toDisplayPerpsMarketName(staticPart.meta.name),
+                // Hyperliquid keeps delisted markets (MATIC after POL, ...) in the universe.
+                isDelisted: staticPart.meta.isDelisted === true,
                 maxLeverage: info.maxLeverage,
                 szDecimals: info.szDecimals,
                 lastPrice: info.assetCtx?.markPx,

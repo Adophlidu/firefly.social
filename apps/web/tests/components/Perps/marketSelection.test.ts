@@ -28,6 +28,21 @@ const markets: MarketFixture[] = [
 ];
 
 describe('Perpetuals market selection contract', () => {
+    it('leaves delisted markets out of every list and search unless they are a favorite', () => {
+        const withDelisted = [
+            { coin: 'POL-USDC', favorite: false, categories: ['crypto'] },
+            { coin: 'MATIC-USDC', favorite: false, categories: ['crypto'], isDelisted: true },
+            { coin: 'FTM-USDC', favorite: true, favoritedAt: 1, categories: ['crypto'], isDelisted: true },
+        ];
+        const coins = (query: string, category?: string) =>
+            filterAndOrderPerpsMarkets(withDelisted, query, category).map(({ coin }) => coin);
+
+        expect(coins('matic')).toEqual([]);
+        expect(coins('', 'all')).toEqual(['FTM-USDC', 'POL-USDC']);
+        expect(coins('', 'crypto')).toEqual(['FTM-USDC', 'POL-USDC']);
+        expect(coins('', 'favorites')).toEqual(['FTM-USDC']);
+    });
+
     it('hides HIP-3 DEX prefixes only in display names', () => {
         expect(toPerpsCoinDisplayName('xyz:SNDK-USDC')).toBe('SNDK'); // ASSERTION (frozen)
         expect(toPerpsMarketDisplayName('xyz:SNDK')).toBe('SNDK-USDC'); // ASSERTION (frozen)
