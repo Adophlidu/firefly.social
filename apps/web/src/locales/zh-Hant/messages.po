@@ -6620,9 +6620,6 @@ msgstr "關閉多裝置登入將導致排程貼文發送失敗。為確保貼文
 msgid "Failed to load preview"
 msgstr "無法載入預覽"
 
-msgid "This Bluesky account is already linked to another Firefly account."
-msgstr "此 Bluesky 帳戶已連結至另一個 Firefly 帳戶。"
-
 msgid "Computer rebuilt"
 msgstr "電腦已重建"
 

@@ -6620,9 +6620,6 @@ msgstr "다중 기기 로그인을 끄면 예약 게시물이 실패할 수 있�
 msgid "Failed to load preview"
 msgstr "미리보기를 불러오지 못했습니다"
 
-msgid "This Bluesky account is already linked to another Firefly account."
-msgstr "이 Bluesky 계정은 이미 다른 Firefly 계정에 연결되어 있습니다."
-
 msgid "Computer rebuilt"
 msgstr "컴퓨터를 재구성했습니다"
 

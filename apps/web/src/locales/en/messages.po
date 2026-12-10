@@ -6657,9 +6657,6 @@ msgstr "Turning off multi-device login will cause scheduled posts to fail. To en
 msgid "Failed to load preview"
 msgstr "Failed to load preview"
 
-msgid "This Bluesky account is already linked to another Firefly account."
-msgstr "This Bluesky account is already linked to another Firefly account."
-
 msgid "Computer rebuilt"
 msgstr "Computer rebuilt"
 

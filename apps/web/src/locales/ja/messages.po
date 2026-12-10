@@ -6620,9 +6620,6 @@ msgstr "マルチデバイスログインをオフにすると、予約投稿が
 msgid "Failed to load preview"
 msgstr "プレビューを読み込めませんでした"
 
-msgid "This Bluesky account is already linked to another Firefly account."
-msgstr "この Bluesky アカウントは既に別の Firefly アカウントにリンクされています。"
-
 msgid "Computer rebuilt"
 msgstr "コンピューターを再構築しました"
 

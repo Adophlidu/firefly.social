@@ -6658,9 +6658,6 @@ msgstr "Desactivar el inicio de sesión multidispositivo provocará que las publ
 msgid "Failed to load preview"
 msgstr "No se pudo cargar la vista previa"
 
-msgid "This Bluesky account is already linked to another Firefly account."
-msgstr "Esta cuenta de Bluesky ya está vinculada a otra cuenta de Firefly."
-
 msgid "Computer rebuilt"
 msgstr "Ordenador reconstruido"
 
