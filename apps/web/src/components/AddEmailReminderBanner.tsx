@@ -72,7 +72,7 @@ export const AddEmailReminderBanner = memo(function AddEmailReminderBanner({ cla
             <AlertDescription>
                 <Trans>Add an email address to secure your account and receive important notifications.</Trans>
             </AlertDescription>
-            <AlertAction>
+            <AlertAction placement="bottom">
                 <ActionButton
                     size="sm"
                     onClick={() => {

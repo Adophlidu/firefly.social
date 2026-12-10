@@ -19,8 +19,8 @@ const VARIANT_CLASS_NAME: Record<AlertVariant, string> = {
 
 /**
  * A static callout inside the page flow, after shadcn's Alert: an optional leading icon,
- * then AlertTitle and/or AlertDescription, an optional AlertAction on the right, and an optional
- * AlertDismiss in the top-right corner.
+ * then AlertTitle and/or AlertDescription, an optional AlertAction (on the right, or on its own row
+ * with `placement="bottom"`), and an optional AlertDismiss in the top-right corner.
  */
 export const Alert = memo<AlertProps>(function Alert({ variant = 'default', className, ...rest }) {
     return (
@@ -31,9 +31,9 @@ export const Alert = memo<AlertProps>(function Alert({ variant = 'default', clas
             className={cn(
                 'text-main relative grid w-full grid-cols-[1fr] items-start gap-x-3 gap-y-0.5 rounded-xl border px-4 py-3 text-left text-sm',
                 'has-[>svg]:grid-cols-[auto_1fr]',
-                // From 480px the action gets its own right column; below that it wraps under the text.
-                'min-[480px]:has-[>[data-slot=alert-action]]:grid-cols-[1fr_auto]',
-                'min-[480px]:has-[>svg]:has-[>[data-slot=alert-action]]:grid-cols-[auto_1fr_auto]',
+                // From 480px an end-placed action gets its own right column; below that it wraps under the text.
+                'min-[480px]:has-[>[data-slot=alert-action][data-placement=end]]:grid-cols-[1fr_auto]',
+                'min-[480px]:has-[>svg]:has-[>[data-slot=alert-action][data-placement=end]]:grid-cols-[auto_1fr_auto]',
                 // The icon spans both text rows; title and description fill the text column.
                 '[&>svg]:col-start-1 [&>svg]:row-span-2 [&>svg]:row-start-1 [&>svg]:mt-0.5 [&>svg]:shrink-0',
                 "[&>svg:not([class*='size-'])]:size-4",
@@ -66,14 +66,23 @@ export const AlertDescription = memo<HTMLAttributes<HTMLDivElement>>(function Al
     );
 });
 
-export const AlertAction = memo<HTMLAttributes<HTMLDivElement>>(function AlertAction({ className, ...rest }) {
+export interface AlertActionProps extends HTMLAttributes<HTMLDivElement> {
+    /** `end`: on the right from 480px, under the text below. `bottom`: always its own row under the description. */
+    placement?: 'end' | 'bottom';
+}
+
+export const AlertAction = memo<AlertActionProps>(function AlertAction({ placement = 'end', className, ...rest }) {
     return (
         <div
             data-slot="alert-action"
+            data-placement={placement}
             {...rest}
             className={cn(
-                // Always the last column: under the text below 480px, spanning both text rows from 480px.
-                'col-start-[-2] mt-2 flex items-center gap-2 min-[480px]:row-span-2 min-[480px]:row-start-1 min-[480px]:mt-0 min-[480px]:self-center',
+                // Always the last column, i.e. the text column when it sits under the text.
+                'col-start-[-2] mt-2 flex items-center gap-2',
+                placement === 'end'
+                    ? 'min-[480px]:row-span-2 min-[480px]:row-start-1 min-[480px]:mt-0 min-[480px]:self-center'
+                    : undefined,
                 className,
             )}
         />

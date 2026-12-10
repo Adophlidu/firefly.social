@@ -13,6 +13,17 @@ export const ALERT_RULES: readonly GuidelineRule[] = [
         ),
     },
     {
+        title: 'Two buttons go on their own row',
+        detail: (
+            <>
+                With a pair of buttons, or a description longer than a line, pass{' '}
+                <code>placement=&quot;bottom&quot;</code> to <code>AlertAction</code>: title, description and buttons
+                stack in three rows at every width instead of squeezing the text into a narrow column. Never move the
+                buttons with a class override at the call site.
+            </>
+        ),
+    },
+    {
         title: 'A dismissible alert closes with AlertDismiss',
         detail: (
             <>
@@ -35,6 +46,12 @@ export function AlertGuidelines() {
                 </Specimen>
                 <Specimen verdict="dont" caption="A close IconButton inside AlertAction, next to the CTA.">
                     <DemoAlert dismissInAction />
+                </Specimen>
+                <Specimen verdict="do" caption='Two buttons: AlertAction placement="bottom", one row each.'>
+                    <DemoAlert twoActions placement="bottom" />
+                </Specimen>
+                <Specimen verdict="dont" caption="Two buttons in the right column, squeezing the description.">
+                    <DemoAlert twoActions />
                 </Specimen>
             </Section>
         </>

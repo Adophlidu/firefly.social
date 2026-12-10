@@ -3,10 +3,11 @@ import '@dimensiondev/ui/FootballLoading.css';
 import ProtectedIcon from '@dimensiondev/assets/protected.svg';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
+import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
-import { Alert, AlertDescription, AlertTitle } from '@dimensiondev/ui/Alert';
+import { Alert, AlertAction, AlertDescription, AlertTitle } from '@dimensiondev/ui/Alert';
 import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { FeedSkeleton } from '@dimensiondev/ui/FeedSkeleton';
@@ -92,7 +93,7 @@ import '@dimensiondev/ui/FootballLoading.css';
             slug: 'alert',
             title: 'Alert',
             description:
-                "Live @dimensiondev/ui/Alert, after shadcn's Alert: a bordered callout in the page flow for account notices such as a missing email or a stale X session. Compose an optional leading icon, AlertTitle and/or AlertDescription, an optional AlertAction on the right, and an optional AlertDismiss close button pinned to the top-right corner. For transient feedback use a snackbar instead.",
+                'Live @dimensiondev/ui/Alert, after shadcn\'s Alert: a bordered callout in the page flow for account notices such as a missing email or a stale X session. Compose an optional leading icon, AlertTitle and/or AlertDescription, an optional AlertAction on the right (or on its own row with placement="bottom"), and an optional AlertDismiss close button pinned to the top-right corner. For transient feedback use a snackbar instead.',
             examples: [
                 {
                     label: 'Default',
@@ -114,6 +115,37 @@ import '@dimensiondev/ui/FootballLoading.css';
     <ActionButton size="sm">Add email</ActionButton>
   </AlertAction>
   <AlertDismiss label="Dismiss" onClick={dismiss} />
+</Alert>`,
+                },
+                {
+                    label: 'Actions on their own row',
+                    description:
+                        'AlertAction placement="bottom": title, description and buttons stack in three rows at every width. Use it for a pair of buttons or a description longer than a line, so the text is not squeezed into a narrow column.',
+                    render: (
+                        <div className="flex w-full max-w-xl flex-col gap-3">
+                            <Alert>
+                                <MailIcon />
+                                <AlertTitle>Secure your account</AlertTitle>
+                                <AlertDescription>
+                                    Add an email address to secure your account and receive important notifications.
+                                </AlertDescription>
+                                <AlertAction placement="bottom">
+                                    <ActionButton size="sm">Add email</ActionButton>
+                                    <ActionButton size="sm" variant="secondary">
+                                        Skip
+                                    </ActionButton>
+                                </AlertAction>
+                            </Alert>
+                        </div>
+                    ),
+                    usage: `<Alert>
+  <MailIcon />
+  <AlertTitle>Secure your account</AlertTitle>
+  <AlertDescription>Add an email address to secure your account and receive important notifications.</AlertDescription>
+  <AlertAction placement="bottom">
+    <ActionButton size="sm">Add email</ActionButton>
+    <ActionButton size="sm" variant="secondary">Skip</ActionButton>
+  </AlertAction>
 </Alert>`,
                 },
                 {
@@ -261,6 +293,7 @@ import { Link } from '#/components/Link.js';
                             description: 'icon puts a glyph in a round badge instead of the illustration.',
                             render: <NoResultsFallback size="md" icon={<ArchiveIcon />} message="No archived chats" />,
                             usage: `import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
+import { MailIcon } from '@dimensiondev/icons/MailIcon';
 
 <NoResultsFallback size="md" icon={<ArchiveIcon />} message="No archived chats" />`,
                         },
