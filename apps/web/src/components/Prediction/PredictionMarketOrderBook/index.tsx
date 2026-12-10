@@ -25,7 +25,6 @@ interface PredictionMarketOrderBookProps {
 interface LiveOrderBookSnapshot {
     asks: BetsOrderBookItem[];
     bids: BetsOrderBookItem[];
-    lastPrice: number | null;
     receivedAt: number;
 }
 
@@ -42,24 +41,30 @@ export const PredictionMarketOrderBook = memo<PredictionMarketOrderBookProps>(fu
     const [showFarOrders, setShowFarOrders] = useState(false);
     const lastPriceRef = useRef<HTMLDivElement>(null);
 
-    // FW-8114: live book refresh over the market WS channel. The subscription watches a
-    // single asset, so the first `book` event in a message is the selected outcome's
-    // snapshot. The 10s poll stays as backstop and still supplies spreads/spread-setting,
-    // which the WS book event doesn't carry.
+    // Live book refresh over the market WS channel. The 10s poll stays as backstop and
+    // supplies lastPrice, spreads and spread-setting: Polymarket's WS book.last_trade_price
+    // is market-level (whichever outcome traded last, not normalized to the subscribed
+    // asset_id), so using it can show the opposite outcome's price under Trade Yes/No.
     useEffect(() => {
         setLiveBook(null);
         if (platform !== PredictionPlatform.Polymarket || !outcomeId) return;
 
         const provider = new MarketsWebSocketProvider(logger);
         const unsubscribe = provider.subscribeToMarket([outcomeId], (message?: MarketMessage) => {
-            const book = Array.isArray(message) ? message.find((entry) => entry.event_type === 'book') : undefined;
+            const book = Array.isArray(message)
+                ? message.find(
+                      (entry) =>
+                          entry.event_type === 'book' &&
+                          (!('asset_id' in entry) ||
+                              typeof entry.asset_id !== 'string' ||
+                              entry.asset_id === outcomeId),
+                  )
+                : undefined;
             if (!book) return;
 
-            const lastTradePrice = Number(book.last_trade_price);
             setLiveBook({
                 asks: formatPolymarketOrderBook(book.asks),
                 bids: formatPolymarketOrderBook(book.bids),
-                lastPrice: Number.isFinite(lastTradePrice) ? lastTradePrice : null,
                 receivedAt: Date.now(),
             });
         });
@@ -85,15 +90,15 @@ export const PredictionMarketOrderBook = memo<PredictionMarketOrderBookProps>(fu
               },
     });
 
-    // A fresh WS snapshot wins over the poll (both the initial fetch and later ticks);
-    // spreads / spread-setting always come from the poll.
+    // A fresh WS snapshot wins over the poll for bids/asks; lastPrice, spreads and
+    // spread-setting always come from the poll (per-token /last-price and /spreads).
     const displayData = useMemo(() => {
         if (!liveBook || Date.now() - liveBook.receivedAt > LIVE_ORDER_BOOK_FRESH_MS) return data;
 
         return {
             bids: liveBook.bids,
             asks: liveBook.asks,
-            lastPrice: liveBook.lastPrice ?? data?.lastPrice ?? null,
+            lastPrice: data?.lastPrice ?? null,
             spreads: data?.spreads ?? null,
             showSpreadSetting: data?.showSpreadSetting ?? false,
         };
