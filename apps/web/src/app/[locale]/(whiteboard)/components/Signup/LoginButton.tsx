@@ -11,6 +11,7 @@ import XGlyph from '@dimensiondev/assets/login-x-glyph.svg';
 import { type LoginSource, type SignupStep, Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
+import { ArrowRightIcon } from '@dimensiondev/icons/ArrowRightIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -39,6 +40,8 @@ interface LoginButtonProps {
      * followed by the post-login checks; a bind on a later step runs the login as is.
      */
     signInWith?: SignInWith;
+    /** Replaces the login, e.g. to show the email form inside the signup card instead of a modal. */
+    onSelect?: () => void;
 }
 
 function resolveLoginSourceLabel(source: LoginSource) {
@@ -121,8 +124,12 @@ async function startLogin(source: LoginSource, returnStep: SignupStep | undefine
     await startThirdPartyAuth(source, { returnStep, noBackButton: true });
 }
 
-export function LoginButton({ source, variant = 'chip', returnStep, signInWith }: LoginButtonProps) {
+export function LoginButton({ source, variant = 'chip', returnStep, signInWith, onSelect }: LoginButtonProps) {
     const [{ loading }, login] = useAsyncFn(async () => {
+        if (onSelect) {
+            onSelect();
+            return;
+        }
         try {
             await (signInWith ?? runAsIs)(() => startLogin(source, returnStep, !signInWith));
         } catch (error) {
@@ -130,7 +137,7 @@ export function LoginButton({ source, variant = 'chip', returnStep, signInWith }
             enqueueMessageFromError(error, t`Failed to connect on ${name}`);
             throw error;
         }
-    }, [source, returnStep, signInWith]);
+    }, [source, returnStep, signInWith, onSelect]);
 
     const label = resolveLoginSourceLabel(source);
 
@@ -145,12 +152,11 @@ export function LoginButton({ source, variant = 'chip', returnStep, signInWith }
                 )}
                 disabled={loading}
                 onClick={login}
-                aria-label={`Add ${label}`}
             >
                 <LoginRowIcon source={source} />
                 <span className="flex-1 text-left text-base font-medium text-[#171717]">{label}</span>
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-[#171717]">
-                    {loading ? <LoadingIcon size="md" /> : <AddIcon width={20} height={20} />}
+                    {loading ? <LoadingIcon size="md" /> : <ArrowRightIcon width={20} height={20} aria-hidden />}
                 </span>
             </motion.button>
         );

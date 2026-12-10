@@ -1842,9 +1842,6 @@ msgstr "Approve the token allowance and send this transaction from your Firefly 
 msgid "US Spot BTC ETF Flows"
 msgstr "US Spot BTC ETF Flows"
 
-msgid "Add your Email"
-msgstr "Add your Email"
-
 msgid "Connected accounts"
 msgstr "Connected accounts"
 
@@ -5973,6 +5970,9 @@ msgstr "Enter Total Amount"
 
 msgid "Set"
 msgstr "Set"
+
+msgid "Add Google or Email"
+msgstr "Add Google or Email"
 
 msgid "This address is already verified"
 msgstr "This address is already verified"

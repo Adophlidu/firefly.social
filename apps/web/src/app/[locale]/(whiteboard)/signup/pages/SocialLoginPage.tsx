@@ -2,6 +2,7 @@
 
 import { SignupStep, Source } from '@dimensiondev/enums';
 import { BackButton } from '@dimensiondev/ui/BackButton';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -13,6 +14,7 @@ import { LoginButton } from '#/app/[locale]/(whiteboard)/components/Signup/Login
 import { ShadowInAndOut } from '#/app/[locale]/(whiteboard)/components/Signup/ShadowInAndOut.js';
 import { SquareButton } from '#/app/[locale]/(whiteboard)/components/Signup/SquareButton.js';
 import { QrLoginTabs } from '#/app/[locale]/(whiteboard)/signup/components/QrLoginTabs.js';
+import { SignupEmailStep } from '#/app/[locale]/(whiteboard)/signup/components/SignupEmailStep.js';
 import type { SignInWith } from '#/app/[locale]/(whiteboard)/signup/hooks/useSignupFlow.js';
 import { activateWalletStack } from '#/controllers/activateWalletStack.js';
 import { SIGNUP_MORE_SOCIAL_PARAM } from '#/helpers/signupNextPath.js';
@@ -75,6 +77,33 @@ export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: Soci
         if (initialExpanded) moreRef.current?.scrollIntoView({ block: 'end' });
     }, [initialExpanded]);
 
+    // Email opens its form inside the card. The flow treats it like a login modal: the
+    // promise handed to onSignIn settles when the form connects or the user goes back.
+    const [emailOpen, setEmailOpen] = useState(false);
+    const finishEmail = useRef<(() => void) | null>(null);
+    const closeEmail = useCallback(() => {
+        setEmailOpen(false);
+        finishEmail.current?.();
+        finishEmail.current = null;
+    }, []);
+    const openEmail = useCallback(() => {
+        void onSignIn(
+            () =>
+                new Promise<void>((resolve) => {
+                    finishEmail.current = resolve;
+                    setEmailOpen(true);
+                }),
+        );
+    }, [onSignIn]);
+    useEffect(() => () => finishEmail.current?.(), []);
+
+    // a new view moves focus to its heading, so screen readers announce it; the email form
+    // focuses its own field instead
+    const headingRef = useRef<HTMLHeadingElement>(null);
+    useEffect(() => {
+        if (!emailOpen) headingRef.current?.focus({ preventScroll: true });
+    }, [emailOpen]);
+
     useEffect(() => {
         return useFireflyProfileStore.subscribe((state, prevState) => {
             const currentId = state.currentProfileSession?.profileId;
@@ -114,35 +143,44 @@ export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: Soci
                         <BackButton
                             className="-m-1.5 hover:bg-black/5 active:bg-black/5"
                             IconProps={{ className: 'text-[#171717]' }}
-                            onClick={onBack}
+                            onClick={emailOpen ? closeEmail : onBack}
                         />
                     </div>
                     {/* Figma: the title stays put; only the QR code and the options below it scroll */}
                     <div className="mt-4 shrink-0 text-center">
-                        <h1 className="text-2xl font-semibold text-[#171717]">
-                            <Trans>Pick a way to sign in</Trans>
+                        <h1
+                            ref={headingRef}
+                            tabIndex={-1}
+                            className="text-2xl font-semibold text-[#171717] outline-none"
+                        >
+                            {emailOpen ? <Trans>Continue with Email</Trans> : <Trans>Pick a way to sign in</Trans>}
                         </h1>
                     </div>
-                    {/* The bottom fade says there is more below (the scrollbar is hidden); pb-8 keeps the
-                        last row clear of it once scrolled to the end (#11829 SU1, SU2). */}
-                    <div className="no-scrollbar mt-6 min-h-0 w-full flex-1 overflow-y-auto pb-8 [mask-image:linear-gradient(to_bottom,black_calc(100%-32px),transparent)]">
+                    {emailOpen ? <SignupEmailStep onConnected={closeEmail} /> : null}
+                    {/* The fades say there is more above or below (the scrollbar is hidden); pt-4 and pb-8 keep
+                        the first and last rows clear of them at either end (#11829 SU1, SU2). */}
+                    <div
+                        hidden={emailOpen}
+                        className="no-scrollbar mt-2 min-h-0 w-full flex-1 overflow-y-auto pb-8 pt-4 [mask-image:linear-gradient(to_bottom,transparent,black_16px,black_calc(100%-32px),transparent)]"
+                    >
                         <QrLoginTabs />
 
                         <div className="mt-6 space-y-3">
                             <LoginButton source={Source.Google} variant="row" signInWith={onSignIn} />
-                            <LoginButton source={Source.Email} variant="row" signInWith={onSignIn} />
+                            <LoginButton source={Source.Email} variant="row" onSelect={openEmail} />
                         </div>
 
                         {/* the underline sits below the text box; keep room for it at the bottom of the scroll area */}
                         <div className="mt-6 pb-2 text-center">
-                            <button
+                            <ClickableButton
                                 type="button"
+                                touchTarget
                                 className="text-sm font-medium text-[#6b6b6b] underline underline-offset-2"
                                 aria-expanded={expanded}
                                 onClick={toggleExpanded}
                             >
                                 {expanded ? <Trans>Fewer social options</Trans> : <Trans>More social options</Trans>}
-                            </button>
+                            </ClickableButton>
                         </div>
 
                         <AnimatePresence initial={false}>

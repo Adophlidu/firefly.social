@@ -1833,9 +1833,6 @@ msgstr "{0} 上の Firefly ウォレットでトークンのアローワンス�
 msgid "US Spot BTC ETF Flows"
 msgstr "米国現物 BTC ETF の資金フロー"
 
-msgid "Add your Email"
-msgstr "メールアドレスを追加"
-
 msgid "Connected accounts"
 msgstr "接続済みアカウント"
 
@@ -5941,6 +5938,9 @@ msgstr "総額を入力"
 
 msgid "Set"
 msgstr "設定"
+
+msgid "Add Google or Email"
+msgstr "Google またはメールを追加"
 
 msgid "This address is already verified"
 msgstr "このアドレスは既に認証済みです"

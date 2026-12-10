@@ -9,6 +9,7 @@ import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { Field, FieldDescription, FieldError, FieldLabel, useField } from '@dimensiondev/ui/Field';
 import { formInputClassName } from '@dimensiondev/ui/FormInput';
+import { cn } from '@dimensiondev/utils/cn';
 import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -37,9 +38,11 @@ async function loginEmail(
     createAccount: () => Promise<Account>,
     {
         setAsyncStatus,
+        onConnected,
         ...options
     }: Omit<AccountOptions, 'source'> & {
         setAsyncStatus: (source: Source.Email, status: AsyncStatus) => void;
+        onConnected: () => void;
     },
 ) {
     try {
@@ -55,7 +58,7 @@ async function loginEmail(
         if (done) {
             enqueueSuccessMessage(<Trans>Your email is now connected.</Trans>);
         }
-        closeLoginModal();
+        onConnected();
     } catch (error) {
         if (AbortError.is(error)) return;
         if (error instanceof ForbiddenError) {
@@ -128,7 +131,14 @@ function IconTextField({ icon, value, onValueChange, described, ...props }: Icon
  * Email login in two steps: the address first, then, once a passcode is on its way,
  * the six-digit code. Errors show inline under the field they belong to.
  */
-export function LoginEmail() {
+interface LoginEmailProps {
+    /** Runs once the email is connected; closes the login modal by default. */
+    onConnected?: () => void;
+    /** layout overrides for a host other than the login modal */
+    className?: string;
+}
+
+export function LoginEmail({ onConnected = closeLoginModal, className }: LoginEmailProps) {
     const controller = useAbortController();
     const { setAsyncStatus } = useGlobalState();
     const { sending, secondsLeft, send } = useSendPasscode();
@@ -150,8 +160,9 @@ export function LoginEmail() {
         await loginEmail(() => createAccountByPasscode(email, passcode), {
             setAsyncStatus,
             signal: controller.current.signal,
+            onConnected,
         });
-    }, [controller, email, passcode, setAsyncStatus]);
+    }, [controller, email, passcode, setAsyncStatus, onConnected]);
 
     const sendCode = async () => {
         if (await send(email)) setStep('passcode');
@@ -170,7 +181,7 @@ export function LoginEmail() {
 
     return (
         <form
-            className="box-border flex w-[452px] flex-col gap-5 px-6 pb-6 max-md:w-full"
+            className={cn('box-border flex w-[452px] flex-col gap-5 px-6 pb-6 max-md:w-full', className)}
             noValidate
             onSubmit={onSubmit}
         >

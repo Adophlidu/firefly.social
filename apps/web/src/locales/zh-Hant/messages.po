@@ -1833,9 +1833,6 @@ msgstr "透過 {0} 上的 Firefly 錢包授權代幣額度並傳送此交易？"
 msgid "US Spot BTC ETF Flows"
 msgstr "美國現貨 BTC ETF 資金流"
 
-msgid "Add your Email"
-msgstr "新增電子郵件"
-
 msgid "Connected accounts"
 msgstr "已綁定的帳號"
 
@@ -5941,6 +5938,9 @@ msgstr "輸入總數額"
 
 msgid "Set"
 msgstr "設定"
+
+msgid "Add Google or Email"
+msgstr "新增 Google 或電子郵件"
 
 msgid "This address is already verified"
 msgstr "此地址已驗證"

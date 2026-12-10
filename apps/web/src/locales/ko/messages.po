@@ -1833,9 +1833,6 @@ msgstr "{0}의 Firefly 지갑에서 토큰 허용량을 승인하고 이 트랜�
 msgid "US Spot BTC ETF Flows"
 msgstr "미국 현물 BTC ETF 자금 흐름"
 
-msgid "Add your Email"
-msgstr "이메일 추가"
-
 msgid "Connected accounts"
 msgstr "연결된 계정"
 
@@ -5941,6 +5938,9 @@ msgstr "총 금액 입력"
 
 msgid "Set"
 msgstr "설정"
+
+msgid "Add Google or Email"
+msgstr "Google 또는 이메일 추가"
 
 msgid "This address is already verified"
 msgstr "이 주소는 이미 인증되었습니다"

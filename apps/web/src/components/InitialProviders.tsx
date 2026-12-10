@@ -19,6 +19,7 @@ import { memo, type ReactNode, useEffect, useLayoutEffect, useRef } from 'react'
 
 import { dynamic } from '#/esm/dynamic.js';
 import { usePathname } from '#/esm/navigation.js';
+import { dismissPermissionMessage } from '#/helpers/enqueuePermissionMessage.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { persistSharerSession } from '#/helpers/sharerSession.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
@@ -138,7 +139,9 @@ export const InitialProviders = memo(function Providers(props: { children: React
     // Signup creates the session before its profile steps; ask for notifications once the user leaves it.
     const isSignup = isRoutePathname(pathname, PageRoute.Signup);
     useEffect(() => {
-        if (isLogin && !isSignup) setupFirebaseFcmConnection();
+        // a prompt queued on the page before /signup would cover its options and take the first Tab stops
+        if (isSignup) dismissPermissionMessage();
+        else if (isLogin) setupFirebaseFcmConnection();
     }, [isLogin, isSignup]);
 
     const isMedium = useIsMedium();

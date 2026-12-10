@@ -1843,9 +1843,6 @@ msgstr "¿Aprobar la autorización del token y enviar esta transacción desde tu
 msgid "US Spot BTC ETF Flows"
 msgstr "Flujos de ETF spot de BTC en EE. UU."
 
-msgid "Add your Email"
-msgstr "Añade tu correo electrónico"
-
 msgid "Connected accounts"
 msgstr "Cuentas conectadas"
 
@@ -5974,6 +5971,9 @@ msgstr "Ingrese Monto Total"
 
 msgid "Set"
 msgstr "Establecer"
+
+msgid "Add Google or Email"
+msgstr "Añade Google o un correo"
 
 msgid "This address is already verified"
 msgstr "Esta dirección ya está verificada"
