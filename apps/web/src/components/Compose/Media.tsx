@@ -14,7 +14,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { plural, t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { type ChangeEvent, memo, useMemo, useRef } from 'react';
+import { type ChangeEvent, memo, type MouseEvent, useMemo, useRef } from 'react';
 
 import { useUpdateImages } from '#/components/Compose/useUpdateImages.js';
 import { useUpdateVideos } from '#/components/Compose/useUpdateVideos.js';
@@ -26,6 +26,15 @@ import {
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { captureImageAddClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
+
+/**
+ * The inputs sit inside the menu panel, whose click handler calls `preventDefault()` to keep the
+ * menu open. The click `input.click()` dispatches would bubble there and be cancelled, and a
+ * cancelled click never opens the file chooser.
+ */
+function keepFileInputClick(event: MouseEvent<HTMLInputElement>) {
+    event.stopPropagation();
+}
 
 interface MediaProps {
     close: () => void;
@@ -113,6 +122,7 @@ export const Media = memo(function Media({ close }: MediaProps) {
                     multiple
                     ref={imageInputRef}
                     className="hidden"
+                    onClick={keepFileInputClick}
                     onChange={handleImageChange}
                 />
             </div>
@@ -143,6 +153,7 @@ export const Media = memo(function Media({ close }: MediaProps) {
                     ref={videoInputRef}
                     className="hidden"
                     multiple={maxVideoCount > 1}
+                    onClick={keepFileInputClick}
                     onChange={handleVideoChange}
                 />
             </div>
