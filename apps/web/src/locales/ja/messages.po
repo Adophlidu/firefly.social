@@ -9563,9 +9563,6 @@ msgstr "記事にいいねしました。"
 msgid "Allowance token"
 msgstr "アローワンスのトークン"
 
-msgid "Explore without signing in"
-msgstr "ログインせずに見る"
-
 msgid "This can’t be undone, and the scheduled send will be cancelled."
 msgstr "この操作は元に戻せず、予約送信はキャンセルされます。"
 

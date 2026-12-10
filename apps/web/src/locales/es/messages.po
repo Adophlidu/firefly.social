@@ -9610,9 +9610,6 @@ msgstr "Artículo marcado como Me gusta."
 msgid "Allowance token"
 msgstr "Token de la autorización"
 
-msgid "Explore without signing in"
-msgstr "Explorar sin iniciar sesión"
-
 msgid "This can’t be undone, and the scheduled send will be cancelled."
 msgstr "Esto no se puede deshacer y el envío programado se cancelará."
 

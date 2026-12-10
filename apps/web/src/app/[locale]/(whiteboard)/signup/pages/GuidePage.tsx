@@ -2,7 +2,6 @@
 
 import AppleIcon from '@dimensiondev/assets/apple-small.svg';
 import GoogleStoreIcon from '@dimensiondev/assets/google-store.svg';
-import { PageRoute } from '@dimensiondev/enums';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { bom } from '@dimensiondev/utils/bom';
 import { Trans } from '@lingui/react/macro';
@@ -11,7 +10,6 @@ import { useEffect, useState } from 'react';
 import { ShadowInAndOut } from '#/app/[locale]/(whiteboard)/components/Signup/ShadowInAndOut.js';
 import { SquareButton } from '#/app/[locale]/(whiteboard)/components/Signup/SquareButton.js';
 import { openDownloadMobileAppModal } from '#/controllers/openDownloadMobileAppModal.js';
-import { Link } from '#/esm/Link.js';
 import { bedStead } from '#/fonts/bedStead/index.js';
 import { FireflyAccountSVG } from '#/modals/CreateFireflyAccountGuideModal/FireflyAccountSVG.js';
 
@@ -96,14 +94,6 @@ export function GuidePage({ busy, onSignIn }: GuidePageProps) {
                         </div>
                     </SquareButton>
                 </div>
-                {/* The way out for a visitor the proxy sent here from a signed-in-only page: this
-                    page has no header, back button or tab bar of its own (#12793). */}
-                <Link
-                    href={PageRoute.Home}
-                    className="mt-4 inline-flex min-h-11 items-center font-medium underline underline-offset-4"
-                >
-                    <Trans>Explore without signing in</Trans>
-                </Link>
             </ShadowInAndOut>
         </div>
     );
