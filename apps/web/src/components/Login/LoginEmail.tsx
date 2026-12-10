@@ -24,7 +24,6 @@ import {
     enqueueForbiddenMessage,
     enqueueMessageFromError,
     enqueueSuccessMessage,
-    enqueueWarningMessage,
 } from '#/helpers/enqueueMessage.js';
 import { createAccountByPasscode } from '#/providers/email/createAccountByPasscode.js';
 import type { ThirdPartySession } from '#/providers/third-party/Session.js';
