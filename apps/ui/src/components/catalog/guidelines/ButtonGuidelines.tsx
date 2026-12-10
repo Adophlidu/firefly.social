@@ -20,11 +20,11 @@ export const BUTTON_RULES: readonly GuidelineRule[] = [
             <>
                 <code>primary</code> for the action the user came to do, at most one per group; <code>secondary</code>{' '}
                 for Cancel, Back or Skip, placed before the primary; <code>ghost</code> for a borderless toolbar action
-                or an on/off toggle, which passes <code>aria-pressed</code> to fill while on; <code>danger</code> /{' '}
-                <code>success</code> for destructive or confirm-buy actions; <code>dangerSoft</code> /{' '}
-                <code>successSoft</code> for the tinted prediction buy pair; <code>soft</code> for a team-tint sport
-                chip; <code>draw</code> / <code>neutral</code> for gray sport chips. Pass <code>color</code> for a
-                team-coloured fill — readable text is computed inside the component.
+                (no fill until hover; an on/off toggle swaps its icon and label, and sets <code>aria-pressed</code>);{' '}
+                <code>danger</code> / <code>success</code> for destructive or confirm-buy actions;{' '}
+                <code>dangerSoft</code> / <code>successSoft</code> for the tinted prediction buy pair; <code>soft</code>{' '}
+                for a team-tint sport chip; <code>draw</code> / <code>neutral</code> for gray sport chips. Pass{' '}
+                <code>color</code> for a team-coloured fill — readable text is computed inside the component.
             </>
         ),
     },

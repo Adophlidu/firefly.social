@@ -7,7 +7,6 @@ import { ChevronDoubleLeftIcon } from '@dimensiondev/icons/ChevronDoubleLeftIcon
 import { ChevronDoubleRightIcon } from '@dimensiondev/icons/ChevronDoubleRightIcon';
 import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
-import { OrderBookIcon } from '@dimensiondev/icons/OrderBookIcon';
 import {
     encodePerpsIntent,
     IframeBridgeMethod,
@@ -1078,7 +1077,11 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                                         className="min-w-0 gap-1.5 px-3"
                                         onClick={toggleOrderBook}
                                     >
-                                        <OrderBookIcon className="size-4" />
+                                        {orderBookOpen ? (
+                                            <ChevronDoubleRightIcon className="size-4" />
+                                        ) : (
+                                            <ChevronDoubleLeftIcon className="size-4" />
+                                        )}
                                         <span className={styles.orderBookToggleLabel}>
                                             {orderBookOpen ? (
                                                 <Trans>Hide order book</Trans>

@@ -89,8 +89,8 @@ const actionButton = cva('flex w-full flex-1 items-center justify-center gap-1 r
         variant: {
             primary: 'bg-main text-primaryBottom',
             secondary: 'border-main text-fourMain border border-opacity-40',
-            // Borderless toolbar button; a toggle passes `aria-pressed` to fill while on.
-            ghost: 'text-second hover:bg-lightBg hover:text-main aria-pressed:bg-lightBg aria-pressed:text-main transition-colors',
+            // Borderless toolbar button: no fill until hover. A toggle shows its state with its icon or label.
+            ghost: 'text-second hover:bg-lightBg hover:text-main transition-colors',
             danger: 'bg-dangerSolid text-white',
             success: 'bg-successSolid text-white',
             successSoft: 'bg-success/20 text-success',
