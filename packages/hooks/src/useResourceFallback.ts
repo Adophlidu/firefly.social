@@ -1,4 +1,8 @@
-import { reportResourceFailure, shouldSkipResource } from '@dimensiondev/utils/resourceFailureTracker';
+import {
+    reportResourceFailure,
+    type ResourceFailureOptions,
+    shouldSkipResource,
+} from '@dimensiondev/utils/resourceFailureTracker';
 import { useState } from 'react';
 
 const MAX_LOADED_RESOURCES = 1000;
@@ -29,7 +33,10 @@ export interface UseResourceFallbackResult {
  * Drives an ordered fallback chain (e.g. [optimized, raw, default]) for any URL
  * loader: skips flooding/known-bad hosts, advances on error, caps retries.
  */
-export function useResourceFallback(candidates: ReadonlyArray<string | undefined>): UseResourceFallbackResult {
+export function useResourceFallback(
+    candidates: ReadonlyArray<string | undefined>,
+    { hostBreaker = true }: ResourceFailureOptions = {},
+): UseResourceFallbackResult {
     const sources: string[] = [];
     const seen = new Set<string>();
     for (const candidate of candidates) {
@@ -47,7 +54,7 @@ export function useResourceFallback(candidates: ReadonlyArray<string | undefined
 
     // Skip hosts that are flooding or already failed.
     let index = Math.min(errorIndex, sources.length);
-    while (index < sources.length && shouldSkipResource(sources[index])) {
+    while (index < sources.length && shouldSkipResource(sources[index], { hostBreaker })) {
         index += 1;
     }
 
@@ -63,7 +70,7 @@ export function useResourceFallback(candidates: ReadonlyArray<string | undefined
         loading,
         onError: () => {
             if (src) loadedResources.delete(src);
-            reportResourceFailure(src);
+            reportResourceFailure(src, { hostBreaker });
             setLoadedSrc(undefined);
             setCursor({ key, errorIndex: Math.min(index + 1, sources.length) });
         },

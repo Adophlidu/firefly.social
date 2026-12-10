@@ -32,6 +32,20 @@ describe('resourceFailureTracker', () => {
         expect(shouldSkipResource('https://other.test/x.png')).toBe(false);
     });
 
+    it('keeps failures reported without the host breaker from tripping or being skipped by it', () => {
+        const host = 'https://icons.test';
+        for (let i = 0; i < 8; i += 1) reportResourceFailure(`${host}/${i}.svg`, { hostBreaker: false });
+
+        // The failed URL itself is still remembered.
+        expect(shouldSkipResource(`${host}/0.svg`, { hostBreaker: false })).toBe(true);
+        expect(shouldSkipResource(`${host}/fresh.svg`)).toBe(false);
+
+        // A breaker tripped by other callers does not blank opted-out resources.
+        for (let i = 0; i < 5; i += 1) reportResourceFailure(`${host}/storm-${i}.png`);
+        expect(shouldSkipResource(`${host}/fresh.svg`)).toBe(true);
+        expect(shouldSkipResource(`${host}/fresh.svg`, { hostBreaker: false })).toBe(false);
+    });
+
     it('recovers after the cooldown elapses', () => {
         const host = 'https://recover.test';
         for (let i = 0; i < 5; i += 1) reportResourceFailure(`${host}/${i}.png`);

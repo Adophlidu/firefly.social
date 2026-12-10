@@ -28,7 +28,11 @@ export const PerpsCoinIcon = memo(function PerpsCoinIcon({
     style,
     ...rest
 }: PerpsCoinIconProps) {
-    const resource = useResourceFallback([logo ?? undefined, resolvePerpsMarketIconUrl(coin)]);
+    // Many markets have no icon, so a 404 here is routine: a screen of them must not
+    // trip the host breaker and blank the icons that do exist.
+    const resource = useResourceFallback([logo ?? undefined, resolvePerpsMarketIconUrl(coin)], {
+        hostBreaker: false,
+    });
     const imgRef = useRef<HTMLImageElement>(null);
 
     // If the image finished loading during SSR before hydration attached onLoad, settle immediately.

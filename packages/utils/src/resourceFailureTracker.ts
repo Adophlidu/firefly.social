@@ -21,9 +21,22 @@ function getHost(url: string): string | undefined {
     }
 }
 
-export function reportResourceFailure(url: string | undefined): void {
+export interface ResourceFailureOptions {
+    /**
+     * Set to false for hosts where a missing file is routine (e.g. coin icons that
+     * were never uploaded): the failed URL is still remembered, but it neither
+     * counts toward the host breaker nor is skipped because the breaker tripped.
+     */
+    hostBreaker?: boolean;
+}
+
+export function reportResourceFailure(
+    url: string | undefined,
+    { hostBreaker = true }: ResourceFailureOptions = {},
+): void {
     if (!url) return;
     failedUrls.add(url);
+    if (!hostBreaker) return;
 
     const host = getHost(url);
     if (!host) return;
@@ -36,9 +49,13 @@ export function reportResourceFailure(url: string | undefined): void {
     hostState.set(host, state);
 }
 
-export function shouldSkipResource(url: string | undefined): boolean {
+export function shouldSkipResource(
+    url: string | undefined,
+    { hostBreaker = true }: ResourceFailureOptions = {},
+): boolean {
     if (!url) return false;
     if (failedUrls.has(url)) return true;
+    if (!hostBreaker) return false;
 
     const host = getHost(url);
     if (!host) return false;
