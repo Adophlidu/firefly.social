@@ -70,7 +70,7 @@ export const LegacyCommentBodyFooter = memo(function LegacyCommentBodyFooter({
             ? RouteResolver.betsEventDetail(event.platform, eventDetailSlug)
             : undefined;
         return (
-            <div className={cn(fullWidth ? '' : 'ml-[52px]')}>
+            <div className={cn(fullWidth ? '' : 'ml-[var(--post-indent,52px)]')}>
                 {badge}
                 {activity ? (
                     <SportTimelineActivityCard activity={activity} href={eventDetailHref} />
@@ -83,7 +83,7 @@ export const LegacyCommentBodyFooter = memo(function LegacyCommentBodyFooter({
 
     if (eventSlug) {
         return (
-            <div className={cn(fullWidth ? '' : 'ml-[52px]')}>
+            <div className={cn(fullWidth ? '' : 'ml-[var(--post-indent,52px)]')}>
                 {badge}
                 <Link
                     className="w-fit text-medium font-bold text-highlight"

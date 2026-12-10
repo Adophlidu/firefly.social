@@ -7,6 +7,7 @@ import { memo, useMemo } from 'react';
 import { InlineCompose } from '#/components/Compose/InlineCompose.js';
 import { TakeAccountGate } from '#/components/Takes/TakeAccountGate.js';
 import { TakesList, type TakesListSurface } from '#/components/Takes/TakesList.js';
+import styles from '#/components/Takes/TakesSurface.module.css';
 import type { Ltp1TagsFilter } from '#/helpers/ltp1/queries.js';
 import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import type { TakeListItem, TakeTarget } from '#/helpers/takes/take.js';
@@ -43,6 +44,11 @@ export interface TakesSurfaceProps {
     onSent?: () => void;
     /** Optional scrollable container for panels that scroll independently of the window. */
     scrollParent?: HTMLElement | null;
+    /**
+     * `compact` is for a narrow side panel: small avatars on the name row, text and cards
+     * from the cell's start edge, and a composer that folds to one line until it is used.
+     */
+    density?: 'default' | 'compact';
 }
 
 /**
@@ -64,6 +70,7 @@ export const TakesSurface = memo(function TakesSurface({
     filterSurface,
     onSent,
     scrollParent,
+    density = 'default',
 }: TakesSurfaceProps) {
     const query = useMemo(() => ({ kind: 'surface', tags: queryFilter }) as const, [queryFilter]);
     const surface = useMemo<TakesListSurface>(
@@ -74,7 +81,7 @@ export const TakesSurface = memo(function TakesSurface({
     const emptyMessage = useMemo(() => <Trans>No Takes yet</Trans>, []);
 
     return (
-        <div>
+        <div className={density === 'compact' ? styles.compact : undefined}>
             {/* A Take needs a Lens account to publish from: the Firefly Lens account or the user's own. */}
             {composeProps ? (
                 <TakeAccountGate>

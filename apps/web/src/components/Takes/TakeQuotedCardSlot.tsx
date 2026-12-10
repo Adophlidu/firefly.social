@@ -31,7 +31,7 @@ export const TakeQuotedCardSlot = memo(function TakeQuotedCardSlot({
 
     return (
         <div
-            className={cn('empty:hidden', { 'ml-[52px]': indent && !isMedium }, className)}
+            className={cn('empty:hidden', { 'ml-[var(--post-indent,52px)]': indent && !isMedium }, className)}
             data-testid="take-quoted-card"
         >
             <TakeQuotedCard context={context} showTargetCard={showTargetCard} />

@@ -75,8 +75,8 @@ export const PostActions = memo<PostActionsProps>(function PostActions({
             className={cn(
                 'mt-2 text-xs text-second',
                 {
-                    'pl-[52px]': !noLeftPadding && !compact,
-                    'pl-10': !noLeftPadding && compact,
+                    'pl-[var(--post-indent,52px)]': !noLeftPadding && !compact,
+                    'pl-[var(--post-compact-indent,2.5rem)]': !noLeftPadding && compact,
                 },
                 className,
             )}

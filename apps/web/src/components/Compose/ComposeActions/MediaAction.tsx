@@ -53,7 +53,8 @@ export const MediaAction = memo(function MediaAction() {
             }}
         >
             {({ close }) => (
-                <MenuGroup className="w-[280px] p-0">
+                // The trigger is the first icon of the row: open towards the row, not past its start edge.
+                <MenuGroup anchor="bottom start" className="w-[280px] p-0">
                     <Media close={close} />
                 </MenuGroup>
             )}

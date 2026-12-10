@@ -147,7 +147,7 @@ describe('getTakePresentation', () => {
             },
             bodyFooter: {
                 type: 'div',
-                props: { className: 'ml-[52px]' },
+                props: { className: 'ml-[var(--post-indent,52px)]' },
                 children: { type: 'TakeSnapshotBadge', props: { post, target: PERPS_TARGET } },
             },
         });

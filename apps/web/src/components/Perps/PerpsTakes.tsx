@@ -7,7 +7,7 @@ import { memo, Suspense, useMemo } from 'react';
 
 import { usePerpsReplyPosition } from '#/components/Perps/hooks/usePerpsReplyPosition.js';
 import { buildTakeReplyOptions } from '#/components/Takes/takeActions.js';
-import { TakesSurface } from '#/components/Takes/TakesSurface.js';
+import { TakesSurface, type TakesSurfaceProps } from '#/components/Takes/TakesSurface.js';
 import { buildTakeComposeProps } from '#/controllers/openTakeCompose.js';
 import { ltp1PerpsEntityTag } from '#/helpers/ltp1/producers/perps.js';
 import { ltp1PerpsQueryFilter } from '#/helpers/ltp1/queries.js';
@@ -19,6 +19,8 @@ interface PerpsTakesProps {
     coin: string;
     /** Optional scrollable container when rendered inside a fixed-height side panel. */
     scrollParent?: HTMLElement | null;
+    /** Layout density of the surface (`TakesSurface`). */
+    density?: TakesSurfaceProps['density'];
 }
 
 /**
@@ -29,7 +31,7 @@ interface PerpsTakesProps {
  * and the envelope's market id need the coin's global asset index, so the section
  * waits for the shared markets query (cold load only).
  */
-export const PerpsTakes = memo(function PerpsTakes({ coin, scrollParent }: PerpsTakesProps) {
+export const PerpsTakes = memo(function PerpsTakes({ coin, scrollParent, density }: PerpsTakesProps) {
     const position = usePerpsReplyPosition(coin);
     const markets = usePerpsMarkets();
 
@@ -41,7 +43,13 @@ export const PerpsTakes = memo(function PerpsTakes({ coin, scrollParent }: Perps
 
     return (
         <Suspense fallback={<Loading />}>
-            <PerpsTakesSection coin={coin} assetIndex={assetIndex} position={position} scrollParent={scrollParent} />
+            <PerpsTakesSection
+                coin={coin}
+                assetIndex={assetIndex}
+                position={position}
+                scrollParent={scrollParent}
+                density={density}
+            />
         </Suspense>
     );
 });
@@ -51,11 +59,13 @@ const PerpsTakesSection = memo(function PerpsTakesSection({
     assetIndex,
     position,
     scrollParent,
+    density,
 }: {
     coin: string;
     assetIndex: number;
     position: Ltp1PerpsPosition | null;
     scrollParent?: HTMLElement | null;
+    density?: TakesSurfaceProps['density'];
 }) {
     const entityTag = useMemo(() => ltp1PerpsEntityTag(assetIndex), [assetIndex]);
     const queryFilter = useMemo(() => ltp1PerpsQueryFilter(entityTag, coin), [entityTag, coin]);
@@ -82,6 +92,7 @@ const PerpsTakesSection = memo(function PerpsTakesSection({
             filterSurface="perps"
             replyComposeOptions={replyComposeOptions}
             scrollParent={scrollParent}
+            density={density}
         />
     );
 });

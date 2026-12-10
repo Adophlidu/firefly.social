@@ -34,7 +34,7 @@ export const InlineComposeAvatar = memo(function InlineComposeAvatar({
             : firstProfile;
     if (!profile) return null;
     return (
-        <div className="shrink-0">
+        <div className="shrink-0" data-inline-compose-avatar="">
             <ProfileAvatar profile={profile} size={40} enableSourceIcon={false} />
         </div>
     );

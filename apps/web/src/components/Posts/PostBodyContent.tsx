@@ -194,9 +194,9 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
                 className={cn({
                     'mb-2': !isQuote,
                     'mt-2': !isQuote && noLeftPadding,
-                    '-mt-3': !noLeftPadding,
-                    'pl-[52px]': !noLeftPadding && !compact,
-                    'pl-10': !noLeftPadding && compact,
+                    'mt-[var(--post-body-offset,-0.75rem)]': !noLeftPadding,
+                    'pl-[var(--post-indent,52px)]': !noLeftPadding && !compact,
+                    'pl-[var(--post-compact-indent,2.5rem)]': !noLeftPadding && compact,
                 })}
                 ref={ref}
                 authorMuted={muted}
@@ -248,9 +248,9 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
     return (
         <article
             className={cn('mb-1.5 overflow-hidden break-words text-base text-main', {
-                '-mt-2': !noLeftPadding,
-                'pl-[52px]': !noLeftPadding && !compact,
-                'pl-10': !noLeftPadding && compact,
+                'mt-[var(--post-body-offset,-0.5rem)]': !noLeftPadding,
+                'pl-[var(--post-indent,52px)]': !noLeftPadding && !compact,
+                'pl-[var(--post-compact-indent,2.5rem)]': !noLeftPadding && compact,
                 'mt-1.5': noLeftPadding,
             })}
             ref={mergedRef}

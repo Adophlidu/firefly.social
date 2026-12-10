@@ -1,0 +1,72 @@
+/*
+ * The compact density of a Takes surface, for a narrow side panel. Shared post and
+ * composer components expose data hooks and read these variables; nothing here
+ * applies outside a `.compact` surface.
+ */
+.compact {
+    /* Text, cards and actions start at the cell's edge instead of beside a 40px avatar. */
+    --post-indent: 0px;
+    --post-body-offset: 0.375rem;
+    --take-reply-indent: 0.75rem;
+    --post-compact-indent: 2rem;
+    --inline-compose-min-height: 2rem;
+}
+
+/* Small avatar on the same row as the name. */
+.compact :global([data-post-header]) {
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.compact :global([data-post-header] [data-post-avatar]) {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+}
+
+.compact :global([data-post-header] [data-post-author]) {
+    width: auto;
+    flex: 1 1 0%;
+}
+
+/* Replies keep a visible nesting cue now that their indent is small. */
+.compact :global([data-take-replies='closed']) {
+    margin-left: 0;
+}
+
+.compact :global([data-take-replies='open']) {
+    padding-left: 0.625rem;
+    border-left: 1px solid var(--color-line);
+}
+
+/* The composer: a small avatar, and only the prompt until it is focused or has content. */
+.compact :global([data-inline-compose-avatar]) {
+    zoom: 0.7;
+}
+
+.compact :global([data-inline-compose-body]) {
+    gap: 0.5rem;
+}
+
+.compact :global([data-inline-compose-body][data-idle] [data-inline-compose-actions]) {
+    display: none;
+}
+
+/* The counter and Send move to a second line when the row is too narrow for them. */
+.compact :global([data-compose-toolbar]) {
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+}
+
+.compact :global([data-compose-toolbar] > :first-child) {
+    column-gap: 0.75rem;
+}
+
+.compact :global([data-compose-toolbar] > :last-child) {
+    margin-left: auto;
+}
+
+/* A quoted trade keeps its trader and time; the platform mark and a named trader's address give way. */
+.compact :global([data-take-trader-platform]),
+.compact :global([data-take-trader-address='secondary']) {
+    display: none;
+}

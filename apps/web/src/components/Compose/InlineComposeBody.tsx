@@ -23,6 +23,7 @@ import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 /** Marks the action row: clicks on it never move focus to the editor. */
 export const INLINE_COMPOSE_ACTIONS_ATTRIBUTE = 'data-inline-compose-actions';
+
 const actionsMarker = { [INLINE_COMPOSE_ACTIONS_ATTRIBUTE]: '' };
 
 /** The inline composer's editing view: the compose modal's editor and actions without its title bar. */
@@ -34,6 +35,14 @@ export const InlineComposeBody = memo(function InlineComposeBody() {
     const isThread = posts.length > 1;
     const type = useComposeStateStore.use.type();
     const { expanded = true } = useComposeModalContext();
+    // Nothing typed or attached and not focused: a dense surface folds the action row away.
+    const idle =
+        !expanded &&
+        !isThread &&
+        !compositePost.chars.length &&
+        !compositePost.images.length &&
+        !compositePost.videos.length &&
+        !compositePost.poll;
     const parentPost = type === 'reply' ? Object.values(compositePost.parentPost).find(Boolean) : undefined;
 
     return (
@@ -59,7 +68,7 @@ export const InlineComposeBody = memo(function InlineComposeBody() {
                     </div>
                 </div>
             ) : null}
-            <div className="flex gap-3">
+            <div className="flex gap-3" data-inline-compose-body="" data-idle={idle ? '' : undefined}>
                 {/* A thread draws an avatar on every post of its own. */}
                 {isThread ? null : (
                     <InlineComposeAvatar
@@ -70,7 +79,7 @@ export const InlineComposeBody = memo(function InlineComposeBody() {
                 )}
                 <div className="min-w-0 flex-1">
                     <UploadDropArea
-                        className="relative flex min-h-[52px] flex-col"
+                        className="relative flex min-h-[var(--inline-compose-min-height,52px)] flex-col"
                         loading={loading}
                         onDropFiles={handleDropFiles}
                     >

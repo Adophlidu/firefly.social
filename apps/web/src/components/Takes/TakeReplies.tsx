@@ -80,7 +80,11 @@ export const TakeReplies = memo(function TakeReplies({ post, badgeTarget, takeCo
     const hasMore = visibleCount < replies.length || !!queryResult.hasNextPage;
 
     return (
-        <div className="ml-[52px] mt-1 flex flex-col gap-3" onClick={stopPropagation}>
+        <div
+            data-take-replies={expanded ? 'open' : 'closed'}
+            className="ml-[var(--take-reply-indent,52px)] mt-1 flex flex-col gap-3"
+            onClick={stopPropagation}
+        >
             <button
                 type="button"
                 aria-expanded={expanded}

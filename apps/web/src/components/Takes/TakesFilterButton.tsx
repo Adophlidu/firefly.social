@@ -124,6 +124,9 @@ export const TakesFilterButton = memo(function TakesFilterButton({ surface }: { 
             }}
             button={<FilterIcon width={24} height={24} />}
             panelClassName="w-80 rounded-2xl"
+            // Anchored (and so portaled): a panel positioned inside the tab row is cut off by a
+            // narrow scrolling container such as the perps terminal's info panel.
+            panelProps={{ anchor: { to: 'bottom end', gap: 4 } }}
         >
             <div className="flex flex-col gap-4 p-4">
                 <label className="flex cursor-pointer items-center justify-between gap-3">

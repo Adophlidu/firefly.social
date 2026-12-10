@@ -89,10 +89,14 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
     );
 
     return (
-        <header className={cn('flex', compact ? 'gap-2' : 'gap-3', isQuote ? 'items-center' : 'items-start')}>
+        <header
+            data-post-header={isQuote ? undefined : ''}
+            className={cn('flex', compact ? 'gap-2' : 'gap-3', isQuote ? 'items-center' : 'items-start')}
+        >
             <ProfileTippy identity={identity} disabled={post.isTruthSocial}>
                 <Link href={profileLink} className="z-1" onClick={stopPropagation} prefetch={false}>
                     <Avatar
+                        data-post-avatar=""
                         className={cn({
                             'size-10': !isQuote && !compact,
                             'size-8': !isQuote && compact,
@@ -106,6 +110,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
             </ProfileTippy>
 
             <address
+                data-post-author=""
                 className={cn('min-w-0 not-italic', {
                     'w-[calc(100%-40px-20px-24px)]': !isQuote && !compact,
                     'w-[calc(100%-32px-8px-24px)]': !isQuote && compact,

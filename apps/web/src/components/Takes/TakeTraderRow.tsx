@@ -4,6 +4,7 @@ import { Source } from '@dimensiondev/enums';
 import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { memo, type ReactNode } from 'react';
 
@@ -51,14 +52,26 @@ export const TakeTraderRow = memo(function TakeTraderRow({
             >
                 <Avatar src={avatarUrl} alt={address} size={24} className="size-6 shrink-0 rounded-full" />
                 {name ? <span className="min-w-0 truncate font-bold text-main">{name}</span> : null}
-                <span className="min-w-0 shrink-[100] truncate text-second">{formatAddress(address, 4)}</span>
-                <span className="flex shrink-0 items-center gap-1 text-second">
+                {/* Next to a name the address gives way first; alone it is the only identity and keeps its width. */}
+                <span
+                    data-take-trader-address={name ? 'secondary' : 'primary'}
+                    className={cn('truncate text-second', name ? 'min-w-0 shrink-[100]' : 'shrink-0')}
+                >
+                    {formatAddress(address, 4)}
+                </span>
+                <span className="flex min-w-0 items-center gap-1 overflow-hidden whitespace-nowrap text-second">
                     {time ? (
                         <>
-                            · <TimestampFormatter time={time * 1000} /> ·
+                            · <TimestampFormatter time={time * 1000} />
+                            <span data-take-trader-platform="" className="contents">
+                                · {platformIcon}
+                            </span>
                         </>
-                    ) : null}
-                    {platformIcon}
+                    ) : (
+                        <span data-take-trader-platform="" className="contents">
+                            {platformIcon}
+                        </span>
+                    )}
                 </span>
             </Link>
             {action}

@@ -136,7 +136,7 @@ export function getTakePresentation(request: TakePresentationRequest): TakePrese
             return {
                 presentation: { ...PLAIN_COMMENT, actionsMask: TAKE_ACTIONS_MASK, commentComposeOptions },
                 bodyFooter: bodyFooter ?? (
-                    <div className="ml-[52px]">
+                    <div className="ml-[var(--post-indent,52px)]">
                         <TakeSnapshotBadge post={post} target={badgeTarget} />
                     </div>
                 ),

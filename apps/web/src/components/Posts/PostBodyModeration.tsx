@@ -18,7 +18,7 @@ export const PostBodyModeration = memo(function PostBodyModeration(props: PostBo
     return (
         <div
             className={cn({
-                'pl-[52px]': !noLeftPadding,
+                'pl-[var(--post-indent,52px)]': !noLeftPadding,
             })}
         >
             <Alert className="mt-4">

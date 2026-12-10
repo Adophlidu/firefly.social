@@ -396,7 +396,7 @@ export const PerpsInfoPanel = memo(function PerpsInfoPanel({
                         <TakesFilterButton surface="perps" />
                     </div>
                     <div ref={setTakesScrollParent} className="no-scrollbar min-h-0 flex-1 overflow-y-auto">
-                        <PerpsTakes coin={rawCoin} scrollParent={takesScrollParent} />
+                        <PerpsTakes coin={rawCoin} scrollParent={takesScrollParent} density="compact" />
                     </div>
                 </div>
             ) : null}

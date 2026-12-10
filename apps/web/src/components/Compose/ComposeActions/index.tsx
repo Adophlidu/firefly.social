@@ -99,7 +99,7 @@ export function ComposeActions({ className }: ComposeActionsProps) {
                 </div>
             ) : null}
 
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between" data-compose-toolbar="">
                 <div className="flex items-center gap-x-4">
                     <MediaAction />
 

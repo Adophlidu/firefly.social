@@ -23,7 +23,7 @@ export const PostBodyDecryption = memo(function PostBodyDecryption({ ref, ...pro
             className={cn({
                 'mb-2': !props.isQuote,
                 'mt-2': !props.isQuote && !!noLeftPadding,
-                '-mt-3 pl-[52px]': !noLeftPadding,
+                'mt-[var(--post-body-offset,-0.75rem)] pl-[var(--post-indent,52px)]': !noLeftPadding,
             })}
             ref={ref}
         >
