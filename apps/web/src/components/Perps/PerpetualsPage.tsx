@@ -1037,7 +1037,15 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                                     kind="perps"
                                     size="sm"
                                     getTool={() => perpsToChatClientTool(toRawPerpsMarketName(selectedCoin))}
+                                    className={styles.marketBarAskAi}
+                                    buttonClassName={styles.marketBarAskAiButton}
+                                    label={
+                                        <span className={styles.marketBarAskAiLabel}>
+                                            <Trans>Ask AI</Trans>
+                                        </span>
+                                    }
                                 />
+                                <span aria-hidden className={styles.marketBarActionsDivider} />
                                 <IconButton
                                     icon={InfoCircleIcon}
                                     label={t`Market details`}

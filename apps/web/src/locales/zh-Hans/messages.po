@@ -9016,6 +9016,9 @@ msgstr "授权 {who} 支出位于 {0} 的代币的无限额度"
 msgid "No results for \"{keyword}\""
 msgstr "未找到与 \"{keyword}\" 相关的结果"
 
+msgid "Ask AI"
+msgstr "问 AI"
+
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "如果该功能存在，项目方即使放弃所有权后仍可能重新获得控制权"
 

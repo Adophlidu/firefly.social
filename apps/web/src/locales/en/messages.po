@@ -9060,6 +9060,9 @@ msgstr "Approve {who} to spend an UNLIMITED amount of the token at {0}"
 msgid "No results for \"{keyword}\""
 msgstr "No results for \"{keyword}\""
 
+msgid "Ask AI"
+msgstr "Ask AI"
+
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 

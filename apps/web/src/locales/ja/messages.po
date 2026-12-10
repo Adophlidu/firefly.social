@@ -9016,6 +9016,9 @@ msgstr "{who} が {0} のトークンを無制限に使用することを承認"
 msgid "No results for \"{keyword}\""
 msgstr "\"{keyword}\" の検索結果がありません"
 
+msgid "Ask AI"
+msgstr "AI に聞く"
+
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "この機能が存在する場合、プロジェクトオーナーは所有権を放棄した後でも所有権を取り戻す可能性があります"
 

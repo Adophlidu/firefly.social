@@ -9016,6 +9016,9 @@ msgstr "{who}이(가) {0} 주소의 토큰을 무제한으로 사용하도록 �
 msgid "No results for \"{keyword}\""
 msgstr "\"{keyword}\"에 대한 결과가 없습니다"
 
+msgid "Ask AI"
+msgstr "AI에게 묻기"
+
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "이 기능이 존재하면 프로젝트 소유자가 소유권을 포기한 후에도 다시 획득할 수 있습니다"
 

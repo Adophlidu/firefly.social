@@ -9016,6 +9016,9 @@ msgstr "核准 {who} 無限量支出位於 {0} 的代幣"
 msgid "No results for \"{keyword}\""
 msgstr "未找到與 \"{keyword}\" 相關的結果"
 
+msgid "Ask AI"
+msgstr "問 AI"
+
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "如果該功能存在，項目方即使放棄所有權後仍可能重新取得控制權"
 

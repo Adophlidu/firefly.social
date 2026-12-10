@@ -9061,6 +9061,9 @@ msgstr "Aprobar que {who} gaste una cantidad ILIMITADA del token en {0}"
 msgid "No results for \"{keyword}\""
 msgstr "No hay resultados para \"{keyword}\""
 
+msgid "Ask AI"
+msgstr "Preguntar a la IA"
+
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "Si esta función existe, es posible que el propietario del proyecto recupere la propiedad incluso después de haberla cedido"
 
