@@ -1,7 +1,7 @@
 // Message contract with the chat iframe (apps/chat's src/lib/iframeBridge.ts:
 // requestHostSessionSync / requestHostBookmarkSync / requestHostSessionsChanged / requestHostSessionAction / requestHostNewChat / requestHostOpenHistory /
 // requestHostOpenSources /
-// requestHostStreamingStatus / requestHostOpenMediaViewer /
+// requestHostStreamingStatus / requestHostOpenMediaViewer / requestHostOpenImagePreview /
 // requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
 // requestHostCloseMediaViewer / requestHostOpenCredentials / requestHostOpenSettings /
 // requestHostAiQuota / requestHostComposeReady / requestHostComposeApplied / requestHostSessionSwitchReady /
@@ -42,6 +42,7 @@ export interface ChatBridgeMessage {
         | 'streaming'
         | 'open-media-viewer'
         | 'open-file-preview'
+        | 'open-image-preview'
         | 'close-media-viewer'
         | 'refresh-media-viewer'
         | 'sync-media-viewer-entries';
@@ -58,6 +59,8 @@ export interface ChatBridgeMessage {
     sources?: unknown;
     /** open-media-viewer: render the copy saved in this browser instead of the stopped sandbox. */
     offline?: unknown;
+    /** open-image-preview: the gallery's images; re-validated, never trusted as-is. */
+    images?: unknown;
     /** open-file-preview: how to render the attachment; validated, never trusted as a type. */
     kind?: unknown;
     /** open-credentials: the bind card's provider id and one-time resume callback. */
@@ -67,7 +70,7 @@ export interface ChatBridgeMessage {
     section?: unknown;
     /** request-ai-quota: `true` soft-refetch; `'force'` bypasses the client TTL. */
     refresh?: boolean | 'force';
-    /** page-prompt-selected: which starter prompt was picked; validated, never trusted as a number. */
+    /** page-prompt-selected: which starter prompt was picked; open-image-preview: the clicked image. Validated, never trusted as a number. */
     index?: unknown;
     /** open-chat: a library file to attach to the new chat's composer; validated by the iframe. */
     artifact?: unknown;

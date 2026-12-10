@@ -372,6 +372,24 @@ export function requestHostOpenFilePreview(file: { url: string; filename: string
 }
 
 /**
+ * Ask the host to open an image gallery in its full-screen post media viewer.
+ * Returns `false` outside an embedded load so the caller can follow the link instead.
+ */
+export function requestHostOpenImagePreview(images: ReadonlyArray<{ url: string; alt: string }>, index: number) {
+    if (!isEmbedded()) return false;
+    window.parent.postMessage(
+        {
+            source: 'firefly-chat',
+            type: 'open-image-preview',
+            images: images.map(({ url, alt }) => ({ url, alt })),
+            index,
+        },
+        window.location.origin,
+    );
+    return true;
+}
+
+/**
  * Keep the host viewer's version list in sync with this thread's sandbox
  * previews, even while the panel is closed, so History is complete the
  * moment the user opens it.

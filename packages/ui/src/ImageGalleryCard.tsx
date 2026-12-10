@@ -2,12 +2,17 @@
 
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { cn } from '@dimensiondev/utils/cn';
-import { memo } from 'react';
+import { createContext, memo, useContext } from 'react';
 
 import type { ImageGalleryData, ImageGalleryItem } from '#/imageGalleryData.js';
 
 export type { ImageGalleryData, ImageGalleryItem } from '#/imageGalleryData.js';
 export { parseImageGalleryPayload } from '#/imageGalleryData.js';
+
+/** Opens the gallery in the host's image viewer; returns `false` to fall back to the image's link. */
+export type PreviewImageGallery = (images: ImageGalleryItem[], index: number) => boolean;
+
+export const PreviewImageGalleryContext = createContext<PreviewImageGallery | undefined>(undefined);
 
 export interface ImageGalleryCardProps {
     data: ImageGalleryData;
@@ -21,7 +26,15 @@ function gridColumns(count: number): string {
     return 'grid-cols-2 sm:grid-cols-3';
 }
 
-const Tile = memo(function Tile({ image, single }: { image: ImageGalleryItem; single: boolean }) {
+interface TileProps {
+    images: ImageGalleryItem[];
+    index: number;
+}
+
+const Tile = memo(function Tile({ images, index }: TileProps) {
+    const image = images[index];
+    const single = images.length === 1;
+    const preview = useContext(PreviewImageGalleryContext);
     const resource = useResourceFallback([image.url]);
     if (resource.failed) return null;
     const href = image.source ?? image.url;
@@ -32,6 +45,10 @@ const Tile = memo(function Tile({ image, single }: { image: ImageGalleryItem; si
             target="_blank"
             rel="noopener noreferrer"
             title={image.alt}
+            onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+                if (preview?.(images, index)) event.preventDefault();
+            }}
             className="group flex min-w-0 flex-col gap-1.5 outline-none"
         >
             <span
@@ -64,8 +81,8 @@ export const ImageGalleryCard = memo(function ImageGalleryCard({ data, className
         <div className={cn('my-4 flex w-full min-w-0 flex-col gap-2', className)}>
             {data.title ? <div className="text-main text-base font-semibold leading-6">{data.title}</div> : null}
             <div className={cn('grid gap-x-2 gap-y-3', gridColumns(data.images.length))}>
-                {data.images.map((image) => (
-                    <Tile key={image.url} image={image} single={data.images.length === 1} />
+                {data.images.map((image, index) => (
+                    <Tile key={image.url} images={data.images} index={index} />
                 ))}
             </div>
         </div>

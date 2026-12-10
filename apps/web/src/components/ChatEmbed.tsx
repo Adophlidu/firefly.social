@@ -15,6 +15,7 @@ import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
 import { ChatHistoryDrawer } from '#/components/ChatHistoryDrawer.js';
 import { ChatSettingsModal } from '#/components/ChatSettingsModal.js';
 import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
+import { openChatImagePreview } from '#/controllers/openChatImagePreview.js';
 import { isChatBridgeMessage, toChatSettingsOpenSection } from '#/helpers/chatBridgeMessage.js';
 import { returnSessionId } from '#/helpers/chatReturnSessionId.js';
 import { buildChatSettingsPath, type ChatSettingsSection } from '#/helpers/chatSettingsSection.js';
@@ -445,6 +446,10 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 if (typeof url !== 'string' || !isAllowedChatFileUrl(url, window.location.origin)) return;
                 if (!isChatFilePreviewKind(kind)) return;
                 openMediaViewer({ url, title: typeof title === 'string' && title ? title : undefined, fileKind: kind });
+                return;
+            }
+            if (event.data.type === 'open-image-preview') {
+                openChatImagePreview(event.data.images, event.data.index);
                 return;
             }
             if (event.data.type === 'sync-media-viewer-entries') {

@@ -10,6 +10,7 @@ import { cookies } from 'next/headers.js';
 import type { ReactNode } from 'react';
 
 import { ChatAppearanceSync } from '#/components/ChatAppearanceSync.js';
+import { ImagePreviewProvider } from '#/components/ImagePreviewProvider.js';
 import { LinguiClientProvider } from '#/components/LinguiClientProvider.js';
 import { ThemeSync } from '#/components/ThemeSync.js';
 import { inter } from '#/fonts/inter.js';
@@ -58,7 +59,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                         // clicks pass through the container itself.
                         containerClassName="pointer-events-none !z-toast [&>*]:pointer-events-auto"
                     >
-                        {children}
+                        <ImagePreviewProvider>{children}</ImagePreviewProvider>
                     </SnackbarProvider>
                 </LinguiClientProvider>
                 {/* eslint-disable-next-line react/no-danger -- must run during parse, before the JS bundles load */}

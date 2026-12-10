@@ -15,6 +15,7 @@ import { memo, useEffect, useRef, useState } from 'react';
 
 import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
 import { DockPanel } from '#/components/DockPanel.js';
+import { openChatImagePreview } from '#/controllers/openChatImagePreview.js';
 import { buildChatPageContextMessage, toChatPagePromptIndex } from '#/helpers/buildChatPageContextMessage.js';
 import { isChatBridgeMessage, toChatSettingsOpenSection } from '#/helpers/chatBridgeMessage.js';
 import { buildChatSettingsPath } from '#/helpers/chatSettingsSection.js';
@@ -228,6 +229,10 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
             }
 
             switch (data.type) {
+                // A full-screen modal fits over any page, so the window opens it itself.
+                case 'open-image-preview':
+                    openChatImagePreview(data.images, data.index);
+                    return;
                 case 'painted':
                     setLoadedIframeKey(iframeKeyRef.current);
                     return;
