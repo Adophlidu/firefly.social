@@ -897,9 +897,6 @@ msgstr "Stream unavailable."
 msgid "native token"
 msgstr "native token"
 
-msgid "All files and installed software on your computer will be permanently deleted and can't be recovered. Save anything you need to the file library first."
-msgstr "All files and installed software on your computer will be permanently deleted and can't be recovered. Save anything you need to the file library first."
-
 msgid "No financial crime found."
 msgstr "No financial crime found."
 
@@ -3285,9 +3282,6 @@ msgstr "Advancing"
 msgid "Total Gains"
 msgstr "Total Gains"
 
-msgid "Delete everything on your computer?"
-msgstr "Delete everything on your computer?"
-
 msgid "Today"
 msgstr "Today"
 
@@ -3850,6 +3844,9 @@ msgstr "Adv"
 
 msgid "Exploring 1 source"
 msgstr "Exploring 1 source"
+
+msgid "All files and installed software on your computer will be permanently deleted and running tasks will be stopped. Save anything you need to the file library first."
+msgstr "All files and installed software on your computer will be permanently deleted and running tasks will be stopped. Save anything you need to the file library first."
 
 msgid "Full"
 msgstr "Full"
@@ -6986,9 +6983,6 @@ msgstr "Show more tokens with small balances"
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
 msgstr "Member of <0>/{0}</0>"
-
-msgid "Running tasks will be stopped and you'll get a brand-new, empty computer."
-msgstr "Running tasks will be stopped and you'll get a brand-new, empty computer."
 
 msgid "24h Vol"
 msgstr "24h Vol"

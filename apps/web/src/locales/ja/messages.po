@@ -892,9 +892,6 @@ msgstr "ストリームを再生できません。"
 msgid "native token"
 msgstr "ネイティブトークン"
 
-msgid "All files and installed software on your computer will be permanently deleted and can't be recovered. Save anything you need to the file library first."
-msgstr "コンピューター上のすべてのファイルとインストール済みのソフトウェアが完全に削除され、復元できません。必要なものは先にファイルライブラリに保存してください。"
-
 msgid "No financial crime found."
 msgstr "金融犯罪は検出されませんでした。"
 
@@ -3271,9 +3268,6 @@ msgstr "勝ち上がり"
 msgid "Total Gains"
 msgstr "総利益"
 
-msgid "Delete everything on your computer?"
-msgstr "コンピューター上のすべてを削除しますか？"
-
 msgid "Today"
 msgstr "今日"
 
@@ -3833,6 +3827,9 @@ msgstr "勝上"
 
 msgid "Exploring 1 source"
 msgstr "1 件のソースを探索中"
+
+msgid "All files and installed software on your computer will be permanently deleted and running tasks will be stopped. Save anything you need to the file library first."
+msgstr"コンピューター上のすべてのファイルとインストール済みのソフトウェアは完全に削除され、実行中のタスクは停止されます。必要なものは先にファイルライブラリに保存してください。"
 
 msgid "Full"
 msgstr "フル"
@@ -6947,9 +6944,6 @@ msgstr "少額残高のトークンをもっと表示"
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
 msgstr "<0>/{0}</0> のメンバー"
-
-msgid "Running tasks will be stopped and you'll get a brand-new, empty computer."
-msgstr "実行中のタスクは中断され、新しい空のコンピューターに置き換わります。"
 
 msgid "24h Vol"
 msgstr "24時間取引量"

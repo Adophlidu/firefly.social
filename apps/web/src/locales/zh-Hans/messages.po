@@ -892,9 +892,6 @@ msgstr "视频流不可用。"
 msgid "native token"
 msgstr "原生代币"
 
-msgid "All files and installed software on your computer will be permanently deleted and can't be recovered. Save anything you need to the file library first."
-msgstr "电脑上的所有文件和安装的软件都会被永久删除，无法恢复。请先把需要的文件存到文件库。"
-
 msgid "No financial crime found."
 msgstr "未识别到金融犯罪。"
 
@@ -3271,9 +3268,6 @@ msgstr "晋级"
 msgid "Total Gains"
 msgstr "总收益"
 
-msgid "Delete everything on your computer?"
-msgstr "删除电脑上的所有内容？"
-
 msgid "Today"
 msgstr "今天"
 
@@ -3833,6 +3827,9 @@ msgstr "晋级"
 
 msgid "Exploring 1 source"
 msgstr "正在探索 1 个来源"
+
+msgid "All files and installed software on your computer will be permanently deleted and running tasks will be stopped. Save anything you need to the file library first."
+msgstr"电脑上的所有文件和安装的软件都会被永久删除，正在运行的任务也会被中断。请先把需要的文件存到文件库。"
 
 msgid "Full"
 msgstr "完整的"
@@ -6947,9 +6944,6 @@ msgstr "展示更多小额代币"
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
 msgstr "<0>/{0}</0> 的成员"
-
-msgid "Running tasks will be stopped and you'll get a brand-new, empty computer."
-msgstr "正在运行的任务会被中断，你会得到一台全新的空电脑。"
 
 msgid "24h Vol"
 msgstr "24 小时交易量"

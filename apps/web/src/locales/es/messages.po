@@ -898,9 +898,6 @@ msgstr "Transmisión no disponible."
 msgid "native token"
 msgstr "token nativo"
 
-msgid "All files and installed software on your computer will be permanently deleted and can't be recovered. Save anything you need to the file library first."
-msgstr "Todos los archivos y el software instalado en tu ordenador se eliminarán de forma permanente y no se podrán recuperar. Guarda antes en la biblioteca de archivos lo que necesites."
-
 msgid "No financial crime found."
 msgstr "No se detectó delito financiero."
 
@@ -3286,9 +3283,6 @@ msgstr "Avanza"
 msgid "Total Gains"
 msgstr "Ganancias Totales"
 
-msgid "Delete everything on your computer?"
-msgstr "¿Borrar todo lo que hay en tu ordenador?"
-
 msgid "Today"
 msgstr "Hoy"
 
@@ -3851,6 +3845,9 @@ msgstr "Av."
 
 msgid "Exploring 1 source"
 msgstr "Explorando 1 fuente"
+
+msgid "All files and installed software on your computer will be permanently deleted and running tasks will be stopped. Save anything you need to the file library first."
+msgstr"Todos los archivos y el software instalado en tu ordenador se eliminarán de forma permanente y las tareas en curso se detendrán. Guarda primero lo que necesites en la biblioteca de archivos."
 
 msgid "Full"
 msgstr "Completo"
@@ -6987,9 +6984,6 @@ msgstr "Mostrar más tokens con saldos pequeños"
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
 msgstr "Miembro de <0>/{0}</0>"
-
-msgid "Running tasks will be stopped and you'll get a brand-new, empty computer."
-msgstr "Las tareas en curso se detendrán y tendrás un ordenador nuevo y vacío."
 
 msgid "24h Vol"
 msgstr "Vol 24h"

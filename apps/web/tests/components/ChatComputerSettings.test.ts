@@ -73,14 +73,26 @@ describe('ChatComputerSettings', () => {
         expect(resetChatSandbox).toHaveBeenCalledWith('restart');
     });
 
-    test('rebuild asks twice and stops when the second answer is no', async () => {
-        openAndWaitForCloseConfirmModal.mockResolvedValueOnce(true).mockResolvedValueOnce(false);
+    test('rebuild asks once and stops when the answer is no', async () => {
+        openAndWaitForCloseConfirmModal.mockResolvedValue(false);
         render(createElement(ChatComputerSettings));
 
         clickButton('Rebuild');
 
-        await waitFor(() => expect(openAndWaitForCloseConfirmModal).toHaveBeenCalledTimes(2));
+        await waitFor(() => expect(openAndWaitForCloseConfirmModal).toHaveBeenCalledTimes(1));
         expect(resetChatSandbox).not.toHaveBeenCalled();
+    });
+
+    test('rebuilds after one confirmation', async () => {
+        openAndWaitForCloseConfirmModal.mockResolvedValue(true);
+        resetChatSandbox.mockResolvedValue({ mode: 'rebuild', found: true });
+        render(createElement(ChatComputerSettings));
+
+        clickButton('Rebuild');
+
+        await waitFor(() => expect(enqueueSuccessMessage).toHaveBeenCalledWith('Computer rebuilt'));
+        expect(openAndWaitForCloseConfirmModal).toHaveBeenCalledTimes(1);
+        expect(resetChatSandbox).toHaveBeenCalledWith('rebuild');
     });
 
     test('reports the mode the server actually ran', async () => {

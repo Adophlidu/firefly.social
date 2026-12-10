@@ -29,28 +29,15 @@ function confirmRestart() {
     });
 }
 
-async function confirmRebuild() {
-    const first = await openAndWaitForCloseConfirmModal({
+function confirmRebuild() {
+    return openAndWaitForCloseConfirmModal({
         title: <Trans>Rebuild computer?</Trans>,
         content: (
             <p className="text-medium text-main">
                 <Trans>
-                    All files and installed software on your computer will be permanently deleted and can&apos;t be
-                    recovered. Save anything you need to the file library first.
+                    All files and installed software on your computer will be permanently deleted and running tasks will
+                    be stopped. Save anything you need to the file library first.
                 </Trans>
-            </p>
-        ),
-        variant: 'danger',
-        enableCancelButton: true,
-        confirmButtonText: <Trans>Continue</Trans>,
-    });
-    if (!first) return false;
-
-    return openAndWaitForCloseConfirmModal({
-        title: <Trans>Delete everything on your computer?</Trans>,
-        content: (
-            <p className="text-medium text-main">
-                <Trans>Running tasks will be stopped and you&apos;ll get a brand-new, empty computer.</Trans>
             </p>
         ),
         variant: 'danger',

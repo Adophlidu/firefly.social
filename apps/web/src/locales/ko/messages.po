@@ -892,9 +892,6 @@ msgstr "스트림을 재생할 수 없습니다."
 msgid "native token"
 msgstr "네이티브 토큰"
 
-msgid "All files and installed software on your computer will be permanently deleted and can't be recovered. Save anything you need to the file library first."
-msgstr "컴퓨터의 모든 파일과 설치된 소프트웨어가 영구적으로 삭제되며 복구할 수 없습니다. 필요한 항목은 먼저 파일 라이브러리에 저장하세요."
-
 msgid "No financial crime found."
 msgstr "금융 범죄가 발견되지 않았습니다."
 
@@ -3271,9 +3268,6 @@ msgstr "진출"
 msgid "Total Gains"
 msgstr "총 수익"
 
-msgid "Delete everything on your computer?"
-msgstr "컴퓨터의 모든 항목을 삭제할까요?"
-
 msgid "Today"
 msgstr "오늘"
 
@@ -3833,6 +3827,9 @@ msgstr "진출"
 
 msgid "Exploring 1 source"
 msgstr "소스 1개 탐색 중"
+
+msgid "All files and installed software on your computer will be permanently deleted and running tasks will be stopped. Save anything you need to the file library first."
+msgstr"컴퓨터의 모든 파일과 설치된 소프트웨어가 영구적으로 삭제되고 실행 중인 작업이 중지됩니다. 필요한 항목은 먼저 파일 라이브러리에 저장하세요."
 
 msgid "Full"
 msgstr "전체"
@@ -6947,9 +6944,6 @@ msgstr "소액 잔액 토큰 더 보기"
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
 msgstr "<0>/{0}</0> 멤버"
-
-msgid "Running tasks will be stopped and you'll get a brand-new, empty computer."
-msgstr "실행 중인 작업이 중단되고 비어 있는 새 컴퓨터로 바뀝니다."
 
 msgid "24h Vol"
 msgstr "24시간 거래량"
