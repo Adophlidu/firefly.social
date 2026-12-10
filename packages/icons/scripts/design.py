@@ -925,13 +925,13 @@ def _():
     return [mark(d) for d in _WALLET_STROKES] + [mark(_WALLET_CHECK)]
 
 
-# `order-book` (Figma) while the book is hidden: the same frame and left panel, the right panel's
-# menu lines swapped for a left arrow (bring it back), with `arrow-left`'s 45° head scaled down.
+# `order-book` (Figma) while the book is hidden: its frame, the divider moved left to x 8 so the
+# right panel holds a large left arrow (bring it back) with `arrow-left`'s 45° head; readable at 16px.
 @icon('order-book-collapsed', 'commerce', ['orderbook', 'hidden', 'panel', 'sidebar', 'show', 'expand'], filled=False)
 def _():
     return [
-        mark('M12 5H3V19H12M12 5V19M12 5H21V19H12'),
-        mark('M18.5 12H14.25M16.5 9.75L14.25 12L16.5 14.25'),
+        mark('M8 5H3V19H8M8 5V19M8 5H21V19H8'),
+        mark('M18.5 12H11.25M14.75 8.5L11.25 12L14.75 15.5'),
     ]
 
 
@@ -940,8 +940,39 @@ def _():
 @icon('order-book-expanded', 'commerce', ['orderbook', 'shown', 'panel', 'sidebar', 'hide', 'collapse'], filled=False)
 def _():
     return [
-        mark('M12 5H3V19H12M12 5V19M12 5H21V19H12'),
-        mark('M14.25 12H18.5M16.25 9.75L18.5 12L16.25 14.25'),
+        mark('M8 5H3V19H8M8 5V19M8 5H21V19H8'),
+        mark('M11.25 12H18.5M15 8.5L18.5 12L15 15.5'),
+    ]
+
+
+# Panel-toggle pair that keeps `order-book`'s menu: the book is the right panel (divider at x 14) with
+# the three list lines; the arrow sits in the wide left area, pointing right to fold the book away.
+@icon(
+    'order-book-menu-expanded',
+    'commerce',
+    ['orderbook', 'shown', 'panel', 'sidebar', 'hide', 'collapse'],
+    filled=False,
+)
+def _():
+    return [
+        mark('M14 5H3V19H14M14 5V19M14 5H21V19H14'),
+        mark('M16.125 9H18.875M16.125 12H18.875M16.125 15H18.875'),
+        mark('M5.5 12H11.5M8.5 9L11.5 12L8.5 15'),
+    ]
+
+
+# The mirror state of `order-book-menu-expanded`: the arrow points left to bring the book back.
+@icon(
+    'order-book-menu-collapsed',
+    'commerce',
+    ['orderbook', 'hidden', 'panel', 'sidebar', 'show', 'expand'],
+    filled=False,
+)
+def _():
+    return [
+        mark('M14 5H3V19H14M14 5V19M14 5H21V19H14'),
+        mark('M16.125 9H18.875M16.125 12H18.875M16.125 15H18.875'),
+        mark('M11.5 12H5.5M8.5 9L5.5 12L8.5 15'),
     ]
 
 def build():

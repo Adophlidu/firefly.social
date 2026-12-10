@@ -7,8 +7,8 @@ import { ChevronDoubleLeftIcon } from '@dimensiondev/icons/ChevronDoubleLeftIcon
 import { ChevronDoubleRightIcon } from '@dimensiondev/icons/ChevronDoubleRightIcon';
 import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
-import { OrderBookCollapsedIcon } from '@dimensiondev/icons/OrderBookCollapsedIcon';
-import { OrderBookExpandedIcon } from '@dimensiondev/icons/OrderBookExpandedIcon';
+import { OrderBookMenuCollapsedIcon } from '@dimensiondev/icons/OrderBookMenuCollapsedIcon';
+import { OrderBookMenuExpandedIcon } from '@dimensiondev/icons/OrderBookMenuExpandedIcon';
 import {
     encodePerpsIntent,
     IframeBridgeMethod,
@@ -1065,7 +1065,7 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                                     }
                                 />
                                 <IconButton
-                                    icon={orderBookOpen ? OrderBookExpandedIcon : OrderBookCollapsedIcon}
+                                    icon={orderBookOpen ? OrderBookMenuExpandedIcon : OrderBookMenuCollapsedIcon}
                                     label={orderBookOpen ? t`Hide order book` : t`Show order book`}
                                     size="sm"
                                     tooltipProps={{ placement: 'bottom' }}

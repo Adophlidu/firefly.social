@@ -130,6 +130,8 @@ import { NotificationUnreadIcon } from '#/NotificationUnreadIcon.js';
 import { OrderBookCollapsedIcon } from '#/OrderBookCollapsedIcon.js';
 import { OrderBookExpandedIcon } from '#/OrderBookExpandedIcon.js';
 import { OrderBookIcon } from '#/OrderBookIcon.js';
+import { OrderBookMenuCollapsedIcon } from '#/OrderBookMenuCollapsedIcon.js';
+import { OrderBookMenuExpandedIcon } from '#/OrderBookMenuExpandedIcon.js';
 import { PaletteIcon } from '#/PaletteIcon.js';
 import { PauseIcon } from '#/PauseIcon.js';
 import { PerpetualsIcon } from '#/PerpetualsIcon.js';
@@ -986,6 +988,20 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
     {
         name: 'order-book-expanded',
         component: OrderBookExpandedIcon,
+        source: 'firefly',
+        category: 'commerce',
+        keywords: ['orderbook', 'shown', 'panel', 'sidebar', 'hide', 'collapse'],
+    },
+    {
+        name: 'order-book-menu-collapsed',
+        component: OrderBookMenuCollapsedIcon,
+        source: 'firefly',
+        category: 'commerce',
+        keywords: ['orderbook', 'hidden', 'panel', 'sidebar', 'show', 'expand'],
+    },
+    {
+        name: 'order-book-menu-expanded',
+        component: OrderBookMenuExpandedIcon,
         source: 'firefly',
         category: 'commerce',
         keywords: ['orderbook', 'shown', 'panel', 'sidebar', 'hide', 'collapse'],

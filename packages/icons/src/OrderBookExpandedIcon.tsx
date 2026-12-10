@@ -4,7 +4,7 @@ import { createIcon } from '#/createIcon.js';
 export const OrderBookExpandedIcon = createIcon(
     'OrderBookExpandedIcon',
     <>
-        <path d="M12 5H3V19H12M12 5V19M12 5H21V19H12" stroke="currentColor" strokeWidth={1.75} />
-        <path d="M14.25 12H18.5M16.25 9.75L18.5 12L16.25 14.25" stroke="currentColor" strokeWidth={1.75} />
+        <path d="M8 5H3V19H8M8 5V19M8 5H21V19H8" stroke="currentColor" strokeWidth={1.75} />
+        <path d="M11.25 12H18.5M15 8.5L18.5 12L15 15.5" stroke="currentColor" strokeWidth={1.75} />
     </>,
 );

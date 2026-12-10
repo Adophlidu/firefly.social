@@ -598,5 +598,15 @@
         "source": "firefly",
         "category": "commerce",
         "keywords": ["orderbook", "shown", "panel", "sidebar", "hide", "collapse"]
+    },
+    "order-book-menu-expanded": {
+        "source": "firefly",
+        "category": "commerce",
+        "keywords": ["orderbook", "shown", "panel", "sidebar", "hide", "collapse"]
+    },
+    "order-book-menu-collapsed": {
+        "source": "firefly",
+        "category": "commerce",
+        "keywords": ["orderbook", "hidden", "panel", "sidebar", "show", "expand"]
     }
 }
