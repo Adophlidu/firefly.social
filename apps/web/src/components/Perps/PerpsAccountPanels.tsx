@@ -27,7 +27,6 @@ import {
     usePerpsClient,
     usePerpsMarkets,
 } from '@dimensiondev/perps-react';
-import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
@@ -56,6 +55,8 @@ import {
     formatPerpsPnlUsd,
 } from '#/components/Perps/perpsNumberPresentation.js';
 import { FillDirectionLabel, OrderDirectionLabel, OrderTypeLabel } from '#/components/Perps/PerpsOrderLabels.js';
+import { getPerpsLiquidationDistance } from '#/components/Perps/perpsPositionRisk.js';
+import { PerpsPositionsEmptyState } from '#/components/Perps/PerpsPositionsEmptyState.js';
 import { PerpsPositionShareButton } from '#/components/Perps/PerpsPositionShareButton.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { PerpsTpslDetailsModal } from '#/components/Perps/PerpsTpslDetailsModal.js';
@@ -108,16 +109,19 @@ function formatDateTime(timestamp: number) {
 function EmptyState({
     children,
     settled = false,
+    description,
     action,
 }: {
     children: React.ReactNode;
     settled?: boolean;
+    description?: React.ReactNode;
     action?: React.ReactNode;
 }) {
     return (
         <NoResultsFallback
             size="sm"
             fill
+            description={description}
             action={action}
             data-perps-account-empty={settled ? '' : undefined}
             className="min-h-[72px] flex-1"
@@ -141,6 +145,35 @@ function getPositionMarkPrice(liveMarkPrice: string | undefined, positionValue: 
     if (markPrice.isFinite() && markPrice.gt(0)) return markPrice.toFixed();
     const absoluteSize = new BigNumber(size).abs();
     return absoluteSize.gt(0) ? new BigNumber(positionValue).dividedBy(absoluteSize).toFixed() : undefined;
+}
+
+/** The liquidation price, with how far the mark is from it; warn/danger tones at 10% / 5%. */
+function LiquidationPrice({
+    liquidationPrice,
+    markPrice,
+    isLong,
+    szDecimals,
+}: {
+    liquidationPrice: string | null;
+    markPrice: string | undefined;
+    isLong: boolean;
+    szDecimals: number | undefined;
+}) {
+    if (!liquidationPrice || szDecimals === undefined) return 'N/A';
+    const distance = getPerpsLiquidationDistance({ markPrice, liquidationPrice, isLong });
+    const percent = distance
+        ? formatPerpsPercent(distance.ratio * 100, { decimalPlaces: 1, minimumDecimalPlaces: 1 })
+        : null;
+    return (
+        <>
+            <span className="block whitespace-nowrap">{formatPerpsPrice(liquidationPrice, szDecimals)}</span>
+            {distance && percent ? (
+                <Badge tone={distance.tone} className="mt-1" title={t`Distance from the mark price to liquidation`}>
+                    <Trans>{percent} away</Trans>
+                </Badge>
+            ) : null}
+        </>
+    );
 }
 
 function formatSignedPercent(value: BigNumber) {
@@ -507,9 +540,16 @@ const MobilePositionCards = memo(function MobilePositionCards({
                                     <MobileField
                                         label={<Trans>Liq. Price</Trans>}
                                         value={
-                                            position.liquidationPx && szDecimals !== undefined
-                                                ? formatPerpsPrice(position.liquidationPx, szDecimals)
-                                                : 'N/A'
+                                            <LiquidationPrice
+                                                liquidationPrice={position.liquidationPx}
+                                                markPrice={getPositionMarkPrice(
+                                                    markPriceByCoin.get(position.coin),
+                                                    position.positionValue,
+                                                    position.szi,
+                                                )}
+                                                isLong={isLong}
+                                                szDecimals={szDecimals}
+                                            />
                                         }
                                     />
                                     <MobileField
@@ -1373,7 +1413,7 @@ function AuthenticatedPanels({
                         </div>
                     </>
                 ) : (
-                    <EmptyState settled>
+                    <EmptyState settled description={<Trans>Resting limit and TP/SL orders show up here.</Trans>}>
                         <Trans>No open orders</Trans>
                     </EmptyState>
                 )
@@ -1528,9 +1568,16 @@ function AuthenticatedPanels({
                                                           )}
                                                 </td>
                                                 <td>
-                                                    {position.liquidationPx && szDecimals !== undefined
-                                                        ? formatPerpsPrice(position.liquidationPx, szDecimals)
-                                                        : 'N/A'}
+                                                    <LiquidationPrice
+                                                        liquidationPrice={position.liquidationPx}
+                                                        markPrice={getPositionMarkPrice(
+                                                            markPriceByCoin.get(position.coin),
+                                                            position.positionValue,
+                                                            position.szi,
+                                                        )}
+                                                        isLong={isLong}
+                                                        szDecimals={szDecimals}
+                                                    />
                                                 </td>
                                                 <td className={pnl.isNegative() ? 'text-fail' : 'text-success'}>
                                                     <span
@@ -1665,22 +1712,7 @@ function AuthenticatedPanels({
                         </div>
                     </>
                 ) : (
-                    <EmptyState
-                        settled
-                        action={
-                            <span className={styles.emptyAction}>
-                                <ActionButton
-                                    variant="secondary"
-                                    size="sm"
-                                    onClick={() => onIntent({ kind: 'deposit' })}
-                                >
-                                    <Trans>Deposit</Trans>
-                                </ActionButton>
-                            </span>
-                        }
-                    >
-                        <Trans>No open positions</Trans>
-                    </EmptyState>
+                    <PerpsPositionsEmptyState address={address} onIntent={onIntent} onSelectMarket={onSelectMarket} />
                 )
             ) : null}
             {!activeQuery?.isLoading && !activeQuery?.error && tab === 'history' ? (
@@ -1810,7 +1842,7 @@ function AuthenticatedPanels({
                         </div>
                     </>
                 ) : (
-                    <EmptyState settled>
+                    <EmptyState settled description={<Trans>Your filled trades show up here.</Trans>}>
                         <Trans>No trading history</Trans>
                     </EmptyState>
                 )

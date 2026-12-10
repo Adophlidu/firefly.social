@@ -850,6 +850,9 @@ msgid_plural "Members"
 msgstr[0] "Member"
 msgstr[1] "Members"
 
+msgid "Closed my ${coinName} long on Firefly at {roe} ROE."
+msgstr "Closed my ${coinName} long on Firefly at {roe} ROE."
+
 msgid "Scroll tabs right"
 msgstr "Scroll tabs right"
 
@@ -1182,6 +1185,9 @@ msgstr "<0>{0}</0> reposted"
 
 msgid "Edit order size"
 msgstr "Edit order size"
+
+msgid "Nobody pays this hour"
+msgstr "Nobody pays this hour"
 
 msgid "Code already redeemed"
 msgstr "Code already redeemed"
@@ -1781,9 +1787,6 @@ msgstr "Sign in with the Firefly app?"
 msgid "The author has disabled comments on this post."
 msgstr "The author has disabled comments on this post."
 
-msgid "About Funding"
-msgstr "About Funding"
-
 msgid "Retry Stream"
 msgstr "Retry Stream"
 
@@ -1911,6 +1914,9 @@ msgstr "Connecting"
 msgid "Translated"
 msgstr "Translated"
 
+msgid "Current rate"
+msgstr "Current rate"
+
 msgid "Close order submitted."
 msgstr "Close order submitted."
 
@@ -2026,6 +2032,9 @@ msgstr "Get Profile"
 msgid "Conversation with {panelTitle}"
 msgstr "Conversation with {panelTitle}"
 
+msgid "Received in the last 7 days"
+msgstr "Received in the last 7 days"
+
 msgid "Add {coinDisplayName} to favorites"
 msgstr "Add {coinDisplayName} to favorites"
 
@@ -2106,6 +2115,9 @@ msgstr "Or select an account from your<0>current wallet</0>"
 
 msgid "Sign in Confirmation"
 msgstr "Sign in Confirmation"
+
+msgid "No prediction is published for this market."
+msgstr "No prediction is published for this market."
 
 msgid "Recents"
 msgstr "Recents"
@@ -2282,6 +2294,9 @@ msgstr "2FA confirmation code"
 msgid "Visit mask.io"
 msgstr "Visit mask.io"
 
+msgid "Your filled trades show up here."
+msgstr "Your filled trades show up here."
+
 msgid "Queried 1 social network"
 msgstr "Queried 1 social network"
 
@@ -2305,6 +2320,9 @@ msgstr "Win rate"
 
 msgid "Save File"
 msgstr "Save File"
+
+msgid "Longs paid in {longsPaidCount} of {hourCount} hours."
+msgstr "Longs paid in {longsPaidCount} of {hourCount} hours."
 
 msgid "No more trades"
 msgstr "No more trades"
@@ -2459,6 +2477,9 @@ msgstr "Nothing to configure"
 
 msgid "Mute {handleOrEnsOrAddress}"
 msgstr "Mute {handleOrEnsOrAddress}"
+
+msgid "{currentApr} APR"
+msgstr "{currentApr} APR"
 
 msgid "Show details"
 msgstr "Show details"
@@ -2645,6 +2666,9 @@ msgstr "Perps markets"
 msgid "Transcript width"
 msgstr "Transcript width"
 
+msgid "Limit Short"
+msgstr "Limit Short"
+
 msgid "No polymarket event found."
 msgstr "No polymarket event found."
 
@@ -2828,6 +2852,9 @@ msgstr "Firefly labeled this post as containing Adult Content."
 
 msgid "Download your memory as a .zip of Markdown files."
 msgstr "Download your memory as a .zip of Markdown files."
+
+msgid "Last 7 days"
+msgstr "Last 7 days"
 
 msgid "Connect Wallet"
 msgstr "Connect Wallet"
@@ -3086,6 +3113,9 @@ msgstr "Failed to disconnect {displayName}"
 msgid "<0>{userName}</0> liked your <1>transaction</1>"
 msgstr "<0>{userName}</0> liked your <1>transaction</1>"
 
+msgid "Liq."
+msgstr "Liq."
+
 msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
 msgstr "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
 
@@ -3165,6 +3195,9 @@ msgstr "Choose the currency used for token prices on the token detail page."
 
 msgid "Video {n}"
 msgstr "Video {n}"
+
+msgid "{percent} away"
+msgstr "{percent} away"
 
 msgid "Current price"
 msgstr "Current price"
@@ -3248,6 +3281,9 @@ msgstr "Close Firefly Wallet"
 
 msgid "Failed to load Hyperliquid data"
 msgstr "Failed to load Hyperliquid data"
+
+msgid "You closed your {coinName} long at {roe} ROE. Share the result?"
+msgstr "You closed your {coinName} long at {roe} ROE. Share the result?"
 
 msgid "Code font"
 msgstr "Code font"
@@ -4513,6 +4549,9 @@ msgstr "Wide"
 msgid "Re-enter Password"
 msgstr "Re-enter Password"
 
+msgid "Funding details"
+msgstr "Funding details"
+
 msgid "Confirm to disconnect this account from Firefly’s social graph?"
 msgstr "Confirm to disconnect this account from Firefly’s social graph?"
 
@@ -4539,6 +4578,9 @@ msgstr "Mark price is used to estimate unrealized PNL. Only trade prices are use
 
 msgid "No money laundering found."
 msgstr "No money laundering found."
+
+msgid "{name} (every {intervalHours}h)"
+msgstr "{name} (every {intervalHours}h)"
 
 msgid "Delete all chats?"
 msgstr "Delete all chats?"
@@ -5098,6 +5140,9 @@ msgstr "Followed /{0} on {sourceName}"
 msgid "Collect Post"
 msgstr "Collect Post"
 
+msgid "Resting limit and TP/SL orders show up here."
+msgstr "Resting limit and TP/SL orders show up here."
+
 msgid "No tokens found"
 msgstr "No tokens found"
 
@@ -5323,6 +5368,9 @@ msgstr "ERC-20 Allowance"
 msgid "Executed"
 msgstr "Executed"
 
+msgid "Funding is paid every hour between long and short positions, in proportion to position size. Next payment in {countdown}."
+msgstr "Funding is paid every hour between long and short positions, in proportion to position size. Next payment in {countdown}."
+
 msgid "EVM"
 msgstr "EVM"
 
@@ -5537,9 +5585,6 @@ msgstr "Failed to unblock @{0} on {sourceName}."
 msgid "Price above {0}"
 msgstr "Price above {0}"
 
-msgid "The current hourly funding rate paid between long and short positions."
-msgstr "The current hourly funding rate paid between long and short positions."
-
 msgid "Failed to load token usage"
 msgstr "Failed to load token usage"
 
@@ -5617,6 +5662,9 @@ msgstr "Please enter your 2FA confirmation code"
 
 msgid "Summarize this article"
 msgstr "Summarize this article"
+
+msgid "Distance from the mark price to liquidation"
+msgstr "Distance from the mark price to liquidation"
 
 msgid "Asset Overview"
 msgstr "Asset Overview"
@@ -5791,6 +5839,9 @@ msgstr "Follow"
 msgid "Repost"
 msgstr "Repost"
 
+msgid "Paid in the last 7 days"
+msgstr "Paid in the last 7 days"
+
 msgid "Failed to remove market from favorites"
 msgstr "Failed to remove market from favorites"
 
@@ -5879,6 +5930,12 @@ msgstr "Running tasks will be stopped. Your files are kept."
 
 msgid "Post details"
 msgstr "Post details"
+
+msgid "Predicted next funding"
+msgstr "Predicted next funding"
+
+msgid "Since the position opened"
+msgstr "Since the position opened"
 
 msgid "Leave"
 msgstr "Leave"
@@ -6323,6 +6380,9 @@ msgstr "Not factually correct"
 msgid "ETH staking"
 msgstr "ETH staking"
 
+msgid "See what is moving right now."
+msgstr "See what is moving right now."
+
 msgid "BTC Hashrate"
 msgstr "BTC Hashrate"
 
@@ -6410,6 +6470,9 @@ msgstr "No trade records"
 
 msgid "Only you can use these keys. They are never shown again after they are saved."
 msgstr "Only you can use these keys. They are never shown again after they are saved."
+
+msgid "Hourly funding rate over the last 7 days"
+msgstr "Hourly funding rate over the last 7 days"
 
 msgid "(Isolated)"
 msgstr "(Isolated)"
@@ -6561,6 +6624,9 @@ msgstr "Media error. Attempting recovery..."
 msgid "Very bullish"
 msgstr "Very bullish"
 
+msgid "You closed your {coinName} short at {roe} ROE. Share the result?"
+msgstr "You closed your {coinName} short at {roe} ROE. Share the result?"
+
 msgid "Not Found"
 msgstr "Not Found"
 
@@ -6691,6 +6757,9 @@ msgid "# minute"
 msgid_plural "# minutes"
 msgstr[0] "# minute"
 msgstr[1] "# minutes"
+
+msgid "Whale"
+msgstr "Whale"
 
 msgid "{head} among {total} wallets"
 msgstr "{head} among {total} wallets"
@@ -6857,6 +6926,9 @@ msgstr "{formattedVol} Vol."
 msgid "Korean Won (KRW)"
 msgstr "Korean Won (KRW)"
 
+msgid "You cut your {coinName} short at {roe} ROE. Share the result?"
+msgstr "You cut your {coinName} short at {roe} ROE. Share the result?"
+
 msgid "Failed to switch account."
 msgstr "Failed to switch account."
 
@@ -6938,6 +7010,9 @@ msgstr "<0>Farcaster OG badge</0> detected. Continue to connect your Farcaster a
 
 msgid "Truth Social"
 msgstr "Truth Social"
+
+msgid "You cut your {coinName} long at {roe} ROE. Share the result?"
+msgstr "You cut your {coinName} long at {roe} ROE. Share the result?"
 
 msgid "Expires {expiresLabel}"
 msgstr "Expires {expiresLabel}"
@@ -7269,6 +7344,9 @@ msgstr "Todo"
 msgid "Failed to hide token."
 msgstr "Failed to hide token."
 
+msgid "per hour"
+msgstr "per hour"
+
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "The contract owner has no restrictions on anti whale."
 
@@ -7429,6 +7507,9 @@ msgstr "My Accounts"
 
 msgid "Recent trades"
 msgstr "Recent trades"
+
+msgid "No whale trades in the recent tape"
+msgstr "No whale trades in the recent tape"
 
 msgid "Telegram"
 msgstr "Telegram"
@@ -7947,6 +8028,9 @@ msgstr "Cancel order"
 msgid "Follow me"
 msgstr "Follow me"
 
+msgid "Pick up one of your favorite markets."
+msgstr "Pick up one of your favorite markets."
+
 msgid "✨ Turn on browser notifications to never miss a trade update."
 msgstr "✨ Turn on browser notifications to never miss a trade update."
 
@@ -8008,6 +8092,9 @@ msgstr "Take Profit"
 msgid "Transaction failed"
 msgstr "Transaction failed"
 
+msgid "Closed my ${coinName} short on Firefly at {roe} ROE."
+msgstr "Closed my ${coinName} short on Firefly at {roe} ROE."
+
 #. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Set @{0} as primary account"
 msgstr "Set @{0} as primary account"
@@ -8059,6 +8146,9 @@ msgstr "Disconnected from your Firefly account"
 
 msgid "Trader not found"
 msgstr "Trader not found"
+
+msgid "No funding history yet."
+msgstr "No funding history yet."
 
 msgid "No blackmail activities involved."
 msgstr "No blackmail activities involved."
@@ -8189,6 +8279,9 @@ msgstr "Follow accounts"
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 
+msgid "Show whale trades only"
+msgstr "Show whale trades only"
+
 msgid "Text with cards"
 msgstr "Text with cards"
 
@@ -8255,6 +8348,9 @@ msgstr "Lens Auto login"
 msgid "Download App"
 msgstr "Download App"
 
+msgid "Limit Long"
+msgstr "Limit Long"
+
 msgid "Total amount"
 msgstr "Total amount"
 
@@ -8299,6 +8395,9 @@ msgstr "View key"
 
 msgid "Token unhidden."
 msgstr "Token unhidden."
+
+msgid "Your position"
+msgstr "Your position"
 
 msgid "Password updated successfully."
 msgstr "Password updated successfully."
@@ -8485,6 +8584,9 @@ msgstr "Firefly Mobile"
 msgid "Cancelled"
 msgstr "Cancelled"
 
+msgid "Whales only ({threshold}+)"
+msgstr "Whales only ({threshold}+)"
+
 msgid "Streaming Error"
 msgstr "Streaming Error"
 
@@ -8616,6 +8718,9 @@ msgstr "Connecting Wallets"
 
 msgid "Manage"
 msgstr "Manage"
+
+msgid "APR compares venues that settle at different intervals."
+msgstr "APR compares venues that settle at different intervals."
 
 msgid "Claim Now"
 msgstr "Claim Now"
@@ -8900,6 +9005,9 @@ msgstr "Margin added."
 msgid "Keep motion to a minimum."
 msgstr "Keep motion to a minimum."
 
+msgid "Longs pay shorts"
+msgstr "Longs pay shorts"
+
 msgid "Article removed from your Bookmarks"
 msgstr "Article removed from your Bookmarks"
 
@@ -9091,6 +9199,12 @@ msgstr "No trading cooldown function."
 msgid "Token hidden."
 msgstr "Token hidden."
 
+msgid "Average rate"
+msgstr "Average rate"
+
+msgid "Funding history could not be loaded."
+msgstr "Funding history could not be loaded."
+
 msgid "No dispute"
 msgstr "No dispute"
 
@@ -9263,6 +9377,9 @@ msgstr "Yes"
 
 msgid "Mirror disabled"
 msgstr "Mirror disabled"
+
+msgid "Deposit USDC to place your first trade."
+msgstr "Deposit USDC to place your first trade."
 
 msgid "Show more comments"
 msgstr "Show more comments"
@@ -9544,6 +9661,9 @@ msgstr "Would you like to restore it?"
 
 msgid "Festive touches that come and go with the holidays."
 msgstr "Festive touches that come and go with the holidays."
+
+msgid "Shorts pay longs"
+msgstr "Shorts pay longs"
 
 msgid "Smart"
 msgstr "Smart"

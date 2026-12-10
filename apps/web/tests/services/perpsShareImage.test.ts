@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import type { PerpsShareImageParams } from '#/helpers/perpsShareImage.js';
-import { buildPerpsShareTree, formatPerpsShareRoe } from '#/services/perpsShareImage/render.js';
+import { formatPerpsShareRoe, type PerpsShareImageParams } from '#/helpers/perpsShareImage.js';
+import { buildPerpsShareTree } from '#/services/perpsShareImage/render.js';
 
 const params: PerpsShareImageParams = {
     coin: 'xyz:TSLA',
@@ -42,6 +42,19 @@ describe('buildPerpsShareTree', () => {
         expect(text).toContain('"$412.50"');
         expect(text).toContain('"$421.19"');
         expect(text).toContain('"alice.eth"');
+    });
+
+    it('labels a closed trade by its result and exit price', () => {
+        const open = textOf(buildPerpsShareTree(params, assets));
+        expect(open).toContain('"PNL (ROE)"');
+        expect(open).toContain('"Mark Price"');
+        expect(open).not.toContain('Exit Price');
+
+        const closed = textOf(buildPerpsShareTree({ ...params, closed: true }, assets));
+        expect(closed).toContain('"CLOSED PNL (ROE)"');
+        expect(closed).toContain('"Exit Price"');
+        expect(closed).not.toContain('Mark Price');
+        expect(closed).toContain('"$421.19"');
     });
 
     it('falls back to initials when the icon and the avatar are missing', () => {

@@ -4,8 +4,10 @@ import { useEverSeen } from '@dimensiondev/hooks/useEverSeen';
 import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
 import { UserCheckIcon } from '@dimensiondev/icons/UserCheckIcon';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 import type { Address } from 'viem';
@@ -70,8 +72,12 @@ export const WatchButton = memo(function WatchButton({
 
     if (isMuted) return <ToggleMuteWalletButton isMuted={isMuted} address={address} className={className} />;
 
-    return (
+    // An icon alone does not say what it does: name the action for pointer and assistive tech alike.
+    const actionLabel = isFollowing ? t`Unfollow` : t`Follow`;
+
+    const button = (
         <ClickableButton
+            aria-label={variant === 'icon' ? actionLabel : undefined}
             className={cn(
                 'flex h-8 items-center justify-center rounded-lg text-medium font-semibold transition-all',
                 variantClassName,
@@ -100,5 +106,13 @@ export const WatchButton = memo(function WatchButton({
         >
             {buttonText}
         </ClickableButton>
+    );
+
+    if (variant !== 'icon') return button;
+
+    return (
+        <Tooltip placement="top" content={actionLabel}>
+            {button}
+        </Tooltip>
     );
 });

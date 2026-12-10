@@ -58,6 +58,9 @@ msgstr "Tarifa de servicio"
 msgid "Market order prices cannot be modified."
 msgstr "No se pueden modificar los precios de las órdenes de mercado."
 
+msgid "Leverage for {coinDisplayName} is now {changedLeverage}x isolated, but the order failed: {message}"
+msgstr "El apalancamiento de {coinDisplayName} ahora es {changedLeverage}x aislado, pero la orden falló: {message}"
+
 msgid "In progress"
 msgstr "En curso"
 
@@ -83,7 +86,7 @@ msgid "AHR999 Indicator"
 msgstr "Indicador AHR999"
 
 msgid "Edit & publish"
-msgstr ""
+msgstr "Editar y publicar"
 
 msgid "Get the app"
 msgstr "Descargar la app"
@@ -93,6 +96,9 @@ msgid "Follower"
 msgid_plural "Followers"
 msgstr[0] "Seguidor"
 msgstr[1] "Seguidores"
+
+msgid "Quick amounts"
+msgstr "Importes rápidos"
 
 msgid "Review typed data request"
 msgstr "Revisar solicitud de datos tipados"
@@ -230,6 +236,9 @@ msgstr "Es perezosa"
 
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "Su frase de recuperación es como una contraseña, manténgala en secreto."
+
+msgid "Your open {coinDisplayName} position sets this leverage and margin mode. Change them in Advanced."
+msgstr "Tu posición abierta en {coinDisplayName} determina este apalancamiento y modo de margen. Cámbialos en Avanzado."
 
 msgid "Available to Trade"
 msgstr "Disponible para operar"
@@ -422,6 +431,9 @@ msgstr "Obtener tweet"
 msgid "Pay"
 msgstr "Pagar"
 
+msgid "Est. fees"
+msgstr "Comisiones est."
+
 msgid "Next date"
 msgstr "Fecha siguiente"
 
@@ -440,6 +452,9 @@ msgstr "Solana"
 msgid "No wallet found"
 msgstr "No se encontró la billetera"
 
+msgid "Your position is {leverage}x the amount you put in, so every price move counts {leverage}x toward your result. Isolated margin: only the amount you put in is at risk."
+msgstr "Tu posición es {leverage}x el importe que aportas, así que cada movimiento del precio cuenta {leverage}x en tu resultado. Margen aislado: solo arriesgas el importe que aportas."
+
 msgid "Failed to claim winnings"
 msgstr "Error al reclamar las ganancias"
 
@@ -457,6 +472,9 @@ msgstr "Reclamo solicitado"
 
 msgid "Jump to question"
 msgstr "Ir a la pregunta"
+
+msgid "Your open {coinDisplayName} orders use this leverage and margin mode. Change them in Advanced."
+msgstr "Tus órdenes abiertas en {coinDisplayName} usan este apalancamiento y modo de margen. Cámbialos en Avanzado."
 
 msgid "Sticker"
 msgstr "Pegatina"
@@ -484,6 +502,9 @@ msgstr "Buscar usuarios"
 
 msgid "Confirm to reset PIN code? For your security, this action requires sending a verification code to your recovery email to confirm your identity."
 msgstr "¿Confirmar el restablecimiento del PIN? Por su seguridad, esta acción requiere enviar un código de verificación a su correo de recuperación para confirmar su identidad."
+
+msgid "Max you can lose"
+msgstr "Pérdida máxima"
 
 msgid "The PINs you entered do not match. Please check and try again."
 msgstr "Los PIN ingresados no coinciden. Verifique e inténtelo nuevamente."
@@ -694,6 +715,9 @@ msgstr "Listar habilidades"
 msgid "From Address"
 msgstr "Dirección de origen"
 
+msgid "Order form mode"
+msgstr "Modo del formulario de orden"
+
 msgid "Position closed"
 msgstr "Posición cerrada"
 
@@ -896,6 +920,9 @@ msgstr "Pago con billetera de predicciones"
 
 msgid "Recents"
 msgstr "Recientes"
+
+msgid "Simple"
+msgstr "Simple"
 
 msgid "Used {count} tools"
 msgstr "Usó {count} herramientas"
@@ -1108,6 +1135,9 @@ msgstr "Tamaño"
 
 msgid "Block"
 msgstr "Bloque"
+
+msgid "Positions start at {minimumOrderValue} USDC. At {leverage}x, put in at least {minimumAmount} USDC."
+msgstr "Las posiciones empiezan en {minimumOrderValue} USDC. Con {leverage}x, aporta al menos {minimumAmount} USDC."
 
 msgid "Max"
 msgstr "Máx."
@@ -1329,6 +1359,9 @@ msgstr "Hoy"
 msgid "None"
 msgstr "Ninguno"
 
+msgid "Closes automatically if {coinDisplayName} rises about {move} (to {price})."
+msgstr "Se cierra automáticamente si {coinDisplayName} sube alrededor de un {move} (hasta {price})."
+
 msgid "Your funds are now in your predict wallet."
 msgstr "Sus fondos ya están en su billetera de predicciones."
 
@@ -1354,7 +1387,7 @@ msgid "Sign Transaction"
 msgstr "Firmar transacción"
 
 msgid "Draft"
-msgstr ""
+msgstr "Borrador"
 
 msgid "Domain"
 msgstr "Dominio"
@@ -1545,6 +1578,9 @@ msgstr "Cuenta de perpetuos"
 
 msgid "Next month"
 msgstr "Mes siguiente"
+
+msgid "Leverage for {coinDisplayName} is now {changedLeverage}x isolated, but the order failed."
+msgstr "El apalancamiento de {coinDisplayName} ahora es {changedLeverage}x aislado, pero la orden falló."
 
 msgid "Worked"
 msgstr "Trabajó"
@@ -1755,6 +1791,9 @@ msgstr "Recepción estimada"
 msgid "Recipient"
 msgstr "Destinatario"
 
+msgid "Closes automatically if {coinDisplayName} falls about {move} (to {price})."
+msgstr "Se cierra automáticamente si {coinDisplayName} baja alrededor de un {move} (hasta {price})."
+
 msgid "Upcoming"
 msgstr "Próximos"
 
@@ -1909,6 +1948,9 @@ msgstr "Transferencia rápida con Coinbase"
 msgid "You've hit rock bottom."
 msgstr "Has llegado al fondo."
 
+msgid "This order goes against your open {coinDisplayName} position and reduces it first."
+msgstr "Esta orden va en sentido contrario a tu posición abierta en {coinDisplayName} y primero la reduce."
+
 msgid "View"
 msgstr "Ver"
 
@@ -2020,6 +2062,9 @@ msgstr "Intentar nuevamente"
 
 msgid "Write File"
 msgstr "Escribir archivo"
+
+msgid "Leverage"
+msgstr "Apalancamiento"
 
 msgid "Could not verify your PIN settings. Please try again."
 msgstr "No se pudo verificar la configuración de tu PIN. Inténtalo de nuevo."
@@ -2133,7 +2178,7 @@ msgstr "salida {exitCode}"
 
 #. placeholder {0}: PLATFORM_NAME[platform]
 msgid "Over the {0} limit"
-msgstr ""
+msgstr "Supera el límite de {0}"
 
 msgid "Yes"
 msgstr "Sí"
@@ -2144,9 +2189,6 @@ msgstr "Precio inferior a {0}"
 
 msgid "Hide results"
 msgstr "Ocultar resultados"
-
-msgid "Add USDC to your perps wallet to go long or short on BTC, ETH and more."
-msgstr "Añade USDC a tu billetera de perpetuos para operar en largo o en corto en BTC, ETH y más."
 
 msgid "Failed to cancel TP/SL."
 msgstr "No se pudo cancelar el TP/SL."
@@ -2263,6 +2305,9 @@ msgstr "Mostrar todo"
 msgid "Stop Loss"
 msgstr "Stop Loss"
 
+msgid "Your {coinDisplayName} position could not be loaded, so Simple cannot set leverage safely. Try again later or switch to Advanced."
+msgstr "No se pudo cargar tu posición en {coinDisplayName}, así que Simple no puede ajustar el apalancamiento de forma segura. Inténtalo más tarde o cambia a Avanzado."
+
 msgid "Add"
 msgstr "Agregar"
 
@@ -2300,6 +2345,9 @@ msgstr "Recompensas por actividad"
 
 msgid "Submitting…"
 msgstr "Enviando…"
+
+msgid "Add USDC to your perps wallet to go long or short on crypto like BTC and ETH, and on stocks, indices and commodities such as NVDA, the S&P 500 and gold. These are perpetual contracts that follow the price; you do not own the underlying asset."
+msgstr "Añade USDC a tu billetera de perpetuos para ir en largo o en corto en criptomonedas como BTC y ETH, y en acciones, índices y materias primas como NVDA, el S&P 500 y el oro. Son contratos perpetuos que siguen el precio; no posees el activo subyacente."
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -2947,6 +2995,9 @@ msgstr "Obtener seguidos"
 msgid "Continue with Email"
 msgstr "Continuar con correo electrónico"
 
+msgid "Position size"
+msgstr "Tamaño de la posición"
+
 msgid "Failed to download image. Please try again later."
 msgstr "No se pudo descargar la imagen. Inténtalo de nuevo más tarde."
 
@@ -2989,6 +3040,9 @@ msgstr "Habilitar autenticación"
 
 msgid "Sold"
 msgstr "Vendido"
+
+msgid "Amount you put in"
+msgstr "Importe que aportas"
 
 msgid "Wallet"
 msgstr "Billetera"
@@ -3042,6 +3096,9 @@ msgstr "Mercados de perpetuos"
 
 msgid "Switch tokens"
 msgstr "Intercambiar tokens"
+
+msgid "Advanced"
+msgstr "Avanzado"
 
 msgid "Filter out unusual transfers to wallet"
 msgstr "Filtrar transferencias inusuales a la billetera"
@@ -3228,6 +3285,9 @@ msgstr "Su transacción ha sido completada."
 
 msgid "Made 1 on-chain lookup"
 msgstr "Consultó 1 dato on-chain"
+
+msgid "Up to your perps balance"
+msgstr "Hasta tu saldo de perpetuos"
 
 msgid "Unified Account Ratio"
 msgstr "Ratio de cuenta unificada"
@@ -3424,6 +3484,9 @@ msgstr "Compra rápida"
 
 msgid "Auto Redeem disabled."
 msgstr "Canje automático desactivado."
+
+msgid "{liquidationDistanceLabel} away"
+msgstr "a {liquidationDistanceLabel} de distancia"
 
 msgid "tokens"
 msgstr "tokens"

@@ -57,6 +57,10 @@ interface Props {
     onToggleFavorite: (coin: string) => void;
 }
 
+// Categories shown as chips; every other backend category goes under "More". Stocks is promoted
+// so non-crypto markets are one click away instead of hidden in the menu.
+const PRIMARY_CATEGORIES: ReadonlySet<string> = new Set(['all', HOT_CATEGORY, 'crypto', 'stocks']);
+
 const MARKET_SKELETON_KEYS = ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'] as const;
 
 function getMarketKey(_: number, market: PerpsMarketCellItem) {
@@ -188,8 +192,8 @@ export const PerpsInfoPanel = memo(function PerpsInfoPanel({
     );
 
     const { primaryCategories, moreCategories, selectedMoreCategory } = useMemo(() => {
-        const primary = categories.slice(0, 3);
-        const more = categories.slice(3);
+        const primary = categories.filter(({ value }) => PRIMARY_CATEGORIES.has(value));
+        const more = categories.filter(({ value }) => !PRIMARY_CATEGORIES.has(value));
         return {
             primaryCategories: primary,
             moreCategories: more,

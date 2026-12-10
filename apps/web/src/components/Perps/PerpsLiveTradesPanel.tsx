@@ -1,21 +1,27 @@
 'use client';
 
 import { formatPerpsPrice, formatPerpsSize } from '@dimensiondev/perps-core/utils';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
+import { Switch } from '@dimensiondev/ui/Switch';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
+import { useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import dayjs from 'dayjs';
-import { memo, useMemo } from 'react';
+import { memo, useMemo, useState } from 'react';
 
 import { type PerpsRecentTrade, usePerpsRecentTrades } from '#/components/Perps/hooks/usePerpsRecentTrades.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
-import { formatPerpsMarketUsd } from '#/components/Perps/perpsNumberPresentation.js';
+import { fetchPerpsLeaderboard, PERPS_LEADERBOARD_STALE_MS } from '#/components/Perps/perpsLeaderboardQuery.js';
+import { formatPerpsCompactNumber, formatPerpsMarketUsd } from '#/components/Perps/perpsNumberPresentation.js';
+import { PerpsTraderIdentity } from '#/components/Perps/PerpsTraderIdentity.js';
 import { Link } from '#/esm/Link.js';
+import { buildPerpsLeaderboardRankIndex } from '#/helpers/perps/buildPerpsLeaderboardRankIndex.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 
 interface Props {
@@ -71,16 +77,31 @@ export function computePerpsTradesRatio(trades: PerpsRecentTrade[]): PerpsTrades
     };
 }
 
+/**
+ * A trade at or above this notional is a whale trade: it is marked in the tape and its taker is
+ * looked up as a person. Smaller takers only get a name when they are on the leaderboard, so the
+ * tape does not send a profile lookup for every fill.
+ */
+const PERPS_WHALE_TRADE_USD = 50_000;
+
+function getTradeNotional(trade: PerpsRecentTrade) {
+    const notional = Number(trade.px) * Number(trade.sz);
+    return Number.isFinite(notional) ? notional : 0;
+}
+
 const SKELETON_KEYS = ['tr0', 'tr1', 'tr2', 'tr3', 'tr4', 'tr5', 'tr6', 'tr7'] as const;
 
 const TradeRow = memo(function TradeRow({
     trade,
     coinDisplayName,
     szDecimals,
+    takerRank,
 }: {
     trade: PerpsRecentTrade;
     coinDisplayName: string;
     szDecimals?: number;
+    /** The taker's place on the cached leaderboard; a number, so the memo holds while the tape moves. */
+    takerRank?: number;
 }) {
     const isBuy = trade.side === 'B';
     const priceText = szDecimals === undefined ? trade.px : formatPerpsPrice(trade.px, szDecimals);
@@ -89,6 +110,8 @@ const TradeRow = memo(function TradeRow({
     const notionalText = notional.isFinite() ? formatPerpsMarketUsd(notional).display : undefined;
     const taker = trade.users?.[1];
     const timeText = dayjs(trade.time).format('HH:mm:ss');
+    const isWhale = notional.isFinite() && notional.gte(PERPS_WHALE_TRADE_USD);
+    const showTakerIdentity = !!taker && (isWhale || takerRank !== undefined);
 
     return (
         <div className="flex flex-col gap-0.5 px-3 py-1.5 text-xs leading-4">
@@ -98,6 +121,11 @@ const TradeRow = memo(function TradeRow({
                         {isBuy ? <Trans>Buy</Trans> : <Trans>Sell</Trans>}
                     </span>
                     <span className="font-semibold text-main">${priceText}</span>
+                    {isWhale ? (
+                        <Badge tone="warn" size="sm">
+                            <Trans>Whale</Trans>
+                        </Badge>
+                    ) : null}
                 </div>
                 <span className="text-third">{timeText}</span>
             </div>
@@ -110,12 +138,39 @@ const TradeRow = memo(function TradeRow({
                     <Link
                         href={RouteResolver.perpsProfile(taker)}
                         title={taker}
-                        className="font-medium text-third hover:text-main hover:underline"
+                        className="flex min-w-0 items-center gap-1 font-medium text-third hover:text-main hover:underline"
                     >
-                        {formatAddressEthereum(taker, 4)}
+                        {takerRank !== undefined ? (
+                            <Badge tone="highlight" size="sm" title={t`Hyperliquid PnL leaderboard`}>
+                                #{takerRank}
+                            </Badge>
+                        ) : null}
+                        {showTakerIdentity ? (
+                            <PerpsTraderIdentity address={taker} avatarSize={16} />
+                        ) : (
+                            formatAddressEthereum(taker, 4)
+                        )}
                     </Link>
                 ) : null}
             </div>
+        </div>
+    );
+});
+
+const WhalesOnlyToggle = memo(function WhalesOnlyToggle({
+    checked,
+    onChange,
+}: {
+    checked: boolean;
+    onChange: (checked: boolean) => void;
+}) {
+    const threshold = `$${formatPerpsCompactNumber(PERPS_WHALE_TRADE_USD)}`;
+    return (
+        <div className="flex items-center justify-between gap-2 text-xs leading-4">
+            <span className="text-second">
+                <Trans>Whales only ({threshold}+)</Trans>
+            </span>
+            <Switch size="sm" checked={checked} onChange={onChange} aria-label={t`Show whale trades only`} />
         </div>
     );
 });
@@ -124,6 +179,19 @@ export const PerpsLiveTradesPanel = memo(function PerpsLiveTradesPanel({ coin, s
     const coinDisplayName = toPerpsCoinDisplayName(coin);
     const { trades, isLoading, error, retry } = usePerpsRecentTrades(coin, enabled);
     const ratio = useMemo(() => computePerpsTradesRatio(trades), [trades]);
+    const [whalesOnly, setWhalesOnly] = useState(false);
+    const visibleTrades = useMemo(
+        () => (whalesOnly ? trades.filter((trade) => getTradeNotional(trade) >= PERPS_WHALE_TRADE_USD) : trades),
+        [trades, whalesOnly],
+    );
+    // Same query as the Leaderboard tab: one shared, CDN-cached fetch, never one per trade.
+    const { data: leaderboard } = useQuery({
+        queryKey: ['perps', 'leaderboard'],
+        queryFn: fetchPerpsLeaderboard,
+        staleTime: PERPS_LEADERBOARD_STALE_MS,
+        enabled,
+    });
+    const rankIndex = useMemo(() => buildPerpsLeaderboardRankIndex(leaderboard), [leaderboard]);
 
     if (isLoading && !trades.length) {
         return (
@@ -186,18 +254,27 @@ export const PerpsLiveTradesPanel = memo(function PerpsLiveTradesPanel({ coin, s
                             />
                         ) : null}
                     </div>
+                    <WhalesOnlyToggle checked={whalesOnly} onChange={setWhalesOnly} />
                 </div>
             ) : null}
-            <div className="flex flex-col" role="list" aria-label={t`Recent trades`}>
-                {trades.map((trade) => (
-                    <TradeRow
-                        key={`${trade.tid}-${trade.hash}`}
-                        trade={trade}
-                        coinDisplayName={coinDisplayName}
-                        szDecimals={szDecimals}
-                    />
-                ))}
-            </div>
+            {visibleTrades.length ? (
+                <div className="flex flex-col" role="list" aria-label={t`Recent trades`}>
+                    {visibleTrades.map((trade) => {
+                        const taker = trade.users?.[1];
+                        return (
+                            <TradeRow
+                                key={`${trade.tid}-${trade.hash}`}
+                                trade={trade}
+                                coinDisplayName={coinDisplayName}
+                                szDecimals={szDecimals}
+                                takerRank={taker ? rankIndex.get(taker.toLowerCase()) : undefined}
+                            />
+                        );
+                    })}
+                </div>
+            ) : (
+                <NoResultsFallback size="sm" message={<Trans>No whale trades in the recent tape</Trans>} />
+            )}
         </div>
     );
 });

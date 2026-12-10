@@ -26,10 +26,17 @@ import {
     formatPerpsUsd as formatPerpsUsdValue,
     normalizePerpsSizeInput,
 } from '@dimensiondev/perps-core/utils';
-import { perpsAccountQueryOptions, type PerpsAddress, usePerpsClient } from '@dimensiondev/perps-react';
+import {
+    perpsAccountQueryOptions,
+    type PerpsAddress,
+    perpsOpenOrdersQueryOptions,
+    usePerpsClient,
+} from '@dimensiondev/perps-react';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Badge } from '@dimensiondev/ui/Badge';
+import { FilterChip, FilterChips } from '@dimensiondev/ui/FilterChips';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
@@ -51,6 +58,18 @@ import { usePerpsAccountMode } from '#/components/Perps/PerpsAccountModeGuard.js
 import { getPerpsDirectionalAvailableMargin } from '#/components/Perps/perpsAvailableMargin.js';
 import { toPerpsCoinDisplayName, toPerpsMarketDisplayName, toRawPerpsCoin } from '#/components/Perps/perpsCoin.js';
 import { PerpsPoweredBy } from '#/components/Perps/PerpsPoweredBy.js';
+import {
+    computePerpsSimpleOrder,
+    getPerpsOpenFeeRate,
+    getPerpsSimpleDefaultLeverage,
+} from '#/components/Perps/perpsSimpleOrder.js';
+import { PerpsSimpleSummary, PerpsSimpleTicket } from '#/components/Perps/PerpsSimpleTicket.js';
+import {
+    type PerpsTicketMode,
+    readStoredPerpsTicketMode,
+    resolvePerpsTicketMode,
+    storePerpsTicketMode,
+} from '#/components/Perps/perpsTicketMode.js';
 import {
     isPerpsAccountMissingError,
     resolvePerpsOrderErrorMessage,
@@ -110,6 +129,16 @@ type Sheet = 'margin' | 'leverage' | null;
 
 const DEFAULT_SLIPPAGE = '0.08';
 
+/** The Simple ticket changed the market's leverage, then the order itself failed. */
+class PerpsLeverageChangedError extends Error {
+    constructor(
+        readonly leverage: number,
+        cause: unknown,
+    ) {
+        super(cause instanceof Error ? cause.message : '', { cause });
+    }
+}
+
 export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     coin,
     direction: initialDirection,
@@ -143,14 +172,25 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const [showUnitMenu, setShowUnitMenu] = useState(false);
     const [sizeInput, setSizeInput] = useState(draft?.sizeInput ?? '');
     const [sizePercentage, setSizePercentage] = useState(draft?.sizePercentage ?? 0);
-    const { direction, limitPrice, orderType, setDirection, setLimitPrice, setOrderType } = usePerpsOrderIntentState({
+    const {
+        direction,
+        limitPrice,
+        orderType: selectedOrderType,
+        setDirection,
+        setLimitPrice,
+        setOrderType,
+    } = usePerpsOrderIntentState({
         direction: draft?.direction ?? initialDirection,
         initialLimitPrice: draft?.limitPrice || initialLimitPrice,
         orderType: draft?.orderType ?? initialOrderType,
         requestId,
     });
-    const [reduceOnly, setReduceOnly] = useState(draft?.reduceOnly ?? false);
-    const [hasTpSl, setHasTpSl] = useState(draft?.hasTpSl ?? false);
+    const [selectedReduceOnly, setReduceOnly] = useState(draft?.reduceOnly ?? false);
+    const [selectedHasTpSl, setHasTpSl] = useState(draft?.hasTpSl ?? false);
+    // Simple ticket: the user types the margin ("amount you put in"), not the position size.
+    const [storedTicketMode, setStoredTicketMode] = useState(readStoredPerpsTicketMode);
+    const [simpleAmountInput, setSimpleAmountInput] = useState('');
+    const [simpleLeverageChoice, setSimpleLeverageChoice] = useState<number>();
     const [sheet, setSheet] = useState<Sheet>(null);
     const [depositWaitOver, setDepositWaitOver] = useState(false);
     const [isFavorite, setIsFavorite] = useState(favorite);
@@ -164,10 +204,10 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 sizeInput,
                 sizeUnit,
                 sizePercentage,
-                orderType,
+                orderType: selectedOrderType,
                 limitPrice,
-                reduceOnly,
-                hasTpSl,
+                reduceOnly: selectedReduceOnly,
+                hasTpSl: selectedHasTpSl,
                 takeProfitPrice: tpField.priceDisplay,
                 stopLossPrice: slField.priceDisplay,
                 tpSlMethod: tpField.method,
@@ -182,6 +222,41 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         ...perpsAccountQueryOptions(client, queryAddress, dex),
         enabled: Boolean(perpsAddress && dex !== undefined),
     });
+
+    const openOrders = useQuery({
+        ...perpsOpenOrdersQueryOptions(client, queryAddress, dex),
+        enabled: Boolean(perpsAddress && dex !== undefined),
+    });
+    // The Simple ticket may only change leverage once it knows the user holds nothing in this market:
+    // both the positions and the resting orders have loaded, and the last load did not fail.
+    const isMarketKnown = account.status === 'success' && openOrders.status === 'success';
+    const isTrading =
+        account.data && openOrders.data
+            ? account.data.assetPositions.length > 0 || openOrders.data.length > 0
+            : undefined;
+
+    // An intent for a limit order (a price picked from the order book, or a draft left on a limit
+    // order) shows the Advanced ticket, whatever the stored mode, until the user picks a mode for it.
+    const intentKey = `${openId ?? ''}|${requestId ?? ''}|${initialOrderType}|${initialLimitPrice ?? ''}`;
+    const isLimitIntent = initialOrderType === 'limit' || Boolean(initialLimitPrice) || draft?.orderType === 'limit';
+    const [modePickedForIntent, setModePickedForIntent] = useState<string | null>(null);
+    const ticketMode = resolvePerpsTicketMode({
+        stored: storedTicketMode,
+        isTrading,
+        accountFailed: isTrading === undefined && (account.isError || openOrders.isError),
+        wantsLimitOrder: isLimitIntent && modePickedForIntent !== intentKey,
+    });
+    const isSimple = ticketMode === 'simple';
+    const handleTicketModeChange = (mode: PerpsTicketMode) => {
+        storePerpsTicketMode(mode);
+        setStoredTicketMode(mode);
+        setModePickedForIntent(intentKey);
+    };
+    // The Simple ticket places market orders only, with no reduce-only and no TP/SL; what the
+    // Advanced ticket had selected is kept for when the user switches back.
+    const orderType = isSimple ? 'market' : selectedOrderType;
+    const reduceOnly = !isSimple && selectedReduceOnly;
+    const hasTpSl = !isSimple && selectedHasTpSl;
 
     useEffect(() => {
         markPerpsOrderDraftReturned();
@@ -222,7 +297,30 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const orderPrice = orderType === 'market' ? midPrice : limitPrice;
     const estimatedFillPrice =
         orderType === 'limit' ? resolveEstimatedFillPrice({ direction, limitPrice, markPrice }) : orderPrice;
-    const size = useMemo(() => {
+    const position = account.data?.assetPositions.find(({ position }) => position.coin === rawCoin)?.position;
+    const hasRestingOrder = Boolean(openOrders.data?.some((order) => order.coin === rawCoin));
+    // Simple ticket: a market the user already holds, or has orders resting in, keeps its leverage and
+    // margin mode (changing them would change that position or those orders); otherwise the ticket's
+    // own choice (3x isolated by default) is applied on submit.
+    const simpleLockedBy = position ? 'position' : hasRestingOrder ? 'orders' : null;
+    const simpleLeverage = position
+        ? position.leverage.value
+        : hasRestingOrder
+          ? leverage
+          : Math.min(simpleLeverageChoice ?? getPerpsSimpleDefaultLeverage(maxLeverage), maxLeverage);
+    const simpleMarginMode: MarginMode = position ? position.leverage.type : hasRestingOrder ? marginMode : 'isolated';
+    const effectiveLeverage = isSimple ? simpleLeverage : leverage;
+    const effectiveMarginMode = isSimple ? simpleMarginMode : marginMode;
+    const openFeeRate = getPerpsOpenFeeRate({ isHip3: Boolean(dex), builderFee: feeConfig?.builder?.fee });
+    const simpleOrder = computePerpsSimpleOrder({
+        amount: simpleAmountInput,
+        leverage: simpleLeverage,
+        price: orderPrice,
+        szDecimals: coinInfo?.szDecimals,
+        feeRate: openFeeRate,
+        minimumOrderValue: MIN_HYPERLIQUID_ORDER_VALUE_USDC,
+    });
+    const advancedSize = useMemo(() => {
         if (!coinInfo) return '0';
         const input = new BigNumber(sizeInput || '0');
         const price = new BigNumber(orderPrice || '0');
@@ -230,9 +328,9 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         const amount = sizeUnit === 'USDC' ? input.dividedBy(price) : input;
         return canonicalizePerpsSize(amount, coinInfo.szDecimals);
     }, [coinInfo, orderPrice, sizeInput, sizeUnit]);
-    const position = account.data?.assetPositions.find(({ position }) => position.coin === rawCoin)?.position;
+    const size = isSimple ? simpleOrder.size : advancedSize;
     const positionSize = position?.szi;
-    const positionInMode = position?.leverage.type === marginMode ? position : undefined;
+    const positionInMode = position?.leverage.type === effectiveMarginMode ? position : undefined;
     const isReduceOnlyTooLarge =
         reduceOnly &&
         account.data !== undefined &&
@@ -261,27 +359,26 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         slField.toggleMethod();
     };
     const notional = useMemo(() => new BigNumber(size || '0').multipliedBy(orderPrice || '0'), [orderPrice, size]);
-    const marginRequired = notional.dividedBy(leverage || 1);
+    const marginRequired = notional.dividedBy(effectiveLeverage || 1);
     const canCalculateOrderSummary =
         new BigNumber(size || '0').gt(0) &&
         new BigNumber(orderPrice || '0').gt(0) &&
-        Number.isFinite(leverage) &&
-        leverage > 0;
-    const estimatedLiquidationPrice = useMemo(() => {
+        Number.isFinite(effectiveLeverage) &&
+        effectiveLeverage > 0;
+    const estimatedLiquidationValue = useMemo(() => {
         if (!canCalculateOrderSummary || maxLeverage <= 0) return null;
-        const value = calculateOrderLiquidationPrice({
+        return calculateOrderLiquidationPrice({
             isLong: direction === 'buy',
-            isIsolated: marginMode === 'isolated',
+            isIsolated: effectiveMarginMode === 'isolated',
             entryPrice: estimatedFillPrice!,
             size,
-            leverage,
+            leverage: effectiveLeverage,
             maxLeverage,
             crossAccountValue: crossMargin?.accountValue,
             crossMaintenanceMargin: crossMargin?.maintenanceMargin,
             position: positionInMode,
             marginTiers: coinInfo?.marginTable?.marginTiers,
         });
-        return value && coinInfo ? formatPerpsPrice(value, coinInfo.szDecimals) : null;
     }, [
         canCalculateOrderSummary,
         crossMargin?.accountValue,
@@ -289,14 +386,29 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         positionInMode,
         direction,
         estimatedFillPrice,
-        leverage,
-        marginMode,
+        effectiveLeverage,
+        effectiveMarginMode,
         maxLeverage,
         coinInfo,
         size,
     ]);
+    const estimatedLiquidationPrice =
+        estimatedLiquidationValue && coinInfo ? formatPerpsPrice(estimatedLiquidationValue, coinInfo.szDecimals) : null;
+    // Hyperliquid applies the asset's leverage setting to an order, so the Simple ticket sets it first
+    // when it differs, through the same updateLeverage action as the Advanced leverage sheet.
+    // Never while the market is unknown: a position or resting order not loaded yet would be changed too.
+    const simpleLeverageUpdate =
+        isSimple &&
+        isMarketKnown &&
+        !simpleLockedBy &&
+        coinInfo &&
+        (activeAssetData?.leverage.type !== 'isolated' || activeAssetData.leverage.value !== simpleLeverage)
+            ? { asset: coinInfo.index, isCross: false, leverage: simpleLeverage }
+            : null;
     const hasAvailableBalance = available !== undefined && new BigNumber(available).gt(0);
-    const hasInsufficientMargin = available !== undefined && marginRequired.gt(available);
+    // The Simple ticket also needs the fee to open, the same reserve its Max keeps back.
+    const fundsRequired = isSimple ? simpleOrder.margin.plus(simpleOrder.fee) : marginRequired;
+    const hasInsufficientMargin = available !== undefined && fundsRequired.gt(available);
     useEffect(() => {
         if (!coinInfo) return;
         if (!activeAssetData) {
@@ -333,16 +445,23 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     useEffect(() => {
         amountInputReportedRef.current = false;
     }, [openId]);
+    const amountTelemetryInput = isSimple ? simpleAmountInput : sizeInput;
     useEffect(() => {
-        if (amountInputReportedRef.current || !sizeInput || sizeInput === draft?.sizeInput) return;
-        if (!new BigNumber(sizeInput).gt(0)) return;
+        if (
+            amountInputReportedRef.current ||
+            !amountTelemetryInput ||
+            (!isSimple && amountTelemetryInput === draft?.sizeInput)
+        ) {
+            return;
+        }
+        if (!new BigNumber(amountTelemetryInput).gt(0)) return;
         amountInputReportedRef.current = true;
         capturePerpsWalletEvent(WalletTelemetryEventId.PERPS_ORDER_AMOUNT_INPUT, {
             firefly_wallet_address: perpsAddress,
             token: telemetryToken,
             type: direction,
         });
-    }, [direction, draft?.sizeInput, perpsAddress, sizeInput, telemetryToken]);
+    }, [amountTelemetryInput, direction, draft?.sizeInput, isSimple, perpsAddress, telemetryToken]);
 
     useEffect(() => {
         if (orderType !== 'limit' || !midPrice || !coinInfo) return;
@@ -462,12 +581,13 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 const submitOrderPrice =
                     orderType === 'limit' ? canonicalizePerpsPrice(orderPrice, coinInfo.szDecimals) : orderPrice;
                 if (
-                    (tpField.anchor === 'price' &&
+                    hasTpSl &&
+                    ((tpField.anchor === 'price' &&
                         tpField.price &&
                         !validatePerpsPriceInput(tpField.price, coinInfo.szDecimals)) ||
-                    (slField.anchor === 'price' &&
-                        slField.price &&
-                        !validatePerpsPriceInput(slField.price, coinInfo.szDecimals))
+                        (slField.anchor === 'price' &&
+                            slField.price &&
+                            !validatePerpsPriceInput(slField.price, coinInfo.szDecimals)))
                 ) {
                     throw new Error('Enter a valid take-profit or stop-loss price.');
                 }
@@ -511,23 +631,36 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 }
 
                 const exchange = client.createExchangeClient(walletClient as PerpsWalletClient);
-                const response = await exchange.order(
-                    withPerpsBuilderFee(
-                        buildPerpsOrderRequest({
-                            asset: coinInfo.index,
-                            isLong,
-                            price: submitOrderPrice,
-                            size,
-                            szDecimals: coinInfo.szDecimals,
-                            orderType,
-                            safeType: hasTpSl ? 'tpSl' : reduceOnly ? 'reduceOnly' : 'none',
-                            tpPrice: tpResolution.status === 'valid' ? tpResolution.price : null,
-                            slPrice: slResolution.status === 'valid' ? slResolution.price : null,
-                            slippage: DEFAULT_SLIPPAGE,
-                        }),
-                        feeConfig?.builder,
-                    ),
-                );
+                if (simpleLeverageUpdate) {
+                    await exchange.updateLeverage(simpleLeverageUpdate).catch((error: unknown) => {
+                        const rawMessage = error instanceof Error ? error.message : '';
+                        throw new Error(rawMessage || 'Failed to set leverage.');
+                    });
+                }
+                const response = await exchange
+                    .order(
+                        withPerpsBuilderFee(
+                            buildPerpsOrderRequest({
+                                asset: coinInfo.index,
+                                isLong,
+                                price: submitOrderPrice,
+                                size,
+                                szDecimals: coinInfo.szDecimals,
+                                orderType,
+                                safeType: hasTpSl ? 'tpSl' : reduceOnly ? 'reduceOnly' : 'none',
+                                tpPrice: tpResolution.status === 'valid' ? tpResolution.price : null,
+                                slPrice: slResolution.status === 'valid' ? slResolution.price : null,
+                                slippage: DEFAULT_SLIPPAGE,
+                            }),
+                            feeConfig?.builder,
+                        ),
+                    )
+                    .catch((error: unknown) => {
+                        // The leverage change stands even though the order did not go through.
+                        throw simpleLeverageUpdate
+                            ? new PerpsLeverageChangedError(simpleLeverageUpdate.leverage, error)
+                            : error;
+                    });
                 return {
                     response,
                     orderNotifications: getPerpsOrderNotificationResults(response, true, [
@@ -551,6 +684,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
             clearPerpsOrderDraft();
             setSizeInput('');
             setSizePercentage(0);
+            setSimpleAmountInput('');
             await publishPerpsMutation('place-order', 'success', {
                 coin: context?.coin ?? rawCoin,
                 address: context?.address ?? address ?? undefined,
@@ -575,6 +709,15 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 requestId: context?.requestId,
                 message: message || 'Order failed.',
             });
+            if (error instanceof PerpsLeverageChangedError) {
+                const changedLeverage = error.leverage;
+                enqueueErrorMessage(
+                    message
+                        ? t`Leverage for ${coinDisplayName} is now ${changedLeverage}x isolated, but the order failed: ${message}`
+                        : t`Leverage for ${coinDisplayName} is now ${changedLeverage}x isolated, but the order failed.`,
+                );
+                return;
+            }
             enqueueErrorMessage(message ? t`Order failed: ${message}` : t`Order failed.`);
         },
     });
@@ -655,7 +798,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         kind: 'place-order',
                         coin: pageCoin,
                         direction,
-                        orderType,
+                        orderType: selectedOrderType,
                         requestId: crypto.randomUUID(),
                         ...(openId ? { openId } : {}),
                         ...(pageFavorite === undefined ? {} : { favorite: String(pageFavorite) }),
@@ -663,10 +806,16 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     replace: true,
                 });
             }),
-        [coin, direction, isSubmittingOrder, navigate, openId, orderType],
+        [coin, direction, isSubmittingOrder, navigate, openId, selectedOrderType],
     );
 
+    // A second click while the first one is still on its way (telemetry is awaited before the
+    // mutation starts, so isPending is not set yet) must not place a second order.
+    const submitInFlightRef = useRef(false);
     const handleOrderSubmit = async () => {
+        if (submitInFlightRef.current) return;
+        submitInFlightRef.current = true;
+
         try {
             await capturePerpsWalletEventAndWait(
                 direction === 'buy'
@@ -677,16 +826,22 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     token: telemetryToken,
                     order_type: orderType,
                     price: orderType === 'limit' ? orderPrice : undefined,
-                    leverage: `${leverage}x`,
-                    margin_mode: marginMode,
-                    order_size: `${sizeInput || '0'} ${sizeUnit === 'USDC' ? 'USDC' : coinDisplayName}`,
+                    leverage: `${effectiveLeverage}x`,
+                    margin_mode: effectiveMarginMode,
+                    order_size: isSimple
+                        ? `${simpleOrder.notional.toFixed(2)} USDC`
+                        : `${sizeInput || '0'} ${sizeUnit === 'USDC' ? 'USDC' : coinDisplayName}`,
                     reduce_only: reduceOnly ? 'Y' : 'N',
                     take_profit_price: hasTpSl ? tpField.priceDisplay || undefined : undefined,
                     stop_loss_price: hasTpSl ? slField.priceDisplay || undefined : undefined,
                 },
             );
         } finally {
-            orderMutation.mutate();
+            orderMutation.mutate(undefined, {
+                onSettled: () => {
+                    submitInFlightRef.current = false;
+                },
+            });
         }
     };
 
@@ -697,7 +852,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         !depositWaitOver &&
         draft?.depositedAt !== undefined &&
         !new BigNumber(available).gt(draft.availableBeforeDeposit ?? '0');
-    const marginShortfall = canCalculateOrderSummary ? getPerpsMarginShortfall(marginRequired, available) : null;
+    const marginShortfall = canCalculateOrderSummary ? getPerpsMarginShortfall(fundsRequired, available) : null;
     const showsDepositGate = needsDeposit && !isDepositLanding && !isBlocked;
     const formTelemetryRef = useRef({ firefly_wallet_address: perpsAddress, token: telemetryToken, type: direction });
     formTelemetryRef.current = { firefly_wallet_address: perpsAddress, token: telemetryToken, type: direction };
@@ -722,7 +877,13 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const isBelowMinimumOrderValue = !reduceOnly && notional.gt(0) && notional.lt(minimumOrderValue);
     const firstOrderFeeRate = pendingBuilderFee?.feeRate;
 
+    // Simple waits until it knows the user's position and orders in this market, since it may change
+    // the market's leverage; if they failed to load it does not guess.
+    const isSimpleMarketUnknown = isSimple && !isMarketKnown;
+    const isSimpleMarketFailed = isSimpleMarketUnknown && (account.isError || openOrders.isError);
     const submitDisabled =
+        ticketMode === null ||
+        isSimpleMarketUnknown ||
         orderMutation.isPending ||
         isAccountChecking ||
         isGeoblockLoading ||
@@ -766,20 +927,35 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
             </header>
 
             <main className="no-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto px-4 [&>*]:shrink-0">
-                <div className="grid grid-cols-3 gap-1.5">
-                    <ControlButton onClick={() => setSheet('margin')}>
-                        {marginMode === 'cross' ? <Trans>Cross</Trans> : <Trans>Isolated</Trans>}
-                    </ControlButton>
-                    <ControlButton onClick={() => setSheet('leverage')}>{leverage}x</ControlButton>
-                    <ControlButton icon="switch" onClick={handleOrderTypeChange}>
-                        {orderType === 'market' ? <Trans>Market</Trans> : <Trans>Limit</Trans>}
-                    </ControlButton>
-                </div>
+                <FilterChips animated={false} className="mb-3" aria-label={t`Order form mode`}>
+                    <FilterChip shape="pill" selected={isSimple} onClick={() => handleTicketModeChange('simple')}>
+                        <Trans>Simple</Trans>
+                    </FilterChip>
+                    <FilterChip
+                        shape="pill"
+                        selected={ticketMode === 'advanced'}
+                        onClick={() => handleTicketModeChange('advanced')}
+                    >
+                        <Trans>Advanced</Trans>
+                    </FilterChip>
+                </FilterChips>
+
+                {ticketMode === 'advanced' ? (
+                    <div className="mb-3 grid grid-cols-3 gap-1.5">
+                        <ControlButton onClick={() => setSheet('margin')}>
+                            {marginMode === 'cross' ? <Trans>Cross</Trans> : <Trans>Isolated</Trans>}
+                        </ControlButton>
+                        <ControlButton onClick={() => setSheet('leverage')}>{leverage}x</ControlButton>
+                        <ControlButton icon="switch" onClick={handleOrderTypeChange}>
+                            {orderType === 'market' ? <Trans>Market</Trans> : <Trans>Limit</Trans>}
+                        </ControlButton>
+                    </div>
+                ) : null}
 
                 <div
                     role="tablist"
                     aria-label="Order direction"
-                    className="mt-3 flex rounded-md border border-secondaryLine p-1"
+                    className="flex rounded-md border border-secondaryLine p-1"
                 >
                     <DirectionTab selected={direction === 'buy'} direction="buy" onClick={() => setDirection('buy')}>
                         <Trans>Buy / Long</Trans>
@@ -789,7 +965,43 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     </DirectionTab>
                 </div>
 
-                {orderType === 'limit' ? (
+                {isSimple ? (
+                    <PerpsSimpleTicket
+                        coinDisplayName={coinDisplayName}
+                        direction={direction}
+                        amount={simpleAmountInput}
+                        onAmountChange={setSimpleAmountInput}
+                        available={available}
+                        onDeposit={() => void handleOpenDeposit()}
+                        feeRate={openFeeRate}
+                        leverage={simpleLeverage}
+                        marginMode={simpleMarginMode}
+                        maxLeverage={maxLeverage}
+                        price={orderPrice}
+                        szDecimals={coinInfo?.szDecimals}
+                        lockedBy={simpleLockedBy}
+                        positionIsLong={position ? new BigNumber(position.szi).gt(0) : undefined}
+                        onLeverageChange={setSimpleLeverageChoice}
+                        order={simpleOrder}
+                        minimumOrderValue={minimumOrderValue}
+                        disabled={!coinInfo}
+                    />
+                ) : null}
+                {isSimpleMarketFailed ? (
+                    <p role="alert" className="mt-2 text-xs text-danger">
+                        <Trans>
+                            Your {coinDisplayName} position could not be loaded, so Simple cannot set leverage safely.
+                            Try again later or switch to Advanced.
+                        </Trans>
+                    </p>
+                ) : null}
+                {ticketMode === null ? (
+                    <div className="flex justify-center py-10">
+                        <LoadingIcon size="lg" />
+                    </div>
+                ) : null}
+
+                {ticketMode === 'advanced' && orderType === 'limit' ? (
                     <label className="mt-3 flex h-10 items-center rounded-md border border-secondaryLine px-2 focus-within:border-highlight">
                         <span className="sr-only">
                             <Trans>Limit price</Trans>
@@ -826,148 +1038,166 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     </label>
                 ) : null}
 
-                <label className="relative mt-3 flex h-10 items-center rounded-md border border-secondaryLine px-2 focus-within:border-highlight">
-                    <span className="sr-only">
-                        <Trans>Size</Trans>
-                    </span>
-                    <input
-                        value={sizeInput}
-                        disabled={!coinInfo}
-                        onChange={(event) => handleSizeInput(event.target.value)}
-                        onBlur={() => {
-                            if (!sizeInput || !coinInfo) return;
-                            setSizeInput(
-                                sizeUnit === 'USDC'
-                                    ? new BigNumber(sizeInput).toFixed(2, BigNumber.ROUND_DOWN)
-                                    : canonicalizePerpsSize(sizeInput, coinInfo.szDecimals),
-                            );
-                        }}
-                        inputMode="decimal"
-                        placeholder={t`Size`}
-                        className="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-sm text-main shadow-none outline-none ring-0 placeholder:text-third focus:border-0 focus:outline-none focus:ring-0"
-                    />
-                    <button
-                        type="button"
-                        className="flex items-center gap-1 text-xs font-medium"
-                        onClick={() => setShowUnitMenu((value) => !value)}
-                    >
-                        {sizeUnit === 'USDC' ? 'USDC' : coinDisplayName}
-                        <ChevronDownIcon className="size-3.5" />
-                    </button>
-                    {showUnitMenu ? (
-                        <div className="absolute right-0 top-11 z-30 w-16 overflow-hidden rounded-md bg-primaryBottom py-1 shadow-[0_8px_64px_rgba(0,0,0,0.1)] dark:shadow-none">
+                {ticketMode === 'advanced' ? (
+                    <>
+                        <label className="relative mt-3 flex h-10 items-center rounded-md border border-secondaryLine px-2 focus-within:border-highlight">
+                            <span className="sr-only">
+                                <Trans>Size</Trans>
+                            </span>
+                            <input
+                                value={sizeInput}
+                                disabled={!coinInfo}
+                                onChange={(event) => handleSizeInput(event.target.value)}
+                                onBlur={() => {
+                                    if (!sizeInput || !coinInfo) return;
+                                    setSizeInput(
+                                        sizeUnit === 'USDC'
+                                            ? new BigNumber(sizeInput).toFixed(2, BigNumber.ROUND_DOWN)
+                                            : canonicalizePerpsSize(sizeInput, coinInfo.szDecimals),
+                                    );
+                                }}
+                                inputMode="decimal"
+                                placeholder={t`Size`}
+                                className="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-sm text-main shadow-none outline-none ring-0 placeholder:text-third focus:border-0 focus:outline-none focus:ring-0"
+                            />
                             <button
                                 type="button"
-                                className="h-9 w-full text-sm font-semibold"
-                                onClick={() => selectSizeUnit('USDC')}
+                                className="flex items-center gap-1 text-xs font-medium"
+                                onClick={() => setShowUnitMenu((value) => !value)}
                             >
-                                USDC
+                                {sizeUnit === 'USDC' ? 'USDC' : coinDisplayName}
+                                <ChevronDownIcon className="size-3.5" />
                             </button>
+                            {showUnitMenu ? (
+                                <div className="absolute right-0 top-11 z-30 w-16 overflow-hidden rounded-md bg-primaryBottom py-1 shadow-[0_8px_64px_rgba(0,0,0,0.1)] dark:shadow-none">
+                                    <button
+                                        type="button"
+                                        className="h-9 w-full text-sm font-semibold"
+                                        onClick={() => selectSizeUnit('USDC')}
+                                    >
+                                        USDC
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="h-9 w-full text-sm font-semibold"
+                                        onClick={() => selectSizeUnit('coin')}
+                                    >
+                                        {coinDisplayName}
+                                    </button>
+                                </div>
+                            ) : null}
+                        </label>
+
+                        <SizeSlider value={sizePercentage} onChange={handlePercentage} />
+
+                        <div className="mt-2 flex h-6 items-center justify-between text-sm">
+                            <span className="text-second">
+                                <Trans>Available to Trade</Trans>
+                            </span>
                             <button
                                 type="button"
-                                className="h-9 w-full text-sm font-semibold"
-                                onClick={() => selectSizeUnit('coin')}
+                                className="flex items-center gap-1 font-medium"
+                                onClick={() => void handleOpenDeposit()}
                             >
-                                {coinDisplayName}
+                                {available === undefined ? '--' : formatPerpsUsdValue(available)}{' '}
+                                <AddCircleIcon className="size-3 text-highlight" />
                             </button>
                         </div>
-                    ) : null}
-                </label>
 
-                <SizeSlider value={sizePercentage} onChange={handlePercentage} />
+                        {isBelowMinimumOrderValue ? (
+                            <p className="mt-1 text-xs text-warn">
+                                <Trans>Minimum order value is {minimumOrderValue} USDC.</Trans>
+                            </p>
+                        ) : null}
 
-                <div className="mt-2 flex h-6 items-center justify-between text-sm">
-                    <span className="text-second">
-                        <Trans>Available to Trade</Trans>
-                    </span>
-                    <button
-                        type="button"
-                        className="flex items-center gap-1 font-medium"
-                        onClick={() => void handleOpenDeposit()}
-                    >
-                        {available === undefined ? '--' : formatPerpsUsdValue(available)}{' '}
-                        <AddCircleIcon className="size-3 text-highlight" />
-                    </button>
-                </div>
-
-                {isBelowMinimumOrderValue ? (
-                    <p className="mt-1 text-xs text-warn">
-                        <Trans>Minimum order value is {minimumOrderValue} USDC.</Trans>
-                    </p>
-                ) : null}
-
-                <div className="mt-4 space-y-1">
-                    {/* Reduce Only means nothing without a position in this market to reduce. */}
-                    {position || reduceOnly ? (
-                        <CheckboxRow
-                            checked={reduceOnly}
-                            onChange={(checked) => {
-                                setReduceOnly(checked);
-                                if (checked) setHasTpSl(false);
-                            }}
-                        >
-                            <Trans>Reduce Only</Trans>
-                        </CheckboxRow>
-                    ) : null}
-                    <CheckboxRow
-                        checked={hasTpSl}
-                        onChange={(checked) => {
-                            setHasTpSl(checked);
-                            if (checked) setReduceOnly(false);
-                        }}
-                    >
-                        <Trans>Take Profit / Stop Loss</Trans>
-                    </CheckboxRow>
-                </div>
-
-                {hasTpSl && coinInfo ? (
-                    <div className="mt-3 space-y-1.5">
-                        <div className="grid grid-cols-2 gap-2">
-                            <CompactPriceField
-                                placeholder={t`TP Price`}
-                                value={tpField.priceDisplay}
-                                szDecimals={coinInfo.szDecimals}
-                                onChange={tpField.changePrice}
-                            />
-                            <GainField
-                                placeholder={t`Gain`}
-                                value={tpField.gainDisplay}
-                                method={tpField.method}
-                                onChange={tpField.changeGain}
-                                onToggleMethod={toggleTpSlMethod}
-                            />
+                        <div className="mt-4 space-y-1">
+                            {/* Reduce Only means nothing without a position in this market to reduce. */}
+                            {position || reduceOnly ? (
+                                <CheckboxRow
+                                    checked={reduceOnly}
+                                    onChange={(checked) => {
+                                        setReduceOnly(checked);
+                                        if (checked) setHasTpSl(false);
+                                    }}
+                                >
+                                    <Trans>Reduce Only</Trans>
+                                </CheckboxRow>
+                            ) : null}
+                            <CheckboxRow
+                                checked={hasTpSl}
+                                onChange={(checked) => {
+                                    setHasTpSl(checked);
+                                    if (checked) setReduceOnly(false);
+                                }}
+                            >
+                                <Trans>Take Profit / Stop Loss</Trans>
+                            </CheckboxRow>
                         </div>
-                        <div className="grid grid-cols-2 gap-2">
-                            <CompactPriceField
-                                placeholder={t`SL Price`}
-                                value={slField.priceDisplay}
-                                szDecimals={coinInfo.szDecimals}
-                                onChange={slField.changePrice}
-                            />
-                            <GainField
-                                placeholder={t`Loss`}
-                                value={slField.gainDisplay}
-                                method={slField.method}
-                                onChange={slField.changeGain}
-                                onToggleMethod={toggleTpSlMethod}
-                            />
-                        </div>
-                    </div>
+
+                        {hasTpSl && coinInfo ? (
+                            <div className="mt-3 space-y-1.5">
+                                <div className="grid grid-cols-2 gap-2">
+                                    <CompactPriceField
+                                        placeholder={t`TP Price`}
+                                        value={tpField.priceDisplay}
+                                        szDecimals={coinInfo.szDecimals}
+                                        onChange={tpField.changePrice}
+                                    />
+                                    <GainField
+                                        placeholder={t`Gain`}
+                                        value={tpField.gainDisplay}
+                                        method={tpField.method}
+                                        onChange={tpField.changeGain}
+                                        onToggleMethod={toggleTpSlMethod}
+                                    />
+                                </div>
+                                <div className="grid grid-cols-2 gap-2">
+                                    <CompactPriceField
+                                        placeholder={t`SL Price`}
+                                        value={slField.priceDisplay}
+                                        szDecimals={coinInfo.szDecimals}
+                                        onChange={slField.changePrice}
+                                    />
+                                    <GainField
+                                        placeholder={t`Loss`}
+                                        value={slField.gainDisplay}
+                                        method={slField.method}
+                                        onChange={slField.changeGain}
+                                        onToggleMethod={toggleTpSlMethod}
+                                    />
+                                </div>
+                            </div>
+                        ) : null}
+                    </>
                 ) : null}
 
                 <div className="mt-auto space-y-2 pb-4 pt-8 text-sm">
-                    <SummaryRow
-                        label={<Trans>Est. Liquidation</Trans>}
-                        value={estimatedLiquidationPrice ? `$${estimatedLiquidationPrice}` : 'N/A'}
-                    />
-                    <SummaryRow
-                        label={<Trans>Order Value</Trans>}
-                        value={canCalculateOrderSummary ? formatPerpsUsdValue(notional) : '-'}
-                    />
-                    <SummaryRow
-                        label={<Trans>Margin Required</Trans>}
-                        value={canCalculateOrderSummary ? formatPerpsUsdValue(marginRequired) : '-'}
-                    />
+                    {isSimple ? (
+                        <PerpsSimpleSummary
+                            coinDisplayName={coinDisplayName}
+                            isLong={direction === 'buy'}
+                            order={simpleOrder}
+                            marginMode={simpleMarginMode}
+                            referencePrice={estimatedFillPrice}
+                            liquidationPrice={estimatedLiquidationValue}
+                            szDecimals={coinInfo?.szDecimals}
+                        />
+                    ) : ticketMode === 'advanced' ? (
+                        <>
+                            <SummaryRow
+                                label={<Trans>Est. Liquidation</Trans>}
+                                value={estimatedLiquidationPrice ? `$${estimatedLiquidationPrice}` : 'N/A'}
+                            />
+                            <SummaryRow
+                                label={<Trans>Order Value</Trans>}
+                                value={canCalculateOrderSummary ? formatPerpsUsdValue(notional) : '-'}
+                            />
+                            <SummaryRow
+                                label={<Trans>Margin Required</Trans>}
+                                value={canCalculateOrderSummary ? formatPerpsUsdValue(marginRequired) : '-'}
+                            />
+                        </>
+                    ) : null}
                     {needsDeposit && !isDepositLanding && marginShortfall && !isBlocked ? (
                         <p className="text-xs text-second">
                             <Trans>You need {formatPerpsUsdValue(marginShortfall)} more to place this order.</Trans>
@@ -991,7 +1221,8 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     type="button"
                     disabled={
                         needsDeposit
-                            ? isDepositLanding ||
+                            ? ticketMode === null ||
+                              isDepositLanding ||
                               orderMutation.isPending ||
                               isAccountChecking ||
                               isGeoblockLoading ||

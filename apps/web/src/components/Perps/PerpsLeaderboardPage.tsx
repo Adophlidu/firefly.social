@@ -10,15 +10,17 @@ import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { cn } from '@dimensiondev/utils/cn';
-import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
 import { memo } from 'react';
+import type { Address } from 'viem';
 
 import { fetchPerpsLeaderboard, PERPS_LEADERBOARD_STALE_MS } from '#/components/Perps/perpsLeaderboardQuery.js';
 import { formatPerpsMarketUsd } from '#/components/Perps/perpsNumberPresentation.js';
+import { PerpsTraderIdentity } from '#/components/Perps/PerpsTraderIdentity.js';
+import { WatchButton } from '#/components/Profile/WatchButton.js';
 import { Link } from '#/esm/Link.js';
 import type {
     PerpsLeaderboardSort,
@@ -26,6 +28,7 @@ import type {
     PerpsLeaderboardWindow,
 } from '#/helpers/perps/buildPerpsLeaderboard.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
 
 const SKELETON_KEYS = ['t0', 't1', 't2', 't3', 't4', 't5', 't6', 't7'] as const;
 
@@ -69,9 +72,11 @@ interface TraderRowProps {
     trader: PerpsLeaderboardTrader;
     window: PerpsLeaderboardWindow;
     sort: PerpsLeaderboardSort;
+    /** Signed-in viewers get a Follow control at the end of the row. */
+    showFollow: boolean;
 }
 
-const TraderRow = memo(function TraderRow({ rank, trader, window, sort }: TraderRowProps) {
+const TraderRow = memo(function TraderRow({ rank, trader, window, sort, showFollow }: TraderRowProps) {
     const { pnl, roi, volume } = trader.performances[window];
     const pnlText = formatSignedUsd(pnl);
     const roiText = formatPerpsPercent(roi * 100, { signed: true });
@@ -79,18 +84,24 @@ const TraderRow = memo(function TraderRow({ rank, trader, window, sort }: Trader
     const medal = getMedalIcon(rank);
     const isVolumeSort = sort === 'volume';
 
-    return (
+    const link = (
         <Link
             href={RouteResolver.perpsProfile(trader.address)}
             title={trader.address}
-            className="flex items-center gap-2 px-4 py-3 text-sm transition-colors hover:bg-bg"
+            className={cn(
+                'flex min-w-0 flex-1 items-center gap-2 py-3 pl-4 text-sm',
+                showFollow ? 'pr-2' : 'pr-4 transition-colors hover:bg-bg',
+            )}
         >
             <span className="w-[30px] shrink-0 text-sm font-bold tabular-nums leading-5 text-main">{rank}</span>
             <div className="flex min-w-0 flex-1 items-center gap-1.5">
                 {medal}
-                <span className="truncate font-semibold leading-5 text-main">
-                    {trader.displayName ?? formatAddressEthereum(trader.address, 4)}
-                </span>
+                <PerpsTraderIdentity
+                    address={trader.address}
+                    fallbackName={trader.displayName}
+                    avatarSize={24}
+                    nameClassName="font-semibold leading-5 text-main"
+                />
             </div>
             {/* Narrow mobile layout: stack primary metric over secondary */}
             <div className="flex shrink-0 flex-col items-end whitespace-nowrap tabular-nums md:hidden">
@@ -134,6 +145,16 @@ const TraderRow = memo(function TraderRow({ rank, trader, window, sort }: Trader
             </div>
         </Link>
     );
+
+    if (!showFollow) return link;
+
+    // The Follow button sits beside the link, not inside it: a button in an anchor would also navigate.
+    return (
+        <div className="flex items-center transition-colors hover:bg-bg">
+            {link}
+            <WatchButton variant="icon" address={trader.address as Address} className="mr-4 shrink-0" />
+        </div>
+    );
 });
 
 /**
@@ -143,6 +164,7 @@ const TraderRow = memo(function TraderRow({ rank, trader, window, sort }: Trader
 export const PerpsLeaderboardPage = memo(function PerpsLeaderboardPage() {
     const [window, setWindow] = useQueryState('window', windowParser);
     const [sort, setSort] = useQueryState('sort', sortParser);
+    const isLogin = useIsLogin();
     const { data, isPending, isError } = useQuery({
         queryKey: ['perps', 'leaderboard'],
         queryFn: fetchPerpsLeaderboard,
@@ -228,6 +250,8 @@ export const PerpsLeaderboardPage = memo(function PerpsLeaderboardPage() {
                                 <Trans>Volume</Trans>
                             </span>
                         </ClickableButton>
+                        {/* Keeps the sort labels over their columns when rows end with a Follow button. */}
+                        {isLogin ? <span aria-hidden className="hidden w-[34px] shrink-0 md:block" /> : null}
                     </div>
                 </div>
                 {isRoiSort ? (
@@ -259,6 +283,7 @@ export const PerpsLeaderboardPage = memo(function PerpsLeaderboardPage() {
                             trader={data.traders[index]}
                             window={window}
                             sort={sort}
+                            showFollow={isLogin}
                         />
                     ))}
                 </div>

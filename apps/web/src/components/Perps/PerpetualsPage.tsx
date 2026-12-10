@@ -58,6 +58,7 @@ import {
 } from '#/components/Perps/perpsAccountTab.js';
 import { PerpsChart } from '#/components/Perps/PerpsChart.js';
 import { PerpsCompactLeaderboard } from '#/components/Perps/PerpsCompactLeaderboard.js';
+import { PerpsFundingPopover, PerpsFundingSheet } from '#/components/Perps/PerpsFundingPanel.js';
 import { PerpsGlobalSearch } from '#/components/Perps/PerpsGlobalSearch.js';
 import { PerpsHotMarkets } from '#/components/Perps/PerpsHotMarkets.js';
 import { fetchPerpsHotMarkets, PERPS_HOT_MARKETS_REFRESH_MS } from '#/components/Perps/perpsHotMarketsQuery.js';
@@ -137,13 +138,7 @@ function formatFundingCountdown(now: number) {
     return [hours, minutes, seconds].map((value) => value.toString().padStart(2, '0')).join(':');
 }
 
-const PerpsFundingMetric = memo(function PerpsFundingMetric({
-    funding,
-    isLoading,
-}: {
-    funding?: string;
-    isLoading: boolean;
-}) {
+function useFundingCountdown() {
     const [countdown, setCountdown] = useState('--:--:--');
 
     useEffect(() => {
@@ -172,33 +167,56 @@ const PerpsFundingMetric = memo(function PerpsFundingMetric({
         };
     }, []);
 
+    return countdown;
+}
+
+const PerpsFundingMetric = memo(function PerpsFundingMetric({
+    coin,
+    funding,
+    address,
+    isLoading,
+}: {
+    coin: string;
+    funding?: string;
+    address?: PerpsAddress;
+    isLoading: boolean;
+}) {
+    const countdown = useFundingCountdown();
     const rate = new BigNumber(funding ?? '');
     const hasRate = rate.isFinite();
     const rateText = formatPerpsFunding(funding);
 
     return (
-        <PerpsMetric
-            label={<Trans>Funding/Countdown</Trans>}
-            value={
-                <>
-                    {isLoading ? (
-                        <Skeleton className="h-5 w-12" />
-                    ) : (
-                        <span className={hasRate ? (rate.gte(0) ? 'text-success' : 'text-fail') : undefined}>
-                            <PerpsRollingNumber value={rateText} numericValue={funding} />
-                        </span>
-                    )}
-                    <span>{countdown}</span>
-                </>
-            }
-            valueClassName="flex items-center gap-1"
-            helpLabel={t`About Funding`}
-            description={<Trans>The current hourly funding rate paid between long and short positions.</Trans>}
+        <PerpsFundingPopover
+            coin={coin}
+            funding={funding}
+            countdown={countdown}
+            address={address}
+            renderMetric={(trigger) => (
+                <PerpsMetric
+                    label={trigger}
+                    value={
+                        <>
+                            {isLoading ? (
+                                <Skeleton className="h-5 w-12" />
+                            ) : (
+                                <span className={hasRate ? (rate.gte(0) ? 'text-success' : 'text-fail') : undefined}>
+                                    <PerpsRollingNumber value={rateText} numericValue={funding} />
+                                </span>
+                            )}
+                            <span>{countdown}</span>
+                        </>
+                    }
+                    valueClassName="flex items-center gap-1"
+                />
+            )}
         />
     );
 });
 
 interface PerpsMarketDetailsProps {
+    coin: string;
+    address?: PerpsAddress;
     mark: string;
     oracle: string;
     volume: ReturnType<typeof formatPerpsMarketUsd>;
@@ -209,6 +227,8 @@ interface PerpsMarketDetailsProps {
 }
 
 const PerpsMarketDetails = memo(function PerpsMarketDetails({
+    coin,
+    address,
     mark,
     oracle,
     volume,
@@ -217,33 +237,8 @@ const PerpsMarketDetails = memo(function PerpsMarketDetails({
     description,
     isDescriptionLoading,
 }: PerpsMarketDetailsProps) {
-    const [countdown, setCountdown] = useState('--:--:--');
-
-    useEffect(() => {
-        const updateCountdown = () => setCountdown(formatFundingCountdown(Date.now()));
-        updateCountdown();
-        let timer: ReturnType<typeof setInterval> | null = setInterval(updateCountdown, 1_000);
-
-        const handleVisibilityChange = () => {
-            if (document.hidden) {
-                if (timer !== null) {
-                    clearInterval(timer);
-                    timer = null;
-                }
-            } else {
-                if (timer === null) {
-                    updateCountdown();
-                    timer = setInterval(updateCountdown, 1_000);
-                }
-            }
-        };
-
-        document.addEventListener('visibilitychange', handleVisibilityChange);
-        return () => {
-            document.removeEventListener('visibilitychange', handleVisibilityChange);
-            if (timer !== null) clearInterval(timer);
-        };
-    }, []);
+    const countdown = useFundingCountdown();
+    const [fundingOpen, setFundingOpen] = useState(false);
 
     const rate = new BigNumber(funding ?? '');
     const hasRate = rate.isFinite();
@@ -273,6 +268,19 @@ const PerpsMarketDetails = memo(function PerpsMarketDetails({
                     </div>
                 ))}
             </dl>
+            <div className="px-3 pt-3">
+                <ActionButton variant="secondary" size="sm" onClick={() => setFundingOpen(true)}>
+                    <Trans>Funding details</Trans>
+                </ActionButton>
+            </div>
+            <PerpsFundingSheet
+                open={fundingOpen}
+                onClose={() => setFundingOpen(false)}
+                coin={coin}
+                funding={funding}
+                countdown={countdown}
+                address={address}
+            />
             {isDescriptionLoading ? (
                 <div className={styles.marketDescriptionLoading} aria-label={t`Loading contract overview`}>
                     <span />
@@ -1023,6 +1031,8 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                                 </div>
                                 <div className={cn(styles.fundingMetric, 'shrink-0')}>
                                     <PerpsFundingMetric
+                                        coin={rawCoin}
+                                        address={accountAddress}
                                         funding={coinInfo?.assetCtx?.funding}
                                         isLoading={isMarketLoading}
                                     />
@@ -1220,6 +1230,8 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                                     )}
                                 >
                                     <PerpsMarketDetails
+                                        coin={rawCoin}
+                                        address={accountAddress}
                                         mark={metricValues.mark}
                                         oracle={metricValues.oracle}
                                         volume={metricValues.volume}

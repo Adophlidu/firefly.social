@@ -41,6 +41,9 @@ describe('PerpsFundingGuide', () => {
         });
 
         expect(container!.textContent).toContain('Perpetuals on Hyperliquid');
+        // Stocks, indices and commodities are HIP-3 perps: the copy must not suggest owning them.
+        expect(container!.textContent).toContain('stocks, indices and commodities');
+        expect(container!.textContent).toContain('you do not own the underlying asset');
 
         const cryptoButton = [...container!.querySelectorAll('button')].find((button) =>
             button.textContent?.includes('Deposit via Crypto Address'),

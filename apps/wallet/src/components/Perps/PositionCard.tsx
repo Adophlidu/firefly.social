@@ -5,6 +5,7 @@ import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { selectPerpsPositionTpslOrders } from '@dimensiondev/perps/selectPerpsPositionTpslOrders';
 import {
+    formatPerpsPercent,
     formatPerpsPrice,
     formatPerpsReturnOnEquity,
     formatPerpsSize,
@@ -28,6 +29,10 @@ import {
 import { openPerpsMarketOnWeb } from '#/components/Perps/openPerpsMarketOnWeb.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/perpsCoin.js';
 import { PerpsIntentButton } from '#/components/Perps/PerpsIntentButton.js';
+import {
+    getPerpsLiquidationDistancePercent,
+    getPerpsLiquidationDistanceTone,
+} from '#/components/Perps/perpsLiquidationDistance.js';
 
 type Position = ClearinghouseStateResponse['assetPositions'][number]['position'];
 
@@ -96,6 +101,15 @@ export const PositionCard = memo(function PositionCard({
     const positionId = position.coin;
     const [collapsed, setCollapsed] = useState(defaultCollapsed);
     const [sizeInUsd, setSizeInUsd] = useState(false);
+    const currentMarkPrice = positionMarkPrice(markPrice, position);
+    const liquidationDistance = getPerpsLiquidationDistancePercent({
+        referencePrice: currentMarkPrice,
+        liquidationPrice: position.liquidationPx,
+        isLong,
+    });
+    const liquidationDistanceLabel = liquidationDistance
+        ? formatPerpsPercent(liquidationDistance, { decimalPlaces: 1 })
+        : undefined;
 
     return (
         <article className="ui-v2 rounded-2xl bg-ui-v2-surface-base p-3 text-main">
@@ -245,13 +259,24 @@ export const PositionCard = memo(function PositionCard({
                         />
                         <PositionMetric
                             label={<Trans>Mark Price</Trans>}
-                            value={formatPerpsPrice(positionMarkPrice(markPrice, position), szDecimals)}
+                            value={formatPerpsPrice(currentMarkPrice, szDecimals)}
                         />
                         <PositionMetric
                             align="right"
                             label={<Trans>Liq. Price</Trans>}
                             value={
-                                position.liquidationPx ? formatPerpsPrice(position.liquidationPx, szDecimals) : 'N/A'
+                                position.liquidationPx ? (
+                                    <span className="flex flex-col items-end gap-0.5">
+                                        {formatPerpsPrice(position.liquidationPx, szDecimals)}
+                                        {liquidationDistance && liquidationDistanceLabel ? (
+                                            <Badge tone={getPerpsLiquidationDistanceTone(liquidationDistance)}>
+                                                <Trans>{liquidationDistanceLabel} away</Trans>
+                                            </Badge>
+                                        ) : null}
+                                    </span>
+                                ) : (
+                                    'N/A'
+                                )
                             }
                         />
                     </div>

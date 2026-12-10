@@ -22,6 +22,7 @@ const ShareImageParamsSchema = z.object({
     roe: z.number().finite(),
     entryPrice: Price,
     markPrice: Price,
+    closed: z.boolean().optional(),
     identity: z.object({
         displayName: z.string().min(1).max(300),
         avatarUrl: z.string().max(2048).optional(),

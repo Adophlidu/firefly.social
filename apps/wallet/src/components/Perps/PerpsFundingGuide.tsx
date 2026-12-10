@@ -22,7 +22,13 @@ export const PerpsFundingGuide = memo(function PerpsFundingGuide({ onBack, onFun
             }
             icon={<FundingGuideIcon width={81} height={81} />}
             title={<Trans>Perpetuals on Hyperliquid</Trans>}
-            description={<Trans>Add USDC to your perps wallet to go long or short on BTC, ETH and more.</Trans>}
+            description={
+                <Trans>
+                    Add USDC to your perps wallet to go long or short on crypto like BTC and ETH, and on stocks, indices
+                    and commodities such as NVDA, the S&P 500 and gold. These are perpetual contracts that follow the
+                    price; you do not own the underlying asset.
+                </Trans>
+            }
             primary={{ label: <Trans>Deposit Now</Trans>, onClick: onFund }}
             secondary={{ label: <Trans>Deposit via Crypto Address</Trans>, onClick: onDepositViaCrypto }}
         />

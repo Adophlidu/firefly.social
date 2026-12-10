@@ -57,6 +57,9 @@ msgstr "服務費"
 msgid "Market order prices cannot be modified."
 msgstr "市價單價格無法修改。"
 
+msgid "Leverage for {coinDisplayName} is now {changedLeverage}x isolated, but the order failed: {message}"
+msgstr "{coinDisplayName} 的槓桿已改為 {changedLeverage}x 逐倉，但下單失敗：{message}"
+
 msgid "In progress"
 msgstr "進行中"
 
@@ -82,7 +85,7 @@ msgid "AHR999 Indicator"
 msgstr "AHR999 指標"
 
 msgid "Edit & publish"
-msgstr ""
+msgstr "編輯並發佈"
 
 msgid "Get the app"
 msgstr "下載 App"
@@ -91,6 +94,9 @@ msgstr "下載 App"
 msgid "Follower"
 msgid_plural "Followers"
 msgstr[0] "追蹤者"
+
+msgid "Quick amounts"
+msgstr "快捷金額"
 
 msgid "Review typed data request"
 msgstr "審核型別化資料請求"
@@ -228,6 +234,9 @@ msgstr "敷衍了事"
 
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "助記詞等同於最高控制權限，請嚴格保密。"
+
+msgid "Your open {coinDisplayName} position sets this leverage and margin mode. Change them in Advanced."
+msgstr "此槓桿和保證金模式由你目前的 {coinDisplayName} 倉位決定，可在進階模式中修改。"
 
 msgid "Available to Trade"
 msgstr "可用於交易"
@@ -418,6 +427,9 @@ msgstr "取得推文"
 msgid "Pay"
 msgstr "支付"
 
+msgid "Est. fees"
+msgstr "預估費用"
+
 msgid "Next date"
 msgstr "下一個日期"
 
@@ -436,6 +448,9 @@ msgstr "Solana"
 msgid "No wallet found"
 msgstr "未找到錢包"
 
+msgid "Your position is {leverage}x the amount you put in, so every price move counts {leverage}x toward your result. Isolated margin: only the amount you put in is at risk."
+msgstr "你的倉位是投入金額的 {leverage} 倍，價格的每次變動對盈虧的影響也會放大 {leverage} 倍。逐倉保證金：只有你投入的金額會面臨風險。"
+
 msgid "Failed to claim winnings"
 msgstr "領取獎金失敗"
 
@@ -453,6 +468,9 @@ msgstr "領取請求已提交"
 
 msgid "Jump to question"
 msgstr "跳轉到問題"
+
+msgid "Your open {coinDisplayName} orders use this leverage and margin mode. Change them in Advanced."
+msgstr "你的 {coinDisplayName} 掛單正在使用此槓桿和保證金模式，可在進階模式中修改。"
 
 msgid "Sticker"
 msgstr "貼紙"
@@ -480,6 +498,9 @@ msgstr "搜尋使用者"
 
 msgid "Confirm to reset PIN code? For your security, this action requires sending a verification code to your recovery email to confirm your identity."
 msgstr "確認重設 PIN 碼？為了您的安全，此操作需要向您的備援信箱發送驗證碼以確認您的身份。"
+
+msgid "Max you can lose"
+msgstr "最多虧損"
 
 msgid "The PINs you entered do not match. Please check and try again."
 msgstr "您輸入的 PIN 碼不一致。請檢查並重試。"
@@ -690,6 +711,9 @@ msgstr "技能列表"
 msgid "From Address"
 msgstr "發送方地址"
 
+msgid "Order form mode"
+msgstr "下單模式"
+
 msgid "Position closed"
 msgstr "部位已平"
 
@@ -892,6 +916,9 @@ msgstr "預測錢包支付"
 
 msgid "Recents"
 msgstr "最近使用"
+
+msgid "Simple"
+msgstr "簡易"
 
 msgid "Used {count} tools"
 msgstr "已使用 {count} 個工具"
@@ -1104,6 +1131,9 @@ msgstr "數量"
 
 msgid "Block"
 msgstr "區塊"
+
+msgid "Positions start at {minimumOrderValue} USDC. At {leverage}x, put in at least {minimumAmount} USDC."
+msgstr "倉位最低 {minimumOrderValue} USDC。{leverage}x 槓桿下，至少需投入 {minimumAmount} USDC。"
 
 msgid "Max"
 msgstr "最大"
@@ -1324,6 +1354,9 @@ msgstr "今天"
 msgid "None"
 msgstr "無"
 
+msgid "Closes automatically if {coinDisplayName} rises about {move} (to {price})."
+msgstr "若 {coinDisplayName} 上漲約 {move}（至 {price}），倉位將自動平倉。"
+
 msgid "Your funds are now in your predict wallet."
 msgstr "資金已到達您的預測錢包。"
 
@@ -1349,7 +1382,7 @@ msgid "Sign Transaction"
 msgstr "簽署交易"
 
 msgid "Draft"
-msgstr ""
+msgstr "草稿"
 
 msgid "Domain"
 msgstr "網域"
@@ -1540,6 +1573,9 @@ msgstr "永續合約帳戶"
 
 msgid "Next month"
 msgstr "下個月"
+
+msgid "Leverage for {coinDisplayName} is now {changedLeverage}x isolated, but the order failed."
+msgstr "{coinDisplayName} 的槓桿已改為 {changedLeverage}x 逐倉，但下單失敗。"
 
 msgid "Worked"
 msgstr "已完成工作"
@@ -1746,6 +1782,9 @@ msgstr "預計到帳"
 msgid "Recipient"
 msgstr "收款方"
 
+msgid "Closes automatically if {coinDisplayName} falls about {move} (to {price})."
+msgstr "若 {coinDisplayName} 下跌約 {move}（至 {price}），倉位將自動平倉。"
+
 msgid "Upcoming"
 msgstr "即將到來"
 
@@ -1898,6 +1937,9 @@ msgstr "使用 Coinbase 快速轉帳"
 msgid "You've hit rock bottom."
 msgstr "已經到底啦。"
 
+msgid "This order goes against your open {coinDisplayName} position and reduces it first."
+msgstr "此訂單與你目前的 {coinDisplayName} 倉位方向相反，會先減少該倉位。"
+
 msgid "View"
 msgstr "查看"
 
@@ -2009,6 +2051,9 @@ msgstr "重試"
 
 msgid "Write File"
 msgstr "寫入檔案"
+
+msgid "Leverage"
+msgstr "槓桿"
 
 msgid "Could not verify your PIN settings. Please try again."
 msgstr "無法驗證您的 PIN 設定，請重試。"
@@ -2122,7 +2167,7 @@ msgstr "結束 {exitCode}"
 
 #. placeholder {0}: PLATFORM_NAME[platform]
 msgid "Over the {0} limit"
-msgstr ""
+msgstr "超出 {0} 字數限制"
 
 msgid "Yes"
 msgstr "是"
@@ -2133,9 +2178,6 @@ msgstr "價格低於 {0}"
 
 msgid "Hide results"
 msgstr "收起結果"
-
-msgid "Add USDC to your perps wallet to go long or short on BTC, ETH and more."
-msgstr "向永續合約錢包入金 USDC，即可做多或做空 BTC、ETH 等資產。"
 
 msgid "Failed to cancel TP/SL."
 msgstr "取消止盈/止損失敗。"
@@ -2251,6 +2293,9 @@ msgstr "顯示全部"
 msgid "Stop Loss"
 msgstr "止損"
 
+msgid "Your {coinDisplayName} position could not be loaded, so Simple cannot set leverage safely. Try again later or switch to Advanced."
+msgstr "無法載入你的 {coinDisplayName} 倉位，簡易模式無法安全設定槓桿。請稍後重試，或切換到進階模式。"
+
 msgid "Add"
 msgstr "新增"
 
@@ -2287,6 +2332,9 @@ msgstr "活動獎勵"
 
 msgid "Submitting…"
 msgstr "提交中…"
+
+msgid "Add USDC to your perps wallet to go long or short on crypto like BTC and ETH, and on stocks, indices and commodities such as NVDA, the S&P 500 and gold. These are perpetual contracts that follow the price; you do not own the underlying asset."
+msgstr "向永續錢包入金 USDC，即可做多或做空 BTC、ETH 等加密貨幣，以及 NVDA、S&P 500 和黃金等股票、指數與大宗商品。這些是追蹤價格的永續合約，你並不持有標的資產。"
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -2932,6 +2980,9 @@ msgstr "取得追蹤中"
 msgid "Continue with Email"
 msgstr "使用電子郵件繼續"
 
+msgid "Position size"
+msgstr "倉位規模"
+
 msgid "Failed to download image. Please try again later."
 msgstr "下載圖片失敗。請稍後重試。"
 
@@ -2974,6 +3025,9 @@ msgstr "啟用身份驗證"
 
 msgid "Sold"
 msgstr "已賣出"
+
+msgid "Amount you put in"
+msgstr "投入金額"
 
 msgid "Wallet"
 msgstr "錢包"
@@ -3027,6 +3081,9 @@ msgstr "永續合約市場"
 
 msgid "Switch tokens"
 msgstr "切換代幣"
+
+msgid "Advanced"
+msgstr "進階"
 
 msgid "Filter out unusual transfers to wallet"
 msgstr "過濾向錢包的異常轉帳"
@@ -3213,6 +3270,9 @@ msgstr "您的交易已完成。"
 
 msgid "Made 1 on-chain lookup"
 msgstr "已查詢 1 次鏈上資料"
+
+msgid "Up to your perps balance"
+msgstr "最多為你的永續餘額"
 
 msgid "Unified Account Ratio"
 msgstr "統一帳戶比率"
@@ -3409,6 +3469,9 @@ msgstr "快捷買入"
 
 msgid "Auto Redeem disabled."
 msgstr "自動兌付已關閉。"
+
+msgid "{liquidationDistanceLabel} away"
+msgstr "距離 {liquidationDistanceLabel}"
 
 msgid "tokens"
 msgstr "代幣"

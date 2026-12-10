@@ -57,6 +57,9 @@ msgstr "サービス手数料"
 msgid "Market order prices cannot be modified."
 msgstr "成行注文の価格は変更できません。"
 
+msgid "Leverage for {coinDisplayName} is now {changedLeverage}x isolated, but the order failed: {message}"
+msgstr "{coinDisplayName} のレバレッジは {changedLeverage}x（分離）に変更されましたが、注文は失敗しました: {message}"
+
 msgid "In progress"
 msgstr "進行中"
 
@@ -82,7 +85,7 @@ msgid "AHR999 Indicator"
 msgstr "AHR999 指標"
 
 msgid "Edit & publish"
-msgstr ""
+msgstr "編集して投稿"
 
 msgid "Get the app"
 msgstr "アプリを入手"
@@ -91,6 +94,9 @@ msgstr "アプリを入手"
 msgid "Follower"
 msgid_plural "Followers"
 msgstr[0] "フォロワー"
+
+msgid "Quick amounts"
+msgstr "クイック金額"
 
 msgid "Review typed data request"
 msgstr "型付きデータのリクエストを確認"
@@ -228,6 +234,9 @@ msgstr "手を抜いている"
 
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "リカバリーフレーズはパスワードと同じです。絶対に秘密にしてください。"
+
+msgid "Your open {coinDisplayName} position sets this leverage and margin mode. Change them in Advanced."
+msgstr "保有中の {coinDisplayName} ポジションによって、このレバレッジと証拠金モードが決まります。変更は「詳細」で行えます。"
 
 msgid "Available to Trade"
 msgstr "取引可能額"
@@ -418,6 +427,9 @@ msgstr "ツイートを取得"
 msgid "Pay"
 msgstr "支払い"
 
+msgid "Est. fees"
+msgstr "推定手数料"
+
 msgid "Next date"
 msgstr "次の日付"
 
@@ -436,6 +448,9 @@ msgstr "Solana"
 msgid "No wallet found"
 msgstr "ウォレットが見つかりません"
 
+msgid "Your position is {leverage}x the amount you put in, so every price move counts {leverage}x toward your result. Isolated margin: only the amount you put in is at risk."
+msgstr "ポジションは投入額の {leverage} 倍になるため、価格の動きは損益に {leverage} 倍で反映されます。分離マージン：リスクにさらされるのは投入額のみです。"
+
 msgid "Failed to claim winnings"
 msgstr "賞金の受け取りに失敗しました"
 
@@ -453,6 +468,9 @@ msgstr "受け取りリクエスト済み"
 
 msgid "Jump to question"
 msgstr "質問へ移動"
+
+msgid "Your open {coinDisplayName} orders use this leverage and margin mode. Change them in Advanced."
+msgstr "未約定の {coinDisplayName} 注文がこのレバレッジと証拠金モードを使用しています。変更は「詳細」で行えます。"
 
 msgid "Sticker"
 msgstr "ステッカー"
@@ -480,6 +498,9 @@ msgstr "ユーザーを検索"
 
 msgid "Confirm to reset PIN code? For your security, this action requires sending a verification code to your recovery email to confirm your identity."
 msgstr "PIN コードをリセットしますか？セキュリティのため、本人確認のためにリカバリーメールに確認コードを送信する必要があります。"
+
+msgid "Max you can lose"
+msgstr "最大損失額"
 
 msgid "The PINs you entered do not match. Please check and try again."
 msgstr "入力した PIN が一致しません。確認して再試行してください。"
@@ -690,6 +711,9 @@ msgstr "スキル一覧"
 msgid "From Address"
 msgstr "送付元アドレス"
 
+msgid "Order form mode"
+msgstr "注文フォームのモード"
+
 msgid "Position closed"
 msgstr "ポジションをクローズしました"
 
@@ -892,6 +916,9 @@ msgstr "予測ウォレット支払い"
 
 msgid "Recents"
 msgstr "最近使用"
+
+msgid "Simple"
+msgstr "シンプル"
 
 msgid "Used {count} tools"
 msgstr "ツールを {count} 件使用しました"
@@ -1104,6 +1131,9 @@ msgstr "数量"
 
 msgid "Block"
 msgstr "ブロック"
+
+msgid "Positions start at {minimumOrderValue} USDC. At {leverage}x, put in at least {minimumAmount} USDC."
+msgstr "ポジションは {minimumOrderValue} USDC から建てられます。{leverage}x の場合、{minimumAmount} USDC 以上を投入してください。"
 
 msgid "Max"
 msgstr "最大"
@@ -1324,6 +1354,9 @@ msgstr "今日"
 msgid "None"
 msgstr "なし"
 
+msgid "Closes automatically if {coinDisplayName} rises about {move} (to {price})."
+msgstr "{coinDisplayName} が約 {move} 上昇（{price} まで）すると自動的に決済されます。"
+
 msgid "Your funds are now in your predict wallet."
 msgstr "資金が予測ウォレットに入金されました。"
 
@@ -1349,7 +1382,7 @@ msgid "Sign Transaction"
 msgstr "トランザクションに署名"
 
 msgid "Draft"
-msgstr ""
+msgstr "下書き"
 
 msgid "Domain"
 msgstr "ドメイン"
@@ -1540,6 +1573,9 @@ msgstr "無期限契約アカウント"
 
 msgid "Next month"
 msgstr "次の月"
+
+msgid "Leverage for {coinDisplayName} is now {changedLeverage}x isolated, but the order failed."
+msgstr "{coinDisplayName} のレバレッジは {changedLeverage}x（分離）に変更されましたが、注文は失敗しました。"
 
 msgid "Worked"
 msgstr "作業済み"
@@ -1746,6 +1782,9 @@ msgstr "受取予定額"
 msgid "Recipient"
 msgstr "受取人"
 
+msgid "Closes automatically if {coinDisplayName} falls about {move} (to {price})."
+msgstr "{coinDisplayName} が約 {move} 下落（{price} まで）すると自動的に決済されます。"
+
 msgid "Upcoming"
 msgstr "近日公開"
 
@@ -1898,6 +1937,9 @@ msgstr "Coinbase を使った高速送金"
 msgid "You've hit rock bottom."
 msgstr "一番下まで来ました。"
 
+msgid "This order goes against your open {coinDisplayName} position and reduces it first."
+msgstr "この注文は保有中の {coinDisplayName} ポジションと逆方向のため、まずそのポジションを縮小します。"
+
 msgid "View"
 msgstr "表示"
 
@@ -2009,6 +2051,9 @@ msgstr "再試行"
 
 msgid "Write File"
 msgstr "ファイルを書き込み"
+
+msgid "Leverage"
+msgstr "レバレッジ"
 
 msgid "Could not verify your PIN settings. Please try again."
 msgstr "PIN設定を確認できませんでした。もう一度お試しください。"
@@ -2122,7 +2167,7 @@ msgstr "終了 {exitCode}"
 
 #. placeholder {0}: PLATFORM_NAME[platform]
 msgid "Over the {0} limit"
-msgstr ""
+msgstr "{0} の文字数制限を超えています"
 
 msgid "Yes"
 msgstr "はい"
@@ -2133,9 +2178,6 @@ msgstr "価格が{0}を下回る"
 
 msgid "Hide results"
 msgstr "結果を隠す"
-
-msgid "Add USDC to your perps wallet to go long or short on BTC, ETH and more."
-msgstr "無期限契約ウォレットに USDC を入金すると、BTC、ETH などをロングまたはショートで取引できます。"
 
 msgid "Failed to cancel TP/SL."
 msgstr "TP/SL のキャンセルに失敗しました。"
@@ -2251,6 +2293,9 @@ msgstr "すべて表示"
 msgid "Stop Loss"
 msgstr "ストップロス"
 
+msgid "Your {coinDisplayName} position could not be loaded, so Simple cannot set leverage safely. Try again later or switch to Advanced."
+msgstr "{coinDisplayName} のポジションを読み込めなかったため、シンプルではレバレッジを安全に設定できません。しばらくしてからもう一度試すか、「詳細」に切り替えてください。"
+
 msgid "Add"
 msgstr "追加"
 
@@ -2287,6 +2332,9 @@ msgstr "アクティビティ報酬"
 
 msgid "Submitting…"
 msgstr "送信中…"
+
+msgid "Add USDC to your perps wallet to go long or short on crypto like BTC and ETH, and on stocks, indices and commodities such as NVDA, the S&P 500 and gold. These are perpetual contracts that follow the price; you do not own the underlying asset."
+msgstr "無期限契約ウォレットに USDC を追加すると、BTC や ETH などの暗号資産に加え、NVDA、S&P 500、金などの株式・指数・コモディティをロングまたはショートできます。これらは価格に連動する無期限契約で、原資産を保有するわけではありません。"
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -2932,6 +2980,9 @@ msgstr "フォロー中を取得"
 msgid "Continue with Email"
 msgstr "メールで続ける"
 
+msgid "Position size"
+msgstr "ポジションサイズ"
+
 msgid "Failed to download image. Please try again later."
 msgstr "画像をダウンロードできませんでした。後でもう一度お試しください。"
 
@@ -2974,6 +3025,9 @@ msgstr "認証を有効にする"
 
 msgid "Sold"
 msgstr "売却済み"
+
+msgid "Amount you put in"
+msgstr "投入額"
 
 msgid "Wallet"
 msgstr "ウォレット"
@@ -3027,6 +3081,9 @@ msgstr "無期限先物マーケット"
 
 msgid "Switch tokens"
 msgstr "トークンを入れ替える"
+
+msgid "Advanced"
+msgstr "詳細"
 
 msgid "Filter out unusual transfers to wallet"
 msgstr "ウォレットへの不正な送金を除外"
@@ -3213,6 +3270,9 @@ msgstr "トランザクションが完了しました。"
 
 msgid "Made 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行しました"
+
+msgid "Up to your perps balance"
+msgstr "無期限契約の残高まで"
 
 msgid "Unified Account Ratio"
 msgstr "統合アカウント比率"
@@ -3409,6 +3469,9 @@ msgstr "クイック購入"
 
 msgid "Auto Redeem disabled."
 msgstr "自動清算が無効になりました。"
+
+msgid "{liquidationDistanceLabel} away"
+msgstr "あと {liquidationDistanceLabel}"
 
 msgid "tokens"
 msgstr "トークン"

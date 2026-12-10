@@ -3,20 +3,24 @@
 import MedalBronzeIcon from '@dimensiondev/assets/medal-bronze.svg';
 import MedalGoldIcon from '@dimensiondev/assets/medal-gold.svg';
 import MedalSilverIcon from '@dimensiondev/assets/medal-silver.svg';
+import { useEverSeen } from '@dimensiondev/hooks/useEverSeen';
+import { UserCheckIcon } from '@dimensiondev/icons/UserCheckIcon';
 import { formatPerpsPercent } from '@dimensiondev/perps-core/utils';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SelectContent, SelectItem, SelectRoot, SelectTrigger, SelectValue } from '@dimensiondev/ui/Select';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
-import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useState } from 'react';
+import type { Address } from 'viem';
 
 import { fetchPerpsLeaderboard, PERPS_LEADERBOARD_STALE_MS } from '#/components/Perps/perpsLeaderboardQuery.js';
 import { formatPerpsMarketUsd } from '#/components/Perps/perpsNumberPresentation.js';
+import { PerpsTraderIdentity } from '#/components/Perps/PerpsTraderIdentity.js';
+import { WatchButton } from '#/components/Profile/WatchButton.js';
 import { Link } from '#/esm/Link.js';
 import type {
     PerpsLeaderboardSort,
@@ -24,6 +28,8 @@ import type {
     PerpsLeaderboardWindow,
 } from '#/helpers/perps/buildPerpsLeaderboard.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { useIsFollowingWallet } from '#/hooks/useIsFollowingWallet.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
 
 const SKELETON_KEYS = ['lb0', 'lb1', 'lb2', 'lb3', 'lb4', 'lb5', 'lb6', 'lb7'] as const;
 
@@ -56,14 +62,19 @@ const CompactTraderRow = memo(function CompactTraderRow({
     trader,
     window,
     sort,
+    showFollow,
 }: {
     rank: number;
     trader: PerpsLeaderboardTrader;
     window: PerpsLeaderboardWindow;
     sort: PerpsLeaderboardSort;
+    showFollow: boolean;
 }) {
     const { pnl, roi, volume } = trader.performances[window];
     const medal = getMedalIcon(rank);
+    // Ask only for rows that reached the viewport: the list renders all 100 traders at once.
+    const [seen, ref] = useEverSeen<HTMLDivElement>();
+    const { data: isFollowing } = useIsFollowingWallet(trader.address, showFollow && seen);
 
     let metricDisplay: string;
     let metricTitle: string | undefined;
@@ -84,29 +95,50 @@ const CompactTraderRow = memo(function CompactTraderRow({
         metricClassName = 'text-main';
     }
 
-    return (
+    const link = (
         <Link
             href={RouteResolver.perpsProfile(trader.address)}
             title={trader.address}
-            className="flex h-11 items-center gap-2 border-b border-line px-3 text-xs transition-colors hover:bg-lightBg"
+            className="flex h-11 min-w-0 flex-1 items-center gap-2 px-3 text-xs"
         >
             <span className="w-5 shrink-0 text-center font-bold tabular-nums text-third">{rank}</span>
             <div className="flex min-w-0 flex-1 items-center gap-1.5">
                 {medal}
-                <span className="truncate font-semibold text-main">
-                    {trader.displayName ?? formatAddressEthereum(trader.address, 4)}
-                </span>
+                <PerpsTraderIdentity
+                    address={trader.address}
+                    fallbackName={trader.displayName}
+                    nameClassName="font-semibold text-main"
+                />
+                {isFollowing ? (
+                    <UserCheckIcon role="img" aria-label={t`Following`} className="size-3.5 shrink-0 text-second" />
+                ) : null}
             </div>
             <span className={cn('shrink-0 font-semibold tabular-nums', metricClassName)} title={metricTitle}>
                 {metricDisplay}
             </span>
         </Link>
     );
+
+    // The Follow control sits beside the link, not inside it: a button nested in an anchor is invalid.
+    // It takes no room until the row is hovered or focused, so the metric column stays flush right;
+    // a followed trader is marked beside the name instead. Touch devices cannot hover and always
+    // show the control.
+    return (
+        <div ref={ref} className="group flex items-center border-b border-line transition-colors hover:bg-lightBg">
+            {link}
+            {showFollow ? (
+                <div className="w-0 shrink-0 overflow-hidden transition-[width] duration-150 group-focus-within:w-10 group-hover:w-10 motion-reduce:transition-none [@media(hover:none)]:w-10">
+                    <WatchButton variant="icon" address={trader.address as Address} />
+                </div>
+            ) : null}
+        </div>
+    );
 });
 
 export const PerpsCompactLeaderboard = memo(function PerpsCompactLeaderboard() {
     const [window, setWindow] = useState<PerpsLeaderboardWindow>('day');
     const [sort, setSort] = useState<PerpsLeaderboardSort>('pnl');
+    const isLogin = useIsLogin();
 
     const { data, isPending, isError, refetch } = useQuery({
         queryKey: ['perps', 'leaderboard'],
@@ -186,6 +218,7 @@ export const PerpsCompactLeaderboard = memo(function PerpsCompactLeaderboard() {
                                     trader={trader}
                                     window={window}
                                     sort={sort}
+                                    showFollow={isLogin}
                                 />
                             );
                         })}

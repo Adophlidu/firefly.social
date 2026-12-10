@@ -57,6 +57,9 @@ msgstr "서비스 수수료"
 msgid "Market order prices cannot be modified."
 msgstr "시장가 주문 가격은 수정할 수 없습니다."
 
+msgid "Leverage for {coinDisplayName} is now {changedLeverage}x isolated, but the order failed: {message}"
+msgstr "{coinDisplayName} 레버리지가 {changedLeverage}x 격리로 변경되었지만 주문은 실패했습니다: {message}"
+
 msgid "In progress"
 msgstr "진행 중"
 
@@ -82,7 +85,7 @@ msgid "AHR999 Indicator"
 msgstr "AHR999 지표"
 
 msgid "Edit & publish"
-msgstr ""
+msgstr "편집 후 게시"
 
 msgid "Get the app"
 msgstr "앱 받기"
@@ -91,6 +94,9 @@ msgstr "앱 받기"
 msgid "Follower"
 msgid_plural "Followers"
 msgstr[0] "팔로워"
+
+msgid "Quick amounts"
+msgstr "빠른 금액 선택"
 
 msgid "Review typed data request"
 msgstr "타입 데이터 요청 검토"
@@ -228,6 +234,9 @@ msgstr "성의 없음"
 
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "복구 구문은 비밀번호와 같으니 절대 공유하지 마세요."
+
+msgid "Your open {coinDisplayName} position sets this leverage and margin mode. Change them in Advanced."
+msgstr "보유 중인 {coinDisplayName} 포지션에 따라 이 레버리지와 마진 모드가 정해집니다. 고급에서 변경하세요."
 
 msgid "Available to Trade"
 msgstr "거래 가능"
@@ -418,6 +427,9 @@ msgstr "트윗 가져오기"
 msgid "Pay"
 msgstr "결제"
 
+msgid "Est. fees"
+msgstr "예상 수수료"
+
 msgid "Next date"
 msgstr "다음 날짜"
 
@@ -436,6 +448,9 @@ msgstr "Solana"
 msgid "No wallet found"
 msgstr "지갑을 찾을 수 없습니다"
 
+msgid "Your position is {leverage}x the amount you put in, so every price move counts {leverage}x toward your result. Isolated margin: only the amount you put in is at risk."
+msgstr "포지션은 투입 금액의 {leverage}배이므로 모든 가격 변동이 결과에 {leverage}배로 반영됩니다. 격리 마진: 투입한 금액만 위험에 노출됩니다."
+
 msgid "Failed to claim winnings"
 msgstr "상금 수령 실패"
 
@@ -453,6 +468,9 @@ msgstr "수령 요청됨"
 
 msgid "Jump to question"
 msgstr "질문으로 이동"
+
+msgid "Your open {coinDisplayName} orders use this leverage and margin mode. Change them in Advanced."
+msgstr "미체결 {coinDisplayName} 주문이 이 레버리지와 마진 모드를 사용합니다. 고급에서 변경하세요."
 
 msgid "Sticker"
 msgstr "스티커"
@@ -480,6 +498,9 @@ msgstr "사용자 검색"
 
 msgid "Confirm to reset PIN code? For your security, this action requires sending a verification code to your recovery email to confirm your identity."
 msgstr "PIN 코드를 재설정하시겠습니까? 보안을 위해 신원 확인을 위한 인증 코드가 복구 이메일로 전송됩니다."
+
+msgid "Max you can lose"
+msgstr "최대 손실액"
 
 msgid "The PINs you entered do not match. Please check and try again."
 msgstr "입력한 PIN이 일치하지 않습니다. 확인 후 다시 시도해 주세요."
@@ -690,6 +711,9 @@ msgstr "스킬 목록"
 msgid "From Address"
 msgstr "보내는 주소"
 
+msgid "Order form mode"
+msgstr "주문 양식 모드"
+
 msgid "Position closed"
 msgstr "포지션 종료됨"
 
@@ -892,6 +916,9 @@ msgstr "예측 지갑 결제"
 
 msgid "Recents"
 msgstr "최근 사용"
+
+msgid "Simple"
+msgstr "간편"
 
 msgid "Used {count} tools"
 msgstr "도구 {count}개를 사용함"
@@ -1104,6 +1131,9 @@ msgstr "수량"
 
 msgid "Block"
 msgstr "블록"
+
+msgid "Positions start at {minimumOrderValue} USDC. At {leverage}x, put in at least {minimumAmount} USDC."
+msgstr "포지션은 최소 {minimumOrderValue} USDC부터 가능합니다. {leverage}x에서는 최소 {minimumAmount} USDC를 투입하세요."
 
 msgid "Max"
 msgstr "최대"
@@ -1324,6 +1354,9 @@ msgstr "오늘"
 msgid "None"
 msgstr "없음"
 
+msgid "Closes automatically if {coinDisplayName} rises about {move} (to {price})."
+msgstr "{coinDisplayName}이(가) 약 {move} 상승({price})하면 자동으로 청산됩니다."
+
 msgid "Your funds are now in your predict wallet."
 msgstr "자금이 예측 지갑에 입금되었습니다."
 
@@ -1349,7 +1382,7 @@ msgid "Sign Transaction"
 msgstr "트랜잭션 서명"
 
 msgid "Draft"
-msgstr ""
+msgstr "초안"
 
 msgid "Domain"
 msgstr "도메인"
@@ -1540,6 +1573,9 @@ msgstr "무기한 계약 계정"
 
 msgid "Next month"
 msgstr "다음 달"
+
+msgid "Leverage for {coinDisplayName} is now {changedLeverage}x isolated, but the order failed."
+msgstr "{coinDisplayName} 레버리지가 {changedLeverage}x 격리로 변경되었지만 주문은 실패했습니다."
 
 msgid "Worked"
 msgstr "작업함"
@@ -1746,6 +1782,9 @@ msgstr "예상 수령액"
 msgid "Recipient"
 msgstr "수신자"
 
+msgid "Closes automatically if {coinDisplayName} falls about {move} (to {price})."
+msgstr "{coinDisplayName}이(가) 약 {move} 하락({price})하면 자동으로 청산됩니다."
+
 msgid "Upcoming"
 msgstr "예정"
 
@@ -1898,6 +1937,9 @@ msgstr "Coinbase로 빠르게 이체"
 msgid "You've hit rock bottom."
 msgstr "더 이상 없습니다."
 
+msgid "This order goes against your open {coinDisplayName} position and reduces it first."
+msgstr "이 주문은 보유 중인 {coinDisplayName} 포지션과 반대 방향이므로 먼저 해당 포지션을 줄입니다."
+
 msgid "View"
 msgstr "보기"
 
@@ -2009,6 +2051,9 @@ msgstr "다시 시도"
 
 msgid "Write File"
 msgstr "파일 쓰기"
+
+msgid "Leverage"
+msgstr "레버리지"
 
 msgid "Could not verify your PIN settings. Please try again."
 msgstr "PIN 설정을 확인할 수 없습니다. 다시 시도해 주세요."
@@ -2122,7 +2167,7 @@ msgstr "종료 {exitCode}"
 
 #. placeholder {0}: PLATFORM_NAME[platform]
 msgid "Over the {0} limit"
-msgstr ""
+msgstr "{0} 글자 수 제한 초과"
 
 msgid "Yes"
 msgstr "예"
@@ -2133,9 +2178,6 @@ msgstr "가격이 {0} 미만"
 
 msgid "Hide results"
 msgstr "결과 숨기기"
-
-msgid "Add USDC to your perps wallet to go long or short on BTC, ETH and more."
-msgstr "무기한 계약 지갑에 USDC를 추가하고 BTC, ETH 등을 롱 또는 숏으로 거래하세요."
 
 msgid "Failed to cancel TP/SL."
 msgstr "TP/SL 취소에 실패했습니다."
@@ -2251,6 +2293,9 @@ msgstr "모두 보기"
 msgid "Stop Loss"
 msgstr "스탑 로스"
 
+msgid "Your {coinDisplayName} position could not be loaded, so Simple cannot set leverage safely. Try again later or switch to Advanced."
+msgstr "{coinDisplayName} 포지션을 불러오지 못해 간편 모드에서 레버리지를 안전하게 설정할 수 없습니다. 나중에 다시 시도하거나 고급으로 전환하세요."
+
 msgid "Add"
 msgstr "추가"
 
@@ -2287,6 +2332,9 @@ msgstr "활동 보상"
 
 msgid "Submitting…"
 msgstr "제출 중…"
+
+msgid "Add USDC to your perps wallet to go long or short on crypto like BTC and ETH, and on stocks, indices and commodities such as NVDA, the S&P 500 and gold. These are perpetual contracts that follow the price; you do not own the underlying asset."
+msgstr "무기한 계약 지갑에 USDC를 추가하면 BTC, ETH 같은 암호화폐와 NVDA, S&P 500, 금 같은 주식·지수·원자재를 롱 또는 숏할 수 있습니다. 가격을 추종하는 무기한 계약이며, 기초 자산을 보유하는 것은 아닙니다."
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -2932,6 +2980,9 @@ msgstr "팔로잉 가져오기"
 msgid "Continue with Email"
 msgstr "이메일로 계속하기"
 
+msgid "Position size"
+msgstr "포지션 규모"
+
 msgid "Failed to download image. Please try again later."
 msgstr "이미지를 다운로드하지 못했습니다. 나중에 다시 시도해 주세요."
 
@@ -2974,6 +3025,9 @@ msgstr "인증 활성화"
 
 msgid "Sold"
 msgstr "매도됨"
+
+msgid "Amount you put in"
+msgstr "투입 금액"
 
 msgid "Wallet"
 msgstr "지갑"
@@ -3027,6 +3081,9 @@ msgstr "무기한 선물 마켓"
 
 msgid "Switch tokens"
 msgstr "토큰 전환"
+
+msgid "Advanced"
+msgstr "고급"
 
 msgid "Filter out unusual transfers to wallet"
 msgstr "지갑으로의 비정상 전송 필터링"
@@ -3213,6 +3270,9 @@ msgstr "트랜잭션이 완료되었습니다."
 
 msgid "Made 1 on-chain lookup"
 msgstr "온체인 조회 1회를 완료함"
+
+msgid "Up to your perps balance"
+msgstr "무기한 계약 잔액 한도까지"
 
 msgid "Unified Account Ratio"
 msgstr "통합 계정 비율"
@@ -3409,6 +3469,9 @@ msgstr "빠른 매수"
 
 msgid "Auto Redeem disabled."
 msgstr "자동 상환이 비활성화되었습니다."
+
+msgid "{liquidationDistanceLabel} away"
+msgstr "{liquidationDistanceLabel} 남음"
 
 msgid "tokens"
 msgstr "토큰"

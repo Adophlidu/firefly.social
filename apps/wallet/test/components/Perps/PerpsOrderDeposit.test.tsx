@@ -26,6 +26,12 @@ vi.mock('@dimensiondev/perps-react', () => ({
         initialData: { assetPositions: [] },
         staleTime: Infinity,
     }),
+    perpsOpenOrdersQueryOptions: () => ({
+        queryKey: ['open-orders'],
+        queryFn: async () => [],
+        initialData: [],
+        staleTime: Infinity,
+    }),
 }));
 vi.mock('#/hooks/perps/usePerpsWalletClient.js', () => ({ usePerpsWalletClient: () => ({ data: {} }) }));
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
@@ -163,6 +169,8 @@ beforeEach(() => {
     vi.useFakeTimers();
     vi.clearAllMocks();
     window.sessionStorage.clear();
+    // These cases cover the Advanced ticket; a new account would otherwise get the Simple one.
+    window.localStorage.setItem('firefly-perps-ticket-mode', 'advanced');
     i18n.loadAndActivate({ locale: 'en', messages: {} });
     mocks.available.value = ['0.0', '0.0'];
     mocks.totalBalance = '100';

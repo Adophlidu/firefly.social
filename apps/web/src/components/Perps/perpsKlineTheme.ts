@@ -71,6 +71,24 @@ const FIREFLY_FESTIVE_DARK_KLINE_THEME: KlineTheme = {
     background: FESTIVE_DARK_BACKGROUND,
 };
 
+/**
+ * Colours of the trading lines the chart draws over the candles (position, orders, liquidation).
+ * Long/short follow the candle colours; the liquidation line uses the `--color-warn` token of each
+ * theme (#875600 light, #ffb100 dark) so it never reads as one of the user's own orders.
+ */
+export interface PerpsChartLineColors {
+    long: string;
+    short: string;
+    liquidation: string;
+}
+
+const LIGHT_CHART_LINE_COLORS: PerpsChartLineColors = { long: '#3dc233', short: '#ff3545', liquidation: '#875600' };
+const DARK_CHART_LINE_COLORS: PerpsChartLineColors = { long: '#3dc233', short: '#ff3545', liquidation: '#ffb100' };
+
+export function resolvePerpsChartLineColors(isDarkMode: boolean): PerpsChartLineColors {
+    return isDarkMode ? DARK_CHART_LINE_COLORS : LIGHT_CHART_LINE_COLORS;
+}
+
 export function resolvePerpsKlineTheme(isDarkMode: boolean, isFestiveSkin: boolean): KlineTheme {
     if (isFestiveSkin) return isDarkMode ? FIREFLY_FESTIVE_DARK_KLINE_THEME : FIREFLY_FESTIVE_LIGHT_KLINE_THEME;
     return isDarkMode ? FIREFLY_DARK_KLINE_THEME : FIREFLY_LIGHT_KLINE_THEME;

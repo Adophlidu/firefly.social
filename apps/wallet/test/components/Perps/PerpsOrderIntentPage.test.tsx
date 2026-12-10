@@ -35,6 +35,7 @@ vi.mock('@dimensiondev/utils/isRunningInIframe', () => ({ isRunningInIframe: () 
 vi.mock('@dimensiondev/perps-react', () => ({
     usePerpsClient: () => ({}),
     perpsAccountQueryOptions: () => ({}),
+    perpsOpenOrdersQueryOptions: () => ({}),
 }));
 vi.mock('@tanstack/react-query', () => ({
     queryOptions: (options: unknown) => options,

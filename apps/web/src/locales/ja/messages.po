@@ -187,7 +187,7 @@ msgid "Followed @{0} on {sourceName}"
 msgstr "{sourceName} で @{0} をフォローしました"
 
 msgid "Edit & publish"
-msgstr ""
+msgstr "編集して投稿"
 
 msgid "No quotes yet"
 msgstr "引用はまだありません"
@@ -845,6 +845,9 @@ msgid "Member"
 msgid_plural "Members"
 msgstr[0] "メンバー"
 
+msgid "Closed my ${coinName} long on Firefly at {roe} ROE."
+msgstr "Firefly で ${coinName} のロングを ROE {roe} で決済しました。"
+
 msgid "Scroll tabs right"
 msgstr "タブを右にスクロール"
 
@@ -1176,6 +1179,9 @@ msgstr "<0>{0}</0> がリポストしました"
 
 msgid "Edit order size"
 msgstr "注文数量を編集"
+
+msgid "Nobody pays this hour"
+msgstr "この1時間は支払いなし"
 
 msgid "Code already redeemed"
 msgstr "このコードは引き換え済みです"
@@ -1772,9 +1778,6 @@ msgstr "Firefly アプリでログインしますか？"
 msgid "The author has disabled comments on this post."
 msgstr "投稿者がこの投稿のコメントを無効にしています。"
 
-msgid "About Funding"
-msgstr "ファンディングについて"
-
 msgid "Retry Stream"
 msgstr "ストリームを再試行"
 
@@ -1902,6 +1905,9 @@ msgstr "接続中"
 msgid "Translated"
 msgstr "翻訳済み"
 
+msgid "Current rate"
+msgstr "現在のレート"
+
 msgid "Close order submitted."
 msgstr "決済注文を送信しました。"
 
@@ -2017,6 +2023,9 @@ msgstr "プロフィールを取得"
 msgid "Conversation with {panelTitle}"
 msgstr "{panelTitle}との会話"
 
+msgid "Received in the last 7 days"
+msgstr "過去7日間の受取額"
+
 msgid "Add {coinDisplayName} to favorites"
 msgstr "{coinDisplayName}をお気に入りに追加"
 
@@ -2097,6 +2106,9 @@ msgstr "または<0>現在のウォレット</0>からアカウントを選択�
 
 msgid "Sign in Confirmation"
 msgstr "ログイン確認"
+
+msgid "No prediction is published for this market."
+msgstr "このマーケットの予測値は公開されていません。"
 
 msgid "Recents"
 msgstr "最近使用"
@@ -2272,6 +2284,9 @@ msgstr "2FA 確認コード"
 msgid "Visit mask.io"
 msgstr "mask.io を開く"
 
+msgid "Your filled trades show up here."
+msgstr "約定した取引がここに表示されます。"
+
 msgid "Queried 1 social network"
 msgstr "ソーシャルネットワークを 1 件照会しました"
 
@@ -2295,6 +2310,9 @@ msgstr "勝率"
 
 msgid "Save File"
 msgstr "ファイルを保存"
+
+msgid "Longs paid in {longsPaidCount} of {hourCount} hours."
+msgstr "{hourCount} 時間のうち {longsPaidCount} 時間はロングが支払いました。"
 
 msgid "No more trades"
 msgstr "これ以上の取引はありません"
@@ -2448,6 +2466,9 @@ msgstr "設定項目はありません"
 
 msgid "Mute {handleOrEnsOrAddress}"
 msgstr "{handleOrEnsOrAddress} をミュート"
+
+msgid "{currentApr} APR"
+msgstr "APR {currentApr}"
 
 msgid "Show details"
 msgstr "詳細を表示"
@@ -2634,6 +2655,9 @@ msgstr "パーペチュアル市場"
 msgid "Transcript width"
 msgstr "会話の幅"
 
+msgid "Limit Short"
+msgstr "指値ショート"
+
 msgid "No polymarket event found."
 msgstr "Polymarket イベントが見つかりません。"
 
@@ -2817,6 +2841,9 @@ msgstr "Firefly はこの投稿を成人向けコンテンツを含むものと�
 
 msgid "Download your memory as a .zip of Markdown files."
 msgstr "メモリを Markdown ファイルの .zip としてダウンロードします。"
+
+msgid "Last 7 days"
+msgstr "過去7日間"
 
 msgid "Connect Wallet"
 msgstr "ウォレットを接続"
@@ -3074,6 +3101,9 @@ msgstr "{displayName} の接続を解除できませんでした"
 msgid "<0>{userName}</0> liked your <1>transaction</1>"
 msgstr "<0>{userName}</0> があなたの<1>取引</1>にいいねしました"
 
+msgid "Liq."
+msgstr "強制決済"
+
 msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
 msgstr "X のセッションを更新する必要があります。8月15日までに<0>再接続</0>してください。"
 
@@ -3152,7 +3182,10 @@ msgid "Choose the currency used for token prices on the token detail page."
 msgstr "トークン詳細ページでトークン価格に使用する通貨を選択します。"
 
 msgid "Video {n}"
-msgstr ""
+msgstr "動画 {n}"
+
+msgid "{percent} away"
+msgstr "あと {percent}"
 
 msgid "Current price"
 msgstr "現在価格"
@@ -3180,7 +3213,7 @@ msgid "Failed to add to favorites"
 msgstr "ブックマークに追加できませんでした"
 
 msgid "Video by @{handle}"
-msgstr ""
+msgstr "@{handle} の動画"
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "ポジションを決済した際に確定した損益のみを含みます。取引手数料は含まれません。"
@@ -3235,6 +3268,9 @@ msgstr "Firefly ウォレットを閉じる"
 
 msgid "Failed to load Hyperliquid data"
 msgstr "Hyperliquid のデータを読み込めませんでした"
+
+msgid "You closed your {coinName} long at {roe} ROE. Share the result?"
+msgstr "{coinName} のロングを ROE {roe} で決済しました。結果を共有しますか？"
 
 msgid "Code font"
 msgstr "コードのフォント"
@@ -3594,7 +3630,7 @@ msgid "Saved {savedAt}"
 msgstr "{savedAt} に保存"
 
 msgid "GIF by @{handle}"
-msgstr ""
+msgstr "@{handle} の GIF"
 
 msgid "Change email"
 msgstr "メールアドレスを変更"
@@ -4491,6 +4527,9 @@ msgstr "広め"
 msgid "Re-enter Password"
 msgstr "パスワードを再入力"
 
+msgid "Funding details"
+msgstr "ファンディングの詳細"
+
 msgid "Confirm to disconnect this account from Firefly’s social graph?"
 msgstr "このアカウントを Firefly のソーシャルグラフから切断しますか？"
 
@@ -4517,6 +4556,9 @@ msgstr "マーク価格は未実現損益の推定に使用されます。実現
 
 msgid "No money laundering found."
 msgstr "マネーロンダリングは検出されませんでした。"
+
+msgid "{name} (every {intervalHours}h)"
+msgstr "{name} ({intervalHours}時間ごと)"
 
 msgid "Delete all chats?"
 msgstr "すべてのチャットを削除しますか？"
@@ -5072,6 +5114,9 @@ msgstr "{sourceName} で /{0} をフォローしました"
 msgid "Collect Post"
 msgstr "投稿をコレクト"
 
+msgid "Resting limit and TP/SL orders show up here."
+msgstr "未約定の指値注文と TP/SL 注文がここに表示されます。"
+
 msgid "No tokens found"
 msgstr "トークンが見つかりません"
 
@@ -5295,6 +5340,9 @@ msgstr "ERC-20 許可額"
 msgid "Executed"
 msgstr "実行済み"
 
+msgid "Funding is paid every hour between long and short positions, in proportion to position size. Next payment in {countdown}."
+msgstr "ファンディングは1時間ごとにロングとショートのポジション間で、ポジションサイズに比例して支払われます。次回の支払いまで {countdown}。"
+
 msgid "EVM"
 msgstr "EVM"
 
@@ -5303,7 +5351,7 @@ msgstr "終了 {exitCode}"
 
 #. placeholder {0}: PLATFORM_NAME[platform]
 msgid "Over the {0} limit"
-msgstr ""
+msgstr "{0} の文字数制限を超えています"
 
 msgid "Yes"
 msgstr "はい"
@@ -5508,9 +5556,6 @@ msgstr "{sourceName} で @{0} のブロック解除に失敗しました。"
 msgid "Price above {0}"
 msgstr "価格が{0}を上回る"
 
-msgid "The current hourly funding rate paid between long and short positions."
-msgstr "ロングとショートのポジション間で支払われる現在の1時間あたりのファンディングレートです。"
-
 msgid "Failed to load token usage"
 msgstr "トークン使用量を読み込めませんでした"
 
@@ -5587,6 +5632,9 @@ msgstr "2FA 確認コードを入力してください"
 
 msgid "Summarize this article"
 msgstr "この記事を要約して"
+
+msgid "Distance from the mark price to liquidation"
+msgstr "マーク価格から強制決済価格までの距離"
 
 msgid "Asset Overview"
 msgstr "資産概要"
@@ -5759,6 +5807,9 @@ msgstr "フォロー"
 msgid "Repost"
 msgstr "リポスト"
 
+msgid "Paid in the last 7 days"
+msgstr "過去7日間の支払額"
+
 msgid "Failed to remove market from favorites"
 msgstr "お気に入りからの削除に失敗しました"
 
@@ -5847,6 +5898,12 @@ msgstr "実行中のタスクは中断されます。ファイルは保持され
 
 msgid "Post details"
 msgstr "投稿詳細"
+
+msgid "Predicted next funding"
+msgstr "次回ファンディング予測"
+
+msgid "Since the position opened"
+msgstr "ポジションを建ててから"
 
 msgid "Leave"
 msgstr "退出"
@@ -6289,6 +6346,9 @@ msgstr "事実と異なる"
 msgid "ETH staking"
 msgstr "ETHステーキング"
 
+msgid "See what is moving right now."
+msgstr "今動いているマーケットをチェックしましょう。"
+
 msgid "BTC Hashrate"
 msgstr "BTC ハッシュレート"
 
@@ -6375,6 +6435,9 @@ msgstr "取引記録がありません"
 
 msgid "Only you can use these keys. They are never shown again after they are saved."
 msgstr "これらのキーを使用できるのはあなただけです。保存後は二度と表示されません。"
+
+msgid "Hourly funding rate over the last 7 days"
+msgstr "過去7日間の1時間あたりの資金調達率"
 
 msgid "(Isolated)"
 msgstr "(分離)"
@@ -6481,7 +6544,7 @@ msgstr "ポジション"
 
 #. placeholder {0}: nFormatter(likeCount)
 msgid "Like, {0}"
-msgstr ""
+msgstr "いいね、{0}"
 
 msgid "Setting up your account. This can take a few seconds."
 msgstr "アカウントを設定しています。数秒かかる場合があります。"
@@ -6524,6 +6587,9 @@ msgstr "メディアエラー。復旧を試みています..."
 
 msgid "Very bullish"
 msgstr "強い強気"
+
+msgid "You closed your {coinName} short at {roe} ROE. Share the result?"
+msgstr "{coinName} のショートを ROE {roe} で決済しました。結果を共有しますか？"
 
 msgid "Not Found"
 msgstr "見つかりません"
@@ -6653,6 +6719,9 @@ msgstr "手数料"
 msgid "# minute"
 msgid_plural "# minutes"
 msgstr[0] "# 分"
+
+msgid "Whale"
+msgstr "クジラ"
 
 msgid "{head} among {total} wallets"
 msgstr "{head} ほか全 {total} 件のウォレット"
@@ -6818,6 +6887,9 @@ msgstr "{formattedVol} 取引量"
 msgid "Korean Won (KRW)"
 msgstr "韓国ウォン (KRW)"
 
+msgid "You cut your {coinName} short at {roe} ROE. Share the result?"
+msgstr "{coinName} のショートを ROE {roe} で損切りしました。結果を共有しますか？"
+
 msgid "Failed to switch account."
 msgstr "アカウントを切り替えられませんでした。"
 
@@ -6899,6 +6971,9 @@ msgstr "<0>Farcaster OG バッジ</0>を検出しました。Farcaster アカウ
 
 msgid "Truth Social"
 msgstr "Truth Social"
+
+msgid "You cut your {coinName} long at {roe} ROE. Share the result?"
+msgstr "{coinName} のロングを ROE {roe} で損切りしました。結果を共有しますか？"
 
 msgid "Expires {expiresLabel}"
 msgstr "有効期限 {expiresLabel}"
@@ -7158,7 +7233,7 @@ msgid "Preview"
 msgstr "プレビュー"
 
 msgid "GIF {n}"
-msgstr ""
+msgstr "GIF {n}"
 
 msgid "Failed to recast."
 msgstr "リキャストに失敗しました。"
@@ -7228,6 +7303,9 @@ msgstr "To-do"
 
 msgid "Failed to hide token."
 msgstr "トークンを非表示にできませんでした。"
+
+msgid "per hour"
+msgstr "1時間あたり"
 
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "コントラクトオーナーは反クジラに制限を設けていません。"
@@ -7382,13 +7460,16 @@ msgid "Price History"
 msgstr "価格履歴"
 
 msgid "Failed to read avatar file, please try again."
-msgstr ""
+msgstr "アバターファイルを読み込めませんでした。もう一度お試しください。"
 
 msgid "My Accounts"
 msgstr "マイアカウント"
 
 msgid "Recent trades"
 msgstr "最近の取引"
+
+msgid "No whale trades in the recent tape"
+msgstr "最近の取引にクジラの取引はありません"
 
 msgid "Telegram"
 msgstr "Telegram"
@@ -7906,6 +7987,9 @@ msgstr "注文をキャンセル"
 msgid "Follow me"
 msgstr "フォローしてください"
 
+msgid "Pick up one of your favorite markets."
+msgstr "お気に入りのマーケットから始めましょう。"
+
 msgid "✨ Turn on browser notifications to never miss a trade update."
 msgstr "✨ 取引の更新を見逃さないよう、ブラウザ通知をオンにしてください。"
 
@@ -7967,6 +8051,9 @@ msgstr "利確"
 msgid "Transaction failed"
 msgstr "取引に失敗しました"
 
+msgid "Closed my ${coinName} short on Firefly at {roe} ROE."
+msgstr "Firefly で ${coinName} のショートを ROE {roe} で決済しました。"
+
 #. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Set @{0} as primary account"
 msgstr "@{0} をプライマリアカウントに設定"
@@ -8018,6 +8105,9 @@ msgstr "Firefly アカウントから切断されました"
 
 msgid "Trader not found"
 msgstr "トレーダーが見つかりません"
+
+msgid "No funding history yet."
+msgstr "ファンディング履歴はまだありません。"
 
 msgid "No blackmail activities involved."
 msgstr "脅迫行為は関与していません。"
@@ -8148,6 +8238,9 @@ msgstr "アカウントをフォロー"
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "あと {remainTryTimes} 回パスワードを間違えると、暗号化されたログインセッションがすべてクリアされます。"
 
+msgid "Show whale trades only"
+msgstr "クジラの取引のみ表示"
+
 msgid "Text with cards"
 msgstr "テキストとカード"
 
@@ -8214,6 +8307,9 @@ msgstr "Lens 自動ログイン"
 msgid "Download App"
 msgstr "アプリをダウンロード"
 
+msgid "Limit Long"
+msgstr "指値ロング"
+
 msgid "Total amount"
 msgstr "総額"
 
@@ -8258,6 +8354,9 @@ msgstr "キーを表示"
 
 msgid "Token unhidden."
 msgstr "トークンの非表示を解除しました。"
+
+msgid "Your position"
+msgstr "あなたのポジション"
 
 msgid "Password updated successfully."
 msgstr "パスワードが正常に更新されました。"
@@ -8443,6 +8542,9 @@ msgstr "Firefly モバイル"
 msgid "Cancelled"
 msgstr "キャンセル済み"
 
+msgid "Whales only ({threshold}+)"
+msgstr "クジラのみ ({threshold}+)"
+
 msgid "Streaming Error"
 msgstr "ストリーミングエラー"
 
@@ -8574,6 +8676,9 @@ msgstr "ウォレット連携"
 
 msgid "Manage"
 msgstr "管理"
+
+msgid "APR compares venues that settle at different intervals."
+msgstr "APR を使うと、精算間隔が異なる取引所を比較できます。"
 
 msgid "Claim Now"
 msgstr "今すぐ受け取る"
@@ -8856,6 +8961,9 @@ msgstr "証拠金を追加しました。"
 msgid "Keep motion to a minimum."
 msgstr "動きを最小限にします。"
 
+msgid "Longs pay shorts"
+msgstr "ロングがショートに支払い"
+
 msgid "Article removed from your Bookmarks"
 msgstr "記事をブックマークから削除しました"
 
@@ -9047,6 +9155,12 @@ msgstr "取引クールダウン機能はありません。"
 msgid "Token hidden."
 msgstr "トークンを非表示にしました。"
 
+msgid "Average rate"
+msgstr "平均レート"
+
+msgid "Funding history could not be loaded."
+msgstr "ファンディング履歴を読み込めませんでした。"
+
 msgid "No dispute"
 msgstr "異議なし"
 
@@ -9220,6 +9334,9 @@ msgstr "賛成"
 msgid "Mirror disabled"
 msgstr "ミラー無効"
 
+msgid "Deposit USDC to place your first trade."
+msgstr "USDC を入金して最初の取引を始めましょう。"
+
 msgid "Show more comments"
 msgstr "コメントをもっと表示"
 
@@ -9351,7 +9468,7 @@ msgid "Close"
 msgstr "閉じる"
 
 msgid "Link"
-msgstr ""
+msgstr "リンク"
 
 msgid "Chats you bookmark will appear here."
 msgstr "ブックマークしたチャットがここに表示されます。"
@@ -9499,6 +9616,9 @@ msgstr "復元しますか？"
 
 msgid "Festive touches that come and go with the holidays."
 msgstr "ホリデーシーズンだけの、ちょっとした季節の彩り。"
+
+msgid "Shorts pay longs"
+msgstr "ショートがロングに支払い"
 
 msgid "Smart"
 msgstr "スマート"

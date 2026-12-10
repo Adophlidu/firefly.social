@@ -1,6 +1,6 @@
 // Perps position share card. Same family as the prediction cards (Firefly gradient, dark ticket,
 // pixel side text), drawn entirely with satori: there is no pre-rendered frame to keep in sync.
-import type { PerpsShareImageParams } from '#/helpers/perpsShareImage.js';
+import { formatPerpsShareRoe, type PerpsShareImageParams } from '#/helpers/perpsShareImage.js';
 import { el, img, type SatoriNode } from '#/services/polymarketShareImage/satoriNode.js';
 
 export const PERPS_SHARE_IMAGE_WIDTH = 750;
@@ -126,13 +126,6 @@ function initial(text: string, size: number, background: string): SatoriNode {
     );
 }
 
-/** `+38.42%` / `-21.07%`; past ±10,000% the decimals go, so the hero line always fits. */
-export function formatPerpsShareRoe(roe: number): string {
-    const sign = roe < 0 ? '-' : '+';
-    const value = Math.abs(roe);
-    return `${sign}${value >= 10_000 ? Math.round(value).toLocaleString('en-US') : value.toFixed(2)}%`;
-}
-
 export function buildPerpsShareTree(params: PerpsShareImageParams, assets: PerpsShareImageAssets): SatoriNode {
     const isUp = params.roe >= 0;
     const isLong = params.side === 'long';
@@ -232,7 +225,11 @@ export function buildPerpsShareTree(params: PerpsShareImageParams, assets: Perps
             el(
                 'div',
                 { flex: 1, flexDirection: 'column', alignItems: 'center', padding: '54px 44px 0' },
-                el('div', { fontSize: 26, color: TEXT_SECOND, letterSpacing: 2 }, 'PNL (ROE)'),
+                el(
+                    'div',
+                    { fontSize: 26, color: TEXT_SECOND, letterSpacing: 2 },
+                    params.closed ? 'CLOSED PNL (ROE)' : 'PNL (ROE)',
+                ),
                 el(
                     'div',
                     {
@@ -257,7 +254,7 @@ export function buildPerpsShareTree(params: PerpsShareImageParams, assets: Perps
                         background: 'rgba(255,255,255,0.06)',
                     },
                     stat('Entry Price', params.entryPrice, 'flex-start'),
-                    stat('Mark Price', params.markPrice, 'flex-end'),
+                    stat(params.closed ? 'Exit Price' : 'Mark Price', params.markPrice, 'flex-end'),
                 ),
             ),
             // Foot: who.

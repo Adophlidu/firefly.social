@@ -57,6 +57,9 @@ msgstr "服务费"
 msgid "Market order prices cannot be modified."
 msgstr "市价单价格无法修改。"
 
+msgid "Leverage for {coinDisplayName} is now {changedLeverage}x isolated, but the order failed: {message}"
+msgstr "{coinDisplayName} 的杠杆已改为 {changedLeverage}x 逐仓，但下单失败：{message}"
+
 msgid "In progress"
 msgstr "进行中"
 
@@ -82,7 +85,7 @@ msgid "AHR999 Indicator"
 msgstr "AHR999 指标"
 
 msgid "Edit & publish"
-msgstr ""
+msgstr "编辑并发布"
 
 msgid "Get the app"
 msgstr "下载 App"
@@ -91,6 +94,9 @@ msgstr "下载 App"
 msgid "Follower"
 msgid_plural "Followers"
 msgstr[0] "关注者"
+
+msgid "Quick amounts"
+msgstr "快捷金额"
 
 msgid "Review typed data request"
 msgstr "审核类型化数据请求"
@@ -228,6 +234,9 @@ msgstr "敷衍了事"
 
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "助记词等同于最高控制权限，请严格保密。"
+
+msgid "Your open {coinDisplayName} position sets this leverage and margin mode. Change them in Advanced."
+msgstr "此杠杆和保证金模式由你当前的 {coinDisplayName} 仓位决定，可在高级模式中修改。"
 
 msgid "Available to Trade"
 msgstr "可用于交易"
@@ -418,6 +427,9 @@ msgstr "获取推文"
 msgid "Pay"
 msgstr "支付"
 
+msgid "Est. fees"
+msgstr "预估费用"
+
 msgid "Next date"
 msgstr "下一个日期"
 
@@ -436,6 +448,9 @@ msgstr "Solana"
 msgid "No wallet found"
 msgstr "未找到钱包"
 
+msgid "Your position is {leverage}x the amount you put in, so every price move counts {leverage}x toward your result. Isolated margin: only the amount you put in is at risk."
+msgstr "你的仓位是投入金额的 {leverage} 倍，价格的每次变动对盈亏的影响也会放大 {leverage} 倍。逐仓保证金：只有你投入的金额会面临风险。"
+
 msgid "Failed to claim winnings"
 msgstr "领取奖金失败"
 
@@ -453,6 +468,9 @@ msgstr "领取请求已提交"
 
 msgid "Jump to question"
 msgstr "跳转到问题"
+
+msgid "Your open {coinDisplayName} orders use this leverage and margin mode. Change them in Advanced."
+msgstr "你的 {coinDisplayName} 挂单正在使用此杠杆和保证金模式，可在高级模式中修改。"
 
 msgid "Sticker"
 msgstr "贴纸"
@@ -480,6 +498,9 @@ msgstr "搜索用户"
 
 msgid "Confirm to reset PIN code? For your security, this action requires sending a verification code to your recovery email to confirm your identity."
 msgstr "确认重置 PIN 码？为了您的安全，此操作需要向您的恢复邮箱发送验证码以确认您的身份。"
+
+msgid "Max you can lose"
+msgstr "最多亏损"
 
 msgid "The PINs you entered do not match. Please check and try again."
 msgstr "您输入的 PIN 码不一致。请检查并重试。"
@@ -690,6 +711,9 @@ msgstr "技能列表"
 msgid "From Address"
 msgstr "发送方地址"
 
+msgid "Order form mode"
+msgstr "下单模式"
+
 msgid "Position closed"
 msgstr "仓位已平"
 
@@ -892,6 +916,9 @@ msgstr "预测钱包支付"
 
 msgid "Recents"
 msgstr "最近使用"
+
+msgid "Simple"
+msgstr "简易"
 
 msgid "Used {count} tools"
 msgstr "已使用 {count} 个工具"
@@ -1104,6 +1131,9 @@ msgstr "数量"
 
 msgid "Block"
 msgstr "区块"
+
+msgid "Positions start at {minimumOrderValue} USDC. At {leverage}x, put in at least {minimumAmount} USDC."
+msgstr "仓位最低 {minimumOrderValue} USDC。{leverage}x 杠杆下，至少需投入 {minimumAmount} USDC。"
 
 msgid "Max"
 msgstr "最大"
@@ -1324,6 +1354,9 @@ msgstr "今天"
 msgid "None"
 msgstr "无"
 
+msgid "Closes automatically if {coinDisplayName} rises about {move} (to {price})."
+msgstr "若 {coinDisplayName} 上涨约 {move}（至 {price}），仓位将自动平仓。"
+
 msgid "Your funds are now in your predict wallet."
 msgstr "资金已到达您的预测钱包。"
 
@@ -1349,7 +1382,7 @@ msgid "Sign Transaction"
 msgstr "签名交易"
 
 msgid "Draft"
-msgstr ""
+msgstr "草稿"
 
 msgid "Domain"
 msgstr "域名"
@@ -1540,6 +1573,9 @@ msgstr "永续合约账户"
 
 msgid "Next month"
 msgstr "下个月"
+
+msgid "Leverage for {coinDisplayName} is now {changedLeverage}x isolated, but the order failed."
+msgstr "{coinDisplayName} 的杠杆已改为 {changedLeverage}x 逐仓，但下单失败。"
 
 msgid "Worked"
 msgstr "已完成工作"
@@ -1746,6 +1782,9 @@ msgstr "预计到账"
 msgid "Recipient"
 msgstr "收款方"
 
+msgid "Closes automatically if {coinDisplayName} falls about {move} (to {price})."
+msgstr "若 {coinDisplayName} 下跌约 {move}（至 {price}），仓位将自动平仓。"
+
 msgid "Upcoming"
 msgstr "即将推出"
 
@@ -1898,6 +1937,9 @@ msgstr "使用 Coinbase 快速转账"
 msgid "You've hit rock bottom."
 msgstr "已经到底啦。"
 
+msgid "This order goes against your open {coinDisplayName} position and reduces it first."
+msgstr "此订单与你当前的 {coinDisplayName} 仓位方向相反，会先减少该仓位。"
+
 msgid "View"
 msgstr "查看"
 
@@ -2009,6 +2051,9 @@ msgstr "重试"
 
 msgid "Write File"
 msgstr "写入文件"
+
+msgid "Leverage"
+msgstr "杠杆"
 
 msgid "Could not verify your PIN settings. Please try again."
 msgstr "无法验证您的 PIN 设置，请重试。"
@@ -2122,7 +2167,7 @@ msgstr "退出 {exitCode}"
 
 #. placeholder {0}: PLATFORM_NAME[platform]
 msgid "Over the {0} limit"
-msgstr ""
+msgstr "超出 {0} 字数限制"
 
 msgid "Yes"
 msgstr "是"
@@ -2133,9 +2178,6 @@ msgstr "价格低于 {0}"
 
 msgid "Hide results"
 msgstr "收起结果"
-
-msgid "Add USDC to your perps wallet to go long or short on BTC, ETH and more."
-msgstr "向永续合约钱包充值 USDC，即可做多或做空 BTC、ETH 等资产。"
 
 msgid "Failed to cancel TP/SL."
 msgstr "取消止盈/止损失败。"
@@ -2251,6 +2293,9 @@ msgstr "显示全部"
 msgid "Stop Loss"
 msgstr "止损"
 
+msgid "Your {coinDisplayName} position could not be loaded, so Simple cannot set leverage safely. Try again later or switch to Advanced."
+msgstr "无法加载你的 {coinDisplayName} 仓位，简易模式无法安全设置杠杆。请稍后重试，或切换到高级模式。"
+
 msgid "Add"
 msgstr "添加"
 
@@ -2287,6 +2332,9 @@ msgstr "活动奖励"
 
 msgid "Submitting…"
 msgstr "提交中…"
+
+msgid "Add USDC to your perps wallet to go long or short on crypto like BTC and ETH, and on stocks, indices and commodities such as NVDA, the S&P 500 and gold. These are perpetual contracts that follow the price; you do not own the underlying asset."
+msgstr "向永续钱包充值 USDC，即可做多或做空 BTC、ETH 等加密货币，以及 NVDA、S&P 500 和黄金等股票、指数与大宗商品。这些是跟踪价格的永续合约，你并不持有标的资产。"
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -2932,6 +2980,9 @@ msgstr "获取关注中"
 msgid "Continue with Email"
 msgstr "使用邮箱继续"
 
+msgid "Position size"
+msgstr "仓位规模"
+
 msgid "Failed to download image. Please try again later."
 msgstr "下载图片失败。请稍后重试。"
 
@@ -2974,6 +3025,9 @@ msgstr "启用身份验证"
 
 msgid "Sold"
 msgstr "已卖出"
+
+msgid "Amount you put in"
+msgstr "投入金额"
 
 msgid "Wallet"
 msgstr "钱包"
@@ -3027,6 +3081,9 @@ msgstr "永续合约市场"
 
 msgid "Switch tokens"
 msgstr "切换代币"
+
+msgid "Advanced"
+msgstr "高级"
 
 msgid "Filter out unusual transfers to wallet"
 msgstr "过滤向钱包的异常转账"
@@ -3213,6 +3270,9 @@ msgstr "您的交易已完成。"
 
 msgid "Made 1 on-chain lookup"
 msgstr "已查询 1 次链上数据"
+
+msgid "Up to your perps balance"
+msgstr "最多为你的永续余额"
 
 msgid "Unified Account Ratio"
 msgstr "统一账户比率"
@@ -3409,6 +3469,9 @@ msgstr "快捷买入"
 
 msgid "Auto Redeem disabled."
 msgstr "自动兑付已关闭。"
+
+msgid "{liquidationDistanceLabel} away"
+msgstr "距离 {liquidationDistanceLabel}"
 
 msgid "tokens"
 msgstr "代币"

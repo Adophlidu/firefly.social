@@ -187,7 +187,7 @@ msgid "Followed @{0} on {sourceName}"
 msgstr "已在 {sourceName} 上追蹤 @{0}"
 
 msgid "Edit & publish"
-msgstr ""
+msgstr "編輯並發佈"
 
 msgid "No quotes yet"
 msgstr "暫無引用"
@@ -845,6 +845,9 @@ msgid "Member"
 msgid_plural "Members"
 msgstr[0] "成員"
 
+msgid "Closed my ${coinName} long on Firefly at {roe} ROE."
+msgstr "在 Firefly 平倉了 ${coinName} 多單，ROE {roe}。"
+
 msgid "Scroll tabs right"
 msgstr "向右捲動標籤"
 
@@ -1176,6 +1179,9 @@ msgstr "<0>{0}</0> 轉發了"
 
 msgid "Edit order size"
 msgstr "編輯委託數量"
+
+msgid "Nobody pays this hour"
+msgstr "本小時無人支付"
 
 msgid "Code already redeemed"
 msgstr "兌換碼已兌換過"
@@ -1772,9 +1778,6 @@ msgstr "使用 Firefly App 登入？"
 msgid "The author has disabled comments on this post."
 msgstr "作者已停用此貼文的留言功能。"
 
-msgid "About Funding"
-msgstr "關於資金費"
-
 msgid "Retry Stream"
 msgstr "重試"
 
@@ -1902,6 +1905,9 @@ msgstr "連接中"
 msgid "Translated"
 msgstr "已翻譯"
 
+msgid "Current rate"
+msgstr "當前費率"
+
 msgid "Close order submitted."
 msgstr "平倉訂單已提交。"
 
@@ -2017,6 +2023,9 @@ msgstr "取得資料"
 msgid "Conversation with {panelTitle}"
 msgstr "與 {panelTitle} 的對話"
 
+msgid "Received in the last 7 days"
+msgstr "近 7 天收取"
+
 msgid "Add {coinDisplayName} to favorites"
 msgstr "收藏 {coinDisplayName}"
 
@@ -2097,6 +2106,9 @@ msgstr "或從您<0>當前錢包</0>中選擇賬戶"
 
 msgid "Sign in Confirmation"
 msgstr "登入確認"
+
+msgid "No prediction is published for this market."
+msgstr "該市場暫無公佈的預測值。"
 
 msgid "Recents"
 msgstr "最近使用"
@@ -2272,6 +2284,9 @@ msgstr "2FA 確認碼"
 msgid "Visit mask.io"
 msgstr "訪問 mask.io"
 
+msgid "Your filled trades show up here."
+msgstr "你的成交紀錄會顯示在這裡。"
+
 msgid "Queried 1 social network"
 msgstr "已查詢 1 個社交網路"
 
@@ -2295,6 +2310,9 @@ msgstr "勝率"
 
 msgid "Save File"
 msgstr "儲存檔案"
+
+msgid "Longs paid in {longsPaidCount} of {hourCount} hours."
+msgstr "{hourCount} 小時中有 {longsPaidCount} 小時由多頭支付。"
 
 msgid "No more trades"
 msgstr "沒有更多交易"
@@ -2448,6 +2466,9 @@ msgstr "暫無可設定項目"
 
 msgid "Mute {handleOrEnsOrAddress}"
 msgstr "隱藏 {handleOrEnsOrAddress}"
+
+msgid "{currentApr} APR"
+msgstr "APR {currentApr}"
 
 msgid "Show details"
 msgstr "顯示詳情"
@@ -2634,6 +2655,9 @@ msgstr "永續合約市場"
 msgid "Transcript width"
 msgstr "對話寬度"
 
+msgid "Limit Short"
+msgstr "限價做空"
+
 msgid "No polymarket event found."
 msgstr "未發現 Polymarket 市場。"
 
@@ -2817,6 +2841,9 @@ msgstr "Firefly 已將此貼文標記為包含成人內容。"
 
 msgid "Download your memory as a .zip of Markdown files."
 msgstr "將你的記憶下載為 Markdown 檔案的 .zip 壓縮包。"
+
+msgid "Last 7 days"
+msgstr "近 7 天"
 
 msgid "Connect Wallet"
 msgstr "連接錢包"
@@ -3074,6 +3101,9 @@ msgstr "中斷 {displayName} 失敗"
 msgid "<0>{userName}</0> liked your <1>transaction</1>"
 msgstr "<0>{userName}</0> 按赞了你的<1>交易</1>"
 
+msgid "Liq."
+msgstr "強平"
+
 msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
 msgstr "你的 X 登入狀態需要刷新，請在 8 月 15 日前<0>重新連接</0>。"
 
@@ -3152,7 +3182,10 @@ msgid "Choose the currency used for token prices on the token detail page."
 msgstr "選擇代幣詳情頁中代幣價格所使用的貨幣。"
 
 msgid "Video {n}"
-msgstr ""
+msgstr "影片 {n}"
+
+msgid "{percent} away"
+msgstr "距離 {percent}"
 
 msgid "Current price"
 msgstr "目前價格"
@@ -3180,7 +3213,7 @@ msgid "Failed to add to favorites"
 msgstr "加入書籤失敗"
 
 msgid "Video by @{handle}"
-msgstr ""
+msgstr "@{handle} 的影片"
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "僅計算平倉產生的盈虧，不包含交易手續費。"
@@ -3235,6 +3268,9 @@ msgstr "關閉 Firefly 錢包"
 
 msgid "Failed to load Hyperliquid data"
 msgstr "載入 Hyperliquid 資料失敗"
+
+msgid "You closed your {coinName} long at {roe} ROE. Share the result?"
+msgstr "你已平倉 {coinName} 多單，ROE {roe}。分享結果？"
 
 msgid "Code font"
 msgstr "程式碼字體"
@@ -3594,7 +3630,7 @@ msgid "Saved {savedAt}"
 msgstr "儲存於 {savedAt}"
 
 msgid "GIF by @{handle}"
-msgstr ""
+msgstr "@{handle} 的 GIF"
 
 msgid "Change email"
 msgstr "更換電子郵件"
@@ -4491,6 +4527,9 @@ msgstr "較寬"
 msgid "Re-enter Password"
 msgstr "再次輸入密碼"
 
+msgid "Funding details"
+msgstr "資金費詳情"
+
 msgid "Confirm to disconnect this account from Firefly’s social graph?"
 msgstr "確認要斷開該帳戶與 Firefly 社交圖譜的綁定嗎？"
 
@@ -4517,6 +4556,9 @@ msgstr "標記價格用於估算未實現盈虧。已實現盈虧僅使用成交
 
 msgid "No money laundering found."
 msgstr "未檢測到洗錢行為。"
+
+msgid "{name} (every {intervalHours}h)"
+msgstr "{name} (每 {intervalHours} 小時)"
 
 msgid "Delete all chats?"
 msgstr "刪除全部聊天？"
@@ -5072,6 +5114,9 @@ msgstr "在 {sourceName} 關注了 /{0}"
 msgid "Collect Post"
 msgstr "鑄造收集貼文"
 
+msgid "Resting limit and TP/SL orders show up here."
+msgstr "未成交的限價單和止盈/止損單會顯示在這裡。"
+
 msgid "No tokens found"
 msgstr "未發現代幣"
 
@@ -5295,6 +5340,9 @@ msgstr "ERC-20 授權額度"
 msgid "Executed"
 msgstr "已執行"
 
+msgid "Funding is paid every hour between long and short positions, in proportion to position size. Next payment in {countdown}."
+msgstr "資金費每小時在多空倉位之間按倉位規模比例支付。距下次支付還有 {countdown}。"
+
 msgid "EVM"
 msgstr "EVM"
 
@@ -5303,7 +5351,7 @@ msgstr "結束 {exitCode}"
 
 #. placeholder {0}: PLATFORM_NAME[platform]
 msgid "Over the {0} limit"
-msgstr ""
+msgstr "超出 {0} 字數限制"
 
 msgid "Yes"
 msgstr "是"
@@ -5508,9 +5556,6 @@ msgstr "在 {sourceName} 上解除封鎖 @{0} 失敗。"
 msgid "Price above {0}"
 msgstr "價格高於 {0}"
 
-msgid "The current hourly funding rate paid between long and short positions."
-msgstr "多空雙方之間目前支付的每小時資金費率。"
-
 msgid "Failed to load token usage"
 msgstr "載入代幣用量失敗"
 
@@ -5587,6 +5632,9 @@ msgstr "請輸入您的 2FA 確認碼"
 
 msgid "Summarize this article"
 msgstr "總結這篇文章"
+
+msgid "Distance from the mark price to liquidation"
+msgstr "標記價格與強平價格的距離"
 
 msgid "Asset Overview"
 msgstr "資產概覽"
@@ -5759,6 +5807,9 @@ msgstr "追蹤"
 msgid "Repost"
 msgstr "轉發"
 
+msgid "Paid in the last 7 days"
+msgstr "近 7 天支付"
+
 msgid "Failed to remove market from favorites"
 msgstr "取消收藏市場失敗"
 
@@ -5847,6 +5898,12 @@ msgstr "正在執行的任務會被中斷，檔案會保留。"
 
 msgid "Post details"
 msgstr "貼文詳情"
+
+msgid "Predicted next funding"
+msgstr "預測下期資金費率"
+
+msgid "Since the position opened"
+msgstr "自開倉以來"
 
 msgid "Leave"
 msgstr "離開"
@@ -6289,6 +6346,9 @@ msgstr "事實不正確"
 msgid "ETH staking"
 msgstr "ETH 質押"
 
+msgid "See what is moving right now."
+msgstr "看看現在哪些市場在異動。"
+
 msgid "BTC Hashrate"
 msgstr "BTC 算力"
 
@@ -6375,6 +6435,9 @@ msgstr "這裡還沒有交易记录"
 
 msgid "Only you can use these keys. They are never shown again after they are saved."
 msgstr "只有你可以使用這些金鑰，儲存後將不再顯示。"
+
+msgid "Hourly funding rate over the last 7 days"
+msgstr "近 7 天每小時資金費率"
 
 msgid "(Isolated)"
 msgstr "（逐倉）"
@@ -6481,7 +6544,7 @@ msgstr "倉位"
 
 #. placeholder {0}: nFormatter(likeCount)
 msgid "Like, {0}"
-msgstr ""
+msgstr "按讚，{0}"
 
 msgid "Setting up your account. This can take a few seconds."
 msgstr "正在設定你的帳戶，可能需要幾秒鐘。"
@@ -6524,6 +6587,9 @@ msgstr "媒體出錯，正在嘗試復原…"
 
 msgid "Very bullish"
 msgstr "強烈看多"
+
+msgid "You closed your {coinName} short at {roe} ROE. Share the result?"
+msgstr "你已平倉 {coinName} 空單，ROE {roe}。分享結果？"
 
 msgid "Not Found"
 msgstr "找不到內容"
@@ -6653,6 +6719,9 @@ msgstr "手續費"
 msgid "# minute"
 msgid_plural "# minutes"
 msgstr[0] "# 分鐘"
+
+msgid "Whale"
+msgstr "巨鯨"
 
 msgid "{head} among {total} wallets"
 msgstr "{head} 等 {total} 個錢包"
@@ -6818,6 +6887,9 @@ msgstr "{formattedVol} 交易量"
 msgid "Korean Won (KRW)"
 msgstr "韓元 (KRW)"
 
+msgid "You cut your {coinName} short at {roe} ROE. Share the result?"
+msgstr "你已止損平倉 {coinName} 空單，ROE {roe}。分享結果？"
+
 msgid "Failed to switch account."
 msgstr "切換帳號失敗。"
 
@@ -6899,6 +6971,9 @@ msgstr "已偵測到 <0>Farcaster OG 徽章</0>。繼續連結你的 Farcaster �
 
 msgid "Truth Social"
 msgstr "Truth Social"
+
+msgid "You cut your {coinName} long at {roe} ROE. Share the result?"
+msgstr "你已止損平倉 {coinName} 多單，ROE {roe}。分享結果？"
 
 msgid "Expires {expiresLabel}"
 msgstr "將於 {expiresLabel} 過期"
@@ -7158,7 +7233,7 @@ msgid "Preview"
 msgstr "預覽"
 
 msgid "GIF {n}"
-msgstr ""
+msgstr "GIF {n}"
 
 msgid "Failed to recast."
 msgstr "轉發失敗。"
@@ -7228,6 +7303,9 @@ msgstr "待辦"
 
 msgid "Failed to hide token."
 msgstr "隱藏代幣失敗。"
+
+msgid "per hour"
+msgstr "每小時"
 
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "合約持有者未設反巨鯨機制。"
@@ -7382,13 +7460,16 @@ msgid "Price History"
 msgstr "價格走勢"
 
 msgid "Failed to read avatar file, please try again."
-msgstr ""
+msgstr "讀取頭像檔案失敗，請重試。"
 
 msgid "My Accounts"
 msgstr "我的帳戶"
 
 msgid "Recent trades"
 msgstr "即時成交"
+
+msgid "No whale trades in the recent tape"
+msgstr "近期成交中暫無巨鯨交易"
 
 msgid "Telegram"
 msgstr "Telegram"
@@ -7906,6 +7987,9 @@ msgstr "取消訂單"
 msgid "Follow me"
 msgstr "追蹤我"
 
+msgid "Pick up one of your favorite markets."
+msgstr "從你喜歡的市場中挑一個吧。"
+
 msgid "✨ Turn on browser notifications to never miss a trade update."
 msgstr "✨ 啟用瀏覽器通知，交易資訊即時掌握。"
 
@@ -7967,6 +8051,9 @@ msgstr "止盈"
 msgid "Transaction failed"
 msgstr "交易失敗"
 
+msgid "Closed my ${coinName} short on Firefly at {roe} ROE."
+msgstr "在 Firefly 平倉了 ${coinName} 空單，ROE {roe}。"
+
 #. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Set @{0} as primary account"
 msgstr "將 @{0} 設為主要帳戶"
@@ -8018,6 +8105,9 @@ msgstr "已與你的 Firefly 帳戶斷開綁定"
 
 msgid "Trader not found"
 msgstr "未找到交易者"
+
+msgid "No funding history yet."
+msgstr "暫無資金費紀錄。"
 
 msgid "No blackmail activities involved."
 msgstr "未檢測到勒索行為。"
@@ -8148,6 +8238,9 @@ msgstr "關注帳號"
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "剩餘{remainTryTimes}次嘗試機會，失敗將觸發安全重置。"
 
+msgid "Show whale trades only"
+msgstr "僅顯示巨鯨交易"
+
 msgid "Text with cards"
 msgstr "文字加卡片"
 
@@ -8214,6 +8307,9 @@ msgstr "Lens 自動登錄"
 msgid "Download App"
 msgstr "下載 App"
 
+msgid "Limit Long"
+msgstr "限價做多"
+
 msgid "Total amount"
 msgstr "總數額"
 
@@ -8258,6 +8354,9 @@ msgstr "查看金鑰"
 
 msgid "Token unhidden."
 msgstr "已取消隱藏代幣。"
+
+msgid "Your position"
+msgstr "你的倉位"
 
 msgid "Password updated successfully."
 msgstr "密碼變更成功。"
@@ -8443,6 +8542,9 @@ msgstr "Firefly 行動版"
 msgid "Cancelled"
 msgstr "已取消"
 
+msgid "Whales only ({threshold}+)"
+msgstr "僅巨鯨 ({threshold}+)"
+
 msgid "Streaming Error"
 msgstr "推流錯誤"
 
@@ -8574,6 +8676,9 @@ msgstr "連接錢包"
 
 msgid "Manage"
 msgstr "管理"
+
+msgid "APR compares venues that settle at different intervals."
+msgstr "APR 便於比較結算週期不同的交易平台。"
 
 msgid "Claim Now"
 msgstr "立即領取"
@@ -8856,6 +8961,9 @@ msgstr "保證金已添加。"
 msgid "Keep motion to a minimum."
 msgstr "盡量減少動效。"
 
+msgid "Longs pay shorts"
+msgstr "多頭支付空頭"
+
 msgid "Article removed from your Bookmarks"
 msgstr "文章已從你的書籤中移除"
 
@@ -9047,6 +9155,12 @@ msgstr "無交易冷卻機制。"
 msgid "Token hidden."
 msgstr "代幣已隱藏。"
 
+msgid "Average rate"
+msgstr "平均費率"
+
+msgid "Funding history could not be loaded."
+msgstr "資金費紀錄載入失敗。"
+
 msgid "No dispute"
 msgstr "無爭議"
 
@@ -9220,6 +9334,9 @@ msgstr "贊同"
 msgid "Mirror disabled"
 msgstr "無法轉發"
 
+msgid "Deposit USDC to place your first trade."
+msgstr "充值 USDC，開始你的第一筆交易。"
+
 msgid "Show more comments"
 msgstr "顯示更多留言"
 
@@ -9351,7 +9468,7 @@ msgid "Close"
 msgstr "關閉"
 
 msgid "Link"
-msgstr ""
+msgstr "連結"
 
 msgid "Chats you bookmark will appear here."
 msgstr "你加入書籤的對話會顯示在這裡。"
@@ -9499,6 +9616,9 @@ msgstr "是否恢復？"
 
 msgid "Festive touches that come and go with the holidays."
 msgstr "節日限定的小裝飾，假期過後自動收起。"
+
+msgid "Shorts pay longs"
+msgstr "空頭支付多頭"
 
 msgid "Smart"
 msgstr "智慧"

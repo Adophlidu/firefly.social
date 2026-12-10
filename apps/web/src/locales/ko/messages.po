@@ -187,7 +187,7 @@ msgid "Followed @{0} on {sourceName}"
 msgstr "{sourceName}에서 @{0}을(를) 팔로우했습니다"
 
 msgid "Edit & publish"
-msgstr ""
+msgstr "편집 후 게시"
 
 msgid "No quotes yet"
 msgstr "아직 인용이 없어요"
@@ -845,6 +845,9 @@ msgid "Member"
 msgid_plural "Members"
 msgstr[0] "멤버"
 
+msgid "Closed my ${coinName} long on Firefly at {roe} ROE."
+msgstr "Firefly에서 ${coinName} 롱 포지션을 ROE {roe}로 종료했습니다."
+
 msgid "Scroll tabs right"
 msgstr "탭 오른쪽으로 스크롤"
 
@@ -1176,6 +1179,9 @@ msgstr "<0>{0}</0>님이 리포스트했습니다"
 
 msgid "Edit order size"
 msgstr "주문 수량 수정"
+
+msgid "Nobody pays this hour"
+msgstr "이번 시간에는 지급 없음"
 
 msgid "Code already redeemed"
 msgstr "이미 사용한 코드입니다"
@@ -1772,9 +1778,6 @@ msgstr "Firefly 앱으로 로그인하시겠습니까?"
 msgid "The author has disabled comments on this post."
 msgstr "작성자가 이 게시물의 댓글을 비활성화했습니다."
 
-msgid "About Funding"
-msgstr "펀딩비 안내"
-
 msgid "Retry Stream"
 msgstr "스트림 재시도"
 
@@ -1902,6 +1905,9 @@ msgstr "연결 중"
 msgid "Translated"
 msgstr "번역됨"
 
+msgid "Current rate"
+msgstr "현재 비율"
+
 msgid "Close order submitted."
 msgstr "종료 주문이 제출되었습니다."
 
@@ -2017,6 +2023,9 @@ msgstr "프로필 가져오기"
 msgid "Conversation with {panelTitle}"
 msgstr "{panelTitle}님과의 대화"
 
+msgid "Received in the last 7 days"
+msgstr "최근 7일간 수령액"
+
 msgid "Add {coinDisplayName} to favorites"
 msgstr "{coinDisplayName} 즐겨찾기 추가"
 
@@ -2097,6 +2106,9 @@ msgstr "또는 <0>현재 지갑</0>에서 계정을 선택하세요"
 
 msgid "Sign in Confirmation"
 msgstr "로그인 확인"
+
+msgid "No prediction is published for this market."
+msgstr "이 마켓에 공개된 예측값이 없습니다."
 
 msgid "Recents"
 msgstr "최근 사용"
@@ -2272,6 +2284,9 @@ msgstr "2FA 확인 코드"
 msgid "Visit mask.io"
 msgstr "mask.io 방문"
 
+msgid "Your filled trades show up here."
+msgstr "체결된 거래가 여기에 표시됩니다."
+
 msgid "Queried 1 social network"
 msgstr "소셜 네트워크 1개를 조회함"
 
@@ -2295,6 +2310,9 @@ msgstr "승률"
 
 msgid "Save File"
 msgstr "파일 저장"
+
+msgid "Longs paid in {longsPaidCount} of {hourCount} hours."
+msgstr "{hourCount}시간 중 {longsPaidCount}시간 동안 롱이 지급했습니다."
 
 msgid "No more trades"
 msgstr "더 이상 거래가 없습니다"
@@ -2448,6 +2466,9 @@ msgstr "설정할 항목이 없어요"
 
 msgid "Mute {handleOrEnsOrAddress}"
 msgstr "{handleOrEnsOrAddress} 숨기기"
+
+msgid "{currentApr} APR"
+msgstr "APR {currentApr}"
 
 msgid "Show details"
 msgstr "세부 정보 표시"
@@ -2634,6 +2655,9 @@ msgstr "무기한 선물 마켓"
 msgid "Transcript width"
 msgstr "대화 너비"
 
+msgid "Limit Short"
+msgstr "지정가 숏"
+
 msgid "No polymarket event found."
 msgstr "Polymarket 이벤트를 찾을 수 없습니다."
 
@@ -2817,6 +2841,9 @@ msgstr "Firefly에서 이 게시물을 성인 콘텐츠가 포함된 것으로 �
 
 msgid "Download your memory as a .zip of Markdown files."
 msgstr "메모리를 Markdown 파일 .zip으로 다운로드합니다."
+
+msgid "Last 7 days"
+msgstr "최근 7일"
 
 msgid "Connect Wallet"
 msgstr "지갑 연결"
@@ -3074,6 +3101,9 @@ msgstr "{displayName} 연결 해제에 실패했습니다"
 msgid "<0>{userName}</0> liked your <1>transaction</1>"
 msgstr "<0>{userName}</0>님이 회원님의 <1>거래</1>에 좋아요를 눌렀습니다"
 
+msgid "Liq."
+msgstr "청산"
+
 msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
 msgstr "X 세션을 새로고침해야 합니다. 8월 15일 전에 <0>다시 연결</0>해 주세요."
 
@@ -3152,7 +3182,10 @@ msgid "Choose the currency used for token prices on the token detail page."
 msgstr "토큰 상세 페이지의 토큰 가격에 사용되는 통화를 선택하세요."
 
 msgid "Video {n}"
-msgstr ""
+msgstr "동영상 {n}"
+
+msgid "{percent} away"
+msgstr "{percent} 남음"
 
 msgid "Current price"
 msgstr "현재 가격"
@@ -3180,7 +3213,7 @@ msgid "Failed to add to favorites"
 msgstr "북마크에 추가하지 못했습니다"
 
 msgid "Video by @{handle}"
-msgstr ""
+msgstr "@{handle}님의 동영상"
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "포지션을 종료할 때 확정된 손익만 포함합니다. 거래 수수료는 포함되지 않습니다."
@@ -3235,6 +3268,9 @@ msgstr "Firefly 지갑 닫기"
 
 msgid "Failed to load Hyperliquid data"
 msgstr "Hyperliquid 데이터를 불러오지 못했습니다"
+
+msgid "You closed your {coinName} long at {roe} ROE. Share the result?"
+msgstr "{coinName} 롱 포지션을 ROE {roe}로 종료했습니다. 결과를 공유할까요?"
 
 msgid "Code font"
 msgstr "코드 글꼴"
@@ -3594,7 +3630,7 @@ msgid "Saved {savedAt}"
 msgstr "{savedAt}에 저장됨"
 
 msgid "GIF by @{handle}"
-msgstr ""
+msgstr "@{handle}님의 GIF"
 
 msgid "Change email"
 msgstr "이메일 변경"
@@ -4491,6 +4527,9 @@ msgstr "넓게"
 msgid "Re-enter Password"
 msgstr "비밀번호 다시 입력"
 
+msgid "Funding details"
+msgstr "펀딩비 상세"
+
 msgid "Confirm to disconnect this account from Firefly’s social graph?"
 msgstr "이 계정을 Firefly 소셜 그래프에서 연결 해제하시겠습니까?"
 
@@ -4517,6 +4556,9 @@ msgstr "미실현 손익은 표시 가격을 기준으로 추정합니다. 실�
 
 msgid "No money laundering found."
 msgstr "자금 세탁이 발견되지 않았습니다."
+
+msgid "{name} (every {intervalHours}h)"
+msgstr "{name} ({intervalHours}시간마다)"
 
 msgid "Delete all chats?"
 msgstr "모든 채팅을 삭제할까요?"
@@ -5072,6 +5114,9 @@ msgstr "{sourceName}에서 /{0} 팔로우함"
 msgid "Collect Post"
 msgstr "게시물 수집"
 
+msgid "Resting limit and TP/SL orders show up here."
+msgstr "미체결 지정가 주문과 TP/SL 주문이 여기에 표시됩니다."
+
 msgid "No tokens found"
 msgstr "토큰을 찾을 수 없습니다"
 
@@ -5295,6 +5340,9 @@ msgstr "ERC-20 허용량"
 msgid "Executed"
 msgstr "실행됨"
 
+msgid "Funding is paid every hour between long and short positions, in proportion to position size. Next payment in {countdown}."
+msgstr "펀딩비는 매시간 롱과 숏 포지션 간에 포지션 규모에 비례해 지급됩니다. 다음 지급까지 {countdown}."
+
 msgid "EVM"
 msgstr "EVM"
 
@@ -5303,7 +5351,7 @@ msgstr "종료 {exitCode}"
 
 #. placeholder {0}: PLATFORM_NAME[platform]
 msgid "Over the {0} limit"
-msgstr ""
+msgstr "{0} 글자 수 제한 초과"
 
 msgid "Yes"
 msgstr "예"
@@ -5508,9 +5556,6 @@ msgstr "{sourceName}에서 @{0} 차단 해제에 실패했습니다."
 msgid "Price above {0}"
 msgstr "가격이 {0} 초과"
 
-msgid "The current hourly funding rate paid between long and short positions."
-msgstr "롱과 숏 포지션 간에 지급되는 현재 시간당 펀딩비율입니다."
-
 msgid "Failed to load token usage"
 msgstr "토큰 사용량을 불러오지 못했습니다"
 
@@ -5587,6 +5632,9 @@ msgstr "2FA 확인 코드를 입력하세요"
 
 msgid "Summarize this article"
 msgstr "이 글을 요약해 주세요"
+
+msgid "Distance from the mark price to liquidation"
+msgstr "마크 가격에서 청산가까지의 거리"
 
 msgid "Asset Overview"
 msgstr "자산 개요"
@@ -5759,6 +5807,9 @@ msgstr "팔로우"
 msgid "Repost"
 msgstr "리포스트"
 
+msgid "Paid in the last 7 days"
+msgstr "최근 7일간 지급액"
+
 msgid "Failed to remove market from favorites"
 msgstr "즐겨찾기 해제에 실패했습니다"
 
@@ -5847,6 +5898,12 @@ msgstr "실행 중인 작업이 중단됩니다. 파일은 유지됩니다."
 
 msgid "Post details"
 msgstr "게시물 상세"
+
+msgid "Predicted next funding"
+msgstr "다음 펀딩비 예측"
+
+msgid "Since the position opened"
+msgstr "포지션 개설 이후"
 
 msgid "Leave"
 msgstr "나가기"
@@ -6289,6 +6346,9 @@ msgstr "사실과 다름"
 msgid "ETH staking"
 msgstr "ETH 스테이킹"
 
+msgid "See what is moving right now."
+msgstr "지금 움직이는 마켓을 확인해 보세요."
+
 msgid "BTC Hashrate"
 msgstr "BTC 해시레이트"
 
@@ -6375,6 +6435,9 @@ msgstr "거래 기록 없음"
 
 msgid "Only you can use these keys. They are never shown again after they are saved."
 msgstr "이 키는 본인만 사용할 수 있습니다. 저장된 후에는 다시 표시되지 않습니다."
+
+msgid "Hourly funding rate over the last 7 days"
+msgstr "최근 7일간 시간당 펀딩 비율"
 
 msgid "(Isolated)"
 msgstr "(격리)"
@@ -6481,7 +6544,7 @@ msgstr "포지션"
 
 #. placeholder {0}: nFormatter(likeCount)
 msgid "Like, {0}"
-msgstr ""
+msgstr "좋아요, {0}"
 
 msgid "Setting up your account. This can take a few seconds."
 msgstr "계정을 설정하고 있어요. 몇 초 정도 걸릴 수 있어요."
@@ -6524,6 +6587,9 @@ msgstr "미디어 오류. 복구를 시도하는 중..."
 
 msgid "Very bullish"
 msgstr "강한 강세"
+
+msgid "You closed your {coinName} short at {roe} ROE. Share the result?"
+msgstr "{coinName} 숏 포지션을 ROE {roe}로 종료했습니다. 결과를 공유할까요?"
 
 msgid "Not Found"
 msgstr "찾을 수 없음"
@@ -6653,6 +6719,9 @@ msgstr "수수료"
 msgid "# minute"
 msgid_plural "# minutes"
 msgstr[0] "# 분"
+
+msgid "Whale"
+msgstr "고래"
 
 msgid "{head} among {total} wallets"
 msgstr "{head} 외 지갑 {total}개"
@@ -6818,6 +6887,9 @@ msgstr "{formattedVol} 거래량"
 msgid "Korean Won (KRW)"
 msgstr "한국 원화 (KRW)"
 
+msgid "You cut your {coinName} short at {roe} ROE. Share the result?"
+msgstr "{coinName} 숏 포지션을 ROE {roe}로 손절했습니다. 결과를 공유할까요?"
+
 msgid "Failed to switch account."
 msgstr "계정을 전환하지 못했습니다."
 
@@ -6899,6 +6971,9 @@ msgstr "<0>Farcaster OG 배지</0>가 감지되었습니다. Farcaster 계정을
 
 msgid "Truth Social"
 msgstr "Truth Social"
+
+msgid "You cut your {coinName} long at {roe} ROE. Share the result?"
+msgstr "{coinName} 롱 포지션을 ROE {roe}로 손절했습니다. 결과를 공유할까요?"
 
 msgid "Expires {expiresLabel}"
 msgstr "{expiresLabel}에 만료"
@@ -7158,7 +7233,7 @@ msgid "Preview"
 msgstr "미리보기"
 
 msgid "GIF {n}"
-msgstr ""
+msgstr "GIF {n}"
 
 msgid "Failed to recast."
 msgstr "리포스트에 실패했습니다."
@@ -7228,6 +7303,9 @@ msgstr "할 일"
 
 msgid "Failed to hide token."
 msgstr "토큰을 숨기지 못했습니다."
+
+msgid "per hour"
+msgstr "시간당"
 
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "컨트랙트 소유자에게 반고래 제한이 없습니다."
@@ -7382,13 +7460,16 @@ msgid "Price History"
 msgstr "가격 기록"
 
 msgid "Failed to read avatar file, please try again."
-msgstr ""
+msgstr "아바타 파일을 읽지 못했습니다. 다시 시도해 주세요."
 
 msgid "My Accounts"
 msgstr "내 계정"
 
 msgid "Recent trades"
 msgstr "최근 체결"
+
+msgid "No whale trades in the recent tape"
+msgstr "최근 체결 내역에 고래 거래가 없습니다"
 
 msgid "Telegram"
 msgstr "Telegram"
@@ -7906,6 +7987,9 @@ msgstr "주문 취소"
 msgid "Follow me"
 msgstr "팔로우하기"
 
+msgid "Pick up one of your favorite markets."
+msgstr "즐겨찾는 마켓 중 하나를 골라 보세요."
+
 msgid "✨ Turn on browser notifications to never miss a trade update."
 msgstr "✨ 브라우저 알림을 켜고 거래 업데이트를 놓치지 마세요."
 
@@ -7967,6 +8051,9 @@ msgstr "익절"
 msgid "Transaction failed"
 msgstr "거래 실패"
 
+msgid "Closed my ${coinName} short on Firefly at {roe} ROE."
+msgstr "Firefly에서 ${coinName} 숏 포지션을 ROE {roe}로 종료했습니다."
+
 #. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Set @{0} as primary account"
 msgstr "@{0}을(를) 기본 계정으로 설정"
@@ -8018,6 +8105,9 @@ msgstr "Firefly 계정에서 연결 해제되었습니다"
 
 msgid "Trader not found"
 msgstr "트레이더를 찾을 수 없습니다"
+
+msgid "No funding history yet."
+msgstr "아직 펀딩비 내역이 없습니다."
 
 msgid "No blackmail activities involved."
 msgstr "갈취 행위가 관련되어 있지 않습니다."
@@ -8148,6 +8238,9 @@ msgstr "계정 팔로우"
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "비밀번호를 {remainTryTimes}번 더 잘못 입력하면 암호화된 로그인 세션이 모두 삭제됩니다."
 
+msgid "Show whale trades only"
+msgstr "고래 거래만 표시"
+
 msgid "Text with cards"
 msgstr "텍스트와 카드"
 
@@ -8214,6 +8307,9 @@ msgstr "Lens 자동 로그인"
 msgid "Download App"
 msgstr "앱 다운로드"
 
+msgid "Limit Long"
+msgstr "지정가 롱"
+
 msgid "Total amount"
 msgstr "총 금액"
 
@@ -8258,6 +8354,9 @@ msgstr "키 보기"
 
 msgid "Token unhidden."
 msgstr "토큰 숨김이 해제되었습니다."
+
+msgid "Your position"
+msgstr "내 포지션"
 
 msgid "Password updated successfully."
 msgstr "비밀번호가 업데이트되었습니다."
@@ -8443,6 +8542,9 @@ msgstr "Firefly 모바일"
 msgid "Cancelled"
 msgstr "취소됨"
 
+msgid "Whales only ({threshold}+)"
+msgstr "고래만 ({threshold}+)"
+
 msgid "Streaming Error"
 msgstr "스트리밍 오류"
 
@@ -8574,6 +8676,9 @@ msgstr "지갑 연결하기"
 
 msgid "Manage"
 msgstr "관리"
+
+msgid "APR compares venues that settle at different intervals."
+msgstr "APR로 정산 주기가 다른 거래소를 비교할 수 있습니다."
 
 msgid "Claim Now"
 msgstr "지금 받기"
@@ -8856,6 +8961,9 @@ msgstr "마진이 추가되었습니다."
 msgid "Keep motion to a minimum."
 msgstr "움직임을 최소화합니다."
 
+msgid "Longs pay shorts"
+msgstr "롱이 숏에게 지급"
+
 msgid "Article removed from your Bookmarks"
 msgstr "아티클이 북마크에서 제거되었습니다"
 
@@ -9047,6 +9155,12 @@ msgstr "거래 쿨다운 기능이 없습니다."
 msgid "Token hidden."
 msgstr "토큰이 숨겨졌습니다."
 
+msgid "Average rate"
+msgstr "평균 비율"
+
+msgid "Funding history could not be loaded."
+msgstr "펀딩비 내역을 불러오지 못했습니다."
+
 msgid "No dispute"
 msgstr "분쟁 없음"
 
@@ -9220,6 +9334,9 @@ msgstr "찬성"
 msgid "Mirror disabled"
 msgstr "미러 비활성화됨"
 
+msgid "Deposit USDC to place your first trade."
+msgstr "USDC를 입금하고 첫 거래를 시작하세요."
+
 msgid "Show more comments"
 msgstr "댓글 더 보기"
 
@@ -9351,7 +9468,7 @@ msgid "Close"
 msgstr "닫기"
 
 msgid "Link"
-msgstr ""
+msgstr "링크"
 
 msgid "Chats you bookmark will appear here."
 msgstr "북마크한 채팅이 여기에 표시됩니다."
@@ -9499,6 +9616,9 @@ msgstr "복원하시겠습니까?"
 
 msgid "Festive touches that come and go with the holidays."
 msgstr "연휴 기간에만 만날 수 있는 작은 축제 분위기."
+
+msgid "Shorts pay longs"
+msgstr "숏이 롱에게 지급"
 
 msgid "Smart"
 msgstr "스마트"

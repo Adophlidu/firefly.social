@@ -19,7 +19,13 @@ import {
 import { createHyperliquidDataFeed } from '@dimensiondev/kline-hyperliquid';
 import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
 import { perpsAggregatedFillsQueryKey } from '@dimensiondev/perps/perpsAccountSubscriptions';
-import { canonicalizePerpsPrice, formatPerpsPrice, formatPerpsSize } from '@dimensiondev/perps-core/utils';
+import {
+    canonicalizePerpsPrice,
+    formatPerpsPnl,
+    formatPerpsPrice,
+    formatPerpsReturnOnEquity,
+    formatPerpsSize,
+} from '@dimensiondev/perps-core/utils';
 import {
     perpsAccountQueryOptions,
     type PerpsAddress,
@@ -35,8 +41,11 @@ import { memo, type MouseEvent, useCallback, useEffect, useMemo, useRef, useStat
 
 import { createVisibleDataFeed } from '#/components/Perps/createVisibleDataFeed.js';
 import { toDisplayPerpsMarketName } from '#/components/Perps/marketSelection.js';
+import { isOpenOrderEditChanged, isValidOpenOrderEdit } from '#/components/Perps/openOrderEdit.js';
+import { getOpenOrderPresentation, type OpenOrderDirection } from '#/components/Perps/openOrderPresentation.js';
 import { resolvePerpsChartChangeType } from '#/components/Perps/perpsChartTelemetry.js';
-import { resolvePerpsKlineTheme } from '#/components/Perps/perpsKlineTheme.js';
+import { resolvePerpsChartLineColors, resolvePerpsKlineTheme } from '#/components/Perps/perpsKlineTheme.js';
+import { getPerpsPositionPnl } from '#/components/Perps/perpsPositionRisk.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { useFestiveSkin } from '#/hooks/useFestiveSkin.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
@@ -54,11 +63,63 @@ interface Props {
     onIntent?: (intent: PerpsIntent) => void;
 }
 
-interface TriggerLineTarget {
-    coin: string;
-    orderId: string;
-    isTakeProfit: boolean;
-    isPositionTpsl: boolean;
+type OrderLineTarget =
+    | {
+          kind: 'trigger';
+          coin: string;
+          orderId: string;
+          isTakeProfit: boolean;
+          isPositionTpsl: boolean;
+      }
+    | {
+          kind: 'limit';
+          coin: string;
+          orderId: string;
+          limitPrice: string;
+      };
+
+/** The open position in the chart's market; its line's PnL is filled in on every draw from the last candle. */
+interface PositionLineSource {
+    line: OrderLine;
+    sizeText: string | undefined;
+    size: string;
+    entryPrice: string;
+    leverage: number;
+}
+
+function translateLimitOrderLabel(direction: OpenOrderDirection) {
+    switch (direction) {
+        case 'long':
+            return t`Limit Long`;
+        case 'short':
+            return t`Limit Short`;
+        case 'close-long':
+            return t`Close Long`;
+        case 'close-short':
+            return t`Close Short`;
+    }
+}
+
+function formatPositionLineDetail(source: PositionLineSource, lastPrice: number | undefined) {
+    const pnl =
+        lastPrice === undefined
+            ? null
+            : getPerpsPositionPnl({
+                  size: source.size,
+                  entryPrice: source.entryPrice,
+                  markPrice: lastPrice,
+                  leverage: source.leverage,
+              });
+    const parts = [source.sizeText];
+    if (pnl) {
+        parts.push(
+            pnl.returnOnEquity
+                ? `${formatPerpsPnl(pnl.pnl)} (${formatPerpsReturnOnEquity(pnl.returnOnEquity)})`
+                : formatPerpsPnl(pnl.pnl),
+        );
+    }
+    const text = parts.filter(Boolean).join(ORDER_LINE_DETAIL_SPACER);
+    return text ? `${ORDER_LINE_DETAIL_SPACER}${text}` : undefined;
 }
 
 function translateFillDirection(direction: string) {
@@ -176,37 +237,78 @@ export const PerpsChart = memo(function PerpsChart({
         [coin, fills.data, szDecimals],
     );
     const interactive = Boolean(onIntent);
-    const { orderLines, triggerLineTargets } = useMemo(() => {
+    const lineColors = resolvePerpsChartLineColors(isDarkMode);
+    const { orderLines, positionLine, orderLineTargets } = useMemo(() => {
         const positions = accountQueries.flatMap((query) => query.data?.assetPositions ?? []);
         const orders = orderQueries.flatMap((query) => query.data ?? []);
         const position = positions.find((item) => item.position.coin === coin)?.position;
         const lines: OrderLine[] = [];
-        const targets = new Map<string, TriggerLineTarget>();
+        const targets = new Map<string, OrderLineTarget>();
+        let positionSource: PositionLineSource | null = null;
         const entryPrice = Number(position?.entryPx);
         if (position && Number.isFinite(entryPrice)) {
-            lines.push({
-                id: `position-${coin}`,
-                price: entryPrice,
-                label: t`Position`,
-                detail:
+            const isLong = Number(position.szi) >= 0;
+            positionSource = {
+                line: {
+                    id: `position-${coin}`,
+                    price: entryPrice,
+                    label: t`Position`,
+                    color: isLong ? lineColors.long : lineColors.short,
+                    lineStyle: 'solid',
+                },
+                sizeText:
                     szDecimals === undefined
-                        ? `${ORDER_LINE_DETAIL_SPACER}${displayCoin}`
-                        : `${ORDER_LINE_DETAIL_SPACER}${formatPerpsSize(position.szi.replace('-', ''), szDecimals)} ${displayCoin}`,
-                color: Number(position.szi) >= 0 ? '#3dc233' : '#ff3545',
-                lineStyle: 'solid',
-            });
+                        ? displayCoin
+                        : `${formatPerpsSize(position.szi.replace('-', ''), szDecimals)} ${displayCoin}`,
+                size: position.szi,
+                entryPrice: position.entryPx,
+                leverage: position.leverage.value,
+            };
+            const liquidationPrice = Number(position.liquidationPx);
+            // A position with no liquidation price (fully collateralised) gets no line.
+            if (position.liquidationPx && Number.isFinite(liquidationPrice) && liquidationPrice > 0) {
+                lines.push({
+                    id: `liquidation-${coin}`,
+                    price: liquidationPrice,
+                    label: t`Liq.`,
+                    color: lineColors.liquidation,
+                    lineStyle: 'dashed',
+                    lineWidth: 2,
+                });
+            }
         }
 
         for (const order of orders) {
-            if (order.coin !== coin || !order.reduceOnly || !order.isTrigger) continue;
+            if (order.coin !== coin) continue;
+            const orderId = String(order.oid);
+            if (!order.isTrigger && order.orderType === 'Limit') {
+                const price = Number(order.limitPx);
+                if (!Number.isFinite(price) || price <= 0) continue;
+                const { direction } = getOpenOrderPresentation(order);
+                const id = `limit-${order.oid}`;
+                targets.set(id, { kind: 'limit', coin: order.coin, orderId, limitPrice: order.limitPx });
+                lines.push({
+                    id,
+                    price,
+                    label: translateLimitOrderLabel(direction),
+                    detail: `${ORDER_LINE_DETAIL_SPACER}${szDecimals === undefined ? order.sz : formatPerpsSize(order.sz, szDecimals)}`,
+                    color: order.side === 'B' ? lineColors.long : lineColors.short,
+                    // Dragging only proposes a new price: the wallet's Modify Order sheet asks for confirmation.
+                    draggable: interactive && szDecimals !== undefined,
+                    cancellable: interactive,
+                });
+                continue;
+            }
+            if (!order.reduceOnly || !order.isTrigger) continue;
             const price = Number(order.triggerPx);
             if (!Number.isFinite(price)) continue;
             const isTakeProfit = order.orderType.startsWith('Take Profit');
             const size = order.isPositionTpsl && Number(order.sz) === 0 ? position?.szi.replace('-', '') : order.sz;
             const id = `trigger-${order.oid}`;
             targets.set(id, {
+                kind: 'trigger',
                 coin: order.coin,
-                orderId: String(order.oid),
+                orderId,
                 isTakeProfit,
                 isPositionTpsl: order.isPositionTpsl,
             });
@@ -218,23 +320,25 @@ export const PerpsChart = memo(function PerpsChart({
                     size === undefined
                         ? undefined
                         : `${ORDER_LINE_DETAIL_SPACER}${szDecimals === undefined ? size : formatPerpsSize(size, szDecimals)}`,
-                color: isTakeProfit ? '#3dc233' : '#ff3545',
+                color: isTakeProfit ? lineColors.long : lineColors.short,
                 // Only a whole-position TP/SL can be re-placed through the position TP/SL drawer.
                 draggable: interactive && order.isPositionTpsl,
                 cancellable: interactive,
             });
         }
 
-        return { orderLines: lines, triggerLineTargets: targets };
-    }, [accountQueries, coin, displayCoin, interactive, orderQueries, szDecimals]);
+        return { orderLines: lines, positionLine: positionSource, orderLineTargets: targets };
+    }, [accountQueries, coin, displayCoin, interactive, lineColors, orderQueries, szDecimals]);
     const tradeMarkersRef = useRef(tradeMarkers);
     const orderLinesRef = useRef(orderLines);
-    const triggerLineTargetsRef = useRef(triggerLineTargets);
+    const positionLineRef = useRef(positionLine);
+    const orderLineTargetsRef = useRef(orderLineTargets);
     const onIntentRef = useRef(onIntent);
     const szDecimalsRef = useRef(szDecimals);
     tradeMarkersRef.current = tradeMarkers;
     orderLinesRef.current = orderLines;
-    triggerLineTargetsRef.current = triggerLineTargets;
+    positionLineRef.current = positionLine;
+    orderLineTargetsRef.current = orderLineTargets;
     onIntentRef.current = onIntent;
     szDecimalsRef.current = szDecimals;
 
@@ -244,35 +348,88 @@ export const PerpsChart = memo(function PerpsChart({
             'main',
             createTradeMarkersPrimitive({ markers: () => tradeMarkersRef.current }),
         );
-        const removeLines = chartApi.registerPrimitive(
-            'main',
-            createOrderLinesPrimitive({
-                lines: () => orderLinesRef.current,
-                onPriceChange(id, newPrice) {
-                    const target = triggerLineTargetsRef.current.get(id);
-                    const currentSzDecimals = szDecimalsRef.current;
-                    if (!target?.isPositionTpsl || currentSzDecimals === undefined || !Number.isFinite(newPrice)) {
+        // The primitives are registered once per chart. Live PnL rides the chart's own repaint: every
+        // draw hands over the candles, the last close is kept here, and `lines()` rebuilds only the
+        // position line's text, and only when that price or the line data changed. No React render
+        // and no primitive re-registration happens on a price tick.
+        let lastPrice: number | undefined;
+        let cache: {
+            lastPrice: number | undefined;
+            orderLines: readonly OrderLine[];
+            position: PositionLineSource | null;
+            lines: readonly OrderLine[];
+        } | null = null;
+        const getLines = () => {
+            const currentOrderLines = orderLinesRef.current;
+            const position = positionLineRef.current;
+            if (
+                cache?.orderLines === currentOrderLines &&
+                cache.position === position &&
+                cache.lastPrice === lastPrice
+            ) {
+                return cache.lines;
+            }
+            const lines = position
+                ? [{ ...position.line, detail: formatPositionLineDetail(position, lastPrice) }, ...currentOrderLines]
+                : currentOrderLines;
+            cache = { lastPrice, orderLines: currentOrderLines, position, lines };
+            return lines;
+        };
+        const orderLinesPrimitive = createOrderLinesPrimitive({
+            lines: getLines,
+            onPriceChange(id, newPrice) {
+                const target = orderLineTargetsRef.current.get(id);
+                const currentSzDecimals = szDecimalsRef.current;
+                if (!target || currentSzDecimals === undefined || !Number.isFinite(newPrice) || newPrice <= 0) return;
+                const price = canonicalizePerpsPrice(newPrice, currentSzDecimals);
+                if (target.kind === 'limit') {
+                    if (
+                        !isValidOpenOrderEdit(price, 'price', currentSzDecimals) ||
+                        !isOpenOrderEditChanged(price, target.limitPrice)
+                    ) {
                         return;
                     }
-                    const price = canonicalizePerpsPrice(newPrice, currentSzDecimals);
+                    // The same modify the Open Orders table submits, opened in the wallet's Modify Order
+                    // sheet so the old → new price is confirmed before anything is sent.
                     onIntentRef.current?.({
-                        kind: 'edit-tpsl',
-                        coin: toDisplayPerpsMarketName(target.coin),
-                        positionId: target.coin,
-                        ...(target.isTakeProfit ? { tpPrice: price } : { slPrice: price }),
-                    });
-                },
-                onCancel(id) {
-                    const target = triggerLineTargetsRef.current.get(id);
-                    if (!target) return;
-                    onIntentRef.current?.({
-                        kind: 'cancel-order',
+                        kind: 'modify-order',
                         coin: toDisplayPerpsMarketName(target.coin),
                         orderId: target.orderId,
+                        field: 'price',
+                        value: price,
                     });
-                },
-            }),
-        );
+                    return;
+                }
+                if (!target.isPositionTpsl) return;
+                onIntentRef.current?.({
+                    kind: 'edit-tpsl',
+                    coin: toDisplayPerpsMarketName(target.coin),
+                    positionId: target.coin,
+                    ...(target.isTakeProfit ? { tpPrice: price } : { slPrice: price }),
+                });
+            },
+            onCancel(id) {
+                const target = orderLineTargetsRef.current.get(id);
+                if (!target) return;
+                onIntentRef.current?.({
+                    kind: 'cancel-order',
+                    coin: toDisplayPerpsMarketName(target.coin),
+                    orderId: target.orderId,
+                });
+            },
+        });
+        const removeLines = chartApi.registerPrimitive('main', {
+            id: orderLinesPrimitive.id,
+            draw(ctx, converter, candles, theme) {
+                // While a new symbol or interval loads the bars may still be the previous market's.
+                const close = chartApi.isLoading() ? undefined : candles.at(-1)?.close;
+                lastPrice = close !== undefined && Number.isFinite(close) && close > 0 ? close : undefined;
+                orderLinesPrimitive.draw(ctx, converter, candles, theme);
+            },
+            hitTest: orderLinesPrimitive.hitTest?.bind(orderLinesPrimitive),
+            hitTestPointer: orderLinesPrimitive.hitTestPointer?.bind(orderLinesPrimitive),
+            onGesture: orderLinesPrimitive.onGesture?.bind(orderLinesPrimitive),
+        });
         return () => {
             removeLines();
             removeMarkers();
@@ -281,7 +438,7 @@ export const PerpsChart = memo(function PerpsChart({
 
     useEffect(() => {
         chartApi?.invalidate();
-    }, [chartApi, orderLines, tradeMarkers]);
+    }, [chartApi, orderLines, positionLine, tradeMarkers]);
 
     const handleToolbarClick = useCallback(
         (event: MouseEvent<HTMLElement>) => {

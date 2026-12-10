@@ -58,6 +58,9 @@ msgstr "Service Fee"
 msgid "Market order prices cannot be modified."
 msgstr "Market order prices cannot be modified."
 
+msgid "Leverage for {coinDisplayName} is now {changedLeverage}x isolated, but the order failed: {message}"
+msgstr "Leverage for {coinDisplayName} is now {changedLeverage}x isolated, but the order failed: {message}"
+
 msgid "In progress"
 msgstr "In progress"
 
@@ -93,6 +96,9 @@ msgid "Follower"
 msgid_plural "Followers"
 msgstr[0] "Follower"
 msgstr[1] "Followers"
+
+msgid "Quick amounts"
+msgstr "Quick amounts"
 
 msgid "Review typed data request"
 msgstr "Review typed data request"
@@ -230,6 +236,9 @@ msgstr "Being lazy"
 
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "Your recovery phrase is like a password, keep it secret."
+
+msgid "Your open {coinDisplayName} position sets this leverage and margin mode. Change them in Advanced."
+msgstr "Your open {coinDisplayName} position sets this leverage and margin mode. Change them in Advanced."
 
 msgid "Available to Trade"
 msgstr "Available to Trade"
@@ -422,6 +431,9 @@ msgstr "Get Tweet"
 msgid "Pay"
 msgstr "Pay"
 
+msgid "Est. fees"
+msgstr "Est. fees"
+
 msgid "Next date"
 msgstr "Next date"
 
@@ -440,6 +452,9 @@ msgstr "Solana"
 msgid "No wallet found"
 msgstr "No wallet found"
 
+msgid "Your position is {leverage}x the amount you put in, so every price move counts {leverage}x toward your result. Isolated margin: only the amount you put in is at risk."
+msgstr "Your position is {leverage}x the amount you put in, so every price move counts {leverage}x toward your result. Isolated margin: only the amount you put in is at risk."
+
 msgid "Failed to claim winnings"
 msgstr "Failed to claim winnings"
 
@@ -457,6 +472,9 @@ msgstr "Claim requested"
 
 msgid "Jump to question"
 msgstr "Jump to question"
+
+msgid "Your open {coinDisplayName} orders use this leverage and margin mode. Change them in Advanced."
+msgstr "Your open {coinDisplayName} orders use this leverage and margin mode. Change them in Advanced."
 
 msgid "Sticker"
 msgstr "Sticker"
@@ -484,6 +502,9 @@ msgstr "Search Users"
 
 msgid "Confirm to reset PIN code? For your security, this action requires sending a verification code to your recovery email to confirm your identity."
 msgstr "Confirm to reset PIN code? For your security, this action requires sending a verification code to your recovery email to confirm your identity."
+
+msgid "Max you can lose"
+msgstr "Max you can lose"
 
 msgid "The PINs you entered do not match. Please check and try again."
 msgstr "The PINs you entered do not match. Please check and try again."
@@ -694,6 +715,9 @@ msgstr "List Skills"
 msgid "From Address"
 msgstr "From Address"
 
+msgid "Order form mode"
+msgstr "Order form mode"
+
 msgid "Position closed"
 msgstr "Position closed"
 
@@ -896,6 +920,9 @@ msgstr "Predict Wallet Pay"
 
 msgid "Recents"
 msgstr "Recents"
+
+msgid "Simple"
+msgstr "Simple"
 
 msgid "Used {count} tools"
 msgstr "Used {count} tools"
@@ -1108,6 +1135,9 @@ msgstr "Size"
 
 msgid "Block"
 msgstr "Block"
+
+msgid "Positions start at {minimumOrderValue} USDC. At {leverage}x, put in at least {minimumAmount} USDC."
+msgstr "Positions start at {minimumOrderValue} USDC. At {leverage}x, put in at least {minimumAmount} USDC."
 
 msgid "Max"
 msgstr "Max"
@@ -1329,6 +1359,9 @@ msgstr "Today"
 msgid "None"
 msgstr "None"
 
+msgid "Closes automatically if {coinDisplayName} rises about {move} (to {price})."
+msgstr "Closes automatically if {coinDisplayName} rises about {move} (to {price})."
+
 msgid "Your funds are now in your predict wallet."
 msgstr "Your funds are now in your predict wallet."
 
@@ -1546,6 +1579,9 @@ msgstr "Perpetuals account"
 msgid "Next month"
 msgstr "Next month"
 
+msgid "Leverage for {coinDisplayName} is now {changedLeverage}x isolated, but the order failed."
+msgstr "Leverage for {coinDisplayName} is now {changedLeverage}x isolated, but the order failed."
+
 msgid "Worked"
 msgstr "Worked"
 
@@ -1755,6 +1791,9 @@ msgstr "Est. Receive"
 msgid "Recipient"
 msgstr "Recipient"
 
+msgid "Closes automatically if {coinDisplayName} falls about {move} (to {price})."
+msgstr "Closes automatically if {coinDisplayName} falls about {move} (to {price})."
+
 msgid "Upcoming"
 msgstr "Upcoming"
 
@@ -1909,6 +1948,9 @@ msgstr "Fast transfer using Coinbase"
 msgid "You've hit rock bottom."
 msgstr "You've hit rock bottom."
 
+msgid "This order goes against your open {coinDisplayName} position and reduces it first."
+msgstr "This order goes against your open {coinDisplayName} position and reduces it first."
+
 msgid "View"
 msgstr "View"
 
@@ -2020,6 +2062,9 @@ msgstr "Try again"
 
 msgid "Write File"
 msgstr "Write File"
+
+msgid "Leverage"
+msgstr "Leverage"
 
 msgid "Could not verify your PIN settings. Please try again."
 msgstr "Could not verify your PIN settings. Please try again."
@@ -2145,9 +2190,6 @@ msgstr "Price below {0}"
 msgid "Hide results"
 msgstr "Hide results"
 
-msgid "Add USDC to your perps wallet to go long or short on BTC, ETH and more."
-msgstr "Add USDC to your perps wallet to go long or short on BTC, ETH and more."
-
 msgid "Failed to cancel TP/SL."
 msgstr "Failed to cancel TP/SL."
 
@@ -2263,6 +2305,9 @@ msgstr "Show all"
 msgid "Stop Loss"
 msgstr "Stop Loss"
 
+msgid "Your {coinDisplayName} position could not be loaded, so Simple cannot set leverage safely. Try again later or switch to Advanced."
+msgstr "Your {coinDisplayName} position could not be loaded, so Simple cannot set leverage safely. Try again later or switch to Advanced."
+
 msgid "Add"
 msgstr "Add"
 
@@ -2300,6 +2345,9 @@ msgstr "Activity Rewards"
 
 msgid "Submitting…"
 msgstr "Submitting…"
+
+msgid "Add USDC to your perps wallet to go long or short on crypto like BTC and ETH, and on stocks, indices and commodities such as NVDA, the S&P 500 and gold. These are perpetual contracts that follow the price; you do not own the underlying asset."
+msgstr "Add USDC to your perps wallet to go long or short on crypto like BTC and ETH, and on stocks, indices and commodities such as NVDA, the S&P 500 and gold. These are perpetual contracts that follow the price; you do not own the underlying asset."
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -2947,6 +2995,9 @@ msgstr "Get Following"
 msgid "Continue with Email"
 msgstr "Continue with Email"
 
+msgid "Position size"
+msgstr "Position size"
+
 msgid "Failed to download image. Please try again later."
 msgstr "Failed to download image. Please try again later."
 
@@ -2989,6 +3040,9 @@ msgstr "Enable authentication"
 
 msgid "Sold"
 msgstr "Sold"
+
+msgid "Amount you put in"
+msgstr "Amount you put in"
 
 msgid "Wallet"
 msgstr "Wallet"
@@ -3042,6 +3096,9 @@ msgstr "Perps Markets"
 
 msgid "Switch tokens"
 msgstr "Switch tokens"
+
+msgid "Advanced"
+msgstr "Advanced"
 
 msgid "Filter out unusual transfers to wallet"
 msgstr "Filter out unusual transfers to wallet"
@@ -3228,6 +3285,9 @@ msgstr "Your transaction has been completed."
 
 msgid "Made 1 on-chain lookup"
 msgstr "Made 1 on-chain lookup"
+
+msgid "Up to your perps balance"
+msgstr "Up to your perps balance"
 
 msgid "Unified Account Ratio"
 msgstr "Unified Account Ratio"
@@ -3424,6 +3484,9 @@ msgstr "Quick Buy"
 
 msgid "Auto Redeem disabled."
 msgstr "Auto Redeem disabled."
+
+msgid "{liquidationDistanceLabel} away"
+msgstr "{liquidationDistanceLabel} away"
 
 msgid "tokens"
 msgstr "tokens"
