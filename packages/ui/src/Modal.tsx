@@ -22,7 +22,8 @@ export interface ModalProps {
     title?: ReactNode;
     /** Rendered at the right end of the title bar. */
     titleActions?: ReactNode;
-    enableClose?: boolean;
+    /** `'mobile'` shows close only while the modal is a bottom sheet (below md); Escape still closes it. */
+    enableClose?: boolean | 'mobile';
     enableBack?: boolean;
     enableBackdrop?: boolean;
     /**

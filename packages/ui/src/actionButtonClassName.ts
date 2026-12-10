@@ -17,6 +17,7 @@ export type ActionButtonSize =
     | 'sm'
     | 'md'
     | 'lg'
+    | 'modal'
     | 'buy'
     | 'buyLg'
     | 'sport'
@@ -30,7 +31,7 @@ export interface ActionButtonStyle {
     variant?: ActionButtonVariant;
     /**
      * Size variants match pre-#12653 call-site classes (colours live on variant/color):
-     * `md` (40px) modals/forms; `lg` (48px) sheets; `sm` (32px) inline profile/status;
+     * `md` (40px) modals/forms; `lg` (48px) sheets; `modal` lg below md, md from md up; `sm` (32px) inline profile/status;
      * `buy` / `buyLg` prediction buys; `sport` / `sportChip` / `outcome` sport chips;
      * `compact` claim/sell; `pill` token perps; `nav` View More. See /ui/guidelines/button.
      */
@@ -63,6 +64,8 @@ const actionButton = cva('flex w-full flex-1 items-center justify-center gap-1 r
             sm: 'text-medium h-8 min-h-8 w-auto min-w-[112px] flex-none whitespace-nowrap rounded-lg px-5 font-semibold leading-normal',
             md: 'text-medium h-10 min-h-10',
             lg: 'h-12 min-h-12 text-base',
+            // lg while a Modal is a bottom sheet, md once it is a centred dialog (md and up).
+            modal: 'md:text-medium h-12 min-h-12 text-base md:h-10 md:min-h-10',
             // PredictionMarketBuyButtons small: h-9 rounded-lg px-3 text-sm font-bold (pre-#12653).
             buy: 'h-9 min-h-9 min-w-0 flex-1 shrink-0 truncate rounded-lg px-3 text-sm font-bold',
             // PredictionMarketBuyButtons large: h-12 rounded-full px-3 text-base (pre-#12653).

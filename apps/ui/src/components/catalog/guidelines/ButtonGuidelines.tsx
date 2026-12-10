@@ -32,9 +32,10 @@ export const BUTTON_RULES: readonly GuidelineRule[] = [
         detail: (
             <>
                 <code>md</code> (40px, the default) in modals, forms and cards; <code>lg</code> (48px) in bottom sheets
-                and drawers; <code>sm</code> (32px) for an inline action in a header or status row, such as Deposit or
-                Follow; <code>buy</code> (36px, bold) for prediction market buy chips. Do not override the height or the
-                font size with classes.
+                and drawers; <code>modal</code> (48px below <code>md</code>, 40px from <code>md</code>) in a{' '}
+                <code>Modal</code> that is a bottom sheet on mobile and a centred dialog on desktop; <code>sm</code>{' '}
+                (32px) for an inline action in a header or status row, such as Deposit or Follow; <code>buy</code>{' '}
+                (36px, bold) for prediction market buy chips. Do not override the height or the font size with classes.
             </>
         ),
     },
@@ -96,7 +97,7 @@ export function ButtonGuidelines() {
     return (
         <>
             <RuleList rules={BUTTON_RULES} />
-            <Section title="Sizes" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <Section title="Sizes" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
                 <Specimen verdict="do" caption="sm, 32px: an inline action in a header or status row.">
                     <ActionButton size="sm">Deposit</ActionButton>
                 </Specimen>
@@ -110,6 +111,9 @@ export function ButtonGuidelines() {
                 </Specimen>
                 <Specimen verdict="do" caption="lg, 48px: bottom sheets and drawers.">
                     <ActionButton size="lg">Confirm</ActionButton>
+                </Specimen>
+                <Specimen verdict="do" caption="modal: 48px while a Modal is a bottom sheet, 40px once it is a dialog.">
+                    <ActionButton size="modal">Restart</ActionButton>
                 </Specimen>
             </Section>
             <Section title="Do and don't" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">

@@ -52,7 +52,7 @@ export function ConfirmModal({ ref }: Props) {
                     props.title || <Trans>Confirmation</Trans>
                 )
             }
-            enableClose={props.enableCloseButton}
+            enableClose={props.enableCloseButton ? 'mobile' : false}
             className={cn(
                 'bg-bgModal',
                 props.resetSize ? '' : 'w-[320px] max-w-[clamp(386px,90vw,95vw)] md:w-[355px]',
@@ -70,7 +70,7 @@ export function ConfirmModal({ ref }: Props) {
                         <div className="flex flex-col-reverse gap-4 md:flex-row md:gap-3">
                             {props.enableCancelButton ? (
                                 <ActionButton
-                                    size="lg"
+                                    size="modal"
                                     variant="secondary"
                                     onClick={() => {
                                         props.onCancel?.();
@@ -82,7 +82,7 @@ export function ConfirmModal({ ref }: Props) {
                             ) : null}
                             {props.enableConfirmButton ? (
                                 <ActionButton
-                                    size="lg"
+                                    size="modal"
                                     variant={props.variant === 'normal' ? 'primary' : props.variant}
                                     className={props.confirmButtonClass}
                                     onClick={() => {

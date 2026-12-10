@@ -28,7 +28,8 @@ export const ActionButton = memo<ActionButtonProps>(function ActionButton({
 
     // Christmas skin hook: a frost sheen on hover (FestiveChrome.css). Only the plain primary
     // buttons; team-coloured, buy, sport and outcome buttons are trading controls and stay calm.
-    const festive = variant === 'primary' && !colorStyle && (size === 'sm' || size === 'md' || size === 'lg');
+    const festive =
+        variant === 'primary' && !colorStyle && (size === 'sm' || size === 'md' || size === 'lg' || size === 'modal');
 
     return (
         <ClickableButton

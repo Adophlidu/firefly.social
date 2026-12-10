@@ -48,7 +48,8 @@ export interface ModalTitleProps {
     actions?: ReactNode;
     /** Lets `actions` grow past the 32px slot, for more than one button. */
     wideActions?: boolean;
-    enableClose?: boolean;
+    /** `'mobile'` shows close only while the modal is a bottom sheet (below md); Escape still closes it. */
+    enableClose?: boolean | 'mobile';
     enableBack?: boolean;
     buttonDisabled?: boolean;
     onBack?: () => void;
@@ -68,6 +69,7 @@ export const ModalTitle = memo(function ModalTitle({
     onClose,
 }: ModalTitleProps) {
     const { t } = useLingui();
+    const mobileOnly = enableClose === 'mobile';
 
     // Escape in the enclosing Modal does what the visible button does.
     const escapeActionRef = use(ModalEscapeContext);
@@ -95,14 +97,20 @@ export const ModalTitle = memo(function ModalTitle({
                     disabled={buttonDisabled}
                     data-leading={enableClose ? 'close' : 'back'}
                     onClick={() => (enableClose ? onClose?.() : onBack?.())}
-                    className="group/leading text-main"
+                    className={cn('group/leading text-main', mobileOnly && 'md:hidden')}
                 />
             ) : null}
             <div className="text-main h-6 min-w-0 shrink grow basis-0 text-center text-lg font-bold leading-snug">
                 {title ?? children}
             </div>
             {actions || enableClose || enableBack ? (
-                <div className={cn('flex shrink-0 items-center justify-end', wideActions ? 'h-8 gap-2' : 'size-8')}>
+                <div
+                    className={cn(
+                        'flex shrink-0 items-center justify-end',
+                        wideActions ? 'h-8 gap-2' : 'size-8',
+                        mobileOnly && !actions && 'md:hidden',
+                    )}
+                >
                     {actions}
                 </div>
             ) : null}
