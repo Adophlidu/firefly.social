@@ -173,10 +173,6 @@
     box-shadow: 0 0 0 2px rgb(var(--color-highlight));
 }
 
-.marketAskAiLabel {
-    display: none;
-}
-
 .marketName {
     grid-column: 1;
     grid-row: 1;
@@ -817,20 +813,9 @@
         height: 1rem;
     }
 
+    /* The market bar's actions carry Ask Firefly AI from here up (next to Market details). */
     .marketAskAi {
-        margin-left: 0.5rem;
-    }
-
-    .marketAskAiButton {
-        padding-inline: 0.5rem 0.75rem;
-    }
-
-    .marketAskAiLabel {
-        display: inline;
-        font-size: 0.8125rem;
-        font-weight: 700;
-        line-height: 1rem;
-        white-space: nowrap;
+        display: none;
     }
 
     .marketName {
@@ -1006,6 +991,12 @@
 
     .chart {
         height: 100%;
+    }
+
+    /* The workspace card draws the bottom edge; theirs would double it. */
+    .chart,
+    .orderBook {
+        border-bottom-width: 0;
     }
 
     .orderBookPaneDesktopVisible {

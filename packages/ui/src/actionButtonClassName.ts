@@ -5,6 +5,7 @@ import { cva } from '#/cva.js';
 export type ActionButtonVariant =
     | 'primary'
     | 'secondary'
+    | 'ghost'
     | 'danger'
     | 'success'
     | 'successSoft'
@@ -87,9 +88,9 @@ const actionButton = cva('flex w-full flex-1 items-center justify-center gap-1 r
         },
         variant: {
             primary: 'bg-main text-primaryBottom',
-            // A toggle (`aria-pressed`) fills and firms its border while on, so on and off differ.
-            secondary:
-                'border-main text-fourMain aria-pressed:bg-lightBg aria-pressed:text-main aria-pressed:border-opacity-100 border border-opacity-40',
+            secondary: 'border-main text-fourMain border border-opacity-40',
+            // Borderless toolbar button; a toggle passes `aria-pressed` to fill while on.
+            ghost: 'text-second hover:bg-lightBg hover:text-main aria-pressed:bg-lightBg aria-pressed:text-main transition-colors',
             danger: 'bg-dangerSolid text-white',
             success: 'bg-successSolid text-white',
             successSoft: 'bg-success/20 text-success',

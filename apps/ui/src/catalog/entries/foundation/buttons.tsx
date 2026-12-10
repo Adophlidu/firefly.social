@@ -44,6 +44,16 @@ export const buttonsCategory: CatalogCategory = {
                             <Swatch label="secondary" className="w-full">
                                 <ActionButton variant="secondary">Cancel</ActionButton>
                             </Swatch>
+                            <Swatch label="ghost" className="w-full">
+                                <div className="flex w-full gap-2">
+                                    <ActionButton variant="ghost" size="sm" aria-pressed={false}>
+                                        Show order book
+                                    </ActionButton>
+                                    <ActionButton variant="ghost" size="sm" aria-pressed>
+                                        Hide order book
+                                    </ActionButton>
+                                </div>
+                            </Swatch>
                             <Swatch label="danger" className="w-full">
                                 <ActionButton variant="danger">Delete</ActionButton>
                             </Swatch>
@@ -96,6 +106,7 @@ export const buttonsCategory: CatalogCategory = {
 
 <ActionButton variant="primary">Continue</ActionButton>
 <ActionButton variant="secondary">Cancel</ActionButton>
+<ActionButton variant="ghost" size="sm" aria-pressed={orderBookOpen}>Order book</ActionButton>
 <ActionButton variant="danger">Delete</ActionButton>
 <ActionButton variant="success">Buy Yes</ActionButton>
 <ActionButton variant="successSoft">Buy Yes</ActionButton>

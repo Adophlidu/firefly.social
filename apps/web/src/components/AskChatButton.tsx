@@ -27,6 +27,8 @@ interface AskChatButtonProps {
     buttonClassName?: string;
     /** Visible text next to the sparkle; icon-only when omitted. */
     label?: ReactNode;
+    /** `sm` matches an `IconButton` of size sm (28px box, 16px glyph, hover fill), for toolbars. */
+    size?: 'sm' | 'md';
     /**
      * The entity is the page's primary one (not a feed row or a quote): offer it as the docked
      * Firefly AI window's starter prompts while the button is mounted.
@@ -47,6 +49,7 @@ export const AskChatButton = memo(function AskChatButton({
     className,
     buttonClassName,
     label,
+    size = 'md',
     pageContext = false,
 }: AskChatButtonProps) {
     const { t } = useLingui();
@@ -76,11 +79,22 @@ export const AskChatButton = memo(function AskChatButton({
             buttonProps={{ 'aria-label': t`Ask Firefly AI` }}
             button={
                 <>
-                    <FireflyAiIcon width={24} height={24} className="shrink-0" aria-label={t`Ask Firefly AI`} />
+                    <FireflyAiIcon
+                        width={size === 'sm' ? 16 : 24}
+                        height={size === 'sm' ? 16 : 24}
+                        className="shrink-0"
+                        aria-label={t`Ask Firefly AI`}
+                    />
                     {label}
                 </>
             }
-            buttonClassName={cn('size-9 justify-center rounded-lg text-main', buttonClassName)}
+            buttonClassName={cn(
+                'justify-center text-main',
+                size === 'sm'
+                    ? 'size-7 rounded-md transition-colors hover:bg-lightBg active:bg-lightBg'
+                    : 'size-9 rounded-lg',
+                buttonClassName,
+            )}
         >
             <MenuGroup>
                 {getAskChatPresets(kind).map((prompt, index) => (

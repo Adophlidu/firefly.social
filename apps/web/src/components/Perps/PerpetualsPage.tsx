@@ -803,11 +803,6 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                             getTool={() => perpsToChatClientTool(toRawPerpsMarketName(selectedCoin))}
                             className={styles.marketAskAi}
                             buttonClassName={cn(styles.marketAskAiButton, 'text-main')}
-                            label={
-                                <span className={styles.marketAskAiLabel}>
-                                    <Trans>Firefly AI</Trans>
-                                </span>
-                            }
                         />
                     </div>
                     <div className={styles.desktopHeaderSearch}>
@@ -1038,6 +1033,11 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                                 </span>
                             </div>
                             <div className={styles.marketBarActions}>
+                                <AskChatButton
+                                    kind="perps"
+                                    size="sm"
+                                    getTool={() => perpsToChatClientTool(toRawPerpsMarketName(selectedCoin))}
+                                />
                                 <IconButton
                                     icon={InfoCircleIcon}
                                     label={t`Market details`}
@@ -1069,7 +1069,7 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                                     placement="bottom"
                                 >
                                     <ActionButton
-                                        variant="secondary"
+                                        variant="ghost"
                                         size="sm"
                                         data-testid="perps-order-book-toggle"
                                         aria-expanded={orderBookOpen}
