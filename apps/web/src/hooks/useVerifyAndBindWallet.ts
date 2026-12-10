@@ -1,5 +1,4 @@
-import type { NetworkType } from '@dimensiondev/enums';
-import { WalletSource } from '@dimensiondev/enums';
+import { NetworkType, WalletSource } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
@@ -8,9 +7,14 @@ import { first } from 'lodash-es';
 
 import { queryClient } from '#/configs/queryClient.js';
 import { FetchError } from '#/constants/error.js';
+import { openBindConflictModal } from '#/controllers/openBindConflictModal.js';
 import { openAndWaitForCloseMyWalletsModal } from '#/controllers/openMyWalletsModal.js';
 import { enqueueMessageFromError, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
+import {
+    captureAccountBindConflictEvent,
+    captureAccountBindSuccessEvent,
+} from '#/providers/telemetry/captureAccountEvent.js';
 import type { BindWalletResponse, FireflyWalletConnection } from '#/providers/types/Firefly.js';
 import { verifyAndBindWallet } from '#/services/verifyAndBindWallet.js';
 
@@ -21,9 +25,11 @@ export function useVerifyAndBindWallet(
 ) {
     return useAsyncFn(
         async (network: NetworkType) => {
+            let attemptedAddress: string | undefined;
             try {
                 let isPrivyConnected = false;
                 const result = await verifyAndBindWallet(network, (address: string) => {
+                    attemptedAddress = address;
                     const existedConnection = connections.find((connection) =>
                         isSameAddress(connection.address, address),
                     );
@@ -48,13 +54,21 @@ export function useVerifyAndBindWallet(
                 }
                 // v3 writes synchronously — one refetch surfaces the new wallet.
                 await queryClient.refetchQueries({ queryKey: queryMyAllConnections.queryKey });
+                captureAccountBindSuccessEvent('Wallet');
                 enqueueSuccessMessage(t`Wallet added successfully`);
                 onSuccess?.(result);
             } catch (error) {
-                if (error instanceof Error && error.message.includes('already bound')) {
-                    enqueueWarningMessage(
-                        t`Sorry, this wallet is already linked to another Firefly account. Please try a different one.`,
-                    );
+                if (error instanceof Error && error.message.toLowerCase().includes('already bound')) {
+                    captureAccountBindConflictEvent('Wallet', 'submit');
+                    openBindConflictModal({
+                        source: 'Wallet',
+                        accountLabel: attemptedAddress ? formatAddress(attemptedAddress, 8) : undefined,
+                        lookup: attemptedAddress
+                            ? network === NetworkType.Solana
+                                ? { solanaAddress: attemptedAddress }
+                                : { walletAddress: attemptedAddress.toLowerCase() }
+                            : undefined,
+                    });
                     onError?.(error);
                     throw error;
                 }

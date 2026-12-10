@@ -11,6 +11,9 @@ export const telemetryEventDictionary: readonly TelemetryEventDefinition[] = [
     { name: 'account_log_out_all_success', platforms: ['web'], type: 'interact' },
     { name: 'account_conflict', platforms: ['web'], type: 'interact' },
     { name: 'account_delete_success', platforms: ['web'], type: 'interact' },
+    { name: 'account_bind_success', platforms: ['web'], type: 'interact' },
+    { name: 'account_bind_conflict', platforms: ['web'], type: 'interact' },
+    { name: 'account_bind_conflict_action', platforms: ['web'], type: 'interact' },
 
     // passcode(sync token)
     { name: 'account_multi_device_on', platforms: ['web'] },

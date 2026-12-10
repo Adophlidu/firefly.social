@@ -17,6 +17,9 @@ msgstr ""
 msgid "Period net"
 msgstr "Neto del periodo"
 
+msgid "Account Already Linked"
+msgstr "Cuenta ya vinculada"
+
 msgid "Unmute successfully."
 msgstr "Sonido activado con éxito."
 
@@ -895,6 +898,9 @@ msgstr "Stop Limit"
 msgid "Post engagements"
 msgstr "Interacciones de publicaciones"
 
+msgid "Or switch to that Firefly account instead. Switching will log out your current Firefly account."
+msgstr "O cambia a esa cuenta de Firefly. Al cambiar se cerrará la sesión de tu cuenta de Firefly actual."
+
 msgid "Ran {count} commands"
 msgstr "Ejecutó {count} comandos"
 
@@ -1435,6 +1441,9 @@ msgstr "Función de periodo de espera de operaciones."
 
 msgid "Event Ended!"
 msgstr "¡Evento finalizado!"
+
+msgid "How to unbind"
+msgstr "Cómo desvincular"
 
 msgid "Google Account"
 msgstr "Cuenta de Google"
@@ -2163,6 +2172,7 @@ msgstr "Requisitos de reclamación"
 msgid "Random Split"
 msgstr "División Aleatoria"
 
+#. placeholder {0}: conflictSession.type
 #. placeholder {0}: resolveSourceName(Source.Lens)
 #. placeholder {0}: session.type
 msgid "Your {0} account is now connected"
@@ -4056,10 +4066,6 @@ msgstr "<0>{0}</0> ({1}) quiere que tu billetera:"
 msgid "Search Filter"
 msgstr "Filtro de búsqueda"
 
-#. placeholder {0}: session.type
-msgid "This {0} account is already linked"
-msgstr "Esta cuenta {0} ya está vinculada"
-
 msgid "Resend full or remaining?"
 msgstr "¿Reenviar todo o lo restante?"
 
@@ -4578,6 +4584,9 @@ msgstr "No se pudo preparar la imagen para compartir."
 
 msgid "Failed to load memories"
 msgstr "No se pudieron cargar los recuerdos"
+
+msgid "Failed to switch account. Please try again."
+msgstr "No se pudo cambiar de cuenta. Inténtalo de nuevo."
 
 msgid "Voted"
 msgstr "Votado"
@@ -5322,9 +5331,6 @@ msgstr "salida {exitCode}"
 msgid "Over the {0} limit"
 msgstr ""
 
-msgid "This Email is already linked"
-msgstr "Este correo electrónico ya está vinculado"
-
 msgid "Yes"
 msgstr "Sí"
 
@@ -5576,6 +5582,10 @@ msgstr "Se creó {name}"
 msgid "Collect Article"
 msgstr "Coleccionar artículo"
 
+#. placeholder {0}: props.accountLabel
+msgid "{0} is already linked to another Firefly account. Your current session has not been changed."
+msgstr "{0} ya está vinculada a otra cuenta de Firefly. Tu sesión actual no ha cambiado."
+
 #. placeholder {0}: String(followed)
 msgid "Followed {0} accounts."
 msgstr "Has seguido a {0} cuentas."
@@ -5734,6 +5744,9 @@ msgstr "Club"
 msgid "6H"
 msgstr "6H"
 
+msgid "This wallet is already linked to another Firefly account. Your current session has not been changed."
+msgstr "Esta cartera ya está vinculada a otra cuenta de Firefly. Tu sesión actual no ha cambiado."
+
 msgid "Sold Out"
 msgstr "Agotado"
 
@@ -5763,6 +5776,9 @@ msgstr "Revisa tu conexión e inténtalo de nuevo."
 msgid "Oops… Something went wrong. Please try again"
 msgstr "Ups… Algo salió mal. Por favor inténtalo de nuevo"
 
+msgid "Linked to {maskedTarget}"
+msgstr "Vinculada a {maskedTarget}"
+
 msgid "Follow"
 msgstr "Seguir"
 
@@ -5790,9 +5806,6 @@ msgstr "Contrato proxy"
 
 msgid "No comments yet"
 msgstr "Aún no hay comentarios"
-
-msgid "Sorry, this wallet is already linked to another Firefly account. Please try a different one."
-msgstr "Lo sentimos, esta cartera ya está vinculada a otra cuenta de Firefly. Por favor, prueba con otra."
 
 msgid "The reply was interrupted."
 msgstr "La respuesta se interrumpió."
@@ -5887,6 +5900,9 @@ msgstr "Stop Loss activado"
 
 msgid "<0>Posted</0><1>an article on <2/></1>"
 msgstr "<0>Publicado</0><1>un artículo sobre <2/></1>"
+
+msgid "This {sourceLabel} account is already linked to another Firefly account. Your current session has not been changed."
+msgstr "Esta cuenta de {sourceLabel} ya está vinculada a otra cuenta de Firefly. Tu sesión actual no ha cambiado."
 
 msgid "Claims"
 msgstr "Reclamaciones"
@@ -6156,9 +6172,6 @@ msgstr "Se negó cuando no debía"
 
 msgid "Round Handicap"
 msgstr "Hándicap de rondas"
-
-msgid "The account you are trying to log in with is already linked to a different Firefly account."
-msgstr "La cuenta con la que intentas iniciar sesión ya está vinculada a otra cuenta de Firefly."
 
 msgid "Unpin"
 msgstr "Desanclar"
@@ -6706,6 +6719,9 @@ msgstr "Denunciar artículo"
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "Flujos de ETF spot de BTC y ETH en EE. UU."
 
+msgid "Keep current account"
+msgstr "Mantener cuenta actual"
+
 #. placeholder {0}: outcome.label
 msgid "<0>Buy {0}</0><1/>"
 msgstr "<0>Comprar {0}</0><1/>"
@@ -6929,6 +6945,10 @@ msgstr "No se puede restablecer tu ordenador ahora mismo. Inténtalo más tarde.
 msgid "Connect an account"
 msgstr "Conectar una cuenta"
 
+#. placeholder {0}: formatMaskedFireflyAccount(precheckConflict.account)
+msgid "Already linked to {0}"
+msgstr "Ya vinculada a {0}"
+
 msgid "Associated wallets"
 msgstr "Carteras asociadas"
 
@@ -7134,6 +7154,9 @@ msgstr "Ambos equipos matan a Barón"
 
 msgid "Unwrap"
 msgstr "No ajustar"
+
+msgid "Sign in below to switch to that Firefly account, or unbind it from that account first."
+msgstr "Inicia sesión abajo para cambiar a esa cuenta de Firefly, o desvincúlala primero de esa cuenta."
 
 msgid "Failed to unlike the comment."
 msgstr "No se pudo quitar el me gusta del comentario."
@@ -7689,6 +7712,9 @@ msgstr "Mezclador de criptomonedas."
 
 msgid "Market categories"
 msgstr "Categorías de mercado"
+
+msgid "To connect it here, sign in to that Firefly account and disconnect it in Settings → Connected accounts."
+msgstr "Para conectarla aquí, inicia sesión en esa cuenta de Firefly y desconéctala en Configuración → Cuentas conectadas."
 
 #. placeholder {0}: formatPerpsMarketUsd(market.volume).display
 #. placeholder {0}: volume.display
@@ -8998,9 +9024,6 @@ msgstr "No se pudo verificar el código."
 msgid "Mute successfully."
 msgstr "Silenciado con éxito."
 
-msgid "This wallet is already linked to a different Firefly account."
-msgstr "Esta cartera ya está vinculada a otra cuenta de Firefly."
-
 msgid "You are not eligible to claim this red packet"
 msgstr "No eres elegible para reclamar este sobre rojo"
 
@@ -9118,9 +9141,6 @@ msgstr "Índice de miedo y avaricia"
 
 msgid "Something went wrong, please try again."
 msgstr "Algo salió mal, por favor inténtalo de nuevo."
-
-msgid "This Telegram account is already linked"
-msgstr "Esta cuenta de Telegram ya está vinculada"
 
 msgid "Network fee"
 msgstr "Comisión de red"
@@ -9449,6 +9469,9 @@ msgstr "Ver resultados"
 
 msgid "Show size in {coinName}"
 msgstr "Mostrar tamaño en {coinName}"
+
+msgid "Switch to that account"
+msgstr "Cambiar a esa cuenta"
 
 msgid "You are about to open:"
 msgstr "Estás a punto de abrir:"

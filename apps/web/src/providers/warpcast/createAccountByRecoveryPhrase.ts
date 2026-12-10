@@ -10,6 +10,10 @@ import type { FarcasterSession } from '#/providers/farcaster/Session.js';
 import { getFarcasterProfileById } from '#/providers/firefly/farcaster-hub-v3/getFarcasterProfileById.js';
 import type { FireflySession } from '#/providers/firefly/Session.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import {
+    captureAccountBindConflictEvent,
+    captureAccountBindSuccessEvent,
+} from '#/providers/telemetry/captureAccountEvent.js';
 import type { Account } from '#/providers/types/Account.js';
 import type { ResponseJson } from '#/types/utility.js';
 
@@ -33,10 +37,15 @@ async function loginByRecoveryPhrase(mnemonic: string, signal?: AbortSignal) {
     );
 
     try {
-        return resolveResponseData(response);
+        const data = resolveResponseData(response);
+        if (fireflySessionHolder.session) captureAccountBindSuccessEvent(Source.Farcaster);
+        return data;
     } catch (error) {
         const message = error instanceof Error ? error.message : '';
-        if (message.includes('already bound')) throw new FireflyAlreadyBoundError(Source.Farcaster);
+        if (message.includes('already bound')) {
+            captureAccountBindConflictEvent(Source.Farcaster, 'submit');
+            throw new FireflyAlreadyBoundError(Source.Farcaster);
+        }
         if (message.includes('Account does not exist')) throw new FireflyAccountAbsentError(Source.Farcaster);
         if (message.includes('Forbidden')) throw new ForbiddenError();
         throw error;

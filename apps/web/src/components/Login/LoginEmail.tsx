@@ -18,6 +18,7 @@ import { type ComponentProps, type FormEvent, type ReactNode, useRef, useState }
 import { useSendPasscode } from '#/components/Login/hooks/useSendPasscode.js';
 import { FireflyAlreadyBoundError } from '#/constants/error.js';
 import { EMAIL_REGEX } from '#/constants/regexp.js';
+import { openBindConflictModal } from '#/controllers/openBindConflictModal.js';
 import { closeLoginModal } from '#/controllers/openLoginModal.js';
 import {
     enqueueForbiddenMessage,
@@ -37,10 +38,12 @@ const PASSCODE_REGEX = /^\d{6}$/;
 async function loginEmail(
     createAccount: () => Promise<Account>,
     {
+        email,
         setAsyncStatus,
         onConnected,
         ...options
     }: Omit<AccountOptions, 'source'> & {
+        email?: string;
         setAsyncStatus: (source: Source.Email, status: AsyncStatus) => void;
         onConnected: () => void;
     },
@@ -66,7 +69,11 @@ async function loginEmail(
             return;
         }
         if (error instanceof FireflyAlreadyBoundError) {
-            enqueueWarningMessage(<Trans>This Email is already linked</Trans>);
+            closeLoginModal();
+            openBindConflictModal({
+                source: Source.Email,
+                accountLabel: email || undefined,
+            });
             return;
         }
         if (error instanceof Error) {
@@ -158,6 +165,7 @@ export function LoginEmail({ onConnected = closeLoginModal, className }: LoginEm
     const [{ loading }, login] = useAsyncFn(async () => {
         controller.current.renew();
         await loginEmail(() => createAccountByPasscode(email, passcode), {
+            email,
             setAsyncStatus,
             signal: controller.current.signal,
             onConnected,

@@ -16,6 +16,9 @@ msgstr ""
 msgid "Period net"
 msgstr "Period net"
 
+msgid "Account Already Linked"
+msgstr "Account Already Linked"
+
 msgid "Unmute successfully."
 msgstr "Unmute successfully."
 
@@ -894,6 +897,9 @@ msgstr "Stop Limit"
 msgid "Post engagements"
 msgstr "Post engagements"
 
+msgid "Or switch to that Firefly account instead. Switching will log out your current Firefly account."
+msgstr "Or switch to that Firefly account instead. Switching will log out your current Firefly account."
+
 msgid "Ran {count} commands"
 msgstr "Ran {count} commands"
 
@@ -1434,6 +1440,9 @@ msgstr "Trading cooldown function."
 
 msgid "Event Ended!"
 msgstr "Event Ended!"
+
+msgid "How to unbind"
+msgstr "How to unbind"
 
 msgid "Google Account"
 msgstr "Google Account"
@@ -2162,6 +2171,7 @@ msgstr "Claim requirements"
 msgid "Random Split"
 msgstr "Random Split"
 
+#. placeholder {0}: conflictSession.type
 #. placeholder {0}: resolveSourceName(Source.Lens)
 #. placeholder {0}: session.type
 msgid "Your {0} account is now connected"
@@ -4055,10 +4065,6 @@ msgstr "<0>{0}</0> ({1}) wants your wallet to:"
 msgid "Search Filter"
 msgstr "Search Filter"
 
-#. placeholder {0}: session.type
-msgid "This {0} account is already linked"
-msgstr "This {0} account is already linked"
-
 msgid "Resend full or remaining?"
 msgstr "Resend full or remaining?"
 
@@ -4577,6 +4583,9 @@ msgstr "Failed to prepare the share image."
 
 msgid "Failed to load memories"
 msgstr "Failed to load memories"
+
+msgid "Failed to switch account. Please try again."
+msgstr "Failed to switch account. Please try again."
 
 msgid "Voted"
 msgstr "Voted"
@@ -5321,9 +5330,6 @@ msgstr "exit {exitCode}"
 msgid "Over the {0} limit"
 msgstr "Over the {0} limit"
 
-msgid "This Email is already linked"
-msgstr "This Email is already linked"
-
 msgid "Yes"
 msgstr "Yes"
 
@@ -5575,6 +5581,10 @@ msgstr "Created {name}"
 msgid "Collect Article"
 msgstr "Collect Article"
 
+#. placeholder {0}: props.accountLabel
+msgid "{0} is already linked to another Firefly account. Your current session has not been changed."
+msgstr "{0} is already linked to another Firefly account. Your current session has not been changed."
+
 #. placeholder {0}: String(followed)
 msgid "Followed {0} accounts."
 msgstr "Followed {0} accounts."
@@ -5733,6 +5743,9 @@ msgstr "Club"
 msgid "6H"
 msgstr "6H"
 
+msgid "This wallet is already linked to another Firefly account. Your current session has not been changed."
+msgstr "This wallet is already linked to another Firefly account. Your current session has not been changed."
+
 msgid "Sold Out"
 msgstr "Sold Out"
 
@@ -5762,6 +5775,9 @@ msgstr "Check your connection and try again."
 msgid "Oops… Something went wrong. Please try again"
 msgstr "Oops… Something went wrong. Please try again"
 
+msgid "Linked to {maskedTarget}"
+msgstr "Linked to {maskedTarget}"
+
 msgid "Follow"
 msgstr "Follow"
 
@@ -5789,9 +5805,6 @@ msgstr "Proxy contract"
 
 msgid "No comments yet"
 msgstr "No comments yet"
-
-msgid "Sorry, this wallet is already linked to another Firefly account. Please try a different one."
-msgstr "Sorry, this wallet is already linked to another Firefly account. Please try a different one."
 
 msgid "The reply was interrupted."
 msgstr "The reply was interrupted."
@@ -5886,6 +5899,9 @@ msgstr "Stop Loss Triggered"
 
 msgid "<0>Posted</0><1>an article on <2/></1>"
 msgstr "<0>Posted</0><1>an article on <2/></1>"
+
+msgid "This {sourceLabel} account is already linked to another Firefly account. Your current session has not been changed."
+msgstr "This {sourceLabel} account is already linked to another Firefly account. Your current session has not been changed."
 
 msgid "Claims"
 msgstr "Claims"
@@ -6155,9 +6171,6 @@ msgstr "Refused when it shouldn't have"
 
 msgid "Round Handicap"
 msgstr "Round Handicap"
-
-msgid "The account you are trying to log in with is already linked to a different Firefly account."
-msgstr "The account you are trying to log in with is already linked to a different Firefly account."
 
 msgid "Unpin"
 msgstr "Unpin"
@@ -6705,6 +6718,9 @@ msgstr "Report article"
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "US Spot BTC and ETH ETF Flows"
 
+msgid "Keep current account"
+msgstr "Keep current account"
+
 #. placeholder {0}: outcome.label
 msgid "<0>Buy {0}</0><1/>"
 msgstr "<0>Buy {0}</0><1/>"
@@ -6928,6 +6944,10 @@ msgstr "Can't reset your computer right now. Try again later."
 msgid "Connect an account"
 msgstr "Connect an account"
 
+#. placeholder {0}: formatMaskedFireflyAccount(precheckConflict.account)
+msgid "Already linked to {0}"
+msgstr "Already linked to {0}"
+
 msgid "Associated wallets"
 msgstr "Associated wallets"
 
@@ -7133,6 +7153,9 @@ msgstr "Both Teams Slay Baron"
 
 msgid "Unwrap"
 msgstr "Unwrap"
+
+msgid "Sign in below to switch to that Firefly account, or unbind it from that account first."
+msgstr "Sign in below to switch to that Firefly account, or unbind it from that account first."
 
 msgid "Failed to unlike the comment."
 msgstr "Failed to unlike the comment."
@@ -7688,6 +7711,9 @@ msgstr "Cryptocurrency mixer."
 
 msgid "Market categories"
 msgstr "Market categories"
+
+msgid "To connect it here, sign in to that Firefly account and disconnect it in Settings → Connected accounts."
+msgstr "To connect it here, sign in to that Firefly account and disconnect it in Settings → Connected accounts."
 
 #. placeholder {0}: formatPerpsMarketUsd(market.volume).display
 #. placeholder {0}: volume.display
@@ -8997,9 +9023,6 @@ msgstr "Failed to verify the code."
 msgid "Mute successfully."
 msgstr "Mute successfully."
 
-msgid "This wallet is already linked to a different Firefly account."
-msgstr "This wallet is already linked to a different Firefly account."
-
 msgid "You are not eligible to claim this red packet"
 msgstr "You are not eligible to claim this red packet"
 
@@ -9117,9 +9140,6 @@ msgstr "Fear and Greed Index"
 
 msgid "Something went wrong, please try again."
 msgstr "Something went wrong, please try again."
-
-msgid "This Telegram account is already linked"
-msgstr "This Telegram account is already linked"
 
 msgid "Network fee"
 msgstr "Network fee"
@@ -9448,6 +9468,9 @@ msgstr "Show results"
 
 msgid "Show size in {coinName}"
 msgstr "Show size in {coinName}"
+
+msgid "Switch to that account"
+msgstr "Switch to that account"
 
 msgid "You are about to open:"
 msgstr "You are about to open:"

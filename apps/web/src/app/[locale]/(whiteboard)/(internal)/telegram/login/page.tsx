@@ -15,6 +15,7 @@ import { Suspense, useMemo, useRef, useState } from 'react';
 import { ConfirmLoginLink } from '#/components/Login/ConfirmLoginLink.js';
 import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
 import { FireflyAlreadyBoundError } from '#/constants/error.js';
+import { openBindConflictModal } from '#/controllers/openBindConflictModal.js';
 import { createDummyProfileFromThirdPartySession } from '#/helpers/createDummyProfile.js';
 import {
     enqueueForbiddenMessage,
@@ -152,8 +153,8 @@ function TelegramLoginPage() {
                 return;
             }
             if (error instanceof FireflyAlreadyBoundError) {
-                enqueueWarningMessage(<Trans>This Telegram account is already linked</Trans>);
                 router.replace(resolveSignupReturnPath());
+                openBindConflictModal({ source: Source.Telegram });
                 return;
             }
             enqueueMessageFromError(error, <Trans>Oops... Something went wrong. Please try again</Trans>);

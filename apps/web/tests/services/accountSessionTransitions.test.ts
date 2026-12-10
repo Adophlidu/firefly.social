@@ -43,6 +43,7 @@ const mocks = vi.hoisted(() => ({
     },
     thirdPartyProfileState: {
         accounts: [] as Account[],
+        currentProfile: null as Profile | null,
         clear: vi.fn(),
     },
     resetPreferences: vi.fn(),
@@ -116,6 +117,7 @@ vi.mock('#/store/usePreferenceStore.js', () => ({
 import type { FireflySession } from '#/providers/firefly/Session.js';
 import { TwitterAuthTransitionSupersededError } from '#/providers/twitter/AuthTransition.js';
 import type { Account } from '#/providers/types/Account.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 import {
     addAccount,
     addAccounts,
@@ -582,6 +584,8 @@ describe('removeAccount Firefly cleanup ordering', () => {
 describe('account overwrite transaction', () => {
     beforeEach(() => {
         vi.clearAllMocks();
+        mocks.thirdPartyProfileState.accounts = [];
+        mocks.thirdPartyProfileState.currentProfile = null;
         mocks.cancelAndRemoveFollowingQueries.mockResolvedValue(undefined);
         mocks.confirmFireflyConflict.mockResolvedValue(true);
         mocks.twitterSessionHolder.logoutRemote.mockRejectedValue(new Error('remote logout failed'));
@@ -837,6 +841,70 @@ describe('account overwrite transaction', () => {
         await expect(addAccounts(createSession('firefly-b'), [accountB])).rejects.toThrow('profile scan failed');
 
         expect(mocks.finishFireflySessionReplacement).toHaveBeenCalledWith('replacement-first');
+    });
+
+    test('treats an email-only account in thirdPartyProfileStore as having a profile so conflicts prompt instead of overwriting silently', async () => {
+        const fireflyState = createState(createAccount('firefly-email'));
+        const emptyState = createState(createFarcasterAccount('empty'));
+        emptyState.clear();
+        mocks.thirdPartyProfileState.currentProfile = {
+            profileId: 'email-1',
+            profileSource: Source.Email,
+            source: Source.Farcaster,
+        } as Profile;
+        mocks.getProfileState.mockImplementation((source: Source) => {
+            if (source === Source.Firefly) return fireflyState;
+            return emptyState;
+        });
+        mocks.fireflySessionHolder.session = fireflyState.currentProfileSession;
+        mocks.confirmFireflyConflict.mockResolvedValueOnce(false);
+        const accountB = {
+            ...createFarcasterAccount('social-b'),
+            fireflySession: createSession('firefly-b'),
+        } as Account;
+
+        await expect(addAccount(accountB, { skipSyncAccounts: true })).resolves.toBe(false);
+
+        expect(mocks.confirmFireflyConflict).toHaveBeenCalledOnce();
+        expect(fireflyState.currentProfileSession?.profileId).toBe('firefly-email');
+    });
+
+    test('switches accounts directly without re-opening ConfirmFireflyModal when forceOverwrite is true', async () => {
+        const fireflyState = createState(createAccount('firefly-email'));
+        const farcasterState = createState(createFarcasterAccount('empty'));
+        farcasterState.clear();
+        const emptyState = createState(createFarcasterAccount('empty'));
+        emptyState.clear();
+        mocks.thirdPartyProfileState.currentProfile = {
+            profileId: 'email-1',
+            profileSource: Source.Email,
+            source: Source.Farcaster,
+        } as Profile;
+        mocks.getProfileState.mockImplementation((source: Source) => {
+            if (source === Source.Firefly) return fireflyState;
+            if (source === Source.Farcaster) return farcasterState;
+            return emptyState;
+        });
+        mocks.fireflySessionHolder.session = fireflyState.currentProfileSession;
+        mocks.fireflySessionHolder.resumeSession.mockImplementation(async (session) => {
+            mocks.fireflySessionHolder.session = session;
+        });
+        mocks.twitterSessionHolder.session = null;
+        mocks.socialSessionHolder.session = null;
+        mocks.socialSessionHolder.resumeSession.mockResolvedValue(undefined);
+        mocks.beginFireflySessionReplacement.mockReturnValue('replacement-explicit-switch');
+        mocks.getAllConnections.mockResolvedValue(connection('firefly-b'));
+        const accountB = {
+            ...createFarcasterAccount('social-b'),
+            fireflySession: createSession('firefly-b'),
+        } as Account;
+
+        await expect(addAccount(accountB, { forceOverwrite: true, skipSyncAccounts: true })).resolves.toBe(true);
+
+        expect(mocks.confirmFireflyConflict).not.toHaveBeenCalled();
+        expect(farcasterState.currentProfileSession?.profileId).toBe('social-b');
+        expect(fireflyState.currentProfileSession?.profileId).toBe('firefly-b');
+        expect(mocks.finishFireflySessionReplacement).toHaveBeenCalledWith('replacement-explicit-switch');
     });
 });
 

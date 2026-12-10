@@ -26,14 +26,10 @@ import { SignupEntry } from '#/components/Profile/SignupEntry.js';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
 import { FireflyAlreadyBoundError } from '#/constants/error.js';
 import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
+import { openBindConflictModal } from '#/controllers/openBindConflictModal.js';
 import { closeLoginModal } from '#/controllers/openLoginModal.js';
 import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
-import {
-    enqueueForbiddenMessage,
-    enqueueMessageFromError,
-    enqueueSuccessMessage,
-    enqueueWarningMessage,
-} from '#/helpers/enqueueMessage.js';
+import { enqueueForbiddenMessage, enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { isInternalLensHandle } from '#/helpers/isInternalLensHandle.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
@@ -48,6 +44,7 @@ import { TelemetryProvider } from '#/providers/telemetry/index.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { addAccount } from '#/services/account.js';
+import { restoreFireflySession } from '#/services/restoreFireflySession.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
 
@@ -142,7 +139,30 @@ export const LensView = memo(function LensView() {
                 return;
             }
             if (error instanceof FireflyAlreadyBoundError) {
-                enqueueWarningMessage(<Trans>This wallet is already linked to a different Firefly account.</Trans>);
+                const conflictSession = error.session;
+                closeLoginModal();
+                openBindConflictModal({
+                    source: Source.Lens,
+                    accountLabel: `@${getProfileDisplayHandle(currentProfile)}`,
+                    lookup: { lensProfileId: currentProfile.profileId },
+                    onSwitchAccount: conflictSession
+                        ? async () => {
+                              const fireflySession = await restoreFireflySession(conflictSession);
+                              const account = {
+                                  session: conflictSession,
+                                  profile: currentProfile,
+                                  fireflySession,
+                              };
+                              const done = await addAccount(account, { forceOverwrite: true });
+                              if (done) {
+                                  enqueueSuccessMessage(
+                                      <Trans>Your {resolveSourceName(Source.Lens)} account is now connected.</Trans>,
+                                  );
+                                  reLoginLensCurrentAccountWithPrivy(account);
+                              }
+                          }
+                        : undefined,
+                });
                 return;
             }
             enqueueMessageFromError(error, <Trans>Failed to login.</Trans>);

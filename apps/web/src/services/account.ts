@@ -302,7 +302,8 @@ export async function autoCreateLensAccount(options: AutoCreateLensAccountOption
 function hasAnyProfile() {
     return (
         SORTED_SOCIAL_SOURCES.some((x) => !!getProfileState(x).currentProfile) ||
-        getSessionFromStorage(SessionType.Apple)
+        !!useThirdPartyProfileStore.getState().currentProfile ||
+        !!getSessionFromStorage(SessionType.Apple)
     );
 }
 
@@ -617,6 +618,8 @@ export interface AccountOptions {
     bindLensManager?: boolean;
     // force upload session to metrics for account, default: false
     forceUploadMetrics?: boolean;
+    // force overwrite the current Firefly session without re-prompting when the user already confirmed switching
+    forceOverwrite?: boolean;
     // early return signal
     signal?: AbortSignal;
 }
@@ -657,6 +660,7 @@ export async function addAccount(account: Account, options?: AccountOptions) {
         skipSyncAccounts = false,
         bindLensManager = true,
         forceUploadMetrics = false,
+        forceOverwrite = false,
     } = options ?? {};
     let signal = options?.signal;
     throwIfAborted(signal);
@@ -671,10 +675,11 @@ export async function addAccount(account: Account, options?: AccountOptions) {
     const currentFireflySession = getProfileState(Source.Firefly).currentProfileSession as FireflySession | null;
     const setAsCurrentProfile = typeof setAsCurrent === 'boolean' ? setAsCurrent : true;
 
-    const belongsTo =
-        skipBelongsToCheck || !fireflySession || !currentFireflySession || !hasAnyProfile()
-            ? true
-            : isSameSession(currentFireflySession, fireflySession);
+    const belongsTo = forceOverwrite
+        ? false
+        : skipBelongsToCheck || !fireflySession || !currentFireflySession || !hasAnyProfile()
+          ? true
+          : isSameSession(currentFireflySession, fireflySession);
     let replacementId: string | undefined;
 
     if (!belongsTo) {
@@ -691,9 +696,11 @@ export async function addAccount(account: Account, options?: AccountOptions) {
         signal = undefined;
         closeLoginModal();
 
-        const confirmed = await openAndWaitForCloseConfirmFireflyModal({
-            account,
-        });
+        const confirmed = forceOverwrite
+            ? true
+            : await openAndWaitForCloseConfirmFireflyModal({
+                  account,
+              });
 
         if (currentFireflySession?.profileId) {
             captureAccountConflictEvent(fireflySession.accountIdForEvent, confirmed);

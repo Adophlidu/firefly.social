@@ -16,6 +16,9 @@ msgstr ""
 msgid "Period net"
 msgstr "區間淨額"
 
+msgid "Account Already Linked"
+msgstr "帳號已被綁定"
+
 msgid "Unmute successfully."
 msgstr "成功取消隱藏。"
 
@@ -889,6 +892,9 @@ msgstr "止損限價"
 msgid "Post engagements"
 msgstr "貼文互動"
 
+msgid "Or switch to that Firefly account instead. Switching will log out your current Firefly account."
+msgstr "你也可以切換至該 Firefly 帳號，切換將會登出目前的 Firefly 帳號。"
+
 msgid "Ran {count} commands"
 msgstr "執行了 {count} 條命令"
 
@@ -1426,6 +1432,9 @@ msgstr "交易冷卻功能。"
 
 msgid "Event Ended!"
 msgstr "活動已結束！"
+
+msgid "How to unbind"
+msgstr "如何解除綁定"
 
 msgid "Google Account"
 msgstr "Google 帳號"
@@ -2152,6 +2161,7 @@ msgstr "領取條件"
 msgid "Random Split"
 msgstr "隨機分配"
 
+#. placeholder {0}: conflictSession.type
 #. placeholder {0}: resolveSourceName(Source.Lens)
 #. placeholder {0}: session.type
 msgid "Your {0} account is now connected"
@@ -4037,10 +4047,6 @@ msgstr "<0>{0}</0>（{1}）要求你的錢包："
 msgid "Search Filter"
 msgstr "搜尋篩選"
 
-#. placeholder {0}: session.type
-msgid "This {0} account is already linked"
-msgstr "此 {0} 帳號已綁定"
-
 msgid "Resend full or remaining?"
 msgstr "重新發布全部或剩餘部分？"
 
@@ -4554,6 +4560,9 @@ msgstr "分享圖片準備失敗。"
 
 msgid "Failed to load memories"
 msgstr "載入記憶失敗"
+
+msgid "Failed to switch account. Please try again."
+msgstr "切換帳號失敗，請重試。"
 
 msgid "Voted"
 msgstr "已投票"
@@ -5293,9 +5302,6 @@ msgstr "結束 {exitCode}"
 msgid "Over the {0} limit"
 msgstr ""
 
-msgid "This Email is already linked"
-msgstr "此電子郵件已綁定"
-
 msgid "Yes"
 msgstr "是"
 
@@ -5545,6 +5551,10 @@ msgstr "已建立 {name}"
 msgid "Collect Article"
 msgstr "鑄造收集文章"
 
+#. placeholder {0}: props.accountLabel
+msgid "{0} is already linked to another Firefly account. Your current session has not been changed."
+msgstr "{0} 已綁定至其他 Firefly 帳號，目前的登入狀態保持不變。"
+
 #. placeholder {0}: String(followed)
 msgid "Followed {0} accounts."
 msgstr "已追蹤 {0} 個帳號。"
@@ -5701,6 +5711,9 @@ msgstr "群組"
 msgid "6H"
 msgstr "6 小時"
 
+msgid "This wallet is already linked to another Firefly account. Your current session has not been changed."
+msgstr "此錢包已綁定至其他 Firefly 帳號，目前的登入狀態保持不變。"
+
 msgid "Sold Out"
 msgstr "已售罄"
 
@@ -5730,6 +5743,9 @@ msgstr "請檢查網路連線後再試一次。"
 msgid "Oops… Something went wrong. Please try again"
 msgstr "哎呀... 發生錯誤，請重試"
 
+msgid "Linked to {maskedTarget}"
+msgstr "已綁定至 {maskedTarget}"
+
 msgid "Follow"
 msgstr "追蹤"
 
@@ -5757,9 +5773,6 @@ msgstr "代理合約"
 
 msgid "No comments yet"
 msgstr "暫無留言"
-
-msgid "Sorry, this wallet is already linked to another Firefly account. Please try a different one."
-msgstr "抱歉，此錢包已綁定到其他 Firefly 帳戶，請使用其他錢包。"
 
 msgid "The reply was interrupted."
 msgstr "回覆已中斷。"
@@ -5854,6 +5867,9 @@ msgstr "止損已觸發"
 
 msgid "<0>Posted</0><1>an article on <2/></1>"
 msgstr "<0>發布</0><1>文章至 <2/></1>"
+
+msgid "This {sourceLabel} account is already linked to another Firefly account. Your current session has not been changed."
+msgstr "此 {sourceLabel} 帳號已綁定至其他 Firefly 帳號，目前的登入狀態保持不變。"
 
 msgid "Claims"
 msgstr "領取"
@@ -6123,9 +6139,6 @@ msgstr "不該拒絕時卻拒絕了"
 
 msgid "Round Handicap"
 msgstr "回合讓分"
-
-msgid "The account you are trying to log in with is already linked to a different Firefly account."
-msgstr "您嘗試登入的帳戶已綁定其他 Firefly 帳戶。"
 
 msgid "Unpin"
 msgstr "取消釘選"
@@ -6667,6 +6680,9 @@ msgstr "檢舉文章"
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "美國現貨 BTC 與 ETH ETF 資金流"
 
+msgid "Keep current account"
+msgstr "保留目前帳號"
+
 #. placeholder {0}: outcome.label
 msgid "<0>Buy {0}</0><1/>"
 msgstr "<0>買入 {0}</0><1/>"
@@ -6889,6 +6905,10 @@ msgstr "暫時無法重置，請稍後再試。"
 msgid "Connect an account"
 msgstr "連結帳號"
 
+#. placeholder {0}: formatMaskedFireflyAccount(precheckConflict.account)
+msgid "Already linked to {0}"
+msgstr "已綁定至 {0}"
+
 msgid "Associated wallets"
 msgstr "關聯錢包"
 
@@ -7093,6 +7113,9 @@ msgstr "雙方都擊殺男爵"
 
 msgid "Unwrap"
 msgstr "不換行"
+
+msgid "Sign in below to switch to that Firefly account, or unbind it from that account first."
+msgstr "你可以在下方登入以切換至該 Firefly 帳號，或先於原帳號中解除綁定。"
 
 msgid "Failed to unlike the comment."
 msgstr "收回讚失敗。"
@@ -7647,6 +7670,9 @@ msgstr "加密貨幣混幣器。"
 
 msgid "Market categories"
 msgstr "市場分類"
+
+msgid "To connect it here, sign in to that Firefly account and disconnect it in Settings → Connected accounts."
+msgstr "如需綁定至目前帳號，請先登入原 Firefly 帳號，並於「設定 → 已綁定的帳號」中解除綁定。"
 
 #. placeholder {0}: formatPerpsMarketUsd(market.volume).display
 #. placeholder {0}: volume.display
@@ -8953,9 +8979,6 @@ msgstr "兌換碼驗證失敗。"
 msgid "Mute successfully."
 msgstr "已隱藏成功。"
 
-msgid "This wallet is already linked to a different Firefly account."
-msgstr "此電子郵件已綁定其他 Firefly 帳戶。"
-
 msgid "You are not eligible to claim this red packet"
 msgstr "你不符合領取此紅包的資格"
 
@@ -9073,9 +9096,6 @@ msgstr "恐懼貪婪指數"
 
 msgid "Something went wrong, please try again."
 msgstr "哎呀... 發生錯誤，請重試。"
-
-msgid "This Telegram account is already linked"
-msgstr "此 Telegram 帳號已綁定"
 
 msgid "Network fee"
 msgstr "網路費用"
@@ -9403,6 +9423,9 @@ msgstr "查看結果"
 
 msgid "Show size in {coinName}"
 msgstr "以 {coinName} 顯示數量"
+
+msgid "Switch to that account"
+msgstr "切換至該帳號"
 
 msgid "You are about to open:"
 msgstr "你即將開啟："

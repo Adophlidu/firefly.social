@@ -8,6 +8,8 @@ import { NoSSR } from '#/components/NoSSR.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { AddLensManagerModal } from '#/modals/AddLensManagerModal/AddLensManagerModal.js';
 import { AddLensManagerModalRef } from '#/modals/AddLensManagerModal/refs.js';
+import { BindConflictModal } from '#/modals/BindConflictModal/BindConflictModal.js';
+import { BindConflictModalRef } from '#/modals/BindConflictModal/refs.js';
 import { ConfirmFireflyModal } from '#/modals/ConfirmFireflyModal/ConfirmFireflyModal.js';
 import { ConfirmFireflyModalRef } from '#/modals/ConfirmFireflyModal/refs.js';
 import { ConfirmModal } from '#/modals/ConfirmModal/ConfirmModal.js';
@@ -105,6 +107,7 @@ export const Modals = memo(function Modals() {
                 <SignupModal ref={SignupModalRef.register} />
                 <ImageEditorModal ref={ImageEditorModalRef.register} />
                 <ConfirmFireflyModal ref={ConfirmFireflyModalRef.register} />
+                <BindConflictModal ref={BindConflictModalRef.register} />
                 <PasswordModal ref={PasswordModalRef.register} />
                 <ConfirmSyncSessionModal ref={ConfirmSyncSessionModalRef.register} />
                 <AddLensManagerModal ref={AddLensManagerModalRef.register} />

@@ -5,6 +5,7 @@ import { bom } from '@dimensiondev/utils/bom';
 import dayjs from 'dayjs';
 import { signOut } from 'next-auth/react';
 
+import { FireflyAlreadyBoundError } from '#/constants/error.js';
 import { createSelectors } from '#/helpers/createSelector.js';
 import { getBootSession } from '#/helpers/getBootSession.js';
 import { isSameSession } from '#/helpers/isSameSession.js';
@@ -69,11 +70,32 @@ const state = createProfileState(
                     image: session.user?.image,
                 });
             } catch (error) {
-                if (reportThirdPartySessionError(error, session)) return;
+                if (error instanceof FireflyAlreadyBoundError) {
+                    // Clear the transient NextAuth OAuth cookie so subsequent page loads
+                    // don't replay the conflicting bind for 5 minutes; keep existing stores intact.
+                    await runTwitterAuthCleanup(() => signOut({ redirect: false }));
+                    reportThirdPartySessionError(error, session, {
+                        email: session?.user?.email,
+                        image: session?.user?.image,
+                    });
+                    return;
+                }
+                if (
+                    reportThirdPartySessionError(error, session, {
+                        email: session?.user?.email,
+                        image: session?.user?.image,
+                    })
+                ) {
+                    return;
+                }
 
                 await runTwitterAuthCleanup(() => signOut({ redirect: false }));
-                state.clear();
-                thirdPartySessionHolder.removeSession();
+                // Only clear local third-party state when nothing was signed in beforehand
+                // (preserves an existing Email session if a new Google/Apple connect fails).
+                if (state.accounts.length === 0) {
+                    state.clear();
+                    thirdPartySessionHolder.removeSession();
+                }
             } finally {
                 state.__setStatus__(AsyncStatus.Idle);
             }

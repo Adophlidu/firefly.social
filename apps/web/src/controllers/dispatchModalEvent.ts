@@ -25,6 +25,7 @@ type ModalName =
     | 'image-editor-modal'
     | 'download-mobile-app-modal'
     | 'confirm-firefly-modal'
+    | 'bind-conflict-modal'
     | 'frame-viewer-modal'
     | 'edit-firefly-profile-modal'
     | 'sign-in-with-firefly-app-modal'

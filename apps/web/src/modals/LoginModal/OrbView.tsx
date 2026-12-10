@@ -22,7 +22,7 @@ export function OrbView() {
                 </Trans>
             </div>
             <div className="mt-6">
-                <OrbQrLogin onSuccess={closeLoginModal} />
+                <OrbQrLogin onSuccess={closeLoginModal} onConflict={closeLoginModal} />
             </div>
             <div className="mt-4 text-center text-xs leading-4 text-second">
                 <Trans>Powered by</Trans>

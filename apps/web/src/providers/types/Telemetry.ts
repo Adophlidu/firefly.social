@@ -29,6 +29,9 @@ export enum EventId {
     ACCOUNT_LOG_OUT_ALL_SUCCESS = 'account_log_out_all_success', // ✅
     ACCOUNT_CONFLICT = 'account_conflict', // ✅
     ACCOUNT_DELETE_SUCCESS = 'account_delete_success', // ✅
+    ACCOUNT_BIND_SUCCESS = 'account_bind_success',
+    ACCOUNT_BIND_CONFLICT = 'account_bind_conflict',
+    ACCOUNT_BIND_CONFLICT_ACTION = 'account_bind_conflict_action',
 
     // passcode(sync token)
     PASSCODE_SET_SUCCESS = 'account_multi_device_on',
@@ -893,6 +896,30 @@ export interface Events extends Record<EventId, Event> {
         parameters: {
             firefly_account_id: string;
             conflict_firefly_account_id: string;
+        };
+    };
+    [EventId.ACCOUNT_BIND_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+            source: string;
+        };
+    };
+    [EventId.ACCOUNT_BIND_CONFLICT]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+            source: string;
+            stage: 'precheck' | 'submit';
+        };
+    };
+    [EventId.ACCOUNT_BIND_CONFLICT_ACTION]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+            source: string;
+            action: 'keep_current' | 'switch_account' | 'unbind_guide';
+            session_retained: boolean;
         };
     };
 

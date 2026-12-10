@@ -16,6 +16,9 @@ msgstr ""
 msgid "Period net"
 msgstr "期間累計"
 
+msgid "Account Already Linked"
+msgstr "アカウントはすでに連携済みです"
+
 msgid "Unmute successfully."
 msgstr "ミュート解除しました。"
 
@@ -889,6 +892,9 @@ msgstr "ストップリミット"
 msgid "Post engagements"
 msgstr "投稿のエンゲージメント"
 
+msgid "Or switch to that Firefly account instead. Switching will log out your current Firefly account."
+msgstr "または、その Firefly アカウントに切り替えることもできます。切り替えると現在の Firefly アカウントからログアウトされます。"
+
 msgid "Ran {count} commands"
 msgstr "{count} 件のコマンドを実行しました"
 
@@ -1426,6 +1432,9 @@ msgstr "取引クールダウン機能。"
 
 msgid "Event Ended!"
 msgstr "イベントが終了しました！"
+
+msgid "How to unbind"
+msgstr "解除方法"
 
 msgid "Google Account"
 msgstr "Googleアカウント"
@@ -2152,6 +2161,7 @@ msgstr "受け取り条件"
 msgid "Random Split"
 msgstr "ランダム分割"
 
+#. placeholder {0}: conflictSession.type
 #. placeholder {0}: resolveSourceName(Source.Lens)
 #. placeholder {0}: session.type
 msgid "Your {0} account is now connected"
@@ -4037,10 +4047,6 @@ msgstr "<0>{0}</0>（{1}）があなたのウォレットに次の操作を求�
 msgid "Search Filter"
 msgstr "検索フィルター"
 
-#. placeholder {0}: session.type
-msgid "This {0} account is already linked"
-msgstr "この {0} アカウントは既にリンクされています"
-
 msgid "Resend full or remaining?"
 msgstr "全体または残りを再送信しますか？"
 
@@ -4554,6 +4560,9 @@ msgstr "共有画像の準備に失敗しました。"
 
 msgid "Failed to load memories"
 msgstr "メモリを読み込めませんでした"
+
+msgid "Failed to switch account. Please try again."
+msgstr "アカウントの切り替えに失敗しました。もう一度お試しください。"
 
 msgid "Voted"
 msgstr "投票済み"
@@ -5293,9 +5302,6 @@ msgstr "終了 {exitCode}"
 msgid "Over the {0} limit"
 msgstr ""
 
-msgid "This Email is already linked"
-msgstr "このメールは既にリンクされています"
-
 msgid "Yes"
 msgstr "はい"
 
@@ -5545,6 +5551,10 @@ msgstr "{name} を作成しました"
 msgid "Collect Article"
 msgstr "記事をコレクト"
 
+#. placeholder {0}: props.accountLabel
+msgid "{0} is already linked to another Firefly account. Your current session has not been changed."
+msgstr "{0} はすでに別の Firefly アカウントに連携されています。現在のセッションは維持されています。"
+
 #. placeholder {0}: String(followed)
 msgid "Followed {0} accounts."
 msgstr "{0} 件のアカウントをフォローしました。"
@@ -5701,6 +5711,9 @@ msgstr "クラブ"
 msgid "6H"
 msgstr "6時間"
 
+msgid "This wallet is already linked to another Firefly account. Your current session has not been changed."
+msgstr "このウォレットはすでに別の Firefly アカウントに連携されています。現在のセッションは維持されています。"
+
 msgid "Sold Out"
 msgstr "売り切れ"
 
@@ -5730,6 +5743,9 @@ msgstr "接続を確認して、もう一度お試しください。"
 msgid "Oops… Something went wrong. Please try again"
 msgstr "おっと… 問題が発生しました。もう一度お試しください"
 
+msgid "Linked to {maskedTarget}"
+msgstr "連携先：{maskedTarget}"
+
 msgid "Follow"
 msgstr "フォロー"
 
@@ -5757,9 +5773,6 @@ msgstr "プロキシコントラクト"
 
 msgid "No comments yet"
 msgstr "コメントはまだありません"
-
-msgid "Sorry, this wallet is already linked to another Firefly account. Please try a different one."
-msgstr "申し訳ありません。このウォレットは既に別の Firefly アカウントにリンクされています。別のウォレットをお試しください。"
 
 msgid "The reply was interrupted."
 msgstr "返信が中断されました。"
@@ -5854,6 +5867,9 @@ msgstr "ストップロスが発動しました"
 
 msgid "<0>Posted</0><1>an article on <2/></1>"
 msgstr "<0>投稿</0><1><2/> で記事を投稿しました</1>"
+
+msgid "This {sourceLabel} account is already linked to another Firefly account. Your current session has not been changed."
+msgstr "この {sourceLabel} アカウントはすでに別の Firefly アカウントに連携されています。現在のセッションは維持されています。"
 
 msgid "Claims"
 msgstr "受け取り"
@@ -6123,9 +6139,6 @@ msgstr "拒否すべきでないのに拒否した"
 
 msgid "Round Handicap"
 msgstr "ラウンドハンディキャップ"
-
-msgid "The account you are trying to log in with is already linked to a different Firefly account."
-msgstr "ログインしようとしているアカウントは既に別の Firefly アカウントにリンクされています。"
 
 msgid "Unpin"
 msgstr "ピン留め解除"
@@ -6667,6 +6680,9 @@ msgstr "記事を報告"
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "米国現物 BTC・ETH ETF の資金フロー"
 
+msgid "Keep current account"
+msgstr "現在のアカウントのままにする"
+
 #. placeholder {0}: outcome.label
 msgid "<0>Buy {0}</0><1/>"
 msgstr "<0>{0} を購入</0><1/>"
@@ -6889,6 +6905,10 @@ msgstr "現在コンピューターをリセットできません。しばらく
 msgid "Connect an account"
 msgstr "アカウントを連携"
 
+#. placeholder {0}: formatMaskedFireflyAccount(precheckConflict.account)
+msgid "Already linked to {0}"
+msgstr "{0} に連携済みです"
+
 msgid "Associated wallets"
 msgstr "関連ウォレット"
 
@@ -7093,6 +7113,9 @@ msgstr "両チームがバロンを討伐"
 
 msgid "Unwrap"
 msgstr "折り返さない"
+
+msgid "Sign in below to switch to that Firefly account, or unbind it from that account first."
+msgstr "下からサインインしてその Firefly アカウントに切り替えるか、先にそのアカウントから連携を解除してください。"
 
 msgid "Failed to unlike the comment."
 msgstr "コメントのいいね取り消しに失敗しました。"
@@ -7647,6 +7670,9 @@ msgstr "暗号資産ミキサー。"
 
 msgid "Market categories"
 msgstr "マーケットカテゴリー"
+
+msgid "To connect it here, sign in to that Firefly account and disconnect it in Settings → Connected accounts."
+msgstr "ここで接続するには、その Firefly アカウントにサインインして「設定 → 接続済みアカウント」から連携を解除してください。"
 
 #. placeholder {0}: formatPerpsMarketUsd(market.volume).display
 #. placeholder {0}: volume.display
@@ -8953,9 +8979,6 @@ msgstr "コードを確認できませんでした。"
 msgid "Mute successfully."
 msgstr "ミュートしました。"
 
-msgid "This wallet is already linked to a different Firefly account."
-msgstr "このウォレットは別の Firefly アカウントに既にリンクされています。"
-
 msgid "You are not eligible to claim this red packet"
 msgstr "このレッドパケットを受け取る資格がありません"
 
@@ -9073,9 +9096,6 @@ msgstr "恐怖と貪欲指数"
 
 msgid "Something went wrong, please try again."
 msgstr "問題が発生しました。もう一度お試しください。"
-
-msgid "This Telegram account is already linked"
-msgstr "この Telegram アカウントは既にリンクされています"
 
 msgid "Network fee"
 msgstr "ネットワーク手数料"
@@ -9403,6 +9423,9 @@ msgstr "結果を表示"
 
 msgid "Show size in {coinName}"
 msgstr "サイズを{coinName}で表示"
+
+msgid "Switch to that account"
+msgstr "そのアカウントに切り替える"
 
 msgid "You are about to open:"
 msgstr "次のサイトを開こうとしています："

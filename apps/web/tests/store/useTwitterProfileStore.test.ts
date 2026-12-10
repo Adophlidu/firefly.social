@@ -16,11 +16,13 @@ const mocks = vi.hoisted(() => ({
     },
     addTwitterAccount: vi.fn(),
     fetchTwitterAccountProfile: vi.fn(),
+    switchTwitterAccount: vi.fn(),
     forceTwitterSignOut: vi.fn(),
     checkTwitterAppCredentialError: vi.fn(),
     enqueueWarningMessage: vi.fn(),
     enqueueForbiddenMessage: vi.fn(),
     enqueueMessageFromError: vi.fn(),
+    openBindConflictModal: vi.fn(),
 }));
 
 vi.mock('@dimensiondev/constants/static', () => ({ HIDDEN_SECRET: '__hidden__' }));
@@ -33,9 +35,20 @@ vi.mock('@dimensiondev/utils/runInSafe', () => ({ runInSafeAsync: mocks.runInSaf
 vi.mock('#/helpers/getBootSession.js', () => ({ getBootSession: mocks.getSession }));
 vi.mock('#/constants/error.js', () => {
     class FetchError extends Error {}
-    class FireflyAlreadyBoundError extends Error {}
+    class FireflyAlreadyBoundError extends Error {
+        constructor(
+            public source: string,
+            public profileId?: string,
+            public session?: unknown,
+        ) {
+            super('already bound');
+        }
+    }
     return { FetchError, FireflyAlreadyBoundError };
 });
+vi.mock('#/controllers/openBindConflictModal.js', () => ({
+    openBindConflictModal: mocks.openBindConflictModal,
+}));
 vi.mock('#/helpers/createSelector.js', () => ({ createSelectors: (state: unknown) => state }));
 vi.mock('#/helpers/enqueueMessage.js', () => ({
     enqueueForbiddenMessage: mocks.enqueueForbiddenMessage,
@@ -45,6 +58,7 @@ vi.mock('#/helpers/enqueueMessage.js', () => ({
 vi.mock('#/providers/twitter/addTwitterAccount.js', () => ({
     addTwitterAccount: mocks.addTwitterAccount,
     fetchTwitterAccountProfile: mocks.fetchTwitterAccountProfile,
+    switchTwitterAccount: mocks.switchTwitterAccount,
 }));
 vi.mock('#/providers/twitter/Auth.js', () => ({ TwitterAuthProvider: mocks.twitterAuthProvider }));
 vi.mock('#/providers/twitter/AuthTransition.js', () => ({
@@ -281,4 +295,45 @@ test('revalidates without a Firefly session so a half-login is restored', async 
     await mocks.rehydrate!(state);
 
     expect(mocks.twitterAuthProvider.login).toHaveBeenCalledOnce();
+});
+
+test('opens BindConflictModal and clears NextAuth cookie without dropping Firefly on fresh X bind conflict', async () => {
+    const { FireflyAlreadyBoundError } = await import('#/constants/error.js');
+    const { TwitterSession } = await import('#/providers/twitter/Session.js');
+    const state = createState(null);
+    mocks.fireflySession = { profileId: '2713988180' };
+    mocks.getSession.mockResolvedValue(createServerSession(Math.floor(Date.now() / 1000)));
+    mocks.fetchTwitterAccountProfile.mockResolvedValue({ profileId: '37168426', handle: 'alice_x' });
+    const conflictSession = new TwitterSession('37168426', 'tok', 0, 0, {} as never);
+    mocks.addTwitterAccount.mockRejectedValueOnce(
+        new FireflyAlreadyBoundError('Twitter' as never, '37168426', conflictSession),
+    );
+
+    await mocks.rehydrate!(state);
+
+    expect(mocks.forceTwitterSignOut).toHaveBeenCalledOnce();
+    expect(state.clear).not.toHaveBeenCalled();
+    expect(mocks.openBindConflictModal).toHaveBeenCalledWith(
+        expect.objectContaining({
+            source: 'Twitter',
+            accountLabel: '@alice_x',
+            lookup: { twitterId: '37168426' },
+            onSwitchAccount: expect.any(Function),
+        }),
+    );
+});
+
+test('toasts and clears NextAuth cookie without dropping Firefly on fresh X bind FetchError', async () => {
+    const { FetchError } = await import('#/constants/error.js');
+    const state = createState(null);
+    mocks.fireflySession = { profileId: '2713988180' };
+    mocks.getSession.mockResolvedValue(createServerSession(Math.floor(Date.now() / 1000)));
+    const fetchError = new FetchError('POST 500 /exchange/bindTwitter', 'https://api.firefly.land', 500, '', '');
+    mocks.addTwitterAccount.mockRejectedValueOnce(fetchError);
+
+    await mocks.rehydrate!(state);
+
+    expect(mocks.forceTwitterSignOut).toHaveBeenCalledOnce();
+    expect(mocks.enqueueMessageFromError).toHaveBeenCalledWith(fetchError, expect.any(String));
+    expect(state.clear).not.toHaveBeenCalled();
 });

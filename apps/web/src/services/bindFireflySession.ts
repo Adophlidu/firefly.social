@@ -30,29 +30,38 @@ const isAlreadyBoundError = (error: unknown) => {
               : error && typeof error === 'object' && 'message' in error && typeof error.message === 'string'
                 ? (error as { message: string }).message
                 : '';
-    return message.includes('already bound') || message.includes('already been taken');
+    const normalized = message.toLowerCase();
+    return normalized.includes('already bound') || normalized.includes('already been taken');
 };
 
 async function bindLensToFirefly(session: LensSession, signal?: AbortSignal) {
-    const response = await fireflySessionHolder.fetch<BindResponse>(
-        urlcat(settings.FIREFLY_ROOT_URL, '/v3/user/bindLens'),
-        {
-            method: 'POST',
-            body: JSON.stringify({
-                accessToken: session.token,
-                isForce: false,
-                version: 'v3',
-            }),
-            signal,
-        },
-    );
+    try {
+        const response = await fireflySessionHolder.fetch<BindResponse>(
+            urlcat(settings.FIREFLY_ROOT_URL, '/v3/user/bindLens'),
+            {
+                method: 'POST',
+                body: JSON.stringify({
+                    accessToken: session.token,
+                    isForce: false,
+                    version: 'v3',
+                }),
+                signal,
+            },
+        );
 
-    if (response.error?.some(isAlreadyBoundError)) {
-        throw new FireflyAlreadyBoundError(Source.Lens);
+        if (response.error?.some(isAlreadyBoundError)) {
+            throw new FireflyAlreadyBoundError(Source.Lens, session.profileId, session);
+        }
+
+        const data = resolveFireflyResponseData(response);
+        return data;
+    } catch (error) {
+        if (error instanceof FireflyAlreadyBoundError) throw error;
+        if (isAlreadyBoundError(error)) {
+            throw new FireflyAlreadyBoundError(Source.Lens, session.profileId, session);
+        }
+        throw error;
     }
-
-    const data = resolveFireflyResponseData(response);
-    return data;
 }
 
 async function bindFarcasterSessionToFirefly(session: FarcasterSession, signal?: AbortSignal) {
@@ -64,34 +73,43 @@ async function bindFarcasterSessionToFirefly(session: FarcasterSession, signal?:
             '[bindFarcasterSessionToFirefly] Only grant-by-permission or relay service sessions are allowed.',
         );
 
-    const response = await fireflySessionHolder.fetch<BindResponse>(
-        urlcat(settings.FIREFLY_ROOT_URL, '/v3/user/bindFarcaster'),
-        {
-            method: 'POST',
-            body: JSON.stringify({
-                token: isGrantByPermission ? session.signerRequestToken : undefined,
-                channelToken: isRelayService ? session.channelToken : undefined,
-                isForce: false,
-            }),
-            signal,
-        },
-        {
-            noStrictOK: true,
-        },
-    );
+    const profileId = session.profileId && session.profileId !== NOT_DEPEND_SECRET ? session.profileId : undefined;
 
-    if (response.error?.some((x) => x.includes('Farcaster binding timed out'))) {
-        throw new FireflyBindTimeoutError(Source.Farcaster);
+    try {
+        const response = await fireflySessionHolder.fetch<BindResponse>(
+            urlcat(settings.FIREFLY_ROOT_URL, '/v3/user/bindFarcaster'),
+            {
+                method: 'POST',
+                body: JSON.stringify({
+                    token: isGrantByPermission ? session.signerRequestToken : undefined,
+                    channelToken: isRelayService ? session.channelToken : undefined,
+                    isForce: false,
+                }),
+                signal,
+            },
+            {
+                noStrictOK: true,
+            },
+        );
+
+        if (response.error?.some((x) => x.includes('Farcaster binding timed out'))) {
+            throw new FireflyBindTimeoutError(Source.Farcaster);
+        }
+
+        if (response.error?.some(isAlreadyBoundError)) {
+            throw new FireflyAlreadyBoundError(Source.Farcaster, profileId, session);
+        }
+
+        const data = resolveFireflyResponseData(response);
+        patchFarcasterSessionRequired(session, data.fid, data.farcaster_signer_private_key);
+        return data;
+    } catch (error) {
+        if (error instanceof FireflyAlreadyBoundError) throw error;
+        if (isAlreadyBoundError(error)) {
+            throw new FireflyAlreadyBoundError(Source.Farcaster, profileId, session);
+        }
+        throw error;
     }
-
-    // If the farcaster is already bound to another account, throw an error.
-    if (isRelayService && response.error?.some(isAlreadyBoundError)) {
-        throw new FireflyAlreadyBoundError(Source.Farcaster);
-    }
-
-    const data = resolveFireflyResponseData(response);
-    patchFarcasterSessionRequired(session, data.fid, data.farcaster_signer_private_key);
-    return data;
 }
 
 async function bindTwitterSessionToFirefly(session: TwitterSession, signal?: AbortSignal) {
@@ -102,23 +120,31 @@ async function bindTwitterSessionToFirefly(session: TwitterSession, signal?: Abo
     });
     const encrypted = resolveTwitterResponseData(encryptedResponse);
 
-    const response = await fireflySessionHolder.fetch<BindResponse>(
-        urlcat(settings.FIREFLY_ROOT_URL, '/exchange/bindTwitter'),
-        {
-            method: 'POST',
-            body: JSON.stringify({
-                data: encrypted,
-            }),
-            signal,
-        },
-    );
+    try {
+        const response = await fireflySessionHolder.fetch<BindResponse>(
+            urlcat(settings.FIREFLY_ROOT_URL, '/exchange/bindTwitter'),
+            {
+                method: 'POST',
+                body: JSON.stringify({
+                    data: encrypted,
+                }),
+                signal,
+            },
+        );
 
-    if (response.error?.some(isAlreadyBoundError)) {
-        throw new FireflyAlreadyBoundError(Source.Twitter);
+        if (response.error?.some(isAlreadyBoundError)) {
+            throw new FireflyAlreadyBoundError(Source.Twitter, session.profileId, session);
+        }
+
+        const data = resolveFireflyResponseData(response);
+        return data;
+    } catch (error) {
+        if (error instanceof FireflyAlreadyBoundError) throw error;
+        if (isAlreadyBoundError(error)) {
+            throw new FireflyAlreadyBoundError(Source.Twitter, session.profileId, session);
+        }
+        throw error;
     }
-
-    const data = resolveFireflyResponseData(response);
-    return data;
 }
 
 async function bindBskySessionToFirefly(session: BskySession, signal?: AbortSignal) {
@@ -140,7 +166,7 @@ async function bindBskySessionToFirefly(session: BskySession, signal?: AbortSign
         return data;
     } catch (error) {
         if (isAlreadyBoundError(error)) {
-            throw new FireflyAlreadyBoundError(Source.Bsky);
+            throw new FireflyAlreadyBoundError(Source.Bsky, session.did, session);
         }
         throw error;
     }
@@ -164,7 +190,7 @@ async function bindAppleSessionToFirefly(session: ThirdPartySession, signal?: Ab
         return data;
     } catch (error) {
         if (isAlreadyBoundError(error)) {
-            throw new FireflyAlreadyBoundError(Source.Apple);
+            throw new FireflyAlreadyBoundError(Source.Apple, session.profileId, session);
         }
         throw error;
     }
@@ -187,7 +213,7 @@ async function bindGoogleSessionToFirefly(session: ThirdPartySession, signal?: A
         return data;
     } catch (error) {
         if (isAlreadyBoundError(error)) {
-            throw new FireflyAlreadyBoundError(Source.Google);
+            throw new FireflyAlreadyBoundError(Source.Google, session.profileId, session);
         }
         throw error;
     }
@@ -210,7 +236,7 @@ async function bindTelegramSessionToFirefly(session: ThirdPartySession, signal?:
         return data;
     } catch (error) {
         if (isAlreadyBoundError(error)) {
-            throw new FireflyAlreadyBoundError(Source.Telegram);
+            throw new FireflyAlreadyBoundError(Source.Telegram, undefined, session);
         }
         throw error;
     }
@@ -245,7 +271,7 @@ async function bindEmailSessionToFirefly(session: ThirdPartySession, signal?: Ab
         return data;
     } catch (error) {
         if (isAlreadyBoundError(error)) {
-            throw new FireflyAlreadyBoundError(Source.Email);
+            throw new FireflyAlreadyBoundError(Source.Email, undefined, session);
         }
 
         throw error;
@@ -283,7 +309,7 @@ export async function bindFireflySession(session: Session, signal?: AbortSignal)
         case SessionType.Telegram:
             return bindTelegramSessionToFirefly(session as ThirdPartySession, signal);
         case SessionType.Email:
-            return bindEmailSessionToFirefly(session as ThirdPartySession);
+            return bindEmailSessionToFirefly(session as ThirdPartySession, signal);
         default:
             safeUnreachable(session.type);
             throw new UnreachableError('[bindFireflySession] session type', session.type);

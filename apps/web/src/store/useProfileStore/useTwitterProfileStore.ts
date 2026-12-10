@@ -1,7 +1,7 @@
 'use client';
 
 import { HIDDEN_SECRET } from '@dimensiondev/constants/static';
-import { AsyncStatus, SessionType } from '@dimensiondev/enums';
+import { AsyncStatus, SessionType, Source } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { bom } from '@dimensiondev/utils/bom';
 import { AbortError, AuthenticationError, ForbiddenError } from '@dimensiondev/utils/error';
@@ -10,10 +10,15 @@ import { t } from '@lingui/core/macro';
 import dayjs from 'dayjs';
 
 import { FetchError, FireflyAlreadyBoundError } from '#/constants/error.js';
+import { openBindConflictModal } from '#/controllers/openBindConflictModal.js';
 import { createSelectors } from '#/helpers/createSelector.js';
 import { enqueueForbiddenMessage, enqueueMessageFromError, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { getBootSession } from '#/helpers/getBootSession.js';
-import { addTwitterAccount, fetchTwitterAccountProfile } from '#/providers/twitter/addTwitterAccount.js';
+import {
+    addTwitterAccount,
+    fetchTwitterAccountProfile,
+    switchTwitterAccount,
+} from '#/providers/twitter/addTwitterAccount.js';
 import { TwitterAuthProvider } from '#/providers/twitter/Auth.js';
 import {
     beginTwitterAuthTransition,
@@ -84,6 +89,10 @@ const state = createProfileState(
             const transition = beginTwitterAuthTransition();
             // Set once the cookie turns out to be a fresh X sign-in; until then this is a background restore.
             let isNewLogin = false;
+            let loggedIn: {
+                payload: Awaited<ReturnType<typeof TwitterAuthProvider.login>> & {};
+                profile: Awaited<ReturnType<typeof fetchTwitterAccountProfile>>;
+            } | null = null;
 
             try {
                 const session = state.currentProfileSession as TwitterSession | null;
@@ -141,7 +150,7 @@ const state = createProfileState(
                 // can wait on the account conflict prompt and on several Firefly requests,
                 // so it runs as a follow-up that a logout or a newer account switch still
                 // invalidates, but no deadline does.
-                const loggedIn = await runTwitterAuthTransition(transition, async (signal) => {
+                loggedIn = await runTwitterAuthTransition(transition, async (signal) => {
                     if (session && !isNewLogin) await twitterSessionHolder.resumeSession(session);
                     signal.throwIfAborted();
                     const payload = await TwitterAuthProvider.login(isNewLogin, signal);
@@ -182,7 +191,18 @@ const state = createProfileState(
                 };
 
                 if (error instanceof FetchError) {
-                    dropHalfLogin();
+                    if (isNewLogin && useFireflyProfileStore.getState().currentProfileSession) {
+                        void runInSafeAsync(() => forceTwitterSignOut(), {
+                            onError: (signOutError) =>
+                                captureException(ExceptionId.RUNTIME_ERROR, signOutError, {
+                                    handler: 'useTwitterProfileStore',
+                                    op: 'clearFailedBindCookie',
+                                }),
+                        });
+                        enqueueMessageFromError(error, t`Oops... Something went wrong. Please try again`);
+                    } else {
+                        dropHalfLogin();
+                    }
                     return;
                 }
                 if (error instanceof ForbiddenError) {
@@ -192,9 +212,35 @@ const state = createProfileState(
                 }
                 if (error instanceof FireflyAlreadyBoundError) {
                     dropHalfLogin();
-                    enqueueWarningMessage(
-                        t`The account you are trying to log in with is already linked to a different Firefly account.`,
-                    );
+                    // Clear the transient NextAuth X cookie so page reloads don't replay the
+                    // conflicting bind, while keeping the current Firefly and existing X sessions intact.
+                    if (isNewLogin && useFireflyProfileStore.getState().currentProfileSession) {
+                        void runInSafeAsync(() => forceTwitterSignOut(), {
+                            onError: (signOutError) =>
+                                captureException(ExceptionId.RUNTIME_ERROR, signOutError, {
+                                    handler: 'useTwitterProfileStore',
+                                    op: 'clearConflictBindCookie',
+                                }),
+                        });
+                    }
+                    const conflictProfile = loggedIn?.profile;
+                    const conflictSession = error.session instanceof TwitterSession ? error.session : undefined;
+                    const twitterId = conflictProfile?.profileId ?? error.profileId;
+                    openBindConflictModal({
+                        source: Source.Twitter,
+                        accountLabel: conflictProfile?.handle ? `@${conflictProfile.handle}` : undefined,
+                        lookup: twitterId ? { twitterId } : undefined,
+                        onSwitchAccount:
+                            conflictProfile && conflictSession
+                                ? async () => {
+                                      const done = await switchTwitterAccount(conflictSession, conflictProfile);
+                                      if (done) {
+                                          await twitterSessionHolder.resumeSession(conflictSession);
+                                          setRevalidatedAt(conflictProfile.profileId);
+                                      }
+                                  }
+                                : undefined,
+                    });
                     return;
                 }
 

@@ -19,14 +19,16 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useState } from 'react';
 
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
-import { InvalidOrbPermissionError } from '#/constants/error.js';
+import { FireflyAlreadyBoundError, InvalidOrbPermissionError } from '#/constants/error.js';
 import { FAKE_REFRESH_TOKEN } from '#/constants/lens.js';
+import { openBindConflictModal } from '#/controllers/openBindConflictModal.js';
 import {
     enqueueForbiddenMessage,
     enqueueMessageFromError,
     enqueueSuccessMessage,
     enqueueWarningMessage,
 } from '#/helpers/enqueueMessage.js';
+import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { getLensProfileById } from '#/providers/lens/getLensProfileById.js';
 import { LensSession } from '#/providers/lens/Session.js';
@@ -34,22 +36,25 @@ import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
 import { type OrbSignInQr, signInWithOrb } from '#/providers/orb/signInWithOrb.js';
 import { getAccountPairs } from '#/providers/telemetry/captureAccountEvent.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { addAccount } from '#/services/account.js';
 import { bindOrRestoreFireflySession } from '#/services/bindOrRestoreFireflySession.js';
+import { restoreFireflySession } from '#/services/restoreFireflySession.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
 interface OrbQrLoginProps {
     /** QR code size in px */
     size?: number;
     onSuccess?: () => void;
+    onConflict?: () => void;
 }
 
 /**
  * QR code that signs a Lens profile in through the Orb mobile app.
  * Headless: no modal chrome, no description.
  */
-export const OrbQrLogin = memo(function OrbQrLogin({ size = 238, onSuccess }: OrbQrLoginProps) {
+export const OrbQrLogin = memo(function OrbQrLogin({ size = 238, onSuccess, onConflict }: OrbQrLoginProps) {
     const controller = useAbortController();
     const { setAsyncStatus } = useGlobalState();
     // the device is only known on the client; keep the server markup for the first render
@@ -74,6 +79,7 @@ export const OrbQrLogin = memo(function OrbQrLogin({ size = 238, onSuccess }: Or
     useAsync(async () => {
         controller.current.renew();
         const signal = controller.current.signal;
+        let conflictContext: { profile: Profile; session: LensSession } | undefined;
         try {
             setQr(null);
             setPollError(null);
@@ -108,6 +114,7 @@ export const OrbQrLogin = memo(function OrbQrLogin({ size = 238, onSuccess }: Or
                 profile.address,
                 result.idToken,
             );
+            conflictContext = { profile, session };
 
             const account = {
                 origin: 'orb' as const,
@@ -132,6 +139,42 @@ export const OrbQrLogin = memo(function OrbQrLogin({ size = 238, onSuccess }: Or
             if (error instanceof AbortError || signal?.aborted) return;
             if (error instanceof ForbiddenError) {
                 enqueueForbiddenMessage();
+                setPollError(error);
+                return;
+            }
+            if (error instanceof FireflyAlreadyBoundError) {
+                const context = conflictContext;
+                const lensProfileId = context?.profile.profileId ?? error.profileId;
+                onConflict?.();
+                openBindConflictModal({
+                    source: Source.Lens,
+                    accountLabel: context ? `@${getProfileDisplayHandle(context.profile)}` : undefined,
+                    lookup: lensProfileId ? { lensProfileId } : undefined,
+                    onSwitchAccount: context
+                        ? async () => {
+                              const fireflySession = await restoreFireflySession(context.session);
+                              const done = await addAccount(
+                                  {
+                                      origin: 'orb' as const,
+                                      profile: context.profile,
+                                      session: context.session,
+                                      fireflySession,
+                                  },
+                                  { forceOverwrite: true },
+                              );
+                              if (!done) return;
+                              await lensSessionHolder.resumeSession(context.session);
+                              onSuccess?.();
+                              enqueueSuccessMessage(
+                                  <Trans>Your {resolveSourceName(Source.Lens)} account is now connected</Trans>,
+                              );
+                              TelemetryProvider.captureEvent(EventId.ORB_LOGIN_IN_SUCCESS, {
+                                  lens_accounts: getAccountPairs(Source.Lens),
+                              });
+                              TelemetryProvider.captureEvent(EventId.SIGN_IN_ORB_APP_SUCCESS, {});
+                          }
+                        : undefined,
+                });
                 setPollError(error);
                 return;
             }

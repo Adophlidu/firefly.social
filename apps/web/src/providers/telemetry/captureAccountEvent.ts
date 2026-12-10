@@ -220,6 +220,37 @@ export function captureAccountConflictEvent(conflictAccountId: string, confirmed
     });
 }
 
+export function captureAccountBindSuccessEvent(source: string) {
+    return runInSafeAsync(() => {
+        return TelemetryProvider.captureEvent(EventId.ACCOUNT_BIND_SUCCESS, {
+            source,
+        });
+    });
+}
+
+export function captureAccountBindConflictEvent(source: string, stage: 'precheck' | 'submit') {
+    return runInSafeAsync(() => {
+        return TelemetryProvider.captureEvent(EventId.ACCOUNT_BIND_CONFLICT, {
+            source,
+            stage,
+        });
+    });
+}
+
+export function captureAccountBindConflictActionEvent(
+    source: string,
+    action: 'keep_current' | 'switch_account' | 'unbind_guide',
+    sessionRetained: boolean,
+) {
+    return runInSafeAsync(() => {
+        return TelemetryProvider.captureEvent(EventId.ACCOUNT_BIND_CONFLICT_ACTION, {
+            source,
+            action,
+            session_retained: sessionRetained,
+        });
+    });
+}
+
 export function captureAccountDeleteEvent(accountId: string) {
     return runInSafeAsync(() => {
         return TelemetryProvider.captureEvent(EventId.ACCOUNT_DELETE_SUCCESS, {

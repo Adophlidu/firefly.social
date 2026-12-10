@@ -3,6 +3,7 @@ import { parseJson } from '@dimensiondev/utils/parseJson';
 
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { logger } from '#/libs/Logger.js';
+import type { Session } from '#/providers/types/Session.js';
 
 export class DecryptionError extends Error {
     override name = 'DecryptionFailed';
@@ -122,7 +123,11 @@ export class FireflyAccountAbsentError extends Error {
 export class FireflyAlreadyBoundError extends Error {
     override name = 'FireflyAlreadyBoundError';
 
-    constructor(public source: ProfileSource) {
+    constructor(
+        public source: ProfileSource,
+        public profileId?: string,
+        public session?: Session,
+    ) {
         super(`This ${source} account has already bound to another Firefly account.`);
     }
 }

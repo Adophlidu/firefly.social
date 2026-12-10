@@ -12,6 +12,7 @@ import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 import { addAccount } from '#/services/account.js';
 import { bindOrRestoreFireflySession } from '#/services/bindOrRestoreFireflySession.js';
+import { restoreFireflySession } from '#/services/restoreFireflySession.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 /**
@@ -69,4 +70,22 @@ export async function addTwitterAccount(
     if (isNew) {
         enqueueSuccessMessage(<Trans>Your {resolveSourceName(Source.Twitter)} account is now connected.</Trans>);
     }
+}
+
+export async function switchTwitterAccount(session: TwitterSession, profile: Profile) {
+    const fireflySession = await restoreFireflySession(session);
+    const done = await addAccount(
+        {
+            profile,
+            session,
+            fireflySession,
+        },
+        {
+            forceOverwrite: true,
+        },
+    );
+    if (done) {
+        enqueueSuccessMessage(<Trans>Your {resolveSourceName(Source.Twitter)} account is now connected.</Trans>);
+    }
+    return done;
 }

@@ -29,6 +29,7 @@ import {
     FireflyBindTimeoutError,
 } from '#/constants/error.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
+import { openBindConflictModal } from '#/controllers/openBindConflictModal.js';
 import { closeDraggablePopover, openDraggablePopover } from '#/controllers/openDraggablePopover.js';
 import { closeLoginModal } from '#/controllers/openLoginModal.js';
 import {
@@ -40,6 +41,8 @@ import {
 } from '#/helpers/enqueueMessage.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useCanBindMoreAccount } from '#/hooks/useCanBindMoreAccount.js';
+import { FarcasterSession } from '#/providers/farcaster/Session.js';
+import { getFarcasterProfileById } from '#/providers/firefly/farcaster-hub-v3/getFarcasterProfileById.js';
 import {
     captureFarcasterLoginViewOpen,
     captureFirstTimeClickInLogin,
@@ -53,6 +56,7 @@ import { createAccountByGrantPermission } from '#/providers/warpcast/createAccou
 import { createAccountByRecoveryPhrase } from '#/providers/warpcast/createAccountByRecoveryPhrase.js';
 import { createAccountByRelayService } from '#/providers/warpcast/createAccountByRelayService.js';
 import { type AccountOptions, addAccount } from '#/services/account.js';
+import { restoreFireflySession } from '#/services/restoreFireflySession.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
 async function loginFarcaster(
@@ -98,13 +102,43 @@ async function loginFarcaster(
             return;
         }
 
-        // if the account is already bound to another account, show a warning message
+        // if the account is already bound to another account, show conflict resolution modal without dropping current session
         if (error instanceof FireflyAlreadyBoundError) {
-            enqueueWarningMessage(
-                <Trans>
-                    The account you are trying to log in with is already linked to a different Firefly account.
-                </Trans>,
-            );
+            const conflictSession = error.session;
+            closeLoginModal();
+            closeDraggablePopover();
+            openBindConflictModal({
+                source: Source.Farcaster,
+                lookup: error.profileId ? { fid: error.profileId } : undefined,
+                onSwitchAccount:
+                    conflictSession instanceof FarcasterSession
+                        ? async () => {
+                              const fireflySession = await restoreFireflySession(conflictSession);
+                              const profile = await getFarcasterProfileById(conflictSession.profileId);
+                              const done = await addAccount(
+                                  {
+                                      origin: FarcasterSession.isRelayService(conflictSession) ? 'sync' : undefined,
+                                      session: conflictSession,
+                                      profile,
+                                      fireflySession,
+                                  },
+                                  {
+                                      ...options,
+                                      signal: undefined,
+                                      forceOverwrite: true,
+                                  },
+                              );
+                              if (done) {
+                                  enqueueSuccessMessage(
+                                      <Trans>
+                                          Your {resolveSourceName(Source.Farcaster)} account is now connected.
+                                      </Trans>,
+                                  );
+                                  markFarcasterLoginCompleted();
+                              }
+                          }
+                        : undefined,
+            });
             return;
         }
 
