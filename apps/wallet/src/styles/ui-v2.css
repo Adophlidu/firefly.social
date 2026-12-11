@@ -1,9 +1,10 @@
 /* Scoped tokens for surfaces migrated to the current Firefly UI system, plus the
    global page background. Imported once from globals.css so every route gets it. */
 
-/* Unified page background, the same as apps/web's page (--color-bottom). */
+/* Unified page background. Light keeps the wallet's own grey (Figma #F6F8FA) so the white cards,
+   search fields and sub-account tiles stand out from it; dark is apps/web's page (--color-bottom). */
 :root {
-    --page-bg: 255 255 255;
+    --page-bg: 246 248 250;
 }
 
 .dark {
@@ -12,12 +13,14 @@
 
 /* Values follow apps/web's tokens (@dimensiondev/design/styles/tokens.css). The tokens it names in
    rgba() or translucent white are written out as R G B triples (dark: flattened over #030303) so the
-   Tailwind alpha modifier keeps working. */
+   Tailwind alpha modifier keeps working. Light surface-background and surface-elevated are the
+   wallet's own (Figma #F6F8FA, #EAEDF0): surface-base sits on the first and the second is the hover
+   and chip fill on top of both, so neither can collapse into white. */
 .ui-v2 {
-    --ui-v2-surface-background: 255 255 255; /* --color-bottom */
+    --ui-v2-surface-background: 246 248 250;
     --ui-v2-surface-base: 255 255 255; /* --color-bg-modal */
     --ui-v2-surface-neutral: 7 16 27; /* --color-main */
-    --ui-v2-surface-elevated: 245 245 245; /* --color-input */
+    --ui-v2-surface-elevated: 234 237 240;
     --ui-v2-text-primary: 7 16 27; /* --color-main */
     --ui-v2-text-secondary: 102 102 102; /* --color-second */
     --ui-v2-text-tertiary: 110 110 110; /* --color-third */

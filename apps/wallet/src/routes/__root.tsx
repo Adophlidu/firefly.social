@@ -111,7 +111,7 @@ function RootDocument({ children }: { children: ReactNode }) {
                 <ScriptOnce>{FESTIVE_SKIN_INIT_SCRIPT}</ScriptOnce>
             </head>
             <body
-                // Unified page background across the wallet (bg-pageBg, the same as apps/web).
+                // Unified page background across the wallet (bg-pageBg; light is Figma #F6F8FA, dark the same as apps/web).
                 className={cn('mx-auto flex min-h-screen flex-col items-center bg-pageBg text-main', {
                     'h-full min-h-0 overflow-hidden': isPerpsRoute,
                 })}

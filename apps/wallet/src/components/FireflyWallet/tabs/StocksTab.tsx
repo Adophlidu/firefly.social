@@ -66,7 +66,7 @@ export const StocksTab = memo(function StocksTab() {
     }
     if (!stocks.length) return <TabEmptyState />;
     return (
-        <div className="w-full pt-4">
+        <div className="w-full">
             {tokens.map((token) => (
                 <StockRow token={token} key={`${token.chainId}-${token.address}`} />
             ))}

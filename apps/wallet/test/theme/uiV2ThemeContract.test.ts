@@ -69,13 +69,26 @@ describe('wallet UI v2 theme contract', () => {
     });
 
     it('keeps the light palette independent from the legacy theme', () => {
-        expect(lightTokens['--ui-v2-surface-background']).toEqual([255, 255, 255]);
+        expect(lightTokens['--ui-v2-surface-background']).toEqual([246, 248, 250]);
         expect(lightTokens['--ui-v2-surface-neutral']).toEqual([7, 16, 27]);
-        expect(lightTokens['--ui-v2-surface-elevated']).toEqual([245, 245, 245]);
+        expect(lightTokens['--ui-v2-surface-elevated']).toEqual([234, 237, 240]);
         expect(lightTokens['--ui-v2-text-secondary']).toEqual([102, 102, 102]);
         expect(lightTokens['--ui-v2-text-accent']).toEqual([146, 80, 255]);
         expect(lightTokens['--ui-v2-action-neutral']).toEqual([7, 16, 27]);
         expect(lightTokens['--ui-v2-text-on-primary']).toEqual([255, 255, 255]);
+    });
+
+    it('keeps the three surface levels apart in both themes', () => {
+        // Cards and search fields are surface-base on surface-background, and their hover is
+        // surface-elevated: two equal levels make them invisible (FW-8472).
+        for (const tokens of [lightTokens, darkTokens]) {
+            const levels = [
+                tokens['--ui-v2-surface-background'],
+                tokens['--ui-v2-surface-base'],
+                tokens['--ui-v2-surface-elevated'],
+            ].map((token) => token.join(' '));
+            expect(new Set(levels).size).toBe(levels.length);
+        }
     });
 
     it('keeps text readable on paired neutral and surface fills in both themes', () => {
