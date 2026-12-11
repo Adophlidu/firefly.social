@@ -70,6 +70,37 @@
     box-shadow: 0 0 0 2px rgb(var(--color-link));
 }
 
+/* Hover list of every source in a capsule: title, then favicon + hostname. */
+.citeList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.citeItem {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    text-decoration: none;
+    color: inherit;
+}
+
+.citeItem:hover .previewTitle,
+.citeItem:focus-visible .previewTitle {
+    text-decoration: underline;
+}
+
+.citeItemHost {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font: 12px/18px inherit;
+    color: var(--color-third);
+    overflow-wrap: anywhere;
+}
+
 .link {
     color: rgb(var(--color-link));
     text-decoration: none;

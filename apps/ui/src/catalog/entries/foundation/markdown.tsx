@@ -1,9 +1,5 @@
 import type { CatalogCategory } from '#/catalog/types.js';
-import {
-    MarkdownDemo,
-    MarkdownStreamingDemo,
-    SEARCH_CITATION_TURNS,
-} from '#/components/catalog/foundation/markdown/MarkdownDemo.js';
+import { MarkdownDemo, MarkdownStreamingDemo } from '#/components/catalog/foundation/markdown/MarkdownDemo.js';
 import { MARKDOWN_SAMPLES } from '#/components/catalog/foundation/markdown/markdownSamples.js';
 
 const USAGE = `import { Markdown } from '@dimensiondev/ui/Markdown';
@@ -154,16 +150,14 @@ export const markdownCategory: CatalogCategory = {
             slug: 'footnotes',
             title: 'Footnotes',
             description:
-                'GFM footnotes ([^id] plus a definition list), Pandoc inline notes (^[source text]), and DeepSeek search citations. Inline notes are rewritten to GFM so the source text lands in the footnotes section instead of the sentence. Search tokens (turn0search0) become numbered marks that hover-preview and link to the web_search hit; used sources collect in the same footnotes section.',
+                'Paragraph-end citations, GFM footnotes ([^id] plus a definition list) and Pandoc inline notes (^[source text]). A citation is a link whose title starts with `cite`; the cites of a paragraph, list item or table cell render as one source capsule at its end, wherever the model wrote them. Links without that title stay body links. Inline notes are rewritten to GFM so the source text lands in the footnotes section instead of the sentence.',
             examples: [
                 {
-                    label: 'search citations',
+                    label: 'citations',
                     description:
-                        'The small numbered pills after the sentence are the footnotes. Hover for the source; the list under the rule is the same hits. Chat fills citationTurns from web_search automatically.',
-                    render: (
-                        <MarkdownDemo source={MARKDOWN_SAMPLES.searchCitations} citationTurns={SEARCH_CITATION_TURNS} />
-                    ),
-                    usage: `<Markdown citationTurns={turns}>{text}</Markdown>`,
+                        "Each capsule shows the first source's favicon and host, with +N for the rest; hover lists every source with its title. The body link in the second paragraph stays a plain link.",
+                    render: <MarkdownDemo source={MARKDOWN_SAMPLES.citations} />,
+                    usage: '[Reuters](https://www.reuters.com/... "cite: Page title")',
                 },
                 {
                     label: 'gfm',

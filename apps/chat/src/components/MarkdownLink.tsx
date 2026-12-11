@@ -30,8 +30,7 @@ export const MarkdownLink = memo(function MarkdownLink({
     // Ask the preview worker only once the user points at the link, never on render.
     const [wanted, setWanted] = useState(false);
     const local = markdownLinkView(href, label, title);
-    const canPreview =
-        local !== null && !local.cite && !IS_MOBILE_DEVICE && (href.startsWith('http:') || href.startsWith('https:'));
+    const canPreview = local !== null && !IS_MOBILE_DEVICE && (href.startsWith('http:') || href.startsWith('https:'));
     const fetched = useLinkPreview(href, canPreview && wanted);
     const view = local ? overlayLinkPreview(local, fetched) : null;
     return (

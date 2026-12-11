@@ -3,38 +3,20 @@ import { describe, expect, it } from 'vitest';
 import type { ChatMessagePart } from '#/chatToolTypes.js';
 import { collectMessageSources, parseMessageSources } from '#/messageSources.js';
 
-const CITE = (ref: string) => `cite${ref}`;
-
 function text(value: string): ChatMessagePart {
     return { type: 'text', text: value };
 }
 
 describe('collectMessageSources', () => {
-    it('lists cited search results first with their title and snippet', () => {
+    it('lists paragraph-end cites first with their page title, then body links', () => {
         const parts: ChatMessagePart[] = [
-            {
-                type: 'dynamic-tool',
-                toolCallId: 's0',
-                toolName: 'web_search',
-                state: 'output-available',
-                input: { query: 'slap' },
-                output: {
-                    results: [
-                        { url: 'https://www.jama.example/a', title: 'Concussion study', snippet: 'Abstract' },
-                        { url: 'https://abc.example/b', title: 'Unused result' },
-                    ],
-                },
-            },
-            text(`Risky ${CITE('turn0search0')}. See [docs](https://docs.example/guide).`),
+            text(
+                'Risky. See [docs](https://docs.example/guide). [JAMA](https://www.jama.example/a "cite: Concussion study")',
+            ),
         ];
 
         expect(collectMessageSources(parts)).toEqual([
-            {
-                url: 'https://www.jama.example/a',
-                hostname: 'jama.example',
-                title: 'Concussion study',
-                description: 'Abstract',
-            },
+            { url: 'https://www.jama.example/a', hostname: 'jama.example', title: 'Concussion study' },
             { url: 'https://docs.example/guide', hostname: 'docs.example', title: 'docs' },
         ]);
     });

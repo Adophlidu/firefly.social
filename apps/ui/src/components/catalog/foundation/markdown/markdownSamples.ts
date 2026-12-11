@@ -180,7 +180,12 @@ I would wait for a close back above $3,280.[^close]
 [^close]: A close, not a wick, through the level.
 `,
 
-    searchCitations: `上海空气质量页面显示为“优”；紫外线预报显示今日最高约为 **5**，属于中等强度。\uE200cite\uE202turn0search0\uE202turn0search1\uE201`,
+    citations: `上海空气质量页面显示为“优”；紫外线预报显示今日最高约为 **5**，属于中等强度。[AirNow](https://airnow.gov/aqi "cite: Air quality index") [EPA](https://www.epa.gov/sunsafety/uv-index-scale-0 "cite: UV index scale")
+
+官方说明见 [EPA 紫外线指数页面](https://www.epa.gov/sunsafety/uv-index-scale-0)，中午前后最强。[EPA](https://www.epa.gov/sunsafety/uv-index-scale-0 "cite: UV index scale")
+
+- 防晒建议：SPF 30 以上。[WHO](https://www.who.int/news-room/questions-and-answers/item/radiation-the-ultraviolet-(uv)-index "cite: The UV index")
+`,
 
     localTime: `The funding rate resets at <time datetime="2026-10-12T08:00:00Z">08:00 UTC</time>; the last quote was at <time datetime="2026-10-12T03:08:00Z">**03:08** UTC</time>.
 

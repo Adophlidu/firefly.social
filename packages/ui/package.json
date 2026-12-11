@@ -189,10 +189,6 @@
             "types": "./src/sandboxFiles.ts",
             "import": "./src/sandboxFiles.ts"
         },
-        "./searchCitations": {
-            "types": "./src/searchCitations.ts",
-            "import": "./src/searchCitations.ts"
-        },
         "./sortChatSessions": {
             "types": "./src/sortChatSessions.ts",
             "import": "./src/sortChatSessions.ts"

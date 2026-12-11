@@ -8,57 +8,29 @@ describe('markdownLinkView', () => {
         expect(markdownLinkView('not-a-url', 'x')).toBeNull();
     });
 
-    it('keeps ordinary body links as plain text (no favicon pill)', () => {
+    it('describes body links by their text, or the host when the text is the URL', () => {
         const href = 'https://journalism.berkeley.edu/mask-network-academy-funds-new-class/';
-        expect(markdownLinkView(href, href)).toMatchObject({
-            chip: false,
-            cite: undefined,
-            chipLabel: 'journalism.berkeley.edu',
-        });
-        expect(markdownLinkView(href, 'journalism.berkeley.edu')?.chip).toBe(false);
+        expect(markdownLinkView(href, href)).toMatchObject({ chipLabel: 'journalism.berkeley.edu' });
         expect(markdownLinkView('https://mask.io/about', 'Mask Network')).toMatchObject({
-            chip: false,
             chipLabel: 'Mask Network',
             previewTitle: 'Mask Network',
             previewHost: 'mask.io',
         });
     });
 
-    it('builds a cite capsule from the cite: title prefix and optional +N', () => {
-        const view = markdownLinkView('https://aqi.example/wenzhou', 'aqi.example|+1', 'cite:Wenzhou air quality');
-        expect(view).toMatchObject({
-            cite: true,
-            chip: true,
-            chipLabel: 'aqi.example',
-            extraCount: 1,
-            faviconUrl: 'https://aqi.example/wenzhou',
-            previewTitle: 'Wenzhou air quality',
-            previewHost: 'aqi.example',
-        });
-    });
-
-    it('uses a numbered footnote mark when a numeric label has a title', () => {
-        const view = markdownLinkView('https://aqi.example/wenzhou', '1', 'Wenzhou air quality');
-        expect(view).toMatchObject({
-            cite: true,
-            chip: true,
-            chipLabel: '1',
-            previewTitle: 'Wenzhou air quality',
-            previewHost: 'aqi.example',
-        });
-        expect(markdownLinkView('#cite-1', '1', 'Wenzhou air quality')).toMatchObject({
-            cite: true,
-            chip: true,
-            chipLabel: '1',
-            previewTitle: 'Wenzhou air quality',
-            previewHost: '',
-        });
+    it('never turns a body link into a citation, whatever its label or title', () => {
+        for (const view of [
+            markdownLinkView('https://aqi.example/wenzhou', '1', 'Wenzhou air quality'),
+            markdownLinkView('https://aqi.example/wenzhou', 'aqi.example|+1', 'cite:Wenzhou air quality'),
+        ]) {
+            expect(view).not.toHaveProperty('cite');
+            expect(view).not.toHaveProperty('chip');
+        }
     });
 
     it('uses the markdown title attribute when present', () => {
         const view = markdownLinkView('https://example.com/a-long-enough-slug-here', 'example.com', 'Official page');
         expect(view?.previewTitle).toBe('Official page');
-        expect(view?.chip).toBe(false);
     });
 
     it('falls back to the href when the title is only the hostname', () => {

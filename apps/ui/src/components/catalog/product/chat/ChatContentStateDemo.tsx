@@ -52,7 +52,8 @@ const AUTH_COMPLETED: ChatMessagePart = {
     outcome: 'authorized',
 };
 
-const SEARCH_CITE = `\uE200cite\uE202turn0search0\uE202turn0search1\uE201`;
+const PARAGRAPH_CITES =
+    '[AirNow](https://airnow.gov/aqi "cite: Air quality index") [EPA](https://www.epa.gov/sunsafety/uv-index-scale-0 "cite: UV index scale")';
 
 const SEARCH_CITATION_PART: ChatMessagePart = {
     type: 'dynamic-tool',
@@ -144,7 +145,7 @@ const SWITCHES: readonly ChatSnapshot[] = [
         id: 'text-citations',
         label: 'text · citations',
         caption:
-            'A web_search call plus DeepSeek cite tokens. Numbered pills sit on the sentence; Sources lists the hits under the reply.',
+            'A web_search call plus paragraph-end cite links: one source capsule closes the paragraph; the body link stays a plain link.',
         status: 'ready',
         messages: [
             {
@@ -158,7 +159,7 @@ const SWITCHES: readonly ChatSnapshot[] = [
                     {
                         type: 'text',
                         state: 'done',
-                        text: `上海空气质量页面显示为“优”；紫外线预报显示今日最高约为 **5**，属于中等强度。${SEARCH_CITE}`,
+                        text: `上海空气质量页面显示为“优”；紫外线预报显示今日最高约为 **5**，属于中等强度，详见 [EPA 说明](https://www.epa.gov/sunsafety/uv-index-scale-0)。${PARAGRAPH_CITES}`,
                     },
                 ],
                 'complete',

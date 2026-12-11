@@ -5,6 +5,7 @@ import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 
 import { AuthorizationCard } from '#/AuthorizationCard.js';
+import { stripPrivateUseCites } from '#/citations.js';
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '#/chatToolTypes.js';
 import { hasVisibleText } from '#/chatToolTypes.js';
 import { partsHaveClientTool, stripFireflyUiComments } from '#/fireflyUi.js';
@@ -20,7 +21,6 @@ import { isOpenUiReply, openUiCallsComponent, stripOpenUiBlocks } from '#/openui
 import { previousFileContent, writeTargetPath } from '#/parseFileWrite.js';
 import { ReasoningMarkdown } from '#/ReasoningMarkdown.js';
 import { isQuestionInputPart } from '#/resolveInputAnswer.js';
-import { citationTurnsFromParts, rewriteSearchCitations } from '#/searchCitations.js';
 import { ToolCallCard } from '#/ToolCallCard.js';
 import { ToolFeedbackWindow } from '#/ToolFeedbackWindow.js';
 import type { StreamFailure } from '#/turnActivity.js';
@@ -223,19 +223,16 @@ export const AssistantMessage = memo(function AssistantMessage({
     }, [hideActivityChrome, replyActivity, message]);
     // Minimal hides the tool calls, not what they produced: previews, saved files and charts still show.
     const cardParts = hideActivityChrome ? displayMessage.parts : message.parts;
-    const citationTurns = useMemo(() => citationTurnsFromParts(displayMessage.parts), [displayMessage.parts]);
     const copyText = stripOpenUiBlocks(
         stripFireflyUiComments(
-            rewriteSearchCitations(
+            stripPrivateUseCites(
                 displayMessage.parts
                     .filter((part) => part.type === 'text')
                     .map((part) => part.text)
                     .join('\n\n'),
-                citationTurns,
-            ).text,
+            ),
         ),
     );
-    // Raw parts, not displayMessage: shared views drop the search calls that resolve citations.
     const sources = useMemo(
         () => (isStreaming || !onViewSources ? [] : collectMessageSources(message.parts)),
         [isStreaming, onViewSources, message.parts],
@@ -286,7 +283,6 @@ export const AssistantMessage = memo(function AssistantMessage({
                         <ReplyBody
                             streaming={part.state === 'streaming'}
                             LinkComponent={LinkComponent}
-                            citationTurns={citationTurns}
                             renderClientTool={renderClientTool}
                             fireflyCards={fireflyCards}
                             onSendFollowup={failure ? undefined : onSendFollowup}

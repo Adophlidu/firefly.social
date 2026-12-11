@@ -2,7 +2,7 @@ import type { ChatMessagePart } from '#/chatToolTypes.js';
 import { stripFireflyUiComments } from '#/fireflyUi.js';
 import { markdownLinkView } from '#/markdownLinkView.js';
 import { remoteImageUrl } from '#/markdownSafeUrl.js';
-import { citationTurnsFromParts, rewriteSearchCitations } from '#/searchCitations.js';
+import { citeSource, isCiteTitle, stripPrivateUseCites } from '#/citations.js';
 
 export interface MessageSource {
     readonly url: string;
@@ -35,17 +35,15 @@ function stripCode(text: string): string {
 }
 
 /**
- * Every web link an assistant reply points at, in reading order: search
- * citations first (they carry a title and snippet), then markdown links,
- * then bare URLs. Deduplicated by URL; links inside code are ignored.
+ * Every web link an assistant reply points at: paragraph-end cites first (they
+ * carry a page title), then body links, then bare URLs, each in reading order.
+ * Deduplicated by URL; links inside code are ignored.
  */
 export function collectMessageSources(parts: readonly ChatMessagePart[]): MessageSource[] {
     const raw = parts
         .filter((part) => part.type === 'text')
         .map((part) => part.text)
         .join('\n\n');
-    const { text, citations } = rewriteSearchCitations(raw, citationTurnsFromParts(parts));
-
     const sources: MessageSource[] = [];
     const seen = new Set<string>();
     const push = (source: MessageSource) => {
@@ -54,31 +52,22 @@ export function collectMessageSources(parts: readonly ChatMessagePart[]): Messag
         sources.push(source);
     };
 
-    for (const citation of citations) {
-        const url = httpUrl(citation.url);
-        if (!url) continue;
-        const hostname = hostnameOf(url);
-        push({
-            url,
-            hostname,
-            title: citation.title || hostname,
-            ...(citation.description ? { description: citation.description } : {}),
-        });
+    const prose = stripCode(stripFireflyUiComments(stripPrivateUseCites(raw)));
+    const links = [...prose.matchAll(MARKDOWN_LINK)];
+    for (const [, bang, label = '', href = '', title] of links) {
+        if (bang || !isCiteTitle(title)) continue;
+        const url = httpUrl(href);
+        const cite = url ? citeSource(url, title ?? '', label) : null;
+        if (cite) push(cite);
     }
-
-    const prose = stripCode(stripFireflyUiComments(text));
-    const withoutLinks = prose.replace(
-        MARKDOWN_LINK,
-        (_all, bang: string, label: string, href: string, title: string | undefined) => {
-            const url = bang ? null : httpUrl(href);
-            const view = url ? markdownLinkView(url, label, title ?? '') : null;
-            if (url && view) {
-                // Chip labels are the URL or host itself; the slug or host reads better.
-                push({ url, hostname: view.hostname, title: view.previewTitle || view.hostname });
-            }
-            return ' ';
-        },
-    );
+    for (const [, bang, label = '', href = '', title] of links) {
+        if (bang || isCiteTitle(title)) continue;
+        const url = httpUrl(href);
+        const view = url ? markdownLinkView(url, label, title ?? '') : null;
+        // Chip labels are the URL or host itself; the slug or host reads better.
+        if (url && view) push({ url, hostname: view.hostname, title: view.previewTitle || view.hostname });
+    }
+    const withoutLinks = prose.replace(MARKDOWN_LINK, ' ');
 
     for (const match of withoutLinks.match(BARE_URL) ?? []) {
         // Prose punctuation after a bare URL is not part of it.

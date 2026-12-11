@@ -21,6 +21,8 @@ import rehypeHighlight from 'rehype-highlight';
 import remarkGfm from 'remark-gfm';
 import type { PluggableList } from 'unified';
 
+import { CiteCapsule } from '#/CiteCapsule.js';
+import { hidePendingCite, remarkCitations, stripPrivateUseCites } from '#/citations.js';
 import { remarkCjkFriendlyStrong } from '#/cjkFriendlyStrong.js';
 import { ClientToolCard, type RenderClientTool, RenderClientToolContext } from '#/ClientToolCard.js';
 import { FireflyLink } from '#/FireflyLink.js';
@@ -35,13 +37,11 @@ import { handleMarkdownFragmentClick } from '#/markdownFragmentScroll.js';
 import { MarkdownLink, type MarkdownLinkProps } from '#/MarkdownLink.js';
 import { inlineCodeHttpUrl, remoteImageUrl, sanitizeUrl } from '#/markdownSafeUrl.js';
 import { remarkPriceTags } from '#/priceTags.js';
-import { rewriteSearchCitations, type SearchCitationSource } from '#/searchCitations.js';
 import { SocialEntityHoverContext } from '#/SocialEntityHoverContext.js';
 import { EMPTY_SOCIAL_ENTITY_HOVER_INDEX, indexSocialEntityCards } from '#/socialEntityHoverIndex.js';
 import { remarkTimeTags } from '#/timeTags.js';
 
 export type { RenderClientTool } from '#/ClientToolCard.js';
-export type { SearchCitationSource } from '#/searchCitations.js';
 
 export interface MarkdownProps {
     children: string;
@@ -49,19 +49,10 @@ export interface MarkdownProps {
     streaming?: boolean;
     /** Override the default chip/preview link. Chat passes a worker-backed preview. */
     LinkComponent?: ComponentType<MarkdownLinkProps>;
-    /**
-     * Per-`web_search` result lists, in call order. Turns DeepSeek
-     * `turn0search0` cite tokens into hostname source capsules.
-     */
-    citationTurns?: ReadonlyArray<readonly SearchCitationSource[]>;
     /** Host-owned client-tool cards (sandbox open/download). Omit for the default widgets. */
     renderClientTool?: RenderClientTool;
     /** Render links to firefly.social pages as entity chips (agent replies). */
     fireflyLinks?: boolean;
-    /**
-     * @deprecated Inline capsules replace the end-of-reply Sources list. Ignored.
-     */
-    sources?: readonly SearchCitationSource[];
 }
 
 const REMARK_PLUGINS: PluggableList = [
@@ -69,6 +60,7 @@ const REMARK_PLUGINS: PluggableList = [
     remarkCjkFriendlyStrong,
     remarkTimeTags,
     remarkPriceTags,
+    remarkCitations,
 ];
 const REHYPE_HIGHLIGHT = [rehypeHighlight];
 
@@ -227,12 +219,20 @@ function SettledPre(props: MarkdownElement<'pre'>) {
 }
 
 function createComponents(pre: NonNullable<Components['pre']>): Components {
-    return { table: Table, a: Anchor, img: Image, code: Code, pre, time: LocalTime, data: MarkdownPrice };
+    return {
+        table: Table,
+        a: Anchor,
+        img: Image,
+        code: Code,
+        pre,
+        time: LocalTime,
+        data: MarkdownPrice,
+        cite: CiteCapsule,
+    };
 }
 
 const STREAMING_COMPONENTS = createComponents(StreamingPre);
 const SETTLED_COMPONENTS = createComponents(SettledPre);
-const EMPTY_TURNS: ReadonlyArray<readonly SearchCitationSource[]> = [];
 
 function MarkdownDocument({ source }: { source: string }) {
     return (
@@ -320,14 +320,13 @@ export const Markdown = memo(function Markdown({
     children,
     streaming = false,
     LinkComponent = MarkdownLink,
-    citationTurns,
     renderClientTool,
     fireflyLinks = false,
 }: MarkdownProps) {
     const text = useMemo(() => {
-        const rewritten = rewriteSearchCitations(children, citationTurns ?? EMPTY_TURNS);
-        return isolateFireflyUiComments(rewriteInlineFootnotes(rewritten.text));
-    }, [children, citationTurns]);
+        const source = stripPrivateUseCites(streaming ? hidePendingCite(children) : children);
+        return isolateFireflyUiComments(rewriteInlineFootnotes(source));
+    }, [children, streaming]);
     const hoverIndex = useMemo(
         () =>
             fireflyLinks ? indexSocialEntityCards(splitMarkdownWithClientTools(text)) : EMPTY_SOCIAL_ENTITY_HOVER_INDEX,

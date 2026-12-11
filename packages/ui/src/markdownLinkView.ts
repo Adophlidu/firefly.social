@@ -1,26 +1,11 @@
 const WWW = /^www\./i;
 const DOMAIN_LIKE = /^(?:www\.)?(?:[a-z0-9-]+\.)+[a-z]{2,}$/i;
 const NUMERIC_CITE = /^\[?\d+\]?$/;
-const EXTRA_COUNT = /\|\+(\d+)$/;
-/** Title prefix written by `rewriteSearchCitations` so capsules are not mistaken for body links. */
-export const CITE_TITLE_PREFIX = 'cite:';
 
 export interface MarkdownLinkView {
     hostname: string;
-    /**
-     * Compact pill chrome. True only for search/footnote citation capsules —
-     * ordinary body links stay plain text.
-     */
-    chip: boolean;
-    /**
-     * Citation capsule (favicon + hostname). Numbered GFM / fragment footnotes
-     * without a host stay a compact mark.
-     */
-    cite?: boolean;
-    /** Hostname (or number) shown inside a citation capsule. */
+    /** The link text, or the hostname when the text is just the URL or host. */
     chipLabel: string;
-    /** Extra sources in the same cite token (`+N` badge). */
-    extraCount?: number;
     /** Page URL used for favicon V2 when available. */
     faviconUrl?: string;
     previewTitle: string;
@@ -65,43 +50,13 @@ function titleFromPath(pathname: string): string | undefined {
     return words.map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
 }
 
-function parseExtraCount(label: string): { hostLabel: string; extraCount: number } {
-    const match = EXTRA_COUNT.exec(label);
-    if (!match) return { hostLabel: label, extraCount: 0 };
-    return { hostLabel: label.slice(0, match.index), extraCount: Number(match[1]) };
-}
-
-function parseCiteTitle(title: string): { isCite: boolean; previewTitle: string } {
-    if (title.startsWith(CITE_TITLE_PREFIX)) {
-        return { isCite: true, previewTitle: title.slice(CITE_TITLE_PREFIX.length).trim() };
-    }
-    return { isCite: false, previewTitle: title };
-}
-
 /**
- * How one allowlisted HTTP(S) markdown link should render. Mailto and other
- * schemes return null so the caller keeps a plain anchor. Same-document
- * fragments with a numeric label and title are search-citation marks.
+ * How one allowlisted HTTP(S) body link should render and preview. Mailto and
+ * other schemes return null so the caller keeps a plain anchor.
  */
 export function markdownLinkView(href: string, label: string, title = ''): MarkdownLinkView | null {
     const trimmed = label.trim();
     const attrTitle = title.trim();
-    const { isCite: citeFromTitle, previewTitle: citePreview } = parseCiteTitle(attrTitle);
-    const numericCite = NUMERIC_CITE.test(trimmed) && attrTitle !== '' && !citeFromTitle;
-    const chipLabelRaw = trimmed.replace(/[[\]]/g, '');
-    const { hostLabel, extraCount } = parseExtraCount(chipLabelRaw);
-
-    if (href.startsWith('#') && (citeFromTitle || numericCite)) {
-        return {
-            hostname: '',
-            chip: true,
-            cite: true,
-            chipLabel: hostLabel || chipLabelRaw,
-            ...(extraCount > 0 ? { extraCount } : {}),
-            previewTitle: citeFromTitle ? citePreview || hostLabel : attrTitle,
-            previewHost: '',
-        };
-    }
 
     let url: URL;
     try {
@@ -115,20 +70,6 @@ export function markdownLinkView(href: string, label: string, title = ''): Markd
     const hostname = stripWww(url.hostname);
     if (hostname === '') return null;
 
-    if (citeFromTitle || numericCite) {
-        const chipLabel = citeFromTitle ? hostLabel || hostname : chipLabelRaw;
-        return {
-            hostname,
-            chip: true,
-            cite: true,
-            chipLabel,
-            ...(extraCount > 0 ? { extraCount } : {}),
-            faviconUrl: url.href,
-            previewTitle: citeFromTitle ? citePreview || hostname : attrTitle,
-            previewHost: hostname,
-        };
-    }
-
     const hostAsLabel = isHostLikeLabel(trimmed, href, hostname);
     const slugTitle = titleFromPath(url.pathname);
     const previewTitle = attrTitle || (!hostAsLabel && trimmed ? trimmed : '') || slugTitle || hostname;
@@ -139,10 +80,9 @@ export function markdownLinkView(href: string, label: string, title = ''): Markd
         previewDescription = path !== '/' && path !== '' ? href : undefined;
     }
 
-    // Body links stay plain text — no favicon pill in the prose.
+    // Body links stay plain text — citations are `remarkCitations`' job, never inferred here.
     return {
         hostname,
-        chip: false,
         chipLabel: hostAsLabel || trimmed === '' ? hostname : trimmed,
         faviconUrl: url.href,
         previewTitle,
