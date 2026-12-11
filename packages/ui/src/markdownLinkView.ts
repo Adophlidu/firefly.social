@@ -67,14 +67,14 @@ export function markdownLinkView(href: string, label: string, title = ''): Markd
     const trimmed = label.trim();
     const attrTitle = title.trim();
     const citeLabel = NUMERIC_CITE.test(trimmed) && attrTitle !== '';
-    const chipLabel = trimmed.replace(/[[\]]/g, '');
+    const citeChipLabel = trimmed.replace(/[[\]]/g, '');
 
     if (href.startsWith('#') && citeLabel) {
         return {
             hostname: '',
             chip: true,
             cite: true,
-            chipLabel,
+            chipLabel: citeChipLabel,
             previewTitle: attrTitle,
             previewHost: '',
         };
@@ -97,7 +97,7 @@ export function markdownLinkView(href: string, label: string, title = ''): Markd
             hostname,
             chip: true,
             cite: true,
-            chipLabel,
+            chipLabel: citeChipLabel,
             previewTitle: attrTitle,
             previewHost: hostname,
         };
