@@ -250,6 +250,9 @@ msgstr "Introduce un precio límite válido."
 msgid "Firefly never holds your funds. Your account on Hyperliquid: <0>{0}<1/></0>"
 msgstr "Firefly nunca custodia tus fondos. Tu cuenta en Hyperliquid: <0>{0}<1/></0>"
 
+msgid "🎉 Auto Redeem enabled."
+msgstr "🎉 Canje automático activado."
+
 msgid "No bookmarks yet"
 msgstr "Aún no hay marcadores"
 
@@ -2441,6 +2444,9 @@ msgstr "Iniciar sesión"
 msgid "Insufficient Balance"
 msgstr "Saldo insuficiente"
 
+msgid "Some pending positions could not be settled automatically. You can still claim or close them manually."
+msgstr "Algunas posiciones pendientes no se pudieron liquidar automáticamente. Aún puedes reclamarlas o cerrarlas manualmente."
+
 msgid "All"
 msgstr "Todos"
 
@@ -3171,6 +3177,9 @@ msgstr "TP/SL cancelado."
 
 msgid "Leaderboard"
 msgstr "Clasificación"
+
+msgid "Auto Redeem enabled."
+msgstr "Canje automático activado."
 
 msgid "Deposit Now"
 msgstr "Depositar ahora"

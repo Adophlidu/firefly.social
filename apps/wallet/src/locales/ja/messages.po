@@ -248,6 +248,9 @@ msgstr "有効な指値価格を入力してください。"
 msgid "Firefly never holds your funds. Your account on Hyperliquid: <0>{0}<1/></0>"
 msgstr "Firefly が資金を預かることはありません。Hyperliquid 上のあなたのアカウント：<0>{0}<1/></0>"
 
+msgid "🎉 Auto Redeem enabled."
+msgstr "🎉 自動清算が有効になりました。"
+
 msgid "No bookmarks yet"
 msgstr "ブックマークはまだありません"
 
@@ -2428,6 +2431,9 @@ msgstr "ログイン"
 msgid "Insufficient Balance"
 msgstr "残高不足"
 
+msgid "Some pending positions could not be settled automatically. You can still claim or close them manually."
+msgstr "一部の保留中ポジションを自動清算できませんでした。引き続き手動で受取または清算を行えます。"
+
 msgid "All"
 msgstr "すべて"
 
@@ -3156,6 +3162,9 @@ msgstr "TP/SLがキャンセルされました。"
 
 msgid "Leaderboard"
 msgstr "リーダーボード"
+
+msgid "Auto Redeem enabled."
+msgstr "自動清算が有効になりました。"
 
 msgid "Deposit Now"
 msgstr "今すぐ入金"

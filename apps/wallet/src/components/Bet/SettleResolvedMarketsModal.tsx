@@ -185,16 +185,25 @@ export function SettleResolvedMarketsModal({
                         </div>
                     </div>
                     {autoRedeemEnabled === false ? (
-                        <>
-                            <button
-                                type="button"
-                                className="ui-v2 mx-auto flex h-8 shrink-0 items-center rounded-full bg-ui-v2-action-primary/[0.12] px-3 text-small font-medium leading-4 text-ui-v2-action-primary"
-                                onClick={() => setAutoRedeemOpen(true)}
-                            >
-                                <Trans>Enable Auto Redeem</Trans>
-                            </button>
-                            <AutoRedeemDialog action="enable" open={autoRedeemOpen} onOpenChange={setAutoRedeemOpen} />
-                        </>
+                        <button
+                            type="button"
+                            className="ui-v2 mx-auto flex h-8 shrink-0 items-center rounded-full bg-ui-v2-action-primary/[0.12] px-3 text-small font-medium leading-4 text-ui-v2-action-primary"
+                            onClick={() => setAutoRedeemOpen(true)}
+                        >
+                            <Trans>Enable Auto Redeem</Trans>
+                        </button>
+                    ) : null}
+                    {typeof autoRedeemEnabled === 'boolean' ? (
+                        <AutoRedeemDialog
+                            action="enable"
+                            open={autoRedeemOpen}
+                            onOpenChange={setAutoRedeemOpen}
+                            onSuccess={(result) => {
+                                if (result.catchUp === 'settled' || result.catchUp === 'empty') {
+                                    onOpenChange(false);
+                                }
+                            }}
+                        />
                     ) : null}
                 </div>
 

@@ -119,8 +119,6 @@ function ClosedPositionsHistory() {
     const [sortBy, setSortBy] = useState<ClosedPositionSortBy>('TIMESTAMP');
     const proxyAddress = account.proxyAddress;
     const proxy = proxyAddress.toLowerCase();
-    // Auto-redeem closes resolved markets server-side; the manual close-all entry stays hidden while it is on.
-    const autoRedeemEnabled = account.auto_redeem_enabled === true;
 
     // Keyed on proxy only — changing sortBy won't trigger a re-fetch of these 200 items
     const { data: redeemablePositions = EMPTY_LIST } = useSuspenseQuery({
@@ -188,8 +186,12 @@ function ClosedPositionsHistory() {
         <div className="w-full pb-8">
             {positions.length ? (
                 <div className="flex items-center justify-between gap-3 px-4 pt-4">
-                    {closeableLosses.length && !autoRedeemEnabled ? (
-                        <CloseLossesDialog proxyAddress={proxyAddress} positions={closeableLosses} showAutoRedeemEntry>
+                    {closeableLosses.length ? (
+                        <CloseLossesDialog
+                            proxyAddress={proxyAddress}
+                            positions={closeableLosses}
+                            autoRedeemEnabled={account.auto_redeem_enabled}
+                        >
                             <button
                                 type="button"
                                 className="flex h-9 items-center gap-1 rounded-full bg-ui-v2-surface-base px-4 text-sm font-medium leading-[18px] text-main"
@@ -474,12 +476,12 @@ function ClosedPositionCard({ position }: { position: PolymarketPosition }) {
 function CloseLossesDialog({
     proxyAddress,
     positions,
-    showAutoRedeemEntry,
+    autoRedeemEnabled,
     children,
 }: {
     proxyAddress: Address;
     positions: PolymarketPosition[];
-    showAutoRedeemEntry?: boolean;
+    autoRedeemEnabled?: boolean;
     children: React.ReactNode;
 }) {
     const [open, setOpen] = useState(false);
@@ -567,17 +569,26 @@ function CloseLossesDialog({
                         </div>
                     </div>
 
-                    {showAutoRedeemEntry ? (
-                        <>
-                            <button
-                                type="button"
-                                className="ui-v2 mx-auto flex h-8 shrink-0 items-center rounded-full bg-ui-v2-action-primary/[0.12] px-3 text-small font-medium leading-4 text-ui-v2-action-primary"
-                                onClick={() => setAutoRedeemOpen(true)}
-                            >
-                                <Trans>Enable Auto Redeem</Trans>
-                            </button>
-                            <AutoRedeemDialog action="enable" open={autoRedeemOpen} onOpenChange={setAutoRedeemOpen} />
-                        </>
+                    {autoRedeemEnabled === false ? (
+                        <button
+                            type="button"
+                            className="ui-v2 mx-auto flex h-8 shrink-0 items-center rounded-full bg-ui-v2-action-primary/[0.12] px-3 text-small font-medium leading-4 text-ui-v2-action-primary"
+                            onClick={() => setAutoRedeemOpen(true)}
+                        >
+                            <Trans>Enable Auto Redeem</Trans>
+                        </button>
+                    ) : null}
+                    {typeof autoRedeemEnabled === 'boolean' ? (
+                        <AutoRedeemDialog
+                            action="enable"
+                            open={autoRedeemOpen}
+                            onOpenChange={setAutoRedeemOpen}
+                            onSuccess={(result) => {
+                                if (result.catchUp === 'settled' || result.catchUp === 'empty') {
+                                    setOpen(false);
+                                }
+                            }}
+                        />
                     ) : null}
 
                     <div className="no-scrollbar flex max-h-[280px] min-h-0 w-full flex-col gap-3 overflow-auto px-2">

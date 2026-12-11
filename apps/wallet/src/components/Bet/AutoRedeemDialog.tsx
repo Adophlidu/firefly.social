@@ -14,7 +14,7 @@ import {
     DialogOrDrawerTitle,
 } from '#/components/DialogOrDrawer.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
-import { useAutoRedeem } from '#/hooks/useAutoRedeem.js';
+import { type AutoRedeemMutationResult, useAutoRedeem } from '#/hooks/useAutoRedeem.js';
 import type { PolymarketAutoRedeemAction } from '#/providers/types/Firefly.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 
@@ -22,15 +22,19 @@ interface AutoRedeemDialogProps {
     action: PolymarketAutoRedeemAction;
     open: boolean;
     onOpenChange: (open: boolean) => void;
+    onSuccess?: (result: AutoRedeemMutationResult) => void;
 }
 
 /**
  * Turn On / Turn Off confirmation for Polymarket Auto Redeem. Plain props, not a modal route:
  * it must stack on the locally controlled claim drawer.
  */
-export function AutoRedeemDialog({ action, open, onOpenChange }: AutoRedeemDialogProps) {
+export function AutoRedeemDialog({ action, open, onOpenChange, onSuccess }: AutoRedeemDialogProps) {
     const { data: account } = useQuery(getPolymarketAccountQueryOptions());
-    const setAutoRedeem = useAutoRedeem(account, () => onOpenChange(false));
+    const setAutoRedeem = useAutoRedeem(account, (result) => {
+        onOpenChange(false);
+        onSuccess?.(result);
+    });
     const isEnable = action === 'enable';
     const openReportedRef = useRef(false);
 

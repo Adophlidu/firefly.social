@@ -22,13 +22,11 @@ import { getPositionShareImagePayload } from '#/helpers/polymarketShareImage.js'
 import { usePolymarketShareIdentity } from '#/hooks/usePolymarketShareIdentity.js';
 import { polymarketGammaEndpoint } from '#/providers/polymarket/gamma.js';
 import type { PolymarketPosition } from '#/providers/types/Firefly.js';
-import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 
 export function PositionCard({ position, showAction = true }: { position: PolymarketPosition; showAction?: boolean }) {
     const navigate = useNavigate();
     const marketSlug = position.marketSlug;
     const eventSlug = position.event_slugs?.[0] ?? '';
-    const { data: account } = useQuery(getPolymarketAccountQueryOptions());
 
     const [shareSheetOpen, setShareSheetOpen] = useState(false);
     const shareIdentity = usePolymarketShareIdentity(position.wallet || '');
@@ -202,7 +200,7 @@ export function PositionCard({ position, showAction = true }: { position: Polyma
                     </div>
                 </div>
             </button>
-            {showAction && position.isClaimable && position.isWin && account?.auto_redeem_enabled !== true ? (
+            {showAction && position.isClaimable && position.isWin ? (
                 <PositionClaimModal position={position}>
                     <Button
                         size="lg"

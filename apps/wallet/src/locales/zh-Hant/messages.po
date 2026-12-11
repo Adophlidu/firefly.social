@@ -248,6 +248,9 @@ msgstr "請輸入有效的限價。"
 msgid "Firefly never holds your funds. Your account on Hyperliquid: <0>{0}<1/></0>"
 msgstr "Firefly 不託管你的資金。你在 Hyperliquid 的帳戶：<0>{0}<1/></0>"
 
+msgid "🎉 Auto Redeem enabled."
+msgstr "🎉 自動兌付已開啟。"
+
 msgid "No bookmarks yet"
 msgstr "暫無收藏"
 
@@ -2428,6 +2431,9 @@ msgstr "登入"
 msgid "Insufficient Balance"
 msgstr "餘額不足"
 
+msgid "Some pending positions could not be settled automatically. You can still claim or close them manually."
+msgstr "部分待結算倉位無法自動結算，您仍可手動領取或關閉。"
+
 msgid "All"
 msgstr "全部"
 
@@ -3156,6 +3162,9 @@ msgstr "TP/SL 已取消。"
 
 msgid "Leaderboard"
 msgstr "排行榜"
+
+msgid "Auto Redeem enabled."
+msgstr "自動兌付已開啟。"
 
 msgid "Deposit Now"
 msgstr "立即儲值"
