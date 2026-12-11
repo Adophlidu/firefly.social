@@ -84,8 +84,8 @@ export function OpenUiTabs({
 
 export function OpenUiCollapsible({ title, open, children }: { title: string; open: boolean; children: ReactNode }) {
     return (
-        <details open={open} className="border-line group w-full min-w-0 rounded-xl border">
-            <summary className="text-main flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-2.5 text-sm font-medium leading-5 [&::-webkit-details-marker]:hidden">
+        <details open={open} className="group w-full min-w-0">
+            <summary className="text-main flex cursor-pointer list-none items-center justify-between gap-3 py-1.5 text-sm font-medium leading-5 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0 break-words">{title}</span>
                 <ChevronDownIcon
                     width={16}
@@ -94,7 +94,7 @@ export function OpenUiCollapsible({ title, open, children }: { title: string; op
                     aria-hidden
                 />
             </summary>
-            <div className="flex min-w-0 flex-col gap-2 px-3 pb-3">{children}</div>
+            <div className="flex min-w-0 flex-col gap-2 pb-1">{children}</div>
         </details>
     );
 }

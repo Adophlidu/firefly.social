@@ -27,7 +27,7 @@
         },
         "Card": {
             "signature": "Card(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | BarList | Countdown | Checklist | CopyBlock | Collapsible)[])",
-            "description": "A bordered surface that groups a few layout nodes into one unit: a title, a line of Stats, a Badge. Holds layout nodes only, never an entity card. Put two in a Row to compare two things."
+            "description": "Groups a few layout nodes into one unit: a title, a line of Stats, a Badge. No border or fill — it sits flush with the reply. Holds layout nodes only, never an entity card. Put two in a Row to compare two things."
         },
         "Stats": {
             "signature": "Stats(items: Stat[])",
@@ -1996,7 +1996,7 @@
                     "children"
                 ],
                 "additionalProperties": false,
-                "description": "A bordered surface that groups a few layout nodes into one unit: a title, a line of Stats, a Badge. Holds layout nodes only, never an entity card. Put two in a Row to compare two things."
+                "description": "Groups a few layout nodes into one unit: a title, a line of Stats, a Badge. No border or fill — it sits flush with the reply. Holds layout nodes only, never an entity card. Put two in a Row to compare two things."
             },
             "Collapsible": {
                 "type": "object",

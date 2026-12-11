@@ -62,7 +62,9 @@ export const OpenUiReply = memo(function OpenUiReply({
                 segment.type === 'openui' ? (
                     // A card inside a block honours the same host overrides as one in a markdown reply.
                     <RenderClientToolContext.Provider key={segment.key} value={markdownProps.renderClientTool}>
-                        <Suspense fallback={<div className="bg-bg my-4 h-16 w-full animate-pulse rounded-2xl" />}>
+                        <Suspense
+                            fallback={<div className="bg-line/40 my-4 h-8 w-full max-w-md animate-pulse rounded" />}
+                        >
                             <OpenUiBlock
                                 program={segment.program}
                                 streaming={streaming ? !segment.closed : false}

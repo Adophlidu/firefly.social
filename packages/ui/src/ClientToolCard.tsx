@@ -180,11 +180,9 @@ export const ClientToolCard = memo(function ClientToolCard({ name, payload, comp
     }
 
     return (
-        <div className="border-line bg-lightBg my-4 min-w-0 max-w-md overflow-hidden rounded-2xl border">
-            <div className="border-line text-main truncate border-b px-3 py-2 font-mono text-xs font-medium">
-                {name}
-            </div>
-            <pre className="text-second !m-0 overflow-x-auto p-3 font-mono text-xs leading-5">
+        <div className="my-4 min-w-0 max-w-md overflow-hidden">
+            <div className="text-main truncate py-1 font-mono text-xs font-medium">{name}</div>
+            <pre className="text-second !m-0 overflow-x-auto py-1 font-mono text-xs leading-5">
                 {JSON.stringify(payload, null, 2)}
             </pre>
         </div>

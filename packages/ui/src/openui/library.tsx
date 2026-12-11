@@ -417,16 +417,13 @@ const Collapsible = defineComponent({
 const Card = defineComponent({
     name: 'Card',
     description:
-        'A bordered surface that groups a few layout nodes into one unit: a title, a line of Stats, a Badge. Holds layout nodes only, never an entity card. Put two in a Row to compare two things.',
+        'Groups a few layout nodes into one unit: a title, a line of Stats, a Badge. No border or fill — it sits flush with the reply. Holds layout nodes only, never an entity card. Put two in a Row to compare two things.',
     props: z.object({
         children: z.array(z.union([...textRefs, ...blockRefs, Collapsible.ref])),
     }),
     component: ({ props, renderNode }) => (
         // `data-openui-card`: a Row gives it a card's minimum width, not a number's.
-        <Container
-            data-openui-card
-            className="border-line bg-lightBg flex w-full min-w-0 flex-col gap-2 rounded-2xl border p-4"
-        >
+        <Container data-openui-card className="flex w-full min-w-0 flex-col gap-2">
             <InsideLayoutCardContext.Provider value>{renderNode(props.children)}</InsideLayoutCardContext.Provider>
         </Container>
     ),

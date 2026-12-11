@@ -63,7 +63,7 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
             slug: 'openui-layout',
             title: 'Layout',
             description:
-                'Layout nodes, named after ChatKit widgets. Box is the root of every block; Row places 2–3 children side by side in equal, wrapping columns; Col stacks children inside a Row; Card groups a few nodes on a bordered surface; Divider separates groups inside it. Title, Text and Caption are plain-text leaves. Enum props fall back to a default while half-streamed, and containers nested past depth 4 draw nothing.',
+                'Layout nodes, named after ChatKit widgets. Box is the root of every block; Row places 2–3 children side by side in equal, wrapping columns; Col stacks children inside a Row; Card groups a few nodes flush with the reply (no border or fill); Divider separates groups inside it. Title, Text and Caption are plain-text leaves. Enum props fall back to a default while half-streamed, and containers nested past depth 4 draw nothing.',
             examples: [
                 demo(
                     'text',
