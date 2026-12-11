@@ -20,13 +20,18 @@ async function convertVideoToM3u8(s3Url: string, width: number, height: number, 
         signal,
     });
 
-    return resolveFireflyResponseData(response);
+    // The backend swallows MediaConvert failures and answers `{ code: 0 }` with no data and no error.
+    const data: ConvertM3u8Response['data'] = resolveFireflyResponseData(response);
+    if (!data?.m3u8Url || !data.jobId) throw new Error('Failed to convert the video. Please try again later.');
+
+    return data;
 }
 
 async function waitForConvertJob(jobId: string, signal?: AbortSignal) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/post/getconvertStatus', { jobID: jobId });
     const response = await fireflySessionHolder.fetch<ConvertM3u8StatusResponse>(url, { signal });
-    const data = resolveFireflyResponseData(response);
+    const data: ConvertM3u8StatusResponse['data'] = resolveFireflyResponseData(response);
+    if (!data) throw new Error('Convert job failed');
 
     if (data.code) return;
 
