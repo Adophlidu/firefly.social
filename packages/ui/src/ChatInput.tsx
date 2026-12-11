@@ -463,6 +463,9 @@ export const ChatInput = memo(function ChatInput({
                                 {isModelMenuOpen ? (
                                     <ChatModelMenu
                                         ref={modelMenuRef}
+                                        // Compact puts the selector at the left of the row, where a
+                                        // right-anchored menu would run off the window's left edge.
+                                        align={compact ? 'start' : 'end'}
                                         options={modelSelector.options}
                                         selectedId={modelSelector.selectedId}
                                         onSelect={(id) => {
