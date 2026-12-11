@@ -41,6 +41,21 @@ interface SlideState {
     prev: boolean;
 }
 
+const renderSpan = (chunks: ReactNode) => <span>{chunks}</span>;
+const renderToSpan = (chunks: ReactNode) => <span className="to">{chunks}</span>;
+const renderBold = (chunks: ReactNode) => <b>{chunks}</b>;
+const renderShareWrapped = (chunks: ReactNode) => (
+    <span
+        style={{
+            fontFamily: 'var(--sans)',
+            fontWeight: 900,
+            letterSpacing: '.05em',
+        }}
+    >
+        {chunks}
+    </span>
+);
+
 const data = mockWrapped;
 
 export const SlideCover = memo(function SlideCover({ active, prev }: SlideState) {
@@ -78,7 +93,7 @@ export const SlideCover = memo(function SlideCover({ active, prev }: SlideState)
             }
         >
             <div className="wrapped-label a1">
-                {t.rich('cover.brand', { wrapped: (chunks) => <span>{chunks}</span> })}
+                {t.rich('cover.brand', { wrapped: renderSpan })}
             </div>
             <div className="cover-year-wrap pop">
                 <div className="cover-year">{data.year}</div>
@@ -427,7 +442,7 @@ export const SlideBlessing = memo(function SlideBlessing({ active, prev }: Slide
                 <h2 style={{ whiteSpace: 'pre-line' }}>
                     {t.rich('blessing.title', {
                         username,
-                        to: (chunks) => <span className="to">{chunks}</span>,
+                        to: renderToSpan,
                     })}
                 </h2>
                 <p>
@@ -490,7 +505,7 @@ export const SlidePass = memo(function SlidePass({
                 <div className="pass-title a1" style={{ whiteSpace: 'pre-line' }}>
                     {t.rich('pass.title', {
                         friend: fromFriend,
-                        b: (chunks) => <b>{chunks}</b>,
+                        b: renderBold,
                     })}
                 </div>
                 <div className="avatar-stage pop">
@@ -517,7 +532,7 @@ export const SlidePass = memo(function SlidePass({
                 <div className="count-pill a3">
                     {t.rich('pass.count', {
                         count: hatPassCount,
-                        b: (chunks) => <b>{chunks}</b>,
+                        b: renderBold,
                     })}
                 </div>
                 <div className="pass-actions a4">
@@ -603,17 +618,7 @@ export const SlidePass = memo(function SlidePass({
                                 }}
                             >
                                 {t.rich('cover.brand', {
-                                    wrapped: (chunks) => (
-                                        <span
-                                            style={{
-                                                fontFamily: 'var(--sans)',
-                                                fontWeight: 900,
-                                                letterSpacing: '.05em',
-                                            }}
-                                        >
-                                            {chunks}
-                                        </span>
-                                    ),
+                                    wrapped: renderShareWrapped,
                                 })}
                             </div>
                             <div className="demo-pill" style={{ fontSize: 10, padding: '2px 7px' }}>
