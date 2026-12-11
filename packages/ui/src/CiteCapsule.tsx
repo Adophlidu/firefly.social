@@ -7,7 +7,7 @@ import type { TippyProps } from '@tippyjs/react';
 import { type ComponentPropsWithoutRef, memo, useEffect, useMemo, useRef } from 'react';
 import type { ExtraProps } from 'react-markdown';
 
-import { citeSource, type CiteSource } from '#/citations.js';
+import { type CiteSource, citeSource } from '#/citations.js';
 import { LazyTippy } from '#/LazyTippy.js';
 import css from '#/MarkdownLink.module.css';
 import { chipFaviconCandidates } from '#/markdownLinkView.js';

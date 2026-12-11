@@ -21,8 +21,8 @@ import rehypeHighlight from 'rehype-highlight';
 import remarkGfm from 'remark-gfm';
 import type { PluggableList } from 'unified';
 
-import { CiteCapsule } from '#/CiteCapsule.js';
 import { hidePendingCite, remarkCitations, stripPrivateUseCites } from '#/citations.js';
+import { CiteCapsule } from '#/CiteCapsule.js';
 import { remarkCjkFriendlyStrong } from '#/cjkFriendlyStrong.js';
 import { ClientToolCard, type RenderClientTool, RenderClientToolContext } from '#/ClientToolCard.js';
 import { FireflyLink } from '#/FireflyLink.js';

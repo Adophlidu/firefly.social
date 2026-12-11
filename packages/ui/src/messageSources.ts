@@ -1,8 +1,8 @@
 import type { ChatMessagePart } from '#/chatToolTypes.js';
+import { citeSource, isCiteTitle, stripPrivateUseCites } from '#/citations.js';
 import { stripFireflyUiComments } from '#/fireflyUi.js';
 import { markdownLinkView } from '#/markdownLinkView.js';
 import { remoteImageUrl } from '#/markdownSafeUrl.js';
-import { citeSource, isCiteTitle, stripPrivateUseCites } from '#/citations.js';
 
 export interface MessageSource {
     readonly url: string;

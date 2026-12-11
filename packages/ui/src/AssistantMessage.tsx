@@ -5,9 +5,9 @@ import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 
 import { AuthorizationCard } from '#/AuthorizationCard.js';
-import { stripPrivateUseCites } from '#/citations.js';
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '#/chatToolTypes.js';
 import { hasVisibleText } from '#/chatToolTypes.js';
+import { stripPrivateUseCites } from '#/citations.js';
 import { partsHaveClientTool, stripFireflyUiComments } from '#/fireflyUi.js';
 import { FollowupSuggestions } from '#/FollowupSuggestions.js';
 import { Markdown, type MarkdownProps } from '#/Markdown.js';
