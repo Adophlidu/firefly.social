@@ -3,11 +3,11 @@
     align-items: center;
     gap: 4px;
     max-width: min(100%, 16em);
-    height: 20px;
+    height: 22px;
     margin: 0 0.1em 0 0.2em;
-    padding: 0 6px;
+    padding: 0 8px;
     border: none;
-    border-radius: 4px;
+    border-radius: 9999px;
     background: var(--color-light-bg);
     color: rgb(var(--color-main) / 0.82);
     font-size: 12px;
@@ -19,7 +19,7 @@
 }
 
 .chip:has(.favicon:not([hidden])) {
-    padding-left: 4px;
+    padding-left: 5px;
 }
 
 .favicon {
@@ -32,13 +32,6 @@
     /* Many favicons are a dark glyph on a transparent background (e.g. ZeroHedge); a white
        backing keeps them visible on the dark theme. Opaque favicons cover it entirely. */
     background: #fff;
-}
-
-.linkFavicon {
-    display: inline-block;
-    margin-right: 3px;
-    /* Centre the 14px icon on the text's optical middle (~0.36em above the baseline). */
-    vertical-align: calc(0.36em - 7px);
 }
 
 .favicon[hidden] {

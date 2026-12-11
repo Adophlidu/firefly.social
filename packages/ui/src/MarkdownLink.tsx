@@ -112,11 +112,6 @@ export const MarkdownLink = memo(function MarkdownLink({
                         <span className={css.chipLabel}>{preview.chipLabel}</span>
                     </>
                 )
-            ) : preview?.hostname ? (
-                <>
-                    <ChipFavicon hostname={preview.hostname} className={css.linkFavicon} />
-                    {children}
-                </>
             ) : (
                 children
             )}

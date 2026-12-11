@@ -4,13 +4,17 @@ const NUMERIC_CITE = /^\[?\d+\]?$/;
 
 export interface MarkdownLinkView {
     hostname: string;
-    /** Compact hostname pill when the authored label is itself a URL/host/citation. */
+    /**
+     * Favicon pill for allowlisted HTTP(S) links (ChatGPT-style). Always true
+     * for those links; numbered search citations use `cite` on top.
+     */
     chip: boolean;
     /**
      * Numbered footnote mark. A numeric label plus a title (search citations)
      * shows the number, not the hostname.
      */
     cite?: boolean;
+    /** Text inside the pill: descriptive label when authored, otherwise hostname. */
     chipLabel: string;
     previewTitle: string;
     previewDescription?: string;
@@ -99,9 +103,10 @@ export function markdownLinkView(href: string, label: string, title = ''): Markd
         };
     }
 
-    const chip = isChipLabel(trimmed, href, hostname);
+    const hostAsLabel = isChipLabel(trimmed, href, hostname);
+    const chipLabel = hostAsLabel || trimmed === '' ? hostname : trimmed;
     const slugTitle = titleFromPath(url.pathname);
-    const previewTitle = attrTitle || (!chip && trimmed ? trimmed : '') || slugTitle || hostname;
+    const previewTitle = attrTitle || (!hostAsLabel && trimmed ? trimmed : '') || slugTitle || hostname;
 
     let previewDescription: string | undefined;
     if (previewTitle === hostname) {
@@ -111,8 +116,8 @@ export function markdownLinkView(href: string, label: string, title = ''): Markd
 
     return {
         hostname,
-        chip,
-        chipLabel: hostname,
+        chip: true,
+        chipLabel,
         previewTitle,
         previewDescription,
         previewHost: hostname,

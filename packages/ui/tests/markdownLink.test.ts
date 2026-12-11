@@ -18,11 +18,14 @@ describe('markdownLinkView', () => {
         expect(markdownLinkView('https://iq.wiki/suji', 'iq.wiki')?.chipLabel).toBe('iq.wiki');
     });
 
-    it('keeps descriptive phrases as text links', () => {
+    it('pills descriptive phrases with the authored label', () => {
         const view = markdownLinkView('https://mask.io/about', 'Mask Network');
-        expect(view?.chip).toBe(false);
-        expect(view?.previewTitle).toBe('Mask Network');
-        expect(view?.previewHost).toBe('mask.io');
+        expect(view).toMatchObject({
+            chip: true,
+            chipLabel: 'Mask Network',
+            previewTitle: 'Mask Network',
+            previewHost: 'mask.io',
+        });
     });
 
     it('strips www and prefers a slug title on bare citations', () => {

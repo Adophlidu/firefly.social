@@ -10,7 +10,7 @@ export const FIREFLY_LINK_SAMPLE = `[Vitalik Buterin](https://firefly.social/pro
 - Where it was discussed: **[/base](https://firefly.social/club/farcaster/base)**
 - Hedge with [ETH perps](https://firefly.social/perpetuals/ETH) or browse [politics markets](https://firefly.social/predictions/category/politics).
 - A bare link: https://firefly.social/token/cex/bitcoin
-- Not a Firefly page, stays a normal link: [Polymarket](https://polymarket.com/event/presidential-election-winner-2028)
+- Not a Firefly page, favicon pill: [Polymarket](https://polymarket.com/event/presidential-election-winner-2028)
 `;
 
 /** One live link per kind, with the link text an agent would write. Module constants keep identities stable. */

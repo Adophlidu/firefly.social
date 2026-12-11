@@ -618,12 +618,12 @@ import { TurnActivityGroupRow } from '@dimensiondev/ui/TurnActivityGroup';
             slug: 'firefly-link',
             title: 'Firefly Link',
             description:
-                'Live @dimensiondev/ui/FireflyLink. The agent writes ordinary markdown links to firefly.social pages, so Telegram and other plain clients still show a working link. In Firefly chat (Markdown fireflyLinks, on in AssistantMessage), a link whose URL matches a Firefly page (post, profile, wallet, prediction event or trader, token, perps, tx, club, article, search, prediction category) becomes an inline chip: icon + the entity name fetched from Firefly once it scrolls into view, with the link text as the fallback. Hovering a profile or club chip opens the same card as a profile mention on the site; when the reply also includes that profile or channel card, the hover shows it. Other links stay normal. Route inventory: #10905.',
+                'Live @dimensiondev/ui/FireflyLink. The agent writes ordinary markdown links to firefly.social pages, so Telegram and other plain clients still show a working link. In Firefly chat (Markdown fireflyLinks, on in AssistantMessage), a link whose URL matches a Firefly page (post, profile, wallet, prediction event or trader, token, perps, tx, club, article, search, prediction category) becomes an inline chip: icon + the entity name fetched from Firefly once it scrolls into view, with the link text as the fallback. Hovering a profile or club chip opens the same card as a profile mention on the site; when the reply also includes that profile or channel card, the hover shows it. Other HTTP(S) links become favicon pills. Route inventory: #10905.',
             examples: [
                 {
                     label: 'agent reply',
                     description:
-                        'Plain markdown links. Firefly URLs become chips; the Polymarket link stays a normal link.',
+                        'Plain markdown links. Firefly URLs become entity chips; other sites become favicon pills.',
                     render: <MarkdownDemo source={FIREFLY_LINK_SAMPLE} fireflyLinks />,
                     usage: `<Markdown fireflyLinks>{'[Vitalik Buterin](https://firefly.social/profile/farcaster/vitalik.eth) is betting on …'}</Markdown>`,
                 },
