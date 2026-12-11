@@ -1180,6 +1180,10 @@ msgstr "\"uni\"의 TVL 확인."
 msgid "Not staked"
 msgstr "미스테이킹"
 
+#. placeholder {0}: tags.length
+msgid "Show all {0} tags"
+msgstr "태그 {0}개 모두 보기"
+
 msgid "Days"
 msgstr "일"
 
@@ -1765,6 +1769,9 @@ msgstr "이번 달 Polymarket 수익 1위"
 msgid "No history, memory, or wallet."
 msgstr "기록, 메모리, 지갑을 사용하지 않습니다."
 
+msgid "Tags"
+msgstr "태그"
+
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "현재 가장 많은 자산이 예치된 DeFi 프로토콜 10개."
 
@@ -1847,6 +1854,10 @@ msgstr "현재 TVL이 가장 높은 DeFi 프로토콜 10개는 무엇인가요?"
 
 msgid "Gas at most"
 msgstr "최대 가스"
+
+#. placeholder {0}: cards.length
+msgid "{0} cards, scroll sideways"
+msgstr "카드 {0}개, 옆으로 스크롤"
 
 msgid "Deploy a new contract"
 msgstr "새 컨트랙트 배포"

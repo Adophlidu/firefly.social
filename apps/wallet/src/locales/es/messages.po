@@ -1735,6 +1735,10 @@ msgstr "Sin stakear"
 msgid "Deposit detected and processing..."
 msgstr "Depósito detectado y procesándose..."
 
+#. placeholder {0}: tags.length
+msgid "Show all {0} tags"
+msgstr "Mostrar las {0} etiquetas"
+
 #. placeholder {0}: shares.count
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
 msgid "# share"
@@ -2682,6 +2686,9 @@ msgstr "Interés abierto de futuros de BTC"
 msgid "Full screen"
 msgstr "Pantalla completa"
 
+msgid "Tags"
+msgstr "Etiquetas"
+
 msgid "Continue with Google"
 msgstr "Continuar con Google"
 
@@ -2799,6 +2806,10 @@ msgstr "Cargando…"
 
 msgid "Confirming..."
 msgstr "Confirmando..."
+
+#. placeholder {0}: cards.length
+msgid "{0} cards, scroll sideways"
+msgstr "{0} tarjetas, desplázate horizontalmente"
 
 msgid "Deploy a new contract"
 msgstr "Implementar un contrato nuevo"

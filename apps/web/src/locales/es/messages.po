@@ -4429,6 +4429,10 @@ msgstr "Sin stakear"
 msgid "Last {fills} fills since {date}"
 msgstr "Últimas {fills} ejecuciones desde el {date}"
 
+#. placeholder {0}: tags.length
+msgid "Show all {0} tags"
+msgstr "Mostrar las {0} etiquetas"
+
 #. placeholder {0}: removeTrailingZeros(toFixedTrimmed(+trade.size, 2))
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
 msgid "# share"
@@ -6563,6 +6567,9 @@ msgstr "Ocultar órdenes lejanas"
 msgid "Platform filter"
 msgstr "Filtro de plataforma"
 
+msgid "Tags"
+msgstr "Etiquetas"
+
 msgid "Chain filter"
 msgstr "Filtro de cadena"
 
@@ -6885,6 +6892,10 @@ msgstr "Confirmando..."
 
 msgid "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
 msgstr "Si se incluye un código suspendible, el token quizá no pueda comprarse ni venderse (riesgo de honeypot)."
+
+#. placeholder {0}: cards.length
+msgid "{0} cards, scroll sideways"
+msgstr "{0} tarjetas, desplázate horizontalmente"
 
 msgid "Deploy a new contract"
 msgstr "Implementar un contrato nuevo"

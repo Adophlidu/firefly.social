@@ -4407,6 +4407,10 @@ msgstr "未ステーキング"
 msgid "Last {fills} fills since {date}"
 msgstr "{date} 以降の直近 {fills} 件の約定"
 
+#. placeholder {0}: tags.length
+msgid "Show all {0} tags"
+msgstr "{0} 件のタグをすべて表示"
+
 #. placeholder {0}: removeTrailingZeros(toFixedTrimmed(+trade.size, 2))
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
 msgid "# share"
@@ -6527,6 +6531,9 @@ msgstr "価格から離れた注文を隠す"
 msgid "Platform filter"
 msgstr "プラットフォームフィルター"
 
+msgid "Tags"
+msgstr "タグ"
+
 msgid "Chain filter"
 msgstr "チェーンフィルター"
 
@@ -6845,6 +6852,10 @@ msgstr "確認中..."
 
 msgid "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
 msgstr "停止可能なコードが含まれている場合、トークンは売買できない可能性があります（ハニーポットのリスク）。"
+
+#. placeholder {0}: cards.length
+msgid "{0} cards, scroll sideways"
+msgstr "{0} 枚のカード、横にスクロール"
 
 msgid "Deploy a new contract"
 msgstr "新しいコントラクトをデプロイ"

@@ -18,6 +18,7 @@ import {
     Sparkline,
     sparklinePoints,
 } from '#/openui/layoutData.js';
+import { carouselCards, OpenUiCarousel, Quote, TagGroup } from '#/openui/layoutEditorial.js';
 import { Divider, Gauge, Link, Timeline, TimelineItem } from '#/openui/layoutExtras.js';
 import { ActionChips, OpenUiCollapsible, OpenUiTabs, Source, Sources, tabItemsOf } from '#/openui/layoutInteractive.js';
 import { createLibrary, defineComponent } from '#/openui/reactLang.js';
@@ -30,7 +31,7 @@ import { lookup, TONE, toneClass } from '#/openui/tone.js';
  * `KeyValue`, `Timeline`, `Gauge`, `Divider` and `Link` are ours (see `layoutExtras.tsx`), and so are
  * `List`, `Callout`, `Table`, `Stack` and `Range` (see `layoutBlocks.tsx`), and so are `Tabs`, `Collapsible`,
  * `ActionChips` and `Sources` (see `layoutInteractive.tsx`), and `BarList`, `Countdown`, `Checklist` and
- * `CopyBlock` (see `layoutData.tsx`).
+ * `CopyBlock` (see `layoutData.tsx`), and `Quote`, `TagGroup` and `Carousel` (see `layoutEditorial.tsx`).
  * Arguments are positional in OpenUI Lang: the order of the keys in each
  * `props` object is the wire order, so append new props at the end and never
  * reorder.
@@ -394,6 +395,8 @@ const blockRefs = [
     Countdown.ref,
     Checklist.ref,
     CopyBlock.ref,
+    Quote.ref,
+    TagGroup.ref,
 ] as const;
 
 const Collapsible = defineComponent({
@@ -472,13 +475,27 @@ const Row = defineComponent({
     ),
 });
 
+const Carousel = defineComponent({
+    name: 'Carousel',
+    description:
+        'Three to eight Cards in one line the reader scrolls sideways, the next one peeking in: several options, pools or events of the same kind, each a Card with the same few nodes. It keeps the reply short on a phone where a Row would stack them. Holds Cards only, never an entity card; use EntityList for a list of entities and a Row for two Cards.',
+    props: z.object({
+        children: z.array(Card.ref),
+    }),
+    component: ({ props, renderNode }) => (
+        <Container className="flex w-full min-w-0">
+            <OpenUiCarousel cards={carouselCards(props.children)} renderCard={renderNode} />
+        </Container>
+    ),
+});
+
 const TabItem = defineComponent({
     name: 'TabItem',
     description:
         'One view of Tabs: a label of one to three words, such as a chain name or "On-chain", and the nodes shown when it is selected.',
     props: z.object({
         label: z.string(),
-        children: z.array(z.union([...leafRefs, ...blockRefs, Collapsible.ref, Card.ref, Row.ref])),
+        children: z.array(z.union([...leafRefs, ...blockRefs, Collapsible.ref, Card.ref, Row.ref, Carousel.ref])),
     }),
     // Drawn by Tabs, which reads its label and children; on its own it is just its children.
     component: ({ props, renderNode }) => (
@@ -504,7 +521,9 @@ const Box = defineComponent({
     name: 'Box',
     description: 'The root of every block. Stacks its children vertically; `align` places them on the horizontal axis.',
     props: z.object({
-        children: z.array(z.union([...leafRefs, ...blockRefs, Card.ref, Row.ref, Col.ref, Collapsible.ref, Tabs.ref])),
+        children: z.array(
+            z.union([...leafRefs, ...blockRefs, Card.ref, Row.ref, Col.ref, Collapsible.ref, Tabs.ref, Carousel.ref]),
+        ),
         align: ALIGN.optional(),
     }),
     component: ({ props, renderNode }) => (
@@ -550,6 +569,9 @@ const LAYOUT_COMPONENTS = [
     Countdown,
     Checklist,
     CopyBlock,
+    Quote,
+    TagGroup,
+    Carousel,
 ];
 const LAYOUT_GROUP = { name: 'Layout', components: LAYOUT_COMPONENTS.map((component) => component.name) };
 

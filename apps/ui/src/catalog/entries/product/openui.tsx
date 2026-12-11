@@ -237,6 +237,21 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                     'CopyBlock(text, title?): monospace text with its line breaks and a copy button. Past 12 lines it starts folded behind Show more.',
                     'copyBlock',
                 ),
+                demo(
+                    'quote',
+                    'Quote(text, source?, time?, url?): words copied from a tool result, cut at 400 characters, with who said them and when. An https url links the source, or names it by hostname when there is no source; any other url is dropped.',
+                    'quote',
+                ),
+                demo(
+                    'tag group',
+                    'TagGroup(tags, max?) of up to 20 {label, tone?}: Badge-style tags that wrap. Past max (6 by default) the rest fold behind +N; a single extra tag shows instead.',
+                    'tagGroup',
+                ),
+                demo(
+                    'carousel',
+                    'Carousel(children) of 3–8 Cards in one line that scrolls sideways and snaps, the next card peeking in. Only layout Cards are kept; it sits in a Box or TabItem like Row.',
+                    'carousel',
+                ),
             ],
         },
         {

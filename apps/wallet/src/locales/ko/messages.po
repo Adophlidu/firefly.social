@@ -1727,6 +1727,10 @@ msgstr "미스테이킹"
 msgid "Deposit detected and processing..."
 msgstr "입금이 감지되어 처리 중..."
 
+#. placeholder {0}: tags.length
+msgid "Show all {0} tags"
+msgstr "태그 {0}개 모두 보기"
+
 #. placeholder {0}: shares.count
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
 msgid "# share"
@@ -2668,6 +2672,9 @@ msgstr "BTC 선물 미결제약정"
 msgid "Full screen"
 msgstr "전체 화면"
 
+msgid "Tags"
+msgstr "태그"
+
 msgid "Continue with Google"
 msgstr "Google로 계속하기"
 
@@ -2784,6 +2791,10 @@ msgstr "불러오는 중…"
 
 msgid "Confirming..."
 msgstr "확인 중..."
+
+#. placeholder {0}: cards.length
+msgid "{0} cards, scroll sideways"
+msgstr "카드 {0}개, 옆으로 스크롤"
 
 msgid "Deploy a new contract"
 msgstr "새 컨트랙트 배포"

@@ -4428,6 +4428,10 @@ msgstr "Not staked"
 msgid "Last {fills} fills since {date}"
 msgstr "Last {fills} fills since {date}"
 
+#. placeholder {0}: tags.length
+msgid "Show all {0} tags"
+msgstr "Show all {0} tags"
+
 #. placeholder {0}: removeTrailingZeros(toFixedTrimmed(+trade.size, 2))
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
 msgid "# share"
@@ -6562,6 +6566,9 @@ msgstr "Hide far orders"
 msgid "Platform filter"
 msgstr "Platform filter"
 
+msgid "Tags"
+msgstr "Tags"
+
 msgid "Chain filter"
 msgstr "Chain filter"
 
@@ -6884,6 +6891,10 @@ msgstr "Confirming..."
 
 msgid "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
 msgstr "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
+
+#. placeholder {0}: cards.length
+msgid "{0} cards, scroll sideways"
+msgstr "{0} cards, scroll sideways"
 
 msgid "Deploy a new contract"
 msgstr "Deploy a new contract"

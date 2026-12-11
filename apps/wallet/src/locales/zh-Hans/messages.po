@@ -1727,6 +1727,10 @@ msgstr "未质押"
 msgid "Deposit detected and processing..."
 msgstr "已检测到充值，处理中..."
 
+#. placeholder {0}: tags.length
+msgid "Show all {0} tags"
+msgstr "显示全部 {0} 个标签"
+
 #. placeholder {0}: shares.count
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
 msgid "# share"
@@ -2668,6 +2672,9 @@ msgstr "BTC 期货持仓量"
 msgid "Full screen"
 msgstr "全屏"
 
+msgid "Tags"
+msgstr "标签"
+
 msgid "Continue with Google"
 msgstr "使用 Google 继续"
 
@@ -2784,6 +2791,10 @@ msgstr "加载中…"
 
 msgid "Confirming..."
 msgstr "确认中..."
+
+#. placeholder {0}: cards.length
+msgid "{0} cards, scroll sideways"
+msgstr "{0} 张卡片，可横向滑动"
 
 msgid "Deploy a new contract"
 msgstr "部署新合约"

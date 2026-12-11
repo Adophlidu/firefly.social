@@ -1180,6 +1180,10 @@ msgstr "查一下 \"uni\" 的 TVL。"
 msgid "Not staked"
 msgstr "未质押"
 
+#. placeholder {0}: tags.length
+msgid "Show all {0} tags"
+msgstr "显示全部 {0} 个标签"
+
 msgid "Days"
 msgstr "天"
 
@@ -1765,6 +1769,9 @@ msgstr "本月 Polymarket 收益榜"
 msgid "No history, memory, or wallet."
 msgstr "不使用历史记录、记忆或钱包。"
 
+msgid "Tags"
+msgstr "标签"
+
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "当前锁仓价值最高的 10 个 DeFi 协议。"
 
@@ -1847,6 +1854,10 @@ msgstr "现在 TVL 最高的 10 个 DeFi 协议是哪些？"
 
 msgid "Gas at most"
 msgstr "最高 Gas"
+
+#. placeholder {0}: cards.length
+msgid "{0} cards, scroll sideways"
+msgstr "{0} 张卡片，可横向滑动"
 
 msgid "Deploy a new contract"
 msgstr "部署新合约"

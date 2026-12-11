@@ -1188,6 +1188,10 @@ msgstr "Check the TVL of \"uni\"."
 msgid "Not staked"
 msgstr "Not staked"
 
+#. placeholder {0}: tags.length
+msgid "Show all {0} tags"
+msgstr "Show all {0} tags"
+
 msgid "Days"
 msgstr "Days"
 
@@ -1778,6 +1782,9 @@ msgstr "This month's top Polymarket earners"
 msgid "No history, memory, or wallet."
 msgstr "No history, memory, or wallet."
 
+msgid "Tags"
+msgstr "Tags"
+
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "The 10 DeFi protocols holding the most value right now."
 
@@ -1861,6 +1868,10 @@ msgstr "Which 10 DeFi protocols have the highest TVL right now?"
 
 msgid "Gas at most"
 msgstr "Gas at most"
+
+#. placeholder {0}: cards.length
+msgid "{0} cards, scroll sideways"
+msgstr "{0} cards, scroll sideways"
 
 msgid "Deploy a new contract"
 msgstr "Deploy a new contract"

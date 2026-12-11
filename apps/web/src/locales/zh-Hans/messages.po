@@ -4407,6 +4407,10 @@ msgstr "未质押"
 msgid "Last {fills} fills since {date}"
 msgstr "自 {date} 以来最近 {fills} 笔成交"
 
+#. placeholder {0}: tags.length
+msgid "Show all {0} tags"
+msgstr "显示全部 {0} 个标签"
+
 #. placeholder {0}: removeTrailingZeros(toFixedTrimmed(+trade.size, 2))
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
 msgid "# share"
@@ -6527,6 +6531,9 @@ msgstr "隐藏远离价格的挂单"
 msgid "Platform filter"
 msgstr "平台筛选"
 
+msgid "Tags"
+msgstr "标签"
+
 msgid "Chain filter"
 msgstr "链"
 
@@ -6845,6 +6852,10 @@ msgstr "确认中..."
 
 msgid "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
 msgstr "若包含可中止的代码，代币可能无法买卖（欺诈风险）。"
+
+#. placeholder {0}: cards.length
+msgid "{0} cards, scroll sideways"
+msgstr "{0} 张卡片，可横向滑动"
 
 msgid "Deploy a new contract"
 msgstr "部署新合约"

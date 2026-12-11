@@ -1727,6 +1727,10 @@ msgstr "未ステーキング"
 msgid "Deposit detected and processing..."
 msgstr "入金を検出し、処理中..."
 
+#. placeholder {0}: tags.length
+msgid "Show all {0} tags"
+msgstr "{0} 件のタグをすべて表示"
+
 #. placeholder {0}: shares.count
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
 msgid "# share"
@@ -2668,6 +2672,9 @@ msgstr "BTC 先物の建玉"
 msgid "Full screen"
 msgstr "全画面表示"
 
+msgid "Tags"
+msgstr "タグ"
+
 msgid "Continue with Google"
 msgstr "Googleで続ける"
 
@@ -2784,6 +2791,10 @@ msgstr "読み込み中…"
 
 msgid "Confirming..."
 msgstr "確認中..."
+
+#. placeholder {0}: cards.length
+msgid "{0} cards, scroll sideways"
+msgstr "{0} 枚のカード、横にスクロール"
 
 msgid "Deploy a new contract"
 msgstr "新しいコントラクトをデプロイ"

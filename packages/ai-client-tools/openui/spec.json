@@ -2,7 +2,7 @@
     "root": "Box",
     "components": {
         "Box": {
-            "signature": "Box(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | BarList | Countdown | Checklist | CopyBlock | Card | Row | Col | Collapsible | Tabs)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Box(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | BarList | Countdown | Checklist | CopyBlock | Quote | TagGroup | Card | Row | Col | Collapsible | Tabs | Carousel)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "The root of every block. Stacks its children vertically; `align` places them on the horizontal axis."
         },
         "Row": {
@@ -10,7 +10,7 @@
             "description": "Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values, or 2 cards: a third card does not fit on the line."
         },
         "Col": {
-            "signature": "Col(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | BarList | Countdown | Checklist | CopyBlock | Collapsible)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Col(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | BarList | Countdown | Checklist | CopyBlock | Quote | TagGroup | Collapsible)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "Stacks its children vertically inside a Row: one column of a side-by-side comparison."
         },
         "Title": {
@@ -26,7 +26,7 @@
             "description": "One small secondary line under a Title or Text: the breakdown, unit or qualifier. Plain text. Use size \"xs\" for metadata such as the data source or an as-of date."
         },
         "Card": {
-            "signature": "Card(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | BarList | Countdown | Checklist | CopyBlock | Collapsible)[])",
+            "signature": "Card(children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | BarList | Countdown | Checklist | CopyBlock | Quote | TagGroup | Collapsible)[])",
             "description": "Groups a few layout nodes into one unit: a title, a line of Stats, a Badge. No border or fill — it sits flush with the reply. Holds layout nodes only, never an entity card. Put two in a Row to compare two things."
         },
         "Stats": {
@@ -102,11 +102,11 @@
             "description": "Two to four views of the same question, one shown at a time: the same metrics on ETH, Base and Solana, or price, on-chain and sentiment views of one token. Each TabItem holds what a Box would. Use it instead of a long reply that lists every view; never for a single view."
         },
         "TabItem": {
-            "signature": "TabItem(label: string, children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | BarList | Countdown | Checklist | CopyBlock | Collapsible | Card | Row)[])",
+            "signature": "TabItem(label: string, children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | PostDraft | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | BarList | Countdown | Checklist | CopyBlock | Quote | TagGroup | Collapsible | Card | Row | Carousel)[])",
             "description": "One view of Tabs: a label of one to three words, such as a chain name or \"On-chain\", and the nodes shown when it is selected."
         },
         "Collapsible": {
-            "signature": "Collapsible(title: string, children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | BarList | Countdown | Checklist | CopyBlock)[], open?: boolean)",
+            "signature": "Collapsible(title: string, children: (Title | Text | Caption | Badge | Progress | Stack | Range | Link | Stats | KeyValue | Timeline | List | Callout | Table | Gauge | Divider | ActionChips | Sources | BarList | Countdown | Checklist | CopyBlock | Quote | TagGroup)[], open?: boolean)",
             "description": "A titled section that starts folded: the reader opens it for detail most do not need first, such as the calculation behind a number, the full risk terms or the on-chain evidence. `title` says what is inside. Set `open` to true only when the detail matters as much as the summary. Several in a row make an accordion."
         },
         "ActionChips": {
@@ -136,6 +136,18 @@
         "CopyBlock": {
             "signature": "CopyBlock(text: string, title?: string)",
             "description": "A block of text the reader will paste somewhere, with a copy button: a command, a contract snippet, JSON, a config or an address list. `text` keeps its line breaks and is shown as is, in monospace. `title` names what it is, such as \"Install\" or \"ABI\". Long text starts folded. Use KeyValueItem with copy for a single value in a list of facts."
+        },
+        "Quote": {
+            "signature": "Quote(text: string, source?: string, time?: string, url?: string)",
+            "description": "A sentence or two quoted word for word from a tool result: the key line of a research note, an announcement or a representative post. `source` is who said or published it, `time` when, as written in the result (such as \"Dec 10, 2026\"), and `url` its https link. Up to 400 characters. Use it for the words themselves; use Text for your own summary and Callout for a warning."
+        },
+        "TagGroup": {
+            "signature": "TagGroup(tags: {label: string, tone?: \"neutral\" | \"success\" | \"danger\" | \"warning\"}[], max?: number)",
+            "description": "A wrapping row of short tags: the categories of a project, the risk flags of a contract, related concepts or narratives. Up to 20 tags of one to three words each; `tone` tints one the way Badge does: success is good, danger is bad, warning needs care. `max` is how many show before a \"+N\" button that reveals the rest, 6 when left out. Use Badge for a single verdict."
+        },
+        "Carousel": {
+            "signature": "Carousel(children: Card[])",
+            "description": "Three to eight Cards in one line the reader scrolls sideways, the next one peeking in: several options, pools or events of the same kind, each a Card with the same few nodes. It keeps the reply short on a phone where a Row would stack them. Holds Cards only, never an entity card; use EntityList for a list of entities and a Row for two Cards."
         },
         "TokenCard": {
             "signature": "TokenCard(coingecko_id?: string, chain_id?: number, address?: string, symbol?: string)",
@@ -243,7 +255,10 @@
                 "BarList",
                 "Countdown",
                 "Checklist",
-                "CopyBlock"
+                "CopyBlock",
+                "Quote",
+                "TagGroup",
+                "Carousel"
             ]
         },
         {
@@ -378,6 +393,15 @@
             "CopyBlock": {
                 "$ref": "#/$defs/CopyBlock"
             },
+            "Quote": {
+                "$ref": "#/$defs/Quote"
+            },
+            "TagGroup": {
+                "$ref": "#/$defs/TagGroup"
+            },
+            "Carousel": {
+                "$ref": "#/$defs/Carousel"
+            },
             "TokenCard": {
                 "$ref": "#/$defs/TokenCard"
             },
@@ -465,6 +489,9 @@
             "Countdown",
             "Checklist",
             "CopyBlock",
+            "Quote",
+            "TagGroup",
+            "Carousel",
             "TokenCard",
             "PriceChart",
             "PerpsCard",
@@ -610,6 +637,12 @@
                                     "$ref": "#/$defs/CopyBlock"
                                 },
                                 {
+                                    "$ref": "#/$defs/Quote"
+                                },
+                                {
+                                    "$ref": "#/$defs/TagGroup"
+                                },
+                                {
                                     "$ref": "#/$defs/Card"
                                 },
                                 {
@@ -623,6 +656,9 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Tabs"
+                                },
+                                {
+                                    "$ref": "#/$defs/Carousel"
                                 }
                             ]
                         }
@@ -1912,6 +1948,65 @@
                 "additionalProperties": false,
                 "description": "A block of text the reader will paste somewhere, with a copy button: a command, a contract snippet, JSON, a config or an address list. `text` keeps its line breaks and is shown as is, in monospace. `title` names what it is, such as \"Install\" or \"ABI\". Long text starts folded. Use KeyValueItem with copy for a single value in a list of facts."
             },
+            "Quote": {
+                "type": "object",
+                "properties": {
+                    "text": {
+                        "type": "string"
+                    },
+                    "source": {
+                        "type": "string"
+                    },
+                    "time": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "text"
+                ],
+                "additionalProperties": false,
+                "description": "A sentence or two quoted word for word from a tool result: the key line of a research note, an announcement or a representative post. `source` is who said or published it, `time` when, as written in the result (such as \"Dec 10, 2026\"), and `url` its https link. Up to 400 characters. Use it for the words themselves; use Text for your own summary and Callout for a warning."
+            },
+            "TagGroup": {
+                "type": "object",
+                "properties": {
+                    "tags": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "label": {
+                                    "type": "string"
+                                },
+                                "tone": {
+                                    "type": "string",
+                                    "enum": [
+                                        "neutral",
+                                        "success",
+                                        "danger",
+                                        "warning"
+                                    ]
+                                }
+                            },
+                            "required": [
+                                "label"
+                            ],
+                            "additionalProperties": false
+                        }
+                    },
+                    "max": {
+                        "type": "number"
+                    }
+                },
+                "required": [
+                    "tags"
+                ],
+                "additionalProperties": false,
+                "description": "A wrapping row of short tags: the categories of a project, the risk flags of a contract, related concepts or narratives. Up to 20 tags of one to three words each; `tone` tints one the way Badge does: success is good, danger is bad, warning needs care. `max` is how many show before a \"+N\" button that reveals the rest, 6 when left out. Use Badge for a single verdict."
+            },
             "Card": {
                 "type": "object",
                 "properties": {
@@ -1984,6 +2079,12 @@
                                 },
                                 {
                                     "$ref": "#/$defs/CopyBlock"
+                                },
+                                {
+                                    "$ref": "#/$defs/Quote"
+                                },
+                                {
+                                    "$ref": "#/$defs/TagGroup"
                                 },
                                 {
                                     "$ref": "#/$defs/Collapsible"
@@ -2073,6 +2174,12 @@
                                 },
                                 {
                                     "$ref": "#/$defs/CopyBlock"
+                                },
+                                {
+                                    "$ref": "#/$defs/Quote"
+                                },
+                                {
+                                    "$ref": "#/$defs/TagGroup"
                                 }
                             ]
                         }
@@ -2325,6 +2432,12 @@
                                     "$ref": "#/$defs/CopyBlock"
                                 },
                                 {
+                                    "$ref": "#/$defs/Quote"
+                                },
+                                {
+                                    "$ref": "#/$defs/TagGroup"
+                                },
+                                {
                                     "$ref": "#/$defs/Collapsible"
                                 }
                             ]
@@ -2489,6 +2602,12 @@
                                     "$ref": "#/$defs/CopyBlock"
                                 },
                                 {
+                                    "$ref": "#/$defs/Quote"
+                                },
+                                {
+                                    "$ref": "#/$defs/TagGroup"
+                                },
+                                {
                                     "$ref": "#/$defs/Collapsible"
                                 },
                                 {
@@ -2496,6 +2615,9 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Row"
+                                },
+                                {
+                                    "$ref": "#/$defs/Carousel"
                                 }
                             ]
                         }
@@ -2507,6 +2629,22 @@
                 ],
                 "additionalProperties": false,
                 "description": "One view of Tabs: a label of one to three words, such as a chain name or \"On-chain\", and the nodes shown when it is selected."
+            },
+            "Carousel": {
+                "type": "object",
+                "properties": {
+                    "children": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/$defs/Card"
+                        }
+                    }
+                },
+                "required": [
+                    "children"
+                ],
+                "additionalProperties": false,
+                "description": "Three to eight Cards in one line the reader scrolls sideways, the next one peeking in: several options, pools or events of the same kind, each a Card with the same few nodes. It keeps the reply short on a phone where a Row would stack them. Holds Cards only, never an entity card; use EntityList for a list of entities and a Row for two Cards."
             }
         }
     },

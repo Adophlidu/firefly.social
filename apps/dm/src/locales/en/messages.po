@@ -983,6 +983,10 @@ msgstr "Try another name or start a new conversation."
 msgid "Not staked"
 msgstr "Not staked"
 
+#. placeholder {0}: tags.length
+msgid "Show all {0} tags"
+msgstr "Show all {0} tags"
+
 msgid "Days"
 msgstr "Days"
 
@@ -1449,6 +1453,9 @@ msgstr "BTC Futures Open Interest"
 msgid "Full screen"
 msgstr "Full screen"
 
+msgid "Tags"
+msgstr "Tags"
+
 msgid "Continue with Google"
 msgstr "Continue with Google"
 
@@ -1517,6 +1524,10 @@ msgstr "Requests"
 
 msgid "Gas at most"
 msgstr "Gas at most"
+
+#. placeholder {0}: cards.length
+msgid "{0} cards, scroll sideways"
+msgstr "{0} cards, scroll sideways"
 
 msgid "Deploy a new contract"
 msgstr "Deploy a new contract"

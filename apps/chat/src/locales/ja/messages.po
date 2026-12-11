@@ -1180,6 +1180,10 @@ msgstr "「uni」の TVL を確認。"
 msgid "Not staked"
 msgstr "未ステーキング"
 
+#. placeholder {0}: tags.length
+msgid "Show all {0} tags"
+msgstr "{0} 件のタグをすべて表示"
+
 msgid "Days"
 msgstr "日"
 
@@ -1765,6 +1769,9 @@ msgstr "今月の Polymarket 稼ぎ頭"
 msgid "No history, memory, or wallet."
 msgstr "履歴、メモリ、ウォレットは使用されません。"
 
+msgid "Tags"
+msgstr "タグ"
+
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "現在最も多くの資産がロックされている DeFi プロトコル トップ 10。"
 
@@ -1847,6 +1854,10 @@ msgstr "現在 TVL が最も高い DeFi プロトコル 10 個はどれですか
 
 msgid "Gas at most"
 msgstr "ガス上限"
+
+#. placeholder {0}: cards.length
+msgid "{0} cards, scroll sideways"
+msgstr "{0} 枚のカード、横にスクロール"
 
 msgid "Deploy a new contract"
 msgstr "新しいコントラクトをデプロイ"

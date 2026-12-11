@@ -1727,6 +1727,10 @@ msgstr "未質押"
 msgid "Deposit detected and processing..."
 msgstr "已偵測到充值，處理中..."
 
+#. placeholder {0}: tags.length
+msgid "Show all {0} tags"
+msgstr "顯示全部 {0} 個標籤"
+
 #. placeholder {0}: shares.count
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
 msgid "# share"
@@ -2668,6 +2672,9 @@ msgstr "BTC 期貨持倉量"
 msgid "Full screen"
 msgstr "全螢幕"
 
+msgid "Tags"
+msgstr "標籤"
+
 msgid "Continue with Google"
 msgstr "使用 Google 繼續"
 
@@ -2784,6 +2791,10 @@ msgstr "載入中…"
 
 msgid "Confirming..."
 msgstr "確認中..."
+
+#. placeholder {0}: cards.length
+msgid "{0} cards, scroll sideways"
+msgstr "{0} 張卡片，可橫向滑動"
 
 msgid "Deploy a new contract"
 msgstr "部署新合約"

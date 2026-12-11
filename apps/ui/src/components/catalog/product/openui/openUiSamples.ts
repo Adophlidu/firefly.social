@@ -436,6 +436,26 @@ const COPY_BLOCK = `root = Box([a, b])
 a = CopyBlock("pnpm add @dimensiondev/ui", "Install")
 b = CopyBlock("{\\n  \\"chainId\\": 8453,\\n  \\"rpc\\": \\"https://mainnet.base.org\\",\\n  \\"explorer\\": \\"https://basescan.org\\",\\n  \\"contracts\\": {\\n    \\"usdc\\": \\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\\",\\n    \\"weth\\": \\"0x4200000000000000000000000000000000000006\\",\\n    \\"aero\\": \\"0x940181a94A35A4569E4529A3CDfB74e38FD98631\\",\\n    \\"cbbtc\\": \\"0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf\\",\\n    \\"morpho\\": \\"0xBAa5CC21fd487B8Fcc2F632f3F4E8D37262a0842\\"\\n  },\\n  \\"blockTime\\": 2,\\n  \\"finality\\": \\"~2s soft, ~13min L1\\"\\n}", "Base network config")`;
 
+const QUOTE = `root = Box([t, q, p])
+t = Text("The Fed held rates and signalled fewer cuts next year.", "semibold")
+q = Quote("Participants generally expected that it would be appropriate to move more cautiously in adjusting the policy rate.", "FOMC minutes", "Dec 10, 2026", "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261210.htm")
+p = Quote("Fewer cuts is already priced in; the dollar barely moved.", "@macro_alice on Farcaster")`;
+
+const TAG_GROUP = `root = Box([h, g, r, f])
+h = Text("Aerodrome (AERO)", "semibold")
+g = TagGroup([{label: "DEX"}, {label: "Base"}, {label: "ve(3,3)"}, {label: "Liquidity hub"}, {label: "Bribes"}, {label: "Velodrome fork"}, {label: "Stablecoin pools"}, {label: "Emissions"}, {label: "Governance"}], 5)
+r = Text("Risk flags", "medium", "secondary")
+f = TagGroup([{label: "Audited", tone: "success"}, {label: "High emissions", tone: "warning"}, {label: "Admin can pause", tone: "danger"}])`;
+
+const CAROUSEL = `root = Box([h, c])
+h = Text("USDC yields on Base", "semibold")
+c = Carousel([a, b, d, e, f])
+a = Card([Title("8.4%", "lg"), Caption("Aerodrome USDC/USDbC"), Badge("Highest", "success")])
+b = Card([Title("6.1%", "lg"), Caption("Morpho Steakhouse vault"), Badge("Curated")])
+d = Card([Title("5.2%", "lg"), Caption("Aave v3 supply"), Badge("Blue chip")])
+e = Card([Title("4.8%", "lg"), Caption("Moonwell supply"), Badge("Rewards ending", "warning")])
+f = Card([Title("4.1%", "lg"), Caption("Compound v3"), Badge("Low utilisation")])`;
+
 export const OPENUI_PROGRAMS = {
     headline: HEADLINE,
     textStyles: TEXT_STYLES,
@@ -489,6 +509,9 @@ export const OPENUI_PROGRAMS = {
     countdown: COUNTDOWN,
     checklist: CHECKLIST,
     copyBlock: COPY_BLOCK,
+    quote: QUOTE,
+    tagGroup: TAG_GROUP,
+    carousel: CAROUSEL,
 } as const;
 
 /** Whole replies, as the agent streams them. */
@@ -597,6 +620,9 @@ ${fence(SOURCES)}`,
     countdown: fence(COUNTDOWN),
     checklist: fence(CHECKLIST),
     copyBlock: fence(COPY_BLOCK),
+    quote: fence(QUOTE),
+    tagGroup: fence(TAG_GROUP),
+    carousel: fence(CAROUSEL),
     recipeCompare: `Base pays the most on stablecoins right now, with less depth behind it.
 
 ${fence(RECIPE_COMPARE)}`,
