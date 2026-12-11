@@ -1,3 +1,191 @@
+/* Same faces and weight range as the HTML demo (Archivo Black + Space Grotesk VF).
+   `block` avoids a system-font flash; FontGate keeps the deck hidden until load. */
+@font-face {
+    font-family: 'AB';
+    src: url('./fonts/AB.ttf') format('truetype');
+    font-display: block;
+}
+@font-face {
+    font-family: 'SG';
+    src: url('./fonts/SG.ttf') format('truetype');
+    font-weight: 300 700;
+    font-display: block;
+}
+
+.font-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #fff;
+    /* System faces only — custom fonts are not ready yet. */
+    font-family: 'Arial Black', Impact, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    background-color: #0b0620;
+    background-image:
+        radial-gradient(circle at 20% 10%, #2a1466 0, transparent 45%),
+        radial-gradient(circle at 85% 90%, #4a0f5a 0, transparent 45%);
+}
+.font-gate:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1.5px, transparent 2px);
+    background-size: 26px 26px;
+    pointer-events: none;
+}
+.font-gate-card {
+    position: relative;
+    z-index: 2;
+    width: min(320px, calc(100vw - 48px));
+    padding: 36px 28px 28px;
+    text-align: center;
+    background: var(--blue);
+    border: 3px solid var(--ink);
+    border-radius: 28px;
+    box-shadow: 8px 8px 0 var(--ink);
+}
+.font-gate-card:before {
+    content: '';
+    position: absolute;
+    right: -70px;
+    top: -80px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: var(--yellow);
+    pointer-events: none;
+}
+.font-gate-card:after {
+    content: '';
+    position: absolute;
+    left: -90px;
+    bottom: -100px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: var(--pink);
+    pointer-events: none;
+}
+.font-gate-year-wrap {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+}
+.font-gate-year {
+    position: relative;
+    z-index: 1;
+    font-size: 92px;
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+    color: var(--yellow);
+    text-shadow: 5px 5px 0 var(--ink);
+}
+.font-gate-hat {
+    position: absolute;
+    width: 88px;
+    right: -28px;
+    top: -18px;
+    z-index: 2;
+    transform-origin: 50% 100%;
+}
+.font-gate-label {
+    position: relative;
+    z-index: 1;
+    margin-top: 18px;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    font-weight: 900;
+}
+.font-gate-label span {
+    color: var(--yellow);
+}
+.font-gate-pill {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    margin-top: 14px;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 2.5px solid var(--ink);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: 3px 3px 0 var(--ink);
+}
+.font-gate-bar {
+    position: relative;
+    z-index: 1;
+    margin: 22px auto 0;
+    width: 100%;
+    height: 14px;
+    border-radius: 999px;
+    background: rgba(18, 10, 42, 0.35);
+    border: 2.5px solid var(--ink);
+    overflow: hidden;
+    box-shadow: 3px 3px 0 var(--ink);
+}
+.font-gate-bar i {
+    display: block;
+    height: 100%;
+    width: 40%;
+    border-radius: inherit;
+    background: var(--yellow);
+    animation: font-gate-slide 1.1s ease-in-out infinite;
+}
+.font-gate-hint {
+    position: relative;
+    z-index: 1;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0.9;
+}
+.font-gate-snow {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+.font-gate-snow span {
+    position: absolute;
+    top: -24px;
+    font-size: 18px;
+    opacity: 0.85;
+    animation: font-gate-fall linear infinite;
+}
+@keyframes font-gate-slide {
+    0% {
+        transform: translateX(-120%);
+    }
+    100% {
+        transform: translateX(320%);
+    }
+}
+@keyframes font-gate-fall {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(110vh);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .font-gate-bar i,
+    .font-gate-snow span,
+    .font-gate-hat {
+        animation: none !important;
+    }
+    .font-gate-bar i {
+        width: 55%;
+        transform: none;
+    }
+}
+
 :root {
     --pink: #ff3d9a;
     --pink2: #ff7ac6;
@@ -13,8 +201,8 @@
     --ink: #120a2a;
     --red: #e8263b;
     --hatred: #f0353f;
-    --num: var(--font-ab-nf), 'Arial Black', Impact, sans-serif;
-    --sans: var(--font-sg-nf), 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    --num: 'AB', 'Arial Black', 'Noto Sans CJK SC', Impact, sans-serif;
+    --sans: 'SG', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
 }
 * {
     box-sizing: border-box;
