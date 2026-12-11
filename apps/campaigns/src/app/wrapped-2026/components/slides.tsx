@@ -92,9 +92,7 @@ export const SlideCover = memo(function SlideCover({ active, prev }: SlideState)
                 </>
             }
         >
-            <div className="wrapped-label a1">
-                {t.rich('cover.brand', { wrapped: renderSpan })}
-            </div>
+            <div className="wrapped-label a1">{t.rich('cover.brand', { wrapped: renderSpan })}</div>
             <div className="cover-year-wrap pop">
                 <div className="cover-year">{data.year}</div>
                 <ChristmasHat className="cover-hat" />
