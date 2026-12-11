@@ -56,22 +56,26 @@ function NoPredictions() {
 }
 
 /**
- * 24hr-volume-ordered gamma events for a Crypto tab (matches Polymarket's default `volume24hr`
- * sort). Period/topic tabs intersect their tag with the `crypto` tag server-side (`tagIds` +
- * `tag_match=all`, e.g. crypto ∩ monthly); Quick Buy fetches a period tag (`tagSlug`) and passes a
- * `transform` that filters to BTC/ETH/SOL and coin-sorts. All fetches are active-only.
+ * Active-only gamma events for a Crypto tab. Non-Quick-Buy tabs default to 24hr-volume descending
+ * (matching Polymarket's `volume24hr` sort) with `tag_match=all` (crypto ∩ period) or `any` (topic
+ * unions); Quick Buy sorts by `endDate` ascending so live windows always lead even at zero volume,
+ * and filters/sorts to BTC/ETH/SOL via `transform`.
  */
 const CryptoGammaEventsList = memo<{
-    /** Single period tag (Quick Buy). Mutually exclusive with {@link tagIds}. */
-    tagSlug?: string;
     /** Tag IDs to fetch (`tag_id=…` repeated). */
-    tagIds?: number[];
+    tagIds: number[];
     /** How to combine {@link tagIds}: `'all'` (AND) for crypto∩tag, `'any'` (OR) for topic unions. */
     tagMatch?: 'all' | 'any';
+    /** Gamma sort field. Defaults to `'volume24hr'`. */
+    order?: string;
+    /** Sort direction for {@link order}. Defaults to `false` (descending). */
+    ascending?: boolean;
     /** Drop events whose endDate passed (zombie recurring markets) via `end_date_min=now`. */
     liveOnly?: boolean;
-    /** Tag IDs to exclude (`exclude_tag_id`) — Pre-Market excludes `ipos`. */
+    /** Tag IDs to exclude (`exclude_tag_id`) — Pre-Market excludes `ipos`, Quick Buy excludes `etf`. */
     excludeTagIds?: number[];
+    /** Periodic refetch interval in ms (Quick Buy refreshes short windows as they roll over). */
+    refetchInterval?: number;
     transform?: GammaTransform;
     /**
      * Paging stop condition over all events fetched so far (Quick Buy): once every coin has a
@@ -81,11 +85,13 @@ const CryptoGammaEventsList = memo<{
     isPagingComplete?: (allEvents: PolymarketEventListData[]) => boolean;
     listKeySuffix: string;
 }>(function CryptoGammaEventsList({
-    tagSlug,
     tagIds,
     tagMatch = 'all',
+    order = 'volume24hr',
+    ascending = false,
     liveOnly,
     excludeTagIds,
+    refetchInterval,
     transform,
     isPagingComplete,
     listKeySuffix,
@@ -93,37 +99,18 @@ const CryptoGammaEventsList = memo<{
     const locale = useLocale();
     const fireflyAccountId = useFireflyAccountId();
     const queryResult = useSuspenseInfiniteQuery({
-        queryKey: [
-            'prediction',
-            'category',
-            'crypto',
-            'gamma',
-            listKeySuffix,
-            tagIds ?? tagSlug ?? null,
-            locale,
-            fireflyAccountId,
-        ],
+        queryKey: ['prediction', 'category', 'crypto', 'gamma', listKeySuffix, tagIds, locale, fireflyAccountId],
         queryFn: ({ pageParam }) =>
-            getGammaEventsWithBookmarkStatus(
-                tagIds
-                    ? {
-                          tag_id: tagIds,
-                          tag_match: tagMatch,
-                          offset: pageParam,
-                          order: 'volume24hr',
-                          locale,
-                          ...(liveOnly ? { end_date_min: new Date().toISOString() } : {}),
-                          ...(excludeTagIds?.length ? { exclude_tag_id: excludeTagIds } : {}),
-                      }
-                    : {
-                          tag_slug: tagSlug!,
-                          offset: pageParam,
-                          order: 'volume24hr',
-                          locale,
-                          ...(liveOnly ? { end_date_min: new Date().toISOString() } : {}),
-                          ...(excludeTagIds?.length ? { exclude_tag_id: excludeTagIds } : {}),
-                      },
-            ),
+            getGammaEventsWithBookmarkStatus({
+                tag_id: tagIds,
+                tag_match: tagMatch,
+                offset: pageParam,
+                order,
+                ascending,
+                locale,
+                ...(liveOnly ? { end_date_min: new Date().toISOString() } : {}),
+                ...(excludeTagIds?.length ? { exclude_tag_id: excludeTagIds } : {}),
+            }),
         initialPageParam: 0,
         getNextPageParam: (lastPage, allPages, lastPageParam) => {
             if (lastPage.length < GAMMA_EVENTS_PAGE_SIZE) return undefined;
@@ -137,9 +124,7 @@ const CryptoGammaEventsList = memo<{
             );
             return transform ? transform(flattened) : flattened;
         },
-        // Quick Buy (tagSlug mode) shows collapsed short-period windows (5m/15m roll over fast) —
-        // refresh so a rolled-over window swaps to the next one without a manual reload.
-        ...(tagSlug ? { refetchInterval: 60_000 } : {}),
+        ...(refetchInterval ? { refetchInterval } : {}),
     });
 
     // Quick Buy filters to BTC/ETH/SOL in `select`, so a raw gamma page can yield zero kept items
@@ -218,7 +203,7 @@ const CryptoAllEventsList = memo(function CryptoAllEventsList() {
 
 /**
  * Branches on the active Crypto secondary:
- * - `quick-buy` → period tag, filtered to BTC/ETH/SOL and coin-priority sorted.
+ * - `quick-buy` → crypto ∩ period tag (earliest-ending first), filtered to BTC/ETH/SOL and coin-priority sorted.
  * - `all` → the `crypto` event-list (volume-ordered).
  * - others (weekly/monthly/…) → crypto ∩ their tag (server-side intersection), volume-ordered.
  * Each item renders with the existing `PredictionPolymarketListItem` (no cell changes this PR).
@@ -232,12 +217,18 @@ export const PredictionCategoryCryptoPropsList = memo<Props>(function Prediction
         if (!period) return <NoPredictions />;
         return (
             <CryptoGammaEventsList
-                tagSlug={period.tagSlug}
+                tagIds={period.tagIds}
+                // Order by earliest endDate instead of volume24hr: gamma breaks zero-volume ties
+                // by newest id (markets ~24h ahead), so quiet current windows for ETH/SOL were
+                // buried behind tomorrow's windows and stopped paging early.
+                order="endDate"
+                ascending
                 // Server-side zombie filter (short-period tags are full of past windows) — the
                 // client-side isQuickBuyEventLive equivalent; bounds both paging depth and the 60s
                 // all-pages refetch cost.
                 liveOnly
                 excludeTagIds={[CRYPTO_ETF_TAG_ID]}
+                refetchInterval={60_000}
                 transform={filterAndSortCryptoQuickBuyEvents}
                 isPagingComplete={hasAllQuickBuyCoins}
                 listKeySuffix={`${CRYPTO_QUICK_BUY_SLUG}:${periodSlug}`}

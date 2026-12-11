@@ -82,6 +82,12 @@ export interface CryptoCategoryPeriodConfig {
     mobileLabel: string;
     /** Polymarket tag slug for the period. */
     tagSlug: string;
+    /**
+     * Polymarket tag IDs (`[CRYPTO_TAG_ID, <periodTagId>]`) intersected server-side via
+     * `tag_match=all` so non-crypto markets (stocks/commodities sharing 15m/1h/daily) don't crowd
+     * out crypto events when paging earliest-ending windows.
+     */
+    tagIds: number[];
 }
 
 /**
@@ -144,14 +150,15 @@ export const CRYPTO_SECONDARY_CATEGORIES: readonly CryptoCategorySecondaryConfig
 ];
 
 /**
- * Quick Buy periods (3rd level), default = `1h`. All tag slugs confirmed live against gamma-api.
+ * Quick Buy periods (3rd level), default = `1h`. Tag slugs and IDs confirmed live against
+ * gamma-api: 5M(102892), 15M(102467), 1H(102175), 4h(102531), daily(102281).
  */
 export const CRYPTO_QUICK_BUY_PERIODS: readonly CryptoCategoryPeriodConfig[] = [
-    { slug: '5m', label: '5 Min', mobileLabel: '5m', tagSlug: '5m' },
-    { slug: '15m', label: '15 Min', mobileLabel: '15m', tagSlug: '15m' },
-    { slug: '1h', label: '1 Hour', mobileLabel: '1hr', tagSlug: '1h' },
-    { slug: '4h', label: '4 Hours', mobileLabel: '4hrs', tagSlug: '4h' },
-    { slug: 'daily', label: 'Daily', mobileLabel: 'Daily', tagSlug: 'daily' },
+    { slug: '5m', label: '5 Min', mobileLabel: '5m', tagSlug: '5m', tagIds: [CRYPTO_TAG_ID, 102892] },
+    { slug: '15m', label: '15 Min', mobileLabel: '15m', tagSlug: '15m', tagIds: [CRYPTO_TAG_ID, 102467] },
+    { slug: '1h', label: '1 Hour', mobileLabel: '1hr', tagSlug: '1h', tagIds: [CRYPTO_TAG_ID, 102175] },
+    { slug: '4h', label: '4 Hours', mobileLabel: '4hrs', tagSlug: '4h', tagIds: [CRYPTO_TAG_ID, 102531] },
+    { slug: 'daily', label: 'Daily', mobileLabel: 'Daily', tagSlug: 'daily', tagIds: [CRYPTO_TAG_ID, 102281] },
 ];
 
 export function getCryptoSecondaryCategory(slug: string): CryptoCategorySecondaryConfig | undefined {

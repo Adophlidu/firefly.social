@@ -56,6 +56,16 @@ describe('cryptoCategoryConfig', () => {
             expect(getCryptoPeriod('5m')?.tagSlug).toBe('5m');
             expect(getCryptoPeriod('daily')?.tagSlug).toBe('daily');
         });
+
+        it('intersects crypto (21) with each confirmed period tag ID', () => {
+            expect(CRYPTO_QUICK_BUY_PERIODS.map((p) => [p.slug, p.tagIds])).toEqual([
+                ['5m', [21, 102892]],
+                ['15m', [21, 102467]],
+                ['1h', [21, 102175]],
+                ['4h', [21, 102531]],
+                ['daily', [21, 102281]],
+            ]);
+        });
     });
 
     describe('getCryptoSecondaryCategory', () => {
