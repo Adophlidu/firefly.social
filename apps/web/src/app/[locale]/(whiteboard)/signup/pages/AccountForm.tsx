@@ -86,14 +86,19 @@ export function AccountForm({ onBack, onCompleted }: AccountFormProps) {
         try {
             let avatarFile = avatar.type === 'custom' ? avatar.file : null;
             if (avatar.type !== 'custom') {
-                avatarFile = await downloadUrlWithProxy(avatar.url, `avatar-${crypto.randomUUID()}.jpg`);
-            }
-            if (!avatarFile) {
+                // A generated or social avatar is fetched from a host we do not control (stamp, the
+                // social network's CDN). Its outage must not block the account: the profile is
+                // created without an avatar, which the user can set later.
+                avatarFile =
+                    (await runInSafeAsync(() =>
+                        downloadUrlWithProxy(avatar.url, `avatar-${crypto.randomUUID()}.jpg`),
+                    )) ?? null;
+            } else if (!avatarFile) {
                 enqueueErrorMessage(<Trans>Failed to read avatar file, please try again.</Trans>);
                 return;
             }
 
-            const s3Url = await uploadToS3(avatarFile);
+            const s3Url = avatarFile ? await uploadToS3(avatarFile) : undefined;
             await updateProfile({
                 displayName: nickname,
                 avatar: s3Url,
@@ -106,7 +111,7 @@ export function AccountForm({ onBack, onCompleted }: AccountFormProps) {
                     avatarUrl: s3Url,
                 }),
             );
-            onCompleted({ nickname, avatar: s3Url });
+            onCompleted({ nickname, avatar: s3Url ?? '' });
         } catch (error) {
             enqueueMessageFromError(error, <Trans>Failed to create Firefly profile.</Trans>);
             throw error;
