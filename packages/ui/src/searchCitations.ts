@@ -1,4 +1,5 @@
 import type { ChatMessagePart } from '#/chatToolTypes.js';
+import { CITE_TITLE_PREFIX } from '#/markdownLinkView.js';
 import { remoteImageUrl } from '#/markdownSafeUrl.js';
 
 /**
@@ -325,10 +326,13 @@ function resolveRef(
     return resultsForTurn(turns, Number(match[1]))?.[index] ?? flat[index];
 }
 
-function toCiteLink(n: number, source: SearchCitationSource): string {
-    const href = /[()\s]/.test(source.url) ? `<${source.url}>` : source.url;
-    const title = source.title.replace(/["\\]/g, '').trim() || hostnameOf(source.url);
-    return `[${n}](${href} "${title}")`;
+/** One ChatGPT-style capsule per cite token: hostname, optional `|+N`, `cite:` title. */
+function toCiteCapsule(primary: SearchCitationSource, extraCount: number): string {
+    const href = /[()\s]/.test(primary.url) ? `<${primary.url}>` : primary.url;
+    const host = hostnameOf(primary.url).replace(/^www\./i, '');
+    const label = extraCount > 0 ? `${host}|+${extraCount}` : host;
+    const titleText = primary.title.replace(/["\\]/g, '').trim() || host;
+    return `[${label}](${href} "${CITE_TITLE_PREFIX}${titleText}")`;
 }
 
 function mapProse(text: string, map: (prose: string) => string): string {
@@ -362,11 +366,11 @@ function hideTrailingIncomplete(text: string): string {
 }
 
 /**
- * Replace complete cite tokens with numbered markdown links (title present so
- * the renderer can show a footnote mark). Incomplete trailing tokens are
- * dropped so streaming does not flash private-use glyphs. Tokens inside
- * fenced code are left alone. Refs that cannot be resolved to a URL are
- * stripped — marks only render when there is a source to open.
+ * Replace complete cite tokens with one hostname capsule each (favicon + host,
+ * optional `|+N` when the token cites several sources). Incomplete trailing
+ * tokens are dropped so streaming does not flash private-use glyphs. Tokens
+ * inside fenced code are left alone. Refs that cannot be resolved to a URL are
+ * stripped — capsules only render when there is a source to open.
  */
 export function rewriteSearchCitations(
     text: string,
@@ -375,30 +379,30 @@ export function rewriteSearchCitations(
     if (!text.includes(CITE_OPEN)) return { text, citations: [] };
 
     const flat = flattenSources(turns);
-    const seen = new Map<string, { number: number; source: SearchCitationSource }>();
-    let next = 1;
+    const citations: SearchCitationSource[] = [];
+    const seenUrls = new Set<string>();
 
     const replaced = mapProse(text, (prose) =>
         prose.replace(CITE_TOKEN, (_all, inner: string) => {
-            const links: string[] = [];
+            const group: SearchCitationSource[] = [];
+            const groupSeen = new Set<string>();
             for (const ref of inner.split(CITE_SEP).filter(Boolean)) {
                 const source = resolveRef(ref, turns, flat);
-                if (!source) continue;
-                let entry = seen.get(source.url);
-                if (!entry) {
-                    entry = { number: next, source };
-                    seen.set(source.url, entry);
-                    next += 1;
+                if (!source || groupSeen.has(source.url)) continue;
+                groupSeen.add(source.url);
+                group.push(source);
+                if (!seenUrls.has(source.url)) {
+                    seenUrls.add(source.url);
+                    citations.push(source);
                 }
-                links.push(toCiteLink(entry.number, entry.source));
             }
-
-            return links.join('');
+            if (group.length === 0) return '';
+            return toCiteCapsule(group[0], group.length - 1);
         }),
     );
 
     return {
         text: hideTrailingIncomplete(replaced),
-        citations: [...seen.values()].map((entry) => entry.source),
+        citations,
     };
 }

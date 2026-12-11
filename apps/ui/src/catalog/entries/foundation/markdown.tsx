@@ -15,13 +15,14 @@ export const markdownCategory: CatalogCategory = {
     slug: 'markdown',
     section: 'foundation',
     label: 'Markdown',
-    description: 'Agent reply body — GFM with CJK-friendly strong, chip links, and code highlighting.',
+    description:
+        'Agent reply body — GFM with CJK-friendly strong, plain links, citation capsules, and code highlighting.',
     entries: [
         {
             slug: 'all-formats',
             title: 'All Formats',
             description:
-                'Live @dimensiondev/ui/Markdown — one settled reply covering headings, emphasis, lists, a task list, a quote, a chip link, a highlighted fence, and a table. Isolated pages for each format are listed below.',
+                'Live @dimensiondev/ui/Markdown — one settled reply covering headings, emphasis, lists, a task list, a quote, a plain link, a highlighted fence, and a table. Isolated pages for each format are listed below.',
             examples: [
                 {
                     render: <MarkdownDemo source={MARKDOWN_SAMPLES.overview} />,
@@ -129,7 +130,7 @@ export const markdownCategory: CatalogCategory = {
             slug: 'links',
             title: 'Links',
             description:
-                'HTTP(S) links render as favicon pills (ChatGPT-style): descriptive labels keep their text, URL/host labels show the hostname. Numbered search citations stay compact marks. Autolinks and mailto work; data: URLs and relative hrefs are stripped to plain text.',
+                'HTTP(S) body links stay plain text. Search cite tokens become ChatGPT-style source capsules (favicon + hostname, optional +N). Autolinks and mailto work; data: URLs and relative hrefs are stripped to plain text.',
             examples: [
                 {
                     render: <MarkdownDemo source={MARKDOWN_SAMPLES.links} />,

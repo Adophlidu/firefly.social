@@ -7,7 +7,7 @@ import { Dialog, Transition } from '@headlessui/react';
 import { Fragment, memo, useCallback, useRef, useState } from 'react';
 
 import { IconButton } from '#/IconButton.js';
-import { chipFaviconUrl } from '#/markdownLinkView.js';
+import { chipFaviconCandidates } from '#/markdownLinkView.js';
 import type { MessageSource } from '#/messageSources.js';
 import { Tooltip } from '#/Tooltip.js';
 
@@ -20,10 +20,11 @@ export interface MessageSourcesPanelProps {
     onExited?: () => void;
 }
 
-const SourceFavicon = memo(function SourceFavicon({ hostname }: { hostname: string }) {
-    const [failed, setFailed] = useState(false);
-    const src = chipFaviconUrl(hostname);
-    if (failed || !src) return <GlobeIcon width={16} height={16} className="text-second shrink-0" />;
+const SourceFavicon = memo(function SourceFavicon({ hostname, url }: { hostname: string; url: string }) {
+    const [index, setIndex] = useState(0);
+    const candidates = chipFaviconCandidates(url || hostname);
+    const src = candidates[index];
+    if (!src) return <GlobeIcon width={16} height={16} className="text-second shrink-0" />;
     return (
         // Google's favicon host is not on Next's image allowlist.
         // eslint-disable-next-line @next/next/no-img-element
@@ -38,7 +39,7 @@ const SourceFavicon = memo(function SourceFavicon({ hostname }: { hostname: stri
             referrerPolicy="no-referrer"
             // White backing keeps dark transparent favicons visible on the dark theme.
             className="size-4 shrink-0 rounded-sm bg-white"
-            onError={() => setFailed(true)}
+            onError={() => setIndex((current) => current + 1)}
         />
     );
 });
@@ -119,7 +120,7 @@ export const MessageSourcesPanel = memo(function MessageSourcesPanel({
                                             className="hover:bg-lightBg focus-visible:bg-lightBg flex flex-col gap-1 rounded-xl px-3 py-2.5 transition-colors focus-visible:outline-none"
                                         >
                                             <span className="text-second flex min-w-0 items-center gap-2 text-xs">
-                                                <SourceFavicon hostname={source.hostname} />
+                                                <SourceFavicon hostname={source.hostname} url={source.url} />
                                                 <span className="truncate">{source.hostname}</span>
                                             </span>
                                             <span className="text-main line-clamp-2 text-sm font-bold leading-5">

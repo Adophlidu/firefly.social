@@ -155,19 +155,19 @@ describe('citationTurnsFromParts', () => {
 });
 
 describe('rewriteSearchCitations', () => {
-    it('turns a clustered cite into numbered titled links and lists unique sources', () => {
+    it('turns a clustered cite into one hostname capsule with +N and lists unique sources', () => {
         const source = `空气质量为优。${cite('turn0search0', 'turn0search1')}`;
         expect(rewriteSearchCitations(source, [[AQI, UV]])).toEqual({
-            text: '空气质量为优。[1](https://aqi.example/wenzhou "Wenzhou air quality")[2](https://uv.example/forecast "UV forecast")',
+            text: '空气质量为优。[aqi.example|+1](https://aqi.example/wenzhou "cite:Wenzhou air quality")',
             citations: [AQI, UV],
         });
     });
 
-    it('reuses the number when the same url is cited twice', () => {
+    it('repeats the same capsule when the same url is cited twice', () => {
         const source = `${cite('turn0search0')} then ${cite('turn0search0')}`;
         const result = rewriteSearchCitations(source, [[AQI]]);
         expect(result.text).toBe(
-            '[1](https://aqi.example/wenzhou "Wenzhou air quality") then [1](https://aqi.example/wenzhou "Wenzhou air quality")',
+            '[aqi.example](https://aqi.example/wenzhou "cite:Wenzhou air quality") then [aqi.example](https://aqi.example/wenzhou "cite:Wenzhou air quality")',
         );
         expect(result.citations).toEqual([AQI]);
     });
@@ -175,24 +175,24 @@ describe('rewriteSearchCitations', () => {
     it('treats turnN as 1-based when that index is just past the last search', () => {
         const source = cite('turn1search0');
         expect(rewriteSearchCitations(source, [[AQI]]).text).toBe(
-            '[1](https://aqi.example/wenzhou "Wenzhou air quality")',
+            '[aqi.example](https://aqi.example/wenzhou "cite:Wenzhou air quality")',
         );
     });
 
     it('keeps 0-based turn1 when a second search exists', () => {
         const source = cite('turn1search0');
         expect(rewriteSearchCitations(source, [[AQI], [UV]]).text).toBe(
-            '[1](https://uv.example/forecast "UV forecast")',
+            '[uv.example](https://uv.example/forecast "cite:UV forecast")',
         );
     });
 
     it('falls back to a flat result index when the turn is missing', () => {
         expect(rewriteSearchCitations(cite('turn9search1'), [[AQI, UV]]).text).toBe(
-            '[1](https://uv.example/forecast "UV forecast")',
+            '[uv.example](https://uv.example/forecast "cite:UV forecast")',
         );
     });
 
-    it('resolves live OpenAI web_search sources into titled links instead of empty GFM footnotes', () => {
+    it('resolves live OpenAI web_search sources into capsules instead of empty GFM footnotes', () => {
         const text = `属于中等强度。${cite('turn1search0', 'turn1search1')}`;
         const parts: ChatMessagePart[] = [
             {
@@ -212,8 +212,7 @@ describe('rewriteSearchCitations', () => {
             { type: 'text', text },
         ];
         const result = rewriteSearchCitations(text, citationTurnsFromParts(parts));
-        expect(result.text).toContain(`[1](${AQI.url} "aqi.example")`);
-        expect(result.text).toContain(`[2](${UV.url} "uv.example")`);
+        expect(result.text).toBe(`属于中等强度。[aqi.example|+1](${AQI.url} "cite:aqi.example")`);
         expect(result.text).not.toContain('[^1]: Source 1');
         expect(result.citations).toEqual([
             { url: AQI.url, title: 'aqi.example' },
@@ -229,9 +228,9 @@ describe('rewriteSearchCitations', () => {
         expect(result.citations).toEqual([]);
     });
 
-    it('numbers only the refs that resolve when a cluster is mixed', () => {
+    it('capsules only the refs that resolve when a cluster is mixed', () => {
         expect(rewriteSearchCitations(`优。${cite('turn0search9', 'turn0search0')}`, [[AQI]])).toEqual({
-            text: '优。[1](https://aqi.example/wenzhou "Wenzhou air quality")',
+            text: '优。[aqi.example](https://aqi.example/wenzhou "cite:Wenzhou air quality")',
             citations: [AQI],
         });
     });

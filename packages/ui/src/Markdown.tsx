@@ -51,7 +51,7 @@ export interface MarkdownProps {
     LinkComponent?: ComponentType<MarkdownLinkProps>;
     /**
      * Per-`web_search` result lists, in call order. Turns DeepSeek
-     * `turn0search0` cite tokens into numbered footnote marks.
+     * `turn0search0` cite tokens into hostname source capsules.
      */
     citationTurns?: ReadonlyArray<readonly SearchCitationSource[]>;
     /** Host-owned client-tool cards (sandbox open/download). Omit for the default widgets. */
@@ -59,8 +59,7 @@ export interface MarkdownProps {
     /** Render links to firefly.social pages as entity chips (agent replies). */
     fireflyLinks?: boolean;
     /**
-     * Footnote list to append, for a host that numbered the cite tokens itself
-     * because it renders one reply as several documents.
+     * @deprecated Inline capsules replace the end-of-reply Sources list. Ignored.
      */
     sources?: readonly SearchCitationSource[];
 }
@@ -235,33 +234,6 @@ const STREAMING_COMPONENTS = createComponents(StreamingPre);
 const SETTLED_COMPONENTS = createComponents(SettledPre);
 const EMPTY_TURNS: ReadonlyArray<readonly SearchCitationSource[]> = [];
 
-const SearchCitationFootnotes = memo(function SearchCitationFootnotes({
-    citations,
-}: {
-    citations: readonly SearchCitationSource[];
-}) {
-    const { t } = useLingui();
-    const LinkComponent = useContext(LinkComponentContext);
-    return (
-        <section className="footnotes">
-            <h2>{t`Sources`}</h2>
-            <ol>
-                {citations.map((source) => {
-                    const host = hostnameOf(source.url);
-                    return (
-                        <li key={source.url}>
-                            <LinkComponent href={source.url} label={source.title} title={source.title}>
-                                {source.title}
-                            </LinkComponent>
-                            {host && host !== source.title ? <span className={css.sourceHost}>{host}</span> : null}
-                        </li>
-                    );
-                })}
-            </ol>
-        </section>
-    );
-});
-
 function MarkdownDocument({ source }: { source: string }) {
     return (
         <ReactMarkdown remarkPlugins={REMARK_PLUGINS} urlTransform={sanitizeUrl} components={STREAMING_COMPONENTS}>
@@ -351,21 +323,16 @@ export const Markdown = memo(function Markdown({
     citationTurns,
     renderClientTool,
     fireflyLinks = false,
-    sources,
 }: MarkdownProps) {
-    const { text, citations } = useMemo(() => {
+    const text = useMemo(() => {
         const rewritten = rewriteSearchCitations(children, citationTurns ?? EMPTY_TURNS);
-        return {
-            text: isolateFireflyUiComments(rewriteInlineFootnotes(rewritten.text)),
-            citations: rewritten.citations,
-        };
+        return isolateFireflyUiComments(rewriteInlineFootnotes(rewritten.text));
     }, [children, citationTurns]);
     const hoverIndex = useMemo(
         () =>
             fireflyLinks ? indexSocialEntityCards(splitMarkdownWithClientTools(text)) : EMPTY_SOCIAL_ENTITY_HOVER_INDEX,
         [fireflyLinks, text],
     );
-    const footnotes = sources ?? citations;
     const streamRef = useRef<StreamingMarkdownRenderer | null>(null);
     const content = useMemo(() => {
         if (!streaming) {
@@ -381,10 +348,7 @@ export const Markdown = memo(function Markdown({
             <FireflyLinksContext.Provider value={fireflyLinks}>
                 <LinkComponentContext.Provider value={LinkComponent}>
                     <RenderClientToolContext.Provider value={renderClientTool}>
-                        <div className={css.markdown}>
-                            {content}
-                            {footnotes.length > 0 ? <SearchCitationFootnotes citations={footnotes} /> : null}
-                        </div>
+                        <div className={css.markdown}>{content}</div>
                     </RenderClientToolContext.Provider>
                 </LinkComponentContext.Provider>
             </FireflyLinksContext.Provider>

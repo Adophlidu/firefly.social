@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { chipFaviconUrl, markdownLinkView } from '#/markdownLinkView.js';
+import { chipFaviconCandidates, chipFaviconUrl, markdownLinkView } from '#/markdownLinkView.js';
 
 describe('markdownLinkView', () => {
     it('returns null for mailto and unparsable hrefs', () => {
@@ -8,38 +8,33 @@ describe('markdownLinkView', () => {
         expect(markdownLinkView('not-a-url', 'x')).toBeNull();
     });
 
-    it('chips autolinks, host labels, numeric citations, and domain-like text', () => {
+    it('keeps ordinary body links as plain text (no favicon pill)', () => {
         const href = 'https://journalism.berkeley.edu/mask-network-academy-funds-new-class/';
-        expect(markdownLinkView(href, href)?.chip).toBe(true);
-        expect(markdownLinkView(href, 'journalism.berkeley.edu')?.chip).toBe(true);
-        expect(markdownLinkView(href, 'www.journalism.berkeley.edu')?.chip).toBe(true);
-        expect(markdownLinkView(href, '1')?.chip).toBe(true);
-        expect(markdownLinkView(href, '[2]')?.chip).toBe(true);
-        expect(markdownLinkView('https://iq.wiki/suji', 'iq.wiki')?.chipLabel).toBe('iq.wiki');
-    });
-
-    it('pills descriptive phrases with the authored label', () => {
-        const view = markdownLinkView('https://mask.io/about', 'Mask Network');
-        expect(view).toMatchObject({
-            chip: true,
+        expect(markdownLinkView(href, href)).toMatchObject({
+            chip: false,
+            cite: undefined,
+            chipLabel: 'journalism.berkeley.edu',
+        });
+        expect(markdownLinkView(href, 'journalism.berkeley.edu')?.chip).toBe(false);
+        expect(markdownLinkView('https://mask.io/about', 'Mask Network')).toMatchObject({
+            chip: false,
             chipLabel: 'Mask Network',
             previewTitle: 'Mask Network',
             previewHost: 'mask.io',
         });
     });
 
-    it('strips www and prefers a slug title on bare citations', () => {
-        const view = markdownLinkView(
-            'https://www.journalism.berkeley.edu/mask-network-academy-funds-new-berkeley-journalism-class/',
-            'https://www.journalism.berkeley.edu/mask-network-academy-funds-new-berkeley-journalism-class/',
-        );
+    it('builds a cite capsule from the cite: title prefix and optional +N', () => {
+        const view = markdownLinkView('https://aqi.example/wenzhou', 'aqi.example|+1', 'cite:Wenzhou air quality');
         expect(view).toMatchObject({
+            cite: true,
             chip: true,
-            chipLabel: 'journalism.berkeley.edu',
-            previewTitle: 'Mask Network Academy Funds New Berkeley Journalism Class',
-            previewHost: 'journalism.berkeley.edu',
+            chipLabel: 'aqi.example',
+            extraCount: 1,
+            faviconUrl: 'https://aqi.example/wenzhou',
+            previewTitle: 'Wenzhou air quality',
+            previewHost: 'aqi.example',
         });
-        expect(view?.previewDescription).toBeUndefined();
     });
 
     it('uses a numbered footnote mark when a numeric label has a title', () => {
@@ -63,6 +58,7 @@ describe('markdownLinkView', () => {
     it('uses the markdown title attribute when present', () => {
         const view = markdownLinkView('https://example.com/a-long-enough-slug-here', 'example.com', 'Official page');
         expect(view?.previewTitle).toBe('Official page');
+        expect(view?.chip).toBe(false);
     });
 
     it('falls back to the href when the title is only the hostname', () => {
@@ -73,14 +69,23 @@ describe('markdownLinkView', () => {
     });
 });
 
-describe('chipFaviconUrl', () => {
-    it('builds a Google favicon URL for a hostname', () => {
-        expect(chipFaviconUrl('journalism.berkeley.edu')).toBe(
+describe('chipFaviconCandidates', () => {
+    it('prefers Favicon V2 then legacy s2', () => {
+        expect(chipFaviconCandidates('journalism.berkeley.edu')).toEqual([
+            'https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fjournalism.berkeley.edu%2F&size=32&drop_404_icon=true',
             'https://www.google.com/s2/favicons?domain=journalism.berkeley.edu&sz=32',
+        ]);
+        expect(chipFaviconUrl('journalism.berkeley.edu')).toBe(
+            'https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fjournalism.berkeley.edu%2F&size=32&drop_404_icon=true',
         );
     });
 
-    it('returns undefined for an empty host', () => {
+    it('uses the page origin for V2 when given a full URL', () => {
+        expect(chipFaviconCandidates('https://aqi.example/wenzhou')[0]).toContain('url=https%3A%2F%2Faqi.example%2F');
+    });
+
+    it('returns an empty list for an empty host', () => {
+        expect(chipFaviconCandidates('')).toEqual([]);
         expect(chipFaviconUrl('')).toBeUndefined();
     });
 });

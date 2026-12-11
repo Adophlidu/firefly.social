@@ -23,8 +23,8 @@ function originOf(url: string): string | null {
 export function buildReportOnlyCsp(eveHost: string): string {
     const eve = originOf(eveHost);
     const connectSrc = ["'self'", 'blob:', ...FIRST_PARTY, ...(eve ? [eve] : [])];
-    // Link chip favicons come from Google's favicon service.
-    const imgSrc = ["'self'", 'data:', 'blob:', ...FIRST_PARTY, 'https://www.google.com'];
+    // Citation / source favicons: Favicon V2 on gstatic, then legacy s2.
+    const imgSrc = ["'self'", 'data:', 'blob:', ...FIRST_PARTY, 'https://t0.gstatic.com', 'https://www.google.com'];
 
     return [`connect-src ${[...new Set(connectSrc)].join(' ')}`, `img-src ${imgSrc.join(' ')}`].join('; ');
 }

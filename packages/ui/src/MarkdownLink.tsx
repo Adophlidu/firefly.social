@@ -9,7 +9,7 @@ import { type ComponentPropsWithoutRef, memo, type MouseEvent, type ReactNode, u
 import { LazyTippy } from '#/LazyTippy.js';
 import { handleMarkdownFragmentClick } from '#/markdownFragmentScroll.js';
 import css from '#/MarkdownLink.module.css';
-import { chipFaviconUrl, type MarkdownLinkView, markdownLinkView } from '#/markdownLinkView.js';
+import { chipFaviconCandidates, type MarkdownLinkView, markdownLinkView } from '#/markdownLinkView.js';
 
 const IS_MOBILE_DEVICE = getMobileDevice() !== 'unknown';
 
@@ -25,9 +25,17 @@ export interface MarkdownLinkProps extends Omit<ComponentPropsWithoutRef<'a'>, '
     view?: MarkdownLinkView | null;
 }
 
-const ChipFavicon = memo(function ChipFavicon({ hostname, className }: { hostname: string; className?: string }) {
-    const src = chipFaviconUrl(hostname);
-    const { src: currentSrc, failed, loading, onError, onLoad } = useResourceFallback([src]);
+const ChipFavicon = memo(function ChipFavicon({
+    pageUrl,
+    hostname,
+    className,
+}: {
+    pageUrl?: string;
+    hostname: string;
+    className?: string;
+}) {
+    const candidates = chipFaviconCandidates(pageUrl || hostname);
+    const { src: currentSrc, failed, loading, onError, onLoad } = useResourceFallback(candidates);
     const imageRef = useRef<HTMLImageElement>(null);
     const onErrorRef = useRef(onError);
     const onLoadRef = useRef(onLoad);
@@ -84,7 +92,7 @@ export const MarkdownLink = memo(function MarkdownLink({
 }: MarkdownLinkProps) {
     const preview = viewProp === undefined ? markdownLinkView(href, label, title) : viewProp;
     const external = href.startsWith('http:') || href.startsWith('https:');
-    const ariaLabel = preview?.chip
+    const ariaLabel = preview?.cite
         ? preview.previewHost
             ? `${preview.previewTitle} (${preview.previewHost})`
             : preview.previewTitle
@@ -94,24 +102,28 @@ export const MarkdownLink = memo(function MarkdownLink({
         if (event.defaultPrevented) return;
         handleMarkdownFragmentClick(event, href);
     };
+    const citeWithHost = Boolean(preview?.cite && preview.hostname);
     const anchor = (
         <a
             {...props}
-            className={cn(preview?.cite ? css.cite : preview?.chip ? css.chip : css.link, className)}
+            className={cn(preview?.cite ? css.cite : css.link, className)}
             href={href}
             onClick={handleClick}
             {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             {...(ariaLabel ? { 'aria-label': ariaLabel } : {})}
         >
-            {preview?.chip ? (
-                preview.cite ? (
-                    preview.chipLabel
-                ) : (
-                    <>
-                        <ChipFavicon hostname={preview.hostname} />
-                        <span className={css.chipLabel}>{preview.chipLabel}</span>
-                    </>
-                )
+            {citeWithHost ? (
+                <>
+                    <ChipFavicon pageUrl={preview?.faviconUrl || href} hostname={preview!.hostname} />
+                    <span className={css.citeLabel}>{preview!.chipLabel}</span>
+                    {preview!.extraCount && preview!.extraCount > 0 ? (
+                        <span className={css.citeExtra} aria-hidden>
+                            +{preview!.extraCount}
+                        </span>
+                    ) : null}
+                </>
+            ) : preview?.cite ? (
+                preview.chipLabel
             ) : (
                 children
             )}

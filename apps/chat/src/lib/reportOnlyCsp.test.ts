@@ -21,6 +21,8 @@ describe('buildReportOnlyCsp', () => {
         expect(directive(csp, 'img-src')).not.toContain('*');
         expect(directive(csp, 'connect-src')).not.toContain('*');
         expect(directive(csp, 'img-src')).toContain('https://*.firefly.land');
+        expect(directive(csp, 'img-src')).toContain('https://t0.gstatic.com');
+        expect(directive(csp, 'img-src')).toContain('https://www.google.com');
     });
 
     it('does not send violation reports', () => {

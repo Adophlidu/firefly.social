@@ -1,21 +1,28 @@
 const WWW = /^www\./i;
 const DOMAIN_LIKE = /^(?:www\.)?(?:[a-z0-9-]+\.)+[a-z]{2,}$/i;
 const NUMERIC_CITE = /^\[?\d+\]?$/;
+const EXTRA_COUNT = /\|\+(\d+)$/;
+/** Title prefix written by `rewriteSearchCitations` so capsules are not mistaken for body links. */
+export const CITE_TITLE_PREFIX = 'cite:';
 
 export interface MarkdownLinkView {
     hostname: string;
     /**
-     * Favicon pill for allowlisted HTTP(S) links (ChatGPT-style). Always true
-     * for those links; numbered search citations use `cite` on top.
+     * Compact pill chrome. True only for search/footnote citation capsules —
+     * ordinary body links stay plain text.
      */
     chip: boolean;
     /**
-     * Numbered footnote mark. A numeric label plus a title (search citations)
-     * shows the number, not the hostname.
+     * Citation capsule (favicon + hostname). Numbered GFM / fragment footnotes
+     * without a host stay a compact mark.
      */
     cite?: boolean;
-    /** Text inside the pill: descriptive label when authored, otherwise hostname. */
+    /** Hostname (or number) shown inside a citation capsule. */
     chipLabel: string;
+    /** Extra sources in the same cite token (`+N` badge). */
+    extraCount?: number;
+    /** Page URL used for favicon V2 when available. */
+    faviconUrl?: string;
     previewTitle: string;
     previewDescription?: string;
     previewHost: string;
@@ -25,7 +32,7 @@ function stripWww(host: string): string {
     return host.replace(WWW, '');
 }
 
-function isChipLabel(label: string, href: string, hostname: string): boolean {
+function isHostLikeLabel(label: string, href: string, hostname: string): boolean {
     if (label === '') return true;
     if (NUMERIC_CITE.test(label)) return true;
     const compact = label.replace(/\/$/, '');
@@ -58,6 +65,19 @@ function titleFromPath(pathname: string): string | undefined {
     return words.map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
 }
 
+function parseExtraCount(label: string): { hostLabel: string; extraCount: number } {
+    const match = EXTRA_COUNT.exec(label);
+    if (!match) return { hostLabel: label, extraCount: 0 };
+    return { hostLabel: label.slice(0, match.index), extraCount: Number(match[1]) };
+}
+
+function parseCiteTitle(title: string): { isCite: boolean; previewTitle: string } {
+    if (title.startsWith(CITE_TITLE_PREFIX)) {
+        return { isCite: true, previewTitle: title.slice(CITE_TITLE_PREFIX.length).trim() };
+    }
+    return { isCite: false, previewTitle: title };
+}
+
 /**
  * How one allowlisted HTTP(S) markdown link should render. Mailto and other
  * schemes return null so the caller keeps a plain anchor. Same-document
@@ -66,16 +86,19 @@ function titleFromPath(pathname: string): string | undefined {
 export function markdownLinkView(href: string, label: string, title = ''): MarkdownLinkView | null {
     const trimmed = label.trim();
     const attrTitle = title.trim();
-    const citeLabel = NUMERIC_CITE.test(trimmed) && attrTitle !== '';
-    const citeChipLabel = trimmed.replace(/[[\]]/g, '');
+    const { isCite: citeFromTitle, previewTitle: citePreview } = parseCiteTitle(attrTitle);
+    const numericCite = NUMERIC_CITE.test(trimmed) && attrTitle !== '' && !citeFromTitle;
+    const chipLabelRaw = trimmed.replace(/[[\]]/g, '');
+    const { hostLabel, extraCount } = parseExtraCount(chipLabelRaw);
 
-    if (href.startsWith('#') && citeLabel) {
+    if (href.startsWith('#') && (citeFromTitle || numericCite)) {
         return {
             hostname: '',
             chip: true,
             cite: true,
-            chipLabel: citeChipLabel,
-            previewTitle: attrTitle,
+            chipLabel: hostLabel || chipLabelRaw,
+            ...(extraCount > 0 ? { extraCount } : {}),
+            previewTitle: citeFromTitle ? citePreview || hostLabel : attrTitle,
             previewHost: '',
         };
     }
@@ -92,19 +115,21 @@ export function markdownLinkView(href: string, label: string, title = ''): Markd
     const hostname = stripWww(url.hostname);
     if (hostname === '') return null;
 
-    if (citeLabel) {
+    if (citeFromTitle || numericCite) {
+        const chipLabel = citeFromTitle ? hostLabel || hostname : chipLabelRaw;
         return {
             hostname,
             chip: true,
             cite: true,
-            chipLabel: citeChipLabel,
-            previewTitle: attrTitle,
+            chipLabel,
+            ...(extraCount > 0 ? { extraCount } : {}),
+            faviconUrl: url.href,
+            previewTitle: citeFromTitle ? citePreview || hostname : attrTitle,
             previewHost: hostname,
         };
     }
 
-    const hostAsLabel = isChipLabel(trimmed, href, hostname);
-    const chipLabel = hostAsLabel || trimmed === '' ? hostname : trimmed;
+    const hostAsLabel = isHostLikeLabel(trimmed, href, hostname);
     const slugTitle = titleFromPath(url.pathname);
     const previewTitle = attrTitle || (!hostAsLabel && trimmed ? trimmed : '') || slugTitle || hostname;
 
@@ -114,18 +139,54 @@ export function markdownLinkView(href: string, label: string, title = ''): Markd
         previewDescription = path !== '/' && path !== '' ? href : undefined;
     }
 
+    // Body links stay plain text — no favicon pill in the prose.
     return {
         hostname,
-        chip: true,
-        chipLabel,
+        chip: false,
+        chipLabel: hostAsLabel || trimmed === '' ? hostname : trimmed,
+        faviconUrl: url.href,
         previewTitle,
         previewDescription,
         previewHost: hostname,
     };
 }
 
-/** Google's favicon CDN keyed by hostname. Empty host (fragment cites) has none. */
-export function chipFaviconUrl(hostname: string): string | undefined {
-    if (hostname === '') return undefined;
-    return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostname)}&sz=32`;
+/** Origin URL for Favicon V2 when only a hostname is known. */
+export function faviconPageUrl(hostnameOrUrl: string): string | undefined {
+    if (hostnameOrUrl === '') return undefined;
+    try {
+        if (hostnameOrUrl.includes('://')) {
+            const parsed = new URL(hostnameOrUrl);
+            if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return undefined;
+            return `${parsed.origin}/`;
+        }
+        return `https://${stripWww(hostnameOrUrl)}/`;
+    } catch {
+        return undefined;
+    }
+}
+
+/**
+ * Ordered favicon candidates: Google Favicon V2 (ChatGPT), then legacy s2.
+ * Empty host / unusable URL returns an empty list.
+ */
+export function chipFaviconCandidates(hostnameOrUrl: string): string[] {
+    const page = faviconPageUrl(hostnameOrUrl);
+    if (!page) return [];
+    let hostname = '';
+    try {
+        hostname = stripWww(new URL(page).hostname);
+    } catch {
+        return [];
+    }
+    if (hostname === '') return [];
+    return [
+        `https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=${encodeURIComponent(page)}&size=32&drop_404_icon=true`,
+        `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostname)}&sz=32`,
+    ];
+}
+
+/** Primary favicon URL (V2). Prefer {@link chipFaviconCandidates} for loading. */
+export function chipFaviconUrl(hostnameOrUrl: string): string | undefined {
+    return chipFaviconCandidates(hostnameOrUrl)[0];
 }

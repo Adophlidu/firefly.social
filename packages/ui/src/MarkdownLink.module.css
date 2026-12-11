@@ -1,31 +1,7 @@
-.chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    max-width: min(100%, 16em);
-    height: 22px;
-    margin: 0 0.1em 0 0.2em;
-    padding: 0 8px;
-    border: none;
-    border-radius: 9999px;
-    background: var(--color-light-bg);
-    color: rgb(var(--color-main) / 0.82);
-    font-size: 12px;
-    line-height: 1;
-    vertical-align: middle;
-    text-decoration: none;
-    overflow: hidden;
-    white-space: nowrap;
-}
-
-.chip:has(.favicon:not([hidden])) {
-    padding-left: 5px;
-}
-
 .favicon {
     display: block;
-    width: 14px;
-    height: 14px;
+    width: 12px;
+    height: 12px;
     flex-shrink: 0;
     border-radius: 50%;
     object-fit: cover;
@@ -38,43 +14,48 @@
     display: none;
 }
 
-.chipLabel {
-    min-width: 0;
-    /* Taller than the chip's line-height: 1 so overflow: hidden doesn't clip descenders. */
-    line-height: 16px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.chip:hover,
-.chip:focus {
-    outline: none;
-    text-decoration: none;
-    background: rgb(var(--color-main) / 0.12);
-}
-
-.chip:focus-visible {
-    box-shadow: 0 0 0 2px rgb(var(--color-link));
-}
-
+/* ChatGPT-style source capsule after a claim: favicon + hostname, optional +N. */
 .cite {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-width: 16px;
-    height: 16px;
-    margin: 0 1px 0 3px;
-    padding: 0 5px;
+    gap: 4px;
+    max-width: min(100%, 15rem);
+    height: 18px;
+    margin: 0 0 0 0.25em;
+    padding: 0 8px 0 4px;
     border: none;
-    border-radius: 4px;
-    background: rgb(var(--color-main) / 0.08);
+    border-radius: 9999px;
+    background: var(--color-light-bg);
     color: rgb(var(--color-main) / 0.72);
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 9px;
+    font-weight: 500;
     line-height: 1;
-    vertical-align: 0.35em;
+    vertical-align: 0.15em;
     text-decoration: none;
+    overflow: hidden;
     white-space: nowrap;
+    font-family: inherit;
+}
+
+.cite:has(.favicon:not([hidden])) {
+    padding-left: 4px;
+}
+
+.citeLabel {
+    min-width: 0;
+    max-width: 15ch;
+    line-height: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+}
+
+.citeExtra {
+    flex-shrink: 0;
+    margin-inline-end: -2px;
+    padding-inline: 2px;
+    line-height: 14px;
+    color: inherit;
 }
 
 .cite:hover,

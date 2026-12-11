@@ -45,11 +45,12 @@ export const OpenUiReply = memo(function OpenUiReply({
     onSendFollowup,
     ...markdownProps
 }: OpenUiReplyProps) {
-    // Cite tokens are numbered in order of first appearance. The prose is split
-    // into several documents below, so number them here, across the whole
-    // reply, and list the sources once at the end.
-    const { text, citations } = useMemo(
-        () => rewriteSearchCitations(fireflyCards ? children : stripFireflyUiComments(children), citationTurns ?? []),
+    // Cite tokens become hostname capsules in order of first appearance across
+    // the whole reply before the prose is split into documents.
+    const text = useMemo(
+        () =>
+            rewriteSearchCitations(fireflyCards ? children : stripFireflyUiComments(children), citationTurns ?? [])
+                .text,
         [children, citationTurns, fireflyCards],
     );
     const segments = useMemo(() => splitOpenUiBlocks(text, streaming), [text, streaming]);
@@ -80,11 +81,6 @@ export const OpenUiReply = memo(function OpenUiReply({
                     </Markdown>
                 ),
             )}
-            {citations.length > 0 ? (
-                <Markdown {...markdownProps} sources={citations}>
-                    {''}
-                </Markdown>
-            ) : null}
         </OpenUiFollowupContext.Provider>
     );
 });
