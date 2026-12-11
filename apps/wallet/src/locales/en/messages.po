@@ -3793,6 +3793,9 @@ msgstr "Hide assets < 1 USD"
 msgid "Collapse chart"
 msgstr "Collapse chart"
 
+msgid "Bridge failed. Your funds were refunded."
+msgstr "Bridge failed. Your funds were refunded."
+
 msgid "Perpetuals on Hyperliquid"
 msgstr "Perpetuals on Hyperliquid"
 

@@ -3777,6 +3777,9 @@ msgstr "1 USD 미만 자산 숨기기"
 msgid "Collapse chart"
 msgstr "차트 접기"
 
+msgid "Bridge failed. Your funds were refunded."
+msgstr "브리지에 실패했습니다. 자금이 환불되었습니다."
+
 msgid "Perpetuals on Hyperliquid"
 msgstr "Hyperliquid의 무기한 계약"
 

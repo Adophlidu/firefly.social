@@ -25,6 +25,7 @@ import type {
     RecentToken,
     RecentTokenParams,
     RecentTokenResponse,
+    RelayBridgeStatus,
     SearchRwaTokensParams,
     SearchTokenParams,
     StockIntentSignData,
@@ -115,6 +116,7 @@ interface RawCrossChainQuoteData {
         data?: string;
         minReceiveAmount?: string;
     };
+    requestId?: string | null;
 }
 
 // Inner response from the swap service (before TransformInterceptor wrapping)
@@ -794,6 +796,7 @@ export class SwapEndpoint extends Fetch {
             fromTokenAmount: raw.fromTokenAmount ?? '',
             toTokenAmount: raw.toTokenAmount ?? '',
             minimumReceive: raw.tx.minReceiveAmount ?? '',
+            requestId: raw.requestId ?? undefined,
             tx: {
                 data: raw.tx.data ?? '',
                 from: raw.tx.from ?? '',
@@ -803,6 +806,13 @@ export class SwapEndpoint extends Fetch {
                 gasPrice: raw.tx.gasPrice,
             },
         };
+    }
+
+    // Settlement status of a Relay bridge, by the `requestId` its quote returned
+    async getRelayBridgeStatus(requestId: string): Promise<RelayBridgeStatus | null> {
+        const result = await this.get<SwapApiResponse<RelayBridgeStatus>>(urlcat('/v1/swap/status', { requestId }));
+        if (!result.ok || result.data.code !== 0) return null;
+        return result.data.data ?? null;
     }
 
     // API response is double-wrapped: { code: 0, data: { code: "0", data: { tokenAssets: [...] } } }

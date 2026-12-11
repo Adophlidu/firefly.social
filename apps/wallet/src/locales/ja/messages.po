@@ -3777,6 +3777,9 @@ msgstr "1ドル未満の資産を非表示"
 msgid "Collapse chart"
 msgstr "チャートを折りたたむ"
 
+msgid "Bridge failed. Your funds were refunded."
+msgstr "ブリッジに失敗しました。資金は返金されました。"
+
 msgid "Perpetuals on Hyperliquid"
 msgstr "Hyperliquidの無期限契約"
 

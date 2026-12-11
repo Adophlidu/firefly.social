@@ -185,6 +185,8 @@ export interface CrossChainBuildTxResponse {
     fromTokenAmount: string;
     toTokenAmount: string;
     minimumReceive: string;
+    /** Relay request id of a cross-chain quote; absent for same-chain and non-Relay routes. */
+    requestId?: string;
     tx: {
         data: string;
         from: string;
@@ -193,6 +195,18 @@ export interface CrossChainBuildTxResponse {
         gas?: string;
         gasPrice?: string;
     };
+}
+
+/** `GET /v1/swap/status`: settlement status of a Relay bridge request. */
+export interface RelayBridgeStatus {
+    status: string;
+    /** Origin-chain transactions Relay linked to the request. */
+    inTxHashes?: string[];
+    /** Destination-chain fill transactions. */
+    txHashes?: string[];
+    originChainId?: number;
+    destinationChainId?: number;
+    refundFailReason?: string;
 }
 
 export interface SearchTokenParams {

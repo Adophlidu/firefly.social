@@ -10,6 +10,8 @@ export interface QuoteTxResult {
         gas?: string;
         gasPrice?: string;
     };
+    /** Relay request id of a cross-chain quote: poll it for the destination-chain result. */
+    requestId?: string;
 }
 
 interface FetchSwapQuoteParams {

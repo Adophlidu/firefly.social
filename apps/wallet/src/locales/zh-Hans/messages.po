@@ -3777,6 +3777,9 @@ msgstr "隐藏小于 1 美元的资产"
 msgid "Collapse chart"
 msgstr "收起图表"
 
+msgid "Bridge failed. Your funds were refunded."
+msgstr "跨链失败，您的资金已退回。"
+
 msgid "Perpetuals on Hyperliquid"
 msgstr "Hyperliquid 上的永续合约"
 

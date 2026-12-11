@@ -33,7 +33,7 @@ import { signAndBroadcastSolanaTransaction } from '#/helpers/signAndBroadcastSol
 import type { BuildSwapAnalyticsParamsInput } from '#/helpers/swap/buildSwapAnalyticsParams.js';
 import { createStockSwapExecution } from '#/helpers/swap/createStockSwapExecution.js';
 import { executeEvmApproval } from '#/helpers/swap/executeEvmApproval.js';
-import { fetchSwapQuote } from '#/helpers/swap/fetchSwapQuote.js';
+import { fetchSwapQuote, type QuoteTxResult } from '#/helpers/swap/fetchSwapQuote.js';
 import type { HandleSwapSuccessParams } from '#/helpers/swap/handleSwapSuccess.js';
 import {
     resolveSwapEvmSigningWallet,
@@ -41,6 +41,7 @@ import {
 } from '#/helpers/swap/resolveSwapSigningWallet.js';
 import { signStockIntent } from '#/helpers/swap/signStockIntent.js';
 import { isSameSwapChain, isStockPairNetworkMismatch, isStockSwap } from '#/helpers/swap/swapPairPolicy.js';
+import { RelayBridgeFailedError, waitForRelayBridgeStatus } from '#/helpers/swap/waitForRelayBridgeStatus.js';
 import { getStockSwapQuoteQueryKey } from '#/hooks/swap/useSwapQuoteCore.js';
 import { type AppKitSolanaWallet, useAppKitSolanaWallets } from '#/hooks/useAppKitSolanaWallets.js';
 import { logger } from '#/lib/Logger.js';
@@ -138,7 +139,7 @@ interface ExecuteStockEvmSwapParams {
 }
 
 interface ExecuteSolanaSwapParams {
-    quoteResult: { tx: { data: string; to: string; value: string; gas?: string; gasPrice?: string } };
+    quoteResult: QuoteTxResult;
     solanaSigningWallet: {
         type: 'appkit' | 'privy';
         wallet: AppKitSolanaWallet;
@@ -320,6 +321,8 @@ async function executeEvmSwap({
 
     // Wait for on-chain confirmation
     await waitForEthereumTransaction(config, chainId, hash);
+    // A Relay bridge is done when the destination chain is filled, not when the origin tx lands.
+    if (quoteResult.requestId) await waitForRelayBridgeStatus(endpoint, quoteResult.requestId, hash);
 
     if (onSuccess) {
         await onSuccess({
@@ -520,6 +523,7 @@ async function executeSolanaSwap({
     if (!confirmed) {
         throw new Error('Transaction confirmation timeout');
     }
+    if (quoteResult.requestId) await waitForRelayBridgeStatus(endpoint, quoteResult.requestId, hash);
 
     if (onSuccess) {
         await onSuccess({
@@ -751,7 +755,12 @@ export function useSwapExecuteCore({
                 enqueueErrorMessage(errorMessage, { toastId });
             } else {
                 logger.error('Swap execution failed:', err);
-                if (err instanceof Error && err.message.toLowerCase().includes('min return not reached')) {
+                if (err instanceof RelayBridgeFailedError) {
+                    // `failure` here means the refund itself failed, so only a `refund` promises the money back.
+                    errorMessage = err.status.status.startsWith('refund')
+                        ? t`Bridge failed. Your funds were refunded.`
+                        : t`Your transaction failed.`;
+                } else if (err instanceof Error && err.message.toLowerCase().includes('min return not reached')) {
                     errorMessage = t`Transaction failed: minimum return amount not reached. Try increasing slippage.`;
                 } else {
                     errorMessage = getUserFacingErrorMessage(err).message;

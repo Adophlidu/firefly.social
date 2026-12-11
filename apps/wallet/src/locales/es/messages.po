@@ -3793,6 +3793,9 @@ msgstr "Ocultar activos menores a 1 USD"
 msgid "Collapse chart"
 msgstr "Contraer gráfico"
 
+msgid "Bridge failed. Your funds were refunded."
+msgstr "El puente falló. Se reembolsaron sus fondos."
+
 msgid "Perpetuals on Hyperliquid"
 msgstr "Perpetuos en Hyperliquid"
 
