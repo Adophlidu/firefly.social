@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { isTokenPerpsMarket } from '#/helpers/perps/isTokenPerpsMarket.js';
+import { resolveTokenPerpsCoin } from '#/helpers/perps/resolveTokenPerpsCoin.js';
 import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
 
 /**
@@ -11,7 +12,7 @@ import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
  * token has no market of its own (see isTokenPerpsMarket for why a symbol match is not enough).
  */
 export function useTokenPerpsCoin(token: CoinGeckoToken | null | undefined) {
-    const coin = token?.symbol.toUpperCase() ?? '';
+    const { coin, units } = resolveTokenPerpsCoin(token?.symbol ?? '');
     // The rank and CoinGecko checks need no market data, so most token pages never ask Hyperliquid.
     const isCandidate = FEATURE_FLAGS.perpetuals && !!token && isTokenPerpsMarket(token, token.price);
     const { data: market } = useQuery({
@@ -21,5 +22,7 @@ export function useTokenPerpsCoin(token: CoinGeckoToken | null | undefined) {
         staleTime: STALE_TIMES.MINUTE_5,
     });
 
-    return isCandidate && isTokenPerpsMarket(token, market?.markPriceUsd) ? coin : undefined;
+    // A k market is priced per `units` tokens; compare per token.
+    const markPriceUsd = market?.markPriceUsd === undefined ? undefined : market.markPriceUsd / units;
+    return isCandidate && isTokenPerpsMarket(token, markPriceUsd) ? coin : undefined;
 }
