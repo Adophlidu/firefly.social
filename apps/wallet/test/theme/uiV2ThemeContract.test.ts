@@ -20,6 +20,33 @@ const migratedComponents = [
     .map(readWalletFile)
     .join('\n');
 
+function parseRgbTokens(selectorPattern: RegExp): Record<string, [number, number, number]> {
+    const block = uiV2ThemeWithoutComments.match(selectorPattern)?.[1] ?? '';
+    const tokens: Record<string, [number, number, number]> = {};
+    for (const match of block.matchAll(/(--ui-v2-[a-z-]+)\s*:\s*(\d+)\s+(\d+)\s+(\d+)\s*;/gu)) {
+        const [, name, r, g, b] = match;
+        tokens[name] = [Number(r), Number(g), Number(b)];
+    }
+    return tokens;
+}
+
+function relativeLuminance([r, g, b]: [number, number, number]): number {
+    const toLinear = (channel: number) => {
+        const s = channel / 255;
+        return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+}
+
+function contrastRatio(a: [number, number, number], b: [number, number, number]): number {
+    const lumA = relativeLuminance(a);
+    const lumB = relativeLuminance(b);
+    return (Math.max(lumA, lumB) + 0.05) / (Math.min(lumA, lumB) + 0.05);
+}
+
+const lightTokens = parseRgbTokens(/^\.ui-v2\s*\{([^}]*)\}/mu);
+const darkTokens = parseRgbTokens(/^\.dark \.ui-v2\s*\{([^}]*)\}/mu);
+
 describe('wallet UI v2 theme contract', () => {
     it('keeps the new palette scoped and independent from legacy variables', () => {
         expect(uiV2Theme).toContain('.ui-v2 {');
@@ -29,22 +56,44 @@ describe('wallet UI v2 theme contract', () => {
     });
 
     it('maps the dark palette from the current design system', () => {
-        expect(uiV2Theme).toContain('--ui-v2-surface-background: 3 3 3;');
-        expect(uiV2Theme).toContain('--ui-v2-surface-base: 23 23 23;');
-        expect(uiV2Theme).toContain('--ui-v2-surface-elevated: 36 36 36;');
-        expect(uiV2Theme).toContain('--ui-v2-text-primary: 245 245 245;');
-        expect(uiV2Theme).toContain('--ui-v2-text-tertiary: 129 129 129;');
-        expect(uiV2Theme).toContain('--ui-v2-text-accent: 146 80 255;');
-        expect(uiV2Theme).toContain('--ui-v2-text-success: 61 194 51;');
-        expect(uiV2Theme).toContain('--ui-v2-border-subtle: 48 48 48;');
+        expect(darkTokens['--ui-v2-surface-background']).toEqual([3, 3, 3]);
+        expect(darkTokens['--ui-v2-surface-base']).toEqual([23, 23, 23]);
+        expect(darkTokens['--ui-v2-surface-elevated']).toEqual([36, 36, 36]);
+        expect(darkTokens['--ui-v2-text-primary']).toEqual([245, 245, 245]);
+        expect(darkTokens['--ui-v2-text-tertiary']).toEqual([129, 129, 129]);
+        expect(darkTokens['--ui-v2-text-accent']).toEqual([146, 80, 255]);
+        expect(darkTokens['--ui-v2-text-success']).toEqual([61, 194, 51]);
+        expect(darkTokens['--ui-v2-border-subtle']).toEqual([48, 48, 48]);
+        expect(darkTokens['--ui-v2-action-neutral']).toEqual([245, 245, 245]);
+        expect(darkTokens['--ui-v2-text-on-primary']).toEqual([3, 3, 3]);
     });
 
     it('keeps the light palette independent from the legacy theme', () => {
-        expect(uiV2Theme).toContain('--ui-v2-surface-background: 255 255 255;');
-        expect(uiV2Theme).toContain('--ui-v2-surface-neutral: 7 16 27;');
-        expect(uiV2Theme).toContain('--ui-v2-surface-elevated: 245 245 245;');
-        expect(uiV2Theme).toContain('--ui-v2-text-secondary: 102 102 102;');
-        expect(uiV2Theme).toContain('--ui-v2-text-accent: 146 80 255;');
+        expect(lightTokens['--ui-v2-surface-background']).toEqual([255, 255, 255]);
+        expect(lightTokens['--ui-v2-surface-neutral']).toEqual([7, 16, 27]);
+        expect(lightTokens['--ui-v2-surface-elevated']).toEqual([245, 245, 245]);
+        expect(lightTokens['--ui-v2-text-secondary']).toEqual([102, 102, 102]);
+        expect(lightTokens['--ui-v2-text-accent']).toEqual([146, 80, 255]);
+        expect(lightTokens['--ui-v2-action-neutral']).toEqual([7, 16, 27]);
+        expect(lightTokens['--ui-v2-text-on-primary']).toEqual([255, 255, 255]);
+    });
+
+    it('keeps text readable on paired neutral and surface fills in both themes', () => {
+        const pairs: Array<[string, string]> = [
+            ['--ui-v2-text-on-primary', '--ui-v2-action-neutral'],
+            ['--ui-v2-text-inverse', '--ui-v2-surface-neutral'],
+            ['--ui-v2-text-primary', '--ui-v2-surface-background'],
+            ['--ui-v2-text-primary', '--ui-v2-surface-base'],
+            ['--ui-v2-text-primary', '--ui-v2-surface-elevated'],
+        ];
+
+        for (const tokens of [lightTokens, darkTokens]) {
+            for (const [fg, bg] of pairs) {
+                expect(tokens[fg]).toBeDefined();
+                expect(tokens[bg]).toBeDefined();
+                expect(contrastRatio(tokens[fg], tokens[bg])).toBeGreaterThanOrEqual(4.5);
+            }
+        }
     });
 
     it('exposes only namespaced Tailwind colors to migrated components', () => {
