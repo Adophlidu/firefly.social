@@ -38,10 +38,7 @@ export function useExpandableTokens<T extends ExpandableToken>(
     }, [chainId, keyword, tokens]);
     const canExpand = useMemo(() => {
         if (keyword || chainId) return false;
-        return (
-            filteredTokens.some((token) => isGreaterThanOrEqualTo(token.usdValue, 1)) &&
-            filteredTokens.some((token) => isLessThan(token.usdValue, 1))
-        );
+        return filteredTokens.some((token) => isLessThan(token.usdValue, 1));
     }, [chainId, filteredTokens, keyword]);
 
     const highValueTokens = filteredTokens.filter((token) => isGreaterThanOrEqualTo(token.usdValue, 1));

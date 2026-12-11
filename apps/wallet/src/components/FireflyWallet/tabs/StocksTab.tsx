@@ -71,7 +71,11 @@ export const StocksTab = memo(function StocksTab() {
                 <StockRow token={token} key={`${token.chainId}-${token.address}`} />
             ))}
             {canExpand ? (
-                <SmallAssetsToggle showSmall={showSmall} onToggle={() => setShowSmall((prev) => !prev)} />
+                <SmallAssetsToggle
+                    className={tokens.length ? undefined : 'mt-0'}
+                    showSmall={showSmall}
+                    onToggle={() => setShowSmall((prev) => !prev)}
+                />
             ) : null}
         </div>
     );

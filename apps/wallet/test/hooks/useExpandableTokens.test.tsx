@@ -15,14 +15,29 @@ let currentResult: HookResult | undefined;
 let root: Root;
 const reactTestEnvironment = globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean };
 
-function Harness({ tokens }: { tokens: ExpandableToken[] }) {
-    currentResult = useExpandableTokens(tokens);
+function Harness({
+    tokens,
+    options,
+}: {
+    tokens: ExpandableToken[];
+    options?: {
+        chainId?: number;
+        keyword?: string;
+    };
+}) {
+    currentResult = useExpandableTokens(tokens, options);
     return null;
 }
 
-async function renderHook(tokens: ExpandableToken[]) {
+async function renderHook(
+    tokens: ExpandableToken[],
+    options?: {
+        chainId?: number;
+        keyword?: string;
+    },
+) {
     await act(async () => {
-        root.render(createElement(Harness, { tokens }));
+        root.render(createElement(Harness, { tokens, options }));
     });
 }
 
@@ -70,11 +85,37 @@ describe('useExpandableTokens', () => {
         expect(currentResult?.tokens.map((token) => token.symbol)).toEqual(['ONE']);
     });
 
-    it('shows every token when nothing reaches the 1 USD threshold', async () => {
+    it('folds low value tokens even when nothing reaches the 1 USD threshold', async () => {
         await renderHook([createToken('DUST', 0.5), createToken('ZERO', 0)]);
 
-        expect(currentResult?.canExpand).toBe(false);
+        expect(currentResult?.canExpand).toBe(true);
+        expect(currentResult?.showSmall).toBe(false);
+        expect(currentResult?.tokens).toEqual([]);
+
+        await toggleShowSmall();
+
+        expect(currentResult?.showSmall).toBe(true);
         expect(currentResult?.tokens.map((token) => token.symbol)).toEqual(['DUST', 'ZERO']);
+    });
+
+    it('disables expansion when the list is empty or every token is at least 1 USD', async () => {
+        await renderHook([]);
+        expect(currentResult?.canExpand).toBe(false);
+        expect(currentResult?.tokens).toEqual([]);
+
+        await renderHook([createToken('BTC', 100), createToken('ONE', 1)]);
+        expect(currentResult?.canExpand).toBe(false);
+        expect(currentResult?.tokens.map((token) => token.symbol)).toEqual(['BTC', 'ONE']);
+    });
+
+    it('keeps matching low value tokens visible when filtering by keyword or chainId', async () => {
+        await renderHook([createToken('DUST', 0.5)], { keyword: 'dust' });
+        expect(currentResult?.canExpand).toBe(false);
+        expect(currentResult?.tokens.map((token) => token.symbol)).toEqual(['DUST']);
+
+        await renderHook([createToken('DUST', 0.5)], { chainId: 1 });
+        expect(currentResult?.canExpand).toBe(false);
+        expect(currentResult?.tokens.map((token) => token.symbol)).toEqual(['DUST']);
     });
 
     it('sorts the visible tokens by descending USD value', async () => {

@@ -26,7 +26,7 @@ export const TokensList = memo(function TokensList() {
         <div className="relative w-full">
             {isLoading ? (
                 <LoadingPanel />
-            ) : !tokens.length ? (
+            ) : !data.length ? (
                 <TabEmptyState />
             ) : (
                 <div className="w-full pt-4">
@@ -48,7 +48,11 @@ export const TokensList = memo(function TokensList() {
                         />
                     ))}
                     {canExpand ? (
-                        <SmallAssetsToggle showSmall={showSmall} onToggle={() => setShowSmall((prev) => !prev)} />
+                        <SmallAssetsToggle
+                            className={tokens.length ? undefined : 'mt-0'}
+                            showSmall={showSmall}
+                            onToggle={() => setShowSmall((prev) => !prev)}
+                        />
                     ) : null}
                 </div>
             )}
