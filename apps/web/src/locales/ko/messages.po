@@ -7084,9 +7084,6 @@ msgstr "스킬 1개 불러오는 중"
 msgid "Completed"
 msgstr "완료됨"
 
-msgid "Accounts over $100K"
-msgstr "계정 가치 10만 달러 이상"
-
 msgid "Work"
 msgstr "업무"
 

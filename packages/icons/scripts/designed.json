@@ -84,6 +84,11 @@
         "category": "arrows",
         "keywords": ["ascending", "order"]
     },
+    "caret-down": {
+        "source": "firefly",
+        "category": "arrows",
+        "keywords": ["triangle", "sort", "descending", "dropdown"]
+    },
     "shuffle": {
         "source": "firefly",
         "category": "arrows",

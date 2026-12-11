@@ -3,7 +3,7 @@
 import MedalBronzeIcon from '@dimensiondev/assets/medal-bronze.svg';
 import MedalGoldIcon from '@dimensiondev/assets/medal-gold.svg';
 import MedalSilverIcon from '@dimensiondev/assets/medal-silver.svg';
-import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
+import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
 import { formatPerpsPercent } from '@dimensiondev/perps-core/utils';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
@@ -18,7 +18,7 @@ import { memo } from 'react';
 import type { Address } from 'viem';
 
 import { fetchPerpsLeaderboard, PERPS_LEADERBOARD_STALE_MS } from '#/components/Perps/perpsLeaderboardQuery.js';
-import { formatPerpsMarketUsd } from '#/components/Perps/perpsNumberPresentation.js';
+import { formatPerpsCompactNumber, formatPerpsMarketUsd } from '#/components/Perps/perpsNumberPresentation.js';
 import { PerpsTraderIdentity } from '#/components/Perps/PerpsTraderIdentity.js';
 import { WatchButton } from '#/components/Profile/WatchButton.js';
 import { Link } from '#/esm/Link.js';
@@ -39,6 +39,18 @@ function formatSignedUsd(value: number) {
     const { display, exact } = formatPerpsMarketUsd(Math.abs(value));
     const sign = value > 0 ? '+' : value < 0 ? '-' : '';
     return { display: `${sign}${display}`, exact: `${sign}${exact}` };
+}
+
+/**
+ * All-time ROI of a small account runs to millions of percent, which no fixed column holds;
+ * from 1,000% up the figure is shown compact (`+1.54M%`).
+ */
+function formatRoi(roi: number) {
+    const percent = roi * 100;
+    const exact = formatPerpsPercent(percent, { signed: true });
+    const compact = formatPerpsCompactNumber(Math.abs(percent));
+    if (!compact) return { display: exact, exact };
+    return { display: `${percent > 0 ? '+' : '-'}${compact}%`, exact };
 }
 
 function resolveSignClassName(value: number) {
@@ -79,7 +91,8 @@ interface TraderRowProps {
 const TraderRow = memo(function TraderRow({ rank, trader, window, sort, showFollow }: TraderRowProps) {
     const { pnl, roi, volume } = trader.performances[window];
     const pnlText = formatSignedUsd(pnl);
-    const roiText = formatPerpsPercent(roi * 100, { signed: true });
+    const roiText = formatRoi(roi);
+    const pnlTitle = `${pnlText.exact} (${roiText.exact})`;
     const volumeText = formatPerpsMarketUsd(volume);
     const medal = getMedalIcon(rank);
     const isVolumeSort = sort === 'volume';
@@ -111,15 +124,14 @@ const TraderRow = memo(function TraderRow({ rank, trader, window, sort, showFoll
                             {volumeText.display}
                         </span>
                         <span className="text-xs leading-4 text-second">
-                            <span className={resolveSignClassName(pnl)}>{pnlText.display}</span>{' '}
-                            <span className={resolveSignClassName(roi)}>({roiText})</span>
+                            {pnlText.display} <span className={resolveSignClassName(roi)}>({roiText.display})</span>
                         </span>
                     </>
                 ) : (
                     <>
-                        <span className="text-sm font-medium leading-5" title={pnlText.exact}>
-                            <span className={resolveSignClassName(pnl)}>{pnlText.display}</span>{' '}
-                            <span className={resolveSignClassName(roi)}>({roiText})</span>
+                        <span className="text-sm font-medium leading-5" title={pnlTitle}>
+                            <span className="text-main">{pnlText.display}</span>{' '}
+                            <span className={resolveSignClassName(roi)}>({roiText.display})</span>
                         </span>
                         <span className="text-xs leading-4 text-second" title={volumeText.exact}>
                             <Trans>Vol {volumeText.display}</Trans>
@@ -129,9 +141,9 @@ const TraderRow = memo(function TraderRow({ rank, trader, window, sort, showFoll
             </div>
             {/* Desktop columns aligned with sticky filter header */}
             <div className="hidden items-center gap-1.5 whitespace-nowrap text-right tabular-nums md:flex">
-                <div className="w-[144px] shrink-0 text-sm leading-5" title={pnlText.exact}>
-                    <span className={cn('font-medium', resolveSignClassName(pnl))}>{pnlText.display}</span>{' '}
-                    <span className={resolveSignClassName(roi)}>({roiText})</span>
+                <div className="w-[144px] shrink-0 text-sm leading-5" title={pnlTitle}>
+                    <span className="font-medium text-main">{pnlText.display}</span>{' '}
+                    <span className={resolveSignClassName(roi)}>({roiText.display})</span>
                 </div>
                 <span
                     className={cn(
@@ -196,7 +208,7 @@ export const PerpsLeaderboardPage = memo(function PerpsLeaderboardPage() {
         <div className="flex flex-col">
             <div className="sticky top-[60px] z-20 border-b border-line bg-primaryBottom px-4 pb-2.5 pt-3">
                 <div className="flex flex-wrap items-center gap-2">
-                    <Tabs<PerpsLeaderboardWindow> value={window} variant="subtle" onChange={handleWindowChange}>
+                    <Tabs<PerpsLeaderboardWindow> value={window} variant="solid" onChange={handleWindowChange}>
                         {windows.map(({ value, label }) => (
                             <Tab key={value} value={value}>
                                 {label}
@@ -214,7 +226,10 @@ export const PerpsLeaderboardPage = memo(function PerpsLeaderboardPage() {
                                     isPnlSort ? 'font-bold text-main' : 'font-medium text-second',
                                 )}
                             >
-                                <ArrowDownIcon className={cn('size-3 shrink-0', { 'opacity-40': !isPnlSort })} />
+                                <CaretDownIcon
+                                    variant="filled"
+                                    className={cn('size-3 shrink-0', { 'opacity-40': !isPnlSort })}
+                                />
                                 <span>
                                     <Trans>Profit/Loss</Trans>
                                 </span>
@@ -229,7 +244,10 @@ export const PerpsLeaderboardPage = memo(function PerpsLeaderboardPage() {
                                     isRoiSort ? 'font-bold text-main' : 'font-medium text-second',
                                 )}
                             >
-                                <ArrowDownIcon className={cn('size-3 shrink-0', { 'opacity-40': !isRoiSort })} />
+                                <CaretDownIcon
+                                    variant="filled"
+                                    className={cn('size-3 shrink-0', { 'opacity-40': !isRoiSort })}
+                                />
                                 <span>
                                     <Trans>ROI</Trans>
                                 </span>
@@ -245,7 +263,10 @@ export const PerpsLeaderboardPage = memo(function PerpsLeaderboardPage() {
                                 isVolumeSort ? 'font-bold text-main' : 'font-medium text-second',
                             )}
                         >
-                            <ArrowDownIcon className={cn('size-3 shrink-0', { 'opacity-40': !isVolumeSort })} />
+                            <CaretDownIcon
+                                variant="filled"
+                                className={cn('size-3 shrink-0', { 'opacity-40': !isVolumeSort })}
+                            />
                             <span>
                                 <Trans>Volume</Trans>
                             </span>
@@ -254,11 +275,6 @@ export const PerpsLeaderboardPage = memo(function PerpsLeaderboardPage() {
                         {isLogin ? <span aria-hidden className="hidden w-[34px] shrink-0 md:block" /> : null}
                     </div>
                 </div>
-                {isRoiSort ? (
-                    <p className="mt-1.5 text-right text-xs leading-4 text-second">
-                        <Trans>Accounts over $100K</Trans>
-                    </p>
-                ) : null}
             </div>
 
             {isError ? (

@@ -7124,9 +7124,6 @@ msgstr "Cargando 1 habilidad"
 msgid "Completed"
 msgstr "Completado"
 
-msgid "Accounts over $100K"
-msgstr "Cuentas de más de 100 mil USD"
-
 msgid "Work"
 msgstr "Trabajo"
 

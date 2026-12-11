@@ -7084,9 +7084,6 @@ msgstr "スキルを 1 件読み込み中"
 msgid "Completed"
 msgstr "完了"
 
-msgid "Accounts over $100K"
-msgstr "口座残高10万ドル以上"
-
 msgid "Work"
 msgstr "仕事"
 

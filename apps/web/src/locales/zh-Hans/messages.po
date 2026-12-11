@@ -7084,9 +7084,6 @@ msgstr "正在加载 1 个技能"
 msgid "Completed"
 msgstr "已完成"
 
-msgid "Accounts over $100K"
-msgstr "账户价值超过 10 万美元"
-
 msgid "Work"
 msgstr "工作"
 

@@ -7123,9 +7123,6 @@ msgstr "Loading 1 skill"
 msgid "Completed"
 msgstr "Completed"
 
-msgid "Accounts over $100K"
-msgstr "Accounts over $100K"
-
 msgid "Work"
 msgstr "Work"
 

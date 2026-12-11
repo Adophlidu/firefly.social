@@ -140,6 +140,12 @@ def _():
     return [mark('M7 20V4.5M3.5 8L7 4.5L10.5 8M13 6H20.5M13 12H18.5M13 18H16.5')]
 
 
+# chevron-down's arms closed into a triangle
+@icon('caret-down', 'arrows', ['triangle', 'sort', 'descending', 'dropdown'])
+def _():
+    return [shape(poly([(5, 8.5), (19, 8.5), (12, 15.5)]))]
+
+
 @icon('shuffle', 'arrows', ['toggle', 'random'])
 def _():
     return [

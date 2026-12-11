@@ -27,6 +27,7 @@ import { CalendarIcon } from '#/CalendarIcon.js';
 import { CameraIcon } from '#/CameraIcon.js';
 import { CandlestickIcon } from '#/CandlestickIcon.js';
 import { CardIcon } from '#/CardIcon.js';
+import { CaretDownIcon } from '#/CaretDownIcon.js';
 import { CartIcon } from '#/CartIcon.js';
 import { CashInIcon } from '#/CashInIcon.js';
 import { CashOutIcon } from '#/CashOutIcon.js';
@@ -364,6 +365,13 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         source: 'firefly',
         category: 'commerce',
         keywords: ['playing card', 'trading card', 'collectible'],
+    },
+    {
+        name: 'caret-down',
+        component: CaretDownIcon,
+        source: 'firefly',
+        category: 'arrows',
+        keywords: ['triangle', 'sort', 'descending', 'dropdown'],
     },
     { name: 'cart', component: CartIcon, source: 'firefly', category: 'commerce', keywords: ['bought', 'buy', 'shop'] },
     {
