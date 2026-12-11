@@ -6,7 +6,10 @@ import { getBetsMarketPriceHistory } from '#/providers/prediction/getBetsMarketP
 import { getPriceHistory } from '#/providers/prediction/polymarket/getPriceHistory.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
-vi.mock('#/providers/prediction/polymarket/getPriceHistory.js', () => ({ getPriceHistory: vi.fn() }));
+vi.mock('#/providers/prediction/polymarket/getPriceHistory.js', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('#/providers/prediction/polymarket/getPriceHistory.js')>()),
+    getPriceHistory: vi.fn(),
+}));
 vi.mock('#/providers/firefly/prediction/getOpinionMarketPriceHistory.js', () => ({
     getOpinionMarketPriceHistory: vi.fn(),
 }));
@@ -115,7 +118,7 @@ describe('Polymarket event price history', () => {
             expect.objectContaining({ market: 'september-yes', fidelity: 60 }),
         );
         expect(getPriceHistory).toHaveBeenCalledWith(
-            expect.objectContaining({ market: 'december-yes', fidelity: 720 }),
+            expect.objectContaining({ market: 'december-yes', interval: 'max', fidelity: 720 }),
         );
 
         const reordered = await getBetsMarketPriceHistory(PredictionPlatform.Polymarket, {

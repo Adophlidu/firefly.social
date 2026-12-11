@@ -264,10 +264,6 @@ export interface PolymarketPriceHistory {
 
 export type PolymarketEventResponse = PolymarketResponse<PolymarketEvent>;
 
-export type PolymarketPriceHistoryResponse = PolymarketResponse<{
-    history: PolymarketPriceHistory[];
-}>;
-
 export type PriceHistoryInterval = '1m' | '1w' | '1d' | '6h' | '1h' | 'max' | 'all';
 
 export interface CryptoPrice {

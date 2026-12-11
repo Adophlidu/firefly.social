@@ -1,12 +1,15 @@
 import { BetsPriceTimeRange, PredictionPlatform } from '@dimensiondev/enums';
-import type { PolymarketPriceHistory } from '@dimensiondev/polymarket/types';
+import type { PolymarketPriceHistory, PriceHistoryInterval } from '@dimensiondev/polymarket/types';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 import dayjs from 'dayjs';
 import { first } from 'lodash-es';
 
 import { alignPriceHistories } from '#/helpers/prediction/alignPriceHistories.js';
 import { getOpinionMarketPriceHistory } from '#/providers/firefly/prediction/getOpinionMarketPriceHistory.js';
-import { getPriceHistory } from '#/providers/prediction/polymarket/getPriceHistory.js';
+import {
+    getPriceHistory,
+    POLYMARKET_PRICE_HISTORY_MAX_WINDOW_SEC,
+} from '#/providers/prediction/polymarket/getPriceHistory.js';
 import type { OpinionPriceHistory } from '#/providers/types/Firefly.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
@@ -37,12 +40,9 @@ function formatOpinionTimeRange(timeRange: BetsPriceTimeRange) {
     }
 }
 
-// The CLOB /prices-history endpoint returns an empty result when both startTs and
-// endTs are supplied and their span exceeds 14 days. To fetch longer history
-// (OneMonth / All), omit endTs — the API then returns startTs→now. This matches
-// how Polymarket's own chart requests wide ranges.
-const POLYMARKET_MAX_WINDOW_SEC = 14 * 86400;
-
+// `getPriceHistory` fetches a window longer than the Data API limit as several
+// slices, so the full-history view asks for the `max` preset instead: one request
+// whatever the age of the market.
 export function formatPolymarketTimeRange(
     timeRange: BetsPriceTimeRange,
     createSec: number,
@@ -50,16 +50,9 @@ export function formatPolymarketTimeRange(
 ): {
     startTs?: number;
     endTs?: number;
+    interval?: PriceHistoryInterval;
     fidelity?: number;
 } {
-    // When the requested window exceeds the CLOB 14-day startTs+endTs limit, drop
-    // endTs so the API returns the full startTs→now range instead of an empty set.
-    const withOptionalEnd = (
-        startTs: number,
-        fidelity: number,
-    ): { startTs: number; endTs?: number; fidelity: number } =>
-        startTs < endSec - POLYMARKET_MAX_WINDOW_SEC ? { startTs, fidelity } : { startTs, endTs: endSec, fidelity };
-
     switch (timeRange) {
         case BetsPriceTimeRange.OneHour:
             return { startTs: Math.max(createSec, endSec - 3600), endTs: endSec, fidelity: 1 };
@@ -70,16 +63,14 @@ export function formatPolymarketTimeRange(
         case BetsPriceTimeRange.OneWeek:
             return { startTs: Math.max(createSec, endSec - 604800), endTs: endSec, fidelity: 30 };
         case BetsPriceTimeRange.OneMonth:
-            // A 30-day window usually exceeds the 14d CLOB limit, so endTs is omitted
-            // and the API returns the full month instead of being clamped to 14 days.
-            return withOptionalEnd(Math.max(createSec, endSec - 2592000), 180);
+            return { startTs: Math.max(createSec, endSec - 2592000), endTs: endSec, fidelity: 180 };
         case BetsPriceTimeRange.All: {
-            // Full history from market creation — NOT a trailing 14-day window. Match
-            // Polymarket's MAX view (720-min buckets). Fall back to a 14-day trailing
-            // window when createTime is unknown so we never request from epoch 0.
-            const startTs = createSec > 0 ? createSec : endSec - POLYMARKET_MAX_WINDOW_SEC;
-            return startTs < endSec - POLYMARKET_MAX_WINDOW_SEC
-                ? { startTs, fidelity: 720 }
+            // Full history from market creation, in 720-min buckets like Polymarket's
+            // MAX view. A young market, or one whose createTime is unknown, gets a
+            // single trailing window at a finer resolution instead.
+            const startTs = createSec > 0 ? createSec : endSec - POLYMARKET_PRICE_HISTORY_MAX_WINDOW_SEC;
+            return startTs < endSec - POLYMARKET_PRICE_HISTORY_MAX_WINDOW_SEC
+                ? { interval: 'max', fidelity: 720 }
                 : { startTs, endTs: endSec, fidelity: 60 };
         }
         default:
