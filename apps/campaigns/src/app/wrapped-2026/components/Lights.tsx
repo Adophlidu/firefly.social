@@ -1,4 +1,4 @@
-import { memo, type CSSProperties } from 'react';
+import { type CSSProperties, memo } from 'react';
 
 const BULBS = [
     { x: 24, y: 20, fill: '#FFE23D' },

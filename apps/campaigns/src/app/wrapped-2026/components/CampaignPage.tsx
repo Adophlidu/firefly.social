@@ -2,7 +2,7 @@
 
 import { BackBar } from '@dimensiondev/campaign/components/BackBar';
 import { useTranslations } from 'next-intl';
-import { memo, useCallback, useEffect, useEffectEvent, useRef, useState, type PointerEvent } from 'react';
+import { memo, type PointerEvent, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import { BrandMark } from '#/app/wrapped-2026/components/BrandMark.js';
 import {
