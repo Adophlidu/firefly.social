@@ -58,9 +58,9 @@ function resolveSignClassName(value: number) {
 }
 
 function getMedalIcon(rank: number) {
-    if (rank === 1) return <MedalGoldIcon className="size-4 shrink-0" />;
-    if (rank === 2) return <MedalSilverIcon className="size-4 shrink-0" />;
-    if (rank === 3) return <MedalBronzeIcon className="size-4 shrink-0" />;
+    if (rank === 1) return <MedalGoldIcon className="size-5 shrink-0" />;
+    if (rank === 2) return <MedalSilverIcon className="size-5 shrink-0" />;
+    if (rank === 3) return <MedalBronzeIcon className="size-5 shrink-0" />;
     return null;
 }
 
@@ -106,9 +106,12 @@ const TraderRow = memo(function TraderRow({ rank, trader, window, sort, showFoll
                 showFollow ? 'pr-2' : 'pr-4 transition-colors hover:bg-bg',
             )}
         >
-            <span className="w-[30px] shrink-0 text-sm font-bold tabular-nums leading-5 text-main">{rank}</span>
-            <div className="flex min-w-0 flex-1 items-center gap-1.5">
+            {/* The top three show a medal in the rank column; the number stays for screen readers. */}
+            <span className="flex w-[30px] shrink-0 items-center text-sm font-bold tabular-nums leading-5 text-main">
+                {medal ? <span className="sr-only">{rank}</span> : rank}
                 {medal}
+            </span>
+            <div className="flex min-w-0 flex-1 items-center gap-1.5">
                 <PerpsTraderIdentity
                     address={trader.address}
                     fallbackName={trader.displayName}
