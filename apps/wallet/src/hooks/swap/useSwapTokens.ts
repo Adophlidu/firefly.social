@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 
 import { SUPPORTED_SWAP_EVM_CHAIN_IDS } from '#/constants/ethereum.js';
 import { createSwapTokenIdentityKey } from '#/helpers/swap/swapPairPolicy.js';
-import { useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { useEmbeddedWalletAddresses, useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { normalizeSwapToken } from '#/providers/swap/normalizeSwapToken.js';
 import { type RecentToken, StockFilter, type SupportedChain, type SwapToken } from '#/providers/swap/types.js';
 import { getSwapEndpoint } from '#/store/swapEndpoint.js';
@@ -23,6 +23,11 @@ export interface UseSwapTokensOptions {
     hideTrending?: boolean;
     hideRecent?: boolean;
     supportedChains?: SupportedChain[];
+    /**
+     * Which wallet set to query balances for: `'swap'` follows the active Swap wallet context
+     * (which may be an external wallet); `'embedded'` queries only the Firefly embedded wallets.
+     */
+    walletScope?: 'swap' | 'embedded';
 }
 
 export interface SwapTokensResult {
@@ -56,19 +61,26 @@ export function useSwapTokens(options: UseSwapTokensOptions = {}): SwapTokensRes
         hideTrending,
         hideRecent,
         supportedChains,
+        walletScope = 'swap',
     } = options;
+    const swapWallets = useSwapContextWalletAddresses();
+    const embeddedWallets = useEmbeddedWalletAddresses();
+    const isEmbeddedScope = walletScope === 'embedded';
     const {
         evmAddress: cachedEvmAddress,
         solanaAddress: cachedSolanaAddress,
         isPrivyReady,
-    } = useSwapContextWalletAddresses();
+    } = isEmbeddedScope ? embeddedWallets : swapWallets;
 
-    // Determine which addresses to use based on wallet filter selection
-    // Priority: selectedWalletAddress > cached addresses
+    // Determine which addresses to use based on wallet scope and wallet filter selection.
+    // Embedded-only flows (Transfer, Bet, Perps) ignore external/override swap wallet state.
     let evmAddress: string | null;
     let solanaAddress: string | null;
 
-    if (selectedWalletAddress) {
+    if (isEmbeddedScope) {
+        evmAddress = cachedEvmAddress;
+        solanaAddress = cachedSolanaAddress;
+    } else if (selectedWalletAddress) {
         // If a specific wallet is selected, determine if it's EVM or Solana
         if (isSolanaChain(currentChainId)) {
             evmAddress = cachedEvmAddress;
@@ -78,7 +90,7 @@ export function useSwapTokens(options: UseSwapTokensOptions = {}): SwapTokensRes
             solanaAddress = cachedSolanaAddress;
         }
     } else {
-        // No wallet selected - use cached embedded wallet addresses
+        // No wallet selected - use cached addresses
         evmAddress = cachedEvmAddress;
         solanaAddress = cachedSolanaAddress;
     }

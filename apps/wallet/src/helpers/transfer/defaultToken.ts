@@ -13,7 +13,7 @@ export interface RememberedTransferToken {
     chainId: number;
 }
 
-const STABLECOIN_SYMBOLS = new Set(['USDC', 'USDT', 'DAI']);
+const STABLECOIN_SYMBOLS = new Set(['USDC', 'USDC.E', 'USDT', 'USDT0', 'DAI']);
 
 export function isStablecoinSymbol(symbol: string): boolean {
     return STABLECOIN_SYMBOLS.has(symbol.toUpperCase());

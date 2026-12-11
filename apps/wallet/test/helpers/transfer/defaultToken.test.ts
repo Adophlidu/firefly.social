@@ -19,7 +19,9 @@ const usdtEth: TransferTokenCandidate = { id: 'USDT-ETH', chainId: 1, symbol: 'U
 describe('isStablecoinSymbol', () => {
     it('matches the known stables case-insensitively', () => {
         expect(isStablecoinSymbol('USDC')).toBe(true);
+        expect(isStablecoinSymbol('USDC.e')).toBe(true);
         expect(isStablecoinSymbol('usdt')).toBe(true);
+        expect(isStablecoinSymbol('USDT0')).toBe(true);
         expect(isStablecoinSymbol('DAI')).toBe(true);
         expect(isStablecoinSymbol('ETH')).toBe(false);
     });
@@ -61,6 +63,22 @@ describe('resolveTransferDefaultToken', () => {
 
     it('prefers the highest-USD stablecoin over a richer volatile token', () => {
         expect(resolveTransferDefaultToken({ candidates: [eth, usdcEth, usdtEth] })).toBe(usdcEth);
+    });
+
+    it('treats USDT0 and USDC.e as stablecoins when ranking by USD value', () => {
+        const usdt0Poly: TransferTokenCandidate = {
+            id: '0xc2132d05d31c914a87c6611c10748aeb04b58e8f',
+            chainId: 137,
+            symbol: 'USDT0',
+            usdValue: 126.18,
+        };
+        const smallUsdt: TransferTokenCandidate = {
+            id: '0x0000000000000000000000000000000000000001',
+            chainId: 137,
+            symbol: 'USDT',
+            usdValue: 2.4,
+        };
+        expect(resolveTransferDefaultToken({ candidates: [smallUsdt, usdt0Poly] })).toBe(usdt0Poly);
     });
 
     it('falls back to the highest-USD token without stables', () => {

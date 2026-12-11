@@ -6,7 +6,7 @@ import { compact } from 'lodash-es';
 import { useCallback, useMemo } from 'react';
 
 import type { FeeValue } from '#/components/FeeRow.js';
-import { ARBITRUM_CHAIN_ID } from '#/constants/hyperliquid.js';
+import { SUPPORTED_SWAP_EVM_CHAIN_IDS } from '#/constants/ethereum.js';
 import { checkFreeGasEligibility } from '#/helpers/freeGas/checkFreeGasEligibility.js';
 import { getTransferAccountDescriptor } from '#/helpers/transfer/accounts/registry.js';
 import { carryTransferTokenSearch } from '#/helpers/transfer/carriedTokenSearch.js';
@@ -15,6 +15,7 @@ import { resolveTransferFreeGasCheck } from '#/helpers/transfer/freeGasCheck.js'
 import { resolveHubReceive } from '#/helpers/transfer/resolveHubReceive.js';
 import { resolveTransferSwapRoute } from '#/helpers/transfer/swapRoute.js';
 import { useNativeTokenGasReserve } from '#/hooks/swap/useNativeTokenGasReserve.js';
+import { useSwapSupportedChains } from '#/hooks/swap/useSwapSupportedChains.js';
 import { useSwapTokenDetail } from '#/hooks/swap/useSwapTokenDetail.js';
 import type { TransferAccountView, TransferFromToken, TransferViewContext } from '#/hooks/transfer/accounts/types.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
@@ -39,16 +40,27 @@ export function useTokensTransferView({
     const navigate = useNavigate();
     const isFrom = from === 'tokens';
     const { evmAddress, solanaAddress } = useEmbeddedWalletAddresses();
+    const shouldScanDefault = isFrom && !picked.address;
+    const { data: supportedChains, isLoading: isSupportedChainsLoading } = useSwapSupportedChains({
+        enabled: shouldScanDefault,
+    });
+    const defaultScanChainIds = useMemo(
+        () =>
+            supportedChains.length > 0
+                ? supportedChains.map((chain) => chain.chainId)
+                : [...SUPPORTED_SWAP_EVM_CHAIN_IDS, 101],
+        [supportedChains],
+    );
 
     const { data: defaultPick, isLoading: isDefaultTokenLoading } = useQuery({
-        queryKey: ['transfer-token-default', evmAddress, solanaAddress, from, to],
-        enabled: isFrom && !picked.address && Boolean(evmAddress),
+        queryKey: ['transfer-token-default', evmAddress, solanaAddress, defaultScanChainIds, from, to],
+        enabled: shouldScanDefault && Boolean(evmAddress) && !isSupportedChainsLoading,
         staleTime: 1000 * 60,
         retry: false,
         queryFn: async () => {
             const tokenMap = await getSwapEndpoint().getUserTokenBalancesMultiChain(
                 compact([evmAddress, solanaAddress]),
-                [1, 137, 8453, ARBITRUM_CHAIN_ID, 10, 101],
+                defaultScanChainIds,
             );
             return [
                 ...(tokenMap.get((evmAddress ?? '').toLowerCase()) ?? []),
@@ -58,12 +70,14 @@ export function useTokensTransferView({
         select: (tokens: SwapToken[]) =>
             resolveTransferDefaultToken({
                 remembered: picked.address ? null : rememberedToken,
-                candidates: tokens.map((token) => ({
-                    id: token.address ?? '',
-                    chainId: token.chainId,
-                    symbol: token.symbol,
-                    usdValue: Number(token.balance ?? 0) * (token.price ?? 0),
-                })),
+                candidates: tokens
+                    .filter((token) => !token.isStockToken && Number(token.balance ?? 0) > 0)
+                    .map((token) => ({
+                        id: token.address ?? '',
+                        chainId: token.chainId,
+                        symbol: token.symbol,
+                        usdValue: Number(token.balance ?? 0) * (token.price ?? 0),
+                    })),
                 preferredChainId: to ? getTransferAccountDescriptor(to).preferredSourceChainId : undefined,
             }),
     });
@@ -99,13 +113,17 @@ export function useTokensTransferView({
         queryFn: () => checkFreeGasEligibility(freeGasCheck!),
     });
 
+    // Fall back to the balance row when token-detail-batch has no entry for an owned token.
+    const resolvedTokenDetail =
+        tokenDetail ?? (!isDetailLoading && balanceData?.address && balanceData?.symbol ? balanceData : null);
+
     // Every other token bridges to the destination's funding token: quote that swap to show its
     // execution fee (FW-8185) and what it delivers. The quote names the router, so the sponsored-gas preview below can
     // run the exact check the submit pre-flights — display and execution agree on both routes.
     const swapRoute = isFrom ? resolveTransferSwapRoute(to, selectedChainId, selectedAddress) : null;
     const quoteWalletAddress = isSolanaToken ? solanaAddress : evmAddress;
     const recipientWalletAddress = swapRoute?.recipient === 'polymarket-proxy' ? proxyAddress : evmAddress;
-    const quoteDecimals = tokenDetail?.decimals;
+    const quoteDecimals = resolvedTokenDetail?.decimals;
     const { data: swapQuote, isLoading: isSwapQuoteLoading } = useQuery({
         queryKey: [
             'transfer-swap-quote',
@@ -155,20 +173,20 @@ export function useTokensTransferView({
     });
 
     const token = useMemo<TransferFromToken | null>(() => {
-        if (!isFrom || !tokenDetail) return null;
+        if (!isFrom || !resolvedTokenDetail) return null;
         return {
-            key: tokenDetail.address,
-            symbol: tokenDetail.symbol,
-            name: tokenDetail.name,
-            logoUrl: tokenDetail.logoURI,
-            chainId: tokenDetail.chainId,
+            key: resolvedTokenDetail.address,
+            symbol: resolvedTokenDetail.symbol,
+            name: resolvedTokenDetail.name,
+            logoUrl: resolvedTokenDetail.logoURI,
+            chainId: resolvedTokenDetail.chainId,
             swapToken: {
-                ...tokenDetail,
+                ...resolvedTokenDetail,
                 balance: balanceData?.balance ?? '0',
-                price: balanceData?.price ?? tokenDetail.price ?? 0,
+                price: balanceData?.price ?? resolvedTokenDetail.price ?? 0,
             },
         };
-    }, [balanceData, isFrom, tokenDetail]);
+    }, [balanceData, isFrom, resolvedTokenDetail]);
 
     // The token pill sits with the Tokens account (Figma 2365:4029/4105): as From it picks among the
     // wallet's own tokens.
@@ -222,7 +240,7 @@ export function useTokensTransferView({
         amount,
         debouncedAmount,
         // `resolveTransferFreeGasCheck` is non-null exactly on the direct-deposit routes.
-        directSymbol: freeGasCheck !== null ? tokenDetail?.symbol : undefined,
+        directSymbol: freeGasCheck !== null ? resolvedTokenDetail?.symbol : undefined,
         isSwapRoute: swapRoute !== null,
         isQuoteLoading: isSwapQuoteLoading,
         quote: swapQuote,
@@ -230,7 +248,11 @@ export function useTokensTransferView({
 
     return {
         token,
-        isTokenLoading: isDefaultTokenLoading || isDetailLoading || isBalanceLoading,
+        isTokenLoading:
+            (shouldScanDefault && isSupportedChainsLoading) ||
+            isDefaultTokenLoading ||
+            isDetailLoading ||
+            isBalanceLoading,
         isAvailableLoading: isBalanceLoading || isGasReserveLoading,
         availableUsd,
         reserveUsd: Number.isFinite(reserveUsd) ? reserveUsd : 0,

@@ -150,6 +150,9 @@ export function SelectTokenPage() {
     const normalizedStockSearch = normalizeRwaSearchKeyword(search);
     const debouncedStockSearch = useDebouncedValue(normalizedStockSearch, 300);
 
+    // Transfer, Bet, and Perps flows transact exclusively from the Firefly embedded wallet;
+    // only Swap follows the active external/override wallet context.
+    const isSwapPage = !from || from === SwapFromPage.Swap;
     const isBetDeposit = from === SwapFromPage.BetDeposit;
     const isPerpsDeposit = from === SwapFromPage.PerpsDeposit;
     const isWalletDeposit = isBetDeposit || isPerpsDeposit;
@@ -210,8 +213,9 @@ export function SelectTokenPage() {
     } = useSwapTokens({
         enabled: !isLoadingChains,
         chainId: activeCryptoChainId ?? undefined,
-        selectedWalletAddress: effectiveWalletAddress,
-        currentChainId,
+        walletScope: isSwapPage ? 'swap' : 'embedded',
+        selectedWalletAddress: isSwapPage ? effectiveWalletAddress : undefined,
+        currentChainId: isSwapPage ? currentChainId : undefined,
         hideTrending: isBetPage || isTokenTransferPicker,
         hideRecent: isWalletDeposit,
         supportedChains,

@@ -6,10 +6,11 @@ import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { SUPPORTED_SWAP_EVM_CHAIN_IDS } from '#/constants/ethereum.js';
 import { HYPERLIQUID_CHAIN_ID, hyperliquidUsdcTokenFallback } from '#/constants/hyperliquid.js';
 import { resolveTransferMinUsd } from '#/helpers/transfer/minAmounts.js';
-import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 import { type TransferSearch, useTransferFlow } from '#/hooks/useTransferFlow.js';
+import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 
 /**
  * Characterization of `useTransferFlow` per From account before the account-adapter refactor: the
@@ -51,6 +52,7 @@ const mocks = vi.hoisted(() => ({
     navigate: vi.fn(),
     useTokenBalance: vi.fn(),
     useSwapTokenDetail: vi.fn(),
+    useSwapSupportedChains: vi.fn(),
     usePerpsComputedAccountValue: vi.fn(),
     useTransferExecution: vi.fn(),
     getUserTokenBalancesMultiChain: vi.fn(),
@@ -107,6 +109,9 @@ vi.mock('#/hooks/useTotalPortfolioValue.js', () => ({
     useTotalPortfolioValue: () => ({ perAccount: mocks.perAccount }),
 }));
 vi.mock('#/hooks/transfer/useTransferExecution.js', () => ({ useTransferExecution: mocks.useTransferExecution }));
+vi.mock('#/hooks/swap/useSwapSupportedChains.js', () => ({
+    useSwapSupportedChains: mocks.useSwapSupportedChains,
+}));
 vi.mock('#/hooks/swap/useSwapTokenDetail.js', () => ({ useSwapTokenDetail: mocks.useSwapTokenDetail }));
 vi.mock('#/hooks/useTokenBalance.js', () => ({ useTokenBalance: mocks.useTokenBalance }));
 vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
@@ -189,6 +194,18 @@ beforeEach(() => {
         withdrawable: mocks.perpsWithdrawable,
         isQueryPending: false,
     }));
+    mocks.useSwapSupportedChains.mockImplementation(() => ({
+        data: [
+            { chainId: 1, chainName: 'Ethereum' },
+            { chainId: 56, chainName: 'BNB Smart Chain' },
+            { chainId: 137, chainName: 'Polygon' },
+            { chainId: 8453, chainName: 'Base' },
+            { chainId: 42161, chainName: 'Arbitrum' },
+            { chainId: 10, chainName: 'Optimism' },
+            { chainId: 101, chainName: 'Solana' },
+        ],
+        isLoading: false,
+    }));
     mocks.useSwapTokenDetail.mockImplementation(({ address, chainId }: { address?: string; chainId?: number }) => ({
         data: address
             ? {
@@ -218,7 +235,7 @@ describe('useTransferFlow — From Tokens', () => {
     it('Tokens → Predictions: highest-USD stablecoin across chains, token-amount mode, no fee, $3 minimum', async () => {
         await render({ from: 'tokens', to: 'predictions' });
 
-        expect(mocks.getUserTokenBalancesMultiChain).toHaveBeenCalledWith([ME], [1, 137, 8453, 42161, 10, 101]);
+        expect(mocks.getUserTokenBalancesMultiChain).toHaveBeenCalledWith([ME], [1, 56, 137, 8453, 42161, 10, 101]);
         expect(mocks.useTokenBalance).toHaveBeenLastCalledWith(
             expect.objectContaining({ walletAddress: ME, address: BASE_USDC, chainId: 8453 }),
         );
@@ -515,6 +532,62 @@ describe('useTransferFlow — From Tokens', () => {
 
         await type('5');
         expect(result.validation).toBe('route-unavailable');
+    });
+
+    it('scans supported chains such as BNB Chain and skips stock or zero-balance tokens', async () => {
+        const BSC_USDT = '0x55d398326f99059fF775485246999027B3197955';
+        const STOCK_TOKEN = '0x00000000000000000000000000000000000000dd';
+        const ZERO_USDC = '0x00000000000000000000000000000000000000ee';
+        mocks.walletTokens = [
+            { address: STOCK_TOKEN, chainId: 1, symbol: 'USDT', balance: '9999', price: 1, isStockToken: true },
+            { address: ZERO_USDC, chainId: 1, symbol: 'USDC', balance: '0', price: 1 },
+            { address: BSC_USDT, chainId: 56, symbol: 'USDT', balance: '339.63', price: 1 },
+            { address: BASE_USDC, chainId: 8453, symbol: 'USDC', balance: '40', price: 1 },
+        ];
+
+        await render({ from: 'tokens', to: 'predictions' });
+
+        expect(result.fromToken).toMatchObject({ key: BSC_USDT, chainId: 56 });
+    });
+
+    it('falls back to the supported EVM + Solana chain list when the chains query is empty', async () => {
+        mocks.useSwapSupportedChains.mockImplementation(() => ({ data: [], isLoading: false }));
+
+        await render({ from: 'tokens', to: 'predictions' });
+
+        expect(mocks.getUserTokenBalancesMultiChain).toHaveBeenCalledWith([ME], [...SUPPORTED_SWAP_EVM_CHAIN_IDS, 101]);
+    });
+
+    it('falls back to balanceData when token-detail-batch returns null for a picked owned token', async () => {
+        const OWNED_TOKEN = '0x55d398326f99059fF775485246999027B3197955';
+        mocks.useSwapTokenDetail.mockImplementation(() => ({ data: null, isLoading: false }));
+        mocks.useTokenBalance.mockImplementation(() => ({
+            data: {
+                address: OWNED_TOKEN,
+                chainId: 56,
+                symbol: 'USDT',
+                name: 'Tether USD',
+                decimals: 18,
+                logoURI: 'usdt.png',
+                balance: '339.63',
+                price: 1,
+            },
+            isLoading: false,
+        }));
+
+        await render({ from: 'tokens', to: 'perps', address: OWNED_TOKEN, chainId: 56 });
+
+        expect(result.fromToken).toMatchObject({
+            key: OWNED_TOKEN,
+            symbol: 'USDT',
+            chainId: 56,
+            logoUrl: 'usdt.png',
+        });
+        expect(result.fromToken?.swapToken).toMatchObject({
+            address: OWNED_TOKEN,
+            balance: '339.63',
+            decimals: 18,
+        });
     });
 });
 

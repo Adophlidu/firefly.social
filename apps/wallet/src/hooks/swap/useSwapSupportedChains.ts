@@ -37,7 +37,7 @@ export function orderSwapSupportedChains(chains: SupportedChain[]): SupportedCha
  * Used by both the Swap select-token page and the Receive modal to ensure
  * they display the same set of supported chains.
  */
-export function useSwapSupportedChains(): {
+export function useSwapSupportedChains(options: { enabled?: boolean } = {}): {
     data: SupportedChain[];
     isLoading: boolean;
 } {
@@ -47,6 +47,7 @@ export function useSwapSupportedChains(): {
             const endpoint = getSwapEndpoint();
             return orderSwapSupportedChains(await endpoint.getSupportedChains());
         },
+        enabled: options.enabled ?? true,
         staleTime: 30 * 60 * 1000, // 30 minutes
     });
 
