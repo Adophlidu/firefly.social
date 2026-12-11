@@ -1,10 +1,5 @@
 declare module '*.css';
 
-declare module '*.ttf' {
-    const content: string;
-    export default content;
-}
-
 declare module '*.svg' {
     import type { FC, SVGProps } from 'react';
 
