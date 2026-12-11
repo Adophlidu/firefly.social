@@ -10,7 +10,7 @@ function CustomImage({ src, alt, className }: ColorInitialImageProps) {
 }
 
 describe('ColorInitial', () => {
-    test('renders a dark-mode white backdrop and inset padding without altering light mode', () => {
+    test('renders a dark-mode white backdrop without inset padding so logos fill the box', () => {
         const html = renderToStaticMarkup(
             createElement(ColorInitial, {
                 label: 'OT2',
@@ -19,16 +19,20 @@ describe('ColorInitial', () => {
             }),
         );
 
-        const classAttr = html.match(/<span class="([^"]+)"/)?.[1]?.split(' ') ?? [];
-        expect(classAttr).toContain('dark:bg-white');
-        expect(classAttr).toContain('dark:p-1');
-        expect(classAttr).not.toContain('bg-white');
-        expect(classAttr).not.toContain('p-1');
+        const spanClassAttr = html.match(/<span class="([^"]+)"/)?.[1]?.split(' ') ?? [];
+        expect(spanClassAttr).toContain('dark:bg-white');
+        expect(spanClassAttr).not.toContain('dark:p-1');
+        expect(spanClassAttr).not.toContain('bg-white');
+        expect(spanClassAttr).not.toContain('p-1');
+
+        const imgClassAttr = html.match(/<img[^>]*class="([^"]+)"/)?.[1]?.split(' ') ?? [];
+        expect(imgClassAttr).toContain('size-full');
+        expect(imgClassAttr).toContain('object-contain');
         expect(html).toContain('src="https://example.com/ot2.png"');
         expect(html).not.toContain('background-color');
     });
 
-    test('skips dark inset padding when logoScale < 1 and layers tintLogoBackground via background-image', () => {
+    test('layers tintLogoBackground via background-image over the dark-mode backdrop when logoScale < 1', () => {
         const html = renderToStaticMarkup(
             createElement(ColorInitial, {
                 color: '#1A1A1A',
@@ -76,7 +80,7 @@ describe('ColorInitial', () => {
         expect(html).toContain('>L</span>');
     });
 
-    test('supports custom ImageComponent with dark logo backdrop', () => {
+    test('supports custom ImageComponent with dark logo backdrop and no inset padding', () => {
         const html = renderToStaticMarkup(
             createElement(ColorInitial, {
                 label: '1WIN',
@@ -88,7 +92,7 @@ describe('ColorInitial', () => {
 
         expect(html).toContain('data-custom="true"');
         expect(html).toContain('dark:bg-white');
-        expect(html).toContain('dark:p-1');
+        expect(html).not.toContain('dark:p-1');
     });
 });
 

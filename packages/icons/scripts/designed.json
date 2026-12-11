@@ -379,6 +379,11 @@
         "category": "media",
         "keywords": ["start"]
     },
+    "play-circle": {
+        "source": "firefly",
+        "category": "media",
+        "keywords": ["live", "broadcast", "stream", "quick buy", "start"]
+    },
     "pause": {
         "source": "firefly",
         "category": "media",

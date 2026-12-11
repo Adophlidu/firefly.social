@@ -72,8 +72,6 @@ export interface CryptoCategorySecondaryConfig {
      * `ipos` so IPO events stay in Institutions.
      */
     excludeTagIds?: number[];
-    /** Optional chip icon (backend media URL) shared by both themes; omitted renders no icon. */
-    icon?: string;
 }
 
 export interface CryptoCategoryPeriodConfig {
@@ -100,11 +98,8 @@ export interface CryptoCategoryPeriodConfig {
  * price-comparison(105301), nft(1327), tvl(104698), open-interest(105287), network-stats(105288),
  * fees(102809).
  */
-/** Chip icon for Quick Buy — the sports "live" broadcast pictogram (shared by both themes). */
-const CRYPTO_QUICK_BUY_ICON = 'https://media.firefly.land/polymarket/live-x4.png';
-
 export const CRYPTO_SECONDARY_CATEGORIES: readonly CryptoCategorySecondaryConfig[] = [
-    { slug: CRYPTO_QUICK_BUY_SLUG, label: 'Quick Buy', tagSlug: null, icon: CRYPTO_QUICK_BUY_ICON },
+    { slug: CRYPTO_QUICK_BUY_SLUG, label: 'Quick Buy', tagSlug: null },
     { slug: CRYPTO_ALL_SLUG, label: 'All', tagSlug: null },
     { slug: 'weekly', label: 'Weekly', tagSlug: 'weekly', tagIds: [CRYPTO_TAG_ID, 102264] },
     { slug: 'monthly', label: 'Monthly', tagSlug: 'monthly', tagIds: [CRYPTO_TAG_ID, 102144] },
@@ -203,14 +198,13 @@ export function resolveCryptoCategoryTitle(locale: string, label: string, slug: 
 }
 
 function toSlugItem(
-    item: { slug: string; label: string; icon?: string },
+    item: { slug: string; label: string },
     sub_slug: PolymarketEventSlugListData[] = [],
 ): PolymarketEventSlugListData {
     return {
         slug: item.slug,
         label: item.label,
         sub_slug,
-        ...(item.icon ? { icon_day: item.icon, icon_night: item.icon } : {}),
     };
 }
 

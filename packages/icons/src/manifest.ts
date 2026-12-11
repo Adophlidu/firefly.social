@@ -137,6 +137,7 @@ import { PaletteIcon } from '#/PaletteIcon.js';
 import { PauseIcon } from '#/PauseIcon.js';
 import { PerpetualsIcon } from '#/PerpetualsIcon.js';
 import { PinIcon } from '#/PinIcon.js';
+import { PlayCircleIcon } from '#/PlayCircleIcon.js';
 import { PlayIcon } from '#/PlayIcon.js';
 import { PollIcon } from '#/PollIcon.js';
 import { PredictionsIcon } from '#/PredictionsIcon.js';
@@ -1032,6 +1033,13 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
     },
     { name: 'pin', component: PinIcon, source: 'figma', figma: 'icon/pin', category: 'actions', keywords: [] },
     { name: 'play', component: PlayIcon, source: 'firefly', category: 'media', keywords: ['start'] },
+    {
+        name: 'play-circle',
+        component: PlayCircleIcon,
+        source: 'firefly',
+        category: 'media',
+        keywords: ['live', 'broadcast', 'stream', 'quick buy', 'start'],
+    },
     { name: 'poll', component: PollIcon, source: 'firefly', category: 'social', keywords: ['vote', 'survey'] },
     {
         name: 'predictions',

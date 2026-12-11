@@ -36,10 +36,7 @@ export const PredictionCategoryTertiaryDropdown = memo<Props>(function Predictio
                 panelChrome={false}
                 panelProps={{ portal: false, anchor: 'bottom start' }}
                 buttonProps={({ open }) => ({
-                    className: cn(
-                        secondaryChipClassName(isSecondaryActive || open),
-                        'rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight',
-                    ),
+                    className: secondaryChipClassName(isSecondaryActive || open),
                 })}
                 // eslint-disable-next-line react/no-unstable-nested-components -- render prop, not a component
                 button={({ open }) => (

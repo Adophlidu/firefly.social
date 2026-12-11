@@ -561,6 +561,19 @@ def _():
     return [shape('M6.35 3.525L19.91 12L6.35 20.475Z')]
 
 
+@icon('play-circle', 'media', ['live', 'broadcast', 'stream', 'quick buy', 'start'])
+def _():
+    return [
+        mark(
+            'M18.364 5.636A9 9 0 0 1 18.364 18.364'
+            'M5.636 18.364A9 9 0 0 1 5.636 5.636'
+            'M8.922 3.543A9 9 0 0 1 15.078 3.543'
+            'M15.078 20.457A9 9 0 0 1 8.922 20.457'
+        ),
+        shape('M9.5 8.25L16 12L9.5 15.75Z'),
+    ]
+
+
 @icon('pause', 'media', [])
 def _():
     return [box(5.22, 3.525, 9.175, 20.475, notch=None), box(14.825, 3.525, 18.78, 20.475, notch=None)]

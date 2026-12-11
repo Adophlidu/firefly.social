@@ -14,6 +14,7 @@ import {
     getCryptoSecondaryCategory,
     resolveCryptoCategoryTitle,
 } from '#/helpers/prediction/category/cryptoCategoryConfig.js';
+import { usesLocalLiveCategoryIcon } from '#/helpers/prediction/category/resolveCategorySlugIcon.js';
 
 describe('cryptoCategoryConfig', () => {
     describe('CRYPTO_SECONDARY_CATEGORIES', () => {
@@ -91,12 +92,11 @@ describe('cryptoCategoryConfig', () => {
             }
         });
 
-        it('attaches the sports "live" pictogram to the Quick Buy node (both themes)', () => {
-            // Rendered via <PredictionCategorySlugIcon>, so it must mirror the sports Live chip's
-            // icon_day/icon_night fields — same image, so the chips look identical.
+        it('uses the local live pictogram for the Quick Buy node without a dead remote URL', () => {
             const quickBuy = buildCryptoSlugTree()[0];
-            expect(quickBuy.icon_day).toBe('https://media.firefly.land/polymarket/live-x4.png');
-            expect(quickBuy.icon_night).toBe('https://media.firefly.land/polymarket/live-x4.png');
+            expect(usesLocalLiveCategoryIcon(quickBuy)).toBe(true);
+            expect(quickBuy.icon_day).toBeUndefined();
+            expect(quickBuy.icon_night).toBeUndefined();
         });
 
         it('other secondaries carry no icon', () => {

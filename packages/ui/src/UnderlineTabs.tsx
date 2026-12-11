@@ -1,6 +1,5 @@
 'use client';
 
-import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { cn } from '@dimensiondev/utils/cn';
@@ -15,8 +14,6 @@ import {
     type PropsWithChildren,
     type ReactNode,
     type Ref,
-    type UIEvent,
-    useCallback,
     useContext,
     useEffect,
     useLayoutEffect,
@@ -117,34 +114,6 @@ function replayUnderlineMove(nav: HTMLElement, fromIndex: number, toIndex: numbe
     );
 }
 
-/** Each visible arrow and the gradient behind it cover this much of the strip's end (`w-14`). */
-const ARROW_COVER_PX = 56;
-/** A tab's label starts this far inside its box (`px-3`). */
-const TAB_LABEL_INSET_PX = 12;
-
-/**
- * Marks the tabs whose label a visible arrow would cut, so the strip hides them whole: a scrolled
- * strip showed letter fragments beside its arrows ("Fi", "uth Social"), which read as a rendering
- * bug (#12793). A tab too wide to ever clear both arrows stays visible.
- */
-function syncClippedTabs(nav: HTMLElement) {
-    const bounds = nav.getBoundingClientRect();
-    const maxScroll = Math.trunc(nav.scrollWidth - nav.clientWidth);
-    const scrollLeft = Math.round(nav.scrollLeft);
-    const clearLeft = maxScroll > 0 && scrollLeft > 0 ? bounds.left + ARROW_COVER_PX : -Infinity;
-    const clearRight = maxScroll > 0 && scrollLeft < maxScroll ? bounds.right - ARROW_COVER_PX : Infinity;
-    const clearWidth = bounds.width - 2 * ARROW_COVER_PX;
-
-    for (const child of Array.from(nav.children)) {
-        const tab = resolveTabElement(child) ?? child;
-        const rect = tab.getBoundingClientRect();
-        const labelLeft = rect.left + TAB_LABEL_INSET_PX;
-        const labelRight = rect.right - TAB_LABEL_INSET_PX;
-        const clipped = (labelLeft < clearLeft || labelRight > clearRight) && labelRight - labelLeft <= clearWidth;
-        child.toggleAttribute('data-clipped', clipped);
-    }
-}
-
 function resolveStripKey(element: HTMLElement | null) {
     return element?.querySelector('a')?.getAttribute('href') ?? '';
 }
@@ -192,20 +161,6 @@ export function UnderlineTabs({
     useEffect(() => {
         refresh();
     }, [children, refresh]);
-
-    // The arrows' state covers resizes and late fonts; `children` covers a changed active tab.
-    useLayoutEffect(() => {
-        if (navRef.current) syncClippedTabs(navRef.current);
-    }, [children, hiddenLeft, hiddenRight]);
-
-    const throttledSyncClippedTabs = useThrottledCallback(syncClippedTabs);
-    const handleScroll = useCallback(
-        (event: UIEvent<HTMLElement>) => {
-            onScroll(event);
-            throttledSyncClippedTabs(event.currentTarget);
-        },
-        [onScroll, throttledSyncClippedTabs],
-    );
 
     // A tab that mounts after the strip (Explore's Truth Social tab waits for the client and the user's
     // settings) shifts the active tab without re-activating it, which left the active tab under the
@@ -270,8 +225,8 @@ export function UnderlineTabs({
                         aria-label={t`Scroll tabs left`}
                         onClick={() => scrollBy('left')}
                     >
-                        {/* Opaque under the whole 36px button, then a 20px fade: no letter fragments beside the arrow. */}
-                        <span className="to-primaryBottom absolute left-0 top-0 h-full w-14 bg-gradient-to-l from-transparent to-35%" />
+                        {/* Opaque directly behind the 20px chevron, then a smooth fade so edge tabs stay visible. */}
+                        <span className="to-primaryBottom absolute left-0 top-0 h-full w-12 bg-gradient-to-l from-transparent to-55%" />
                         <ChevronLeftIcon className="relative size-5 shrink-0" />
                     </button>
                     <button
@@ -283,7 +238,7 @@ export function UnderlineTabs({
                         aria-label={t`Scroll tabs right`}
                         onClick={() => scrollBy('right')}
                     >
-                        <span className="to-primaryBottom absolute right-0 top-0 h-full w-14 bg-gradient-to-r from-transparent to-35%" />
+                        <span className="to-primaryBottom absolute right-0 top-0 h-full w-12 bg-gradient-to-r from-transparent to-55%" />
                         <ChevronRightIcon className="relative size-5 shrink-0" />
                     </button>
                     <nav
@@ -291,12 +246,10 @@ export function UnderlineTabs({
                         className={cn(
                             // scroll-px-14 keeps scrollIntoView({ inline: 'nearest' }) clear of the arrows and their fade.
                             'group/underline no-scrollbar flex min-w-0 grow scroll-px-14 gap-3 overflow-x-auto',
-                            // A tab an arrow would cut fades out whole; see syncClippedTabs.
-                            '[&>*]:transition-opacity [&>[data-clipped]]:pointer-events-none [&>[data-clipped]]:opacity-0',
                             size === 'lg' ? 'text-xl' : 'text-base',
                         )}
                         aria-label={t`Tabs`}
-                        onScroll={handleScroll}
+                        onScroll={onScroll}
                     >
                         {children}
                     </nav>

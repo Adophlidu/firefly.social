@@ -33,9 +33,10 @@ export interface ColorInitialProps extends Omit<HTMLAttributes<HTMLSpanElement>,
 }
 
 /**
- * Round or square team mark: a logo (with a dark-mode white backdrop)
- * when available, otherwise an initial on the team colour with readable text
- * computed inside. Size and shape come from `className`.
+ * Round or square team mark: a logo (with a dark-mode white backdrop and no inset
+ * padding so full-bleed square logos fill the box while dark transparent logos
+ * stay legible) when available, otherwise an initial on the team colour with
+ * readable text computed inside. Size and shape come from `className`.
  */
 export const ColorInitial = memo(function ColorInitial({
     color,
@@ -73,7 +74,6 @@ export const ColorInitial = memo(function ColorInitial({
                 'inline-flex shrink-0 items-center justify-center overflow-hidden',
                 hasLogo && tintLogoBackground && !hasColor ? 'bg-black/[0.06]' : undefined,
                 hasLogo ? 'dark:bg-white' : undefined,
-                hasLogo && logoScale >= 1 ? 'dark:p-1' : undefined,
                 className,
             )}
             style={colorStyle ? { ...colorStyle, ...style } : style}
