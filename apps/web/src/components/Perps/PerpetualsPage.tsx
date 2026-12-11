@@ -76,6 +76,7 @@ import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { PerpsRollingNumber } from '#/components/Perps/PerpsRollingNumber.js';
 import { PerpsTakes } from '#/components/Perps/PerpsTakes.js';
 import { perpsTradeParser } from '#/components/Perps/perpsTradeParam.js';
+import { perpsTraderParser } from '#/components/Perps/perpsTraderOverlay.js';
 import { usePerpsAccountSubscriptions } from '#/components/Perps/usePerpsAccountSubscriptions.js';
 import { usePerpsMarketData } from '#/components/Perps/usePerpsMarketData.js';
 import { usePerpsMutationSubscriber } from '#/components/Perps/usePerpsMutationSubscriber.js';
@@ -327,6 +328,9 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
     const resizeDragRef = useRef<{ startY: number; startHeight: number; latestHeight: number } | null>(null);
     const [accountTab, setAccountTab] = useQueryState('accountTab', perpsAccountTabParser);
     const [tradeSide, setTradeSide] = useQueryState('trade', perpsTradeParser);
+    // Another trader's fills on the chart. Market switches copy the query string, so it stays on.
+    const [overlayTrader, setOverlayTrader] = useQueryState('trader', perpsTraderParser);
+    const clearOverlayTrader = useCallback(() => void setOverlayTrader(null), [setOverlayTrader]);
     const isLogin = useIsLoginFirefly();
     const {
         favorites,
@@ -1152,6 +1156,8 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                                     address={accountAddress}
                                     telemetryToken={telemetryToken}
                                     onIntent={handleWalletIntent}
+                                    overlayAddress={overlayTrader ?? undefined}
+                                    onOverlayClose={clearOverlayTrader}
                                 />
                             </div>
                             {orderBookOpen || workspaceTab === 'order-book' ? (

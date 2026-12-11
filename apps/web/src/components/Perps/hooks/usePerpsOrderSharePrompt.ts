@@ -5,6 +5,7 @@ import { decodePerpsMutationSettled, decodePerpsMutationStarted } from '@dimensi
 import { t } from '@lingui/core/macro';
 import { useEffect } from 'react';
 
+import { promptPerpsWeeklyRecap } from '#/components/Perps/hooks/usePerpsWeeklyRecapNudge.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
 import {
     type PerpsOrderShare,
@@ -14,6 +15,7 @@ import {
     resolvePerpsOrderShare,
     shouldPromptPerpsClose,
 } from '#/components/Perps/perpsOrderShare.js';
+import { notePerpsSharePrompt } from '#/components/Perps/perpsRecapNudge.js';
 import {
     fetchPerpsCloseResult,
     fetchPerpsShareIdentity,
@@ -23,6 +25,7 @@ import {
 import { openShareImageModal } from '#/controllers/openShareImageModal.js';
 import { enqueueLinkInfoMessage, enqueueLinkSuccessMessage } from '#/helpers/enqueueLinkMessage.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import type { PerpsWeeklyRecap } from '#/helpers/perps/buildPerpsWeeklyRecap.js';
 import {
     formatPerpsShareRoe,
     PERPS_CLOSED_SHARE_IMAGE_FILE_NAME,
@@ -34,6 +37,18 @@ import { logger } from '#/libs/Logger.js';
 import { fetchPerpsShareImage } from '#/services/fetchPerpsShareImage.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
+/** What the development console hook's `recap()` shows when given nothing. */
+const SAMPLE_WEEKLY_RECAP: PerpsWeeklyRecap = {
+    closedTrades: 12,
+    winRate: 67,
+    longShare: 75,
+    mostTradedCoin: 'BTC',
+    bestTrade: { coin: 'ETH', percent: 12.35 },
+    weekReturn: 8.5,
+    startTime: Date.UTC(2026, 11, 3),
+    endTime: Date.UTC(2026, 11, 10),
+};
+
 /** Settled order ids already looked at, so a re-delivered event never prompts twice. */
 const handledCloses = new Set<string>();
 /** Positions (`address:coin:side`) whose partial cut already prompted once. */
@@ -44,6 +59,7 @@ const SUBMITTING_TIMEOUT_MS = 60_000;
 function promptOpenShare(share: PerpsOrderShare, address: string) {
     const coinName = toPerpsCoinDisplayName(share.coin);
     const link = toPerpsShareLink(share.coin, share.side);
+    notePerpsSharePrompt();
     enqueueLinkSuccessMessage(
         share.side === 'long'
             ? t`You are long ${coinName}. Share this trade?`
@@ -124,6 +140,7 @@ function promptCloseShare(result: PerpsCloseResult, address: string) {
         : result.side === 'long'
           ? t`You cut your ${coinName} long at ${roe} ROE. Share the result?`
           : t`You cut your ${coinName} short at ${roe} ROE. Share the result?`;
+    notePerpsSharePrompt();
     enqueueLinkInfoMessage(message, {
         href: toPerpsShareLink(result.coin, result.side),
         actionLabel: t`Share`,
@@ -198,6 +215,8 @@ export function usePerpsOrderSharePrompt(address?: string) {
                       settled: handleSettled,
                       open: (share: PerpsOrderShare) => promptOpenShare(share, address),
                       close: (result: PerpsCloseResult) => promptCloseShare(result, address),
+                      // The weekly recap nudge with sample figures, ignoring the once-a-week limit.
+                      recap: (recap: PerpsWeeklyRecap = SAMPLE_WEEKLY_RECAP) => promptPerpsWeeklyRecap(address, recap),
                   }
                 : null;
         if (devHandle) {

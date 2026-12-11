@@ -33,9 +33,13 @@ import {
     usePerpsClient,
     usePerpsMarkets,
 } from '@dimensiondev/perps-react';
+import { Badge } from '@dimensiondev/ui/Badge';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
+import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { t } from '@lingui/core/macro';
+import { Trans } from '@lingui/react/macro';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { memo, type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -44,12 +48,20 @@ import { toDisplayPerpsMarketName } from '#/components/Perps/marketSelection.js'
 import { isOpenOrderEditChanged, isValidOpenOrderEdit } from '#/components/Perps/openOrderEdit.js';
 import { getOpenOrderPresentation, type OpenOrderDirection } from '#/components/Perps/openOrderPresentation.js';
 import { resolvePerpsChartChangeType } from '#/components/Perps/perpsChartTelemetry.js';
-import { resolvePerpsChartLineColors, resolvePerpsKlineTheme } from '#/components/Perps/perpsKlineTheme.js';
+import {
+    resolvePerpsChartLineColors,
+    resolvePerpsChartOverlayColors,
+    resolvePerpsKlineTheme,
+} from '#/components/Perps/perpsKlineTheme.js';
 import { getPerpsPositionPnl } from '#/components/Perps/perpsPositionRisk.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
+import { PerpsTraderIdentity } from '#/components/Perps/PerpsTraderIdentity.js';
+import { toPerpsTradeMarkers } from '#/components/Perps/perpsTraderOverlay.js';
+import { STALE_TIMES } from '#/constants/query.js';
 import { useFestiveSkin } from '#/hooks/useFestiveSkin.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import { useLocale } from '#/hooks/useLocale.js';
+import { useWalletSocialIdentity } from '#/hooks/useWalletSocialIdentity.js';
 import { capturePerpsEvent } from '#/providers/telemetry/capturePerpsEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 
@@ -61,6 +73,10 @@ interface Props {
     telemetryToken: string;
     /** Receives the edit-tpsl / cancel-order intents raised by dragging or dismissing a TP/SL line. */
     onIntent?: (intent: PerpsIntent) => void;
+    /** Another trader (`?trader=`) whose fills and position are drawn read-only over the candles. */
+    overlayAddress?: PerpsAddress;
+    /** Hides the other trader again; the chip over the chart offers it when given. */
+    onOverlayClose?: () => void;
 }
 
 type OrderLineTarget =
@@ -175,6 +191,18 @@ const DrawingsToolbarConfig: KlineDrawingsToolbarConfig = {
     ],
 };
 const ORDER_LINE_DETAIL_SPACER = '\u00A0\u00A0';
+// Nobody streams another trader's account to this page: poll their position and fills instead.
+const OVERLAY_STALE_MS = 30_000;
+const OVERLAY_REFETCH_MS = 60_000;
+// A full fills page weighs about a tenth of Hyperliquid's per-minute request budget, so it is polled rarely.
+const OVERLAY_FILLS_REFETCH_MS = 5 * 60_000;
+
+/** The HIP-3 dex a market belongs to: `xyz` for `xyz:TSLA`, the main dex (`''`) otherwise. */
+function getPerpsCoinDex(coin: string) {
+    const separatorIndex = coin.indexOf(':');
+    return separatorIndex > 0 ? coin.slice(0, separatorIndex) : '';
+}
+
 const PLAYGROUND_TIME_SCALE = { rightOffsetPixels: 72 } as const;
 const PLAYGROUND_PANE_LAYOUT = { separatorVisible: false } as const;
 
@@ -185,6 +213,8 @@ export const PerpsChart = memo(function PerpsChart({
     address,
     telemetryToken,
     onIntent,
+    overlayAddress,
+    onOverlayClose,
 }: Props) {
     const client = usePerpsClient();
     const markets = usePerpsMarkets();
@@ -219,23 +249,65 @@ export const PerpsChart = memo(function PerpsChart({
     });
     const tradeMarkers = useMemo<TradeMarker[]>(
         () =>
-            (fills.data ?? [])
-                .filter((fill) => fill.coin === coin)
-                .map((fill) => {
-                    const direction = translateFillDirection(fill.dir);
-                    return {
-                        time: fill.time,
-                        price: Number(fill.px),
-                        side: fill.side === 'B' ? ('buy' as const) : ('sell' as const),
-                        label:
-                            szDecimals === undefined
-                                ? direction
-                                : t`${direction}: ${formatPerpsSize(fill.sz, szDecimals)} at ${formatPerpsPrice(fill.px, szDecimals)}`,
-                    };
-                })
-                .filter((marker) => Number.isFinite(marker.price)),
+            toPerpsTradeMarkers(fills.data, coin, (fill) => {
+                const direction = translateFillDirection(fill.dir);
+                return szDecimals === undefined
+                    ? direction
+                    : t`${direction}: ${formatPerpsSize(fill.sz, szDecimals)} at ${formatPerpsPrice(fill.px, szDecimals)}`;
+            }),
         [coin, fills.data, szDecimals],
     );
+    // The viewer's own address needs nothing extra: their fills and position are drawn already.
+    const isOwnOverlay = Boolean(address && overlayAddress?.toLowerCase() === address.toLowerCase());
+    const overlayTrader = overlayAddress && !isOwnOverlay ? overlayAddress : undefined;
+    const { data: overlayIdentity } = useWalletSocialIdentity(overlayAddress ?? '', {
+        enabled: Boolean(overlayTrader),
+        staleTime: STALE_TIMES.HOUR_1,
+        gcTime: STALE_TIMES.HOUR_1,
+    });
+    const overlayName = overlayTrader ? overlayIdentity?.name || formatAddressEthereum(overlayTrader, 4) : '';
+    const overlayFills = useQuery({
+        queryKey: overlayTrader ? perpsAggregatedFillsQueryKey(overlayTrader) : ['perps', 'fills', 'no-overlay'],
+        queryFn: ({ signal }) => client.info.userFills({ user: overlayTrader!, aggregateByTime: true }, signal),
+        enabled: Boolean(overlayTrader),
+        staleTime: OVERLAY_FILLS_REFETCH_MS,
+        refetchInterval: OVERLAY_FILLS_REFETCH_MS,
+    });
+    const overlayAccount = useQuery({
+        ...perpsAccountQueryOptions(client, overlayTrader as PerpsAddress, getPerpsCoinDex(coin)),
+        enabled: Boolean(overlayTrader),
+        staleTime: OVERLAY_STALE_MS,
+        refetchInterval: OVERLAY_REFETCH_MS,
+    });
+    const overlayMarkers = useMemo<TradeMarker[]>(
+        () =>
+            overlayTrader
+                ? toPerpsTradeMarkers(overlayFills.data, coin, (fill) => {
+                      const direction = translateFillDirection(fill.dir);
+                      return szDecimals === undefined
+                          ? t`${overlayName}: ${direction}`
+                          : t`${overlayName}: ${direction} ${formatPerpsSize(fill.sz, szDecimals)} at ${formatPerpsPrice(fill.px, szDecimals)}`;
+                  })
+                : [],
+        [coin, overlayFills.data, overlayName, overlayTrader, szDecimals],
+    );
+    const overlayColors = resolvePerpsChartOverlayColors(isDarkMode);
+    const overlayPositionLine = useMemo<OrderLine | null>(() => {
+        if (!overlayTrader) return null;
+        const position = overlayAccount.data?.assetPositions.find((item) => item.position.coin === coin)?.position;
+        const entryPrice = Number(position?.entryPx);
+        if (!position || !Number.isFinite(entryPrice) || entryPrice <= 0) return null;
+        const size = position.szi.replace('-', '');
+        // Read-only: no drag, no cancel, and no target, so the line raises no intent. Size only, never PnL.
+        return {
+            id: 'trader-overlay-position',
+            price: entryPrice,
+            label: t`${overlayName} entry`,
+            detail: `${ORDER_LINE_DETAIL_SPACER}${szDecimals === undefined ? size : formatPerpsSize(size, szDecimals)} ${displayCoin}`,
+            color: Number(position.szi) >= 0 ? overlayColors.buy : overlayColors.sell,
+            lineStyle: 'dashed',
+        };
+    }, [coin, displayCoin, overlayAccount.data, overlayColors, overlayName, overlayTrader, szDecimals]);
     const interactive = Boolean(onIntent);
     const lineColors = resolvePerpsChartLineColors(isDarkMode);
     const { orderLines, positionLine, orderLineTargets } = useMemo(() => {
@@ -330,12 +402,18 @@ export const PerpsChart = memo(function PerpsChart({
         return { orderLines: lines, positionLine: positionSource, orderLineTargets: targets };
     }, [accountQueries, coin, displayCoin, interactive, lineColors, orderQueries, szDecimals]);
     const tradeMarkersRef = useRef(tradeMarkers);
+    const overlayMarkersRef = useRef(overlayMarkers);
+    const overlayColorsRef = useRef(overlayColors);
+    const overlayPositionLineRef = useRef(overlayPositionLine);
     const orderLinesRef = useRef(orderLines);
     const positionLineRef = useRef(positionLine);
     const orderLineTargetsRef = useRef(orderLineTargets);
     const onIntentRef = useRef(onIntent);
     const szDecimalsRef = useRef(szDecimals);
     tradeMarkersRef.current = tradeMarkers;
+    overlayMarkersRef.current = overlayMarkers;
+    overlayColorsRef.current = overlayColors;
+    overlayPositionLineRef.current = overlayPositionLine;
     orderLinesRef.current = orderLines;
     positionLineRef.current = positionLine;
     orderLineTargetsRef.current = orderLineTargets;
@@ -348,6 +426,21 @@ export const PerpsChart = memo(function PerpsChart({
             'main',
             createTradeMarkersPrimitive({ markers: () => tradeMarkersRef.current }),
         );
+        // The built-in markers paint buys and sells in the theme's up and down colours; the other
+        // trader's set gets its own pair by handing the same primitive a recoloured theme.
+        const overlayMarkersPrimitive = createTradeMarkersPrimitive({ markers: () => overlayMarkersRef.current });
+        const removeOverlayMarkers = chartApi.registerPrimitive('main', {
+            id: 'trader-overlay-markers',
+            draw(ctx, converter, candles, theme) {
+                const colors = overlayColorsRef.current;
+                overlayMarkersPrimitive.draw(ctx, converter, candles, {
+                    ...theme,
+                    upColor: colors.buy,
+                    downColor: colors.sell,
+                });
+            },
+            hitTest: overlayMarkersPrimitive.hitTest?.bind(overlayMarkersPrimitive),
+        });
         // The primitives are registered once per chart. Live PnL rides the chart's own repaint: every
         // draw hands over the candles, the last close is kept here, and `lines()` rebuilds only the
         // position line's text, and only when that price or the line data changed. No React render
@@ -357,22 +450,27 @@ export const PerpsChart = memo(function PerpsChart({
             lastPrice: number | undefined;
             orderLines: readonly OrderLine[];
             position: PositionLineSource | null;
+            overlayLine: OrderLine | null;
             lines: readonly OrderLine[];
         } | null = null;
         const getLines = () => {
             const currentOrderLines = orderLinesRef.current;
             const position = positionLineRef.current;
+            const overlayLine = overlayPositionLineRef.current;
             if (
                 cache?.orderLines === currentOrderLines &&
                 cache.position === position &&
+                cache.overlayLine === overlayLine &&
                 cache.lastPrice === lastPrice
             ) {
                 return cache.lines;
             }
-            const lines = position
+            const ownLines = position
                 ? [{ ...position.line, detail: formatPositionLineDetail(position, lastPrice) }, ...currentOrderLines]
                 : currentOrderLines;
-            cache = { lastPrice, orderLines: currentOrderLines, position, lines };
+            // The other trader's line goes first so the viewer's own lines paint over it.
+            const lines = overlayLine ? [overlayLine, ...ownLines] : ownLines;
+            cache = { lastPrice, orderLines: currentOrderLines, position, overlayLine, lines };
             return lines;
         };
         const orderLinesPrimitive = createOrderLinesPrimitive({
@@ -432,13 +530,26 @@ export const PerpsChart = memo(function PerpsChart({
         });
         return () => {
             removeLines();
+            removeOverlayMarkers();
             removeMarkers();
         };
     }, [chartApi]);
 
     useEffect(() => {
         chartApi?.invalidate();
-    }, [chartApi, orderLines, positionLine, tradeMarkers]);
+    }, [chartApi, orderLines, positionLine, tradeMarkers, overlayMarkers, overlayColors, overlayPositionLine]);
+
+    const overlayLastTradeDate = useMemo(() => {
+        const markers = isOwnOverlay ? tradeMarkers : overlayMarkers;
+        if (!overlayAddress || !markers.length) return;
+        const latest = Math.max(...markers.map((marker) => marker.time));
+        return new Date(latest).toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' });
+    }, [isOwnOverlay, locale, overlayAddress, overlayMarkers, tradeMarkers]);
+
+    // "No trades" only once the history has loaded, and judged on the set actually drawn.
+    const overlayHasNoTrades = isOwnOverlay
+        ? fills.isSuccess && tradeMarkers.length === 0
+        : overlayFills.isSuccess && overlayMarkers.length === 0;
 
     const handleToolbarClick = useCallback(
         (event: MouseEvent<HTMLElement>) => {
@@ -454,45 +565,72 @@ export const PerpsChart = memo(function PerpsChart({
             aria-label={t`${displayCoin} price chart`}
             className={cn(
                 styles.chart,
-                'min-w-0 overflow-hidden border-b border-r border-line bg-primaryBottom text-main',
+                'flex min-w-0 flex-col overflow-hidden border-b border-r border-line bg-primaryBottom text-main',
             )}
             onClickCapture={handleToolbarClick}
         >
-            {mounted ? (
-                <KlineChart
-                    datafeed={datafeed}
-                    symbol={coin}
-                    interval="15m"
-                    locale={locale}
-                    theme={theme}
-                    timeScale={PLAYGROUND_TIME_SCALE}
-                    paneLayout={PLAYGROUND_PANE_LAYOUT}
-                    toolbar={isMobile ? MobileToolbarConfig : DesktopToolbarConfig}
-                    drawingsToolbar={isMobile ? false : DrawingsToolbarConfig}
-                    persistDrawings
-                    apiRef={setChartApi}
-                    onIntervalChange={() =>
-                        capturePerpsEvent(EventId.PERPS_CHART_CHANGE, { token: telemetryToken, type: 'time' })
-                    }
-                    onChartTypeChange={() =>
-                        capturePerpsEvent(EventId.PERPS_CHART_CHANGE, {
-                            token: telemetryToken,
-                            type: 'graph type',
-                        })
-                    }
-                    onPriceScaleModeChange={() =>
-                        capturePerpsEvent(EventId.PERPS_CHART_CHANGE, {
-                            token: telemetryToken,
-                            type: 'y axis type',
-                        })
-                    }
-                    loadingFallback={<LoadingIcon size="lg" />}
-                />
-            ) : (
-                <div className="flex size-full items-center justify-center">
-                    <LoadingIcon size="lg" />
+            {overlayAddress ? (
+                <div
+                    data-testid="perps-chart-trader-overlay"
+                    className="flex h-9 shrink-0 items-center gap-2 border-b border-line px-3 text-xs"
+                >
+                    <Badge tone="highlight" className="min-w-0">
+                        <Trans>
+                            Trades by <PerpsTraderIdentity address={overlayAddress} avatarSize={14} />
+                        </Trans>
+                    </Badge>
+                    {overlayHasNoTrades ? (
+                        <Badge className="min-w-0 truncate">
+                            <Trans>No trades in this market</Trans>
+                        </Badge>
+                    ) : overlayLastTradeDate ? (
+                        // Their trades may lie outside the candles on screen: say how far back to look.
+                        <Badge className="min-w-0 truncate">
+                            <Trans>Last trade {overlayLastTradeDate}</Trans>
+                        </Badge>
+                    ) : null}
+                    {onOverlayClose ? (
+                        <CloseButton size="sm" label={t`Hide trades`} className="ml-auto" onClick={onOverlayClose} />
+                    ) : null}
                 </div>
-            )}
+            ) : null}
+            <div className="relative min-h-0 flex-1">
+                {mounted ? (
+                    <KlineChart
+                        datafeed={datafeed}
+                        symbol={coin}
+                        interval="15m"
+                        locale={locale}
+                        theme={theme}
+                        timeScale={PLAYGROUND_TIME_SCALE}
+                        paneLayout={PLAYGROUND_PANE_LAYOUT}
+                        toolbar={isMobile ? MobileToolbarConfig : DesktopToolbarConfig}
+                        drawingsToolbar={isMobile ? false : DrawingsToolbarConfig}
+                        persistDrawings
+                        apiRef={setChartApi}
+                        onIntervalChange={() =>
+                            capturePerpsEvent(EventId.PERPS_CHART_CHANGE, { token: telemetryToken, type: 'time' })
+                        }
+                        onChartTypeChange={() =>
+                            capturePerpsEvent(EventId.PERPS_CHART_CHANGE, {
+                                token: telemetryToken,
+                                type: 'graph type',
+                            })
+                        }
+                        onPriceScaleModeChange={() =>
+                            capturePerpsEvent(EventId.PERPS_CHART_CHANGE, {
+                                token: telemetryToken,
+                                type: 'y axis type',
+                            })
+                        }
+                        loadingFallback={<LoadingIcon size="lg" />}
+                    />
+                ) : (
+                    <div className="flex size-full items-center justify-center">
+                        <LoadingIcon size="lg" />
+                    </div>
+                )}
+            </div>
         </section>
     );
 });

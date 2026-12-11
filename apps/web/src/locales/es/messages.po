@@ -87,6 +87,9 @@ msgstr "Enlace de transmisión inválido."
 msgid "Collapse info panel"
 msgstr "Contraer panel de información"
 
+msgid "Your week in Perps is ready"
+msgstr "Tu semana en Perps está lista"
+
 msgid "Sort by"
 msgstr "Ordenar por"
 
@@ -397,6 +400,9 @@ msgstr "Orden límite colocada correctamente"
 msgid "Type your answer below."
 msgstr "Escribe tu respuesta abajo."
 
+msgid "Last trade {overlayLastTradeDate}"
+msgstr "Última operación: {overlayLastTradeDate}"
+
 msgid "History"
 msgstr "Historial"
 
@@ -585,6 +591,9 @@ msgstr "Más fechas"
 
 msgid "Password Verification"
 msgstr "Verificación de contraseña"
+
+msgid "{overlayName}: {direction}"
+msgstr "{overlayName}: {direction}"
 
 msgid "This token is a gas abuser."
 msgstr "Este token abusa del gas."
@@ -1131,6 +1140,9 @@ msgstr "firefly.eth te dio 100 USDC"
 msgid "{displayName} authorization declined."
 msgstr "Autorización de {displayName} rechazada."
 
+msgid "Failed to load your weekly recap"
+msgstr "No se pudo cargar tu resumen semanal"
+
 msgid "Position Liquidated"
 msgstr "Posición liquidada"
 
@@ -1232,6 +1244,9 @@ msgstr "Buscar usuarios"
 #. placeholder {0}: nFormatter(+market.volume, 2)
 msgid "${0} Vol."
 msgstr "Vol. ${0}"
+
+msgid "Trades by <0/>"
+msgstr "Operaciones de <0/>"
 
 msgid "Signing in"
 msgstr "Iniciando sesión"
@@ -1543,6 +1558,9 @@ msgstr "Asegúrese de que el código de emparejamiento coincida"
 msgid "Report submitted"
 msgstr "Informe enviado"
 
+msgid "Hide trades"
+msgstr "Ocultar operaciones"
+
 msgid "Username"
 msgstr "Nombre de usuario"
 
@@ -1845,6 +1863,9 @@ msgstr "Editar perfil"
 msgid "Functions with retrievable ownership"
 msgstr "Funciones con propiedad recuperable"
 
+msgid "7D Return"
+msgstr "Retorno 7D"
+
 msgid "Previous line"
 msgstr "Línea anterior"
 
@@ -1896,6 +1917,9 @@ msgstr "TOTAL"
 
 msgid "Only approved followers can see these posts. To request access, click Follow."
 msgstr "Solo los seguidores aprobados pueden ver estas publicaciones. Para solicitar acceso, haz clic en Seguir."
+
+msgid "{overlayName} entry"
+msgstr "Entrada de {overlayName}"
 
 msgid "Trade actions"
 msgstr "Acciones de la operación"
@@ -2216,6 +2240,9 @@ msgstr "Sin actividad aún"
 
 msgid "User Name is not available"
 msgstr "Nombre de Usuario no está disponible"
+
+msgid "Hide trades on chart"
+msgstr "Ocultar operaciones en el gráfico"
 
 msgid "Toggle trade view"
 msgstr "Alternar vista de operaciones"
@@ -2995,6 +3022,13 @@ msgstr "Anónimo"
 msgid "Only club members can reply to this post."
 msgstr "Solo los miembros del club pueden responder a esta publicación."
 
+#. placeholder {0}: recap.closedTrades
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+closed+trade%7D+other+%7B%23+closed+trades%7D%7D&pluralize_on=0
+msgid "# closed trade"
+msgid_plural "# closed trades"
+msgstr[0] "# operación cerrada"
+msgstr[1] "# operaciones cerradas"
+
 msgid "We sent a code to {email}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
 msgstr "Enviamos un código a {email}. Puede tardar hasta un minuto en llegar; si no lo ves, revisa la carpeta de spam."
 
@@ -3593,6 +3627,9 @@ msgstr "Rondas totales"
 
 msgid "Please enter at least 2 characters."
 msgstr "Por favor, introduzca al menos 2 caracteres."
+
+msgid "Generating the share image"
+msgstr "Generando la imagen para compartir"
 
 msgid "Close orders submitted."
 msgstr "Órdenes de cierre enviadas."
@@ -4429,6 +4466,9 @@ msgstr "Sin stakear"
 msgid "Last {fills} fills since {date}"
 msgstr "Últimas {fills} ejecuciones desde el {date}"
 
+msgid "Show trades on chart"
+msgstr "Mostrar operaciones en el gráfico"
+
 #. placeholder {0}: tags.length
 msgid "Show all {0} tags"
 msgstr "Mostrar las {0} etiquetas"
@@ -4589,6 +4629,9 @@ msgstr "{name} (cada {intervalHours} h)"
 
 msgid "Delete all chats?"
 msgstr "¿Eliminar todos los chats?"
+
+msgid "View trades on chart"
+msgstr "Ver operaciones en el gráfico"
 
 msgid "Top 40 Projects powered by Rootdata"
 msgstr "Top 40 proyectos impulsados por Rootdata"
@@ -5057,6 +5100,9 @@ msgstr "Introduce un correo válido, como name@example.com"
 msgid "Loading account data…"
 msgstr "Cargando datos de la cuenta…"
 
+msgid "Long / Short"
+msgstr "Largo / Corto"
+
 msgid "30D"
 msgstr "30D"
 
@@ -5130,6 +5176,9 @@ msgstr "Mostrar más usuarios"
 
 msgid "View detail"
 msgstr "Ver detalle"
+
+msgid "My week in Perps on Firefly: {trades}, {winRate} win rate."
+msgstr "Mi semana en Perps en Firefly: {trades}, {winRate} de aciertos."
 
 msgid "Queried {networks} social networks"
 msgstr "Consultó {networks} redes sociales"
@@ -5230,6 +5279,10 @@ msgstr "Conéctate a Firefly"
 
 msgid "Snapshot added to your Bookmarks"
 msgstr "Instantánea añadida a tus Marcadores"
+
+#. placeholder {0}: formatPerpsShareRoe(recap.weekReturn)
+msgid "My week in Perps on Firefly: {0} over {trades}, {winRate} win rate."
+msgstr "Mi semana en Perps en Firefly: {0} en {trades}, {winRate} de aciertos."
 
 msgid "Order C"
 msgstr "Orden C"
@@ -5520,6 +5573,9 @@ msgstr "Formato De Sitio Web No Válido"
 
 msgid "Holders can sell all of the token."
 msgstr "Los tenedores pueden vender todo el token."
+
+msgid "Failed to generate the share image"
+msgstr "No se pudo generar la imagen para compartir"
 
 msgid "Relevant people"
 msgstr "Personas relevantes"
@@ -6546,6 +6602,9 @@ msgstr "Tu identidad de Firefly ahora está activa."
 msgid "BTC Futures Open Interest"
 msgstr "Interés abierto de futuros de BTC"
 
+msgid "No trades in this market"
+msgstr "Sin operaciones en este mercado"
+
 msgid "Full screen"
 msgstr "Pantalla completa"
 
@@ -6789,6 +6848,9 @@ msgstr "Las republicaciones están restringidas para esta publicación."
 
 msgid "This article is no longer available"
 msgstr "Este artículo ya no está disponible"
+
+msgid "Failed to open the composer. Please try again."
+msgstr "No se pudo abrir el editor. Inténtalo de nuevo."
 
 msgid "Team to Advance"
 msgstr "Equipo que avanza"
@@ -7099,6 +7161,9 @@ msgstr "Analiza mi portafolio"
 
 msgid "The whitelist function is included. Some addresses may not be able to trade normally (honeypot risk)."
 msgstr "La función de lista blanca está incluida. Algunas direcciones pueden no poder operar con normalidad (riesgo de honeypot)."
+
+msgid "No closed trades in the last 7 days"
+msgstr "Sin operaciones cerradas en los últimos 7 días"
 
 msgid "1Y"
 msgstr "1A"
@@ -7648,6 +7713,9 @@ msgid_plural "Up to {maxImageCount} images or # videos per post"
 msgstr[0] "Hasta {maxImageCount} imágenes o # video por publicación"
 msgstr[1] "Hasta {maxImageCount} imágenes o # videos por publicación"
 
+msgid "Closed Trades"
+msgstr "Operaciones cerradas"
+
 msgid "L"
 msgstr "D"
 
@@ -7833,6 +7901,9 @@ msgstr "Texto con tarjetas y bloques de diseño que organiza el asistente"
 
 msgid "Remove Truth Social"
 msgstr "Eliminar Truth Social"
+
+msgid "Close a trade and your week in Perps shows up here."
+msgstr "Cierra una operación y tu semana en Perps aparecerá aquí."
 
 msgid "Reports"
 msgstr "Informes"
@@ -8451,6 +8522,9 @@ msgstr "Visitante"
 msgid "Change Password"
 msgstr "Cambiar contraseña"
 
+msgid "Best Trade"
+msgstr "Mejor operación"
+
 msgid "Good response"
 msgstr "Buena respuesta"
 
@@ -8697,6 +8771,9 @@ msgstr "Explora una predicción"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "Si tienes varias cuentas de Firefly creadas con distintos inicios de sesión sociales, eliminar esta cuenta te ayudará a consolidar tus cuentas sociales en una sola. Sin embargo, si intentas acceder a otra cartera de Firefly vinculada a otra cuenta social, considera cambiar de cuenta en lugar de eliminarla."
+
+msgid "Weekly recap card"
+msgstr "Tarjeta de resumen semanal"
 
 msgid "Like"
 msgstr "Me gusta"
@@ -9280,6 +9357,9 @@ msgstr "Algo salió mal, por favor inténtalo de nuevo."
 msgid "Network fee"
 msgstr "Comisión de red"
 
+msgid "Weekly recap"
+msgstr "Resumen semanal"
+
 msgid "Redemption history"
 msgstr "Historial de canjes"
 
@@ -9739,6 +9819,11 @@ msgstr "¿Cómo ha estado operando últimamente?"
 
 msgid "Multi-device login"
 msgstr "Inicio de sesión multi-dispositivo"
+
+#. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
+#. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
+msgid "{overlayName}: {direction} {0} at {1}"
+msgstr "{overlayName}: {direction} {0} a {1}"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Hizo {etherscanCount} solicitudes a Etherscan"

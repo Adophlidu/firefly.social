@@ -4,8 +4,10 @@ import MedalBronzeIcon from '@dimensiondev/assets/medal-bronze.svg';
 import MedalGoldIcon from '@dimensiondev/assets/medal-gold.svg';
 import MedalSilverIcon from '@dimensiondev/assets/medal-silver.svg';
 import { useEverSeen } from '@dimensiondev/hooks/useEverSeen';
+import { CandlestickIcon } from '@dimensiondev/icons/CandlestickIcon';
 import { UserCheckIcon } from '@dimensiondev/icons/UserCheckIcon';
 import { formatPerpsPercent } from '@dimensiondev/perps-core/utils';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SelectContent, SelectItem, SelectRoot, SelectTrigger, SelectValue } from '@dimensiondev/ui/Select';
@@ -14,12 +16,14 @@ import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
-import { memo, useState } from 'react';
+import { useQueryState } from 'nuqs';
+import { memo, useCallback, useState } from 'react';
 import type { Address } from 'viem';
 
 import { fetchPerpsLeaderboard, PERPS_LEADERBOARD_STALE_MS } from '#/components/Perps/perpsLeaderboardQuery.js';
 import { formatPerpsMarketUsd } from '#/components/Perps/perpsNumberPresentation.js';
 import { PerpsTraderIdentity } from '#/components/Perps/PerpsTraderIdentity.js';
+import { perpsTraderParser } from '#/components/Perps/perpsTraderOverlay.js';
 import { WatchButton } from '#/components/Profile/WatchButton.js';
 import { Link } from '#/esm/Link.js';
 import type {
@@ -63,12 +67,17 @@ const CompactTraderRow = memo(function CompactTraderRow({
     window,
     sort,
     showFollow,
+    shownOnChart,
+    onToggleChart,
 }: {
     rank: number;
     trader: PerpsLeaderboardTrader;
     window: PerpsLeaderboardWindow;
     sort: PerpsLeaderboardSort;
     showFollow: boolean;
+    /** This trader's fills are the ones drawn on the chart (`?trader=`). */
+    shownOnChart: boolean;
+    onToggleChart: (address: string) => void;
 }) {
     const { pnl, roi, volume } = trader.performances[window];
     const medal = getMedalIcon(rank);
@@ -119,18 +128,32 @@ const CompactTraderRow = memo(function CompactTraderRow({
         </Link>
     );
 
-    // The Follow control sits beside the link, not inside it: a button nested in an anchor is invalid.
-    // It takes no room until the row is hovered or focused, so the metric column stays flush right;
+    // The controls sit beside the link, not inside it: a button nested in an anchor is invalid.
+    // They take no room until the row is hovered or focused, so the metric column stays flush right;
     // a followed trader is marked beside the name instead. Touch devices cannot hover and always
-    // show the control.
+    // show them, and the trader shown on the chart keeps them open so the active toggle stays
+    // visible. Showing trades works signed out; Follow needs a login.
     return (
         <div ref={ref} className="group flex items-center border-b border-line transition-colors hover:bg-lightBg">
             {link}
-            {showFollow ? (
-                <div className="w-0 shrink-0 overflow-hidden transition-[width] duration-150 group-focus-within:w-10 group-hover:w-10 motion-reduce:transition-none [@media(hover:none)]:w-10">
-                    <WatchButton variant="icon" address={trader.address as Address} />
-                </div>
-            ) : null}
+            <div
+                className={cn(
+                    'flex shrink-0 items-center gap-1 overflow-hidden transition-[width] duration-150 motion-reduce:transition-none',
+                    showFollow
+                        ? 'group-focus-within:w-[4.5rem] group-hover:w-[4.5rem] [@media(hover:none)]:w-[4.5rem]'
+                        : 'group-focus-within:w-10 group-hover:w-10 [@media(hover:none)]:w-10',
+                    shownOnChart ? (showFollow ? 'w-[4.5rem]' : 'w-10') : 'w-0',
+                )}
+            >
+                <IconButton
+                    icon={CandlestickIcon}
+                    label={shownOnChart ? t`Hide trades on chart` : t`Show trades on chart`}
+                    aria-pressed={shownOnChart}
+                    iconProps={shownOnChart ? { variant: 'filled' } : undefined}
+                    onClick={() => onToggleChart(trader.address)}
+                />
+                {showFollow ? <WatchButton variant="icon" address={trader.address as Address} /> : null}
+            </div>
         </div>
     );
 });
@@ -139,6 +162,14 @@ export const PerpsCompactLeaderboard = memo(function PerpsCompactLeaderboard() {
     const [window, setWindow] = useState<PerpsLeaderboardWindow>('day');
     const [sort, setSort] = useState<PerpsLeaderboardSort>('pnl');
     const isLogin = useIsLogin();
+    const [chartTrader, setChartTrader] = useQueryState('trader', perpsTraderParser);
+    const toggleChartTrader = useCallback(
+        (address: string) => {
+            const next = address.toLowerCase() as `0x${string}`;
+            void setChartTrader((current) => (current === next ? null : next));
+        },
+        [setChartTrader],
+    );
 
     const { data, isPending, isError, refetch } = useQuery({
         queryKey: ['perps', 'leaderboard'],
@@ -219,6 +250,8 @@ export const PerpsCompactLeaderboard = memo(function PerpsCompactLeaderboard() {
                                     window={window}
                                     sort={sort}
                                     showFollow={isLogin}
+                                    shownOnChart={chartTrader === trader.address.toLowerCase()}
+                                    onToggleChart={toggleChartTrader}
                                 />
                             );
                         })}

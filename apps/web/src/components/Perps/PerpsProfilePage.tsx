@@ -31,7 +31,7 @@ import {
     usePerpsOpenPositions,
     useReadonlyPerpsClient,
 } from '#/components/Perps/hooks/usePerpsOpenPositions.js';
-import { toPerpsCoinDisplayName, toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
+import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
 import { fetchPerpsLeaderboard, PERPS_LEADERBOARD_STALE_MS } from '#/components/Perps/perpsLeaderboardQuery.js';
 import { formatPerpsMarketUsd, formatPerpsPnlUsd } from '#/components/Perps/perpsNumberPresentation.js';
 import { PerpsPnlChart } from '#/components/Perps/PerpsPnlChart.js';
@@ -40,6 +40,7 @@ import {
     RecentTradeRow,
     resolvePerpsSignClassName,
 } from '#/components/Perps/PerpsProfileActivity.js';
+import { toPerpsTraderOverlayPath } from '#/components/Perps/perpsTraderOverlay.js';
 import { useHyperliquidProfileAccount } from '#/components/Perps/useHyperliquidProfileAccount.js';
 import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
@@ -127,7 +128,7 @@ function SectionTitle({ children }: { children: ReactNode }) {
     return <h2 className="text-[15px] font-bold leading-5 text-main">{children}</h2>;
 }
 
-const TraitsCard = memo(function TraitsCard({ traits }: { traits: PerpsTradingTraits }) {
+const TraitsCard = memo(function TraitsCard({ address, traits }: { address: string; traits: PerpsTradingTraits }) {
     const { winRate, realizedPnl, closedTrades, recentResults, topCoins, fills, since } = traits;
     const pnl = formatPerpsPnlUsd(realizedPnl);
     const date = since === undefined ? undefined : dateFormatter.format(since);
@@ -212,8 +213,10 @@ const TraitsCard = memo(function TraitsCard({ traits }: { traits: PerpsTradingTr
                             const coinPnlText = formatPerpsPnlUsd(coinPnl);
                             return (
                                 <li key={coin} className="flex items-center gap-3">
+                                    {/* Opens the market with this trader's buys and sells drawn on the chart. */}
                                     <Link
-                                        href={toPerpsMarketPath(coin)}
+                                        href={toPerpsTraderOverlayPath(coin, address)}
+                                        title={t`View trades on chart`}
                                         className="flex min-w-0 flex-1 items-center gap-1.5 rounded-lg outline-none hover:underline focus-visible:ring-2 focus-visible:ring-highlight"
                                     >
                                         <span
@@ -545,7 +548,7 @@ const PerpsProfileContent = memo(function PerpsProfileContent({ address }: { add
                 {fillsQuery.isLoading ? (
                     <Skeleton className="h-[260px] w-full rounded-2xl" />
                 ) : traits?.fills ? (
-                    <TraitsCard traits={traits} />
+                    <TraitsCard address={address} traits={traits} />
                 ) : null}
             </div>
             <UnderlineTabs

@@ -20,6 +20,8 @@ import { EditProfileModal } from '#/modals/EditProfileModal/EditProfileModal.js'
 import { EditProfileModalRef } from '#/modals/EditProfileModal/refs.js';
 import { FrameViewerModal } from '#/modals/FrameViewerModal/FrameViewerModal.js';
 import { FrameViewerModalRef } from '#/modals/FrameViewerModal/refs.js';
+import { PerpsWeeklyRecapModal } from '#/modals/PerpsWeeklyRecapModal/PerpsWeeklyRecapModal.js';
+import { PerpsWeeklyRecapModalRef } from '#/modals/PerpsWeeklyRecapModal/refs.js';
 import { PostRestrictionModal } from '#/modals/PostRestrictionModal/PostRestrictionModal.js';
 import { PostRestrictionModalRef } from '#/modals/PostRestrictionModal/refs.js';
 import { PreviewMediaModal } from '#/modals/PreviewMediaModal/PreviewMediaModal.js';
@@ -60,6 +62,7 @@ export function AppModals() {
             <EditFireflyProfileModal ref={EditFireflyProfileModalRef.register} />
             <EditProfileModal ref={EditProfileModalRef.register} />
             <FrameViewerModal ref={FrameViewerModalRef.register} />
+            <PerpsWeeklyRecapModal ref={PerpsWeeklyRecapModalRef.register} />
             <PreviewMediaModal ref={PreviewMediaModalRef.register} />
             <PostRestrictionModal ref={PostRestrictionModalRef.register} />
             <RedPacketModal ref={RedPacketModalRef.register} />

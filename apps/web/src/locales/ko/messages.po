@@ -84,6 +84,9 @@ msgstr "유효하지 않은 링크입니다."
 msgid "Collapse info panel"
 msgstr "정보 패널 접기"
 
+msgid "Your week in Perps is ready"
+msgstr "이번 주 Perps 리캡이 준비되었습니다"
+
 msgid "Sort by"
 msgstr "정렬 기준"
 
@@ -393,6 +396,9 @@ msgstr "지정가 주문이 성공적으로 접수되었습니다"
 msgid "Type your answer below."
 msgstr "아래에 답변을 입력하세요."
 
+msgid "Last trade {overlayLastTradeDate}"
+msgstr "마지막 거래 {overlayLastTradeDate}"
+
 msgid "History"
 msgstr "기록"
 
@@ -581,6 +587,9 @@ msgstr "다른 날짜"
 
 msgid "Password Verification"
 msgstr "비밀번호 확인"
+
+msgid "{overlayName}: {direction}"
+msgstr "{overlayName}: {direction}"
 
 msgid "This token is a gas abuser."
 msgstr "이 토큰은 가스를 남용합니다."
@@ -1124,6 +1133,9 @@ msgstr "firefly.eth가 회원님에게 100 USDC를 팁으로 보냈습니다"
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 인증이 거부되었습니다."
 
+msgid "Failed to load your weekly recap"
+msgstr "주간 리캡을 불러오지 못했습니다"
+
 msgid "Position Liquidated"
 msgstr "포지션 청산됨"
 
@@ -1225,6 +1237,9 @@ msgstr "사용자 검색"
 #. placeholder {0}: nFormatter(+market.volume, 2)
 msgid "${0} Vol."
 msgstr "${0} 거래량"
+
+msgid "Trades by <0/>"
+msgstr "<0/>의 거래"
 
 msgid "Signing in"
 msgstr "로그인 중"
@@ -1534,6 +1549,9 @@ msgstr "페어 코드가 일치하는지 확인하세요"
 msgid "Report submitted"
 msgstr "신고 제출됨"
 
+msgid "Hide trades"
+msgstr "거래 숨기기"
+
 msgid "Username"
 msgstr "사용자 이름"
 
@@ -1835,6 +1853,9 @@ msgstr "프로필 편집"
 msgid "Functions with retrievable ownership"
 msgstr "소유권 회수 가능한 기능"
 
+msgid "7D Return"
+msgstr "7일 수익률"
+
 msgid "Previous line"
 msgstr "이전 라인"
 
@@ -1886,6 +1907,9 @@ msgstr "합계"
 
 msgid "Only approved followers can see these posts. To request access, click Follow."
 msgstr "승인된 팔로워만 이 게시물을 볼 수 있습니다. 접근을 요청하려면 팔로우를 클릭하세요."
+
+msgid "{overlayName} entry"
+msgstr "{overlayName} 진입가"
 
 msgid "Trade actions"
 msgstr "거래 작업"
@@ -2205,6 +2229,9 @@ msgstr "아직 활동이 없습니다"
 
 msgid "User Name is not available"
 msgstr "사용자 이름을 사용할 수 없습니다"
+
+msgid "Hide trades on chart"
+msgstr "차트에서 거래 숨기기"
 
 msgid "Toggle trade view"
 msgstr "거래 보기 전환"
@@ -2982,6 +3009,12 @@ msgstr "익명"
 msgid "Only club members can reply to this post."
 msgstr "클럽 회원만 이 게시물에 답글을 달 수 있습니다."
 
+#. placeholder {0}: recap.closedTrades
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+closed+trade%7D+other+%7B%23+closed+trades%7D%7D&pluralize_on=0
+msgid "# closed trade"
+msgid_plural "# closed trades"
+msgstr[0] "#건의 청산 거래"
+
 msgid "We sent a code to {email}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
 msgstr "{email}(으)로 코드를 보냈습니다. 도착까지 최대 1분이 걸릴 수 있으며, 보이지 않으면 스팸함을 확인하세요."
 
@@ -3577,6 +3610,9 @@ msgstr "총 라운드"
 
 msgid "Please enter at least 2 characters."
 msgstr "최소 2자 이상 입력하세요."
+
+msgid "Generating the share image"
+msgstr "공유 이미지 생성 중"
 
 msgid "Close orders submitted."
 msgstr "종료 주문이 제출되었습니다."
@@ -4407,6 +4443,9 @@ msgstr "미스테이킹"
 msgid "Last {fills} fills since {date}"
 msgstr "{date} 이후 최근 {fills}건 체결"
 
+msgid "Show trades on chart"
+msgstr "차트에 거래 표시"
+
 #. placeholder {0}: tags.length
 msgid "Show all {0} tags"
 msgstr "태그 {0}개 모두 보기"
@@ -4566,6 +4605,9 @@ msgstr "{name} ({intervalHours}시간마다)"
 
 msgid "Delete all chats?"
 msgstr "모든 채팅을 삭제할까요?"
+
+msgid "View trades on chart"
+msgstr "차트에서 거래 보기"
 
 msgid "Top 40 Projects powered by Rootdata"
 msgstr "Rootdata 제공 Top 40 프로젝트"
@@ -5031,6 +5073,9 @@ msgstr "name@example.com 형식의 올바른 이메일 주소를 입력하세요
 msgid "Loading account data…"
 msgstr "계정 데이터를 불러오는 중…"
 
+msgid "Long / Short"
+msgstr "롱 / 숏"
+
 msgid "30D"
 msgstr "30일"
 
@@ -5103,6 +5148,9 @@ msgstr "더 많은 사용자 보기"
 
 msgid "View detail"
 msgstr "상세 보기"
+
+msgid "My week in Perps on Firefly: {trades}, {winRate} win rate."
+msgstr "Firefly에서의 이번 주 Perps: {trades}, 승률 {winRate}."
 
 msgid "Queried {networks} social networks"
 msgstr "소셜 네트워크 {networks}개를 조회함"
@@ -5202,6 +5250,10 @@ msgstr "Firefly에 연결"
 
 msgid "Snapshot added to your Bookmarks"
 msgstr "스냅샷이 북마크에 추가되었습니다"
+
+#. placeholder {0}: formatPerpsShareRoe(recap.weekReturn)
+msgid "My week in Perps on Firefly: {0} over {trades}, {winRate} win rate."
+msgstr "Firefly에서의 이번 주 Perps: {trades}에서 {0}, 승률 {winRate}."
 
 msgid "Order C"
 msgstr "주문 C"
@@ -5490,6 +5542,9 @@ msgstr "유효하지 않은 웹사이트 형식"
 
 msgid "Holders can sell all of the token."
 msgstr "보유자가 모든 토큰을 판매할 수 있습니다."
+
+msgid "Failed to generate the share image"
+msgstr "공유 이미지를 생성하지 못했습니다"
 
 msgid "Relevant people"
 msgstr "관련 사용자"
@@ -6510,6 +6565,9 @@ msgstr "Firefly ID가 활성화되었습니다."
 msgid "BTC Futures Open Interest"
 msgstr "BTC 선물 미결제약정"
 
+msgid "No trades in this market"
+msgstr "이 마켓에서 거래 없음"
+
 msgid "Full screen"
 msgstr "전체 화면"
 
@@ -6750,6 +6808,9 @@ msgstr "이 게시물의 리포스트가 제한되어 있습니다."
 
 msgid "This article is no longer available"
 msgstr "이 아티클은 더 이상 이용할 수 없습니다"
+
+msgid "Failed to open the composer. Please try again."
+msgstr "작성 창을 열지 못했습니다. 다시 시도해 주세요."
 
 msgid "Team to Advance"
 msgstr "진출 팀"
@@ -7059,6 +7120,9 @@ msgstr "내 포트폴리오 분석하기"
 
 msgid "The whitelist function is included. Some addresses may not be able to trade normally (honeypot risk)."
 msgstr "화이트리스트 기능이 포함되어 있습니다. 일부 주소가 정상적으로 거래하지 못할 수 있습니다(허니팟 위험)."
+
+msgid "No closed trades in the last 7 days"
+msgstr "최근 7일간 청산한 거래가 없습니다"
 
 msgid "1Y"
 msgstr "1년"
@@ -7606,6 +7670,9 @@ msgid "Up to {maxImageCount} images or # video per post"
 msgid_plural "Up to {maxImageCount} images or # videos per post"
 msgstr[0] "게시물당 이미지 최대 {maxImageCount}개 또는 동영상 최대 #개"
 
+msgid "Closed Trades"
+msgstr "청산 거래"
+
 msgid "L"
 msgstr "패"
 
@@ -7791,6 +7858,9 @@ msgstr "텍스트와 함께 어시스턴트가 배치하는 카드 및 레이아
 
 msgid "Remove Truth Social"
 msgstr "Truth Social 제거"
+
+msgid "Close a trade and your week in Perps shows up here."
+msgstr "거래를 청산하면 이번 주 Perps 리캡이 여기에 표시됩니다."
 
 msgid "Reports"
 msgstr "신고"
@@ -8409,6 +8479,9 @@ msgstr "원정"
 msgid "Change Password"
 msgstr "비밀번호 변경"
 
+msgid "Best Trade"
+msgstr "최고 거래"
+
 msgid "Good response"
 msgstr "좋은 응답"
 
@@ -8654,6 +8727,9 @@ msgstr "예측 시장을 둘러보세요"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "다른 소셜 로그인으로 여러 Firefly 계정을 만든 경우 이 계정을 삭제하면 소셜 계정을 하나로 통합하는 데 도움이 됩니다. 그러나 다른 소셜 계정에 연결된 다른 Firefly 지갑에 액세스하려는 경우 삭제 대신 계정 전환을 고려하세요."
+
+msgid "Weekly recap card"
+msgstr "주간 리캡 카드"
 
 msgid "Like"
 msgstr "좋아요"
@@ -9235,6 +9311,9 @@ msgstr "문제가 발생했습니다. 다시 시도해 주세요."
 msgid "Network fee"
 msgstr "네트워크 수수료"
 
+msgid "Weekly recap"
+msgstr "주간 리캡"
+
 msgid "Redemption history"
 msgstr "사용 기록"
 
@@ -9692,6 +9771,11 @@ msgstr "최근 거래 현황은 어떤가요?"
 
 msgid "Multi-device login"
 msgstr "다중 기기 로그인"
+
+#. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
+#. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
+msgid "{overlayName}: {direction} {0} at {1}"
+msgstr "{overlayName}: {direction} {0}, 가격 {1}"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Etherscan 요청 {etherscanCount}회를 완료함"

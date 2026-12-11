@@ -60,6 +60,7 @@ import { PerpsPositionsEmptyState } from '#/components/Perps/PerpsPositionsEmpty
 import { PerpsPositionShareButton } from '#/components/Perps/PerpsPositionShareButton.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { PerpsTpslDetailsModal } from '#/components/Perps/PerpsTpslDetailsModal.js';
+import { PerpsWeeklyRecapButton } from '#/components/Perps/PerpsWeeklyRecapButton.js';
 import { buildTradingHistoryFinancials } from '#/components/Perps/tradingHistoryPresentation.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
@@ -1109,7 +1110,12 @@ function AuthenticatedPanels({
             <AccountTabs
                 tab={tab}
                 counts={counts}
-                summary={<AccountSummary positions={positions} />}
+                summary={
+                    <>
+                        <AccountSummary positions={positions} />
+                        <PerpsWeeklyRecapButton address={address} fills={fills.data} />
+                    </>
+                }
                 onChange={onTabChange}
             />
             {activeQuery?.isLoading ? (

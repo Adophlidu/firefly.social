@@ -22,14 +22,42 @@ export interface PerpsShareImageParams {
     };
 }
 
+/**
+ * What the weekly recap card shows: counts and percentages only, never a dollar amount (no PnL,
+ * volume or account value). Optional fields are left off the card when they could not be computed.
+ */
+export interface PerpsRecapShareImageParams {
+    variant: 'recap';
+    closedTrades: number;
+    /** Percent, 0–100. */
+    winRate: number;
+    /** Percent of the closed trades that were longs, 0–100. */
+    longShare: number;
+    /** Raw Hyperliquid market name. */
+    mostTradedCoin?: string;
+    /** Price move in percent, unleveraged. */
+    bestTrade?: { coin: string; percent: number };
+    /** Return of the account over the week, in percent. */
+    weekReturn?: number;
+    /** End of the 7-day window, unix milliseconds. */
+    endTime: number;
+    identity: PerpsShareImageParams['identity'];
+}
+
 export const PERPS_SHARE_IMAGE_FILE_NAME = 'firefly_perps_position.png';
 export const PERPS_CLOSED_SHARE_IMAGE_FILE_NAME = 'firefly_perps_trade.png';
+export const PERPS_RECAP_SHARE_IMAGE_FILE_NAME = 'firefly_perps_weekly_recap.png';
 /** The card is 750x1060, the size of the prediction share cards. */
 export const PERPS_SHARE_IMAGE_ASPECT_RATIO = '750 / 1060';
 
 /** The link posted with the card: the market, opening the order form on the sharer's side. */
 export function toPerpsShareLink(coin: string, side: PerpsShareImageParams['side']): string {
     return `${SITE_URL}/perpetuals/${encodeURIComponent(coin)}?trade=${side}`;
+}
+
+/** The link posted with the recap card: the most traded market, without an order side. */
+export function toPerpsRecapShareLink(coin: string): string {
+    return `${SITE_URL}/perpetuals/${encodeURIComponent(coin)}`;
 }
 
 /** `+38.42%` / `-21.07%`; past ±10,000% the decimals go, so the card's hero line always fits. */

@@ -1,6 +1,11 @@
 // Perps position share card. Same family as the prediction cards (Firefly gradient, dark ticket,
 // pixel side text), drawn entirely with satori: there is no pre-rendered frame to keep in sync.
-import { formatPerpsShareRoe, type PerpsShareImageParams } from '#/helpers/perpsShareImage.js';
+import { PERPS_WEEKLY_RECAP_WINDOW_MS } from '#/helpers/perps/buildPerpsWeeklyRecap.js';
+import {
+    formatPerpsShareRoe,
+    type PerpsRecapShareImageParams,
+    type PerpsShareImageParams,
+} from '#/helpers/perpsShareImage.js';
 import { el, img, type SatoriNode } from '#/services/polymarketShareImage/satoriNode.js';
 
 export const PERPS_SHARE_IMAGE_WIDTH = 750;
@@ -126,28 +131,64 @@ function initial(text: string, size: number, background: string): SatoriNode {
     );
 }
 
-export function buildPerpsShareTree(params: PerpsShareImageParams, assets: PerpsShareImageAssets): SatoriNode {
-    const isUp = params.roe >= 0;
-    const isLong = params.side === 'long';
-    const coinName = params.coin.split(':').pop() ?? params.coin;
-    const roe = formatPerpsShareRoe(params.roe);
-    // The hero shrinks with its length so six-digit returns stay inside the ticket.
-    const heroSize = roe.length <= 8 ? 112 : roe.length <= 10 ? 88 : 68;
+function avatarRow(identity: PerpsShareImageParams['identity'], avatar: string | null): SatoriNode {
+    return el(
+        'div',
+        { height: 132, padding: '0 44px', alignItems: 'center' },
+        el(
+            'div',
+            { alignItems: 'center', gap: 16 },
+            avatar
+                ? img(avatar, 56, 56, { borderRadius: 28 })
+                : initial(identity.displayName, 56, 'linear-gradient(135deg, #e64cff, #6b57d6)'),
+            el(
+                'div',
+                {
+                    display: 'block',
+                    fontSize: 28,
+                    fontWeight: 700,
+                    maxWidth: 440,
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                },
+                identity.displayName,
+            ),
+        ),
+    );
+}
 
-    const coinIcon = assets.coinIcon
+function coinIconNode(coinName: string, icon: string | null, background: string | undefined, size: number) {
+    return icon
         ? el(
               'div',
               {
-                  width: 88,
-                  height: 88,
-                  borderRadius: 44,
-                  background: assets.coinIconBackground || '#fff',
+                  width: size,
+                  height: size,
+                  borderRadius: size / 2,
+                  background: background || '#fff',
                   overflow: 'hidden',
               },
-              img(assets.coinIcon, 88, 88, { borderRadius: 44 }),
+              img(icon, size, size, { borderRadius: size / 2 }),
           )
-        : initial(coinName, 88, 'rgba(255,255,255,0.18)');
+        : initial(coinName, size, 'rgba(255,255,255,0.18)');
+}
 
+/**
+ * The shared card: Firefly gradient, pixel marks, side text and sparkles around a dark ticket
+ * whose 200px stub is cut from the body by a perforation. `isUp` colours the glow behind the hero.
+ */
+function cardFrame({
+    isUp,
+    stub,
+    body,
+    foot,
+}: {
+    isUp: boolean;
+    stub: SatoriNode;
+    body: SatoriNode;
+    foot: SatoriNode;
+}): SatoriNode {
     return el(
         'div',
         {
@@ -201,87 +242,9 @@ export function buildPerpsShareTree(params: PerpsShareImageParams, assets: Perps
                 height: 470,
                 backgroundImage: `radial-gradient(ellipse at 50% 45%, ${isUp ? 'rgba(12,187,117,0.22)' : 'rgba(250,70,70,0.22)'} 0%, rgba(7,8,10,0) 68%)`,
             }),
-            // Stub: what was traded.
-            el(
-                'div',
-                { height: 200, padding: '0 44px', alignItems: 'center', gap: 22 },
-                coinIcon,
-                el(
-                    'div',
-                    { flexDirection: 'column', gap: 12 },
-                    el('div', { fontSize: 44, fontWeight: 700 }, `${coinName}-USDC`),
-                    el(
-                        'div',
-                        { gap: 10 },
-                        pill(isLong ? 'Long' : 'Short', {
-                            background: isLong ? 'rgba(12,187,117,0.18)' : 'rgba(250,70,70,0.18)',
-                            color: isLong ? '#3fe0a0' : '#ff7a7a',
-                        }),
-                        pill(`${params.leverage}x`, { background: 'rgba(255,255,255,0.12)' }),
-                    ),
-                ),
-            ),
-            // Body: the result.
-            el(
-                'div',
-                { flex: 1, flexDirection: 'column', alignItems: 'center', padding: '54px 44px 0' },
-                el(
-                    'div',
-                    { fontSize: 26, color: TEXT_SECOND, letterSpacing: 2 },
-                    params.closed ? 'CLOSED PNL (ROE)' : 'PNL (ROE)',
-                ),
-                el(
-                    'div',
-                    {
-                        marginTop: 10,
-                        fontSize: heroSize,
-                        fontWeight: 700,
-                        lineHeight: 1.1,
-                        backgroundImage: isUp ? GREEN_GRADIENT : RED_GRADIENT,
-                        backgroundClip: 'text',
-                        color: 'transparent',
-                    },
-                    roe,
-                ),
-                el(
-                    'div',
-                    {
-                        marginTop: 60,
-                        width: '100%',
-                        justifyContent: 'space-between',
-                        padding: '28px 32px',
-                        borderRadius: 28,
-                        background: 'rgba(255,255,255,0.06)',
-                    },
-                    stat('Entry Price', params.entryPrice, 'flex-start'),
-                    stat(params.closed ? 'Exit Price' : 'Mark Price', params.markPrice, 'flex-end'),
-                ),
-            ),
-            // Foot: who.
-            el(
-                'div',
-                { height: 132, padding: '0 44px', alignItems: 'center' },
-                el(
-                    'div',
-                    { alignItems: 'center', gap: 16 },
-                    assets.avatar
-                        ? img(assets.avatar, 56, 56, { borderRadius: 28 })
-                        : initial(params.identity.displayName, 56, 'linear-gradient(135deg, #e64cff, #6b57d6)'),
-                    el(
-                        'div',
-                        {
-                            display: 'block',
-                            fontSize: 28,
-                            fontWeight: 700,
-                            maxWidth: 440,
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis',
-                            whiteSpace: 'nowrap',
-                        },
-                        params.identity.displayName,
-                    ),
-                ),
-            ),
+            stub,
+            body,
+            foot,
         ),
         // Perforation between stub and body: two notches and a line.
         el('div', {
@@ -304,4 +267,174 @@ export function buildPerpsShareTree(params: PerpsShareImageParams, assets: Perps
         }),
         el('div', { position: 'absolute', left: 91, top: 339, width: 568, height: 2, background: '#b98cf0' }),
     );
+}
+
+function heroText(text: string, isUp: boolean, fontSize: number): SatoriNode {
+    return el(
+        'div',
+        {
+            marginTop: 10,
+            fontSize,
+            fontWeight: 700,
+            lineHeight: 1.1,
+            backgroundImage: isUp ? GREEN_GRADIENT : RED_GRADIENT,
+            backgroundClip: 'text',
+            color: 'transparent',
+        },
+        text,
+    );
+}
+
+export function buildPerpsShareTree(params: PerpsShareImageParams, assets: PerpsShareImageAssets): SatoriNode {
+    const isUp = params.roe >= 0;
+    const isLong = params.side === 'long';
+    const coinName = params.coin.split(':').pop() ?? params.coin;
+    const roe = formatPerpsShareRoe(params.roe);
+    // The hero shrinks with its length so six-digit returns stay inside the ticket.
+    const heroSize = roe.length <= 8 ? 112 : roe.length <= 10 ? 88 : 68;
+
+    return cardFrame({
+        isUp,
+        // Stub: what was traded.
+        stub: el(
+            'div',
+            { height: 200, padding: '0 44px', alignItems: 'center', gap: 22 },
+            coinIconNode(coinName, assets.coinIcon, assets.coinIconBackground, 88),
+            el(
+                'div',
+                { flexDirection: 'column', gap: 12 },
+                el('div', { fontSize: 44, fontWeight: 700 }, `${coinName}-USDC`),
+                el(
+                    'div',
+                    { gap: 10 },
+                    pill(isLong ? 'Long' : 'Short', {
+                        background: isLong ? 'rgba(12,187,117,0.18)' : 'rgba(250,70,70,0.18)',
+                        color: isLong ? '#3fe0a0' : '#ff7a7a',
+                    }),
+                    pill(`${params.leverage}x`, { background: 'rgba(255,255,255,0.12)' }),
+                ),
+            ),
+        ),
+        // Body: the result.
+        body: el(
+            'div',
+            { flex: 1, flexDirection: 'column', alignItems: 'center', padding: '54px 44px 0' },
+            el(
+                'div',
+                { fontSize: 26, color: TEXT_SECOND, letterSpacing: 2 },
+                params.closed ? 'CLOSED PNL (ROE)' : 'PNL (ROE)',
+            ),
+            heroText(roe, isUp, heroSize),
+            el(
+                'div',
+                {
+                    marginTop: 60,
+                    width: '100%',
+                    justifyContent: 'space-between',
+                    padding: '28px 32px',
+                    borderRadius: 28,
+                    background: 'rgba(255,255,255,0.06)',
+                },
+                stat('Entry Price', params.entryPrice, 'flex-start'),
+                stat(params.closed ? 'Exit Price' : 'Mark Price', params.markPrice, 'flex-end'),
+            ),
+        ),
+        // Foot: who.
+        foot: avatarRow(params.identity, assets.avatar),
+    });
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** `Dec 3 – Dec 10, 2026` in UTC: the server renders the card and has no viewer time zone. */
+function formatPerpsRecapRange(endTime: number): string {
+    const end = new Date(endTime);
+    const start = new Date(endTime - PERPS_WEEKLY_RECAP_WINDOW_MS);
+    const day = (date: Date) => `${MONTHS[date.getUTCMonth()]} ${date.getUTCDate()}`;
+    return `${day(start)} – ${day(end)}, ${end.getUTCFullYear()}`;
+}
+
+function recapStat(label: string, value: string, color?: string): SatoriNode {
+    return el(
+        'div',
+        { width: '50%', flexDirection: 'column', gap: 6 },
+        el('div', { fontSize: 20, color: TEXT_SECOND }, label),
+        el('div', { fontSize: 30, fontWeight: 700, ...(color ? { color } : {}) }, value),
+    );
+}
+
+const UP_COLOR = '#3fe0a0';
+const DOWN_COLOR = '#ff7a7a';
+
+/**
+ * The weekly recap card, in the frame of the position card. Counts and percentages only. The
+ * hero is the week's return when known, otherwise the win rate; the other figures fill a
+ * two-column grid, and a figure that is missing is left out rather than shown as a dash.
+ */
+export function buildPerpsRecapShareTree(
+    params: PerpsRecapShareImageParams,
+    assets: PerpsShareImageAssets,
+): SatoriNode {
+    const toName = (coin: string) => coin.split(':').pop() ?? coin;
+    const hasReturn = params.weekReturn !== undefined;
+    const hero = hasReturn ? formatPerpsShareRoe(params.weekReturn ?? 0) : `${Math.round(params.winRate)}%`;
+    const isUp = hasReturn ? (params.weekReturn ?? 0) >= 0 : true;
+    // Smaller than the position card's hero: the grid below can take three rows.
+    const heroSize = hero.length <= 8 ? 88 : hero.length <= 10 ? 76 : 60;
+    const longShare = Math.round(params.longShare);
+
+    const stats = [
+        recapStat('Closed Trades', params.closedTrades.toLocaleString('en-US')),
+        hasReturn ? recapStat('Win Rate', `${Math.round(params.winRate)}%`) : null,
+        recapStat('Long / Short', `${longShare}% / ${100 - longShare}%`),
+        params.mostTradedCoin ? recapStat('Most Traded', toName(params.mostTradedCoin)) : null,
+        params.bestTrade
+            ? recapStat(
+                  'Best Trade',
+                  `${toName(params.bestTrade.coin)} ${formatPerpsShareRoe(params.bestTrade.percent)}`,
+                  params.bestTrade.percent >= 0 ? UP_COLOR : DOWN_COLOR,
+              )
+            : null,
+    ].filter((node): node is SatoriNode => node !== null);
+
+    return cardFrame({
+        isUp,
+        stub: el(
+            'div',
+            { height: 200, padding: '0 44px', alignItems: 'center', gap: 22 },
+            params.mostTradedCoin
+                ? coinIconNode(toName(params.mostTradedCoin), assets.coinIcon, assets.coinIconBackground, 88)
+                : null,
+            el(
+                'div',
+                { flexDirection: 'column', gap: 12 },
+                el('div', { fontSize: 44, fontWeight: 700 }, 'Weekly Recap'),
+                el(
+                    'div',
+                    { gap: 10 },
+                    pill(formatPerpsRecapRange(params.endTime), { background: 'rgba(255,255,255,0.12)' }),
+                ),
+            ),
+        ),
+        body: el(
+            'div',
+            { flex: 1, flexDirection: 'column', alignItems: 'center', padding: '24px 44px 0' },
+            el('div', { fontSize: 26, color: TEXT_SECOND, letterSpacing: 2 }, hasReturn ? '7D RETURN' : 'WIN RATE'),
+            heroText(hero, isUp, heroSize),
+            el(
+                'div',
+                {
+                    marginTop: 20,
+                    width: '100%',
+                    flexWrap: 'wrap',
+                    rowGap: 14,
+                    padding: '20px 32px',
+                    borderRadius: 28,
+                    background: 'rgba(255,255,255,0.06)',
+                },
+                ...stats,
+            ),
+        ),
+        foot: avatarRow(params.identity, assets.avatar),
+    });
 }

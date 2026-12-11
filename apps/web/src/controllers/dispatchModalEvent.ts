@@ -50,7 +50,8 @@ type ModalName =
     | 'confirm-sync-session-modal'
     | 'collect-post-modal'
     | 'add-wallet-modal'
-    | 'add-custom-erc20-modal';
+    | 'add-custom-erc20-modal'
+    | 'perps-weekly-recap-modal';
 
 export type ModalEvents = Record<ModalName, ModalEventPayload>;
 
@@ -77,6 +78,7 @@ const APP_MODALS: ReadonlySet<keyof ModalEvents> = new Set<keyof ModalEvents>([
     'edit-firefly-profile-modal',
     'edit-profile-modal',
     'frame-viewer-modal',
+    'perps-weekly-recap-modal',
     'preview-media-modal',
     'post-restriction-modal',
     'recovery-phrase-modal',

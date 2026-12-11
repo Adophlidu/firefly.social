@@ -11,6 +11,12 @@ import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { buildTakeComposeProps } from '#/controllers/openTakeCompose.js';
 import { isInternalLensHandle } from '#/helpers/isInternalLensHandle.js';
 import { ltp1PerpsEntityTag } from '#/helpers/ltp1/producers/perps.js';
+import {
+    buildPerpsWeeklyRecap,
+    PERPS_WEEKLY_RECAP_WINDOW_MS,
+    type PerpsRecapFill,
+    type PerpsWeeklyRecap,
+} from '#/helpers/perps/buildPerpsWeeklyRecap.js';
 import { computePerpsCloseRoe, summarizePerpsCloseFills } from '#/helpers/perps/perpsCloseResult.js';
 import {
     mapPerpsPositionToCommentPosition,
@@ -203,4 +209,49 @@ export async function fetchPerpsShareIdentity(user: string): Promise<PerpsShareI
     // Stamp avatars are generated placeholders; the card draws the initial instead.
     const avatarUrl = account?.avatar && !account.avatar.includes('stamp.firefly.land') ? account.avatar : undefined;
     return { displayName: account?.displayName || formatAddressEthereum(user, 4), avatarUrl };
+}
+
+/** `userFillsByTime` returns at most this many fills per call; a full page means there may be more. */
+const FILLS_PAGE_SIZE = 2000;
+/** 10k fills in a week is far past any manual trader; the recap stops reading there. */
+const MAX_RECAP_FILL_PAGES = 5;
+
+async function fetchRecapFills(user: PerpsAddress, startTime: number, endTime: number, signal?: AbortSignal) {
+    const client = getClient();
+    const fills = new Map<string, PerpsRecapFill>();
+    let from = startTime;
+    for (let page = 0; page < MAX_RECAP_FILL_PAGES; page += 1) {
+        const batch = await client.info.userFillsByTime(
+            { user, startTime: from, endTime, aggregateByTime: true },
+            signal,
+        );
+        // Pages overlap on the boundary millisecond (fills of one order share it): dedupe by trade id.
+        for (const fill of batch) fills.set(`${fill.tid}:${fill.oid}:${fill.time}`, fill);
+
+        if (batch.length < FILLS_PAGE_SIZE) break;
+        const last = Math.max(...batch.map((fill) => fill.time));
+        if (last <= from) break;
+        from = last;
+    }
+
+    return [...fills.values()];
+}
+
+/**
+ * The user's perps week: fills of the last 7 days plus the `portfolio` history for the week's
+ * return. A failed `portfolio` call only drops the return. Null when no trade closed in the week.
+ */
+export async function fetchPerpsWeeklyRecap(user: string, signal?: AbortSignal): Promise<PerpsWeeklyRecap | null> {
+    const address = user as PerpsAddress;
+    const now = Date.now();
+    const [fills, portfolio] = await Promise.all([
+        fetchRecapFills(address, now - PERPS_WEEKLY_RECAP_WINDOW_MS, now, signal),
+        getClient()
+            .info.portfolio({ user: address }, signal)
+            .catch((error) => {
+                logger.warn('Failed to read the perps portfolio for the weekly recap.', error);
+                return undefined;
+            }),
+    ]);
+    return buildPerpsWeeklyRecap({ fills, portfolio, now });
 }

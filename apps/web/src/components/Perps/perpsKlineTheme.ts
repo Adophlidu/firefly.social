@@ -89,6 +89,24 @@ export function resolvePerpsChartLineColors(isDarkMode: boolean): PerpsChartLine
     return isDarkMode ? DARK_CHART_LINE_COLORS : LIGHT_CHART_LINE_COLORS;
 }
 
+/**
+ * Colours of another trader's buys and sells (`?trader=`) and of their position line. Blue and
+ * orange, not the candle green and red, so they never read as the viewer's own fills. The badge
+ * letter is drawn in the theme's `tooltipText` (white in light mode, #181818 in dark mode), so the
+ * light pair is dark enough for white text and the dark pair light enough for near-black text.
+ */
+export interface PerpsChartOverlayColors {
+    buy: string;
+    sell: string;
+}
+
+const LIGHT_CHART_OVERLAY_COLORS: PerpsChartOverlayColors = { buy: '#2f5bd3', sell: '#b85400' };
+const DARK_CHART_OVERLAY_COLORS: PerpsChartOverlayColors = { buy: '#7ea6ff', sell: '#ffa94d' };
+
+export function resolvePerpsChartOverlayColors(isDarkMode: boolean): PerpsChartOverlayColors {
+    return isDarkMode ? DARK_CHART_OVERLAY_COLORS : LIGHT_CHART_OVERLAY_COLORS;
+}
+
 export function resolvePerpsKlineTheme(isDarkMode: boolean, isFestiveSkin: boolean): KlineTheme {
     if (isFestiveSkin) return isDarkMode ? FIREFLY_FESTIVE_DARK_KLINE_THEME : FIREFLY_FESTIVE_LIGHT_KLINE_THEME;
     return isDarkMode ? FIREFLY_DARK_KLINE_THEME : FIREFLY_LIGHT_KLINE_THEME;

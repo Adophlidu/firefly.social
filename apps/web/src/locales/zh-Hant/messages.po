@@ -84,6 +84,9 @@ msgstr "無效的連結"
 msgid "Collapse info panel"
 msgstr "收起資訊面板"
 
+msgid "Your week in Perps is ready"
+msgstr "你的本週合約回顧已生成"
+
 msgid "Sort by"
 msgstr "排序方式"
 
@@ -393,6 +396,9 @@ msgstr "限價單掛單成功"
 msgid "Type your answer below."
 msgstr "請在下方輸入你的回答。"
 
+msgid "Last trade {overlayLastTradeDate}"
+msgstr "最近一筆交易 {overlayLastTradeDate}"
+
 msgid "History"
 msgstr "歷史"
 
@@ -581,6 +587,9 @@ msgstr "更多日期"
 
 msgid "Password Verification"
 msgstr "密碼驗證"
+
+msgid "{overlayName}: {direction}"
+msgstr "{overlayName}: {direction}"
 
 msgid "This token is a gas abuser."
 msgstr "此代幣存在 Gas 濫用問題。"
@@ -1124,6 +1133,9 @@ msgstr "firefly.eth 向您發送了 100 USDC 打賞"
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 授權已被拒絕。"
 
+msgid "Failed to load your weekly recap"
+msgstr "每週回顧載入失敗"
+
 msgid "Position Liquidated"
 msgstr "倉位已強平"
 
@@ -1225,6 +1237,9 @@ msgstr "搜尋使用者"
 #. placeholder {0}: nFormatter(+market.volume, 2)
 msgid "${0} Vol."
 msgstr "${0} 成交額。"
+
+msgid "Trades by <0/>"
+msgstr "<0/> 的交易"
 
 msgid "Signing in"
 msgstr "登入中"
@@ -1534,6 +1549,9 @@ msgstr "請確保配對碼一致"
 msgid "Report submitted"
 msgstr "已檢舉"
 
+msgid "Hide trades"
+msgstr "隱藏交易"
+
 msgid "Username"
 msgstr "用戶名"
 
@@ -1835,6 +1853,9 @@ msgstr "編輯個人檔案"
 msgid "Functions with retrievable ownership"
 msgstr "具有可回收所有權的函式"
 
+msgid "7D Return"
+msgstr "7 日收益率"
+
 msgid "Previous line"
 msgstr "上一條盤口"
 
@@ -1886,6 +1907,9 @@ msgstr "總計"
 
 msgid "Only approved followers can see these posts. To request access, click Follow."
 msgstr "只有獲得批准的追蹤者才能查看這些貼文。如需申請存取權限，請點擊「追蹤」。"
+
+msgid "{overlayName} entry"
+msgstr "{overlayName} 開倉價"
 
 msgid "Trade actions"
 msgstr "交易操作"
@@ -2205,6 +2229,9 @@ msgstr "这里空空如也"
 
 msgid "User Name is not available"
 msgstr "此使用者名稱已被佔用"
+
+msgid "Hide trades on chart"
+msgstr "在圖表上隱藏交易"
 
 msgid "Toggle trade view"
 msgstr "切換交易視圖"
@@ -2982,6 +3009,12 @@ msgstr "匿名"
 msgid "Only club members can reply to this post."
 msgstr "只有群組成員才能回覆此貼文。"
 
+#. placeholder {0}: recap.closedTrades
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+closed+trade%7D+other+%7B%23+closed+trades%7D%7D&pluralize_on=0
+msgid "# closed trade"
+msgid_plural "# closed trades"
+msgstr[0] "# 筆平倉"
+
 msgid "We sent a code to {email}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
 msgstr "我們已向 {email} 傳送驗證碼。最多可能需要一分鐘送達；如果沒有收到，請檢查垃圾郵件資料夾。"
 
@@ -3577,6 +3610,9 @@ msgstr "總回合數"
 
 msgid "Please enter at least 2 characters."
 msgstr "請輸入至少 2 個字元。"
+
+msgid "Generating the share image"
+msgstr "正在產生分享圖片"
 
 msgid "Close orders submitted."
 msgstr "平倉訂單已提交。"
@@ -4407,6 +4443,9 @@ msgstr "未質押"
 msgid "Last {fills} fills since {date}"
 msgstr "自 {date} 以來最近 {fills} 筆成交"
 
+msgid "Show trades on chart"
+msgstr "在圖表上顯示交易"
+
 #. placeholder {0}: tags.length
 msgid "Show all {0} tags"
 msgstr "顯示全部 {0} 個標籤"
@@ -4566,6 +4605,9 @@ msgstr "{name} (每 {intervalHours} 小時)"
 
 msgid "Delete all chats?"
 msgstr "刪除全部聊天？"
+
+msgid "View trades on chart"
+msgstr "在圖表上查看交易"
 
 msgid "Top 40 Projects powered by Rootdata"
 msgstr "權威 Top 40 榜單｜數據來源：Rootdata"
@@ -5031,6 +5073,9 @@ msgstr "請輸入有效的電子郵件地址，例如 name@example.com"
 msgid "Loading account data…"
 msgstr "正在載入帳戶資料…"
 
+msgid "Long / Short"
+msgstr "多 / 空"
+
 msgid "30D"
 msgstr "30天"
 
@@ -5103,6 +5148,9 @@ msgstr "顯示更多用戶"
 
 msgid "View detail"
 msgstr "查看詳情"
+
+msgid "My week in Perps on Firefly: {trades}, {winRate} win rate."
+msgstr "我在 Firefly 的本週合約戰績：{trades}，勝率 {winRate}。"
 
 msgid "Queried {networks} social networks"
 msgstr "已查詢 {networks} 個社交網路"
@@ -5202,6 +5250,10 @@ msgstr "連接 Firefly"
 
 msgid "Snapshot added to your Bookmarks"
 msgstr "提案已加入書籤"
+
+#. placeholder {0}: formatPerpsShareRoe(recap.weekReturn)
+msgid "My week in Perps on Firefly: {0} over {trades}, {winRate} win rate."
+msgstr "我在 Firefly 的本週合約戰績：{trades}，收益率 {0}，勝率 {winRate}。"
 
 msgid "Order C"
 msgstr "訂單 C"
@@ -5490,6 +5542,9 @@ msgstr "網站格式無效"
 
 msgid "Holders can sell all of the token."
 msgstr "持有者可出售全部代幣。"
+
+msgid "Failed to generate the share image"
+msgstr "分享圖片產生失敗"
 
 msgid "Relevant people"
 msgstr "相關用戶"
@@ -6510,6 +6565,9 @@ msgstr "你的 Firefly 身份已啟用"
 msgid "BTC Futures Open Interest"
 msgstr "BTC 期貨持倉量"
 
+msgid "No trades in this market"
+msgstr "在此市場沒有交易"
+
 msgid "Full screen"
 msgstr "全螢幕"
 
@@ -6750,6 +6808,9 @@ msgstr "此貼文的轉發已受限。"
 
 msgid "This article is no longer available"
 msgstr "此文章已不可用"
+
+msgid "Failed to open the composer. Please try again."
+msgstr "無法開啟發佈框，請重試。"
 
 msgid "Team to Advance"
 msgstr "球隊晉級"
@@ -7059,6 +7120,9 @@ msgstr "分析我的持倉"
 
 msgid "The whitelist function is included. Some addresses may not be able to trade normally (honeypot risk)."
 msgstr "包含白名單功能，部分地址可能無法正常交易（詐騙風險）。"
+
+msgid "No closed trades in the last 7 days"
+msgstr "最近 7 天沒有平倉紀錄"
 
 msgid "1Y"
 msgstr "1年"
@@ -7606,6 +7670,9 @@ msgid "Up to {maxImageCount} images or # video per post"
 msgid_plural "Up to {maxImageCount} images or # videos per post"
 msgstr[0] "每則貼文最多 {maxImageCount} 張圖片或 # 部影片"
 
+msgid "Closed Trades"
+msgstr "平倉筆數"
+
 msgid "L"
 msgstr "負"
 
@@ -7791,6 +7858,9 @@ msgstr "文字加上由助理編排的卡片和版式區塊"
 
 msgid "Remove Truth Social"
 msgstr "移除 Truth Social"
+
+msgid "Close a trade and your week in Perps shows up here."
+msgstr "平倉一筆交易後，你的本週合約回顧會顯示在這裡。"
 
 msgid "Reports"
 msgstr "檢舉報告"
@@ -8409,6 +8479,9 @@ msgstr "客隊"
 msgid "Change Password"
 msgstr "變更密碼"
 
+msgid "Best Trade"
+msgstr "最佳交易"
+
 msgid "Good response"
 msgstr "回答很好"
 
@@ -8654,6 +8727,9 @@ msgstr "探索預測市場"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "如果你使用不同的社交帳號建立了多個 Firefly 帳戶，刪除此帳戶可以幫助你整合所有社交帳戶。但如果你仍想存取綁定至另一個社交帳號的 Firefly 錢包，建議你切換帳戶，而不是刪除帳戶。"
+
+msgid "Weekly recap card"
+msgstr "每週回顧卡片"
 
 msgid "Like"
 msgstr "讚"
@@ -9235,6 +9311,9 @@ msgstr "哎呀... 發生錯誤，請重試。"
 msgid "Network fee"
 msgstr "網路費用"
 
+msgid "Weekly recap"
+msgstr "每週回顧"
+
 msgid "Redemption history"
 msgstr "兌換紀錄"
 
@@ -9692,6 +9771,11 @@ msgstr "最近的交易表現如何？"
 
 msgid "Multi-device login"
 msgstr "多裝置登入"
+
+#. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
+#. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
+msgid "{overlayName}: {direction} {0} at {1}"
+msgstr "{overlayName}：{direction} {0}，價格 {1}"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "已發起 {etherscanCount} 次 Etherscan 請求"

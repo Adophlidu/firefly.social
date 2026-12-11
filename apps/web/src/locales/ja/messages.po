@@ -84,6 +84,9 @@ msgstr "無効なリンクです。"
 msgid "Collapse info panel"
 msgstr "情報パネルを折りたたむ"
 
+msgid "Your week in Perps is ready"
+msgstr "今週のPerpsまとめができました"
+
 msgid "Sort by"
 msgstr "並べ替え"
 
@@ -393,6 +396,9 @@ msgstr "指値注文が正常に発注されました"
 msgid "Type your answer below."
 msgstr "下に回答を入力してください。"
 
+msgid "Last trade {overlayLastTradeDate}"
+msgstr "最終取引 {overlayLastTradeDate}"
+
 msgid "History"
 msgstr "履歴"
 
@@ -581,6 +587,9 @@ msgstr "その他の日付"
 
 msgid "Password Verification"
 msgstr "パスワード確認"
+
+msgid "{overlayName}: {direction}"
+msgstr "{overlayName}: {direction}"
 
 msgid "This token is a gas abuser."
 msgstr "このトークンはガスを悪用しています。"
@@ -1124,6 +1133,9 @@ msgstr "firefly.eth があなたに 100 USDC のチップを送りました"
 msgid "{displayName} authorization declined."
 msgstr "{displayName} の認証が拒否されました。"
 
+msgid "Failed to load your weekly recap"
+msgstr "週間まとめを読み込めませんでした"
+
 msgid "Position Liquidated"
 msgstr "ポジションが清算されました"
 
@@ -1225,6 +1237,9 @@ msgstr "ユーザーを検索"
 #. placeholder {0}: nFormatter(+market.volume, 2)
 msgid "${0} Vol."
 msgstr "${0} 取引量"
+
+msgid "Trades by <0/>"
+msgstr "<0/> の取引"
 
 msgid "Signing in"
 msgstr "ログイン中"
@@ -1534,6 +1549,9 @@ msgstr "ペアコードが一致していることを確認してください"
 msgid "Report submitted"
 msgstr "報告を送信しました"
 
+msgid "Hide trades"
+msgstr "取引を非表示"
+
 msgid "Username"
 msgstr "ユーザー名"
 
@@ -1835,6 +1853,9 @@ msgstr "プロフィールを編集"
 msgid "Functions with retrievable ownership"
 msgstr "所有権を回復できる機能"
 
+msgid "7D Return"
+msgstr "7日間リターン"
+
 msgid "Previous line"
 msgstr "前のライン"
 
@@ -1886,6 +1907,9 @@ msgstr "合計"
 
 msgid "Only approved followers can see these posts. To request access, click Follow."
 msgstr "承認されたフォロワーのみがこれらの投稿を見ることができます。アクセスをリクエストするには、フォローをクリックしてください。"
+
+msgid "{overlayName} entry"
+msgstr "{overlayName} のエントリー"
 
 msgid "Trade actions"
 msgstr "取引アクション"
@@ -2205,6 +2229,9 @@ msgstr "まだアクティビティがありません"
 
 msgid "User Name is not available"
 msgstr "ユーザー名は使用できません"
+
+msgid "Hide trades on chart"
+msgstr "チャートの取引を非表示"
 
 msgid "Toggle trade view"
 msgstr "取引ビューを切り替え"
@@ -2982,6 +3009,12 @@ msgstr "匿名"
 msgid "Only club members can reply to this post."
 msgstr "クラブメンバーのみがこの投稿に返信できます。"
 
+#. placeholder {0}: recap.closedTrades
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+closed+trade%7D+other+%7B%23+closed+trades%7D%7D&pluralize_on=0
+msgid "# closed trade"
+msgid_plural "# closed trades"
+msgstr[0] "# 件の決済済み取引"
+
 msgid "We sent a code to {email}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
 msgstr "{email} にコードを送信しました。届くまで最大1分ほどかかる場合があります。見つからない場合は迷惑メールフォルダをご確認ください。"
 
@@ -3577,6 +3610,9 @@ msgstr "合計ラウンド"
 
 msgid "Please enter at least 2 characters."
 msgstr "2 文字以上入力してください。"
+
+msgid "Generating the share image"
+msgstr "共有画像を生成中"
 
 msgid "Close orders submitted."
 msgstr "決済注文を送信しました。"
@@ -4407,6 +4443,9 @@ msgstr "未ステーキング"
 msgid "Last {fills} fills since {date}"
 msgstr "{date} 以降の直近 {fills} 件の約定"
 
+msgid "Show trades on chart"
+msgstr "チャートに取引を表示"
+
 #. placeholder {0}: tags.length
 msgid "Show all {0} tags"
 msgstr "{0} 件のタグをすべて表示"
@@ -4566,6 +4605,9 @@ msgstr "{name} ({intervalHours}時間ごと)"
 
 msgid "Delete all chats?"
 msgstr "すべてのチャットを削除しますか？"
+
+msgid "View trades on chart"
+msgstr "チャートで取引を見る"
 
 msgid "Top 40 Projects powered by Rootdata"
 msgstr "Rootdata 提供の Top 40 プロジェクト"
@@ -5031,6 +5073,9 @@ msgstr "name@example.com のような有効なメールアドレスを入力し�
 msgid "Loading account data…"
 msgstr "アカウントデータを読み込み中…"
 
+msgid "Long / Short"
+msgstr "ロング / ショート"
+
 msgid "30D"
 msgstr "30日"
 
@@ -5103,6 +5148,9 @@ msgstr "ユーザーをもっと表示"
 
 msgid "View detail"
 msgstr "詳細を表示"
+
+msgid "My week in Perps on Firefly: {trades}, {winRate} win rate."
+msgstr "Firefly での今週のPerps: {trades}、勝率 {winRate}。"
 
 msgid "Queried {networks} social networks"
 msgstr "ソーシャルネットワークを {networks} 件照会しました"
@@ -5202,6 +5250,10 @@ msgstr "Firefly に接続"
 
 msgid "Snapshot added to your Bookmarks"
 msgstr "Snapshot がブックマークに追加されました"
+
+#. placeholder {0}: formatPerpsShareRoe(recap.weekReturn)
+msgid "My week in Perps on Firefly: {0} over {trades}, {winRate} win rate."
+msgstr "Firefly での今週のPerps: {trades}で {0}、勝率 {winRate}。"
 
 msgid "Order C"
 msgstr "注文 C"
@@ -5490,6 +5542,9 @@ msgstr "無効なウェブサイト形式"
 
 msgid "Holders can sell all of the token."
 msgstr "ホルダーは全てのトークンを売却できます。"
+
+msgid "Failed to generate the share image"
+msgstr "共有画像を生成できませんでした"
 
 msgid "Relevant people"
 msgstr "関連するユーザー"
@@ -6510,6 +6565,9 @@ msgstr "あなたの Firefly ID が有効になりました。"
 msgid "BTC Futures Open Interest"
 msgstr "BTC 先物の建玉"
 
+msgid "No trades in this market"
+msgstr "このマーケットでの取引なし"
+
 msgid "Full screen"
 msgstr "全画面表示"
 
@@ -6750,6 +6808,9 @@ msgstr "この投稿のリポストは制限されています。"
 
 msgid "This article is no longer available"
 msgstr "この記事は利用できなくなりました"
+
+msgid "Failed to open the composer. Please try again."
+msgstr "投稿画面を開けませんでした。もう一度お試しください。"
 
 msgid "Team to Advance"
 msgstr "勝ち進出チーム"
@@ -7059,6 +7120,9 @@ msgstr "ポートフォリオを分析して"
 
 msgid "The whitelist function is included. Some addresses may not be able to trade normally (honeypot risk)."
 msgstr "ホワイトリスト機能が含まれています。一部のアドレスは正常に取引できない可能性があります（ハニーポットのリスク）。"
+
+msgid "No closed trades in the last 7 days"
+msgstr "過去7日間に決済した取引はありません"
 
 msgid "1Y"
 msgstr "1年"
@@ -7606,6 +7670,9 @@ msgid "Up to {maxImageCount} images or # video per post"
 msgid_plural "Up to {maxImageCount} images or # videos per post"
 msgstr[0] "1件の投稿につき画像は最大{maxImageCount}枚、動画は最大#本まで"
 
+msgid "Closed Trades"
+msgstr "決済済み取引"
+
 msgid "L"
 msgstr "敗"
 
@@ -7791,6 +7858,9 @@ msgstr "テキストに加え、アシスタントが配置するカードとレ
 
 msgid "Remove Truth Social"
 msgstr "Truth Social を削除"
+
+msgid "Close a trade and your week in Perps shows up here."
+msgstr "取引を決済すると、今週のPerpsまとめがここに表示されます。"
 
 msgid "Reports"
 msgstr "報告"
@@ -8409,6 +8479,9 @@ msgstr "アウェイ"
 msgid "Change Password"
 msgstr "パスワードを変更"
 
+msgid "Best Trade"
+msgstr "ベストトレード"
+
 msgid "Good response"
 msgstr "良い回答"
 
@@ -8654,6 +8727,9 @@ msgstr "予測市場をのぞいてみよう"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "異なるソーシャルログインで複数の Firefly アカウントを作成している場合、このアカウントを削除するとソーシャルアカウントを1つに統合できます。ただし、別のソーシャルアカウントにリンクされた別の Firefly ウォレットにアクセスしたい場合は、削除ではなくアカウントの切り替えを検討してください。"
+
+msgid "Weekly recap card"
+msgstr "週間まとめカード"
 
 msgid "Like"
 msgstr "いいね"
@@ -9235,6 +9311,9 @@ msgstr "問題が発生しました。もう一度お試しください。"
 msgid "Network fee"
 msgstr "ネットワーク手数料"
 
+msgid "Weekly recap"
+msgstr "週間まとめ"
+
 msgid "Redemption history"
 msgstr "引き換え履歴"
 
@@ -9692,6 +9771,11 @@ msgstr "最近のトレード状況は？"
 
 msgid "Multi-device login"
 msgstr "マルチデバイスログイン"
+
+#. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
+#. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
+msgid "{overlayName}: {direction} {0} at {1}"
+msgstr "{overlayName}: {direction} {0}、価格 {1}"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Etherscan リクエストを {etherscanCount} 件実行しました"
