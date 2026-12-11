@@ -1,0 +1,10 @@
+/* Scan only this folder, so no other campaign's classes end up in this stylesheet. */
+@import 'tailwindcss' source(none);
+@source './';
+
+@import './wrapped.css';
+
+/* Tailwind v4 preflight leaves buttons on the default cursor. */
+button:not(:disabled) {
+    cursor: pointer;
+}
