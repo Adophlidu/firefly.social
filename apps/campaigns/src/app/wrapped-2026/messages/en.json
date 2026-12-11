@@ -1,7 +1,117 @@
 {
     "title": "Firefly Wrapped 2026",
-    "description": "Your year on Firefly — Christmas edition (demo).",
+    "description": "Your year on Firefly — Christmas edition.",
     "back": "Back",
-    "demoPill": "Sample data · DEMO",
-    "deskNote": "Firefly Wrapped Christmas · DEMO · Tap right for next / left for previous · ← → keys"
+    "editionPill": "Christmas edition",
+    "deskNote": "Firefly Wrapped Christmas · Tap right for next / left for previous · ← → keys",
+    "prevPage": "← Previous",
+    "loading": {
+        "tips": {
+            "hats": "Fitting Santa hats…",
+            "posts": "Counting your posts…",
+            "wrap": "Wrapping the year…",
+            "sleigh": "Warming up the sleigh…",
+            "list": "Checking the nice list…",
+            "deck": "Shuffling your Wrapped…"
+        }
+    },
+    "toast": {
+        "pickFriend": "Pick a friend first",
+        "hatSent": "🎅 Santa hat sent to @{handle}",
+        "shareReady": "🖼️ Share card is ready"
+    },
+    "cover": {
+        "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · Christmas",
+        "titleBefore": "Your {year},",
+        "titleEm": "wearing a Santa hat",
+        "userYear": "@{username}'s year in review",
+        "wish": "🎄 May this Christmas wrap you in kindness and good news.",
+        "tapTip": "Tap the right side to start →"
+    },
+    "posts": {
+        "kicker": "POSTS · Posts",
+        "title": "posts — the footprints you left on-chain this year",
+        "peakMonthLbl": "Busiest posting month",
+        "monthSuffix": "",
+        "peakMonthNote": "You posted {count} times that month",
+        "peakHoursLbl": "Favorite bubble hours",
+        "hoursSuffix": "",
+        "peakHoursNote": "Night owl certified 🦉",
+        "footer": "Posted to X · Farcaster · Lens · Bluesky — one post, four networks ✨"
+    },
+    "topPost": {
+        "kicker": "TOP POST · Most liked",
+        "title": "This one earned the room's love ❤️",
+        "likesUnit": "likes",
+        "footer": "{times}× your yearly average per post — this one really spoke."
+    },
+    "market": {
+        "kicker": "FAVORITE MARKET · Most traded",
+        "title": "This year, the market you traded most was",
+        "trades": "Trades placed",
+        "tradesUnit": "",
+        "share": "Share of yearly trades",
+        "favoriteSub": "Favorite sub-market",
+        "kind": "prediction market",
+        "chipGta": "🎮 GTA VI {pct}%",
+        "chipEsports": "🏆 Esports {pct}%",
+        "chipNews": "🗳️ Current events {pct}%",
+        "chipHoliday": "🎄 Holidays {pct}%",
+        "chipOther": "Other {pct}%"
+    },
+    "winRate": {
+        "kicker": "BEST MONTH · Win rate",
+        "title": "Your hottest month",
+        "month": "{month}",
+        "monthLabel": "Month {month}",
+        "predictRate": "Prediction win rate",
+        "footer": "That month your calls were sharper than Santa's route 🎅"
+    },
+    "loss": {
+        "kicker": "OOPS · Yearly easter egg",
+        "title": "The biggest loss this year…\nwe'll whisper it 🤫",
+        "lbl": "Largest single realized loss",
+        "hidden": "Hidden",
+        "show": "👀 Show this",
+        "hide": "🙈 Hide this",
+        "joke": "It's fine — Santa says the gift in the stocking will make up for it. Next year's you will read the board better 🧦",
+        "jokeSign": "— a passing reindeer",
+        "marketLabel": "📍 Prediction market · \"GTA VI release date\" · March"
+    },
+    "blessing": {
+        "kicker": "CHRISTMAS WISH",
+        "title": "A Christmas wish for <to>@{username}</to> 🎄",
+        "p1": "This year you wrote {posts} posts, bubbling late into the night most in month {peakMonth}; you made careful calls in {market}, and month {bestMonth} was your hottest streak.",
+        "p2": "Even the loss that made you facepalm was just a gift under the tree with ugly wrapping — open it and it's still growth.",
+        "p3": "May this Christmas surround you with kindness and good news; in the new year, keep meeting interesting people and stories worth betting on in Firefly."
+    },
+    "pass": {
+        "title": "<b>@{friend}</b>\ngave you a Santa hat 🎅",
+        "count": "This Santa hat has been passed <b>{count}</b> times",
+        "tip": "Pass the Santa hat on 🎁",
+        "sendHat": "🎅 Send a Santa hat",
+        "shareCard": "🖼️ Make a share card",
+        "sheetTitle": "Pass the Santa hat on 🎁",
+        "sheetSub": "Pick a friend to wear the Santa hat",
+        "send": "Send 🎅",
+        "cancel": "Cancel",
+        "shareTitle": "Share card preview",
+        "shareEdition": "Christmas edition",
+        "shareHeadline": "@{username}'s {year}",
+        "shareHatLine": "got a Santa hat 🎅",
+        "statPosts": "Posts this year",
+        "statLikes": "Most likes",
+        "statMarket": "Most traded",
+        "statMarketValue": "{name} prediction",
+        "statWin": "Best win-rate month",
+        "statWinValue": "Month {month} {pct}%",
+        "shareFooter": "Santa hat from @{friend}",
+        "save": "Save image",
+        "close": "Close"
+    },
+    "mock": {
+        "dateLabel": "Aug 14",
+        "postText": "Summer night breeze, chatting with friends on Firefly until dawn. Another day of reading the board and surfing the feed 🌊",
+        "favoriteSub": "Metacritic score"
+    }
 }

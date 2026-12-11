@@ -20,10 +20,12 @@ interface Props {
     style?: CSSProperties;
 }
 
+/** Christmas light string — stretches to the phone width via preserveAspectRatio="none". */
 export const Lights = memo(function Lights({ className, style }: Props) {
     return (
         <div className={className ? `lights ${className}` : 'lights'} style={style}>
-            <svg viewBox="0 0 390 60" preserveAspectRatio="none">
+            {/* Extra Y room so wire peaks / bulb bottoms are not clipped; X stays 0–390 for full bleed. */}
+            <svg viewBox="0 -18 390 78" preserveAspectRatio="none" aria-hidden>
                 <path
                     d="M0 8 Q48 50 97 14 Q146 -18 195 16 Q244 50 292 14 Q341 -18 390 10"
                     fill="none"

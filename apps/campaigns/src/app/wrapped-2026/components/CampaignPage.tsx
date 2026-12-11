@@ -125,29 +125,22 @@ export const CampaignPage = memo(function CampaignPage() {
 
     const handleSendHat = () => {
         if (!selectedFriend) {
-            showToast('请先选一位朋友');
+            showToast(t('toast.pickFriend'));
             setSheet('pass');
             return;
         }
         closeSheet();
-        showToast(`🎅 已把圣诞帽送给 @${selectedFriend}（Demo 示意）`);
+        showToast(t('toast.hatSent', { handle: selectedFriend }));
     };
 
     const handleSaveShare = () => {
         closeSheet();
-        showToast('🖼️ 分享图为示意，Demo 不会实际保存');
+        showToast(t('toast.shareReady'));
     };
 
     return (
         <>
-            <BackBar
-                label={t('back')}
-                className="fixed top-0 right-0 left-0 z-50"
-                buttonClassName="rounded-full bg-[#FFE23D] text-[#120A2A] shadow-[3px_3px_0_#120A2A]"
-            />
-            <div className="desk-note">
-                Firefly Wrapped 圣诞版 · <b>DEMO</b> · 点击右侧下一页 / 左侧上一页 · ← → 方向键
-            </div>
+            <div className="desk-note">{t('deskNote')}</div>
 
             <div
                 ref={phoneRef}
@@ -163,8 +156,18 @@ export const CampaignPage = memo(function CampaignPage() {
                     ))}
                 </div>
                 <div className="topbar">
-                    <BrandMark />
-                    <div className="demo-pill">{t('demoPill')}</div>
+                    {/* stopPropagation: phone left/right taps must not swallow the back control */}
+                    <div
+                        className="topbar-start"
+                        onPointerDown={(event) => event.stopPropagation()}
+                        onPointerMove={(event) => event.stopPropagation()}
+                        onPointerUp={(event) => event.stopPropagation()}
+                        onClick={(event) => event.stopPropagation()}
+                    >
+                        <BackBar label={t('back')} className="wrapped-back" />
+                        <BrandMark />
+                    </div>
+                    <div className="demo-pill">{t('editionPill')}</div>
                 </div>
 
                 <div className="slides">
@@ -196,7 +199,7 @@ export const CampaignPage = memo(function CampaignPage() {
                 </div>
 
                 <div className="hint" style={{ visibility: index === 0 ? 'hidden' : 'visible' }}>
-                    ← 上一页
+                    {t('prevPage')}
                 </div>
                 <div className="pageno">
                     {pad(index + 1)} / {pad(SLIDE_COUNT)}

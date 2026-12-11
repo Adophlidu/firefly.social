@@ -1,0 +1,117 @@
+{
+    "title": "Firefly Wrapped 2026",
+    "description": "Firefly에서의 한 해 — 크리스마스 에디션.",
+    "back": "뒤로",
+    "editionPill": "크리스마스 에디션",
+    "deskNote": "Firefly Wrapped 크리스마스 · 오른쪽 탭 다음 / 왼쪽 이전 · ← → 키",
+    "prevPage": "← 이전",
+    "loading": {
+        "tips": {
+            "hats": "산타 모자 쓰는 중…",
+            "posts": "게시물 세는 중…",
+            "wrap": "한 해를 포장하는 중…",
+            "sleigh": "썰매 예열 중…",
+            "list": "착한 아이 명단 확인 중…",
+            "deck": "Wrapped 섞는 중…"
+        }
+    },
+    "toast": {
+        "pickFriend": "먼저 친구를 선택하세요",
+        "hatSent": "🎅 @{handle}에게 산타 모자를 보냈어요",
+        "shareReady": "🖼️ 공유 카드가 준비됐어요"
+    },
+    "cover": {
+        "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · 크리스마스",
+        "titleBefore": "당신의 {year},",
+        "titleEm": "산타 모자를 쓰고",
+        "userYear": "@{username}의 한 해 돌아보기",
+        "wish": "🎄 이번 크리스마스가 다정함과 좋은 소식으로 가득하길.",
+        "tapTip": "오른쪽을 눌러 시작 →"
+    },
+    "posts": {
+        "kicker": "POSTS · 게시물",
+        "title": "개의 게시물 — 올해 온체인에 남긴 발자국",
+        "peakMonthLbl": "가장 많이 올린 달",
+        "monthSuffix": "월",
+        "peakMonthNote": "그달에 {count}개 게시",
+        "peakHoursLbl": "가장 활발한 시간대",
+        "hoursSuffix": "시",
+        "peakHoursNote": "올빼미 인증 🦉",
+        "footer": "X · Farcaster · Lens · Bluesky에 동시 게시 — 하나면 네 네트워크 ✨"
+    },
+    "topPost": {
+        "kicker": "TOP POST · 최다 좋아요",
+        "title": "이 게시물이 모두의 마음을 받았어요 ❤️",
+        "likesUnit": "좋아요",
+        "footer": "연간 평균의 {times}배 — 정말 와닿은 한 줄."
+    },
+    "market": {
+        "kicker": "FAVORITE MARKET · 최다 거래",
+        "title": "올해 가장 많이 거래한 마켓은",
+        "trades": "거래 횟수",
+        "tradesUnit": "회",
+        "share": "연간 거래 비중",
+        "favoriteSub": "좋아하는 하위 마켓",
+        "kind": "예측 마켓",
+        "chipGta": "🎮 GTA VI {pct}%",
+        "chipEsports": "🏆 e스포츠 {pct}%",
+        "chipNews": "🗳️ 시사 {pct}%",
+        "chipHoliday": "🎄 홀리데이 {pct}%",
+        "chipOther": "기타 {pct}%"
+    },
+    "winRate": {
+        "kicker": "BEST MONTH · 승률",
+        "title": "가장 핫했던 달",
+        "month": "{month}월",
+        "monthLabel": "{month}월",
+        "predictRate": "예측 승률",
+        "footer": "그달의 판단은 산타 루트보다 정확했어요 🎅"
+    },
+    "loss": {
+        "kicker": "OOPS · 연간 이스터에그",
+        "title": "올해 가장 큰 손실은…\n작게 말할게요 🤫",
+        "lbl": "단일 최대 실현 손실",
+        "hidden": "숨김",
+        "show": "👀 보이기",
+        "hide": "🙈 숨기기",
+        "joke": "괜찮아요 — 산타가 말하길 양말 속 선물이 메워 줄 거래요. 내년의 당신은 보드를 더 잘 읽을 거예요 🧦",
+        "jokeSign": "—— 지나가던 순록이",
+        "marketLabel": "📍 예측 마켓 · 「GTA VI 출시일」 · 3월"
+    },
+    "blessing": {
+        "kicker": "CHRISTMAS WISH",
+        "title": "<to>@{username}</to>에게 보내는\n크리스마스 응원 🎄",
+        "p1": "올해 {posts}개의 게시물을 남겼고, {peakMonth}월에 가장 밤늦게 수다 떨었으며, {market}에서 신중히 판단했고, {bestMonth}월이 가장 핫한 달이었어요.",
+        "p2": "얼굴을 가리고 싶은 손실도 트리 아래 포장이 조금 못생긴 선물일 뿐 — 열어 보면 성장이에요.",
+        "p3": "이번 크리스마스가 다정함과 좋은 소식으로 가득하고, 새해에도 Firefly에서 흥미로운 사람과 걸어볼 만한 이야기를 만나길."
+    },
+    "pass": {
+        "title": "<b>@{friend}</b>\n이(가) 산타 모자를 씌워 줬어요 🎅",
+        "count": "이 산타 모자는 <b>{count}</b>번 전달됐어요",
+        "tip": "산타 모자를 전하세요 🎁",
+        "sendHat": "🎅 산타 모자 보내기",
+        "shareCard": "🖼️ 공유 카드 만들기",
+        "sheetTitle": "산타 모자를 전하세요 🎁",
+        "sheetSub": "모자를 씌울 친구를 고르세요",
+        "send": "보내기 🎅",
+        "cancel": "취소",
+        "shareTitle": "공유 카드 미리보기",
+        "shareEdition": "크리스마스 에디션",
+        "shareHeadline": "@{username}의 {year}",
+        "shareHatLine": "산타 모자를 썼어요 🎅",
+        "statPosts": "연간 게시물",
+        "statLikes": "최다 좋아요",
+        "statMarket": "최다 거래",
+        "statMarketValue": "{name} 예측",
+        "statWin": "최고 승률 달",
+        "statWinValue": "{month}월 {pct}%",
+        "shareFooter": "@{friend}이(가) 보낸 산타 모자",
+        "save": "이미지 저장",
+        "close": "닫기"
+    },
+    "mock": {
+        "dateLabel": "8월 14일",
+        "postText": "여름밤 바람, Firefly에서 친구들과 새벽까지. 오늘도 보드를 읽고 피드를 서핑 🌊",
+        "favoriteSub": "Metacritic 점수"
+    }
+}

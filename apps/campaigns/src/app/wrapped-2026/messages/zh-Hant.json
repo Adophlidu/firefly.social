@@ -1,7 +1,117 @@
 {
     "title": "Firefly Wrapped 2026",
-    "description": "你的 Firefly 年度回顧 · 聖誕版（Demo）",
+    "description": "你的 Firefly 年度回顧 · 聖誕版",
     "back": "返回",
-    "demoPill": "示例資料 · DEMO",
-    "deskNote": "Firefly Wrapped 聖誕版 · DEMO · 點擊右側下一頁 / 左側上一頁 · ← → 方向鍵"
+    "editionPill": "聖誕版",
+    "deskNote": "Firefly Wrapped 聖誕版 · 點擊右側下一頁 / 左側上一頁 · ← → 方向鍵",
+    "prevPage": "← 上一頁",
+    "loading": {
+        "tips": {
+            "hats": "正在戴上聖誕帽…",
+            "posts": "正在清點你的貼文…",
+            "wrap": "正在打包這一年…",
+            "sleigh": "正在預熱雪橇…",
+            "list": "正在核對乖孩子名單…",
+            "deck": "正在洗開你的 Wrapped…"
+        }
+    },
+    "toast": {
+        "pickFriend": "請先選一位朋友",
+        "hatSent": "🎅 已把聖誕帽送給 @{handle}",
+        "shareReady": "🖼️ 分享圖已準備好"
+    },
+    "cover": {
+        "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · 聖誕版",
+        "titleBefore": "你的 {year}，",
+        "titleEm": "戴上聖誕帽",
+        "userYear": "@{username} 的年度回顧",
+        "wish": "🎄 願這個聖誕，你被溫柔和好消息包圍。",
+        "tapTip": "點擊右側開始 →"
+    },
+    "posts": {
+        "kicker": "POSTS · 發帖",
+        "title": "條帖子，是你今年\n在鏈上留下的腳印",
+        "peakMonthLbl": "發帖最多的月份",
+        "monthSuffix": "月",
+        "peakMonthNote": "這個月你發了 {count} 條",
+        "peakHoursLbl": "最愛冒泡的時段",
+        "hoursSuffix": "點",
+        "peakHoursNote": "夜貓子認證 🦉",
+        "footer": "同步發佈到 X · Farcaster · Lens · Bluesky，一條頂四條 ✨"
+    },
+    "topPost": {
+        "kicker": "TOP POST · 最多讚",
+        "title": "這一條，\n全場為你按讚 ❤️",
+        "likesUnit": "個讚",
+        "footer": "比你全年平均每條多了 {times} 倍，這條是真的會說話。"
+    },
+    "market": {
+        "kicker": "FAVORITE MARKET · 最常交易",
+        "title": "這一年，你最常出手的\n市場是",
+        "trades": "參與交易次數",
+        "tradesUnit": "次",
+        "share": "佔全年交易",
+        "favoriteSub": "最愛的子盤",
+        "kind": "預測市場",
+        "chipGta": "🎮 GTA VI {pct}%",
+        "chipEsports": "🏆 電競 {pct}%",
+        "chipNews": "🗳️ 時事 {pct}%",
+        "chipHoliday": "🎄 節日 {pct}%",
+        "chipOther": "其他 {pct}%"
+    },
+    "winRate": {
+        "kicker": "BEST MONTH · 勝率",
+        "title": "你手感最燙的一個月",
+        "month": "{month} 月",
+        "monthLabel": "{month} 月",
+        "predictRate": "預測勝率",
+        "footer": "那個月你的判斷，比聖誕老人的路線還準 🎅"
+    },
+    "loss": {
+        "kicker": "OOPS · 年度彩蛋",
+        "title": "今年虧得最大的一筆…\n我們小聲說 🤫",
+        "lbl": "單筆最大虧損（已實現）",
+        "hidden": "已隱藏",
+        "show": "👀 顯示這個",
+        "hide": "🙈 隱藏這個",
+        "joke": "沒關係，聖誕老人說：襪子裡的禮物遲早會補回來的。明年的你，一定更會看盤 🧦",
+        "jokeSign": "—— 來自一隻路過的麋鹿",
+        "marketLabel": "📍 預測市場 · 「GTA VI 發售日」 · 3月"
+    },
+    "blessing": {
+        "kicker": "CHRISTMAS WISH",
+        "title": "致 <to>@{username}</to> 的\n聖誕祝福 🎄",
+        "p1": "這一年，你寫下了 {posts} 條帖子，在 {peakMonth} 月最愛深夜冒泡；你在 {market} 的盤口裡認真做判斷，也在 {bestMonth} 月迎來了手感最燙的時刻。",
+        "p2": "就算有一筆讓你摀臉的虧損，也只是聖誕樹下那個包裝醜了一點的禮物——拆開以後，依然是成長。",
+        "p3": "願這個聖誕，你被溫柔和好消息包圍；新的一年，繼續在 Firefly 遇見有趣的人和值得下注的故事。"
+    },
+    "pass": {
+        "title": "<b>@{friend}</b>\n給你戴上了聖誕帽 🎅",
+        "count": "這頂聖誕帽已經傳遞了 <b>{count}</b> 次",
+        "tip": "把聖誕帽傳下去 🎁",
+        "sendHat": "🎅 送出聖誕帽",
+        "shareCard": "🖼️ 產生分享圖",
+        "sheetTitle": "把聖誕帽傳下去 🎁",
+        "sheetSub": "選一位朋友，給他 / 她戴上聖誕帽",
+        "send": "送出 🎅",
+        "cancel": "取消",
+        "shareTitle": "分享圖預覽",
+        "shareEdition": "聖誕版",
+        "shareHeadline": "@{username} 的 {year}",
+        "shareHatLine": "戴上了聖誕帽 🎅",
+        "statPosts": "全年發帖",
+        "statLikes": "最多讚",
+        "statMarket": "最常交易",
+        "statMarketValue": "{name} 預測",
+        "statWin": "最高勝率月份",
+        "statWinValue": "{month}月 {pct}%",
+        "shareFooter": "由 @{friend} 送上聖誕帽",
+        "save": "儲存圖片",
+        "close": "關閉"
+    },
+    "mock": {
+        "dateLabel": "8月14日",
+        "postText": "夏夜晚風，和朋友們在 Firefly 上聊到凌晨。今天也是認真看盤、認真衝浪的一天 🌊",
+        "favoriteSub": "Metacritic 評分"
+    }
 }

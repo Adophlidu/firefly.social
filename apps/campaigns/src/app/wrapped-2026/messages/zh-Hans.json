@@ -1,7 +1,117 @@
 {
     "title": "Firefly Wrapped 2026",
-    "description": "你的 Firefly 年度回顾 · 圣诞版（Demo）",
+    "description": "你的 Firefly 年度回顾 · 圣诞版",
     "back": "返回",
-    "demoPill": "示例数据 · DEMO",
-    "deskNote": "Firefly Wrapped 圣诞版 · DEMO · 点击右侧下一页 / 左侧上一页 · ← → 方向键"
+    "editionPill": "圣诞版",
+    "deskNote": "Firefly Wrapped 圣诞版 · 点击右侧下一页 / 左侧上一页 · ← → 方向键",
+    "prevPage": "← 上一页",
+    "loading": {
+        "tips": {
+            "hats": "正在戴上圣诞帽…",
+            "posts": "正在清点你的帖子…",
+            "wrap": "正在打包这一年…",
+            "sleigh": "正在预热雪橇…",
+            "list": "正在核对好孩子名单…",
+            "deck": "正在洗开你的 Wrapped…"
+        }
+    },
+    "toast": {
+        "pickFriend": "请先选一位朋友",
+        "hatSent": "🎅 已把圣诞帽送给 @{handle}",
+        "shareReady": "🖼️ 分享图已准备好"
+    },
+    "cover": {
+        "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · 圣诞版",
+        "titleBefore": "你的 {year}，",
+        "titleEm": "戴上圣诞帽",
+        "userYear": "@{username} 的年度回顾",
+        "wish": "🎄 愿这个圣诞，你被温柔和好消息包围。",
+        "tapTip": "点击右侧开始 →"
+    },
+    "posts": {
+        "kicker": "POSTS · 发帖",
+        "title": "条帖子，是你今年\n在链上留下的脚印",
+        "peakMonthLbl": "发帖最多的月份",
+        "monthSuffix": "月",
+        "peakMonthNote": "这个月你发了 {count} 条",
+        "peakHoursLbl": "最爱冒泡的时段",
+        "hoursSuffix": "点",
+        "peakHoursNote": "夜猫子认证 🦉",
+        "footer": "同步发布到 X · Farcaster · Lens · Bluesky，一条顶四条 ✨"
+    },
+    "topPost": {
+        "kicker": "TOP POST · 最多赞",
+        "title": "这一条，\n全场为你点赞 ❤️",
+        "likesUnit": "个赞",
+        "footer": "比你全年平均每条多了 {times} 倍，这条是真的会说话。"
+    },
+    "market": {
+        "kicker": "FAVORITE MARKET · 最常交易",
+        "title": "这一年，你最常出手的\n市场是",
+        "trades": "参与交易次数",
+        "tradesUnit": "次",
+        "share": "占全年交易",
+        "favoriteSub": "最爱的子盘",
+        "kind": "预测市场",
+        "chipGta": "🎮 GTA VI {pct}%",
+        "chipEsports": "🏆 电竞 {pct}%",
+        "chipNews": "🗳️ 时事 {pct}%",
+        "chipHoliday": "🎄 节日 {pct}%",
+        "chipOther": "其他 {pct}%"
+    },
+    "winRate": {
+        "kicker": "BEST MONTH · 胜率",
+        "title": "你手感最烫的一个月",
+        "month": "{month} 月",
+        "monthLabel": "{month} 月",
+        "predictRate": "预测胜率",
+        "footer": "那个月你的判断，比圣诞老人的路线还准 🎅"
+    },
+    "loss": {
+        "kicker": "OOPS · 年度彩蛋",
+        "title": "今年亏得最大的一笔…\n我们小声说 🤫",
+        "lbl": "单笔最大亏损（已实现）",
+        "hidden": "已隐藏",
+        "show": "👀 显示这个",
+        "hide": "🙈 隐藏这个",
+        "joke": "没关系，圣诞老人说：袜子里的礼物迟早会补回来的。明年的你，一定更会看盘 🧦",
+        "jokeSign": "—— 来自一只路过的麋鹿",
+        "marketLabel": "📍 预测市场 · 「GTA VI 发售日」 · 3月"
+    },
+    "blessing": {
+        "kicker": "CHRISTMAS WISH",
+        "title": "致 <to>@{username}</to> 的\n圣诞祝福 🎄",
+        "p1": "这一年，你写下了 {posts} 条帖子，在 {peakMonth} 月最爱深夜冒泡；你在 {market} 的盘口里认真做判断，也在 {bestMonth} 月迎来了手感最烫的时刻。",
+        "p2": "就算有一笔让你捂脸的亏损，也只是圣诞树下那个包装丑了一点的礼物——拆开以后，依然是成长。",
+        "p3": "愿这个圣诞，你被温柔和好消息包围；新的一年，继续在 Firefly 遇见有趣的人和值得下注的故事。"
+    },
+    "pass": {
+        "title": "<b>@{friend}</b>\n给你戴上了圣诞帽 🎅",
+        "count": "这顶圣诞帽已经传递了 <b>{count}</b> 次",
+        "tip": "把圣诞帽传下去 🎁",
+        "sendHat": "🎅 送出圣诞帽",
+        "shareCard": "🖼️ 生成分享图",
+        "sheetTitle": "把圣诞帽传下去 🎁",
+        "sheetSub": "选一位朋友，给他 / 她戴上圣诞帽",
+        "send": "送出 🎅",
+        "cancel": "取消",
+        "shareTitle": "分享图预览",
+        "shareEdition": "圣诞版",
+        "shareHeadline": "@{username} 的 {year}",
+        "shareHatLine": "戴上了圣诞帽 🎅",
+        "statPosts": "全年发帖",
+        "statLikes": "最多赞",
+        "statMarket": "最常交易",
+        "statMarketValue": "{name} 预测",
+        "statWin": "最高胜率月份",
+        "statWinValue": "{month}月 {pct}%",
+        "shareFooter": "由 @{friend} 送上圣诞帽",
+        "save": "保存图片",
+        "close": "关闭"
+    },
+    "mock": {
+        "dateLabel": "8月14日",
+        "postText": "夏夜晚风，和朋友们在 Firefly 上聊到凌晨。今天也是认真看盘、认真冲浪的一天 🌊",
+        "favoriteSub": "Metacritic 评分"
+    }
 }

@@ -1,0 +1,117 @@
+{
+    "title": "Firefly Wrapped 2026",
+    "description": "Tu año en Firefly — edición de Navidad.",
+    "back": "Atrás",
+    "editionPill": "Edición Navidad",
+    "deskNote": "Firefly Wrapped Navidad · Toca a la derecha para siguiente / izquierda para anterior · teclas ← →",
+    "prevPage": "← Anterior",
+    "loading": {
+        "tips": {
+            "hats": "Ajustando gorros de Santa…",
+            "posts": "Contando tus posts…",
+            "wrap": "Envolviendo el año…",
+            "sleigh": "Calentando el trineo…",
+            "list": "Revisando la lista de buenos…",
+            "deck": "Barajando tu Wrapped…"
+        }
+    },
+    "toast": {
+        "pickFriend": "Elige a un amigo primero",
+        "hatSent": "🎅 Gorro enviado a @{handle}",
+        "shareReady": "🖼️ Tarjeta lista"
+    },
+    "cover": {
+        "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · Navidad",
+        "titleBefore": "Tu {year},",
+        "titleEm": "con gorro de Santa",
+        "userYear": "El año de @{username}",
+        "wish": "🎄 Que esta Navidad te envuelva en cariño y buenas noticias.",
+        "tapTip": "Toca el lado derecho para empezar →"
+    },
+    "posts": {
+        "kicker": "POSTS · Publicaciones",
+        "title": "posts — las huellas que dejaste on-chain este año",
+        "peakMonthLbl": "Mes con más posts",
+        "monthSuffix": "",
+        "peakMonthNote": "Publicaste {count} veces ese mes",
+        "peakHoursLbl": "Horas favoritas",
+        "hoursSuffix": "",
+        "peakHoursNote": "Búho nocturno certificado 🦉",
+        "footer": "En X · Farcaster · Lens · Bluesky — un post, cuatro redes ✨"
+    },
+    "topPost": {
+        "kicker": "TOP POST · Más likes",
+        "title": "Este se llevó el cariño de todos ❤️",
+        "likesUnit": "likes",
+        "footer": "{times}× tu media anual por post — este sí habló."
+    },
+    "market": {
+        "kicker": "FAVORITE MARKET · Más operado",
+        "title": "Este año, el mercado que más operaste fue",
+        "trades": "Operaciones",
+        "tradesUnit": "",
+        "share": "Del total anual",
+        "favoriteSub": "Submercado favorito",
+        "kind": "mercado de predicción",
+        "chipGta": "🎮 GTA VI {pct}%",
+        "chipEsports": "🏆 Esports {pct}%",
+        "chipNews": "🗳️ Actualidad {pct}%",
+        "chipHoliday": "🎄 Festivos {pct}%",
+        "chipOther": "Otros {pct}%"
+    },
+    "winRate": {
+        "kicker": "BEST MONTH · Acierto",
+        "title": "Tu mes más caliente",
+        "month": "{month}",
+        "monthLabel": "Mes {month}",
+        "predictRate": "Acierto en predicciones",
+        "footer": "Ese mes acertaste mejor que la ruta de Santa 🎅"
+    },
+    "loss": {
+        "kicker": "OOPS · Huevo de Pascua",
+        "title": "La mayor pérdida del año…\nlo diremos bajito 🤫",
+        "lbl": "Mayor pérdida realizada",
+        "hidden": "Oculto",
+        "show": "👀 Mostrar",
+        "hide": "🙈 Ocultar",
+        "joke": "Tranquilo — Santa dice que el calcetín lo compensa. El año que viene leerás mejor el tablero 🧦",
+        "jokeSign": "— un reno de paso",
+        "marketLabel": "📍 Mercado · \"Fecha de lanzamiento de GTA VI\" · marzo"
+    },
+    "blessing": {
+        "kicker": "CHRISTMAS WISH",
+        "title": "Un deseo de Navidad para <to>@{username}</to> 🎄",
+        "p1": "Este año escribiste {posts} posts, más de noche en el mes {peakMonth}; operaste con cuidado en {market}, y el mes {bestMonth} fue tu racha más caliente.",
+        "p2": "Hasta la pérdida que te hizo taparte la cara era un regalo con papel feo — al abrirlo, sigue siendo crecimiento.",
+        "p3": "Que esta Navidad te rodee de cariño y buenas noticias; el año nuevo, sigue encontrando gente interesante e historias por las que apostar en Firefly."
+    },
+    "pass": {
+        "title": "<b>@{friend}</b>\nte puso un gorro de Santa 🎅",
+        "count": "Este gorro se ha pasado <b>{count}</b> veces",
+        "tip": "Pasa el gorro 🎁",
+        "sendHat": "🎅 Enviar gorro",
+        "shareCard": "🖼️ Crear tarjeta",
+        "sheetTitle": "Pasa el gorro 🎁",
+        "sheetSub": "Elige a un amigo para el gorro",
+        "send": "Enviar 🎅",
+        "cancel": "Cancelar",
+        "shareTitle": "Vista previa",
+        "shareEdition": "Edición Navidad",
+        "shareHeadline": "{year} de @{username}",
+        "shareHatLine": "con gorro de Santa 🎅",
+        "statPosts": "Posts del año",
+        "statLikes": "Más likes",
+        "statMarket": "Más operado",
+        "statMarketValue": "Predicción {name}",
+        "statWin": "Mejor mes de acierto",
+        "statWinValue": "Mes {month} {pct}%",
+        "shareFooter": "Gorro de @{friend}",
+        "save": "Guardar imagen",
+        "close": "Cerrar"
+    },
+    "mock": {
+        "dateLabel": "14 ago",
+        "postText": "Brisa de verano, charlando en Firefly hasta el alba. Otro día leyendo el tablero y surfeando el feed 🌊",
+        "favoriteSub": "Puntuación Metacritic"
+    }
+}

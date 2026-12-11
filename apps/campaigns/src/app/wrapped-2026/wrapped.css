@@ -17,172 +17,68 @@
     inset: 0;
     z-index: 50;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    gap: 16px;
     color: #fff;
     /* System faces only — custom fonts are not ready yet. */
-    font-family: 'Arial Black', Impact, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
-    background-color: #0b0620;
-    background-image:
-        radial-gradient(circle at 20% 10%, #2a1466 0, transparent 45%),
-        radial-gradient(circle at 85% 90%, #4a0f5a 0, transparent 45%);
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        sans-serif;
+    background: #0b0620;
 }
-.font-gate:before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1.5px, transparent 2px);
-    background-size: 26px 26px;
-    pointer-events: none;
-}
-.font-gate-card {
-    position: relative;
-    z-index: 2;
-    width: min(320px, calc(100vw - 48px));
-    padding: 36px 28px 28px;
-    text-align: center;
-    background: var(--blue);
-    border: 3px solid var(--ink);
-    border-radius: 28px;
-    box-shadow: 8px 8px 0 var(--ink);
-}
-.font-gate-card:before {
-    content: '';
-    position: absolute;
-    right: -70px;
-    top: -80px;
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    background: var(--yellow);
-    pointer-events: none;
-}
-.font-gate-card:after {
-    content: '';
-    position: absolute;
-    left: -90px;
-    bottom: -100px;
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    background: var(--pink);
-    pointer-events: none;
-}
-.font-gate-year-wrap {
-    position: relative;
-    z-index: 1;
-    display: inline-block;
-}
-.font-gate-year {
-    position: relative;
-    z-index: 1;
-    font-size: 92px;
-    line-height: 0.82;
-    letter-spacing: -0.05em;
-    color: var(--yellow);
-    text-shadow: 5px 5px 0 var(--ink);
-}
+/* Santa hat + comic yellow bar — obvious Christmas loading. */
 .font-gate-hat {
-    position: absolute;
-    width: 88px;
-    right: -28px;
-    top: -18px;
-    z-index: 2;
+    width: 96px;
     transform-origin: 50% 100%;
-}
-.font-gate-label {
-    position: relative;
-    z-index: 1;
-    margin-top: 18px;
-    font-size: 14px;
-    letter-spacing: 0.14em;
-    font-weight: 900;
-}
-.font-gate-label span {
-    color: var(--yellow);
-}
-.font-gate-pill {
-    position: relative;
-    z-index: 1;
-    display: inline-block;
-    margin-top: 14px;
-    background: var(--yellow);
-    color: var(--ink);
-    border: 2.5px solid var(--ink);
-    padding: 5px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    box-shadow: 3px 3px 0 var(--ink);
+    overflow: visible;
+    filter: drop-shadow(4px 4px 0 #120a2a);
 }
 .font-gate-bar {
-    position: relative;
-    z-index: 1;
-    margin: 22px auto 0;
-    width: 100%;
-    height: 14px;
+    width: 148px;
+    height: 12px;
     border-radius: 999px;
-    background: rgba(18, 10, 42, 0.35);
-    border: 2.5px solid var(--ink);
+    border: 2.5px solid #120a2a;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 3px 3px 0 #120a2a;
     overflow: hidden;
-    box-shadow: 3px 3px 0 var(--ink);
 }
 .font-gate-bar i {
     display: block;
     height: 100%;
-    width: 40%;
+    width: 0;
     border-radius: inherit;
-    background: var(--yellow);
-    animation: font-gate-slide 1.1s ease-in-out infinite;
+    background: #ffe23d;
+    animation: font-gate-bar-fill 2.8s cubic-bezier(0.22, 0.8, 0.2, 1) forwards;
 }
-.font-gate-hint {
-    position: relative;
-    z-index: 1;
-    margin-top: 14px;
-    font-size: 13px;
-    font-weight: 700;
-    opacity: 0.9;
+.font-gate-label {
+    max-width: min(280px, calc(100vw - 48px));
+    min-height: 1.2em;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    text-align: center;
+    color: #ffe23d;
 }
-.font-gate-snow {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-}
-.font-gate-snow span {
-    position: absolute;
-    top: -24px;
-    font-size: 18px;
-    opacity: 0.85;
-    animation: font-gate-fall linear infinite;
-}
-@keyframes font-gate-slide {
-    0% {
-        transform: translateX(-120%);
-    }
-    100% {
-        transform: translateX(320%);
-    }
-}
-@keyframes font-gate-fall {
+@keyframes font-gate-bar-fill {
     from {
-        transform: translateY(0);
+        width: 0;
     }
     to {
-        transform: translateY(110vh);
+        width: 100%;
     }
 }
 @media (prefers-reduced-motion: reduce) {
-    .font-gate-bar i,
-    .font-gate-snow span,
     .font-gate-hat {
         animation: none !important;
     }
     .font-gate-bar i {
-        width: 55%;
-        transform: none;
+        animation: none;
+        width: 100%;
     }
 }
 
@@ -278,7 +174,8 @@ body:before {
         opacity 0.35s ease,
         transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
     transform: translateX(40px);
-    overflow: hidden;
+    /* Visible so hats / light peaks are not cropped; the phone frame still clips. */
+    overflow: visible;
 }
 .slide.prev {
     transform: translateX(-40px);
@@ -306,7 +203,8 @@ body:before {
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    overflow: hidden;
+    /* Visible so light-string peaks / edge bulbs are not cropped; snow still paints inside. */
+    overflow: visible;
 }
 
 /* story progress */
@@ -357,19 +255,65 @@ body:before {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     z-index: 20;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
 }
+.topbar-start {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+/* Comic circle back — sits in the topbar; BackBar still hides itself ≥619px. */
+.phone .wrapped-back.campaign-back-bar {
+    position: relative;
+    top: auto;
+    z-index: auto;
+    display: flex;
+    height: auto;
+    padding: 0;
+    flex-shrink: 0;
+}
+.phone .wrapped-back.campaign-back-bar button {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 2.5px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+}
+@media (min-width: 619px) {
+    .phone .wrapped-back.campaign-back-bar {
+        display: none;
+    }
+}
+@media (max-width: 618px) {
+    .s1 .cover-lights {
+        top: 78px;
+    }
+    .s1 .content {
+        padding-top: 164px;
+    }
+}
 .brand {
     display: flex;
     align-items: center;
     gap: 6px;
+    min-width: 0;
 }
 .brand svg {
     width: 18px;
     height: 18px;
+    flex-shrink: 0;
+}
+.brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 .demo-pill {
     background: #ffe23d;
@@ -571,7 +515,11 @@ body:before {
 .s1 .content {
     align-items: center;
     text-align: center;
-    padding-top: 96px;
+    /* Clear the hanging bulbs on .cover-lights (top + svg height). */
+    padding-top: 152px;
+}
+.s1 .cover-lights {
+    top: 58px;
 }
 .wrapped-label {
     display: inline-flex;
@@ -585,30 +533,42 @@ body:before {
     font-family: var(--num);
     letter-spacing: 0.14em;
     font-size: 15px;
+    white-space: nowrap;
     position: relative;
     z-index: 4;
 }
 .wrapped-label span {
     color: var(--yellow);
 }
+.cover-year-wrap {
+    position: relative;
+    display: inline-block;
+    margin-top: 10px;
+    /* Padding parks the hat above the year (on blue), brim kisses the 6. */
+    padding: 52px 36px 0 8px;
+    margin-right: -20px;
+    overflow: visible;
+}
 .cover-year {
     font-family: var(--num);
-    font-size: 150px;
+    font-size: 142px;
     line-height: 0.82;
     letter-spacing: -0.05em;
     color: var(--yellow);
     text-shadow: 6px 6px 0 var(--ink);
-    margin-top: 70px;
     position: relative;
     z-index: 3;
 }
 .cover-hat {
     position: absolute;
-    width: 100px;
-    right: 0px;
-    top: 14px;
+    width: 108px;
+    right: 8px;
+    top: 0;
     transform: rotate(22deg);
-    z-index: 4;
+    z-index: 5;
+    overflow: visible;
+    /* Keep the hat readable against the yellow corner orb. */
+    filter: drop-shadow(4px 4px 0 #120a2a);
 }
 .cover-title {
     font-size: 44px;
@@ -1369,6 +1329,7 @@ body:before {
     height: 210px;
     margin-top: 22px;
     z-index: 3;
+    overflow: visible;
 }
 .avatar-big {
     position: absolute;
@@ -1384,9 +1345,11 @@ body:before {
 .avatar-stage .hat {
     position: absolute;
     width: 150px;
-    left: 78px;
+    left: 58px;
     top: -22px;
     transform: rotate(20deg);
+    overflow: visible;
+    transform-origin: 50% 100%;
 }
 .count-pill {
     margin-top: 18px;
@@ -1603,17 +1566,20 @@ body:before {
     transform: translate(-50%, 0);
 }
 
-/* lights string */
+/* lights string — full phone width (SVG uses preserveAspectRatio="none") */
 .lights {
     position: absolute;
     left: 0;
     right: 0;
     z-index: 2;
     pointer-events: none;
+    overflow: visible;
 }
 .lights svg {
     width: 100%;
+    height: 68px;
     display: block;
+    overflow: visible;
 }
 .lights .b {
     animation: blink 1.6s ease-in-out infinite;

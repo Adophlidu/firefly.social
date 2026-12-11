@@ -1,11 +1,11 @@
-/** Demo payload for the parallel port. Swap for a real activity API later. */
+/** Placeholder payload until the activity API is wired. Copy lives in messages. */
 export const mockWrapped = {
     year: 2026,
-    username: 'demo_user',
-    displayName: 'Demo User',
-    avatarLetter: 'D',
+    username: 'firefly',
+    displayName: 'Firefly',
+    avatarLetter: 'F',
     avatarColor: 'var(--lilac)',
-    fromFriend: 'demo_friend',
+    fromFriend: 'spark',
     hatPassCount: 128,
     posts: {
         total: 1284,
@@ -16,8 +16,6 @@ export const mockWrapped = {
     },
     topPost: {
         network: 'Farcaster',
-        dateLabel: '8月14日',
-        text: '夏夜晚风，和朋友们在 Firefly 上聊到凌晨。今天也是认真看盘、认真冲浪的一天 🌊',
         replies: 86,
         reposts: 142,
         likes: 1936,
@@ -25,16 +23,14 @@ export const mockWrapped = {
     },
     market: {
         name: 'GTA VI',
-        kind: '预测市场',
         trades: 86,
         sharePercent: 41,
-        favoriteSub: 'Metacritic 评分',
         chips: [
-            { label: '🎮 GTA VI 41%', active: true },
-            { label: '🏆 电竞 23%', active: false },
-            { label: '🗳️ 时事 19%', active: false },
-            { label: '🎄 节日 8%', active: false },
-            { label: '其他 9%', active: false },
+            { key: 'chipGta' as const, percent: 41, active: true },
+            { key: 'chipEsports' as const, percent: 23, active: false },
+            { key: 'chipNews' as const, percent: 19, active: false },
+            { key: 'chipHoliday' as const, percent: 8, active: false },
+            { key: 'chipOther' as const, percent: 9, active: false },
         ],
     },
     winRate: {
@@ -45,12 +41,11 @@ export const mockWrapped = {
     },
     loss: {
         amountLabel: '-$326.40',
-        marketLabel: '📍 预测市场 · 「Demo 示例盘口」 · 3月',
     },
     friends: [
-        { handle: 'demo_alice', letter: 'A', color: '#FF7AC6' },
-        { handle: 'demo_bob', letter: 'B', color: '#FFE23D' },
-        { handle: 'demo_carol', letter: 'C', color: '#16E08A' },
+        { handle: 'alice', letter: 'A', color: '#FF7AC6' },
+        { handle: 'bob', letter: 'B', color: '#FFE23D' },
+        { handle: 'carol', letter: 'C', color: '#16E08A' },
     ],
 } as const;
 

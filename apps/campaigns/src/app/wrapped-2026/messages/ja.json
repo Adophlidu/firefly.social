@@ -1,0 +1,117 @@
+{
+    "title": "Firefly Wrapped 2026",
+    "description": "Fireflyでの一年 — クリスマス版。",
+    "back": "戻る",
+    "editionPill": "クリスマス版",
+    "deskNote": "Firefly Wrapped クリスマス · 右タップで次へ / 左で前へ · ← → キー",
+    "prevPage": "← 前へ",
+    "loading": {
+        "tips": {
+            "hats": "サンタ帽をかぶせています…",
+            "posts": "投稿を数えています…",
+            "wrap": "一年を包んでいます…",
+            "sleigh": "そりをあたためています…",
+            "list": "いい子リストを確認中…",
+            "deck": "Wrapped をシャッフル中…"
+        }
+    },
+    "toast": {
+        "pickFriend": "まず友達を選んでください",
+        "hatSent": "🎅 @{handle} にサンタ帽を送りました",
+        "shareReady": "🖼️ シェア画像の準備ができました"
+    },
+    "cover": {
+        "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · クリスマス",
+        "titleBefore": "あなたの {year}、",
+        "titleEm": "サンタ帽をかぶって",
+        "userYear": "@{username} の一年",
+        "wish": "🎄 このクリスマスが優しさと良い知らせに包まれますように。",
+        "tapTip": "右側をタップしてスタート →"
+    },
+    "posts": {
+        "kicker": "POSTS · 投稿",
+        "title": "件の投稿 — 今年オンチェーンに残した足跡",
+        "peakMonthLbl": "いちばん投稿した月",
+        "monthSuffix": "月",
+        "peakMonthNote": "その月は {count} 件投稿",
+        "peakHoursLbl": "いちばん賑やかな時間帯",
+        "hoursSuffix": "時",
+        "peakHoursNote": "夜型認定 🦉",
+        "footer": "X · Farcaster · Lens · Bluesky に同時投稿 — 1つで4ネットワーク ✨"
+    },
+    "topPost": {
+        "kicker": "TOP POST · 最多いいね",
+        "title": "この投稿が、みんなのいいねを集めた ❤️",
+        "likesUnit": "いいね",
+        "footer": "年間平均の {times} 倍 — 本当に刺さった一本。"
+    },
+    "market": {
+        "kicker": "FAVORITE MARKET · 最多取引",
+        "title": "今年いちばん取引した市場は",
+        "trades": "取引回数",
+        "tradesUnit": "回",
+        "share": "年間取引に占める割合",
+        "favoriteSub": "お気に入りのサブ市場",
+        "kind": "予測市場",
+        "chipGta": "🎮 GTA VI {pct}%",
+        "chipEsports": "🏆 eスポーツ {pct}%",
+        "chipNews": "🗳️ 時事 {pct}%",
+        "chipHoliday": "🎄 ホリデー {pct}%",
+        "chipOther": "その他 {pct}%"
+    },
+    "winRate": {
+        "kicker": "BEST MONTH · 勝率",
+        "title": "いちばん調子が良かった月",
+        "month": "{month}月",
+        "monthLabel": "{month}月",
+        "predictRate": "予測勝率",
+        "footer": "その月の判断はサンタのルートより正確だった 🎅"
+    },
+    "loss": {
+        "kicker": "OOPS · 年間イースターエッグ",
+        "title": "今年いちばんの損失は…\n小声で 🤫",
+        "lbl": "単発の最大実現損失",
+        "hidden": "非表示",
+        "show": "👀 表示する",
+        "hide": "🙈 隠す",
+        "joke": "大丈夫 — サンタ曰く靴下のプレゼントがきっと埋めてくれる。来年のあなたはもっと盤面が読める 🧦",
+        "jokeSign": "—— 通りすがりのトナカイより",
+        "marketLabel": "📍 予測市場 · 「GTA VI 発売日」 · 3月"
+    },
+    "blessing": {
+        "kicker": "CHRISTMAS WISH",
+        "title": "<to>@{username}</to> への\nクリスマスの願い 🎄",
+        "p1": "今年は {posts} 件の投稿を残し、{peakMonth} 月は深夜のつぶやきが最多。{market} では丁寧に判断し、{bestMonth} 月がいちばん熱かった。",
+        "p2": "顔を覆いたくなる損失も、ツリーの下のラッピングが少し不細工な贈り物 — 開けば、それは成長。",
+        "p3": "このクリスマスが優しさと良い知らせに包まれますように。新しい年も Firefly で面白い人や賭けたくなる物語に出会って。"
+    },
+    "pass": {
+        "title": "<b>@{friend}</b>\nがサンタ帽をかぶせてくれた 🎅",
+        "count": "このサンタ帽は <b>{count}</b> 回受け継がれました",
+        "tip": "サンタ帽を渡そう 🎁",
+        "sendHat": "🎅 サンタ帽を送る",
+        "shareCard": "🖼️ シェア画像を作る",
+        "sheetTitle": "サンタ帽を渡そう 🎁",
+        "sheetSub": "友達を選んでサンタ帽をかぶせよう",
+        "send": "送る 🎅",
+        "cancel": "キャンセル",
+        "shareTitle": "シェア画像プレビュー",
+        "shareEdition": "クリスマス版",
+        "shareHeadline": "@{username} の {year}",
+        "shareHatLine": "サンタ帽をゲット 🎅",
+        "statPosts": "年間投稿",
+        "statLikes": "最多いいね",
+        "statMarket": "最多取引",
+        "statMarketValue": "{name} 予測",
+        "statWin": "最高勝率の月",
+        "statWinValue": "{month}月 {pct}%",
+        "shareFooter": "@{friend} からのサンタ帽",
+        "save": "画像を保存",
+        "close": "閉じる"
+    },
+    "mock": {
+        "dateLabel": "8月14日",
+        "postText": "夏の夜風、Firefly で夜明けまでおしゃべり。今日も盤面を読んでフィードをサーフィン 🌊",
+        "favoriteSub": "Metacritic スコア"
+    }
+}
