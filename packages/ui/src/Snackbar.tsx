@@ -297,7 +297,7 @@ export function SnackbarProvider({
                         afterLeave={() => handleSnackbarLeave(snack.id)}
                     >
                         <div
-                            className="transition-all duration-300 ease-out"
+                            className="min-w-0 max-w-full transition-all duration-300 ease-out"
                             style={{
                                 transitionDelay: snack.isMoving ? `${index * 75}ms` : '0ms',
                             }}
@@ -399,7 +399,7 @@ export const SnackbarContent = memo(function SnackbarContent({
                 <div className="flex size-5 shrink-0 items-center justify-center">
                     {icon ?? <VariantIcon variant={variant} />}
                 </div>
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <div className="flex min-w-0 flex-1 flex-col gap-1 break-words [overflow-wrap:anywhere]">
                     <div className="font-medium">{children}</div>
                     {description ? <div className="text-second">{description}</div> : null}
                 </div>

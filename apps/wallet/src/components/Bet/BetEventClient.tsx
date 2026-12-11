@@ -17,8 +17,6 @@ import { cn } from '@dimensiondev/utils/cn';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
-import { createWagmiPublicClient } from '@dimensiondev/web3/actions/createWagmiPublicClient';
-import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
@@ -27,7 +25,6 @@ import { BigNumber } from 'bignumber.js';
 import { first, isArray, isObject, isUndefined, last } from 'lodash-es';
 import { type ReactNode, useCallback, useEffect, useMemo, useState, useTransition } from 'react';
 import type { Address } from 'viem';
-import { polygon } from 'viem/chains';
 
 import { BetEventLoading } from '#/components/Bet/BetEventLoading.js';
 import { BuyLimitForm, BuyMarketForm } from '#/components/Bet/BuyForm.js';
@@ -430,17 +427,14 @@ function BetEventContent({ id, proxyAddress }: { id: string; proxyAddress: Addre
                 throw new Error('Minimum $2 required');
             }
 
-            const order = await getFireflyEndpoint().createPolymarketMarketOrder({
+            // Polymarket settles matched orders asynchronously on Polygon and may replace the
+            // initial operator tx hash, so waiting on transactionsHashes can time out after the
+            // order has already filled.
+            return getFireflyEndpoint().createPolymarketMarketOrder({
                 tokenId,
                 side: args.side,
                 amount: amountNum,
             });
-            for (const hash of order?.transactionsHashes ?? []) {
-                const client = createWagmiPublicClient(polygon.id, resolvePublicRpcUrl(polygon.id));
-                await client.waitForTransactionReceipt({ hash: hash as `0x${string}` });
-            }
-
-            return order;
         },
         onMutate() {
             closeAllSnackbars();

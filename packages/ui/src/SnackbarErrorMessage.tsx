@@ -7,7 +7,7 @@ export interface SnackbarErrorMessageProps {
 
 export function SnackbarErrorMessage(props: SnackbarErrorMessageProps) {
     return (
-        <div className="flex flex-col gap-1">
+        <div className="flex min-w-0 flex-col gap-1 break-words [overflow-wrap:anywhere]">
             <span className="font-medium">{props.title}</span>
             <span className="text-second font-normal">{props.message}</span>
         </div>

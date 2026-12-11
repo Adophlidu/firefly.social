@@ -14,11 +14,17 @@ const PROXY = '0x00000000000000000000000000000000000000aa';
 
 const mocks = vi.hoisted(() => ({
     getPolymarketAccount: vi.fn(),
+    createPolymarketMarketOrder: vi.fn(),
     forms: [] as Array<Record<string, unknown> & { name: string; proxyAddress: string | null }>,
     openBetDeposit: vi.fn(),
     clearBetDepositReturn: vi.fn(),
     search: {} as Record<string, unknown>,
     navigate: vi.fn(),
+    enqueueLoadingMessage: vi.fn(),
+    enqueueSuccessMessage: vi.fn(),
+    enqueueErrorMessage: vi.fn(),
+    closeSnackbar: vi.fn(),
+    closeAllSnackbars: vi.fn(),
 }));
 
 function stubForm(name: string) {
@@ -57,6 +63,13 @@ vi.mock('@dimensiondev/polymarket/MarketsWebSocketProvider', () => ({
 }));
 vi.mock('#/hooks/bet/useOpenBetDeposit.js', () => ({ useOpenBetDeposit: () => mocks.openBetDeposit }));
 vi.mock('#/helpers/betDepositReturn.js', () => ({ clearBetDepositReturn: mocks.clearBetDepositReturn }));
+vi.mock('#/helpers/enqueueMessage.js', () => ({
+    closeAllSnackbars: mocks.closeAllSnackbars,
+    closeSnackbar: mocks.closeSnackbar,
+    enqueueErrorMessage: mocks.enqueueErrorMessage,
+    enqueueLoadingMessage: mocks.enqueueLoadingMessage,
+    enqueueSuccessMessage: mocks.enqueueSuccessMessage,
+}));
 vi.mock('#/hooks/useGeoblock.js', () => ({ useIsBetsBlocked: () => ({ isBlocked: false, isLoading: false }) }));
 vi.mock('#/helpers/swap/swapAnalytics.js', () => ({
     captureWalletTelemetryEvent: vi.fn(),
@@ -83,6 +96,8 @@ vi.mock('#/store/fireflyEndpoint.js', () => ({
         getPolymarketAccount: mocks.getPolymarketAccount,
         getPolymarketEventBySlug: vi.fn(async () => null),
         getPolymarketOrderBooks: vi.fn(async () => []),
+        getPolymarketPositions: vi.fn(async () => ({ positions: [], nextCursor: null })),
+        createPolymarketMarketOrder: mocks.createPolymarketMarketOrder,
     }),
 }));
 
@@ -146,8 +161,15 @@ describe('BetEventClient predict account', () => {
         root = createRoot(container);
         mocks.forms.length = 0;
         mocks.search = {};
+        mocks.navigate.mockClear();
+        mocks.createPolymarketMarketOrder.mockReset();
         mocks.openBetDeposit.mockClear();
         mocks.clearBetDepositReturn.mockClear();
+        mocks.enqueueLoadingMessage.mockClear();
+        mocks.enqueueSuccessMessage.mockClear();
+        mocks.enqueueErrorMessage.mockClear();
+        mocks.closeSnackbar.mockClear();
+        mocks.closeAllSnackbars.mockClear();
         vi.spyOn(console, 'error').mockImplementation(() => {});
     });
 
@@ -296,5 +318,83 @@ describe('BetEventClient predict account', () => {
             expect(container.querySelector('[data-testid="form"]')?.textContent).toBe('sell-market'),
         );
         expect(mocks.forms.at(-1)?.proxyAddress).toBeNull();
+    });
+
+    it('succeeds immediately after createPolymarketMarketOrder returns transactionsHashes on buy', async () => {
+        mocks.getPolymarketAccount.mockResolvedValue({ proxyAddress: PROXY });
+        mocks.createPolymarketMarketOrder.mockResolvedValue({
+            orderId: 'order-1',
+            makingAmount: '28.54',
+            takingAmount: '11',
+            status: 'matched',
+            transactionsHashes: ['0x226095688fc0abbf4610090bdaee7b14357d1111111111111111111111111111'],
+        });
+        await render();
+        await vi.waitFor(() => expect(mocks.forms.at(-1)?.name).toBe('buy-market'));
+
+        const onSubmit = mocks.forms.at(-1)!.onSubmit as (amount: string) => Promise<unknown>;
+        await act(async () => {
+            await onSubmit('11');
+        });
+
+        expect(mocks.createPolymarketMarketOrder).toHaveBeenCalledExactlyOnceWith({
+            tokenId: '1',
+            side: 'BUY',
+            amount: 11,
+        });
+        expect(mocks.enqueueLoadingMessage).toHaveBeenCalledOnce();
+        expect(mocks.closeSnackbar).toHaveBeenCalledWith('place-order');
+        expect(mocks.enqueueSuccessMessage).toHaveBeenCalledOnce();
+        expect(mocks.enqueueErrorMessage).not.toHaveBeenCalled();
+        expect(mocks.navigate).toHaveBeenCalledWith({ to: '/bet', replace: true });
+    });
+
+    it('succeeds immediately after createPolymarketMarketOrder returns transactionsHashes on sell', async () => {
+        mocks.search = { side: 'sell' };
+        mocks.getPolymarketAccount.mockResolvedValue({ proxyAddress: PROXY });
+        mocks.createPolymarketMarketOrder.mockResolvedValue({
+            orderId: 'order-2',
+            makingAmount: '10',
+            takingAmount: '3.7',
+            status: 'matched',
+            transactionsHashes: ['0x226095688fc0abbf4610090bdaee7b14357d2222222222222222222222222222'],
+        });
+        await render();
+        await vi.waitFor(() => expect(mocks.forms.at(-1)?.name).toBe('sell-market'));
+
+        const onSubmit = mocks.forms.at(-1)!.onSubmit as (args: {
+            shares: number;
+            fullSell: boolean;
+        }) => Promise<unknown>;
+        await act(async () => {
+            await onSubmit({ shares: 10, fullSell: false });
+        });
+
+        expect(mocks.createPolymarketMarketOrder).toHaveBeenCalledExactlyOnceWith({
+            tokenId: '1',
+            side: 'SELL',
+            amount: 10,
+        });
+        expect(mocks.closeSnackbar).toHaveBeenCalledWith('place-order');
+        expect(mocks.enqueueSuccessMessage).toHaveBeenCalledOnce();
+        expect(mocks.enqueueErrorMessage).not.toHaveBeenCalled();
+        expect(mocks.navigate).toHaveBeenCalledWith({ to: '/bet', replace: true });
+    });
+
+    it('enqueues an error toast without navigating when createPolymarketMarketOrder rejects', async () => {
+        mocks.getPolymarketAccount.mockResolvedValue({ proxyAddress: PROXY });
+        mocks.createPolymarketMarketOrder.mockRejectedValue(new Error('no match'));
+        await render();
+        await vi.waitFor(() => expect(mocks.forms.at(-1)?.name).toBe('buy-market'));
+
+        const onSubmit = mocks.forms.at(-1)!.onSubmit as (amount: string) => Promise<unknown>;
+        await act(async () => {
+            await expect(onSubmit('11')).rejects.toThrow('no match');
+        });
+
+        expect(mocks.closeSnackbar).toHaveBeenCalledWith('place-order');
+        expect(mocks.enqueueErrorMessage).toHaveBeenCalledOnce();
+        expect(mocks.enqueueSuccessMessage).not.toHaveBeenCalled();
+        expect(mocks.navigate).not.toHaveBeenCalled();
     });
 });
