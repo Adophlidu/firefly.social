@@ -44,17 +44,6 @@ interface SlideState {
 const renderSpan = (chunks: ReactNode) => <span>{chunks}</span>;
 const renderToSpan = (chunks: ReactNode) => <span className="to">{chunks}</span>;
 const renderBold = (chunks: ReactNode) => <b>{chunks}</b>;
-const renderShareWrapped = (chunks: ReactNode) => (
-    <span
-        style={{
-            fontFamily: 'var(--sans)',
-            fontWeight: 900,
-            letterSpacing: '.05em',
-        }}
-    >
-        {chunks}
-    </span>
-);
 
 const data = mockWrapped;
 
@@ -606,22 +595,13 @@ export const SlidePass = memo(function SlidePass({
                 <div className="share-card">
                     <div className="sc-bg" />
                     <div className="sc-in">
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <div
-                                style={{
-                                    fontFamily: 'var(--num)',
-                                    letterSpacing: '.1em',
-                                    fontSize: 12,
-                                    whiteSpace: 'nowrap',
-                                }}
-                            >
+                        <div className="sc-head">
+                            <div className="sc-brand">
                                 {t.rich('cover.brand', {
-                                    wrapped: renderShareWrapped,
+                                    wrapped: renderSpan,
                                 })}
                             </div>
-                            <div className="demo-pill" style={{ fontSize: 10, padding: '2px 7px' }}>
-                                {t('pass.shareEdition')}
-                            </div>
+                            <div className="demo-pill">{t('pass.shareEdition')}</div>
                         </div>
                         <div style={{ fontSize: 26, fontWeight: 900, marginTop: 10, lineHeight: 1.15 }}>
                             {t('pass.shareHeadline', { username, year })}

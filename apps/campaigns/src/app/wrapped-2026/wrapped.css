@@ -189,9 +189,15 @@ body:before {
     position: absolute;
     inset: 0;
     padding: 84px 28px 64px;
+    /* Clear floating .hint / .pageno; allow short screens to scroll. */
+    padding-bottom: max(72px, calc(env(safe-area-inset-bottom, 0px) + 60px));
     display: flex;
     flex-direction: column;
     z-index: 3;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
 }
 .bg {
     position: absolute;
@@ -278,6 +284,7 @@ body:before {
     flex-shrink: 0;
 }
 .phone .wrapped-back.campaign-back-bar button {
+    position: relative;
     width: 36px;
     height: 36px;
     border-radius: 50%;
@@ -285,6 +292,17 @@ body:before {
     color: var(--ink);
     border: 2.5px solid var(--ink);
     box-shadow: 3px 3px 0 var(--ink);
+}
+/* Keep the 36px comic circle; expand the hit target to ~44×44.
+   inset is against the padding box, so -6px offsets the ~2px border (36 - 4 + 12 = 44). */
+.phone .wrapped-back.campaign-back-bar button:after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+}
+.phone .wrapped-back.campaign-back-bar button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
 }
 @media (min-width: 619px) {
     .phone .wrapped-back.campaign-back-bar {
@@ -343,7 +361,7 @@ body:before {
     left: 22px;
     z-index: 20;
     font-size: 12px;
-    opacity: 0.85;
+    opacity: 0.92;
 }
 
 /* typography */
@@ -526,14 +544,17 @@ body:before {
     gap: 8px;
     align-items: center;
     align-self: flex-start;
+    max-width: 100%;
     background: var(--ink);
     color: #fff;
     padding: 8px 16px;
     border-radius: 999px;
     font-family: var(--num);
     letter-spacing: 0.14em;
-    font-size: 15px;
+    font-size: clamp(11px, 3.4vw, 15px);
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     position: relative;
     z-index: 4;
 }
@@ -551,7 +572,7 @@ body:before {
 }
 .cover-year {
     font-family: var(--num);
-    font-size: 142px;
+    font-size: clamp(72px, 28vw, 142px);
     line-height: 0.82;
     letter-spacing: -0.05em;
     color: var(--yellow);
@@ -648,7 +669,7 @@ body:before {
     color: var(--blue);
 }
 .s2 .post-num {
-    font-size: 124px;
+    font-size: clamp(64px, 26vw, 124px);
     white-space: nowrap;
     color: var(--pink);
     -webkit-text-stroke: 3px var(--ink);
@@ -665,8 +686,10 @@ body:before {
     grid-template-columns: 1fr 1fr;
     gap: 14px;
     margin-top: 30px;
+    flex-shrink: 0;
 }
 .stat-box {
+    min-width: 0;
     border: 3px solid var(--ink);
     border-radius: 22px;
     padding: 16px 14px 14px;
@@ -711,6 +734,7 @@ body:before {
     align-items: flex-end;
     gap: 6px;
     height: 92px;
+    flex-shrink: 0;
     margin-top: 30px;
     position: relative;
     z-index: 3;
@@ -729,7 +753,7 @@ body:before {
     display: flex;
     gap: 6px;
     font-family: var(--num);
-    font-size: 10px;
+    font-size: 11px;
     margin-top: 6px;
     position: relative;
     z-index: 3;
@@ -1019,6 +1043,7 @@ body:before {
     width: 300px;
     height: 300px;
     margin: 18px auto 0;
+    flex-shrink: 0;
     z-index: 3;
 }
 .gauge-wrap svg {
@@ -1053,6 +1078,7 @@ body:before {
     gap: 5px;
     align-items: end;
     height: 110px;
+    flex-shrink: 0;
     margin-top: 22px;
     position: relative;
     z-index: 3;
@@ -1070,7 +1096,7 @@ body:before {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     gap: 5px;
-    font-size: 10px;
+    font-size: 11px;
     font-family: var(--num);
     margin-top: 6px;
     text-align: center;
@@ -1500,7 +1526,8 @@ body:before {
     border-radius: 20px;
     overflow: hidden;
     position: relative;
-    height: 300px;
+    min-height: 300px;
+    height: auto;
     background: var(--blue);
     color: #fff;
 }
@@ -1515,9 +1542,35 @@ body:before {
     position: relative;
     z-index: 2;
     padding: 18px;
-    height: 100%;
     display: flex;
     flex-direction: column;
+}
+.share-card .sc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+.share-card .sc-brand {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--num);
+    letter-spacing: 0.1em;
+    font-size: 12px;
+}
+.share-card .sc-brand span {
+    font-family: var(--sans);
+    font-weight: 900;
+    letter-spacing: 0.05em;
+}
+.share-card .sc-head .demo-pill {
+    flex: none;
+    font-size: 11px;
+    padding: 2px 7px;
 }
 .sc-grid {
     display: grid;
@@ -1546,8 +1599,9 @@ body:before {
 .toast {
     position: absolute;
     left: 50%;
-    bottom: 120px;
-    transform: translate(-50%, 20px);
+    top: 76px;
+    bottom: auto;
+    transform: translate(-50%, -12px);
     z-index: 40;
     background: var(--ink);
     color: #fff;
@@ -1610,5 +1664,46 @@ body:before {
     }
     .desk-note {
         display: none;
+    }
+}
+
+/* Desktop short screens: fit the 844px frame inside the viewport (P1-1). */
+@media (min-width: 481px) and (max-height: 868px) {
+    .phone {
+        transform: scale(calc((100dvh - 24px) / 844px));
+        transform-origin: center center;
+    }
+}
+
+/* Short phones: tighten vertical rhythm so footers stop colliding (P0-1). */
+@media (max-height: 700px) {
+    .content {
+        padding-top: 72px;
+    }
+    .s1 .content {
+        padding-top: 112px;
+    }
+    .cover-year-wrap {
+        margin-top: 8px;
+        padding-top: 40px;
+    }
+    .cover-title {
+        font-size: clamp(28px, 8vw, 36px);
+        margin-top: 8px;
+    }
+    .s2 .post-num {
+        font-size: clamp(56px, 22vw, 88px);
+        margin-top: 8px;
+    }
+    .stat-row {
+        margin-top: 16px;
+    }
+    .months,
+    .bars {
+        height: 84px;
+        margin-top: 14px;
+    }
+    .chips {
+        margin-top: 12px;
     }
 }
