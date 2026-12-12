@@ -89,7 +89,7 @@
         "@tippyjs/react": "^4.2.6",
         "@upstash/redis": "^1.38.4",
         "@vercel/analytics": "^2",
-        "@wagmi/core": "^3.6.9",
+        "@wagmi/core": "^3.6.10",
         "accounts": "~0.8.10",
         "bignumber.js": "9.3.1",
         "bs58": "^6.0.0",
@@ -131,7 +131,7 @@
         "unstated-next": "^1.1.0",
         "urlcat": "^3.1.0",
         "viem": "^2.56.9",
-        "wagmi": "^3.7.11",
+        "wagmi": "^3.7.12",
         "zod": "^4.6.7",
         "zustand": "^5.0.16"
     },

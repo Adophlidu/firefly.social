@@ -90,7 +90,7 @@
         "punycode": "^2.3.1",
         "urlcat": "^3.1.0",
         "viem": "^2.56.9",
-        "wagmi": "^3.7.11"
+        "wagmi": "^3.7.12"
     },
     "devDependencies": {
         "@types/punycode": "^2.1.4",
