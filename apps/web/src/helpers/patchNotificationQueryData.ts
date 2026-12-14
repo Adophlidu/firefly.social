@@ -20,6 +20,7 @@ function shouldSkipNotification(notification: Notification) {
         notification.type === NotificationType.Copy ||
         notification.type === NotificationType.PerpsFilled ||
         notification.type === NotificationType.PerpsLiquidated ||
+        notification.type === NotificationType.PerpsNearLiq ||
         notification.type === NotificationType.PerpsSl ||
         notification.type === NotificationType.PerpsTp ||
         notification.type === NotificationType.Announcement ||
@@ -97,6 +98,7 @@ export function patchNotificationQueryDataOnPost(_source: Source, patcher: PostP
             case NotificationType.Copy:
             case NotificationType.PerpsFilled:
             case NotificationType.PerpsLiquidated:
+            case NotificationType.PerpsNearLiq:
             case NotificationType.PerpsSl:
             case NotificationType.PerpsTp:
             case NotificationType.Announcement:
@@ -171,6 +173,7 @@ export function patchNotificationQueryDataOnAuthor(_source: Source, patcher: Pro
             case NotificationType.Copy:
             case NotificationType.PerpsFilled:
             case NotificationType.PerpsLiquidated:
+            case NotificationType.PerpsNearLiq:
             case NotificationType.PerpsSl:
             case NotificationType.PerpsTp:
             case NotificationType.Announcement:

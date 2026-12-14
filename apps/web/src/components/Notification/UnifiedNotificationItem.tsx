@@ -371,6 +371,7 @@ export const UnifiedNotificationItem = memo<UnifiedNotificationItemProps>(functi
         case NotificationType.Mirror:
         case NotificationType.PerpsFilled:
         case NotificationType.PerpsLiquidated:
+        case NotificationType.PerpsNearLiq:
         case NotificationType.PerpsSl:
         case NotificationType.PerpsTp:
         case NotificationType.Announcement:

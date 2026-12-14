@@ -192,6 +192,7 @@ export function formatUnifiedNotificationRow(row: V2NotificationRow): Notificati
                 }
                 case NotificationType.PerpsFilled:
                 case NotificationType.PerpsLiquidated:
+                case NotificationType.PerpsNearLiq:
                 case NotificationType.PerpsSl:
                 case NotificationType.PerpsTp:
                     return {

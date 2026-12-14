@@ -4340,6 +4340,9 @@ msgstr "Failed to get live market URL. Please try again later."
 msgid "Image"
 msgstr "Image"
 
+msgid "Liquidation Alert"
+msgstr "Liquidation Alert"
+
 msgid "Failed to delete post."
 msgstr "Failed to delete post."
 
@@ -7467,6 +7470,9 @@ msgstr "Get Following"
 
 msgid "Continue with Email"
 msgstr "Continue with Email"
+
+msgid "Your <0>{nearLiqMarket}</0> position is close to its liquidation price."
+msgstr "Your <0>{nearLiqMarket}</0> position is close to its liquidation price."
 
 msgid "Failed to download image. Please try again later."
 msgstr "Failed to download image. Please try again later."

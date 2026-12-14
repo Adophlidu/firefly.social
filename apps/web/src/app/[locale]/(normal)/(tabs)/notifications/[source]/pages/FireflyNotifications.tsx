@@ -3,6 +3,7 @@ import {
     type MergedNotificationTab,
     NOTIFICATION_TAB_SOCIAL_TYPES,
     NOTIFICATION_TAB_V2_QUERIES,
+    NOTIFICATION_TABS_WITH_PERPS_NEAR_LIQ,
     type NotificationV2Query,
 } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
@@ -16,6 +17,7 @@ import { memo, type ReactNode, useEffect, useMemo } from 'react';
 import { getNotificationItemContent } from '#/app/[locale]/(normal)/(tabs)/notifications/[source]/pages/getNotificationItemContent.js';
 import { updateNotificationReadStatus } from '#/app/[locale]/(normal)/(tabs)/notifications/[source]/pages/updateNotificationReadStatus.js';
 import { ListInPage } from '#/components/ListInPage.js';
+import { collapsePerpsNearLiqNotifications } from '#/helpers/collapsePerpsNearLiqNotifications.js';
 import { resolveNotificationCategory } from '#/helpers/resolveNotificationCategory.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
@@ -31,6 +33,7 @@ import { useNotificationStateStore } from '#/store/useNotificationStore.js';
 type NotificationQuerySource =
     | { key: string; v2Query: NotificationV2Query; fid?: string }
     | { key: 'tips' }
+    | { key: 'perps-near-liq' }
     | { key: 'schedule' }
     | { key: SocialSource };
 
@@ -109,6 +112,13 @@ export const FireflyNotifications = memo<FireflyNotificationsProps>(function Fir
             sources.push({ key: `v2-${index}${fid ? `-${fid}` : ''}`, v2Query, fid });
         });
 
+        // Near-liquidation alerts repeat while a position stays at risk, so they
+        // load apart from the paged list and collapse to the latest per market.
+        const needsNearLiq = types.length === 0 || types.includes(NotificationType.PerpsNearLiq);
+        if (NOTIFICATION_TABS_WITH_PERPS_NEAR_LIQ.includes(tab) && needsNearLiq) {
+            sources.push({ key: 'perps-near-liq' });
+        }
+
         // Tips and schedule still come from their v1 endpoints: they carry the
         // draft content and tip context the v2 rows lack.
         const needsTips = types.length === 0 || types.includes(NotificationType.Tips);
@@ -150,6 +160,12 @@ export const FireflyNotifications = memo<FireflyNotificationsProps>(function Fir
                 if (!isLogin) return createPageable(EMPTY_LIST, indicator);
 
                 if ('v2Query' in x) return getUnifiedNotifications({ ...x.v2Query, fid: x.fid }, indicator);
+                if (x.key === 'perps-near-liq') {
+                    // Only the newest page is read: older alerts repeat the same markets.
+                    if (indicator.id && indicator.id !== '0') return createPageable(EMPTY_LIST, indicator);
+                    const page = await getUnifiedNotifications({ mainTypes: ['perps_near_liq'] }, indicator);
+                    return createPageable(collapsePerpsNearLiqNotifications(page.data), indicator);
+                }
                 if (x.key === 'tips') return getTipsNotifications(indicator);
                 if (x.key === 'schedule') return getScheduleNotifications(indicator);
 

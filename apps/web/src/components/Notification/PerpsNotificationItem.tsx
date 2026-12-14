@@ -3,12 +3,14 @@
 import { useRouter } from '@bprogress/next';
 import { NotificationType } from '@dimensiondev/enums';
 import { PerpetualsIcon } from '@dimensiondev/icons/PerpetualsIcon';
+import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useCallback } from 'react';
 
 import { UnifiedNotificationBase } from '#/components/Notification/UnifiedNotificationItem.js';
 import { toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
+import { resolvePerpsNearLiqMarket } from '#/helpers/collapsePerpsNearLiqNotifications.js';
 import type { PerpsNotification } from '#/providers/types/Firefly.js';
 
 interface PerpsNotificationItemProps {
@@ -78,6 +80,9 @@ export const PerpsNotificationItem = memo<PerpsNotificationItemProps>(function P
     const router = useRouter();
     const { data, type } = notification;
     const { coin, body, clickTarget } = resolvePerpsNotificationDisplay(data);
+    const isNearLiq = type === NotificationType.PerpsNearLiq;
+    // The alert carries its market only in the position link.
+    const nearLiqMarket = isNearLiq ? resolvePerpsNearLiqMarket(data.location_url) : null;
 
     const handleClick = useCallback(() => {
         if (!clickTarget) return;
@@ -87,6 +92,8 @@ export const PerpsNotificationItem = memo<PerpsNotificationItemProps>(function P
     // Rows without a post_body degrade to a coin sentence; the title alone carries the event.
     const fallbackBody: ReactNode = (() => {
         switch (type) {
+            case NotificationType.PerpsNearLiq:
+                return null;
             case NotificationType.PerpsFilled:
                 return coin ? t`Your ${coin} order was filled.` : t`Your order was filled.`;
             case NotificationType.PerpsTp:
@@ -101,10 +108,18 @@ export const PerpsNotificationItem = memo<PerpsNotificationItemProps>(function P
     return (
         <UnifiedNotificationBase
             timestamp={notification.timestamp ?? Date.now()}
-            icon={<PerpetualsIcon className="text-secondary" width={24} height={24} />}
+            icon={
+                isNearLiq ? (
+                    <WarningTriangleIcon variant="filled" className="text-warn" width={24} height={24} />
+                ) : (
+                    <PerpetualsIcon className="text-secondary" width={24} height={24} />
+                )
+            }
             title={
                 <span className="font-bold">
-                    {type === NotificationType.PerpsFilled ? (
+                    {isNearLiq ? (
+                        <Trans>Liquidation Alert</Trans>
+                    ) : type === NotificationType.PerpsFilled ? (
                         <Trans>Order Filled</Trans>
                     ) : type === NotificationType.PerpsTp ? (
                         <Trans>Take Profit Executed</Trans>
@@ -118,7 +133,14 @@ export const PerpsNotificationItem = memo<PerpsNotificationItemProps>(function P
             onClick={handleClick}
             isClickable={!!clickTarget}
         >
-            {(body ?? fallbackBody) ? (
+            {nearLiqMarket ? (
+                <div className="mt-1 text-medium font-medium leading-5 text-main">
+                    <Trans>
+                        Your <span className="font-bold text-warn">{nearLiqMarket}</span> position is close to its
+                        liquidation price.
+                    </Trans>
+                </div>
+            ) : (body ?? fallbackBody) ? (
                 <div className="mt-1 text-medium font-medium leading-5 text-main">{body ?? fallbackBody}</div>
             ) : null}
         </UnifiedNotificationBase>

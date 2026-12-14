@@ -67,6 +67,7 @@ export function setProfileActionStatus(
                         notification.type === NotificationType.Copy ||
                         notification.type === NotificationType.PerpsFilled ||
                         notification.type === NotificationType.PerpsLiquidated ||
+                        notification.type === NotificationType.PerpsNearLiq ||
                         notification.type === NotificationType.PerpsSl ||
                         notification.type === NotificationType.PerpsTp ||
                         notification.type === NotificationType.Announcement ||

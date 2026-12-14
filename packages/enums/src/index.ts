@@ -675,6 +675,8 @@ export enum NotificationType {
     Copy = 'copy',
     PerpsFilled = 'perps_filled',
     PerpsLiquidated = 'perps_liquidated',
+    /** A position's mark price is close to its liquidation price. */
+    PerpsNearLiq = 'perps_near_liq',
     PerpsSl = 'perps_sl',
     PerpsTp = 'perps_tp',
     /** A Firefly system message (`announcement` rows, and v2 rows of a type this client does not know). */

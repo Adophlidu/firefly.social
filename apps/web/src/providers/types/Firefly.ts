@@ -2420,6 +2420,7 @@ export interface PerpsNotification {
     type:
         | SocialNotificationType.PerpsFilled
         | SocialNotificationType.PerpsLiquidated
+        | SocialNotificationType.PerpsNearLiq
         | SocialNotificationType.PerpsSl
         | SocialNotificationType.PerpsTp;
     data: PerpsNotificationData;

@@ -129,6 +129,29 @@ describe('PerpsNotificationItem', () => {
         expect(screen.getByText('Your BTC position has been liquidated.')).toBeTruthy();
     });
 
+    test('renders the near-liquidation alert with its market and opens the position', () => {
+        renderNotification(
+            {
+                post_body: 'ETH Margin Critical. Mark price is close to liq. price.',
+                location_url: 'https://staging.firefly.social/perpetuals/ETH?accountTab=positions',
+            },
+            NotificationType.PerpsNearLiq,
+        );
+
+        expect(screen.getByText('Liquidation Alert')).toBeTruthy();
+        expect(screen.getByText('ETH').className).toContain('text-warn');
+        expect(screen.queryByText('ETH Margin Critical. Mark price is close to liq. price.')).toBeNull();
+
+        fireEvent.click(screen.getByTestId('perps-row'));
+        expect(mocks.push).toHaveBeenCalledWith('/perpetuals/ETH?accountTab=positions');
+    });
+
+    test('shows the raw post_body of a near-liquidation alert without a position link', () => {
+        renderNotification({ post_body: 'ETH Margin Critical.' }, NotificationType.PerpsNearLiq);
+        expect(screen.getByText('Liquidation Alert')).toBeTruthy();
+        expect(screen.getByText('ETH Margin Critical.')).toBeTruthy();
+    });
+
     test('falls back to the bare filled sentence without a coin', () => {
         renderNotification({});
         expect(screen.getByText('Your order was filled.')).toBeTruthy();

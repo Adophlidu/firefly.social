@@ -28,6 +28,7 @@ import type { Notification as NotificationObject } from '#/providers/types/Socia
 const PERPS_NOTIFICATION_TYPES = [
     NotificationType.PerpsFilled,
     NotificationType.PerpsLiquidated,
+    NotificationType.PerpsNearLiq,
     NotificationType.PerpsSl,
     NotificationType.PerpsTp,
 ] as const;

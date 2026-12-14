@@ -20,6 +20,8 @@ import { settings } from '#/settings/index.js';
 export interface UnifiedNotificationsQueryParams {
     mainTypes: string[];
     subTypes?: string[];
+    /** Main types the backend leaves out, so pages are not spent on rows web drops. */
+    excludeMainTypes?: string[];
     /**
      * The viewer's Farcaster fid. Required by the backend to return farcaster
      * rows: a query without it gets no farcaster notifications at all.
@@ -40,6 +42,7 @@ export async function getUnifiedNotifications(
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/notifications', {
         mainTypes: params.mainTypes.join(','),
         ...(params.subTypes?.length ? { subTypes: params.subTypes.join(',') } : {}),
+        ...(params.excludeMainTypes?.length ? { excludeMainTypes: params.excludeMainTypes.join(',') } : {}),
         ...(params.fid ? { fid: params.fid } : {}),
         page: Number.isFinite(page) ? page : 1,
         limit: 20,

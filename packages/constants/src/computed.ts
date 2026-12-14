@@ -293,6 +293,7 @@ export const TRADES_NOTIFICATION_TYPES = [
     NotificationType.Copy,
     NotificationType.PerpsFilled,
     NotificationType.PerpsLiquidated,
+    NotificationType.PerpsNearLiq,
     NotificationType.PerpsSl,
     NotificationType.PerpsTp,
 ] as const;
@@ -400,6 +401,8 @@ export const SOCIAL_NOTIFICATION_TYPES: NotificationType[] = [
 export interface NotificationV2Query {
     mainTypes: string[];
     subTypes?: string[];
+    /** Main types the backend leaves out of the result (`excludeMainTypes`). */
+    excludeMainTypes?: string[];
 }
 
 /**
@@ -409,12 +412,15 @@ export interface NotificationV2Query {
  * (`mainTypes=all&subTypes=all`, the query every client sends, MX-19423); the
  * row formatter drops the types web skips on purpose (`swaps`, `tokens`, and
  * tips/schedule posts, whose v1 endpoints carry the richer payloads those rows
- * render from) and shows unknown types as a generic system message. The
- * backend always excludes lens rows from v2, so the Lens tab merges the direct
- * Lens provider instead.
+ * render from) and shows unknown types as a generic system message. `All`
+ * excludes `perps_near_liq` server-side: the backend writes that alert again and
+ * again while a position stays at risk, so the paged list would be flooded.
+ * Tabs in `NOTIFICATION_TABS_WITH_PERPS_NEAR_LIQ` load those rows through a
+ * separate, collapsed source instead. The backend always excludes lens rows
+ * from v2, so the Lens tab merges the direct Lens provider instead.
  */
 export const NOTIFICATION_TAB_V2_QUERIES: Record<MergedNotificationTab, NotificationV2Query[]> = {
-    [NotificationTab.All]: [{ mainTypes: ['all'], subTypes: ['all'] }],
+    [NotificationTab.All]: [{ mainTypes: ['all'], subTypes: ['all'], excludeMainTypes: ['perps_near_liq'] }],
     [NotificationTab.Me]: [
         { mainTypes: ['farcaster'], subTypes: ['reply', 'comment', 'mention', 'quote'] },
         { mainTypes: ['quote'] },
@@ -430,6 +436,12 @@ export const NOTIFICATION_TAB_V2_QUERIES: Record<MergedNotificationTab, Notifica
     [NotificationTab.Lens]: [],
     [NotificationTab.Farcaster]: [{ mainTypes: ['farcaster'] }],
 };
+
+/** Tabs that show the near-liquidation alerts, collapsed to the latest one per market. */
+export const NOTIFICATION_TABS_WITH_PERPS_NEAR_LIQ: MergedNotificationTab[] = [
+    NotificationTab.All,
+    NotificationTab.Trades,
+];
 
 /**
  * Social notification types kept per tab when merging the per-protocol (X/Bsky)

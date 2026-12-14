@@ -4319,6 +4319,9 @@ msgstr "ライブマーケット URL の取得に失敗しました。後でも�
 msgid "Image"
 msgstr "画像"
 
+msgid "Liquidation Alert"
+msgstr "清算アラート"
+
 msgid "Failed to delete post."
 msgstr "投稿の削除に失敗しました。"
 
@@ -7426,6 +7429,9 @@ msgstr "フォロー中を取得"
 
 msgid "Continue with Email"
 msgstr "メールで続ける"
+
+msgid "Your <0>{nearLiqMarket}</0> position is close to its liquidation price."
+msgstr "<0>{nearLiqMarket}</0> のポジションが清算価格に近づいています。"
 
 msgid "Failed to download image. Please try again later."
 msgstr "画像のダウンロードに失敗しました。後でもう一度お試しください。"

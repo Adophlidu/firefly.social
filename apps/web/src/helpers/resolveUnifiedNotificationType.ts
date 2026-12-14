@@ -65,6 +65,7 @@ const MAIN_TYPE_TO_FIREFLY_TYPE: Record<string, NotificationType> = {
     schedule_posts: NotificationType.Schedule,
     perps_filled: NotificationType.PerpsFilled,
     perps_liquidated: NotificationType.PerpsLiquidated,
+    perps_near_liq: NotificationType.PerpsNearLiq,
     perps_sl: NotificationType.PerpsSl,
     perps_tp: NotificationType.PerpsTp,
 };

@@ -40,6 +40,7 @@ export const resolveNotificationIcon = createLookupTableResolver<
         [NotificationType.Copy]: TradeIcon,
         [NotificationType.PerpsFilled]: PerpetualsIcon,
         [NotificationType.PerpsLiquidated]: PerpetualsIcon,
+        [NotificationType.PerpsNearLiq]: PerpetualsIcon,
         [NotificationType.PerpsSl]: PerpetualsIcon,
         [NotificationType.PerpsTp]: PerpetualsIcon,
         [NotificationType.Announcement]: NotificationIcon,

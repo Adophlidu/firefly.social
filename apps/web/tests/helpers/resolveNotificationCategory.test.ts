@@ -30,6 +30,7 @@ describe('resolveNotificationCategory', () => {
         expect(resolveNotificationCategory(NotificationType.Copy)).toBe(NotificationCategory.Trades);
         expect(resolveNotificationCategory(NotificationType.PerpsFilled)).toBe(NotificationCategory.Trades);
         expect(resolveNotificationCategory(NotificationType.PerpsLiquidated)).toBe(NotificationCategory.Trades);
+        expect(resolveNotificationCategory(NotificationType.PerpsNearLiq)).toBe(NotificationCategory.Trades);
         expect(resolveNotificationCategory(NotificationType.PerpsSl)).toBe(NotificationCategory.Trades);
         expect(resolveNotificationCategory(NotificationType.PerpsTp)).toBe(NotificationCategory.Trades);
     });

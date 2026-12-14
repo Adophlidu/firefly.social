@@ -80,12 +80,18 @@ describe('resolveUnifiedNotificationType', () => {
         });
     });
 
+    test('resolves the near-liquidation alert to its own type', () => {
+        expect(resolveUnifiedNotificationType('perps_near_liq', 'perps_near_liq')).toEqual({
+            kind: 'firefly',
+            type: NotificationType.PerpsNearLiq,
+        });
+    });
+
     test('resolves announcement rows', () => {
         expect(resolveUnifiedNotificationType('announcement', 'announcement')).toEqual({ kind: 'announcement' });
     });
 
     test('resolves unknown main types to the generic fallback', () => {
-        expect(resolveUnifiedNotificationType('perps_near_liq', 'perps_near_liq')).toEqual({ kind: 'unknown' });
         expect(resolveUnifiedNotificationType('brand_new', 'brand_new')).toEqual({ kind: 'unknown' });
     });
 
@@ -112,8 +118,10 @@ describe('NOTIFICATION_TAB_V2_QUERIES', () => {
         }
     });
 
-    test('All requests every type, the query every client sends (MX-19423)', () => {
-        expect(NOTIFICATION_TAB_V2_QUERIES[NotificationTab.All]).toEqual([{ mainTypes: ['all'], subTypes: ['all'] }]);
+    test('All requests every type except the repeating near-liquidation alert (MX-19423)', () => {
+        expect(NOTIFICATION_TAB_V2_QUERIES[NotificationTab.All]).toEqual([
+            { mainTypes: ['all'], subTypes: ['all'], excludeMainTypes: ['perps_near_liq'] },
+        ]);
     });
 
     test('Me splits into two sources to avoid the mainTypes×subTypes cross-product', () => {
