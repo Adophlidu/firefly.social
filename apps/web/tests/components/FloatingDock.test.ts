@@ -3,8 +3,15 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
+const tooltipPropsSpy = vi.hoisted(() => vi.fn());
+
 vi.mock('@dimensiondev/ui/Tooltip', () => ({
-    Tooltip: ({ children }: { children: ReactNode }) => children,
+    Tooltip: ({ children, content, disabled }: { children: ReactNode; content: ReactNode; disabled?: boolean }) => {
+        tooltipPropsSpy({ content, disabled });
+        // Mirror packages/ui/src/Tooltip.tsx: returning children bare when !content would remount them.
+        if (!content) return children;
+        return createElement('span', { 'data-tooltip-wrapper': 'true' }, children);
+    },
 }));
 vi.mock('#/hooks/useHasPainted.js', () => ({ useHasPainted: () => true }));
 
@@ -31,6 +38,7 @@ function createProps(overrides: Partial<FloatingDockProps> = {}): FloatingDockPr
 }
 
 beforeEach(() => {
+    tooltipPropsSpy.mockClear();
     resetDockStoreForTest();
 });
 
@@ -100,7 +108,7 @@ describe('FloatingDock', () => {
         const toolbar = screen.getByRole('toolbar', { name: 'Quick dock' });
         const walletBtn = screen.getByRole('button', { name: 'Firefly Wallet' });
 
-        fireEvent.pointerDown(walletBtn, { button: 0, pointerId: 1, clientX: 1300, clientY: 800 });
+        fireEvent.pointerDown(walletBtn, { button: 0, isPrimary: true, pointerId: 1, clientX: 1300, clientY: 800 });
         fireEvent.pointerMove(toolbar, { pointerId: 1, clientX: 1100, clientY: 500 });
         fireEvent.pointerUp(toolbar, { pointerId: 1, clientX: 1100, clientY: 500 });
         fireEvent.click(walletBtn);
@@ -119,5 +127,58 @@ describe('FloatingDock', () => {
         rerender(createElement(FloatingDock, createProps({ chatBadge: { isStreaming: false, hasUnreadReply: true } })));
         expect(screen.queryByLabelText('Replying…')).toBeNull();
         expect(screen.getByLabelText('New reply')).toBeTruthy();
+    });
+
+    test('measures dockWidth when viewportWidth transitions from 0 to >0 while slots are already available', () => {
+        const rectSpy = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+            width: 148,
+            height: 56,
+            top: 0,
+            left: 0,
+            right: 148,
+            bottom: 56,
+            x: 0,
+            y: 0,
+            toJSON: () => ({}),
+        });
+
+        try {
+            const { rerender } = render(createElement(FloatingDock, createProps({ viewportWidth: 0 })));
+            expect(screen.queryByRole('toolbar', { name: 'Quick dock' })).toBeNull();
+            expect(useDockStore.getState().dockWidth).toBe(0);
+
+            rerender(createElement(FloatingDock, createProps({ viewportWidth: 1440 })));
+            expect(screen.getByRole('toolbar', { name: 'Quick dock' })).toBeTruthy();
+            expect(useDockStore.getState().dockWidth).toBe(148);
+        } finally {
+            rectSpy.mockRestore();
+        }
+    });
+
+    test('disables Tooltips during drag without unmounting or remounting Dock buttons', () => {
+        useDockStore.getState().setDockWidth(160);
+        render(createElement(FloatingDock, createProps()));
+
+        const toolbar = screen.getByRole('toolbar', { name: 'Quick dock' });
+        const walletBtnBefore = screen.getByRole('button', { name: 'Firefly Wallet' });
+
+        fireEvent.pointerDown(walletBtnBefore, {
+            button: 0,
+            isPrimary: true,
+            pointerId: 1,
+            clientX: 1300,
+            clientY: 800,
+        });
+        fireEvent.pointerMove(toolbar, { pointerId: 1, clientX: 1150, clientY: 800 });
+
+        const walletBtnDuring = screen.getByRole('button', { name: 'Firefly Wallet' });
+        expect(walletBtnDuring).toBe(walletBtnBefore);
+        expect(tooltipPropsSpy).toHaveBeenCalledWith(
+            expect.objectContaining({ content: 'Firefly Wallet', disabled: true }),
+        );
+
+        fireEvent.pointerUp(toolbar, { pointerId: 1, clientX: 1150, clientY: 800 });
+        const walletBtnAfter = screen.getByRole('button', { name: 'Firefly Wallet' });
+        expect(walletBtnAfter).toBe(walletBtnBefore);
     });
 });

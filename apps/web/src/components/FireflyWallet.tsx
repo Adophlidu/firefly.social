@@ -38,6 +38,10 @@ import { writePerpsLayoutPreferences } from '#/components/Perps/perpsLayoutPrefe
 import { FIREFLY_WALLET_IFRAME_ID, FIREFLY_WALLET_IFRAME_SRC } from '#/constants/fireflyWallet.js';
 import { usePathname } from '#/esm/navigation.js';
 import { takeOrderPanelOpenedByTerminal } from '#/helpers/perpsOrderPanel.js';
+import {
+    markWalletOpenedByPredictionDetail,
+    takeWalletOpenedByPredictionDetail,
+} from '#/helpers/predictionEventWalletPanel.js';
 import { reconnectPrivyWallet } from '#/helpers/reconnectPrivyWallet.js';
 import {
     DOCK_ATTACH_MIN_WIDTH,
@@ -48,6 +52,7 @@ import {
 } from '#/helpers/resolveDockLayout.js';
 import { DOCK_MOTION_MS, resolveDockWindowMotion } from '#/helpers/resolveDockMotion.js';
 import {
+    isPredictionEventDetailPath,
     isWalletDisabledPath as isWalletDisabledPathname,
     isWalletOnDemandPath as isWalletOnDemandPathname,
 } from '#/helpers/walletDockPaths.js';
@@ -211,15 +216,24 @@ export function FireflyWallet() {
         }
     }, [isWalletDisabledPath, isOpen, updateFireflyWalletIsOpen]);
 
-    // The perps terminal opens the drawer by itself on wide screens; that drawer stays on perps.
+    // The perps terminal and prediction detail pages auto-open the drawer on wide screens;
+    // those auto-opened drawers close when leaving the page.
     const isPerpsPath = pathname.startsWith(PageRoute.Perpetuals);
+    const isPredictionDetailPath = isPredictionEventDetailPath(pathname);
     // Signing out removes the wallet frame without a word from it.
     useEffect(() => {
-        if (!isLogin) useGlobalState.getState().updatePerpsOrderFormIsOpen(false);
-    }, [isLogin]);
+        if (!isLogin) {
+            markWalletOpenedByPredictionDetail(false);
+            useGlobalState.getState().updatePerpsOrderFormIsOpen(false);
+            updateFireflyWalletIsOpen(false);
+        }
+    }, [isLogin, updateFireflyWalletIsOpen]);
     useUpdateEffect(() => {
         if (!isPerpsPath && takeOrderPanelOpenedByTerminal()) updateFireflyWalletIsOpen(false);
     }, [isPerpsPath, updateFireflyWalletIsOpen]);
+    useUpdateEffect(() => {
+        if (!isPredictionDetailPath && takeWalletOpenedByPredictionDetail()) updateFireflyWalletIsOpen(false);
+    }, [isPredictionDetailPath, updateFireflyWalletIsOpen]);
 
     const isWalletOnDemandPath = isWalletOnDemandPathname(pathname);
     useUpdateEffect(() => {
@@ -364,6 +378,7 @@ export function FireflyWallet() {
         shouldFocusDockOnMinimizeRef.current = true;
         // On the perps terminal this is the trader closing the order panel.
         if (isPerpsPath) writePerpsLayoutPreferences({ orderPanelClosed: true });
+        markWalletOpenedByPredictionDetail(false);
         useDockStore.getState().minimize('wallet');
     }, [isPerpsPath]);
 
@@ -402,7 +417,7 @@ export function FireflyWallet() {
     );
     const renderAsAttached = canAttach && (isOpen ? isAttached : wasAttached);
     const desktopMotion = !isMobile ? resolveDockWindowMotion(isOpen) : null;
-    const desktopMaxHeight = `min(600px, calc(100dvh - ${desktopBottom + DOCK_EDGE_MARGIN}px))`;
+    const desktopMaxHeight = `min(600px, calc(100dvh - var(--mobile-bottom-bar-height, 0px) - ${desktopBottom + DOCK_EDGE_MARGIN}px))`;
 
     if (isLogin && !isCreatedPrivyWallet && isOpen && isResolvingPrivyWallet) return <FireflyWalletOpening />;
 

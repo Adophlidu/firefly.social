@@ -47,20 +47,24 @@ function measureSidebarRight(): number {
 export function useDockSidebarRight(viewportWidth: number, routeKey?: string): number {
     const sidebarRight = useDockStore.use.sidebarRight();
     const setSidebarRight = useDockStore.use.setSidebarRight();
+    const hasViewport = viewportWidth > 0;
 
     useEffect(() => {
-        if (viewportWidth <= 0) {
+        if (!hasViewport) {
             setSidebarRight(0);
             return;
         }
 
         let rafId: number | null = null;
+        let scheduled = false;
         const update = () => {
             setSidebarRight(measureSidebarRight());
         };
         const scheduleUpdate = () => {
-            if (rafId !== null) return;
+            if (scheduled) return;
+            scheduled = true;
             rafId = window.requestAnimationFrame(() => {
+                scheduled = false;
                 rafId = null;
                 update();
             });
@@ -115,6 +119,9 @@ export function useDockSidebarRight(viewportWidth: number, routeKey?: string): n
 
         const appShell = document.querySelector<HTMLElement>('[data-app-shell]');
         if (appShell) {
+            // SideBarForDesktop is `fixed inset-y-0` without `left-0`, so its horizontal position
+            // shifts whenever `[data-app-shell]` changes width (e.g. media viewer expansion on 1920px).
+            resizeObserver?.observe(appShell);
             rootMutationObserver?.observe(appShell, {
                 childList: true,
                 attributes: true,
@@ -132,7 +139,7 @@ export function useDockSidebarRight(viewportWidth: number, routeKey?: string): n
             sidebarMutationObserver?.disconnect();
             rootMutationObserver?.disconnect();
         };
-    }, [routeKey, setSidebarRight, viewportWidth]);
+    }, [hasViewport, routeKey, setSidebarRight]);
 
     return sidebarRight;
 }

@@ -60,7 +60,7 @@ const DockItemButton = memo(function DockItemButton({
     children,
 }: DockItemButtonProps) {
     return (
-        <Tooltip content={isDragging ? null : label} placement="top" popperOptions={TOOLTIP_POPPER_OPTIONS}>
+        <Tooltip content={label} disabled={isDragging} placement="top" popperOptions={TOOLTIP_POPPER_OPTIONS}>
             <button
                 type="button"
                 data-dock-button={id}
@@ -107,10 +107,11 @@ export const FloatingDock = memo(function FloatingDock({
 
     const hasPrimarySlot = showWallet || showChat || showGroupChat;
     const hasAnySlot = hasPrimarySlot || dmChip !== null;
+    const isRendered = hasAnySlot && viewportWidth > 0;
 
     useLayoutEffect(() => {
         const element = capsuleRef.current;
-        if (!element || !hasAnySlot) {
+        if (!element || !isRendered) {
             setDockWidth(0);
             return;
         }
@@ -126,7 +127,7 @@ export const FloatingDock = memo(function FloatingDock({
         const observer = new ResizeObserver(measure);
         observer.observe(element);
         return () => observer.disconnect();
-    }, [dmChip, hasAnySlot, setDockWidth, showChat, showGroupChat, showWallet]);
+    }, [dmChip, isRendered, setDockWidth, showChat, showGroupChat, showWallet]);
 
     const { left, isDragging, dragHandlers, handleKeyDown } = useDockDrag({
         viewportWidth,
@@ -135,7 +136,7 @@ export const FloatingDock = memo(function FloatingDock({
         attachedRightWidth,
     });
 
-    if (!hasAnySlot || viewportWidth <= 0) return null;
+    if (!isRendered) return null;
 
     const isMeasured = dockWidth > 0;
     const chatBadgeNode = chatBadge.isStreaming ? (
@@ -184,7 +185,8 @@ export const FloatingDock = memo(function FloatingDock({
                 <span aria-hidden className={styles.glassBackdrop} />
 
                 <Tooltip
-                    content={isDragging ? null : t`Drag horizontally`}
+                    content={t`Drag horizontally`}
+                    disabled={isDragging}
                     placement="top"
                     popperOptions={TOOLTIP_POPPER_OPTIONS}
                 >

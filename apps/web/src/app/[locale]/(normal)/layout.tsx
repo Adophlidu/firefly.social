@@ -38,7 +38,10 @@ export default async function Layout({ children, modal, sidebar }: Props) {
                     {children}
                     {modal}
                 </main>
-                <aside className="sticky top-0 z-1 hidden h-screen w-72 shrink-0 flex-col px-4 min-[1024px]:flex lg:w-96">
+                <aside
+                    data-normal-aside
+                    className="sticky top-0 z-1 hidden h-screen w-72 shrink-0 flex-col px-4 min-[1024px]:flex lg:w-96"
+                >
                     <AsideSearchBar />
 
                     {/* Top spacing lives here, not on a `first:` child: hidden <Activity> routes stay in the DOM and steal :first-child. */}

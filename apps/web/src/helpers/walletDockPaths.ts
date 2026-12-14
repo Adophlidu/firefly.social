@@ -20,6 +20,11 @@ export function isWalletOnDemandPath(pathname: string) {
     return pathname.startsWith(PageRoute.Chat) || isCampaignDockEntryHidden(pathname, 'wallet');
 }
 
+/** Prediction market detail routes where Firefly Wallet defaults to attached on wide desktop. */
+export function isPredictionEventDetailPath(pathname: string) {
+    return isRoutePathname(stripLocalePathname(pathname), POLYMARKET_EVENT_ROUTE);
+}
+
 /**
  * Wide desktop routes (`>= 1280px`) where Firefly Wallet defaults to attached on the far-right
  * edge (Perps trading terminal and Prediction market detail pages). Users can still detach or
@@ -27,5 +32,5 @@ export function isWalletOnDemandPath(pathname: string) {
  */
 export function isWalletAttachDefaultPath(pathname: string) {
     const normalized = stripLocalePathname(pathname);
-    return isRoutePathname(normalized, PageRoute.Perpetuals) || isRoutePathname(normalized, POLYMARKET_EVENT_ROUTE);
+    return isRoutePathname(normalized, PageRoute.Perpetuals) || isPredictionEventDetailPath(normalized);
 }

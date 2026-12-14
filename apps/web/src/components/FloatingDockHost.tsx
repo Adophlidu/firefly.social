@@ -3,7 +3,7 @@
 import { PageRoute } from '@dimensiondev/enums';
 import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { useSelectedLayoutSegments } from 'next/navigation.js';
-import { memo, useCallback, useEffect } from 'react';
+import { memo, useCallback, useEffect, useRef } from 'react';
 
 import { useAgent } from '#/components/AgentProvider.js';
 import { FloatingDock } from '#/components/FloatingDock.js';
@@ -12,8 +12,10 @@ import { openChatMiniWindow } from '#/controllers/openChatMiniWindow.js';
 import { usePathname } from '#/esm/navigation.js';
 import { FLOATING_WINDOW_MEDIA_QUERY } from '#/helpers/canHostFloatingWindow.js';
 import { canMountFireflyWallet } from '#/helpers/canMountFireflyWallet.js';
+import { markWalletOpenedByPredictionDetail } from '#/helpers/predictionEventWalletPanel.js';
 import { DOCK_ATTACHED_WALLET_RESERVED_WIDTH } from '#/helpers/resolveDockLayout.js';
 import { isWalletAttachDefaultPath } from '#/helpers/walletDockPaths.js';
+import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
 import { useDockSidebarRight, useDockViewportWidth, useIsWalletAttached } from '#/hooks/useDockLayout.js';
 import { useOpenContextualFireflyWallet } from '#/hooks/useOpenContextualFireflyWallet.js';
 import { useWalletDockPresence } from '#/hooks/useWalletDockPresence.js';
@@ -63,6 +65,23 @@ export const FloatingDockHost = memo(function FloatingDockHost() {
 
     useEffect(() => () => setSlotAvailable('wallet', false), [setSlotAvailable]);
 
+    // Clear any ghost `'wallet'` panel state when signed out, missing a Privy wallet, or on routes
+    // where the wallet cannot mount (`(whiteboard)`, native webview, disabled paths).
+    useEffect(() => {
+        if (!walletPresence.isPresent) {
+            useDockStore.getState().close('wallet');
+        }
+    }, [walletPresence.isPresent]);
+
+    // Switching Firefly accounts closes any open/minimized wallet state from the previous session.
+    const uid = useCurrentFireflyAccountUID();
+    const uidRef = useRef(uid);
+    useEffect(() => {
+        if (uidRef.current === uid) return;
+        uidRef.current = uid;
+        useDockStore.getState().close('wallet');
+    }, [uid]);
+
     // Resize dynamic downgrade: when shrinking below 1200px, keep the most recently focused panel.
     useEffect(() => {
         if (viewportWidth <= 0) return;
@@ -75,6 +94,7 @@ export const FloatingDockHost = memo(function FloatingDockHost() {
             if (pathname.startsWith(PageRoute.Perpetuals)) {
                 writePerpsLayoutPreferences({ orderPanelClosed: true });
             }
+            markWalletOpenedByPredictionDetail(false);
             dock.minimize('wallet');
             return;
         }

@@ -4,6 +4,7 @@ import type { Page } from '@playwright/test';
 
 import { expect, test } from './fixtures';
 import { FIREFLY_STATE_KEY } from './seedFireflySession';
+import { LONG_EVENT_SLUG } from './server-mock/fixtures.mjs';
 
 const PRIVY_USER_STUB = {
     code: 0,
@@ -266,10 +267,12 @@ test.describe('FW-8461: Floating Dock & Multi-Panel Window Management', () => {
         await expect(page.locator('[data-wallet-attached]')).toHaveCount(0);
         await expect(attachToggle).toHaveAttribute('aria-label', 'Attach to side');
 
-        // Clicking Attach pins Wallet to the far-right full-height edge and shifts Dock left of it.
+        // Clicking Attach pins Wallet to the far-right full-height edge, hides the standard right aside,
+        // and shifts Dock left of it.
         await attachToggle.click();
         await expect(page.locator('[data-wallet-attached]')).toHaveCount(1);
         await expect(attachToggle).toHaveAttribute('aria-label', 'Detach wallet');
+        await expect(page.locator('[data-normal-aside]')).toBeHidden();
 
         await aiBtn.click();
         await expect(aiPanel).not.toHaveAttribute('inert');
@@ -292,10 +295,12 @@ test.describe('FW-8461: Floating Dock & Multi-Panel Window Management', () => {
             })
             .toBe(true);
 
-        // Clicking Detach restores Wallet as a floating window above the Dock and returns Dock to right edge.
+        // Clicking Detach restores Wallet as a floating window above the Dock, restores the right aside,
+        // and returns Dock to right edge.
         await attachToggle.click();
         await expect(page.locator('[data-wallet-attached]')).toHaveCount(0);
         await expect(attachToggle).toHaveAttribute('aria-label', 'Attach to side');
+        await expect(page.locator('[data-normal-aside]')).toBeVisible();
 
         await expect
             .poll(async () => {
@@ -305,6 +310,33 @@ test.describe('FW-8461: Floating Dock & Multi-Panel Window Management', () => {
                 return Math.abs(1440 - (db.x + db.width) - 16) <= 2 && wb.y + wb.height <= db.y;
             })
             .toBe(true);
+
+        expect(pageErrors).toEqual([]);
+    });
+
+    test('auto-opens attached Wallet on Polymarket event detail and replaces the right aside until detached', async ({
+        page,
+    }) => {
+        const pageErrors: string[] = [];
+        page.on('pageerror', (err) => pageErrors.push(err.message));
+
+        await stubDockBackends(page);
+        await page.setViewportSize({ width: 1440, height: 860 });
+        await page.goto(`/polymarket/event/${LONG_EVENT_SLUG}`, { waitUntil: 'domcontentloaded' });
+
+        const walletPanel = page.locator('[data-dock-panel="wallet"]');
+        const attachToggle = page.locator('[data-wallet-attach-toggle]');
+        const normalAside = page.locator('[data-normal-aside]');
+
+        await expect(page.locator('[data-wallet-attached]')).toHaveCount(1, { timeout: 20_000 });
+        await expect(walletPanel).not.toHaveAttribute('inert');
+        await expect(attachToggle).toHaveAttribute('aria-label', 'Detach wallet');
+        await expect(normalAside).toBeHidden();
+
+        // Detaching restores the right aside immediately and switches Wallet to floating mode above the Dock.
+        await attachToggle.click();
+        await expect(page.locator('[data-wallet-attached]')).toHaveCount(0);
+        await expect(normalAside).toBeVisible();
 
         expect(pageErrors).toEqual([]);
     });

@@ -26,6 +26,7 @@ interface ActiveDrag {
     startClientX: number;
     startLeft: number;
     hasDragged: boolean;
+    startedWithMouseButtons: boolean;
     captureTarget: HTMLElement | null;
 }
 
@@ -102,21 +103,32 @@ export function useDockDrag({ viewportWidth, sidebarRight, dockWidth, attachedRi
 
     const onPointerDown = useCallback(
         (event: ReactPointerEvent<HTMLElement>) => {
-            if (event.button !== 0) return;
+            if (event.button !== 0 || !event.isPrimary) return;
 
-            detachWindowListeners();
+            const existingDrag = dragRef.current;
+            if (existingDrag) {
+                dragRef.current = null;
+                releasePointerCapture(existingDrag);
+                detachWindowListeners();
+                if (existingDrag.hasDragged) setIsDragging(false);
+            } else {
+                detachWindowListeners();
+            }
+
             suppressClickRef.current = false;
             if (clearSuppressTimerRef.current) {
                 clearTimeout(clearSuppressTimerRef.current);
                 clearSuppressTimerRef.current = null;
             }
 
+            const captureTarget = event.currentTarget;
             dragRef.current = {
                 pointerId: event.pointerId,
                 startClientX: event.clientX,
                 startLeft: leftRef.current,
                 hasDragged: false,
-                captureTarget: event.currentTarget,
+                startedWithMouseButtons: event.pointerType === 'mouse' && event.buttons > 0,
+                captureTarget,
             };
 
             const finishDrag = (drag: ActiveDrag) => {
@@ -134,6 +146,11 @@ export function useDockDrag({ viewportWidth, sidebarRight, dockWidth, attachedRi
             const handleWindowPointerMove = (moveEvent: PointerEvent) => {
                 const drag = dragRef.current;
                 if (drag?.pointerId !== moveEvent.pointerId) return;
+
+                if (drag.startedWithMouseButtons && moveEvent.pointerType === 'mouse' && moveEvent.buttons === 0) {
+                    finishDrag(drag);
+                    return;
+                }
 
                 const deltaX = moveEvent.clientX - drag.startClientX;
                 if (!drag.hasDragged) {
@@ -159,6 +176,12 @@ export function useDockDrag({ viewportWidth, sidebarRight, dockWidth, attachedRi
                 finishDrag(drag);
             };
 
+            const handleLostPointerCapture = (captureEvent: PointerEvent) => {
+                const drag = dragRef.current;
+                if (drag?.pointerId !== captureEvent.pointerId) return;
+                finishDrag(drag);
+            };
+
             const handleWindowBlur = () => {
                 const drag = dragRef.current;
                 if (!drag) return;
@@ -169,12 +192,14 @@ export function useDockDrag({ viewportWidth, sidebarRight, dockWidth, attachedRi
             window.addEventListener('pointerup', handleWindowPointerEnd);
             window.addEventListener('pointercancel', handleWindowPointerEnd);
             window.addEventListener('blur', handleWindowBlur);
+            captureTarget.addEventListener('lostpointercapture', handleLostPointerCapture);
 
             cleanupListenersRef.current = () => {
                 window.removeEventListener('pointermove', handleWindowPointerMove);
                 window.removeEventListener('pointerup', handleWindowPointerEnd);
                 window.removeEventListener('pointercancel', handleWindowPointerEnd);
                 window.removeEventListener('blur', handleWindowBlur);
+                captureTarget.removeEventListener('lostpointercapture', handleLostPointerCapture);
             };
         },
         [detachWindowListeners, scheduleSuppressClear, setDockX, setIsDragging],

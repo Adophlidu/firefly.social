@@ -127,6 +127,13 @@ html:has([data-app-shell-wide]) {
     html:has([data-wallet-attached]) [data-snackbar-container='true'] {
         right: calc(385px + 1.5rem);
     }
+
+    /* Replace the standard three-column right aside while Firefly Wallet is attached on the right,
+       preventing clipped AsideSearchBar / sidebar strips across 1280px–1920px. */
+    html:has([data-wallet-attached]) [data-normal-aside] {
+        visibility: hidden;
+        pointer-events: none;
+    }
 }
 
 /* The route progress bar's wrapper ships without a position, so its z-index does nothing. Once done()

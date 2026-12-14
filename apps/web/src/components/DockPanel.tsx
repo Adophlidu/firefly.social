@@ -97,7 +97,7 @@ export const DockPanel = memo(function DockPanel({
         useDockStore.getState().focusPanel(panelId);
     };
 
-    const panelMaxHeight = `min(600px, calc(100dvh - ${bottom + DOCK_EDGE_MARGIN}px))`;
+    const panelMaxHeight = `min(600px, calc(100dvh - var(--mobile-bottom-bar-height, 0px) - ${bottom + DOCK_EDGE_MARGIN}px))`;
 
     return (
         <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[39] h-0 max-md:hidden">

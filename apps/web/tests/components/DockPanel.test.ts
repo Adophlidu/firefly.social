@@ -72,6 +72,7 @@ describe('DockPanel', () => {
         const wrapper = screen.getByRole('region', { name: 'Firefly AI' }).parentElement as HTMLElement;
         expect(wrapper.style.transform).toBe('translateX(642px)');
         expect(wrapper.style.bottom).toContain('92px');
+        expect(wrapper.style.height).toContain('--mobile-bottom-bar-height');
     });
 
     test('records focusPanel when the user interacts with an expanded panel', () => {

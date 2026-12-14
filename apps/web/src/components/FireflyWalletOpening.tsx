@@ -51,7 +51,7 @@ export const FireflyWalletOpening = memo(function FireflyWalletOpening() {
                         : {
                               right: DOCK_EDGE_MARGIN,
                               bottom: `calc(var(--mobile-bottom-bar-height, 0px) + ${DOCK_PANEL_BOTTOM_OFFSET}px)`,
-                              height: `min(600px, calc(100dvh - ${DOCK_PANEL_BOTTOM_OFFSET + DOCK_EDGE_MARGIN}px))`,
+                              height: `min(600px, calc(100dvh - var(--mobile-bottom-bar-height, 0px) - ${DOCK_PANEL_BOTTOM_OFFSET + DOCK_EDGE_MARGIN}px))`,
                           }
                 }
                 className="pointer-events-auto absolute z-50 w-[385px] overflow-hidden rounded-xl border border-line bg-lightBottom pt-14 text-main shadow-lg dark:bg-darkBottom max-md:fixed max-md:inset-x-0 max-md:!bottom-0 max-md:!right-0 max-md:!h-[min(76dvh,680px)] max-md:w-full max-md:max-w-none max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pt-8"

@@ -67,7 +67,7 @@ describe('useDockDrag', () => {
         const dock = screen.getByTestId('dock');
         const walletBtn = screen.getByRole('button', { name: 'Wallet' });
 
-        fireEvent.pointerDown(walletBtn, { button: 0, pointerId: 1, clientX: 1300, clientY: 800 });
+        fireEvent.pointerDown(walletBtn, { button: 0, isPrimary: true, pointerId: 1, clientX: 1300, clientY: 800 });
         fireEvent.pointerMove(dock, { pointerId: 1, clientX: 1295, clientY: 600 });
         fireEvent.pointerUp(dock, { pointerId: 1, clientX: 1295, clientY: 600 });
         fireEvent.click(walletBtn);
@@ -84,7 +84,7 @@ describe('useDockDrag', () => {
         const walletBtn = screen.getByRole('button', { name: 'Wallet' });
 
         // Start at default left = 1264, drag left by 300px -> 964.
-        fireEvent.pointerDown(walletBtn, { button: 0, pointerId: 1, clientX: 1300, clientY: 800 });
+        fireEvent.pointerDown(walletBtn, { button: 0, isPrimary: true, pointerId: 1, clientX: 1300, clientY: 800 });
         fireEvent.pointerMove(dock, { pointerId: 1, clientX: 1000, clientY: 400 });
         expect(dock.getAttribute('data-dragging')).toBe('true');
         expect(dock.getAttribute('data-left')).toBe('964');
@@ -136,7 +136,7 @@ describe('useDockDrag', () => {
         const hasPointerCapture = vi.fn(() => true);
         Object.assign(dock, { setPointerCapture, releasePointerCapture, hasPointerCapture });
 
-        fireEvent.pointerDown(walletBtn, { button: 0, pointerId: 7, clientX: 1300, clientY: 800 });
+        fireEvent.pointerDown(walletBtn, { button: 0, isPrimary: true, pointerId: 7, clientX: 1300, clientY: 800 });
         expect(setPointerCapture).not.toHaveBeenCalled();
 
         fireEvent.pointerMove(dock, { pointerId: 7, clientX: 1200, clientY: 800 });
@@ -148,6 +148,67 @@ describe('useDockDrag', () => {
             window.dispatchEvent(new Event('blur'));
         });
         expect(releasePointerCapture).toHaveBeenCalledWith(7);
+        expect(dock.getAttribute('data-dragging')).toBe('false');
+    });
+
+    test('ignores secondary pointers and never wedges isDragging on re-entrant press, lostpointercapture, or mouse buttons=0', () => {
+        render(createElement(Harness, { onAction: vi.fn() }));
+        const dock = screen.getByTestId('dock');
+        const walletBtn = screen.getByRole('button', { name: 'Wallet' });
+
+        const setPointerCapture = vi.fn();
+        const releasePointerCapture = vi.fn();
+        const hasPointerCapture = vi.fn(() => true);
+        Object.assign(dock, { setPointerCapture, releasePointerCapture, hasPointerCapture });
+
+        // Begin primary drag.
+        fireEvent.pointerDown(walletBtn, { button: 0, isPrimary: true, pointerId: 1, clientX: 1300, clientY: 800 });
+        fireEvent.pointerMove(dock, { pointerId: 1, clientX: 1200, clientY: 800 });
+        expect(dock.getAttribute('data-dragging')).toBe('true');
+
+        // Secondary finger presses and lifts without moving > 5px -> must be ignored, leaving active drag intact.
+        fireEvent.pointerDown(walletBtn, { button: 0, isPrimary: false, pointerId: 2, clientX: 1200, clientY: 800 });
+        fireEvent.pointerUp(dock, { pointerId: 2, clientX: 1200, clientY: 800 });
+        expect(dock.getAttribute('data-dragging')).toBe('true');
+
+        // Re-entrant primary press (e.g. after a missed pointerup) resets prior drag immediately.
+        fireEvent.pointerDown(walletBtn, { button: 0, isPrimary: true, pointerId: 3, clientX: 1200, clientY: 800 });
+        expect(releasePointerCapture).toHaveBeenCalledWith(1);
+        expect(dock.getAttribute('data-dragging')).toBe('false');
+        fireEvent.pointerUp(dock, { pointerId: 3, clientX: 1200, clientY: 800 });
+        expect(dock.getAttribute('data-dragging')).toBe('false');
+
+        // lostpointercapture terminates an active drag cleanly.
+        fireEvent.pointerDown(walletBtn, { button: 0, isPrimary: true, pointerId: 4, clientX: 1200, clientY: 800 });
+        fireEvent.pointerMove(dock, { pointerId: 4, clientX: 1100, clientY: 800 });
+        expect(dock.getAttribute('data-dragging')).toBe('true');
+        act(() => {
+            dock.dispatchEvent(Object.assign(new Event('lostpointercapture'), { pointerId: 4 }));
+        });
+        expect(dock.getAttribute('data-dragging')).toBe('false');
+
+        // Mouse pointermove with buttons === 0 terminates an active drag cleanly.
+        fireEvent.pointerDown(walletBtn, {
+            button: 0,
+            buttons: 1,
+            pointerType: 'mouse',
+            isPrimary: true,
+            pointerId: 5,
+            clientX: 1100,
+            clientY: 800,
+        });
+        fireEvent.pointerMove(dock, { pointerId: 5, pointerType: 'mouse', buttons: 1, clientX: 1000, clientY: 800 });
+        expect(dock.getAttribute('data-dragging')).toBe('true');
+        act(() => {
+            window.dispatchEvent(
+                Object.assign(new Event('pointermove'), {
+                    pointerId: 5,
+                    pointerType: 'mouse',
+                    buttons: 0,
+                    clientX: 980,
+                }),
+            );
+        });
         expect(dock.getAttribute('data-dragging')).toBe('false');
     });
 });
