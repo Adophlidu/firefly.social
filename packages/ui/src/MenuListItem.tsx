@@ -27,7 +27,7 @@ export function MenuListItem({ ref, icon, title, description, trailing, classNam
             className={cn(
                 // min-h-11 matches MenuButton so list and action rows share a 44px touch target.
                 // min-w-0 + truncate on the title keep long labels from collapsing the icon in a sheet.
-                'hover:bg-bg data-[focus]:bg-bg group-focus-visible/menu:data-[focus]:ring-highlight flex min-h-11 w-full min-w-0 cursor-pointer items-center gap-2 px-3 py-2 group-focus-visible/menu:data-[focus]:ring-2 group-focus-visible/menu:data-[focus]:ring-inset',
+                'hover:bg-bg data-[focus]:bg-bg group-[:focus-visible:not([data-pointer])]/menu:data-[focus]:ring-highlight flex min-h-11 w-full min-w-0 cursor-pointer items-center gap-2 px-3 py-2 group-[:focus-visible:not([data-pointer])]/menu:data-[focus]:ring-2 group-[:focus-visible:not([data-pointer])]/menu:data-[focus]:ring-inset',
                 className,
             )}
         >

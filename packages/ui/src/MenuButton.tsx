@@ -26,7 +26,7 @@ export const MenuButton = memo(function MenuButton(props: HTMLProps<HTMLButtonEl
                 {
                     'cursor-not-allowed opacity-50': !!props.disabled,
                     // The tinted background alone is ~1.05:1 on white; the ring makes keyboard focus visible (WCAG 2.4.7).
-                    'hover:bg-bg focus-visible:bg-bg data-[focus]:bg-bg focus-visible:ring-highlight group-focus-visible/menu:data-[focus]:ring-highlight cursor-pointer focus-visible:ring-2 focus-visible:ring-inset group-focus-visible/menu:data-[focus]:ring-2 group-focus-visible/menu:data-[focus]:ring-inset':
+                    'hover:bg-bg focus-visible:bg-bg data-[focus]:bg-bg focus-visible:ring-highlight group-[:focus-visible:not([data-pointer])]/menu:data-[focus]:ring-highlight cursor-pointer focus-visible:ring-2 focus-visible:ring-inset group-[:focus-visible:not([data-pointer])]/menu:data-[focus]:ring-2 group-[:focus-visible:not([data-pointer])]/menu:data-[focus]:ring-inset':
                         !props.disabled,
                 },
                 props.className,
