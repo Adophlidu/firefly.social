@@ -49,6 +49,11 @@ interface SlideState {
 const renderSpan = (chunks: ReactNode) => <span>{chunks}</span>;
 const renderToSpan = (chunks: ReactNode) => <span className="to">{chunks}</span>;
 const renderBold = (chunks: ReactNode) => <b>{chunks}</b>;
+const renderBoldCountUp = (value: number, active: boolean) => () => (
+    <b>
+        <CountUp value={value} active={active} delay={450} />
+    </b>
+);
 
 const data = mockWrapped;
 
@@ -467,8 +472,8 @@ export const SlidePass = memo(function SlidePass({
                 </div>
                 <div className="count-pill a3">
                     {t.rich('pass.count', {
-                        count: <CountUp value={hatPassCount} active={active} delay={450} />,
-                        b: renderBold,
+                        count: hatPassCount,
+                        b: renderBoldCountUp(hatPassCount, active),
                     })}
                 </div>
                 <div className="pass-actions a4">
