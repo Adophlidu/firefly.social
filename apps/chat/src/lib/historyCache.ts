@@ -123,6 +123,13 @@ export async function deleteCachedHistory(sessionId: string): Promise<void> {
     }
 }
 
+/** Records on a cached thread which thread continues it, so a reopen goes there without painting the old one. */
+export async function linkCachedHistory(sessionId: string, continuedBy: string): Promise<void> {
+    const cached = await readCachedHistory(sessionId);
+    if (!cached) return;
+    await writeCachedHistory(sessionId, { ...cached, session: { ...cached.session, continuedBy } });
+}
+
 /** The stream cursor a history ends at; without the agent's `streamIndex`, the line its events cover. */
 export function historyStreamIndex(history: ChatSessionHistory): number {
     return history.streamIndex ?? coveredStreamIndex(history.events);

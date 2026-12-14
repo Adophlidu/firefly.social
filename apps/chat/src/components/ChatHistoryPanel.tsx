@@ -2,12 +2,13 @@
 
 import { ChatHistoryDrawer } from '@dimensiondev/ui/ChatHistoryDrawer';
 import { deleteSandboxFilesForSession } from '@dimensiondev/ui/sandboxFiles';
+import { getKnownThreadChain, hideContinuedThreads, resolveThreadChain } from '@dimensiondev/utils/chatThreads';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from 'next/navigation.js';
-import { memo, useEffect, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 
 import { ChatConfirmModal } from '#/components/ChatConfirmModal.js';
-import { type ChatSessionRow, deleteSession, listSessions, updateSession } from '#/lib/api.js';
+import { type ChatSessionRow, deleteSession, getSession, listSessions, updateSession } from '#/lib/api.js';
 
 // Survives ChatSession remounts (keyed by session id) so reopening History
 // doesn't flash a spinner.
@@ -120,9 +121,13 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
         void updateSession(sessionId, { isPinned }).catch(() => {});
     };
 
+    const shownSessions = useMemo(() => (sessions ? hideContinuedThreads(sessions) : undefined), [sessions]);
+
+    // With the threads it continues, whose rows would otherwise show up in its place.
     const removeSessionLocally = (sessionId: string) => {
         setSessions((current) => {
-            const next = current?.filter((session) => session.sessionId !== sessionId) ?? current;
+            const threads = new Set(getKnownThreadChain(sessionId, current ?? []));
+            const next = current?.filter((session) => !threads.has(session.sessionId)) ?? current;
             cachedSessions = next;
             return next;
         });
@@ -136,18 +141,25 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
         if (!action) return;
 
         const { type, sessionId } = action;
+        // Resolved before any request: deleting a thread removes its link to the earlier one.
+        const chain = resolveThreadChain(sessionId, sessions ?? [], async (id) => (await getSession(id)).session);
+        const requestAll = async (request: (id: string) => Promise<unknown>) => {
+            await Promise.all((await chain).map((id) => request(id)));
+        };
         removeSessionLocally(sessionId);
 
         if (type === 'archive') {
-            void updateSession(sessionId, { isArchived: true }).catch(() => {
+            void requestAll((id) => updateSession(id, { isArchived: true })).catch(() => {
                 // best-effort: the row already left the list; a stale entry reappearing on next open is fine
             });
             onArchive?.(sessionId);
             return;
         }
 
-        void deleteSandboxFilesForSession(sessionId).catch(() => undefined);
-        void deleteSession(sessionId).catch(() => {
+        void requestAll((id) => {
+            void deleteSandboxFilesForSession(id).catch(() => undefined);
+            return deleteSession(id);
+        }).catch(() => {
             // best-effort: the row already left the list; a stale entry reappearing on next open is fine
         });
         if (sessionId === activeSessionId) onNewChat();
@@ -162,7 +174,7 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
                 onClose={onClose}
                 onExited={onExited}
                 onNewChat={onNewChat}
-                sessions={sessions ?? undefined}
+                sessions={shownSessions}
                 error={error}
                 onRetry={handleRetry}
                 hasMore={nextCursor !== undefined}

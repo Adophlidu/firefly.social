@@ -19,6 +19,10 @@ export interface ChatSessionRow {
     readonly createdAt: string;
     readonly updatedAt: string;
     readonly modelId?: string | null;
+    /** The thread this one continues. Optional until every agent deploy serves it, like the next one. */
+    readonly continuedFrom?: string | null;
+    /** The thread that continues this one. */
+    readonly continuedBy?: string | null;
 }
 
 export interface ChatSessionHistory {
@@ -132,6 +136,26 @@ export async function waitForSessionTitle(sessionId: string, signal?: AbortSigna
         const { session } = await getSessionHistory(sessionId);
         return session.title;
     }
+}
+
+/** One thread's row, without its events. */
+export function getSession(sessionId: string): Promise<{ session: ChatSessionRow }> {
+    return apiFetch(`/api/sessions/${encodeURIComponent(sessionId)}`);
+}
+
+export interface ContinueSessionResult {
+    /** The thread that takes the next message. */
+    readonly sessionId: string;
+    /** False when the thread had been continued before, e.g. in another tab. */
+    readonly created: boolean;
+}
+
+/**
+ * Opens the thread that goes on from one that no longer takes messages. The
+ * agent reads the old thread's text on the new one's first turn. Idempotent.
+ */
+export function continueSession(sessionId: string): Promise<ContinueSessionResult> {
+    return apiFetch(`/api/sessions/${encodeURIComponent(sessionId)}/continue`, { method: 'POST' });
 }
 
 export function updateSession(

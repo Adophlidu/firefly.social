@@ -39,6 +39,8 @@ export interface ChatSessionRow {
     readonly updatedAt: string;
     readonly continuationToken?: string;
     readonly modelId?: string | null;
+    /** The thread this one continues. Optional until every agent deploy serves it. */
+    readonly continuedFrom?: string | null;
 }
 
 type ApiResult<T> = { ok: true } & T;
@@ -104,6 +106,11 @@ export function listChatSessions(options?: {
     if (options?.cursor) params.set('cursor', options.cursor);
     const query = params.toString();
     return apiFetch(`/sessions${query ? `?${query}` : ''}`);
+}
+
+/** One thread's row. */
+export function getChatSession(sessionId: string): Promise<{ session: ChatSessionRow }> {
+    return apiFetch(`/sessions/${sessionId}`);
 }
 
 export function updateChatSession(

@@ -103,6 +103,24 @@ describe('ChatArchivedSessions', () => {
         ).toEqual(['b']);
     });
 
+    test('shows a continued conversation once and deletes its earlier threads with it', async () => {
+        listChatSessions.mockResolvedValue({
+            sessions: [{ ...row('b', 'Now'), continuedFrom: 'a' }, row('a', 'Before'), row('c', 'Other')],
+        });
+        deleteChatSession.mockResolvedValue({});
+        renderSessions();
+
+        await screen.findByRole('button', { name: 'Now' });
+        expect(screen.queryByRole('button', { name: 'Before' })).toBeNull();
+        fireEvent.click(screen.getAllByRole('button', { name: 'Delete' })[0]!);
+
+        await waitFor(() => expect(deleteChatSession).toHaveBeenCalledTimes(2));
+        expect(deleteChatSession.mock.calls.map(([id]) => id)).toEqual(['b', 'a']);
+        await waitFor(() => expect(screen.queryByRole('button', { name: 'Now' })).toBeNull());
+        expect(screen.queryByRole('button', { name: 'Before' })).toBeNull();
+        expect(screen.getByRole('button', { name: 'Other' })).toBeTruthy();
+    });
+
     test('shows the empty state', async () => {
         listChatSessions.mockResolvedValue({ sessions: [] });
         renderSessions();

@@ -2076,6 +2076,9 @@ msgstr "在區塊瀏覽器查看"
 msgid "Perps Markets"
 msgstr "永續合約市場"
 
+msgid "Send a message to pick this chat back up."
+msgstr "傳送一則訊息即可繼續此聊天。"
+
 msgid "The subcategories under Sports in Firefly prediction markets."
 msgstr "Firefly 預測市場體育分類下的子分類。"
 

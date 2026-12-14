@@ -3,20 +3,21 @@ import type { SessionStreamEvent } from 'eve/client';
 
 import { clearCommandMessageId } from '#/lib/clearCommand.js';
 import { compactCommandMessageId } from '#/lib/compactCommand.js';
+import { tagId } from '#/lib/threadSegments.js';
 
 const DAY_MS = 86_400_000;
 const USER_ID_SUFFIX = ':user';
-const OPTIMISTIC_ID_PREFIX = 'optimistic:';
 
 /**
  * When each confirmed user message reached the server, keyed by message id.
  * eve names a consumed message `<deliveryId>:user`, but one this tab sent
  * keeps its optimistic id, so those are timed by their turn. Session command
- * rows are timed by their context change.
+ * rows are timed by their context change. `tag` is the one the messages' ids carry.
  */
 export function collectUserMessageTimes(
     events: readonly SessionStreamEvent[] | undefined,
     messages: readonly ChatMessage[],
+    tag: string | null = null,
 ): Map<string, number> {
     const byDelivery = new Map<string, number>();
     const byTurn = new Map<string, number>();
@@ -26,24 +27,22 @@ export function collectUserMessageTimes(
         const time = Date.parse(event.meta.at);
         if (!Number.isFinite(time)) continue;
         if (event.type === 'context.settled') {
-            if (event.data.kind === 'clear') times.set(clearCommandMessageId(event.data.changeId), time);
-            else if (event.data.kind === 'compaction') times.set(compactCommandMessageId(event.data.changeId), time);
+            if (event.data.kind === 'clear') {
+                times.set(tagId(clearCommandMessageId(event.data.changeId), tag), time);
+            } else if (event.data.kind === 'compaction') {
+                times.set(tagId(compactCommandMessageId(event.data.changeId), tag), time);
+            }
             continue;
         }
-        byDelivery.set(event.data.deliveryId, time);
-        if (!byTurn.has(event.data.turnId)) byTurn.set(event.data.turnId, time);
+        byDelivery.set(tagId(`${event.data.deliveryId}${USER_ID_SUFFIX}`, tag), time);
+        const turnId = tagId(event.data.turnId, tag);
+        if (!byTurn.has(turnId)) byTurn.set(turnId, time);
     }
 
     for (const message of messages) {
         if (message.role !== 'user' || times.has(message.id)) continue;
-        const deliveryId =
-            message.id.endsWith(USER_ID_SUFFIX) && !message.id.startsWith(OPTIMISTIC_ID_PREFIX)
-                ? message.id.slice(0, -USER_ID_SUFFIX.length)
-                : undefined;
         const turnId = message.metadata?.turnId;
-        const time =
-            (deliveryId === undefined ? undefined : byDelivery.get(deliveryId)) ??
-            (turnId === undefined ? undefined : byTurn.get(turnId));
+        const time = byDelivery.get(message.id) ?? (turnId === undefined ? undefined : byTurn.get(turnId));
         if (time !== undefined) times.set(message.id, time);
     }
 
@@ -51,7 +50,10 @@ export function collectUserMessageTimes(
 }
 
 /** When each turn's reply settled: its `turn.settled`, or its latest finished text while it runs. */
-export function collectTurnEndTimes(events: readonly SessionStreamEvent[] | undefined): Map<string, number> {
+export function collectTurnEndTimes(
+    events: readonly SessionStreamEvent[] | undefined,
+    tag: string | null = null,
+): Map<string, number> {
     const times = new Map<string, number>();
     for (const event of events ?? []) {
         let turnId: string | undefined;
@@ -59,7 +61,7 @@ export function collectTurnEndTimes(events: readonly SessionStreamEvent[] | unde
         else if (event.type === 'content.completed' && event.data.kind === 'text') turnId = event.scope?.turnId;
         if (turnId === undefined) continue;
         const time = Date.parse(event.meta.at);
-        if (Number.isFinite(time)) times.set(turnId, time);
+        if (Number.isFinite(time)) times.set(tagId(turnId, tag), time);
     }
 
     return times;

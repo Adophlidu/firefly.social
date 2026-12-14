@@ -1,6 +1,6 @@
 'use client';
 
-import { IS_PRODUCTION } from '@dimensiondev/constants';
+import { EMPTY_LIST, IS_PRODUCTION } from '@dimensiondev/constants';
 import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
@@ -33,7 +33,7 @@ import { StarterPromptList } from '#/components/StarterPromptList.js';
 import { StarterPrompts } from '#/components/StarterPrompts.js';
 import { CHAT_BASE_PATH } from '#/constants.js';
 import { useAiUsage } from '#/hooks/useAiUsage.js';
-import { useChatAgent } from '#/hooks/useChatAgent.js';
+import { type ContinuedThread, useChatAgent } from '#/hooks/useChatAgent.js';
 import { useComposerState } from '#/hooks/useComposerState.js';
 import { useEffectiveSessionId } from '#/hooks/useEffectiveSessionId.js';
 import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
@@ -60,8 +60,8 @@ import {
     type ChatAttachmentDraft,
     hasUnfinishedChatAttachment,
 } from '#/lib/chatAttachments.js';
-import { setPendingOptimisticUserTurn } from '#/lib/chatMessages.js';
 import { getComposerDraftKey, writeComposerTextDraft } from '#/lib/composerDraft.js';
+import { linkCachedHistory } from '#/lib/historyCache.js';
 import {
     isEmbedded,
     isHostComposeMessage,
@@ -80,6 +80,7 @@ import {
     requestHostOpenSettings,
     requestHostPagePromptSelected,
     requestHostSessionAction,
+    requestHostSessionsChanged,
     requestHostStreamingStatus,
 } from '#/lib/iframeBridge.js';
 import { blankChatPath, isCommandHiddenInIncognito } from '#/lib/incognito.js';
@@ -94,12 +95,15 @@ import { isTelegramSession } from '#/lib/sessionChannel.js';
 import { isSessionEndedError } from '#/lib/sessionEnded.js';
 import { hasFinishedShareableTurn } from '#/lib/shareableTurns.js';
 import { createStreamingTransitionReporter } from '#/lib/streamingTransitions.js';
+import { moveThreadFlags } from '#/lib/threadContinuation.js';
 import { findTrailingTurnFailure, turnFailureError } from '#/lib/turnFailure.js';
 import { shouldNotifyOnTurnEnd } from '#/lib/turnSummary.js';
 
 interface ChatSessionProps {
     sessionId: string | null;
     initialData: ChatSessionHistory | null;
+    /** The threads `initialData` continues, oldest first; shown above it as one conversation. */
+    earlierData: readonly ChatSessionHistory[];
     /** A fresh `/history` that extends a cached `initialData`; its metadata is applied in place. */
     latestData: ChatSessionHistory | null;
     /**
@@ -128,7 +132,10 @@ interface ChatSessionProps {
     isFullscreen: boolean;
     /** Remount this blank chat when Next still thinks we are on `/`. */
     onResetBlankChat: () => void;
-    /** A blank chat got its id from the first stream; called before the URL mirrors it. */
+    /**
+     * This mount is now showing another thread id: a blank chat got its own, or an ended thread went on in a
+     * new session. Called before the URL mirrors it.
+     */
     onSessionAssigned: (sessionId: string) => void;
     /** `latestData` has turns this mount never resumed into; remount from it. */
     onOutdated: () => void;
@@ -144,6 +151,7 @@ interface ChatSessionProps {
 export function ChatSession({
     sessionId,
     initialData,
+    earlierData,
     latestData,
     isHistoryUnconfirmed,
     initialEmbedded,
@@ -221,13 +229,27 @@ export function ChatSession({
         [enqueueSnackbar, t],
     );
 
+    // The lists drop the old thread for the new one, which the agent lists once its first message is stored.
+    const isNewInListsRef = useRef(false);
+    const handleContinued = useCallback(({ from, to, created }: ContinuedThread) => {
+        void linkCachedHistory(from, to);
+        isNewInListsRef.current = true;
+        // Best effort: on failure the thread only loses its pin and bookmark.
+        if (created) void moveThreadFlags(from, to).catch(() => {});
+    }, []);
+
     const {
         agent,
         messages,
+        earlier,
+        tag,
+        mountedHistory,
+        resolveTurn,
         view,
         isAgentSettled,
         mountedStreamIndex,
-        isSessionEnded: isAgentSessionEnded,
+        isSessionEnded,
+        isContinuable,
         isSessionEndedRef,
         noteSessionEnded,
         send,
@@ -244,11 +266,13 @@ export function ChatSession({
         pendingQuestionRef,
     } = useChatAgent({
         initialData,
+        earlierData,
         latestData,
         isIncognito,
         selectedModelId,
         onOutdated,
         onError: handleAgentError,
+        onContinued: handleContinued,
     });
     const effectiveSessionId = useEffectiveSessionId({
         sessionId,
@@ -281,19 +305,26 @@ export function ChatSession({
         submitFeedbackComment,
     } = useSessionMetadata({
         initialData,
+        earlierData,
         latestData,
         sessionId: effectiveSessionId,
         isIncognito,
         isBusy,
         canBookmark: canShare,
+        resolveTurn,
     });
     const isReadOnly = isArchived || isTelegram;
-    const { shareBusy, shareSession, shareTurn } = useShareLink({ sessionId: effectiveSessionId, canShare });
+    const { shareBusy, shareSession, shareTurn } = useShareLink({
+        sessionId: effectiveSessionId,
+        canShare,
+        resolveTurn,
+    });
 
     const { markSuperseded } = useHistoryCacheSync({
-        initialData,
-        latestData,
+        initialData: mountedHistory,
+        latestData: latestData?.session.sessionId === agent.session?.sessionId ? latestData : null,
         isSettled: isAgentSettled,
+        tag,
         mountedStreamIndex,
         cursor: agent.session,
         events: agent.events,
@@ -348,19 +379,29 @@ export function ChatSession({
                 : turnFailureError({ code: failureCode, message: failureMessage }),
         [failureTurnId, failureCode, failureMessage],
     );
-    const displayError = agent.error ?? streamError ?? turnFailure;
-    // The session can no longer take requests; the thread stays readable and a notice says so.
-    const isSessionEnded = isAgentSessionEnded || isSessionEndedError(streamError);
-    isSessionEndedRef.current = isSessionEnded;
+    // The next message goes on in a new session, so the old one having ended is nothing to report.
+    const displayError = (isContinuable ? undefined : agent.error) ?? streamError ?? turnFailure;
+    /** Explains a refused answer or command. Returns whether the session having ended was why. */
+    const handleRefused = useCallback(
+        (error: unknown) => {
+            if (!noteSessionEnded(error)) return false;
+            // Otherwise the ended notice explains it.
+            if (!isSessionEndedRef.current) {
+                enqueueSnackbar(t`Send a message to pick this chat back up.`, { variant: 'info' });
+            }
+            return true;
+        },
+        [noteSessionEnded, isSessionEndedRef, enqueueSnackbar, t],
+    );
     const { visibleMessages, hideRegenerated, unhideRegenerated, compactThread, clearThread } = useThreadProjection(
         messages,
-        noteSessionEnded,
+        handleRefused,
     );
     const visibleMessagesRef = useRef(visibleMessages);
     visibleMessagesRef.current = visibleMessages;
     const liveThread = useMemo(
-        () => ({ events: streamEvents, messages: visibleMessages }),
-        [streamEvents, visibleMessages],
+        () => ({ events: streamEvents, messages: visibleMessages, earlier, tag }),
+        [streamEvents, visibleMessages, earlier, tag],
     );
     const displayThread = useRafCoalescedValue(liveThread, isBusy);
     const displayMessages = displayThread.messages;
@@ -391,6 +432,10 @@ export function ChatSession({
         if (!previousBusy && isBusy) turnArmedRef.current = true;
         if (!shouldNotifyOnTurnEnd(turnArmedRef.current, previousBusy, isBusy)) return;
         turnArmedRef.current = false;
+        if (isNewInListsRef.current) {
+            isNewInListsRef.current = false;
+            requestHostSessionsChanged();
+        }
         if (!isReadOnly) checkUsageOnTurnComplete();
     }, [isBusy, isReadOnly, checkUsageOnTurnComplete]);
     // Every path that starts a stream checks this, not just the locked composer.
@@ -411,8 +456,10 @@ export function ChatSession({
     // has no host to ask, so it keeps this app's own ChatHistoryPanel.
     const openHistory = embedded ? requestHostOpenHistory : () => setIsHistoryOpen(true);
 
+    // A blank chat keeps its draft under its own key; a thread that went on in a new session takes it along.
+    const draftSessionId = sessionId === null ? null : effectiveSessionId;
     const composer = useComposerState({
-        sessionId,
+        sessionId: draftSessionId,
         draftEnabled: !isReadOnly && !isIncognito,
         isIncognito,
         textareaRef,
@@ -430,25 +477,30 @@ export function ChatSession({
         restore: restoreComposerDraft,
     } = composer;
 
+    // The ended notice explains a session that cannot go on; the rest (the new session did not open) shows
+    // under the thread, where eve's own errors already do.
+    const reportSendFailure = useCallback((error: unknown) => {
+        if (isSessionEndedError(error)) return;
+        setStreamError(error instanceof Error ? error : new Error(String(error)));
+    }, []);
+
     const dispatchSend = useCallback(
         (text: string, files: readonly ChatAttachmentDraft[]) => {
             if (quotaBlockRef.current || isSessionEndedRef.current) return;
             outgoingRef.current = true;
             isBusyRef.current = true;
             setStreamError(null);
-            setPendingOptimisticUserTurn(
-                files.length
-                    ? {
-                          text,
-                          files: files.map((file) => ({
-                              mediaType: file.mediaType,
-                              url: file.previewUrl,
-                              filename: file.filename,
-                              size: file.size,
-                          })),
-                      }
-                    : null,
-            );
+            const optimistic = files.length
+                ? {
+                      text,
+                      files: files.map((file) => ({
+                          mediaType: file.mediaType,
+                          url: file.previewUrl,
+                          filename: file.filename,
+                          size: file.size,
+                      })),
+                  }
+                : null;
             // Queue, not steer: a send that races the end of a turn waits for
             // it instead of being folded in. A turn waiting on the person is
             // the exception — the hook accepts only steer while a turn is open,
@@ -456,20 +508,21 @@ export function ChatSession({
             void Promise.resolve()
                 .then(() =>
                     // The files are in the library by now; the turn carries their content URLs.
-                    send(files.length ? buildAttachmentUserContent(text, files) : text, {
-                        turnPolicy: isWaitingOnInputRef.current ? 'steer' : 'queue',
-                    }),
+                    send(
+                        files.length ? buildAttachmentUserContent(text, files) : text,
+                        { turnPolicy: isWaitingOnInputRef.current ? 'steer' : 'queue' },
+                        optimistic,
+                    ),
                 )
                 .catch((error: unknown) => {
                     outgoingRef.current = false;
                     isBusyRef.current = false;
-                    setPendingOptimisticUserTurn(null);
-                    noteSessionEnded(error);
+                    reportSendFailure(error);
                     // Back in the composer, so nothing typed is lost.
                     restoreComposerDraft(text, files);
                 });
         },
-        [send, restoreComposerDraft, isSessionEndedRef, noteSessionEnded],
+        [send, restoreComposerDraft, isSessionEndedRef, reportSendFailure],
     );
 
     // Once the agent reports the turn, regenerate no longer needs this latch.
@@ -509,7 +562,7 @@ export function ChatSession({
         if (isBusyRef.current) return;
         // Saved now, not after the draft debounce, so a remount restores it.
         if (isHistoryUnconfirmedRef.current) {
-            writeComposerTextDraft(getComposerDraftKey(sessionId), { text: value, quote, contextCard });
+            writeComposerTextDraft(getComposerDraftKey(draftSessionId), { text: value, quote, contextCard });
             setHeldSend({ followup: null });
             return;
         }
@@ -604,6 +657,7 @@ export function ChatSession({
             // Answering resumes the turn, which streams.
             if (quotaBlockRef.current || isSessionEndedRef.current) return;
             setStreamError(null);
+            const question = pendingQuestionRef.current;
             void respond([
                 {
                     interactionId: response.requestId,
@@ -614,11 +668,19 @@ export function ChatSession({
                 // Remembered only once eve took it: a refused answer leaves the card answerable.
                 () => rememberInputResponse(response),
                 (error: unknown) => {
+                    // The question closed with its session; its answer still reads as a message in the next one.
+                    if (question?.requestId === response.requestId && noteSessionEnded(error)) {
+                        const option = question.options?.find(({ id }) => id === response.optionId);
+                        const text = response.text ?? option?.label;
+                        if (text) dispatchSend(text, EMPTY_LIST);
+                        return;
+                    }
+                    if (handleRefused(error)) return;
                     setStreamError(error instanceof Error ? error : new Error(String(error)));
                 },
             );
         },
-        [respond, isSessionEndedRef],
+        [respond, isSessionEndedRef, pendingQuestionRef, noteSessionEnded, dispatchSend, handleRefused],
     );
 
     // A quiet resume shows the reply as idle, so a click then waits for it to settle.
@@ -638,38 +700,32 @@ export function ChatSession({
             if (isQuietResumeRef.current) setReloadQueued(true);
             return;
         }
-        const session = effectiveSessionId;
         const turn = getRegenerateTurn(visibleMessagesRef.current);
         if (!turn) return;
+        const replaced = turn.turnId ? resolveTurn(turn.turnId) : null;
         outgoingRef.current = true;
         isBusyRef.current = true;
         setStreamError(null);
-        setPendingOptimisticUserTurn(turn.files.length ? { text: turn.text, files: turn.files } : null);
         hideRegenerated(turn.hiddenIds);
-        void send(turn.message, { turnPolicy: 'queue', clientContext: REGENERATE_CLIENT_CONTEXT }).then(
+        void send(
+            turn.message,
+            { turnPolicy: 'queue', clientContext: REGENERATE_CLIENT_CONTEXT },
+            turn.files.length ? { text: turn.text, files: turn.files } : null,
+        ).then(
             () => {
-                if (!session || !turn.turnId) return;
-                markSuperseded(turn.turnId);
+                if (!replaced) return;
+                markSuperseded(replaced);
                 // Best effort: on failure the old turn only reappears after a reload.
-                void supersedeTurn(session, turn.turnId).catch(() => {});
+                void supersedeTurn(replaced.sessionId, replaced.turnId).catch(() => {});
             },
             (error: unknown) => {
                 outgoingRef.current = false;
                 isBusyRef.current = false;
-                setPendingOptimisticUserTurn(null);
                 unhideRegenerated(turn.hiddenIds);
-                noteSessionEnded(error);
+                reportSendFailure(error);
             },
         );
-    }, [
-        effectiveSessionId,
-        send,
-        hideRegenerated,
-        unhideRegenerated,
-        markSuperseded,
-        isSessionEndedRef,
-        noteSessionEnded,
-    ]);
+    }, [send, resolveTurn, hideRegenerated, unhideRegenerated, markSuperseded, isSessionEndedRef, reportSendFailure]);
 
     useEffect(() => {
         if (!reloadQueued || isSendBlocked || isHistoryUnconfirmed) return;
@@ -864,6 +920,8 @@ export function ChatSession({
                     <MessageList
                         messages={displayMessages}
                         events={displayThread.events}
+                        earlier={displayThread.earlier}
+                        tag={displayThread.tag}
                         status={displayStatus}
                         // Quota failures are explained by the notice in the composer's place.
                         error={quotaErrorBlock || isSessionEnded ? undefined : displayError}

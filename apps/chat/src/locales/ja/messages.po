@@ -2076,6 +2076,9 @@ msgstr "エクスプローラーで表示"
 msgid "Perps Markets"
 msgstr "無期限先物マーケット"
 
+msgid "Send a message to pick this chat back up."
+msgstr "メッセージを送信すると、このチャットを再開できます。"
+
 msgid "The subcategories under Sports in Firefly prediction markets."
 msgstr "Firefly 予測マーケットのスポーツ配下のサブカテゴリ。"
 

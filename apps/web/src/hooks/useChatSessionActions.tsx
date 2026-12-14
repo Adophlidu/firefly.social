@@ -8,6 +8,8 @@ import {
     CHAT_BOOKMARKED_SESSIONS_QUERY_KEY,
     CHAT_SESSIONS_QUERY_KEY,
     type ChatSessionsInfiniteData,
+    forEachChatThread,
+    getListedChatThreads,
     mapChatSessionsPages,
 } from '#/hooks/useChatSessions.js';
 import { type ChatSessionRow, deleteChatSession, updateChatSession } from '#/libs/ChatSessionsApi.js';
@@ -32,6 +34,12 @@ export function useChatSessionActions({ activeSessionId, onArchive, onNewChat }:
         }
     };
 
+    // With the threads it continues, whose rows would otherwise show up in its place.
+    const removeSession = (sessionId: string) => {
+        const threads = getListedChatThreads(queryClient, sessionId);
+        patchSessions((s) => (threads.has(s.sessionId) ? null : s));
+    };
+
     const archiveSession = (sessionId: string) => {
         void (async () => {
             const confirmed = await openAndWaitForCloseConfirmModal({
@@ -47,9 +55,12 @@ export function useChatSessionActions({ activeSessionId, onArchive, onNewChat }:
             });
             if (!confirmed) return;
 
-            patchSessions((s) => (s.sessionId === sessionId ? null : s));
+            const requests = forEachChatThread(queryClient, sessionId, (id) =>
+                updateChatSession(id, { isArchived: true }),
+            );
+            removeSession(sessionId);
             // Refetch the Settings archived list once the PATCH lands.
-            void updateChatSession(sessionId, { isArchived: true })
+            void requests
                 .catch(() => {
                     // best-effort: the row already left the list; a stale entry reappearing on next open is fine
                 })
@@ -75,9 +86,12 @@ export function useChatSessionActions({ activeSessionId, onArchive, onNewChat }:
             });
             if (!confirmed) return;
 
-            patchSessions((s) => (s.sessionId === sessionId ? null : s));
-            void deleteSandboxFilesForSession(sessionId).catch(() => undefined);
-            void deleteChatSession(sessionId).catch(() => {
+            const requests = forEachChatThread(queryClient, sessionId, (id) => {
+                void deleteSandboxFilesForSession(id).catch(() => undefined);
+                return deleteChatSession(id);
+            });
+            removeSession(sessionId);
+            void requests.catch(() => {
                 // best-effort: the row already left the list; a stale entry reappearing on next open is fine
             });
             if (sessionId === activeSessionId) onNewChat();

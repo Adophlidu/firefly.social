@@ -1,5 +1,6 @@
 'use client';
 
+import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
@@ -30,6 +31,7 @@ import {
     requestHostSessionSwitchReady,
 } from '#/lib/iframeBridge.js';
 import { blankChatPath, hasIncognitoParam } from '#/lib/incognito.js';
+import { loadEarlierThreads } from '#/lib/threadContinuation.js';
 
 // A hung `/history` must not hold a cached mount's sends forever.
 const CONFIRM_TIMEOUT_MS = 10_000;
@@ -39,6 +41,8 @@ const THREAD_FADE_MS = 150;
 interface LoadedSession {
     sessionId: string | null;
     history: ChatSessionHistory | null;
+    /** The threads `history` continues, oldest first. */
+    earlier?: readonly ChatSessionHistory[];
     /** `history` came from the local cache. */
     fromCache?: boolean;
     /** The fresh `/history` that confirmed a cached mount; only its metadata is applied. */
@@ -133,11 +137,14 @@ export function ChatPage({
     // A settled mount does not resume, so newer turns arrive only with `latest`.
     const handleOutdated = useCallback(() => {
         setLoaded((prev) =>
-            prev?.sessionId && prev.latest ? { sessionId: prev.sessionId, history: prev.latest, replaced: true } : prev,
+            prev?.sessionId && prev.latest
+                ? { sessionId: prev.sessionId, history: prev.latest, earlier: prev.earlier, replaced: true }
+                : prev,
         );
     }, []);
-    // Id a blank chat got from its first stream; the URL mirrors it, but that
-    // live ChatSession is already showing the thread and must not remount.
+    // Id the mounted ChatSession moved to: a blank chat got one from its first stream, or an ended
+    // thread went on in a new session. The URL mirrors it, but that live ChatSession is already
+    // showing the thread and must not remount.
     const adoptedSessionIdRef = useRef<string | null>(null);
 
     // Embedded: the host's drawer switches threads here instead of reloading this frame.
@@ -178,31 +185,53 @@ export function ChatPage({
         // Left mid-turn: the cache predates that turn, so don't paint it. Its
         // cursor is still the line the new turn continues from.
         const skipCache = wasLeftMidTurn(sessionId);
+        // A thread that was continued opens where the conversation now stands.
+        const followContinuation = ({ session }: ChatSessionHistory) => {
+            if (!session.continuedBy) return false;
+            window.history.replaceState(null, '', threadPath(CHAT_BASE_PATH, session.continuedBy, { embedded, mini }));
+            return true;
+        };
         void (async () => {
             const cached = await readCachedHistory(sessionId);
-            if (cancelled) return;
+            if (cancelled || (cached && followContinuation(cached))) return;
             const reusable = cached && !isOpenTurnHistory(cached) ? cached : null;
             if (cached && !reusable) void deleteCachedHistory(sessionId);
+            const requestedFrom = reusable ? cachedHistoryCursor(reusable) : undefined;
+            const pending = getSessionHistory(sessionId, requestedFrom);
+            // Awaited below, after what the cache needs; a failure meanwhile is not unhandled.
+            pending.catch(() => {});
+            const cachedEarlier = reusable ? await loadEarlierThreads(reusable.session) : [];
+            if (cancelled) return;
             if (!skipCache && reusable) {
                 shownFromCache = true;
                 setNotFound(false);
-                setLoaded({ sessionId, history: reusable, fromCache: true, unconfirmed: true });
+                setLoaded({
+                    sessionId,
+                    history: reusable,
+                    earlier: cachedEarlier,
+                    fromCache: true,
+                    unconfirmed: true,
+                });
                 confirmTimer = window.setTimeout(releaseUnconfirmed, CONFIRM_TIMEOUT_MS);
             }
-            const requestedFrom = reusable ? cachedHistoryCursor(reusable) : undefined;
             try {
-                const page = await getSessionHistory(sessionId, requestedFrom);
+                const page = await pending;
                 window.clearTimeout(confirmTimer);
                 const data =
                     reusable && requestedFrom !== undefined ? mergeHistoryPage(reusable, page, requestedFrom) : page;
                 void writeCachedHistory(sessionId, data);
+                if (cancelled || followContinuation(data)) return;
+                const earlier =
+                    reusable && reusable.session.continuedFrom === data.session.continuedFrom
+                        ? cachedEarlier
+                        : await loadEarlierThreads(data.session);
                 if (cancelled) return;
                 setLoaded((prev) => {
                     if (prev?.sessionId !== sessionId || !prev.fromCache || !prev.history) {
-                        return { sessionId, history: data };
+                        return { sessionId, history: data, earlier };
                     }
                     return freshHistoryReplacesCache(prev.history, data)
-                        ? { sessionId, history: data, replaced: true }
+                        ? { sessionId, history: data, earlier, replaced: true }
                         : { ...prev, latest: data, unconfirmed: false };
                 });
             } catch (error: unknown) {
@@ -221,7 +250,13 @@ export function ChatPage({
                 // reopen did not paint it, but it is still the settled prefix.
                 if (!isMissing && reusable) {
                     setNotFound(false);
-                    setLoaded({ sessionId, history: reusable, fromCache: true, unconfirmed: false });
+                    setLoaded({
+                        sessionId,
+                        history: reusable,
+                        earlier: cachedEarlier,
+                        fromCache: true,
+                        unconfirmed: false,
+                    });
                     return;
                 }
                 // Without a cache, a failed fetch lands on the friendly empty state,
@@ -233,14 +268,12 @@ export function ChatPage({
             cancelled = true;
             window.clearTimeout(confirmTimer);
         };
-    }, [sessionId]);
+    }, [sessionId, embedded, mini]);
 
-    // `loaded` for the thread in the URL, or null while it is still loading. A blank
-    // chat whose adopted id the URL now mirrors is still current.
+    // `loaded` for the thread in the URL, or null while it is still loading. A mount whose
+    // adopted id the URL now mirrors is still current.
     const isLoadedCurrent =
-        !!loaded &&
-        (loaded.sessionId === sessionId ||
-            (loaded.sessionId === null && !!sessionId && sessionId === adoptedSessionIdRef.current));
+        !!loaded && (loaded.sessionId === sessionId || (!!sessionId && sessionId === adoptedSessionIdRef.current));
     const target = isLoadedCurrent ? loaded : null;
 
     // Switching threads fades the old one out right away. A thread that is ready by
@@ -293,6 +326,7 @@ export function ChatPage({
                     }
                     sessionId={shown.sessionId}
                     initialData={shown.history}
+                    earlierData={shown.earlier ?? EMPTY_LIST}
                     latestData={shown.latest ?? null}
                     isHistoryUnconfirmed={shown.unconfirmed === true}
                     initialEmbedded={embedded}

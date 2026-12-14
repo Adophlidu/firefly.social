@@ -2,6 +2,7 @@
 
 import '@dimensiondev/ui/ThinkingIndicator.css';
 
+import { EMPTY_LIST } from '@dimensiondev/constants';
 import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
@@ -49,6 +50,7 @@ import {
 import { findQuoteSourceRange, getRangeLineRects, type HighlightRect } from '#/lib/quoteSource.js';
 import { riseToBottom } from '#/lib/scrollRise.js';
 import { toActivityEvents } from '#/lib/sessionEvents.js';
+import type { ThreadSegment } from '#/lib/threadSegments.js';
 import {
     collectTurnEndTimes,
     collectUserMessageTimes,
@@ -70,6 +72,10 @@ interface MessageListProps {
     messages: readonly ChatMessage[];
     /** The session's raw stream events, for reply and message times and activity timing. */
     events?: readonly SessionStreamEvent[];
+    /** The sessions this thread went through before the live one; `messages` includes theirs. */
+    earlier?: readonly ThreadSegment[];
+    /** The tag the live session's ids carry in `messages`. */
+    tag?: string | null;
     status: AgentTurnStatus;
     /** Last agent/resume failure to pin under the thread. Ignored while a turn is in flight. */
     error?: Error;
@@ -130,6 +136,8 @@ function latestTurnAnchor(userMessage: Element) {
 export const MessageList = memo(function MessageList({
     messages,
     events,
+    earlier = EMPTY_LIST,
+    tag = null,
     status,
     error,
     onRespond,
@@ -484,7 +492,7 @@ export const MessageList = memo(function MessageList({
     useLayoutEffect(() => {
         reserveActiveRef.current = false;
         syncReserve();
-    }, [sessionId, syncReserve]);
+    }, [syncReserve]);
 
     // ResizeObserver misses some stream steps — a finished tool row is the same
     // height as a running one, then tokens appear below the fold. Pin on each
@@ -503,8 +511,33 @@ export const MessageList = memo(function MessageList({
         return -1;
     }, [messages]);
 
-    const userMessageTimes = useMemo(() => collectUserMessageTimes(events, messages), [events, messages]);
-    const activityEvents = useMemo(() => toActivityEvents(events, messages), [events, messages]);
+    const earlierIds = useMemo(
+        () => new Set(earlier.flatMap((segment) => segment.messages.map((message) => message.id))),
+        [earlier],
+    );
+    const liveMessages = useMemo(
+        () => (earlierIds.size ? messages.filter((message) => !earlierIds.has(message.id)) : messages),
+        [earlierIds, messages],
+    );
+    // Each session's events are read with its own messages: both count turns and parts from zero.
+    const earlierTimes = useMemo(
+        () => ({
+            messages: earlier.flatMap((segment) => [
+                ...collectUserMessageTimes(segment.events, segment.messages, segment.tag),
+            ]),
+            turnEnds: earlier.flatMap((segment) => [...collectTurnEndTimes(segment.events, segment.tag)]),
+            activity: earlier.flatMap((segment) => toActivityEvents(segment.events, segment.messages)),
+        }),
+        [earlier],
+    );
+    const userMessageTimes = useMemo(
+        () => new Map([...earlierTimes.messages, ...collectUserMessageTimes(events, liveMessages, tag)]),
+        [earlierTimes, events, liveMessages, tag],
+    );
+    const activityEvents = useMemo(
+        () => [...earlierTimes.activity, ...toActivityEvents(events, liveMessages)],
+        [earlierTimes, events, liveMessages],
+    );
     const { separators, now } = useMemo(() => {
         const now = Date.now();
         return {
@@ -515,7 +548,10 @@ export const MessageList = memo(function MessageList({
         };
     }, [messages, userMessageTimes, showTodayTimeSeparators]);
 
-    const turnEndTimes = useMemo(() => collectTurnEndTimes(events), [events]);
+    const turnEndTimes = useMemo(
+        () => new Map([...earlierTimes.turnEnds, ...collectTurnEndTimes(events, tag)]),
+        [earlierTimes, events, tag],
+    );
     const replyTime = (turnId: string | undefined) => {
         const time = turnId ? turnEndTimes.get(turnId) : undefined;
         if (time === undefined) return undefined;

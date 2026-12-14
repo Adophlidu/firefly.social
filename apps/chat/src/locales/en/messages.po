@@ -2090,6 +2090,9 @@ msgstr "View on explorer"
 msgid "Perps Markets"
 msgstr "Perps Markets"
 
+msgid "Send a message to pick this chat back up."
+msgstr "Send a message to pick this chat back up."
+
 msgid "The subcategories under Sports in Firefly prediction markets."
 msgstr "The subcategories under Sports in Firefly prediction markets."
 

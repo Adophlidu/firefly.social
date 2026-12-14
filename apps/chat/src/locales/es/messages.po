@@ -2092,6 +2092,9 @@ msgstr "Ver en el explorador"
 msgid "Perps Markets"
 msgstr "Mercados de perpetuos"
 
+msgid "Send a message to pick this chat back up."
+msgstr "Envía un mensaje para retomar este chat."
+
 msgid "The subcategories under Sports in Firefly prediction markets."
 msgstr "Las subcategorías de Deportes en los mercados de predicción de Firefly."
 

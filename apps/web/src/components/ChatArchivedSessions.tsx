@@ -14,6 +14,8 @@ import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.
 import {
     CHAT_ARCHIVED_SESSIONS_QUERY_KEY,
     type ChatSessionsInfiniteData,
+    forEachChatThread,
+    getListedChatThreads,
     mapChatSessionsPages,
     useArchivedChatSessions,
 } from '#/hooks/useChatSessions.js';
@@ -71,12 +73,14 @@ export const ChatArchivedSessions = memo(function ChatArchivedSessions({
             });
             if (!confirmed) return;
 
+            const requests = forEachChatThread(queryClient, sessionId, deleteChatSession);
+            const threads = getListedChatThreads(queryClient, sessionId);
             queryClient.setQueryData(
                 CHAT_ARCHIVED_SESSIONS_QUERY_KEY,
                 (current: ChatSessionsInfiniteData | undefined) =>
-                    mapChatSessionsPages(current, (s) => (s.sessionId === sessionId ? null : s)),
+                    mapChatSessionsPages(current, (s) => (threads.has(s.sessionId) ? null : s)),
             );
-            void deleteChatSession(sessionId).catch(() => {
+            void requests.catch(() => {
                 // best-effort: the row already left the list; a stale entry reappearing on next open is fine
             });
             onDelete(sessionId);

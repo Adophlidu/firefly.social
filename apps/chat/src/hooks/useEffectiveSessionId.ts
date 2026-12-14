@@ -15,14 +15,15 @@ interface UseEffectiveSessionIdOptions {
     selectedModelId: ChatModelId;
     /** The host's mini window: the mirrored URL keeps `?mini=1` so a reload stays mini. */
     mini: boolean;
-    /** A blank chat got its id from the first stream; called before the URL mirrors it. */
+    /** This mount is now showing this thread; called before the URL mirrors it. */
     onSessionAssigned: (sessionId: string) => void;
 }
 
 /**
- * The thread this mount is showing. Mirrors the `sessionId` prop until a
- * brand-new chat's id arrives from the stream, then mirrors that into this
- * frame's URL and the host's.
+ * The thread this mount is showing. Mirrors the `sessionId` prop until the
+ * live session has another id (a brand-new chat got its own, or a thread that
+ * had ended went on in a new session), then mirrors that into this frame's URL
+ * and the host's.
  */
 export function useEffectiveSessionId({
     sessionId,
@@ -42,7 +43,6 @@ export function useEffectiveSessionId({
     // ChatPage), abandoning the live `useEveAgent` store mid-conversation for
     // no reason, since we're already looking at the right thread.
     useEffect(() => {
-        if (sessionId !== null) return;
         if (!liveSessionId || liveSessionId === effectiveSessionId) return;
         setEffectiveSessionId(liveSessionId);
         // Refreshing clears an incognito chat, so its id never reaches a URL.
@@ -53,7 +53,7 @@ export function useEffectiveSessionId({
         // mirrored id in the address bar, and appending to it stacks ids. Only
         // mini keeps its query (with `embedded=1`); the full page never did.
         window.history.replaceState(null, '', threadPath(CHAT_BASE_PATH, liveSessionId, { embedded: false, mini }));
-    }, [isIncognito, sessionId, liveSessionId, effectiveSessionId, selectedModelId, mini, onSessionAssigned]);
+    }, [isIncognito, liveSessionId, effectiveSessionId, selectedModelId, mini, onSessionAssigned]);
 
     // Same reasoning as the effect above, but for the HOST's own top-level URL:
     // when embedded, that's the address bar the user actually refreshes, and

@@ -1,10 +1,12 @@
-import { type InfiniteData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { getKnownThreadChain, hideContinuedThreads, resolveThreadChain } from '@dimensiondev/utils/chatThreads';
+import { type InfiniteData, type QueryClient, useInfiniteQuery, useQuery } from '@tanstack/react-query';
 
 import { queryClient } from '#/configs/queryClient.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import {
     type ChatSessionRow,
     type ChatSessionsPage,
+    getChatSession,
     listChatSessions,
     listChatShares,
 } from '#/libs/ChatSessionsApi.js';
@@ -54,6 +56,32 @@ export function mapChatSessionsPages(
     };
 }
 
+function getCachedChatSessions(client: QueryClient): ChatSessionRow[] {
+    return [CHAT_SESSIONS_QUERY_KEY, CHAT_BOOKMARKED_SESSIONS_QUERY_KEY, CHAT_ARCHIVED_SESSIONS_QUERY_KEY].flatMap(
+        (queryKey) => flattenChatSessionsPages(client.getQueryData(queryKey)) ?? [],
+    );
+}
+
+/** The ids a conversation's row stands for among the loaded rows: its own and the threads it continues. */
+export function getListedChatThreads(client: QueryClient, sessionId: string): ReadonlySet<string> {
+    return new Set(getKnownThreadChain(sessionId, getCachedChatSessions(client)));
+}
+
+/** Runs `request` on a conversation's thread and on every earlier one it continues. */
+export async function forEachChatThread(
+    client: QueryClient,
+    sessionId: string,
+    request: (sessionId: string) => Promise<unknown>,
+): Promise<void> {
+    // Resolved first: deleting a thread removes its link to the earlier one.
+    const chain = await resolveThreadChain(
+        sessionId,
+        getCachedChatSessions(client),
+        async (id) => (await getChatSession(id)).session,
+    );
+    await Promise.all(chain.map((id) => request(id)));
+}
+
 function useChatSessionsInfinite(
     queryKey: readonly string[],
     filter: { archived?: boolean; bookmarked?: boolean },
@@ -69,7 +97,7 @@ function useChatSessionsInfinite(
         // Freshness is restored by invalidateChatSessions() when a thread is created.
         staleTime: STALE_TIMES.INFINITY,
         select: (data) => ({
-            sessions: flattenChatSessionsPages(data) ?? [],
+            sessions: hideContinuedThreads(flattenChatSessionsPages(data) ?? []),
         }),
     });
 }

@@ -3,6 +3,7 @@ import { useLingui } from '@lingui/react/macro';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
+import type { TurnAddress } from '#/hooks/useChatAgent.js';
 import { useHostMessage } from '#/hooks/useHostMessage.js';
 import {
     type ChatSessionHistory,
@@ -11,12 +12,14 @@ import {
     updateSession,
     waitForSessionTitle,
 } from '#/lib/api.js';
+import { deleteCachedHistory } from '#/lib/historyCache.js';
 import {
     isHostSessionArchivedMessage,
     isHostSessionRenamedMessage,
     requestHostBookmarkSync,
     requestHostSessionsChanged,
 } from '#/lib/iframeBridge.js';
+import { segmentTag, tagKeys } from '#/lib/threadSegments.js';
 
 // A held title request that answers `null` is a slow title model; ask once more, then give up.
 const TITLE_WAIT_ATTEMPTS = 2;
@@ -30,8 +33,15 @@ function withFeedback(current: FeedbackByTurn, turnId: string, value: MessageFee
     return updated;
 }
 
+/** A thread's ratings under the ids its messages carry on screen. */
+function threadFeedback(history: ChatSessionHistory | null): FeedbackByTurn {
+    return history ? tagKeys(history.feedback, segmentTag(history.session)) : {};
+}
+
 interface UseSessionMetadataOptions {
     initialData: ChatSessionHistory | null;
+    /** The threads `initialData` continues; their replies keep their ratings. */
+    earlierData: readonly ChatSessionHistory[];
     /** A fresh `/history` that extends a cached `initialData`. */
     latestData: ChatSessionHistory | null;
     sessionId: string | null;
@@ -40,16 +50,20 @@ interface UseSessionMetadataOptions {
     isBusy: boolean;
     /** Bookmarking waits for a finished turn, like sharing. */
     canBookmark: boolean;
+    /** Which session and turn a message's `turnId` names. */
+    resolveTurn: (turnId: string) => TurnAddress | null;
 }
 
 /** The thread's title, archive and bookmark flags and per-turn feedback, with their optimistic updates. */
 export function useSessionMetadata({
     initialData,
+    earlierData,
     latestData,
     sessionId,
     isIncognito,
     isBusy,
     canBookmark,
+    resolveTurn,
 }: UseSessionMetadataOptions) {
     const { t } = useLingui();
     const enqueueSnackbar = useEnqueueSnackbar();
@@ -57,7 +71,9 @@ export function useSessionMetadata({
     const [title, setTitle] = useState(initialData?.session.title ?? null);
     const [isBookmarked, setIsBookmarked] = useState(initialData?.session.isBookmarked ?? false);
     const [isBookmarkBusy, setIsBookmarkBusy] = useState(false);
-    const [feedbackByTurn, setFeedbackByTurn] = useState<FeedbackByTurn>(() => initialData?.feedback ?? {});
+    const [feedbackByTurn, setFeedbackByTurn] = useState<FeedbackByTurn>(() =>
+        Object.assign({}, ...[...earlierData, initialData].map(threadFeedback)),
+    );
     const feedbackByTurnRef = useRef(feedbackByTurn);
     feedbackByTurnRef.current = feedbackByTurn;
 
@@ -71,8 +87,9 @@ export function useSessionMetadata({
             current === (mounted.isBookmarked ?? false) ? (latestData.session.isBookmarked ?? false) : current,
         );
         setFeedbackByTurn((current) => {
-            const mountedFeedback = initialData.feedback ?? {};
-            const freshFeedback = latestData.feedback ?? {};
+            const mountedFeedback = threadFeedback(initialData);
+            // Under the mount's ids, whatever the fresh row says it continues.
+            const freshFeedback = tagKeys(latestData.feedback, segmentTag(mounted));
             const updated: Record<string, MessageFeedback> = { ...current };
             for (const turnId of new Set([...Object.keys(mountedFeedback), ...Object.keys(freshFeedback)])) {
                 if (current[turnId] !== mountedFeedback[turnId]) continue;
@@ -146,12 +163,24 @@ export function useSessionMetadata({
             .finally(() => setIsBookmarkBusy(false));
     };
 
+    // An earlier session's saved copy is reused as it is, so it must not keep the old rating.
+    const dropEarlierCache = useCallback(
+        (turn: TurnAddress) => {
+            if (turn.sessionId !== sessionId) void deleteCachedHistory(turn.sessionId);
+        },
+        [sessionId],
+    );
+
     const setFeedback = useCallback(
         (turnId: string, next: MessageFeedback | null) => {
-            if (!sessionId) return;
+            const turn = resolveTurn(turnId);
+            if (!turn) return;
             const previous = feedbackByTurnRef.current[turnId] ?? null;
             setFeedbackByTurn((current) => withFeedback(current, turnId, next));
-            const request = next ? setTurnFeedback(sessionId, turnId, next) : clearTurnFeedback(sessionId, turnId);
+            dropEarlierCache(turn);
+            const request = next
+                ? setTurnFeedback(turn.sessionId, turn.turnId, next)
+                : clearTurnFeedback(turn.sessionId, turn.turnId);
             request.catch(() => {
                 // Roll back only if no later click has changed this turn since.
                 if ((feedbackByTurnRef.current[turnId] ?? null) === next) {
@@ -160,25 +189,27 @@ export function useSessionMetadata({
                 enqueueSnackbar(t`Could not save your feedback.`, { variant: 'error' });
             });
         },
-        [sessionId, enqueueSnackbar, t],
+        [resolveTurn, dropEarlierCache, enqueueSnackbar, t],
     );
 
     const submitFeedbackComment = useCallback(
         (turnId: string, comment: string) => {
-            if (!sessionId) return;
+            const turn = resolveTurn(turnId);
+            if (!turn) return;
             const trimmed = comment.trim();
             if (!trimmed) return;
             const previous = feedbackByTurnRef.current[turnId] ?? null;
             // One PUT after the user confirms a reason — opening the menu alone does not rate.
             setFeedbackByTurn((current) => withFeedback(current, turnId, 'dislike'));
-            void setTurnFeedback(sessionId, turnId, 'dislike', trimmed).catch(() => {
+            dropEarlierCache(turn);
+            void setTurnFeedback(turn.sessionId, turn.turnId, 'dislike', trimmed).catch(() => {
                 if ((feedbackByTurnRef.current[turnId] ?? null) === 'dislike') {
                     setFeedbackByTurn((current) => withFeedback(current, turnId, previous));
                 }
                 enqueueSnackbar(t`Could not save your feedback.`, { variant: 'error' });
             });
         },
-        [sessionId, enqueueSnackbar, t],
+        [resolveTurn, dropEarlierCache, enqueueSnackbar, t],
     );
 
     return {
