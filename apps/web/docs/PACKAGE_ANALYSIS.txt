@@ -1418,7 +1418,7 @@ Packages with Single Version
  create-hmac@1.1.7
  create-require@1.1.1
  cross-fetch@3.2.0
- cross-spawn@7.0.6
+ cross-spawn@7.1.2
  crosspath@2.0.0
  crypt@0.0.2
  crypto-browserify@3.12.1
@@ -2201,8 +2201,8 @@ Packages with Single Version
  webpack@5.107.2
  webpack-sources@3.5.0
  webpack-virtual-modules@0.6.2
- websocket-driver@0.7.5
- websocket-extensions@0.1.4
+ websocket-driver@0.8.3
+ websocket-extensions@0.3.0
  which@2.0.2
  which-boxed-primitive@1.1.1
  which-builtin-type@1.2.1
