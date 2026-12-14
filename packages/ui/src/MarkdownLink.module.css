@@ -21,15 +21,18 @@
     gap: 4px;
     max-width: min(100%, 15rem);
     height: 18px;
-    margin: 0 0 0 0.25em;
+    margin: 0 0 0 2px;
     padding: 0 8px 0 4px;
     border: none;
     border-radius: 9999px;
     background: var(--color-light-bg);
     color: rgb(var(--color-main) / 0.72);
-    font-size: 9px;
     font-weight: 500;
     line-height: 1;
+    /* `middle` centres on lowercase letters; lift to the centre of capitals and CJK glyphs.
+       The units need the paragraph's font size, so the 9px size is set on the children. */
+    position: relative;
+    top: calc((1ex - 1cap) / 2);
     vertical-align: middle;
     text-decoration: none;
     overflow: hidden;
@@ -44,6 +47,7 @@
 .citeLabel {
     min-width: 0;
     max-width: 15ch;
+    font-size: 9px;
     line-height: 14px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -54,6 +58,7 @@
     flex-shrink: 0;
     margin-inline-end: -2px;
     padding-inline: 2px;
+    font-size: 9px;
     line-height: 14px;
     color: inherit;
 }
