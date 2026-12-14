@@ -27,7 +27,7 @@ export function openChatMiniWindow(handoff?: ChatHandoff) {
 
     const dock = useDockStore.getState();
     if (!handoff) {
-        if (dock.companions.chat !== 'expanded') dock.open('chat');
+        if (dock.panels.chat !== 'expanded') dock.open('chat');
         return true;
     }
 

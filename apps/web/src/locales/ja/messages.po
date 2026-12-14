@@ -883,9 +883,6 @@ msgstr "（{platform} 経由）"
 msgid "Replying…"
 msgstr "返信中…"
 
-msgid "Open Firefly Wallet"
-msgstr "Firefly ウォレットを開く"
-
 msgid "{displayName} authorization completed."
 msgstr "{displayName} の認証が完了しました。"
 
@@ -1110,6 +1107,9 @@ msgstr "Xのログインの有効期限が切れました。もう一度Xにロ�
 
 msgid "The scheduled time has passed. Please reset."
 msgstr "予定時刻が過ぎました。再設定してください。"
+
+msgid "Drag horizontally"
+msgstr "横にドラッグ"
 
 #. placeholder {0}: coin.name
 msgid "Total amount of {0} held in treasuries by public companies and governments."
@@ -1624,6 +1624,9 @@ msgstr "あなたのアカウントは現在ブロックされています。詳
 msgid "Keep Your Recovery Phrase Safe"
 msgstr "リカバリーフレーズを安全に保管してください"
 
+msgid "Group Chat"
+msgstr "グループチャット"
+
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who} が {0} のトークンを {formatted} 使用することを承認"
@@ -1994,6 +1997,9 @@ msgstr "ゲームライン"
 
 msgid "Appearance"
 msgstr "外観"
+
+msgid "Detach wallet"
+msgstr "ウォレットを分離"
 
 msgid "What are their open positions?"
 msgstr "現在のオープンポジションは？"
@@ -4144,6 +4150,9 @@ msgstr "クロスプラットフォームのハンドル"
 msgid "Add Wallet"
 msgstr "ウォレットを追加"
 
+msgid "Drag dock horizontally"
+msgstr "ドックを横にドラッグ"
+
 msgid "Tip sent, but the message could not be sent."
 msgstr "チップは送信されましたが、メッセージを送信できませんでした。"
 
@@ -4846,6 +4855,9 @@ msgstr "メディア投稿"
 
 msgid "Liquidation warning"
 msgstr "清算警告"
+
+msgid "Attach to side"
+msgstr "右端に固定"
 
 msgid "Failed to load this skill"
 msgstr "このスキルを読み込めませんでした"
@@ -8476,6 +8488,9 @@ msgstr "まだコンピューターがありません。リセットする必要
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "コントラクトオーナーは取引クールダウンに制限を設けています。"
 
+msgid "Quick dock"
+msgstr "クイックドック"
+
 msgid "Partially filled: {amount}/{total} {coin}"
 msgstr "一部約定：{amount}/{total} {coin}"
 
@@ -9493,6 +9508,9 @@ msgstr "{sourceName} で @{0} のブロックに失敗しました。"
 
 msgid "GIFs"
 msgstr "GIF"
+
+msgid "Community and trading group chats are coming soon."
+msgstr "コミュニティ・トレードグループチャットは近日公開予定です。"
 
 msgid "More social options"
 msgstr "その他のソーシャルの選択肢"

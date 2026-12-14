@@ -43,13 +43,12 @@ html[data-session='1'] [data-signed-out-only] {
     display: none;
 }
 
-/* Clearance for the floating wallet button (FireflyWallet, data-wallet-fab): 48px at 16px from the
-   bottom. The FAB is max-md:hidden, so clearance starts at md. Below lg it sits over the content
-   column (from there up, over the right aside), so columns marked data-fab-clearance end 5rem
-   lower and their last card can scroll out from under it. */
-@media (min-width: 768px) and (not (min-width: 1024px)) {
-    body:has([data-wallet-fab]) [data-fab-clearance] {
-        padding-bottom: calc(var(--mobile-bottom-bar-height, 0px) + 5rem);
+/* Clearance for the bottom-pinned Floating Dock capsule (`[data-floating-dock]`): 56px at 24px
+   from the bottom. Shown from md (619px) up; below 1024px (no right aside) it floats over the
+   content column, so columns marked data-fab-clearance add bottom padding to scroll past it. */
+@media (min-width: 619px) and (not (min-width: 1024px)) {
+    body:has([data-floating-dock]) [data-fab-clearance] {
+        padding-bottom: calc(var(--mobile-bottom-bar-height, 0px) + 6rem);
     }
 }
 
@@ -119,9 +118,14 @@ html:has([data-app-shell-wide]) {
         --wallet-dock-height: max(480px, calc(100dvh - 6rem));
     }
 
-    /* A card like the terminal's other three: no drawer shadow (its border-line already matches). */
-    html:has([data-app-shell-wide]) [data-wallet-dock='open'] [data-wallet-panel] {
+    /* A card like the terminal's other three: no drawer shadow while attached (detached keeps its shadow). */
+    html:has([data-app-shell-wide]) [data-wallet-attached] [data-wallet-panel] {
         box-shadow: none;
+    }
+
+    /* Shift top-right snackbars left of an attached wallet pane so toasts never block its title-bar controls. */
+    html:has([data-wallet-attached]) [data-snackbar-container='true'] {
+        right: calc(385px + 1.5rem);
     }
 }
 

@@ -1,16 +1,15 @@
 'use client';
 
-import { useMemo, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 
 import {
-    type DockCompanion,
-    type DockCompanionId,
+    DOCK_ATTACHED_WALLET_RESERVED_WIDTH,
+    type DockPanelId,
     type DockPlacement,
     HIDDEN_DOCK_PLACEMENT,
     resolveDockLayout,
 } from '#/helpers/resolveDockLayout.js';
-import { useWalletDockPresence } from '#/hooks/useWalletDockPresence.js';
-import { useDockStore } from '#/store/useDockStore.js';
+import { isWalletActivelyAttached, useDockStore } from '#/store/useDockStore.js';
 
 function subscribeToResize(onChange: () => void) {
     window.addEventListener('resize', onChange);
@@ -22,42 +21,192 @@ function readViewportWidth() {
 }
 
 /**
- * Viewport width the dock lays out against; 0 (a single column) on the server. The root's client
- * width, not `innerWidth`: it leaves out the scrollbar, like the dock's fixed `w-full` container.
+ * Viewport width the dock lays out against; 0 on the server. Reads `clientWidth`, not
+ * `innerWidth`, so scrollbars are excluded.
  */
-function useViewportWidth() {
+export function useDockViewportWidth() {
     return useSyncExternalStore(subscribeToResize, readViewportWidth, () => 0);
 }
 
+function measureSidebarRight(): number {
+    if (typeof document === 'undefined') return 0;
+    const sidebar = document.querySelector<HTMLElement>('[data-sidebar]');
+    if (!sidebar) return 0;
+    const style = window.getComputedStyle(sidebar);
+    if (style.display === 'none' || style.visibility === 'hidden') return 0;
+    const rect = sidebar.getBoundingClientRect();
+    if (rect.width <= 0) return 0;
+    return Math.max(0, Math.round(rect.right));
+}
+
 /**
- * Placement of one dock companion, derived from the dock store, the wallet drawer's presence and
- * the viewport: a panel column, a launcher in the stack, or hidden (also for a closed companion
- * without an idle launcher). It re-renders on every resize, so call it only while the companion
- * is open or shows its idle launcher.
- *
- * `isWalletMountable`: whether the layout mounts the wallet on this page (`canMountFireflyWallet`).
+ * Tracks the live right edge of the desktop navigation sidebar (`[data-sidebar]`) across
+ * route mode transitions (`expanded` / `compact` / `none`) and viewport resizes, publishing the
+ * single shared measurement into `useDockStore` with rAF coalescing.
  */
-export function useDockPlacement(id: DockCompanionId, isWalletMountable: boolean): DockPlacement {
-    const viewportWidth = useViewportWidth();
-    const wallet = useWalletDockPresence(isWalletMountable);
-    const companions = useDockStore.use.companions();
-    const order = useDockStore.use.order();
-    const idleLaunchers = useDockStore.use.idleLaunchers();
+export function useDockSidebarRight(viewportWidth: number, routeKey?: string): number {
+    const sidebarRight = useDockStore.use.sidebarRight();
+    const setSidebarRight = useDockStore.use.setSidebarRight();
+
+    useEffect(() => {
+        if (viewportWidth <= 0) {
+            setSidebarRight(0);
+            return;
+        }
+
+        let rafId: number | null = null;
+        const update = () => {
+            setSidebarRight(measureSidebarRight());
+        };
+        const scheduleUpdate = () => {
+            if (rafId !== null) return;
+            rafId = window.requestAnimationFrame(() => {
+                rafId = null;
+                update();
+            });
+        };
+
+        let resizeObserver: ResizeObserver | null = null;
+        let sidebarMutationObserver: MutationObserver | null = null;
+        let observedSidebar: HTMLElement | null = null;
+
+        const attachSidebarObserver = () => {
+            const sidebar = document.querySelector<HTMLElement>('[data-sidebar]');
+            if (sidebar === observedSidebar) return;
+            if (observedSidebar) {
+                resizeObserver?.unobserve(observedSidebar);
+                observedSidebar.removeEventListener('transitionend', scheduleUpdate);
+                sidebarMutationObserver?.disconnect();
+            }
+            observedSidebar = sidebar;
+            if (sidebar) {
+                resizeObserver?.observe(sidebar);
+                sidebar.addEventListener('transitionend', scheduleUpdate);
+                sidebarMutationObserver?.observe(sidebar, {
+                    attributes: true,
+                    attributeFilter: ['data-sidebar-mode'],
+                });
+            }
+            scheduleUpdate();
+        };
+
+        if (typeof ResizeObserver !== 'undefined') {
+            resizeObserver = new ResizeObserver(scheduleUpdate);
+        }
+        if (typeof MutationObserver !== 'undefined') {
+            sidebarMutationObserver = new MutationObserver(scheduleUpdate);
+        }
+
+        attachSidebarObserver();
+        update();
+
+        const rootMutationObserver =
+            typeof MutationObserver !== 'undefined'
+                ? new MutationObserver(() => {
+                      attachSidebarObserver();
+                      scheduleUpdate();
+                  })
+                : null;
+
+        rootMutationObserver?.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-aside-hidden', 'data-chat-lifted', 'data-agent'],
+        });
+
+        const appShell = document.querySelector<HTMLElement>('[data-app-shell]');
+        if (appShell) {
+            rootMutationObserver?.observe(appShell, {
+                childList: true,
+                attributes: true,
+                attributeFilter: ['data-app-shell'],
+            });
+        }
+
+        window.addEventListener('resize', scheduleUpdate);
+
+        return () => {
+            if (rafId !== null) window.cancelAnimationFrame(rafId);
+            window.removeEventListener('resize', scheduleUpdate);
+            if (observedSidebar) observedSidebar.removeEventListener('transitionend', scheduleUpdate);
+            resizeObserver?.disconnect();
+            sidebarMutationObserver?.disconnect();
+            rootMutationObserver?.disconnect();
+        };
+    }, [routeKey, setSidebarRight, viewportWidth]);
+
+    return sidebarRight;
+}
+
+/**
+ * True only after an open panel has painted at least one frame at its initial coordinates,
+ * resetting immediately when closed. Prevents panels from sliding horizontally across the screen
+ * from stale closed coordinates while preserving smooth transitions for live column shifts.
+ */
+export function useSettledOpen(isOpen: boolean): boolean {
+    const [settled, setSettled] = useState(false);
+
+    useEffect(() => {
+        if (!isOpen) {
+            setSettled(false);
+            return;
+        }
+
+        let frame = window.requestAnimationFrame(() => {
+            frame = window.requestAnimationFrame(() => setSettled(true));
+        });
+        return () => window.cancelAnimationFrame(frame);
+    }, [isOpen]);
+
+    return isOpen && settled;
+}
+
+/** True when Firefly Wallet is currently expanded AND attached to the far-right viewport edge. */
+export function useIsWalletAttached(): boolean {
+    const viewportWidth = useDockViewportWidth();
+    const panels = useDockStore.use.panels();
+    const walletAttachDefault = useDockStore.use.walletAttachDefault();
+    const walletAttachOverride = useDockStore.use.walletAttachOverride();
+
+    return isWalletActivelyAttached({ panels, walletAttachDefault, walletAttachOverride }, viewportWidth);
+}
+
+/**
+ * Placement of one dock panel derived from the unified dock store, viewport width,
+ * left sidebar right edge, right-attached wallet column (if active), and Dock capsule position.
+ */
+export function useDockPlacement(id: DockPanelId): DockPlacement {
+    const viewportWidth = useDockViewportWidth();
+    const sidebarRight = useDockStore.use.sidebarRight();
+    const panels = useDockStore.use.panels();
+    const expandedOrder = useDockStore.use.expandedOrder();
+    const walletAttachDefault = useDockStore.use.walletAttachDefault();
+    const walletAttachOverride = useDockStore.use.walletAttachOverride();
+    const dockX = useDockStore.use.dockX();
+    const dockWidth = useDockStore.use.dockWidth();
+    const availableSlots = useDockStore.use.availableSlots();
+    const dmChip = useDockStore.use.dmChip();
+
+    const hasDockCapsule = availableSlots.wallet || availableSlots.chat || availableSlots.groupChat || dmChip !== null;
+    const isWalletAttached = isWalletActivelyAttached(
+        { panels, walletAttachDefault, walletAttachOverride },
+        viewportWidth,
+    );
 
     return useMemo(() => {
-        const open: DockCompanion[] = [];
-        for (const entry of order) {
-            const state = companions[entry];
-            if (state !== 'closed') open.push({ id: entry, state });
-        }
+        const mountedIds = (Object.keys(panels) as DockPanelId[]).filter((key) => panels[key] !== 'closed');
+        if (!mountedIds.includes(id)) return HIDDEN_DOCK_PLACEMENT;
 
         const layout = resolveDockLayout({
             viewportWidth,
-            walletOpen: wallet.isOpen,
-            walletAffordance: wallet.closedAffordance,
-            companions: open,
-            idleLaunchers,
+            sidebarRight,
+            dockWidth,
+            dockX,
+            attachedPanelId: isWalletAttached ? 'wallet' : null,
+            attachedRightWidth: isWalletAttached ? DOCK_ATTACHED_WALLET_RESERVED_WIDTH : 0,
+            hasDockCapsule,
+            expandedOrder,
+            mountedIds,
         });
         return layout[id] ?? HIDDEN_DOCK_PLACEMENT;
-    }, [companions, id, idleLaunchers, order, viewportWidth, wallet.closedAffordance, wallet.isOpen]);
+    }, [dockWidth, dockX, expandedOrder, hasDockCapsule, id, isWalletAttached, panels, sidebarRight, viewportWidth]);
 }

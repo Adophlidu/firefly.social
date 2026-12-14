@@ -1,40 +1,52 @@
 /// @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createElement, type ReactNode, useState } from 'react';
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import type { DockPlacement } from '#/helpers/resolveDockLayout.js';
 
 vi.mock('@dimensiondev/ui/Tooltip', () => ({
     Tooltip: ({ children }: { children: ReactNode }) => children,
 }));
+vi.mock('#/hooks/useHasPainted.js', () => ({ useHasPainted: () => true }));
 
 import { DockPanel } from '#/components/DockPanel.js';
+import { resetDockStoreForTest, useDockStore } from '#/store/useDockStore.js';
 
-const panel: DockPlacement = { type: 'panel', column: 0 };
-const launcher: DockPlacement = { type: 'launcher', index: 0, right: 0, bottom: 16 };
+const panel: DockPlacement = { type: 'panel', column: 0, left: 1039, bottom: 92 };
+const minimized: DockPlacement = { type: 'minimized' };
 
-/** Like a host: minimize and restore move the window between the panel and its launcher. */
 function Host({ initial }: { initial: DockPlacement }) {
     const [placement, setPlacement] = useState(initial);
-    return createElement(DockPanel, {
-        placement,
-        label: 'Firefly AI',
-        icon: null,
-        title: 'Firefly AI',
-        launcherContent: null,
-        onMinimize: () => setPlacement(launcher),
-        onRestore: () => setPlacement(panel),
-        onClose: vi.fn(),
-        children: createElement('input', { 'aria-label': 'Inside' }),
-    });
+    return createElement(
+        'div',
+        null,
+        createElement('button', { type: 'button', 'data-dock-button': 'chat', 'aria-label': 'Firefly AI' }, 'AI'),
+        createElement(DockPanel, {
+            panelId: 'chat',
+            placement,
+            label: 'Firefly AI',
+            icon: null,
+            title: 'Firefly AI',
+            onMinimize: () => setPlacement(minimized),
+            onClose: vi.fn(),
+            children: createElement('input', { 'aria-label': 'Inside' }),
+        }),
+    );
 }
 
-afterEach(cleanup);
+beforeEach(() => {
+    resetDockStoreForTest();
+});
+
+afterEach(() => {
+    cleanup();
+    resetDockStoreForTest();
+});
 
 describe('DockPanel', () => {
-    test('moves focus to the launcher when minimized', () => {
+    test('moves keyboard focus back to its Dock button when minimized', () => {
         render(createElement(Host, { initial: panel }));
         const minimize = screen.getByRole('button', { name: 'Minimize' });
         minimize.focus();
@@ -44,57 +56,55 @@ describe('DockPanel', () => {
         expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Firefly AI' }));
     });
 
-    test('moves focus into the window when restored from its launcher', () => {
-        render(createElement(Host, { initial: launcher }));
-        const button = screen.getByRole('button', { name: 'Firefly AI' });
-        button.focus();
+    test('positions the window using resolved viewport left/bottom coordinates', () => {
+        render(
+            createElement(DockPanel, {
+                panelId: 'chat',
+                placement: { type: 'panel', column: 1, left: 642, bottom: 92 },
+                label: 'Firefly AI',
+                icon: null,
+                title: 'Firefly AI',
+                onMinimize: vi.fn(),
+                children: null,
+            }),
+        );
 
-        fireEvent.click(button);
-
-        expect(document.activeElement).toBe(screen.getByRole('region', { name: 'Firefly AI' }));
+        const wrapper = screen.getByRole('region', { name: 'Firefly AI' }).parentElement as HTMLElement;
+        expect(wrapper.style.transform).toBe('translateX(642px)');
+        expect(wrapper.style.bottom).toContain('92px');
     });
 
-    test('leaves focus alone on a placement change it did not cause', () => {
-        const { rerender } = render(
+    test('records focusPanel when the user interacts with an expanded panel', () => {
+        useDockStore.setState({
+            panels: { wallet: 'expanded', chat: 'expanded', groupChat: 'closed', dm: 'closed' },
+            expandedOrder: ['wallet', 'chat'],
+            lastFocusedId: 'wallet',
+        });
+
+        render(
             createElement(DockPanel, {
+                panelId: 'chat',
                 placement: panel,
                 label: 'Firefly AI',
                 icon: null,
                 title: 'Firefly AI',
-                launcherContent: null,
                 onMinimize: vi.fn(),
-                onRestore: vi.fn(),
-                onClose: vi.fn(),
-                children: null,
+                children: createElement('input', { 'aria-label': 'Inside' }),
             }),
         );
 
-        rerender(
-            createElement(DockPanel, {
-                placement: launcher,
-                label: 'Firefly AI',
-                icon: null,
-                title: 'Firefly AI',
-                launcherContent: null,
-                onMinimize: vi.fn(),
-                onRestore: vi.fn(),
-                onClose: vi.fn(),
-                children: null,
-            }),
-        );
-
-        expect(document.activeElement).toBe(document.body);
+        fireEvent.pointerDown(screen.getByRole('region', { name: 'Firefly AI' }));
+        expect(useDockStore.getState().lastFocusedId).toBe('chat');
     });
 
     test('offers Close only to a window that handles it', () => {
         const props = {
+            panelId: 'dm' as const,
             placement: panel,
-            label: 'Firefly AI',
+            label: 'Firefly Message',
             icon: null,
-            title: 'Firefly AI',
-            launcherContent: null,
+            title: 'Firefly Message',
             onMinimize: vi.fn(),
-            onRestore: vi.fn(),
             children: null,
         };
         const onClose = vi.fn();
@@ -108,34 +118,95 @@ describe('DockPanel', () => {
         expect(screen.getByRole('button', { name: 'Minimize' })).toBeTruthy();
     });
 
-    test('a window hidden below the edge goes straight into its launcher, unanimated', () => {
-        const props = {
-            label: 'Firefly AI',
-            icon: null,
-            title: 'Firefly AI',
-            launcherContent: null,
-            onMinimize: vi.fn(),
-            onRestore: vi.fn(),
-            children: null,
-        };
-        const { rerender } = render(createElement(DockPanel, { ...props, placement: panel }));
-        // Covered by an open single-column wallet: slides below the bottom edge, opaque.
-        rerender(createElement(DockPanel, { ...props, placement: { type: 'hidden' } }));
-        const section = screen.getByRole('region', { hidden: true });
-        expect(section.style.transform).toBe('translateY(100%)');
-
-        // The layout gained a column and made it a launcher.
-        rerender(createElement(DockPanel, { ...props, placement: launcher }));
-        expect(section.style.transition).toBe('none');
-        expect(section.style.opacity).toBe('0');
-        expect(section.style.transform).toContain('scale(');
-    });
-
-    test('a minimized window still animates into its launcher', () => {
+    test('collapses with non-zero scale and inert attribute when minimized', () => {
         render(createElement(Host, { initial: panel }));
         fireEvent.click(screen.getByRole('button', { name: 'Minimize' }));
+
         const section = screen.getByRole('region', { hidden: true });
-        expect(section.style.transition).not.toBe('none');
+        expect(section.hasAttribute('inert')).toBe(true);
+        expect(section.style.opacity).toBe('0');
         expect(section.style.transform).toContain('scale(');
+        expect(section.style.transform).not.toContain('scale(0)');
+    });
+
+    test('snaps horizontally on open without sliding from stale coordinates and blocks iframe pointer events during drag', () => {
+        const rafCallbacks: FrameRequestCallback[] = [];
+        const rafSpy = vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+            rafCallbacks.push(cb);
+            return rafCallbacks.length;
+        });
+
+        try {
+            const { rerender } = render(
+                createElement(DockPanel, {
+                    panelId: 'chat',
+                    placement: minimized,
+                    label: 'Firefly AI',
+                    icon: null,
+                    title: 'Firefly AI',
+                    onMinimize: vi.fn(),
+                    children: createElement('iframe', { title: 'Child' }),
+                }),
+            );
+
+            // Opening at a new coordinate starts with transition: none so the panel does not fly in from x=0.
+            rerender(
+                createElement(DockPanel, {
+                    panelId: 'chat',
+                    placement: { type: 'panel', column: 0, left: 820, bottom: 92 },
+                    label: 'Firefly AI',
+                    icon: null,
+                    title: 'Firefly AI',
+                    onMinimize: vi.fn(),
+                    children: createElement('iframe', { title: 'Child' }),
+                }),
+            );
+
+            const section = screen.getByRole('region', { name: 'Firefly AI' });
+            const wrapper = section.parentElement as HTMLElement;
+            expect(wrapper.style.transform).toBe('translateX(820px)');
+            expect(wrapper.style.transition).toBe('none');
+
+            // After two animation frames the panel is settled and enables smooth column-shift transitions.
+            act(() => {
+                while (rafCallbacks.length > 0) {
+                    const cb = rafCallbacks.shift()!;
+                    cb(0);
+                }
+            });
+            rerender(
+                createElement(DockPanel, {
+                    panelId: 'chat',
+                    placement: { type: 'panel', column: 1, left: 423, bottom: 92 },
+                    label: 'Firefly AI',
+                    icon: null,
+                    title: 'Firefly AI',
+                    onMinimize: vi.fn(),
+                    children: createElement('iframe', { title: 'Child' }),
+                }),
+            );
+            expect(wrapper.style.transition).toContain('transform');
+
+            // While dragging the Dock, panel content disables pointer events so iframes cannot steal drag events.
+            act(() => {
+                useDockStore.setState({ isDragging: true });
+            });
+            rerender(
+                createElement(DockPanel, {
+                    panelId: 'chat',
+                    placement: { type: 'panel', column: 1, left: 423, bottom: 92 },
+                    label: 'Firefly AI',
+                    icon: null,
+                    title: 'Firefly AI',
+                    onMinimize: vi.fn(),
+                    children: createElement('iframe', { title: 'Child' }),
+                }),
+            );
+            expect(wrapper.style.transition).toBe('none');
+            const contentContainer = screen.getByTitle('Child').parentElement as HTMLElement;
+            expect(contentContainer.className).toContain('pointer-events-none');
+        } finally {
+            rafSpy.mockRestore();
+        }
     });
 });

@@ -40,15 +40,15 @@ vi.mock('#/hooks/useChatAccess.js', () => ({
 import { ChatMiniPanel } from '#/components/ChatMiniPanel.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 import { useChatPageContextStore } from '#/store/useChatPageContextStore.js';
+import { resetDockStoreForTest, useDockStore } from '#/store/useDockStore.js';
 
-const visible: DockPlacement = { type: 'panel', column: 1 };
-const launcher: DockPlacement = { type: 'launcher', index: 0, right: 397, bottom: 16 };
+const visible: DockPlacement = { type: 'panel', column: 1, left: 642, bottom: 92 };
+const minimized: DockPlacement = { type: 'minimized' };
 const tool = { name: '@firefly/social-post', payload: { id: '1' } };
 
 interface PanelOverrides {
     placement?: DockPlacement;
     onMinimize?: () => void;
-    onRestore?: () => void;
     onOpenFullChat?: () => void;
 }
 
@@ -56,7 +56,6 @@ function panel(overrides: PanelOverrides = {}) {
     return createElement(ChatMiniPanel, {
         placement: visible,
         onMinimize: vi.fn(),
-        onRestore: vi.fn(),
         onOpenFullChat: vi.fn(),
         ...overrides,
     });
@@ -108,6 +107,7 @@ afterEach(() => {
     captureChatEntryClickEvent.mockClear();
     useChatHandoffStore.setState({ handoff: null });
     useChatPageContextStore.setState({ context: null, entries: [] });
+    resetDockStoreForTest();
 });
 
 describe('ChatMiniPanel', () => {
@@ -290,15 +290,15 @@ describe('ChatMiniPanel', () => {
         expect(screen.getByTestId('credentials').textContent).toBe('github');
     });
 
-    test('shows a streaming indicator on the launcher and refreshes quota when the turn ends', () => {
-        renderPanel(panel({ placement: launcher }));
+    test('publishes streaming status to the Dock badge and refreshes quota when the turn ends', () => {
+        renderPanel(panel({ placement: minimized }));
         const postMessage = spyOnFramePostMessage();
 
         post({ type: 'streaming', sessionId: 'thread-1', streaming: true });
-        expect(screen.getByLabelText('Replying…')).toBeTruthy();
+        expect(useDockStore.getState().chatBadge).toEqual({ isStreaming: true, hasUnreadReply: false });
 
         post({ type: 'streaming', sessionId: 'thread-1', streaming: false });
-        expect(screen.queryByLabelText('Replying…')).toBeNull();
+        expect(useDockStore.getState().chatBadge).toEqual({ isStreaming: false, hasUnreadReply: true });
         expect(refreshAiQuota).toHaveBeenCalledWith({ force: true });
         expect(postMessage).toHaveBeenCalledWith(
             { source: 'firefly-web', type: 'ai-quota-invalidate' },
@@ -306,58 +306,53 @@ describe('ChatMiniPanel', () => {
         );
     });
 
-    test('marks a reply that ended while minimized with a dot until the window is shown again', () => {
-        const { rerender } = renderPanel(panel({ placement: launcher }));
+    test('marks a reply that ended while minimized with an unread flag until shown again', () => {
+        const { rerender } = renderPanel(panel({ placement: minimized }));
         spyOnFramePostMessage();
 
         post({ type: 'streaming', sessionId: 'thread-1', streaming: true });
-        // The spinner stays while the reply streams.
-        expect(screen.getByLabelText('Replying…')).toBeTruthy();
-        expect(screen.queryByLabelText('New reply')).toBeNull();
+        expect(useDockStore.getState().chatBadge).toEqual({ isStreaming: true, hasUnreadReply: false });
 
         post({ type: 'streaming', sessionId: 'thread-1', streaming: false });
-        expect(screen.queryByLabelText('Replying…')).toBeNull();
-        expect(screen.getByLabelText('New reply')).toBeTruthy();
+        expect(useDockStore.getState().chatBadge).toEqual({ isStreaming: false, hasUnreadReply: true });
 
-        // A follow-up turn shows the spinner again, then the dot.
         post({ type: 'streaming', sessionId: 'thread-1', streaming: true });
-        expect(screen.getByLabelText('Replying…')).toBeTruthy();
-        expect(screen.queryByLabelText('New reply')).toBeNull();
+        expect(useDockStore.getState().chatBadge).toEqual({ isStreaming: true, hasUnreadReply: true });
         post({ type: 'streaming', sessionId: 'thread-1', streaming: false });
-        expect(screen.getByLabelText('New reply')).toBeTruthy();
+        expect(useDockStore.getState().chatBadge).toEqual({ isStreaming: false, hasUnreadReply: true });
 
         rerender(panel({ placement: visible }));
-        expect(screen.queryByLabelText('New reply')).toBeNull();
+        expect(useDockStore.getState().chatBadge).toEqual({ isStreaming: false, hasUnreadReply: false });
 
-        rerender(panel({ placement: launcher }));
-        expect(screen.queryByLabelText('New reply')).toBeNull();
+        rerender(panel({ placement: minimized }));
+        expect(useDockStore.getState().chatBadge).toEqual({ isStreaming: false, hasUnreadReply: false });
     });
 
-    test('shows no dot for a reply that ended while the window was open', () => {
+    test('shows no unread flag for a reply that ended while the window was open', () => {
         const { rerender } = renderPanel(panel());
         spyOnFramePostMessage();
 
         post({ type: 'streaming', sessionId: 'thread-1', streaming: true });
         post({ type: 'streaming', sessionId: 'thread-1', streaming: false });
-        rerender(panel({ placement: launcher }));
+        rerender(panel({ placement: minimized }));
 
-        expect(screen.queryByLabelText('New reply')).toBeNull();
+        expect(useDockStore.getState().chatBadge).toEqual({ isStreaming: false, hasUnreadReply: false });
     });
 
-    test('drops the dot when the frame starts a new chat', () => {
-        renderPanel(panel({ placement: launcher }));
+    test('drops the unread flag when the frame starts a new chat', () => {
+        renderPanel(panel({ placement: minimized }));
         spyOnFramePostMessage();
 
         post({ type: 'streaming', sessionId: 'thread-1', streaming: true });
         post({ type: 'streaming', sessionId: 'thread-1', streaming: false });
-        expect(screen.getByLabelText('New reply')).toBeTruthy();
+        expect(useDockStore.getState().chatBadge.hasUnreadReply).toBe(true);
 
         post({ type: 'new-chat' });
-        expect(screen.queryByLabelText('New reply')).toBeNull();
+        expect(useDockStore.getState().chatBadge.hasUnreadReply).toBe(false);
     });
 
     test('takes a streaming false with no turn before it for no finished turn', () => {
-        renderPanel(panel({ placement: launcher }));
+        renderPanel(panel({ placement: minimized }));
         const postMessage = spyOnFramePostMessage();
 
         post({ type: 'streaming', sessionId: '', streaming: false });
@@ -374,15 +369,6 @@ describe('ChatMiniPanel', () => {
         post({ type: 'streaming', sessionId: 'thread-1', streaming: false });
         post({ type: 'streaming', sessionId: 'thread-1', streaming: false });
         expect(refreshAiQuota).toHaveBeenCalledOnce();
-    });
-
-    test('restores from the launcher button, named after the app', () => {
-        const onRestore = vi.fn();
-        renderPanel(panel({ placement: launcher, onRestore }));
-
-        fireEvent.click(screen.getByRole('button', { name: 'Firefly AI' }));
-
-        expect(onRestore).toHaveBeenCalledOnce();
     });
 
     test('has no Close in the expanded title bar, only New chat, Open full chat and Minimize', () => {
@@ -417,17 +403,21 @@ describe('ChatMiniPanel', () => {
         expect(document.activeElement).toBe(frame());
     });
 
-    test('focuses the composer when the user restores it from the launcher', () => {
-        // Like the host: the launcher's restore re-renders the window as a panel in the same update.
+    test('focuses the composer when restored from minimized', () => {
         function Host() {
-            const [placement, setPlacement] = useState<DockPlacement>(launcher);
-            return panel({ placement, onRestore: () => setPlacement(visible) });
+            const [placement, setPlacement] = useState<DockPlacement>(minimized);
+            return createElement(
+                'div',
+                null,
+                createElement('button', { type: 'button', onClick: () => setPlacement(visible) }, 'Restore'),
+                panel({ placement }),
+            );
         }
         render(createElement(Host));
         fireEvent.load(frame());
         const postMessage = spyOnFramePostMessage();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Firefly AI' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Restore' }));
 
         expect(postMessage).toHaveBeenCalledWith(
             { source: 'firefly-web', type: 'focus-composer' },
@@ -435,12 +425,11 @@ describe('ChatMiniPanel', () => {
         );
     });
 
-    test('leaves focus alone when only the layout shows the window again', () => {
+    test('leaves focus alone when transitioning from hidden without user restore', () => {
         const input = document.createElement('input');
         document.body.append(input);
         const { rerender } = renderPanel(panel());
         fireEvent.load(frame());
-        // E.g. the wallet opened over it on a single-column viewport, and closed again.
         rerender(panel({ placement: { type: 'hidden' } }));
         input.focus();
         const postMessage = spyOnFramePostMessage();
@@ -452,28 +441,25 @@ describe('ChatMiniPanel', () => {
         input.remove();
     });
 
-    test('does not focus a frame that finishes loading while the window is out of sight', () => {
+    test('does not focus a frame that finishes loading while minimized', () => {
         const { rerender } = renderPanel(panel());
-        rerender(panel({ placement: launcher }));
+        rerender(panel({ placement: minimized }));
         const postMessage = spyOnFramePostMessage();
 
         fireEvent.load(frame());
-        rerender(panel());
-
         expect(postMessage.mock.calls.some(isFocusComposer)).toBe(false);
     });
 
-    test('keeps the frame mounted as a launcher or hidden', () => {
+    test('keeps the frame mounted when minimized or hidden', () => {
         const { rerender } = renderPanel(panel());
         const before = frame();
 
-        rerender(panel({ placement: launcher }));
+        rerender(panel({ placement: minimized }));
         expect(frame()).toBe(before);
         expect(frame().tabIndex).toBe(-1);
 
         rerender(panel({ placement: { type: 'hidden' } }));
         expect(frame()).toBe(before);
-        expect(screen.queryByRole('button', { name: 'Firefly AI' })).toBeNull();
     });
 
     describe('page context', () => {

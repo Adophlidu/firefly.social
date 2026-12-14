@@ -883,9 +883,6 @@ msgstr "（经由 {platform}）"
 msgid "Replying…"
 msgstr "回复中…"
 
-msgid "Open Firefly Wallet"
-msgstr "打开 Firefly 钱包"
-
 msgid "{displayName} authorization completed."
 msgstr "{displayName} 授权已完成。"
 
@@ -1110,6 +1107,9 @@ msgstr "你的 X 登录已过期，请重新登录 X。"
 
 msgid "The scheduled time has passed. Please reset."
 msgstr "预定时间已过，请重新设置。"
+
+msgid "Drag horizontally"
+msgstr "左右拖拽"
 
 #. placeholder {0}: coin.name
 msgid "Total amount of {0} held in treasuries by public companies and governments."
@@ -1624,6 +1624,9 @@ msgstr "糟糕！你的账户当前已被封禁。请联系客服了解具体原
 msgid "Keep Your Recovery Phrase Safe"
 msgstr "请妥善保管，切勿分享"
 
+msgid "Group Chat"
+msgstr "群聊"
+
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "授权 {who} 支出位于 {0} 的代币 {formatted}"
@@ -1994,6 +1997,9 @@ msgstr "单局盘口"
 
 msgid "Appearance"
 msgstr "外观"
+
+msgid "Detach wallet"
+msgstr "转为悬浮窗口"
 
 msgid "What are their open positions?"
 msgstr "当前有哪些持仓？"
@@ -4144,6 +4150,9 @@ msgstr "跨平台用户名"
 msgid "Add Wallet"
 msgstr "添加钱包"
 
+msgid "Drag dock horizontally"
+msgstr "左右拖拽悬浮栏"
+
 msgid "Tip sent, but the message could not be sent."
 msgstr "打赏已发送，但消息未能发送。"
 
@@ -4846,6 +4855,9 @@ msgstr "媒体帖子"
 
 msgid "Liquidation warning"
 msgstr "强平预警"
+
+msgid "Attach to side"
+msgstr "停靠到右侧"
 
 msgid "Failed to load this skill"
 msgstr "加载这个技能失败"
@@ -8476,6 +8488,9 @@ msgstr "你还没有电脑，无需重置。"
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "合约所有者对交易冷却时间有限制。"
 
+msgid "Quick dock"
+msgstr "快捷悬浮栏"
+
 msgid "Partially filled: {amount}/{total} {coin}"
 msgstr "部分成交：{amount}/{total} {coin}"
 
@@ -9493,6 +9508,9 @@ msgstr "在 {sourceName} 上屏蔽 @{0} 失败。"
 
 msgid "GIFs"
 msgstr "动图"
+
+msgid "Community and trading group chats are coming soon."
+msgstr "社区与交易群聊即将上线。"
 
 msgid "More social options"
 msgstr "更多社交登录方式"

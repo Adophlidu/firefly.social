@@ -1,303 +1,261 @@
 import { describe, expect, test } from 'vitest';
 
 import {
-    type DockCompanion,
-    type DockPlacement,
-    type DockWalletAffordance,
-    resolveDockColumnOffset,
-    resolveDockColumns,
-    resolveDockInset,
+    DOCK_ATTACHED_WALLET_RESERVED_WIDTH,
+    DOCK_BOTTOM_OFFSET,
+    DOCK_CAPSULE_HEIGHT,
+    DOCK_EDGE_MARGIN,
+    DOCK_PANEL_BOTTOM_GAP,
+    DOCK_PANEL_BOTTOM_OFFSET,
+    DOCK_PANEL_GAP,
+    DOCK_PANEL_WIDTH,
+    DOCK_WIDE_BREAKPOINT,
+    resolveDockCapsuleLeft,
+    resolveDockDragBounds,
     resolveDockLayout,
+    resolveDockMaxPanels,
 } from '#/helpers/resolveDockLayout.js';
 
-const dmExpanded: DockCompanion = { id: 'dm', state: 'expanded' };
-const dmMinimized: DockCompanion = { id: 'dm', state: 'minimized' };
-const chatExpanded: DockCompanion = { id: 'chat', state: 'expanded' };
-const chatMinimized: DockCompanion = { id: 'chat', state: 'minimized' };
-
-/** 3 columns (container 1265px, flush), 2 columns (16px inset), 1 column. */
-const THREE_COLUMNS = 1920;
-const TWO_COLUMNS = 1100;
-const ONE_COLUMN = 700;
-
-const panel = (column: number): DockPlacement => ({ type: 'panel', column });
-const launcher = (index: number, right: number, bottom: number): DockPlacement => ({
-    type: 'launcher',
-    index,
-    right,
-    bottom,
-});
-const hidden: DockPlacement = { type: 'hidden' };
-
-interface Wallet {
-    walletOpen: boolean;
-    walletAffordance: DockWalletAffordance;
-}
-const walletAbsent: Wallet = { walletOpen: false, walletAffordance: 'none' };
-const walletPeek: Wallet = { walletOpen: false, walletAffordance: 'peek' };
-const walletButton: Wallet = { walletOpen: false, walletAffordance: 'button' };
-const walletOpen: Wallet = { walletOpen: true, walletAffordance: 'peek' };
-
-function layout(viewportWidth: number, wallet: Wallet, companions: DockCompanion[]) {
-    return resolveDockLayout({ viewportWidth, ...wallet, companions });
-}
-
-describe('resolveDockColumns', () => {
+describe('resolveDockMaxPanels', () => {
     test.each([
-        [1920, 3],
-        [1280, 3],
-        [1265, 3],
-        [1220, 3],
-        [1180, 2],
-        [1100, 2],
-        [1024, 2],
-        [830, 2],
-        [800, 1],
-        [700, 1],
+        [1920, 2],
+        [1440, 2],
+        [1280, 2],
+        [1200, 2],
+        [1199, 1],
+        [1024, 1],
+        [814, 1],
         [619, 1],
         [320, 1],
         [0, 1],
-    ])('fits %ipx into %i columns', (width, columns) => {
-        expect(resolveDockColumns(width)).toBe(columns);
+    ])('allows %ipx viewport to expand at most %i panel(s)', (width, expected) => {
+        expect(resolveDockMaxPanels(width)).toBe(expected);
+    });
+
+    test('uses 1200px as the wide/compact threshold', () => {
+        expect(DOCK_WIDE_BREAKPOINT).toBe(1200);
+        expect(resolveDockMaxPanels(DOCK_WIDE_BREAKPOINT - 1)).toBe(1);
+        expect(resolveDockMaxPanels(DOCK_WIDE_BREAKPOINT)).toBe(2);
     });
 });
 
-describe('column thresholds', () => {
-    // n columns need n * 385 + (n - 1) * 12px between the insets (16px each below 1280px).
-    test.each([
-        [813, 1],
-        [814, 2],
-        [1210, 2],
-        [1211, 3],
-        [1279, 3],
-        [1280, 3],
-    ])('fits %ipx into %i columns', (width, columns) => {
-        expect(resolveDockColumns(width)).toBe(columns);
-    });
-
-    test('813px shows one window, 814px both side by side', () => {
-        const companions = [dmExpanded, chatExpanded];
-
-        expect(resolveDockLayout({ viewportWidth: 813, ...walletPeek, companions })).toEqual({
-            dm: panel(0),
-            chat: hidden,
-        });
-        expect(resolveDockLayout({ viewportWidth: 814, ...walletPeek, companions })).toEqual({
-            dm: panel(0),
-            chat: panel(1),
+describe('resolveDockDragBounds & resolveDockCapsuleLeft', () => {
+    test('reserves 16px safe margin from both the left sidebar right edge and the viewport right edge', () => {
+        expect(resolveDockDragBounds(1440, 289, 160)).toEqual({
+            minX: 289 + DOCK_EDGE_MARGIN,
+            maxX: 1440 - DOCK_EDGE_MARGIN - 160,
         });
     });
 
-    test('beside an open wallet, 1210px leaves one panel and a launcher, 1211px two panels', () => {
-        const companions = [dmExpanded, chatExpanded];
-
-        expect(resolveDockLayout({ viewportWidth: 1210, ...walletOpen, companions })).toEqual({
-            dm: panel(1),
-            chat: launcher(0, 794, 16),
-        });
-        expect(resolveDockLayout({ viewportWidth: 1211, ...walletOpen, companions })).toEqual({
-            dm: panel(1),
-            chat: panel(2),
+    test('uses 16px left margin when there is no sidebar', () => {
+        expect(resolveDockDragBounds(1280, 0, 160)).toEqual({
+            minX: DOCK_EDGE_MARGIN,
+            maxX: 1280 - DOCK_EDGE_MARGIN - 160,
         });
     });
 
-    test('1279px and 1280px keep three columns while the inset drops to 0', () => {
-        const companions = [dmExpanded, chatExpanded];
-
-        for (const viewportWidth of [1279, 1280]) {
-            expect(resolveDockLayout({ viewportWidth, ...walletOpen, companions })).toEqual({
-                dm: panel(1),
-                chat: panel(2),
-            });
-        }
-        expect(resolveDockInset(1279)).toBe(16);
-        expect(resolveDockInset(1280)).toBe(0);
+    test('defaults to bottom-right initial position when dockX is null', () => {
+        expect(
+            resolveDockCapsuleLeft({
+                viewportWidth: 1440,
+                sidebarRight: 289,
+                dockWidth: 160,
+                dockX: null,
+            }),
+        ).toBe(1440 - DOCK_EDGE_MARGIN - 160);
     });
-});
 
-describe('resolveDockInset', () => {
-    test("matches the wallet drawer: 16px below Tailwind's lg (1280px), flush from lg up", () => {
-        expect(resolveDockInset(1279)).toBe(16);
-        expect(resolveDockInset(1280)).toBe(0);
+    test('keeps dragged X inside bounds and clamps overflow after resize or sidebar change', () => {
+        expect(
+            resolveDockCapsuleLeft({
+                viewportWidth: 1440,
+                sidebarRight: 289,
+                dockWidth: 160,
+                dockX: 600,
+            }),
+        ).toBe(600);
+
+        // Dragged left past sidebar safe margin -> clamps to sidebarRight + 16
+        expect(
+            resolveDockCapsuleLeft({
+                viewportWidth: 1440,
+                sidebarRight: 289,
+                dockWidth: 160,
+                dockX: 100,
+            }),
+        ).toBe(305);
+
+        // Dragged past right edge -> clamps to viewportWidth - 16 - dockWidth
+        expect(
+            resolveDockCapsuleLeft({
+                viewportWidth: 1440,
+                sidebarRight: 289,
+                dockWidth: 160,
+                dockX: 1400,
+            }),
+        ).toBe(1264);
     });
-});
 
-describe('resolveDockColumnOffset', () => {
-    test('steps one panel plus the gap per column', () => {
-        expect(resolveDockColumnOffset(0)).toBe(0);
-        expect(resolveDockColumnOffset(1)).toBe(397);
-        expect(resolveDockColumnOffset(2)).toBe(794);
+    test('clamps gracefully when the viewport is narrower than sidebar + dock', () => {
+        expect(resolveDockDragBounds(360, 280, 160)).toEqual({
+            minX: 184,
+            maxX: 184,
+        });
     });
 });
 
 describe('resolveDockLayout', () => {
-    test('places nothing when no companion is open', () => {
-        expect(layout(THREE_COLUMNS, walletOpen, [])).toEqual({});
+    test('positions open panels above the bottom-pinned dock capsule', () => {
+        expect(DOCK_PANEL_BOTTOM_OFFSET).toBe(DOCK_BOTTOM_OFFSET + DOCK_CAPSULE_HEIGHT + DOCK_PANEL_BOTTOM_GAP);
+
+        const layout = resolveDockLayout({
+            viewportWidth: 1440,
+            sidebarRight: 376,
+            dockWidth: 160,
+            dockX: null,
+            expandedOrder: ['wallet'],
+            mountedIds: ['wallet', 'chat'],
+        });
+
+        // Default capsule right edge = 1440 - 16 = 1424; panel width = 385 -> left = 1039.
+        expect(layout.wallet).toEqual({
+            type: 'panel',
+            column: 0,
+            left: 1440 - DOCK_EDGE_MARGIN - DOCK_PANEL_WIDTH,
+            bottom: DOCK_PANEL_BOTTOM_OFFSET,
+        });
+        expect(layout.chat).toEqual({ type: 'minimized' });
     });
 
-    describe('expanded companions hug the right edge', () => {
-        test.each([
-            ['absent', walletAbsent],
-            ['closed with a peek bar', walletPeek],
-            ['closed with a button', walletButton],
-        ])('start at column 0 when the wallet is %s', (_name, wallet) => {
-            expect(layout(THREE_COLUMNS, wallet, [dmExpanded, chatExpanded])).toEqual({
-                dm: panel(0),
-                chat: panel(1),
-            });
+    test('tiles up to 2 panels leftward in wide mode (>= 1200px) without shifting column 0', () => {
+        const layout = resolveDockLayout({
+            viewportWidth: 1440,
+            sidebarRight: 376,
+            dockWidth: 160,
+            dockX: null,
+            expandedOrder: ['wallet', 'chat'],
+            mountedIds: ['wallet', 'chat'],
         });
 
-        test('slide one column left while the wallet is open', () => {
-            expect(layout(THREE_COLUMNS, walletOpen, [dmExpanded, chatExpanded])).toEqual({
-                dm: panel(1),
-                chat: panel(2),
-            });
-        });
+        const col0Left = 1440 - DOCK_EDGE_MARGIN - DOCK_PANEL_WIDTH;
+        const col1Left = col0Left - DOCK_PANEL_WIDTH - DOCK_PANEL_GAP;
 
-        test('keep the dock order, whichever companion it names first', () => {
-            expect(layout(THREE_COLUMNS, walletAbsent, [chatExpanded, dmExpanded])).toEqual({
-                chat: panel(0),
-                dm: panel(1),
-            });
+        expect(layout.wallet).toEqual({
+            type: 'panel',
+            column: 0,
+            left: col0Left,
+            bottom: DOCK_PANEL_BOTTOM_OFFSET,
         });
-
-        test('close the gap a minimized companion leaves', () => {
-            expect(layout(THREE_COLUMNS, walletOpen, [dmMinimized, chatExpanded])).toMatchObject({
-                chat: panel(1),
-            });
-        });
-    });
-
-    describe('launchers', () => {
-        test('stack above the closed wallet button in column 0, bottom-most first in dock order', () => {
-            expect(layout(THREE_COLUMNS, walletButton, [dmMinimized, chatMinimized])).toEqual({
-                dm: launcher(0, 0, 76),
-                chat: launcher(1, 0, 136),
-            });
-        });
-
-        test('stack above the closed wallet peek bar in column 0', () => {
-            expect(layout(THREE_COLUMNS, walletPeek, [chatMinimized])).toEqual({ chat: launcher(0, 0, 68) });
-        });
-
-        test('sit 16px off the bottom in column 0 without a wallet', () => {
-            expect(layout(TWO_COLUMNS, walletAbsent, [dmMinimized, chatMinimized])).toEqual({
-                dm: launcher(0, 0, 16),
-                chat: launcher(1, 0, 76),
-            });
-        });
-
-        test('sit at the first free column, left of the open wallet', () => {
-            expect(layout(THREE_COLUMNS, walletOpen, [dmMinimized])).toEqual({ dm: launcher(0, 397, 16) });
-        });
-
-        test('sit at the first free column, left of the expanded panels', () => {
-            expect(layout(THREE_COLUMNS, walletPeek, [dmExpanded, chatMinimized])).toEqual({
-                dm: panel(0),
-                chat: launcher(0, 397, 16),
-            });
-            expect(layout(THREE_COLUMNS, walletOpen, [dmExpanded, chatMinimized])).toEqual({
-                dm: panel(1),
-                chat: launcher(0, 794, 16),
-            });
-            expect(layout(TWO_COLUMNS, walletOpen, [chatMinimized, dmExpanded])).toEqual({
-                dm: panel(1),
-                chat: launcher(0, 794, 16),
-            });
-        });
-
-        test('stand in for an expanded companion without a free column', () => {
-            expect(layout(TWO_COLUMNS, walletOpen, [dmExpanded, chatExpanded])).toEqual({
-                dm: panel(1),
-                chat: launcher(0, 794, 16),
-            });
-        });
-
-        test('are hidden when 48px no longer fit left of the used columns', () => {
-            // 830px: two columns in a 798px container; wallet + panel use 782px of it.
-            expect(layout(830, walletOpen, [dmExpanded, chatMinimized])).toEqual({
-                dm: panel(1),
-                chat: hidden,
-            });
-            expect(layout(830, walletOpen, [dmExpanded, chatExpanded])).toEqual({
-                dm: panel(1),
-                chat: hidden,
-            });
-            // Room again once only the wallet is in the way.
-            expect(layout(830, walletOpen, [dmMinimized, chatMinimized])).toEqual({
-                dm: launcher(0, 397, 16),
-                chat: launcher(1, 397, 76),
-            });
+        expect(layout.chat).toEqual({
+            type: 'panel',
+            column: 1,
+            left: col1Left,
+            bottom: DOCK_PANEL_BOTTOM_OFFSET,
         });
     });
 
-    describe('single column', () => {
-        test('hides every companion while the wallet is open', () => {
-            expect(layout(ONE_COLUMN, walletOpen, [dmExpanded, chatMinimized])).toEqual({ dm: hidden, chat: hidden });
+    test('limits expanded panels to 1 in compact mode (< 1200px)', () => {
+        const layout = resolveDockLayout({
+            viewportWidth: 1199,
+            sidebarRight: 235,
+            dockWidth: 160,
+            dockX: null,
+            expandedOrder: ['wallet', 'chat'],
+            mountedIds: ['wallet', 'chat'],
         });
 
-        test('shows the first expanded companion in column 0 and hides the rest', () => {
-            expect(layout(ONE_COLUMN, walletButton, [chatExpanded, dmExpanded])).toEqual({
-                chat: panel(0),
-                dm: hidden,
-            });
-            expect(layout(ONE_COLUMN, walletButton, [chatMinimized, dmExpanded])).toEqual({
-                chat: hidden,
-                dm: panel(0),
-            });
+        expect(layout.wallet).toEqual({
+            type: 'panel',
+            column: 0,
+            left: 1199 - DOCK_EDGE_MARGIN - DOCK_PANEL_WIDTH,
+            bottom: DOCK_PANEL_BOTTOM_OFFSET,
+        });
+        expect(layout.chat).toEqual({ type: 'minimized' });
+    });
+
+    test('anchors open panels above a horizontally dragged dock and clamps within sidebar safe bounds', () => {
+        // Dock dragged to x = 700 (dockRight = 860): 1 panel aligns right edge to 860 -> left = 475.
+        const single = resolveDockLayout({
+            viewportWidth: 1440,
+            sidebarRight: 376,
+            dockWidth: 160,
+            dockX: 700,
+            expandedOrder: ['wallet'],
+            mountedIds: ['wallet'],
+        });
+        expect(single.wallet).toEqual({
+            type: 'panel',
+            column: 0,
+            left: 860 - DOCK_PANEL_WIDTH,
+            bottom: DOCK_PANEL_BOTTOM_OFFSET,
         });
 
-        test('stacks launchers above the closed wallet when nothing is expanded', () => {
-            expect(layout(ONE_COLUMN, walletButton, [dmMinimized, chatMinimized])).toEqual({
-                dm: launcher(0, 0, 76),
-                chat: launcher(1, 0, 136),
-            });
-            expect(layout(ONE_COLUMN, walletAbsent, [chatMinimized])).toEqual({ chat: launcher(0, 0, 16) });
+        // With 2 panels (stripWidth = 782), 860 - 782 = 78 < sidebarRight + 16 (392), so strip clamps to 392.
+        const dual = resolveDockLayout({
+            viewportWidth: 1440,
+            sidebarRight: 376,
+            dockWidth: 160,
+            dockX: 700,
+            expandedOrder: ['wallet', 'chat'],
+            mountedIds: ['wallet', 'chat'],
+        });
+        expect(dual.chat).toEqual({
+            type: 'panel',
+            column: 1,
+            left: 376 + DOCK_EDGE_MARGIN,
+            bottom: DOCK_PANEL_BOTTOM_OFFSET,
+        });
+        expect(dual.wallet).toEqual({
+            type: 'panel',
+            column: 0,
+            left: 376 + DOCK_EDGE_MARGIN + DOCK_PANEL_WIDTH + DOCK_PANEL_GAP,
+            bottom: DOCK_PANEL_BOTTOM_OFFSET,
         });
     });
 
-    describe('idle launchers (the persistent Firefly AI launcher)', () => {
-        function withIdle(viewportWidth: number, wallet: Wallet, companions: DockCompanion[]) {
-            return resolveDockLayout({ viewportWidth, ...wallet, companions, idleLaunchers: ['chat'] });
-        }
-
-        test('stand alone above the closed wallet when nothing is open', () => {
-            expect(withIdle(THREE_COLUMNS, walletPeek, [])).toEqual({ chat: launcher(0, 0, 68) });
-            expect(withIdle(THREE_COLUMNS, walletButton, [])).toEqual({ chat: launcher(0, 0, 76) });
-            expect(withIdle(ONE_COLUMN, walletAbsent, [])).toEqual({ chat: launcher(0, 0, 16) });
+    test('uses 16px bottom margin when no dock capsule is visible (on-demand wallet on /chat)', () => {
+        const layout = resolveDockLayout({
+            viewportWidth: 1440,
+            sidebarRight: 289,
+            dockWidth: 0,
+            dockX: null,
+            hasDockCapsule: false,
+            expandedOrder: ['wallet'],
+            mountedIds: ['wallet'],
         });
 
-        test('go on top of the open companions launchers', () => {
-            expect(withIdle(THREE_COLUMNS, walletButton, [dmMinimized])).toEqual({
-                dm: launcher(0, 0, 76),
-                chat: launcher(1, 0, 136),
-            });
+        expect(layout.wallet).toEqual({
+            type: 'panel',
+            column: 0,
+            left: 1440 - DOCK_EDGE_MARGIN - DOCK_PANEL_WIDTH,
+            bottom: DOCK_EDGE_MARGIN,
+        });
+    });
+
+    test('shifts Dock bounds and floating companion left of an attached right-edge wallet pane', () => {
+        const bounds = resolveDockDragBounds(1440, 101, 160, DOCK_ATTACHED_WALLET_RESERVED_WIDTH);
+        expect(bounds).toEqual({
+            minX: 101 + DOCK_EDGE_MARGIN,
+            maxX: 1440 - DOCK_ATTACHED_WALLET_RESERVED_WIDTH - DOCK_EDGE_MARGIN - 160,
         });
 
-        test('sit at the first free column, left of the open wallet and expanded panels', () => {
-            expect(withIdle(THREE_COLUMNS, walletOpen, [])).toEqual({ chat: launcher(0, 397, 16) });
-            expect(withIdle(THREE_COLUMNS, walletOpen, [dmExpanded])).toEqual({
-                dm: panel(1),
-                chat: launcher(0, 794, 16),
-            });
+        const layout = resolveDockLayout({
+            viewportWidth: 1440,
+            sidebarRight: 101,
+            dockWidth: 160,
+            dockX: null,
+            attachedPanelId: 'wallet',
+            attachedRightWidth: DOCK_ATTACHED_WALLET_RESERVED_WIDTH,
+            expandedOrder: ['wallet', 'chat'],
+            mountedIds: ['wallet', 'chat'],
         });
 
-        test('are hidden when there is no room, like any launcher', () => {
-            expect(withIdle(830, walletOpen, [dmExpanded])).toEqual({ dm: panel(1), chat: hidden });
-            expect(withIdle(ONE_COLUMN, walletButton, [dmExpanded])).toEqual({ dm: panel(0), chat: hidden });
-        });
-
-        test('are hidden under an open single-column wallet', () => {
-            expect(withIdle(ONE_COLUMN, walletOpen, [])).toEqual({ chat: hidden });
-            expect(withIdle(ONE_COLUMN, walletOpen, [dmMinimized])).toEqual({ dm: hidden, chat: hidden });
-        });
-
-        test('give way to the same companion once it is open', () => {
-            expect(withIdle(THREE_COLUMNS, walletPeek, [chatExpanded])).toEqual({ chat: panel(0) });
-            expect(withIdle(THREE_COLUMNS, walletPeek, [chatMinimized, dmMinimized])).toEqual({
-                chat: launcher(0, 0, 68),
-                dm: launcher(1, 0, 128),
-            });
+        expect(layout.wallet).toEqual({ type: 'attached' });
+        expect(layout.chat).toEqual({
+            type: 'panel',
+            column: 0,
+            left: 1440 - DOCK_ATTACHED_WALLET_RESERVED_WIDTH - DOCK_EDGE_MARGIN - DOCK_PANEL_WIDTH,
+            bottom: DOCK_PANEL_BOTTOM_OFFSET,
         });
     });
 });

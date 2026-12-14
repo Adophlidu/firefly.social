@@ -1,163 +1,187 @@
 /**
- * Geometry of the bottom-right dock shared by the Firefly Wallet drawer and the companion windows
- * (DM, mini chat). All of them use the wallet's container: centered, at most 1265px wide, inset
- * 16px from its right edge below `lg` (1280px, the web app's Tailwind breakpoint).
+ * Geometry of the bottom-pinned global Floating Dock capsule and its multi-panel windows
+ * (Firefly Wallet, Firefly AI, Group Chat, and active 1:1 DM).
  */
 export const DOCK_PANEL_WIDTH = 385;
+export const DOCK_PANEL_GAP = 12;
 
-const DOCK_PANEL_GAP = 12;
-const DOCK_CONTAINER_MAX_WIDTH = 1265;
+/** Viewports >= 1200px allow up to 2 side-by-side mini-panels; narrower viewports allow 1. */
+export const DOCK_WIDE_BREAKPOINT = 1200;
 
-export const DOCK_LG_BREAKPOINT = 1280;
+/** Minimum viewport width where Firefly Wallet can attach flush to the right viewport edge. */
+export const DOCK_ATTACH_MIN_WIDTH = 1280;
+/** Edge inset (`0.5rem`) around an attached right-side wallet pane. */
+export const DOCK_ATTACHED_WALLET_OFFSET = 8;
+/** Total horizontal space occupied by an attached wallet pane plus its edge margins (`385 + 16`). */
+export const DOCK_ATTACHED_WALLET_RESERVED_WIDTH = DOCK_PANEL_WIDTH + DOCK_ATTACHED_WALLET_OFFSET * 2;
 
-const DOCK_SMALL_INSET = 16;
+const DOCK_MAX_WIDE_PANELS = 2;
+const DOCK_MAX_COMPACT_PANELS = 1;
 
-/** Launchers copy the wallet's floating button: 48px, 16px off the bottom edge, 12px apart. */
-export const DOCK_LAUNCHER_SIZE = 48;
+/** Dock capsule vertical clearance above viewport bottom (plus `--mobile-bottom-bar-height`). */
+export const DOCK_BOTTOM_OFFSET = 24;
+/** Visual height of the Floating Dock capsule. */
+export const DOCK_CAPSULE_HEIGHT = 56;
+/** Vertical gap between the top of the Dock capsule and the bottom of open mini-panels. */
+export const DOCK_PANEL_BOTTOM_GAP = 12;
+/** Bottom offset of open mini-panels when the Dock capsule is visible underneath. */
+export const DOCK_PANEL_BOTTOM_OFFSET = DOCK_BOTTOM_OFFSET + DOCK_CAPSULE_HEIGHT + DOCK_PANEL_BOTTOM_GAP;
 
-const DOCK_LAUNCHER_GAP = 12;
-const DOCK_LAUNCHER_BOTTOM = 16;
-/** Height of the closed wallet's peek bar (`lg`+, except on FAB-only pages). */
-const DOCK_WALLET_PEEK_HEIGHT = 56;
+/** Horizontal safe margin from both the left navigation sidebar and the right safe boundary. */
+export const DOCK_EDGE_MARGIN = 16;
+/** Horizontal pointer displacement beyond this distance switches from click to drag. */
+export const DOCK_DRAG_THRESHOLD_PX = 5;
 
-export type DockCompanionId = 'dm' | 'chat';
-export type DockCompanionState = 'closed' | 'minimized' | 'expanded';
-
-export interface DockCompanion {
-    id: DockCompanionId;
-    state: Exclude<DockCompanionState, 'closed'>;
-}
-
-/**
- * What the closed wallet leaves in the bottom-right corner: its 48px floating button, its 56px
- * peek bar, or nothing (no wallet on this page, or it only opens on demand).
- */
-export type DockWalletAffordance = 'button' | 'peek' | 'none';
+export type DockPanelId = 'wallet' | 'chat' | 'groupChat' | 'dm';
+export type DockPanelState = 'closed' | 'minimized' | 'expanded';
 
 export type DockPlacement =
-    /** An expanded window in a column counted from the right edge. */
-    | { type: 'panel'; column: number }
-    /**
-     * A round launcher button: minimized, or expanded without a free column. `index` counts up
-     * from the bottom of the stack; `right` (from the container's inset edge) and `bottom` are px.
-     */
-    | { type: 'launcher'; index: number; right: number; bottom: number }
-    /** Mounted but not shown at all: under an open single-column wallet, or no room for the stack. */
+    /** An expanded floating mini-panel positioned above the Dock capsule (`left` and `bottom` in px). */
+    | { type: 'panel'; column: number; left: number; bottom: number }
+    /** Attached directly to the far-right viewport edge (supported for Firefly Wallet at >= 1280px). */
+    | { type: 'attached' }
+    /** Mounted and kept alive (iframe preserved) while collapsed back to the Dock capsule. */
+    | { type: 'minimized' }
+    /** Not shown on screen. */
     | { type: 'hidden' };
-
-export type DockLauncherPlacement = Extract<DockPlacement, { type: 'launcher' }>;
-
-/** Same spot in the launcher stack; placements are recomputed objects, so compare by value. */
-export function isSameLauncherPlacement(a: DockLauncherPlacement, b: DockLauncherPlacement | null) {
-    return !!b && a.index === b.index && a.right === b.right && a.bottom === b.bottom;
-}
 
 export const HIDDEN_DOCK_PLACEMENT: DockPlacement = { type: 'hidden' };
 
-/** Right-edge inset of the dock container at this viewport width. */
-export function resolveDockInset(viewportWidth: number) {
-    return viewportWidth >= DOCK_LG_BREAKPOINT ? 0 : DOCK_SMALL_INSET;
+const MINIMIZED_DOCK_PLACEMENT: DockPlacement = { type: 'minimized' };
+const ATTACHED_DOCK_PLACEMENT: DockPlacement = { type: 'attached' };
+
+interface DockDragBounds {
+    minX: number;
+    maxX: number;
 }
 
-/** Width of the dock container between its insets. */
-function resolveDockUsableWidth(viewportWidth: number) {
-    return Math.min(viewportWidth, DOCK_CONTAINER_MAX_WIDTH) - resolveDockInset(viewportWidth) * 2;
+/** Maximum number of simultaneously expanded mini-panels for this viewport width. */
+export function resolveDockMaxPanels(viewportWidth: number): number {
+    return viewportWidth >= DOCK_WIDE_BREAKPOINT ? DOCK_MAX_WIDE_PANELS : DOCK_MAX_COMPACT_PANELS;
 }
 
-/** How many 385px columns fit side by side at this viewport width; never fewer than 1. */
-export function resolveDockColumns(viewportWidth: number) {
-    const usable = resolveDockUsableWidth(viewportWidth);
-    return Math.max(1, Math.floor((usable + DOCK_PANEL_GAP) / (DOCK_PANEL_WIDTH + DOCK_PANEL_GAP)));
+/**
+ * Horizontal `[minX, maxX]` range for the Floating Dock capsule's left edge.
+ * When a wallet pane is attached on the right (`attachedRightWidth > 0`), the Dock's right
+ * boundary automatically shifts left of the attached column so the Dock is never covered.
+ */
+export function resolveDockDragBounds(
+    viewportWidth: number,
+    sidebarRight: number,
+    dockWidth: number,
+    attachedRightWidth = 0,
+): DockDragBounds {
+    const rightSafeEdge = Math.max(DOCK_EDGE_MARGIN, viewportWidth - attachedRightWidth - DOCK_EDGE_MARGIN);
+    const maxX = Math.max(DOCK_EDGE_MARGIN, rightSafeEdge - dockWidth);
+    const minX = Math.min(maxX, Math.max(DOCK_EDGE_MARGIN, sidebarRight + DOCK_EDGE_MARGIN));
+    return { minX, maxX };
 }
 
-/** Pixel offset of a column from the inset edge. */
-export function resolveDockColumnOffset(column: number) {
-    return column * (DOCK_PANEL_WIDTH + DOCK_PANEL_GAP);
+interface ResolveDockCapsuleLeftOptions {
+    viewportWidth: number;
+    sidebarRight: number;
+    dockWidth: number;
+    dockX: number | null;
+    attachedRightWidth?: number;
 }
 
-/** Bottom of the launcher stack when it sits in column 0, above whatever the closed wallet shows there. */
-function resolveStackBottom(walletAffordance: DockWalletAffordance) {
-    switch (walletAffordance) {
-        case 'button':
-            return DOCK_LAUNCHER_BOTTOM + DOCK_LAUNCHER_SIZE + DOCK_LAUNCHER_GAP;
-        case 'peek':
-            return DOCK_WALLET_PEEK_HEIGHT + DOCK_LAUNCHER_GAP;
-        case 'none':
-            return DOCK_LAUNCHER_BOTTOM;
-    }
+/** Resolved viewport-relative `left` (px) of the Floating Dock capsule. */
+export function resolveDockCapsuleLeft({
+    viewportWidth,
+    sidebarRight,
+    dockWidth,
+    dockX,
+    attachedRightWidth = 0,
+}: ResolveDockCapsuleLeftOptions): number {
+    const { minX, maxX } = resolveDockDragBounds(viewportWidth, sidebarRight, dockWidth, attachedRightWidth);
+    if (dockX === null) return maxX;
+    return Math.min(maxX, Math.max(minX, dockX));
 }
 
 interface ResolveDockLayoutOptions {
     viewportWidth: number;
-    /** The wallet drawer is on this page and open. */
-    walletOpen: boolean;
-    /** What the closed wallet shows in column 0; ignored while it is open. */
-    walletAffordance: DockWalletAffordance;
-    /** Open companions in column order, nearest the right edge first (the dock store's `order`). */
-    companions: DockCompanion[];
-    /**
-     * Closed companions that still keep a launcher in the stack (the persistent Firefly AI
-     * launcher), placed after the open companions' launchers. An id that is also open is ignored.
-     */
-    idleLaunchers?: DockCompanionId[];
+    /** Right edge of the left navigation sidebar in viewport coordinates (0 when hidden). */
+    sidebarRight: number;
+    /** Measured width of the Floating Dock capsule in px. */
+    dockWidth: number;
+    /** User-dragged left coordinate of the capsule, or `null` for default bottom-right. */
+    dockX: number | null;
+    /** Panel currently attached to the far-right viewport edge (only `'wallet'` at >= 1280px). */
+    attachedPanelId?: DockPanelId | null;
+    /** Horizontal width reserved on the right by an attached panel (`401px` when attached, `0` otherwise). */
+    attachedRightWidth?: number;
+    /** Whether the Dock capsule itself is rendered beneath the panels (false for on-demand-only routes). */
+    hasDockCapsule?: boolean;
+    /** Currently expanded panels in open order: index 0 sits rightmost, index 1 expands to its left. */
+    expandedOrder: DockPanelId[];
+    /** All panels currently mounted (expanded or minimized) that need a resolved placement. */
+    mountedIds: DockPanelId[];
 }
 
 /**
- * Where each open companion goes. Windows hug the bottom-right corner: the wallet takes column 0
- * only while it is open, and expanded companions fill the next columns leftwards in the given
- * order. A minimized companion, or an expanded one without a free column, becomes a launcher in a
- * vertical stack at the right edge of the first free column; the stack is dropped (hidden) when
- * not even 48px are left there.
+ * Resolves viewport coordinates for each mounted dock panel.
  *
- * With a single column an open wallet covers the corner, so every companion is hidden; with it
- * closed, the first expanded companion takes column 0 and the others are hidden too, since the
- * panel leaves no column for their launchers. Launchers show only when nothing is expanded.
- *
- * An idle launcher (a closed companion's persistent launcher) follows the same rules as a
- * minimized one; it only goes on top of the stack.
+ * Floating expanded panels sit above the Floating Dock capsule, right-aligned to the Dock's
+ * current horizontal position and tiling leftward (column 0 rightmost, column 1 left of it),
+ * clamped inside `[sidebarRight + 16px, viewportWidth - attachedRightWidth - 16px]`.
+ * An attached wallet panel receives `{ type: 'attached' }` and occupies the far-right column
+ * independently of `dockX`.
  */
 export function resolveDockLayout({
     viewportWidth,
-    walletOpen,
-    walletAffordance,
-    companions,
-    idleLaunchers = [],
-}: ResolveDockLayoutOptions): Partial<Record<DockCompanionId, DockPlacement>> {
-    const layout: Partial<Record<DockCompanionId, DockPlacement>> = {};
-    const columns = resolveDockColumns(viewportWidth);
+    sidebarRight,
+    dockWidth,
+    dockX,
+    attachedPanelId = null,
+    attachedRightWidth = 0,
+    hasDockCapsule = true,
+    expandedOrder,
+    mountedIds,
+}: ResolveDockLayoutOptions): Partial<Record<DockPanelId, DockPlacement>> {
+    const layout: Partial<Record<DockPanelId, DockPlacement>> = {};
+    const maxPanels = resolveDockMaxPanels(viewportWidth);
+    const visibleIds = expandedOrder.slice(0, maxPanels);
+    const bottom = hasDockCapsule ? DOCK_PANEL_BOTTOM_OFFSET : DOCK_EDGE_MARGIN;
 
-    const idle = idleLaunchers.filter((id) => !companions.some((companion) => companion.id === id));
-
-    if (columns <= 1 && walletOpen) {
-        for (const id of [...companions.map((companion) => companion.id), ...idle]) layout[id] = HIDDEN_DOCK_PLACEMENT;
-
-        return layout;
-    }
-
-    let usedColumns = walletOpen ? 1 : 0;
-    const launchers: DockCompanionId[] = [];
-    for (const companion of companions) {
-        if (companion.state === 'expanded' && usedColumns < columns) {
-            layout[companion.id] = { type: 'panel', column: usedColumns };
-            usedColumns += 1;
+    const floatingIds: DockPanelId[] = [];
+    for (const id of visibleIds) {
+        if (attachedPanelId && id === attachedPanelId) {
+            layout[id] = ATTACHED_DOCK_PLACEMENT;
         } else {
-            launchers.push(companion.id);
+            floatingIds.push(id);
         }
     }
 
-    // Idle launchers go on top of the open companions' launchers.
-    launchers.push(...idle);
+    const floatingCount = floatingIds.length;
+    if (floatingCount > 0) {
+        const stripWidth = floatingCount * DOCK_PANEL_WIDTH + (floatingCount - 1) * DOCK_PANEL_GAP;
+        const safeRight = Math.max(DOCK_EDGE_MARGIN, viewportWidth - attachedRightWidth - DOCK_EDGE_MARGIN);
+        const maxStripLeft = Math.max(0, safeRight - stripWidth);
+        const minStripLeft = Math.max(
+            0,
+            Math.min(maxStripLeft, Math.max(DOCK_EDGE_MARGIN, sidebarRight + DOCK_EDGE_MARGIN)),
+        );
 
-    const right = resolveDockColumnOffset(usedColumns);
-    const hasRoom =
-        usedColumns === 0 || (columns > 1 && right + DOCK_LAUNCHER_SIZE <= resolveDockUsableWidth(viewportWidth));
-    // Column 0 is free only while the wallet is closed, so its closed affordance is what sits below.
-    const bottom = usedColumns === 0 ? resolveStackBottom(walletAffordance) : DOCK_LAUNCHER_BOTTOM;
+        const dockRight =
+            hasDockCapsule && dockWidth > 0
+                ? resolveDockCapsuleLeft({ viewportWidth, sidebarRight, dockWidth, dockX, attachedRightWidth }) +
+                  dockWidth
+                : safeRight;
 
-    launchers.forEach((id, index) => {
-        layout[id] = hasRoom
-            ? { type: 'launcher', index, right, bottom: bottom + index * (DOCK_LAUNCHER_SIZE + DOCK_LAUNCHER_GAP) }
-            : HIDDEN_DOCK_PLACEMENT;
-    });
+        const desiredStripLeft = dockRight - stripWidth;
+        const stripLeft = Math.min(maxStripLeft, Math.max(minStripLeft, desiredStripLeft));
+
+        floatingIds.forEach((id, column) => {
+            // Column 0 sits at the right end of the strip; column 1 sits immediately to its left.
+            const slotFromLeft = floatingCount - 1 - column;
+            const left = stripLeft + slotFromLeft * (DOCK_PANEL_WIDTH + DOCK_PANEL_GAP);
+            layout[id] = { type: 'panel', column, left, bottom };
+        });
+    }
+
+    for (const id of mountedIds) {
+        if (!layout[id]) layout[id] = MINIMIZED_DOCK_PLACEMENT;
+    }
+
     return layout;
 }

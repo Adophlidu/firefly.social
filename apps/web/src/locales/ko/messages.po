@@ -883,9 +883,6 @@ msgstr "({platform} 경유)"
 msgid "Replying…"
 msgstr "답변 중…"
 
-msgid "Open Firefly Wallet"
-msgstr "Firefly 지갑 열기"
-
 msgid "{displayName} authorization completed."
 msgstr "{displayName} 인증이 완료되었습니다."
 
@@ -1110,6 +1107,9 @@ msgstr "X 로그인이 만료되었습니다. 다시 X에 로그인해 주세요
 
 msgid "The scheduled time has passed. Please reset."
 msgstr "예약 시간이 지났습니다. 다시 설정해 주세요."
+
+msgid "Drag horizontally"
+msgstr "가로로 드래그"
 
 #. placeholder {0}: coin.name
 msgid "Total amount of {0} held in treasuries by public companies and governments."
@@ -1624,6 +1624,9 @@ msgstr "이런! 계정이 현재 차단되어 있습니다. 자세한 내용은 
 msgid "Keep Your Recovery Phrase Safe"
 msgstr "복구 구문을 안전하게 보관하세요"
 
+msgid "Group Chat"
+msgstr "그룹 채팅"
+
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who}이(가) {0} 주소의 토큰 중 {formatted}을(를) 사용하도록 승인"
@@ -1994,6 +1997,9 @@ msgstr "게임 라인"
 
 msgid "Appearance"
 msgstr "모양"
+
+msgid "Detach wallet"
+msgstr "지갑 분리"
 
 msgid "What are their open positions?"
 msgstr "보유 중인 포지션은 무엇인가요?"
@@ -4144,6 +4150,9 @@ msgstr "플랫폼 간 핸들"
 msgid "Add Wallet"
 msgstr "지갑 추가"
 
+msgid "Drag dock horizontally"
+msgstr "독을 가로로 드래그"
+
 msgid "Tip sent, but the message could not be sent."
 msgstr "팁은 전송되었지만 메시지를 보낼 수 없습니다."
 
@@ -4846,6 +4855,9 @@ msgstr "미디어 게시물"
 
 msgid "Liquidation warning"
 msgstr "청산 경고"
+
+msgid "Attach to side"
+msgstr "오른쪽에 고정"
 
 msgid "Failed to load this skill"
 msgstr "이 스킬을 불러오지 못했습니다"
@@ -8476,6 +8488,9 @@ msgstr "아직 컴퓨터가 없습니다. 초기화할 필요가 없습니다."
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "컨트랙트 소유자에게 거래 쿨다운 제한이 있습니다."
 
+msgid "Quick dock"
+msgstr "빠른 독"
+
 msgid "Partially filled: {amount}/{total} {coin}"
 msgstr "부분 체결: {amount}/{total} {coin}"
 
@@ -9493,6 +9508,9 @@ msgstr "{sourceName}에서 @{0} 차단에 실패했습니다."
 
 msgid "GIFs"
 msgstr "GIF"
+
+msgid "Community and trading group chats are coming soon."
+msgstr "커뮤니티 및 트레이딩 그룹 채팅이 곧 출시됩니다."
 
 msgid "More social options"
 msgstr "더 많은 소셜 옵션"

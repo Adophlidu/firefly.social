@@ -1,43 +1,31 @@
 'use client';
 
-import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { useIsFetching, useQuery } from '@tanstack/react-query';
 
 import { usePathname } from '#/esm/navigation.js';
 import { queryMyPrivyWallets } from '#/helpers/queryMyPrivyWallets.js';
-import { DOCK_LG_BREAKPOINT, type DockWalletAffordance } from '#/helpers/resolveDockLayout.js';
 import { hasPrivyWallets } from '#/helpers/resolvePrivyWallets.js';
-import { isWalletDisabledPath, isWalletFabOnlyPath, isWalletOnDemandPath } from '#/helpers/walletDockPaths.js';
+import { isWalletDisabledPath, isWalletOnDemandPath } from '#/helpers/walletDockPaths.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 import { useWalletStackStore } from '#/store/useWalletStackStore.js';
-
-const LG_MEDIA_QUERY = `(min-width: ${DOCK_LG_BREAKPOINT}px)`;
 
 /** Key prefix of `useIsCreatedPrivyWallet`'s creation query; only watched here, never started. */
 const CREATE_PRIVY_WALLET_QUERY_KEY = ['create-privy-wallet'];
 
 /**
- * Whether the Firefly Wallet drawer (`components/FireflyWallet.tsx`) is on this page, whether it is
- * open, and what it shows in the bottom-right corner while closed: the floating button on FAB-only
- * pages and below `lg`, the peek bar otherwise.
- *
- * Read-only with respect to the wallet: it never creates one. "Has a wallet" comes from the Privy
- * wallets the wallet itself reads (fetched only where the wallet can mount: `isWalletMountable`
- * from `canMountFireflyWallet`, a signed-in account and an active wallet stack). An open request
- * that the wallet answers with its "opening" placeholder (`FireflyWalletOpening`: the stack still
- * booting, or the wallet lookup or creation still running) counts as an open wallet in column 0.
+ * Read-only view of whether the Firefly Wallet is available on this page, whether its panel is
+ * currently open, and whether its persistent icon slot should appear in the Floating Dock capsule.
  */
 export function useWalletDockPresence(isWalletMountable: boolean): {
     isPresent: boolean;
     isOpen: boolean;
-    closedAffordance: DockWalletAffordance;
+    isSlotVisible: boolean;
 } {
     const isLogin = useIsLoginFirefly();
     const isStackActive = useWalletStackStore((state) => state.active);
     const pathname = usePathname();
     const isOpenRequested = useGlobalState.use.fireflyWalletIsOpen();
-    const isLg = useMediaQuery(LG_MEDIA_QUERY, true);
 
     const canReadWallet = isWalletMountable && isLogin && isStackActive;
     const { data: wallets, isLoading: isLoadingWallets } = useQuery({
@@ -45,13 +33,13 @@ export function useWalletDockPresence(isWalletMountable: boolean): {
         enabled: canReadWallet,
     });
     const isCreatingWallet = useIsFetching({ queryKey: CREATE_PRIVY_WALLET_QUERY_KEY }) > 0;
-    // Same rule as useIsCreatedPrivyWallet.
     const hasWallet = canReadWallet && hasPrivyWallets(wallets);
 
-    // The real drawer: a closed one on an on-demand page is not shown at all.
-    const isDrawer =
-        hasWallet && !isWalletDisabledPath(pathname) && (!isWalletOnDemandPath(pathname) || isOpenRequested);
-    // The open drawer's placeholder, as AppWalletService and FireflyWallet render it.
+    const isDisabled = isWalletDisabledPath(pathname);
+    const isOnDemand = isWalletOnDemandPath(pathname);
+
+    const isSlotVisible = hasWallet && !isDisabled && !isOnDemand;
+    const isDrawer = hasWallet && !isDisabled && (!isOnDemand || isOpenRequested);
     const isOpening =
         !hasWallet &&
         isWalletMountable &&
@@ -59,15 +47,9 @@ export function useWalletDockPresence(isWalletMountable: boolean): {
         isOpenRequested &&
         (!isStackActive || isLoadingWallets || isCreatingWallet);
 
-    const closedAffordance: DockWalletAffordance = !isDrawer
-        ? 'none'
-        : isLg && !isWalletFabOnlyPath(pathname)
-          ? 'peek'
-          : 'button';
-
     return {
         isPresent: isDrawer || isOpening,
         isOpen: isOpening || (isDrawer && isOpenRequested),
-        closedAffordance,
+        isSlotVisible,
     };
 }

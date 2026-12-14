@@ -889,9 +889,6 @@ msgstr "en {platform}"
 msgid "Replying…"
 msgstr "Respondiendo…"
 
-msgid "Open Firefly Wallet"
-msgstr "Abrir Cartera Firefly"
-
 msgid "{displayName} authorization completed."
 msgstr "Autorización de {displayName} completada."
 
@@ -1117,6 +1114,9 @@ msgstr "Tu sesión de X ha caducado. Vuelve a iniciar sesión en X."
 
 msgid "The scheduled time has passed. Please reset."
 msgstr "La hora programada ha pasado. Por favor, restablezca."
+
+msgid "Drag horizontally"
+msgstr "Arrastrar horizontalmente"
 
 #. placeholder {0}: coin.name
 msgid "Total amount of {0} held in treasuries by public companies and governments."
@@ -1634,6 +1634,9 @@ msgstr "¡Ups! Tu cuenta está actualmente bloqueada. Comunícate con soporte pa
 msgid "Keep Your Recovery Phrase Safe"
 msgstr "Mantén Tu Frase de Recuperación Segura"
 
+msgid "Group Chat"
+msgstr "Chat grupal"
+
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "Aprobar que {who} gaste {formatted} del token en {0}"
@@ -2004,6 +2007,9 @@ msgstr "Líneas de Apuestas"
 
 msgid "Appearance"
 msgstr "Apariencia"
+
+msgid "Detach wallet"
+msgstr "Desacoplar billetera"
 
 msgid "What are their open positions?"
 msgstr "¿Cuáles son sus posiciones abiertas?"
@@ -4164,6 +4170,9 @@ msgstr "Cruz en manejadores"
 msgid "Add Wallet"
 msgstr "Agregar billetera"
 
+msgid "Drag dock horizontally"
+msgstr "Arrastrar la barra horizontalmente"
+
 msgid "Tip sent, but the message could not be sent."
 msgstr "Se envió la propina, pero no se pudo enviar el mensaje."
 
@@ -4872,6 +4881,9 @@ msgstr "Publicación multimedia"
 
 msgid "Liquidation warning"
 msgstr "Aviso de liquidación"
+
+msgid "Attach to side"
+msgstr "Fijar al lateral"
 
 msgid "Failed to load this skill"
 msgstr "No se pudo cargar esta habilidad"
@@ -8519,6 +8531,9 @@ msgstr "Todavía no tienes un ordenador. No hay nada que restablecer."
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "El propietario del contrato tiene restricciones sobre el periodo de enfriamiento de negociación."
 
+msgid "Quick dock"
+msgstr "Barra rápida"
+
 msgid "Partially filled: {amount}/{total} {coin}"
 msgstr "Ejecutado parcialmente: {amount}/{total} {coin}"
 
@@ -9539,6 +9554,9 @@ msgstr "No se pudo bloquear a @{0} en {sourceName}."
 
 msgid "GIFs"
 msgstr "GIFs"
+
+msgid "Community and trading group chats are coming soon."
+msgstr "Los chats grupales de comunidad y trading llegarán pronto."
 
 msgid "More social options"
 msgstr "Más opciones sociales"

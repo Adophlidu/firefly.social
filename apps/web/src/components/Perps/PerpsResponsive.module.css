@@ -1246,14 +1246,14 @@
         display: none;
     }
 
-    /* The wallet launcher sits on the canvas corner: keep the account card's last column clear of it. */
-    :global(html:has([data-wallet-dock='closed'])) .accountPanelSlot {
+    /* When the wallet is not attached on the right, keep the account card's corner clear of the dock. */
+    :global(html:not(:has([data-wallet-attached]))) .accountPanelSlot {
         background: rgb(var(--color-bottom));
         padding-right: 3rem;
     }
 
-    :global(html:has([data-wallet-dock='open'])) .desktopMain {
-        /* The drawer's 385px, the gap before it and the canvas padding after it. */
+    :global(html:has([data-wallet-attached])) .desktopMain {
+        /* The attached drawer's 385px, the gap before it and the canvas padding after it. */
         padding-right: calc(385px + 1rem);
     }
 }

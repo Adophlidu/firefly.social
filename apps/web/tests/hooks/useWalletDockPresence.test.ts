@@ -69,7 +69,7 @@ describe('useWalletDockPresence', () => {
         const { result } = renderPresence();
 
         await waitFor(() => expect(result.current.isPresent).toBe(true));
-        expect(result.current).toEqual({ isPresent: true, isOpen: false, closedAffordance: 'peek' });
+        expect(result.current).toEqual({ isPresent: true, isOpen: false, isSlotVisible: true });
 
         openWallet();
         expect(result.current.isOpen).toBe(true);
@@ -82,7 +82,7 @@ describe('useWalletDockPresence', () => {
         await waitFor(() => expect(getPrivyUser).toHaveBeenCalled());
         await act(async () => {});
 
-        expect(result.current).toEqual({ isPresent: false, isOpen: false, closedAffordance: 'none' });
+        expect(result.current).toEqual({ isPresent: false, isOpen: false, isSlotVisible: false });
         expect(createPrivyWallet).not.toHaveBeenCalled();
     });
 
@@ -97,7 +97,7 @@ describe('useWalletDockPresence', () => {
         await act(async () => {});
 
         expect(getPrivyUser).not.toHaveBeenCalled();
-        expect(result.current).toEqual({ isPresent: false, isOpen: false, closedAffordance: 'none' });
+        expect(result.current).toEqual({ isPresent: false, isOpen: false, isSlotVisible: false });
     });
 
     test('is absent on pages without the wallet, and shown on on-demand pages only while open', async () => {
@@ -112,7 +112,7 @@ describe('useWalletDockPresence', () => {
         expect(result.current.isPresent).toBe(false);
 
         openWallet();
-        expect(result.current).toEqual({ isPresent: true, isOpen: true, closedAffordance: 'peek' });
+        expect(result.current).toEqual({ isPresent: true, isOpen: true, isSlotVisible: false });
     });
 
     describe('an open request the wallet answers with its opening placeholder', () => {

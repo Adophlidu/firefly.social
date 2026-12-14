@@ -20,15 +20,17 @@ import { buildChatPageContextMessage, toChatPagePromptIndex } from '#/helpers/bu
 import { isChatBridgeMessage, toChatSettingsOpenSection } from '#/helpers/chatBridgeMessage.js';
 import { buildChatSettingsPath } from '#/helpers/chatSettingsSection.js';
 import { getAskChatPresets } from '#/helpers/getAskChatPresets.js';
-import type { DockLauncherPlacement, DockPlacement } from '#/helpers/resolveDockLayout.js';
+import type { DockPlacement } from '#/helpers/resolveDockLayout.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { refreshAiQuota } from '#/hooks/useChatAccess.js';
 import { useChatFrameAiQuota } from '#/hooks/useChatFrameAiQuota.js';
 import { useChatHandoffCover } from '#/hooks/useChatHandoffCover.js';
 import { invalidateBookmarkedChatSessions, invalidateChatSessions } from '#/hooks/useChatSessions.js';
+import { useIframeFocusTracker } from '#/hooks/useIframeFocusTracker.js';
 import { captureChatEntryClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 import { useChatPageContextStore } from '#/store/useChatPageContextStore.js';
+import { useDockStore } from '#/store/useDockStore.js';
 
 /** The chat app's compact mode: no history, settings, artifacts, share, incognito or fullscreen. */
 const MINI_CHAT_IFRAME_SRC = '/chat-iframe?embedded=1&mini=1';
@@ -45,59 +47,31 @@ const FULL_CHAT_REQUESTS = new Set<string>([
     'open-history',
 ]);
 
-/** Where the full chat continues the window's conversation. */
 function resolveFullChatPath(sessionId: string | null) {
     return sessionId ? `/chat/${encodeURIComponent(sessionId)}` : '/chat';
 }
 
 interface ChatMiniPanelProps {
-    /** Dock slot; only a panel is visible, a launcher or hidden placement keeps the frame mounted. */
+    /** Dock placement; only `panel` is visible, `minimized`/`hidden` keeps the frame mounted. */
     placement: DockPlacement;
-    /** Where the launcher that opened the window stood; see `DockPanel`. */
-    initialLauncherPlacement?: DockLauncherPlacement | null;
     onMinimize: () => void;
-    /** The launcher was clicked. */
-    onRestore: () => void;
-    /** The window navigated to the full chat, which takes over; called right after the navigation starts. */
+    /** The window navigated to the full chat, which takes over; called right after navigation starts. */
     onOpenFullChat: () => void;
-    /** The window is mounted (its chunk loaded), so a stand-in launcher can step aside. */
-    onMounted?: () => void;
 }
 
 /**
- * Docked Firefly AI window: the dock's shared chrome (`DockPanel`) around the chat app in its
- * compact `mini=1` mode, embedded same-origin through the `/chat-iframe` rewrite.
+ * Docked Firefly AI window: shared `DockPanel` chrome around the chat app in its compact `mini=1`
+ * mode, embedded same-origin through the `/chat-iframe` rewrite.
  *
- * It is a lighter sibling of the full page's `ChatEmbed` on the same message contract
- * (`helpers/chatBridgeMessage.ts`), with two deliberate differences:
- *
- * - It never touches the address bar or `window.history`: the window floats over whatever page
- *   the user is on. It only remembers the thread id the frame reports, so "Open full chat"
- *   continues the same conversation at `/chat/<id>`.
- * - Whatever needs more room than the window has (media viewer, file preview, artifacts,
- *   history) opens the full chat at that thread instead.
- *
- * The frame always starts as a blank chat and takes the "Ask Firefly AI" handoff on its one-time
- * `compose-ready`. A handoff arriving after that starts a fresh chat by remounting the frame, as
- * `ChatEmbed` does. Minimizing, or being turned into a launcher or hidden by the dock layout,
- * keeps the frame mounted, so a reply keeps streaming: the launcher shows a spinner meanwhile, then
- * a red dot until the window is shown again.
- * The blank chat leads its starter prompts with the page's entity: the frame asks for it with
- * `request-page-context`, and the window pushes it again whenever the page changes it
- * (`useChatPageContextStore`).
- * There is no Close button: the dock's Firefly AI launcher is always there to come back to, and
- * only the host tears the window down (see `ChatMiniPanelHost`), which unmounts the frame.
+ * Minimizing keeps the iframe mounted so a reply keeps streaming; live streaming and unread-reply
+ * status is published to `useDockStore.chatBadge` for the unified Floating Dock icon.
  */
 export const ChatMiniPanel = memo(function ChatMiniPanel({
     placement,
-    initialLauncherPlacement,
     onMinimize,
-    onRestore,
     onOpenFullChat,
-    onMounted,
 }: ChatMiniPanelProps) {
     const router = useRouter();
-    // The message listener below subscribes once; it reads the latest props through refs.
     const routerRef = useRef(router);
     routerRef.current = router;
     const onOpenFullChatRef = useRef(onOpenFullChat);
@@ -110,19 +84,14 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
     const iframeKeyRef = useRef(iframeKey);
     iframeKeyRef.current = iframeKey;
     const [loadedIframeKey, setLoadedIframeKey] = useState<string | null>(null);
-    // The blank chat stays hidden until it has taken an "Ask Firefly AI" handoff.
     const { isCovered: isHandoffCovered, release: releaseHandoffCover } = useChatHandoffCover(iframeKey);
-    // The frame that already sent its one-time `compose-ready`; a later handoff needs a fresh one.
     const composeReadyIframeKeyRef = useRef<string | null>(null);
-    // State for the title bar, mirrored into a ref for the once-subscribed listener.
     const [sessionId, setSessionId] = useState<string | null>(null);
     const sessionIdRef = useRef(sessionId);
     sessionIdRef.current = sessionId;
     const [isStreaming, setIsStreaming] = useState(false);
-    // The frame reports streaming transitions; a `false` with no `true` before it is no finished turn.
     const isStreamingRef = useRef(isStreaming);
     isStreamingRef.current = isStreaming;
-    // Kept through the drawer's exit transition so the list doesn't empty mid-slide.
     const [sourcesDrawer, setSourcesDrawer] = useState<{ open: boolean; sources: MessageSource[] }>({
         open: false,
         sources: [],
@@ -134,24 +103,30 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
     }>({ open: false });
 
     const isVisible = placement.type === 'panel';
+    useIframeFocusTracker('chat', iframeRef, isVisible);
 
-    // A turn that ended while the window was a launcher or hidden; seen once the window is back.
+    // A turn that ended while the window was minimized or hidden; cleared once shown again.
     const [hasUnreadReply, setHasUnreadReply] = useState(false);
     if (isVisible && hasUnreadReply) setHasUnreadReply(false);
 
-    // The frame is same-origin, so its page loads on this main thread: loading it during the
-    // window's slide-in drops frames. It starts once the slide is over (the spinner shows
-    // meanwhile), or right away when the window mounts as a launcher or hidden.
+    useEffect(() => {
+        useDockStore.getState().setChatBadge({ isStreaming, hasUnreadReply });
+    }, [hasUnreadReply, isStreaming]);
+
+    useEffect(
+        () => () => {
+            useDockStore.getState().setChatBadge({ isStreaming: false, hasUnreadReply: false });
+        },
+        [],
+    );
+
+    // Defer loading the same-origin frame until expand completes so the transition stays smooth.
     const [canLoadFrame, setCanLoadFrame] = useState(!isVisible);
     useEffect(() => {
         const timer = setTimeout(() => setCanLoadFrame(true), FRAME_LOAD_FALLBACK_MS);
         return () => clearTimeout(timer);
     }, []);
 
-    const onMountedRef = useRef(onMounted);
-    useEffect(() => {
-        onMountedRef.current?.();
-    }, []);
     const isVisibleRef = useRef(isVisible);
     isVisibleRef.current = isVisible;
 
@@ -171,11 +146,10 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
         frame.contentWindow?.postMessage({ source: 'firefly-web', type: 'focus-composer' }, window.location.origin);
     };
 
-    // The composer takes focus only after the user asked for the window (mounting means an open,
-    // then the launcher, a handoff, New chat), never because the layout showed it again (e.g. the
-    // wallet closing), which would pull focus away from what the user is typing on the page.
+    // Focus the composer on initial mount, new chat, handoff, or when restored from minimized.
     const pendingFocusRef = useRef(true);
     const frameLoadedRef = useRef(false);
+    const prevPlacementTypeRef = useRef(placement.type);
     const [focusRequest, setFocusRequest] = useState(0);
     const requestFocus = () => {
         pendingFocusRef.current = true;
@@ -183,17 +157,20 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
     };
 
     useEffect(() => {
+        const prevType = prevPlacementTypeRef.current;
+        prevPlacementTypeRef.current = placement.type;
+        if (prevType === 'minimized' && placement.type === 'panel') {
+            pendingFocusRef.current = true;
+        }
         if (!pendingFocusRef.current) return;
-        // Not shown as a panel right after the request: a later layout change must not focus it.
         if (!isVisible) {
             pendingFocusRef.current = false;
             return;
         }
-        // A frame still loading takes it on load.
         if (!frameLoadedRef.current) return;
         pendingFocusRef.current = false;
         focusComposer();
-    }, [focusRequest, isVisible]);
+    }, [focusRequest, isVisible, placement.type]);
 
     const startNewChat = () => {
         setSessionId(null);
@@ -216,8 +193,6 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
 
     useEffect(() => {
         const listener = (event: MessageEvent) => {
-            // Same checks as ChatEmbed: only the same-origin /chat-iframe rewrite, and only the
-            // current frame — a remounted frame's predecessor can still have messages in flight.
             if (event.origin !== window.location.origin) return;
             if (event.source !== iframeRef.current?.contentWindow) return;
             if (!isChatBridgeMessage(event.data)) return;
@@ -271,7 +246,6 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                     if (streaming === isStreamingRef.current) return;
                     isStreamingRef.current = streaming;
                     setIsStreaming(streaming);
-                    // agent_turn_complete: force-refresh host cache and tell the iframe to do the same.
                     if (!streaming) {
                         if (!isVisibleRef.current) setHasUnreadReply(true);
                         refreshAiQuota({ force: true });
@@ -287,7 +261,6 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                     invalidateBookmarkedChatSessions();
                     return;
                 case 'request-ai-quota':
-                    // The refetched value is pushed by useChatFrameAiQuota once it lands.
                     if (data.refresh === 'force') refreshAiQuota({ force: true });
                     else if (data.refresh === true) refreshAiQuota();
                     postAiQuota();
@@ -300,8 +273,6 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                     const context = useChatPageContextStore.getState().context;
                     if (index === null || !context) return;
                     if (index >= getAskChatPresets(context.kind).length) return;
-                    // The kind tells a Firefly profile's wallet card from a wallet page's, and names
-                    // the user's own profile, which sends no card.
                     let toolName: string;
                     try {
                         toolName = context.getTool?.().name ?? 'none';
@@ -321,12 +292,9 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                     setCredentialsModal({ open: true, provider: data.provider, resumeCallback: data.resumeCallback });
                     return;
                 case 'open-settings':
-                    // A /chat route: the host closes the window once the page changes.
                     routerRef.current.push(buildChatSettingsPath(toChatSettingsOpenSection(data.section)));
                     return;
                 default:
-                    // fullscreen, incognito, session-action and the media viewer sync messages
-                    // belong to the full page; the compact frame has no use for them.
                     return;
             }
         };
@@ -334,8 +302,6 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
         return () => window.removeEventListener('message', listener);
     }, [postAiQuota, postAiQuotaInvalidate, releaseHandoffCover]);
 
-    // Another "Ask Firefly AI" pick while the window is open or minimized. A frame still loading
-    // takes it on its own `compose-ready`; one that already sent it would never hear about it.
     useEffect(
         () =>
             useChatHandoffStore.subscribe((state, prevState) => {
@@ -349,9 +315,6 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
         [],
     );
 
-    // The page's entity or its card changed (navigation, a page without one): refresh the blank chat's prompts.
-    // A route change unregisters the old page and registers the new one in the same commit; one
-    // push per tick keeps the frame from seeing "no entity" in between.
     useEffect(() => {
         let scheduled = false;
         let disposed = false;
@@ -373,8 +336,8 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
     return (
         <>
             <DockPanel
+                panelId="chat"
                 placement={placement}
-                initialLauncherPlacement={initialLauncherPlacement}
                 label={t`Firefly AI`}
                 icon={<FireflyAiIcon width={20} height={20} className="mr-2" />}
                 title={<Trans>Firefly AI</Trans>}
@@ -399,31 +362,8 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                         />
                     </>
                 }
-                launcherContent={<FireflyAiIcon width={24} height={24} />}
-                launcherBadge={
-                    isStreaming ? (
-                        // LoadingIcon names itself "Loading"; the wrapper says what is in progress.
-                        <span
-                            role="status"
-                            aria-label={t`Replying…`}
-                            className="flex rounded-full bg-lightBottom p-0.5 text-second shadow dark:bg-darkBottom"
-                        >
-                            <LoadingIcon size="sm" aria-hidden />
-                        </span>
-                    ) : hasUnreadReply ? (
-                        <span
-                            role="status"
-                            aria-label={t`New reply`}
-                            className="m-0.5 size-2.5 rounded-full bg-danger ring-2 ring-lightBottom dark:ring-darkBottom"
-                        />
-                    ) : null
-                }
                 onMinimize={onMinimize}
                 onShown={() => setCanLoadFrame(true)}
-                onRestore={() => {
-                    requestFocus();
-                    onRestore();
-                }}
             >
                 <div className="relative min-h-0 flex-1">
                     {canLoadFrame ? (
@@ -440,8 +380,6 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                             onLoad={() => {
                                 setLoadedIframeKey(iframeKey);
                                 frameLoadedRef.current = true;
-                                // Move keyboard focus into the frame so the composer takes it, when
-                                // the user asked for the window and it is still in sight.
                                 if (!pendingFocusRef.current) return;
                                 pendingFocusRef.current = false;
                                 if (isVisibleRef.current) focusComposer();

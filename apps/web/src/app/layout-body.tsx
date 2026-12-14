@@ -12,6 +12,8 @@ import { ChatMiniPanelHost } from '#/components/ChatMiniPanelHost.js';
 import { DirectMessagePanelHost } from '#/components/DirectMessagePanelHost.js';
 import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { FestiveRoot } from '#/components/Festive/FestiveRoot.js';
+import { FloatingDockHost } from '#/components/FloatingDockHost.js';
+import { GroupChatMiniPanelHost } from '#/components/GroupChatMiniPanelHost.js';
 import { HomeSessionCoordinator } from '#/components/HomeSessionCoordinator.js';
 import { PageVisibilityHandler } from '#/components/PageVisibilityHandler.js';
 import { Providers } from '#/components/Providers.js';
@@ -78,9 +80,10 @@ export function LayoutBody({ locale, children }: LayoutBodyProps) {
                             </SilentErrorBoundary>
                             <AppServices />
                         </div>
-                        {/* The docked windows sit outside the z-10 wrapper: in column 0 they cover the
-                            closed wallet's button or peek bar (z-30), so they need a root-level z-index
-                            above it (see DockPanel). */}
+                        {/* The Floating Dock and docked windows sit outside the z-10 wrapper so they
+                            paint above page chrome (z-39) and open wallet stays above modals (z-50). */}
+                        <FloatingDockHost />
+                        <GroupChatMiniPanelHost />
                         <DirectMessagePanelHost />
                         <ChatMiniPanelHost />
                         <AppWalletService />

@@ -87,6 +87,7 @@ import { openLoginModal } from '#/controllers/openLoginModal.js';
 import { markOrderPanelOpenedByTerminal } from '#/helpers/perpsOrderPanel.js';
 import { perpsToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
+import { useIsWalletAttached } from '#/hooks/useDockLayout.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useMobileBottomBarInset } from '#/hooks/useMobileBottomBarInset.js';
 import { useOpenFireflyWalletWhenReady } from '#/hooks/useOpenFireflyWalletWhenReady.js';
@@ -585,16 +586,18 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
         });
     }, []);
 
-    // Below this width the info panel, the chart and the order panel do not fit side by side: while
-    // the order panel is open the info panel steps aside, unless the trader asks for it back.
+    // Below this width the info panel, the chart and the attached order panel do not fit side by
+    // side: while the order panel is attached the info panel steps aside, unless the trader asks
+    // for it back. Detaching the wallet into a floating window immediately reclaims the full layout.
     const isOrderPanelOpen = useGlobalState.use.fireflyWalletIsOpen();
+    const isOrderPanelAttached = useIsWalletAttached();
     const isNarrowTerminal = useMediaQuery(NARROW_TERMINAL_QUERY);
     const [infoPanelKept, setInfoPanelKept] = useState(false);
-    const isInfoPanelSqueezed = isOrderPanelOpen && isNarrowTerminal && !infoPanelKept;
+    const isInfoPanelSqueezed = isOrderPanelAttached && isNarrowTerminal && !infoPanelKept;
     const infoPanelShown = infoPanelOpen && !isInfoPanelSqueezed;
     useEffect(() => {
-        if (!isOrderPanelOpen) setInfoPanelKept(false);
-    }, [isOrderPanelOpen]);
+        if (!isOrderPanelAttached) setInfoPanelKept(false);
+    }, [isOrderPanelAttached]);
     const toggleInfoPanel = useCallback(() => {
         if (isInfoPanelSqueezed) {
             setInfoPanelKept(true);

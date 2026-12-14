@@ -78,6 +78,8 @@ const ExternalEnvSchema = z.object({
     NEXT_PUBLIC_DM: z
         .nativeEnum(STATUS)
         .default(process.env.NEXT_PUBLIC_VERCEL_ENV === VERCEL_ENV.Production ? STATUS.Disabled : STATUS.Enabled),
+    /** Reserved Group Chat slot in the global Floating Dock. */
+    NEXT_PUBLIC_GROUP_CHAT: z.nativeEnum(STATUS).default(STATUS.Disabled),
     NEXT_PUBLIC_FIREFLY_DEV_API: z.nativeEnum(STATUS).default(STATUS.Disabled),
     /** Debug mode for the test backend: visitors enter FIREFLY_DEV_KEY before any page loads. */
     NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE: z.nativeEnum(STATUS).default(STATUS.Disabled),
@@ -167,6 +169,7 @@ export const envs = {
         NEXT_PUBLIC_CHAT: process.env.NEXT_PUBLIC_CHAT,
         NEXT_PUBLIC_COMPOSE_GIF: process.env.NEXT_PUBLIC_COMPOSE_GIF,
         NEXT_PUBLIC_DM: process.env.NEXT_PUBLIC_DM,
+        NEXT_PUBLIC_GROUP_CHAT: process.env.NEXT_PUBLIC_GROUP_CHAT,
         NEXT_PUBLIC_FIREFLY_DEV_API: process.env.NEXT_PUBLIC_FIREFLY_DEV_API,
         NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE: process.env.NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE,
         NEXT_PUBLIC_FIREFLY_JWT_V3: process.env.NEXT_PUBLIC_FIREFLY_JWT_V3,

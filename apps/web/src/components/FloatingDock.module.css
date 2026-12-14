@@ -1,0 +1,289 @@
+.capsule {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 56px;
+    padding: 6px 10px 6px 8px;
+    border-radius: 9999px;
+    user-select: none;
+    touch-action: none;
+    isolation: isolate;
+}
+
+.capsule[data-dragging='true'] {
+    cursor: grabbing;
+}
+
+/* Dedicated backdrop layer avoids turning the fixed container into a containing block
+   for descendants and allows an overflow-clipped shimmer sweep without clipping hover lifts. */
+.glassBackdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+    background-color: rgb(var(--color-bottom));
+    border: 1px solid rgb(var(--color-main) / 0.12);
+    box-shadow:
+        0 10px 30px rgb(0 0 0 / 0.14),
+        0 2px 8px rgb(0 0 0 / 0.08),
+        inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glassBackdrop {
+        background-color: rgb(var(--color-bottom) / 0.78);
+        -webkit-backdrop-filter: saturate(180%) blur(24px);
+        backdrop-filter: saturate(180%) blur(24px);
+    }
+}
+
+/* Soft diagonal shimmer sweep across the capsule every 18s for ambient discoverability. */
+.glassBackdrop::after {
+    content: '';
+    position: absolute;
+    inset: -20% 0;
+    width: 55%;
+    pointer-events: none;
+    background: linear-gradient(
+        115deg,
+        transparent 15%,
+        rgb(var(--color-firefly-brand-rgb) / 0.12) 42%,
+        rgb(255 255 255 / 0.34) 50%,
+        rgb(var(--color-firefly-brand-rgb) / 0.1) 58%,
+        transparent 85%
+    );
+    transform: translateX(-180%);
+    animation: dockShimmerSweep 18s ease-in-out infinite;
+}
+
+.grip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 36px;
+    border-radius: 9999px;
+    color: rgb(var(--color-main) / 0.42);
+    cursor: grab;
+    transition:
+        color 180ms ease,
+        background-color 180ms ease;
+}
+
+.grip:hover,
+.grip:focus-visible {
+    color: rgb(var(--color-main) / 0.8);
+    background-color: rgb(var(--color-main) / 0.06);
+}
+
+.capsule[data-dragging='true'] .grip {
+    cursor: grabbing;
+    color: rgb(var(--color-firefly-brand-rgb));
+}
+
+.gripDots {
+    display: grid;
+    grid-template-columns: repeat(2, 3px);
+    gap: 3px;
+}
+
+.gripDot {
+    width: 3px;
+    height: 3px;
+    border-radius: 9999px;
+    background-color: currentColor;
+}
+
+.divider {
+    width: 1px;
+    height: 24px;
+    margin-inline: 2px;
+    background-color: rgb(var(--color-main) / 0.12);
+    pointer-events: none;
+}
+
+.item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    color: rgb(var(--color-main));
+    cursor: pointer;
+    transition:
+        transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 220ms ease,
+        background-color 200ms ease,
+        color 200ms ease;
+}
+
+.capsule:not([data-dragging='true']) .item:hover,
+.capsule:not([data-dragging='true']) .item:focus-visible {
+    transform: translateY(-3px) scale(1.12);
+    background-color: rgb(var(--color-firefly-brand-rgb) / 0.12);
+    color: rgb(var(--color-firefly-brand-rgb));
+    box-shadow:
+        0 6px 18px rgb(var(--color-firefly-brand-rgb) / 0.28),
+        0 0 0 1px rgb(var(--color-firefly-brand-rgb) / 0.24);
+}
+
+.capsule:not([data-dragging='true']) .item:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.itemActive {
+    background-color: rgb(var(--color-firefly-brand-rgb) / 0.14);
+    color: rgb(var(--color-firefly-brand-rgb));
+}
+
+.activeDot {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    transform: translateX(-50%);
+    background-color: rgb(var(--color-firefly-brand-rgb));
+    pointer-events: none;
+}
+
+/* Wallet icon micro-animation: top flap (second path in filled WalletIcon) peeks open on hover. */
+.walletIcon path:nth-of-type(2) {
+    transform-box: fill-box;
+    transform-origin: 12% 100%;
+    transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.capsule:not([data-dragging='true']) .item:hover .walletIcon path:nth-of-type(2),
+.capsule:not([data-dragging='true']) .item:focus-visible .walletIcon path:nth-of-type(2) {
+    transform: translateY(-1.5px) rotate(-12deg);
+}
+
+/* Firefly AI micro-animation: gentle 15s ambient twinkle + crisp sparkle pulse on hover. */
+.aiIcon {
+    transform-origin: center;
+    animation: aiAmbientBreath 15s ease-in-out infinite;
+}
+
+.capsule:not([data-dragging='true']) .item:hover .aiIcon,
+.capsule:not([data-dragging='true']) .item:focus-visible .aiIcon {
+    animation: aiHoverSparkle 650ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Group Chat micro-animation: the three dots inside outline ChatIcon bounce in a staggered wave. */
+.groupChatIcon path:nth-of-type(2),
+.groupChatIcon path:nth-of-type(3),
+.groupChatIcon path:nth-of-type(4) {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.capsule:not([data-dragging='true']) .item:hover .groupChatIcon path:nth-of-type(2),
+.capsule:not([data-dragging='true']) .item:focus-visible .groupChatIcon path:nth-of-type(2) {
+    animation: groupChatDotWave 520ms cubic-bezier(0.34, 1.56, 0.64, 1) 0ms 1;
+}
+
+.capsule:not([data-dragging='true']) .item:hover .groupChatIcon path:nth-of-type(3),
+.capsule:not([data-dragging='true']) .item:focus-visible .groupChatIcon path:nth-of-type(3) {
+    animation: groupChatDotWave 520ms cubic-bezier(0.34, 1.56, 0.64, 1) 90ms 1;
+}
+
+.capsule:not([data-dragging='true']) .item:hover .groupChatIcon path:nth-of-type(4),
+.capsule:not([data-dragging='true']) .item:focus-visible .groupChatIcon path:nth-of-type(4) {
+    animation: groupChatDotWave 520ms cubic-bezier(0.34, 1.56, 0.64, 1) 180ms 1;
+}
+
+@keyframes dockShimmerSweep {
+    0% {
+        transform: translateX(-180%);
+    }
+    9% {
+        transform: translateX(300%);
+    }
+    100% {
+        transform: translateX(300%);
+    }
+}
+
+@keyframes aiAmbientBreath {
+    0%,
+    88%,
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+        filter: none;
+    }
+    92% {
+        transform: scale(1.12) rotate(12deg);
+        opacity: 0.92;
+        filter: drop-shadow(0 0 6px rgb(var(--color-firefly-brand-rgb) / 0.6));
+    }
+    96% {
+        transform: scale(0.96) rotate(-4deg);
+        opacity: 1;
+        filter: drop-shadow(0 0 3px rgb(var(--color-firefly-brand-rgb) / 0.3));
+    }
+}
+
+@keyframes aiHoverSparkle {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+    45% {
+        transform: scale(1.15) rotate(18deg);
+    }
+    75% {
+        transform: scale(0.96) rotate(-6deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes groupChatDotWave {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    45% {
+        transform: translateY(-2.4px);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .glassBackdrop {
+        background-color: rgb(var(--color-bottom));
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glassBackdrop::after,
+    .aiIcon,
+    .groupChatIcon path {
+        animation: none !important;
+    }
+
+    .item,
+    .walletIcon path:nth-of-type(2) {
+        transition: none !important;
+    }
+
+    .capsule:not([data-dragging='true']) .item:hover,
+    .capsule:not([data-dragging='true']) .item:focus-visible,
+    .capsule:not([data-dragging='true']) .item:active {
+        transform: none;
+    }
+
+    .capsule:not([data-dragging='true']) .item:hover .walletIcon path:nth-of-type(2),
+    .capsule:not([data-dragging='true']) .item:focus-visible .walletIcon path:nth-of-type(2) {
+        transform: none;
+    }
+}

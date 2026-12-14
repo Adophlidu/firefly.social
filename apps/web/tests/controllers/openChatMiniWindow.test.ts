@@ -9,7 +9,7 @@ vi.mock('@dimensiondev/envs/web', () => ({ envs: { external: envState } }));
 
 import { openChatMiniWindow } from '#/controllers/openChatMiniWindow.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
-import { useDockStore } from '#/store/useDockStore.js';
+import { resetDockStoreForTest, useDockStore } from '#/store/useDockStore.js';
 
 const handoff = { tool: { name: '@firefly/social-post', payload: {} }, prompt: 'Summarize', autoSend: true };
 const realLocation = window.location;
@@ -32,10 +32,11 @@ function visit(url: string) {
 
 function expectUntouched() {
     expect(useChatHandoffStore.getState().handoff).toBeNull();
-    expect(useDockStore.getState().companions.chat).toBe('closed');
+    expect(useDockStore.getState().panels.chat).toBe('closed');
 }
 
 beforeEach(() => {
+    Object.defineProperty(document.documentElement, 'clientWidth', { configurable: true, value: 1440 });
     mockViewport(true);
     envState.NEXT_PUBLIC_IFRAME_BRIDGE = STATUS.Enabled;
     visit('/post/farcaster/0x1');
@@ -44,33 +45,39 @@ beforeEach(() => {
 afterEach(() => {
     Object.defineProperty(window, 'location', { configurable: true, writable: true, value: realLocation });
     useChatHandoffStore.setState({ handoff: null });
-    useDockStore.setState({ companions: { dm: 'closed', chat: 'closed' }, order: [] });
+    resetDockStoreForTest();
 });
 
 describe('openChatMiniWindow without a handoff (the dock launcher)', () => {
     test('opens a closed window on a blank chat', () => {
         expect(openChatMiniWindow()).toBe(true);
 
-        expect(useDockStore.getState().companions.chat).toBe('expanded');
+        expect(useDockStore.getState().panels.chat).toBe('expanded');
         expect(useChatHandoffStore.getState().handoff).toBeNull();
     });
 
     test('restores a minimized conversation without a handoff', () => {
-        useDockStore.setState({ companions: { dm: 'closed', chat: 'minimized' }, order: ['chat'] });
+        useDockStore.setState({
+            panels: { wallet: 'closed', dm: 'closed', chat: 'minimized', groupChat: 'closed' },
+            expandedOrder: [],
+        });
 
         expect(openChatMiniWindow()).toBe(true);
 
-        expect(useDockStore.getState().companions.chat).toBe('expanded');
+        expect(useDockStore.getState().panels.chat).toBe('expanded');
         expect(useChatHandoffStore.getState().handoff).toBeNull();
     });
 
     test('leaves an expanded window and its pending handoff alone', () => {
-        useDockStore.setState({ companions: { dm: 'expanded', chat: 'expanded' }, order: ['dm', 'chat'] });
+        useDockStore.setState({
+            panels: { wallet: 'closed', dm: 'expanded', chat: 'expanded', groupChat: 'closed' },
+            expandedOrder: ['dm', 'chat'],
+        });
         useChatHandoffStore.setState({ handoff });
 
         expect(openChatMiniWindow()).toBe(true);
 
-        expect(useDockStore.getState().order).toEqual(['dm', 'chat']);
+        expect(useDockStore.getState().expandedOrder).toEqual(['dm', 'chat']);
         expect(useChatHandoffStore.getState().handoff).toBe(handoff);
     });
 
@@ -93,15 +100,18 @@ describe('openChatMiniWindow', () => {
         expect(openChatMiniWindow(handoff)).toBe(true);
 
         expect(useChatHandoffStore.getState().handoff).toBe(handoff);
-        expect(useDockStore.getState().companions.chat).toBe('expanded');
+        expect(useDockStore.getState().panels.chat).toBe('expanded');
     });
 
     test('expands a minimized window for a new pick', () => {
-        useDockStore.setState({ companions: { dm: 'closed', chat: 'minimized' }, order: ['chat'] });
+        useDockStore.setState({
+            panels: { wallet: 'closed', dm: 'closed', chat: 'minimized', groupChat: 'closed' },
+            expandedOrder: [],
+        });
 
         expect(openChatMiniWindow(handoff)).toBe(true);
 
-        expect(useDockStore.getState().companions.chat).toBe('expanded');
+        expect(useDockStore.getState().panels.chat).toBe('expanded');
     });
 
     test('falls back below the floating-window breakpoint', () => {
