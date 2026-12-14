@@ -5,16 +5,8 @@
     "editionPill": "聖誕版",
     "deskNote": "Firefly Wrapped 聖誕版 · 點擊右側下一頁 / 左側上一頁 · ← → 方向鍵",
     "prevPage": "← 上一頁",
-    "loading": {
-        "tips": {
-            "hats": "正在戴上聖誕帽…",
-            "posts": "正在清點你的貼文…",
-            "wrap": "正在打包這一年…",
-            "sleigh": "正在預熱雪橇…",
-            "list": "正在核對乖孩子名單…",
-            "deck": "正在洗開你的 Wrapped…"
-        }
-    },
+    "nextPage": "下一頁 →",
+    "pageStatus": "第 {page} 頁，共 {total} 頁：{title}",
     "toast": {
         "pickFriend": "請先選一位朋友",
         "hatSent": "🎅 已把聖誕帽送給 @{handle}",
@@ -30,20 +22,20 @@
     },
     "posts": {
         "kicker": "POSTS · 發帖",
-        "title": "條帖子，是你今年\n在鏈上留下的腳印",
+        "title": "條帖子，是你今年\n留下的腳印",
         "peakMonthLbl": "發帖最多的月份",
-        "monthSuffix": "月",
         "peakMonthNote": "這個月你發了 {count} 條",
         "peakHoursLbl": "最愛冒泡的時段",
         "hoursSuffix": "點",
         "peakHoursNote": "夜貓子認證 🦉",
-        "footer": "同步發佈到 X · Farcaster · Lens · Bluesky，一條頂四條 ✨"
+        "footer": "同步發佈到 X · Farcaster · Lens · Bluesky，一條頂四條 ✨",
+        "chartLabel": "每月發帖數，{month}最多"
     },
     "topPost": {
         "kicker": "TOP POST · 最多讚",
         "title": "這一條，\n全場為你按讚 ❤️",
         "likesUnit": "個讚",
-        "footer": "比你全年平均每條多了 {times} 倍，這條是真的會說話。"
+        "footer": "是你全年平均每條的 {times} 倍，這條是真的會說話。"
     },
     "market": {
         "kicker": "FAVORITE MARKET · 最常交易",
@@ -62,10 +54,9 @@
     "winRate": {
         "kicker": "BEST MONTH · 勝率",
         "title": "你手感最燙的一個月",
-        "month": "{month} 月",
-        "monthLabel": "{month} 月",
         "predictRate": "預測勝率",
-        "footer": "那個月你的判斷，比聖誕老人的路線還準 🎅"
+        "footer": "那個月你的判斷，比聖誕老人的路線還準 🎅",
+        "chartLabel": "每月勝率，{month}最高"
     },
     "loss": {
         "kicker": "OOPS · 年度彩蛋",
@@ -81,7 +72,7 @@
     "blessing": {
         "kicker": "CHRISTMAS WISH",
         "title": "致 <to>@{username}</to> 的\n聖誕祝福 🎄",
-        "p1": "這一年，你寫下了 {posts} 條帖子，在 {peakMonth} 月最愛深夜冒泡；你在 {market} 的盤口裡認真做判斷，也在 {bestMonth} 月迎來了手感最燙的時刻。",
+        "p1": "這一年，你寫下了 {posts} 條帖子，在 {peakMonth}最愛深夜冒泡；你在 {market} 的盤口裡認真做判斷，也在 {bestMonth}迎來了手感最燙的時刻。",
         "p2": "就算有一筆讓你摀臉的虧損，也只是聖誕樹下那個包裝醜了一點的禮物——拆開以後，依然是成長。",
         "p3": "願這個聖誕，你被溫柔和好消息包圍；新的一年，繼續在 Firefly 遇見有趣的人和值得下注的故事。"
     },
@@ -104,7 +95,7 @@
         "statMarket": "最常交易",
         "statMarketValue": "{name} 預測",
         "statWin": "最高勝率月份",
-        "statWinValue": "{month}月 {pct}%",
+        "statWinValue": "{month} {pct}%",
         "shareFooter": "由 @{friend} 送上聖誕帽",
         "save": "儲存圖片",
         "close": "關閉"

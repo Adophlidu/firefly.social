@@ -5,16 +5,8 @@
     "editionPill": "圣诞版",
     "deskNote": "Firefly Wrapped 圣诞版 · 点击右侧下一页 / 左侧上一页 · ← → 方向键",
     "prevPage": "← 上一页",
-    "loading": {
-        "tips": {
-            "hats": "正在戴上圣诞帽…",
-            "posts": "正在清点你的帖子…",
-            "wrap": "正在打包这一年…",
-            "sleigh": "正在预热雪橇…",
-            "list": "正在核对好孩子名单…",
-            "deck": "正在洗开你的 Wrapped…"
-        }
-    },
+    "nextPage": "下一页 →",
+    "pageStatus": "第 {page} 页，共 {total} 页：{title}",
     "toast": {
         "pickFriend": "请先选一位朋友",
         "hatSent": "🎅 已把圣诞帽送给 @{handle}",
@@ -30,20 +22,20 @@
     },
     "posts": {
         "kicker": "POSTS · 发帖",
-        "title": "条帖子，是你今年\n在链上留下的脚印",
+        "title": "条帖子，是你今年\n留下的脚印",
         "peakMonthLbl": "发帖最多的月份",
-        "monthSuffix": "月",
         "peakMonthNote": "这个月你发了 {count} 条",
         "peakHoursLbl": "最爱冒泡的时段",
         "hoursSuffix": "点",
         "peakHoursNote": "夜猫子认证 🦉",
-        "footer": "同步发布到 X · Farcaster · Lens · Bluesky，一条顶四条 ✨"
+        "footer": "同步发布到 X · Farcaster · Lens · Bluesky，一条顶四条 ✨",
+        "chartLabel": "每月发帖数，{month}最多"
     },
     "topPost": {
         "kicker": "TOP POST · 最多赞",
         "title": "这一条，\n全场为你点赞 ❤️",
         "likesUnit": "个赞",
-        "footer": "比你全年平均每条多了 {times} 倍，这条是真的会说话。"
+        "footer": "是你全年平均每条的 {times} 倍，这条是真的会说话。"
     },
     "market": {
         "kicker": "FAVORITE MARKET · 最常交易",
@@ -62,10 +54,9 @@
     "winRate": {
         "kicker": "BEST MONTH · 胜率",
         "title": "你手感最烫的一个月",
-        "month": "{month} 月",
-        "monthLabel": "{month} 月",
         "predictRate": "预测胜率",
-        "footer": "那个月你的判断，比圣诞老人的路线还准 🎅"
+        "footer": "那个月你的判断，比圣诞老人的路线还准 🎅",
+        "chartLabel": "每月胜率，{month}最高"
     },
     "loss": {
         "kicker": "OOPS · 年度彩蛋",
@@ -81,7 +72,7 @@
     "blessing": {
         "kicker": "CHRISTMAS WISH",
         "title": "致 <to>@{username}</to> 的\n圣诞祝福 🎄",
-        "p1": "这一年，你写下了 {posts} 条帖子，在 {peakMonth} 月最爱深夜冒泡；你在 {market} 的盘口里认真做判断，也在 {bestMonth} 月迎来了手感最烫的时刻。",
+        "p1": "这一年，你写下了 {posts} 条帖子，在 {peakMonth}最爱深夜冒泡；你在 {market} 的盘口里认真做判断，也在 {bestMonth}迎来了手感最烫的时刻。",
         "p2": "就算有一笔让你捂脸的亏损，也只是圣诞树下那个包装丑了一点的礼物——拆开以后，依然是成长。",
         "p3": "愿这个圣诞，你被温柔和好消息包围；新的一年，继续在 Firefly 遇见有趣的人和值得下注的故事。"
     },
@@ -104,7 +95,7 @@
         "statMarket": "最常交易",
         "statMarketValue": "{name} 预测",
         "statWin": "最高胜率月份",
-        "statWinValue": "{month}月 {pct}%",
+        "statWinValue": "{month} {pct}%",
         "shareFooter": "由 @{friend} 送上圣诞帽",
         "save": "保存图片",
         "close": "关闭"

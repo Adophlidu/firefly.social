@@ -5,16 +5,8 @@
     "editionPill": "크리스마스 에디션",
     "deskNote": "Firefly Wrapped 크리스마스 · 오른쪽 탭 다음 / 왼쪽 이전 · ← → 키",
     "prevPage": "← 이전",
-    "loading": {
-        "tips": {
-            "hats": "산타 모자 쓰는 중…",
-            "posts": "게시물 세는 중…",
-            "wrap": "한 해를 포장하는 중…",
-            "sleigh": "썰매 예열 중…",
-            "list": "착한 아이 명단 확인 중…",
-            "deck": "Wrapped 섞는 중…"
-        }
-    },
+    "nextPage": "다음 →",
+    "pageStatus": "{total}페이지 중 {page}페이지: {title}",
     "toast": {
         "pickFriend": "먼저 친구를 선택하세요",
         "hatSent": "🎅 @{handle}에게 산타 모자를 보냈어요",
@@ -30,14 +22,14 @@
     },
     "posts": {
         "kicker": "POSTS · 게시물",
-        "title": "개의 게시물 — 올해 온체인에 남긴 발자국",
+        "title": "개의 게시물 — 올해 남긴 발자국",
         "peakMonthLbl": "가장 많이 올린 달",
-        "monthSuffix": "월",
         "peakMonthNote": "그달에 {count}개 게시",
         "peakHoursLbl": "가장 활발한 시간대",
         "hoursSuffix": "시",
         "peakHoursNote": "올빼미 인증 🦉",
-        "footer": "X · Farcaster · Lens · Bluesky에 동시 게시 — 하나면 네 네트워크 ✨"
+        "footer": "X · Farcaster · Lens · Bluesky에 동시 게시 — 하나면 네 네트워크 ✨",
+        "chartLabel": "월별 게시물 수, {month}이 가장 많음"
     },
     "topPost": {
         "kicker": "TOP POST · 최다 좋아요",
@@ -62,10 +54,9 @@
     "winRate": {
         "kicker": "BEST MONTH · 승률",
         "title": "가장 핫했던 달",
-        "month": "{month}월",
-        "monthLabel": "{month}월",
         "predictRate": "예측 승률",
-        "footer": "그달의 판단은 산타 루트보다 정확했어요 🎅"
+        "footer": "그달의 판단은 산타 루트보다 정확했어요 🎅",
+        "chartLabel": "월별 승률, {month}이 가장 높음"
     },
     "loss": {
         "kicker": "OOPS · 연간 이스터에그",
@@ -81,7 +72,7 @@
     "blessing": {
         "kicker": "CHRISTMAS WISH",
         "title": "<to>@{username}</to>에게 보내는\n크리스마스 응원 🎄",
-        "p1": "올해 {posts}개의 게시물을 남겼고, {peakMonth}월에 가장 밤늦게 수다 떨었으며, {market}에서 신중히 판단했고, {bestMonth}월이 가장 핫한 달이었어요.",
+        "p1": "올해 {posts}개의 게시물을 남겼고, {peakMonth}에 가장 밤늦게 수다 떨었으며, {market}에서 신중히 판단했고, {bestMonth}이 가장 핫한 달이었어요.",
         "p2": "얼굴을 가리고 싶은 손실도 트리 아래 포장이 조금 못생긴 선물일 뿐 — 열어 보면 성장이에요.",
         "p3": "이번 크리스마스가 다정함과 좋은 소식으로 가득하고, 새해에도 Firefly에서 흥미로운 사람과 걸어볼 만한 이야기를 만나길."
     },
@@ -104,7 +95,7 @@
         "statMarket": "최다 거래",
         "statMarketValue": "{name} 예측",
         "statWin": "최고 승률 달",
-        "statWinValue": "{month}월 {pct}%",
+        "statWinValue": "{month} {pct}%",
         "shareFooter": "@{friend}이(가) 보낸 산타 모자",
         "save": "이미지 저장",
         "close": "닫기"

@@ -5,7 +5,9 @@ import { memo, type ReactNode } from 'react';
 
 import { ChristmasHat } from '#/app/wrapped-2026/components/ChristmasHat.js';
 import { Lights } from '#/app/wrapped-2026/components/Lights.js';
+import { Sheet } from '#/app/wrapped-2026/components/Sheet.js';
 import { Snow } from '#/app/wrapped-2026/components/Snow.js';
+import { useMonthName } from '#/app/wrapped-2026/components/useMonthName.js';
 import { mockWrapped } from '#/app/wrapped-2026/mock.js';
 
 function slideClass(base: string, active: boolean, prev: boolean) {
@@ -28,9 +30,11 @@ function SlideShell({
     children: ReactNode;
 }) {
     return (
-        <section className={slideClass(className, active, prev)} data-title={title}>
+        <section className={slideClass(className, active, prev)} aria-label={title}>
             <div className="bg" />
-            <div className="decor">{decor}</div>
+            <div className="decor" aria-hidden>
+                {decor}
+            </div>
             <div className="content">{children}</div>
         </section>
     );
@@ -86,11 +90,11 @@ export const SlideCover = memo(function SlideCover({ active, prev }: SlideState)
                 <div className="cover-year">{data.year}</div>
                 <ChristmasHat className="cover-hat" />
             </div>
-            <div className="cover-title a2">
+            <h2 className="cover-title a2">
                 {t('cover.titleBefore', { year: data.year })}
                 <br />
                 <em>{t('cover.titleEm')}</em>
-            </div>
+            </h2>
             <div className="cover-user a3">{t('cover.userYear', { username: data.username })}</div>
             <div className="cover-demo a4">{t('cover.wish')}</div>
             <div className="tap-tip a5">{t('cover.tapTip')}</div>
@@ -100,7 +104,11 @@ export const SlideCover = memo(function SlideCover({ active, prev }: SlideState)
 
 export const SlidePosts = memo(function SlidePosts({ active, prev }: SlideState) {
     const t = useTranslations();
+    const monthName = useMonthName();
     const { posts } = data;
+    const peakMonth = monthName(posts.peakMonth, 'short');
+    // "8月": the digits are set big and the unit small; "Aug" stays whole.
+    const monthNumber = /^\d+/.exec(peakMonth)?.[0];
 
     return (
         <SlideShell
@@ -127,8 +135,8 @@ export const SlidePosts = memo(function SlidePosts({ active, prev }: SlideState)
                 <div className="stat-box sb-blue">
                     <div className="lbl">{t('posts.peakMonthLbl')}</div>
                     <div className="val">
-                        {posts.peakMonth}
-                        <small>{t('posts.monthSuffix')}</small>
+                        {monthNumber}
+                        {monthNumber ? <small>{peakMonth.slice(monthNumber.length)}</small> : peakMonth}
                     </div>
                     <div className="note">{t('posts.peakMonthNote', { count: posts.peakMonthCount })}</div>
                 </div>
@@ -141,7 +149,11 @@ export const SlidePosts = memo(function SlidePosts({ active, prev }: SlideState)
                     <div className="note">{t('posts.peakHoursNote')}</div>
                 </div>
             </div>
-            <div className="bars a4">
+            <div
+                className="bars a4"
+                role="img"
+                aria-label={t('posts.chartLabel', { month: monthName(posts.peakMonth) })}
+            >
                 {posts.monthlyHeights.map((height, index) => (
                     <i
                         key={index}
@@ -150,7 +162,7 @@ export const SlidePosts = memo(function SlidePosts({ active, prev }: SlideState)
                     />
                 ))}
             </div>
-            <div className="bars-lbl a4">
+            <div className="bars-lbl a4" aria-hidden>
                 {Array.from({ length: 12 }, (_, i) => (
                     <span key={i}>{i + 1}</span>
                 ))}
@@ -284,6 +296,7 @@ export const SlideMarket = memo(function SlideMarket({ active, prev }: SlideStat
 
 export const SlideWinRate = memo(function SlideWinRate({ active, prev }: SlideState) {
     const t = useTranslations();
+    const monthName = useMonthName();
     const { winRate } = data;
 
     return (
@@ -305,7 +318,7 @@ export const SlideWinRate = memo(function SlideWinRate({ active, prev }: SlideSt
             <div className="kicker a1">{t('winRate.kicker')}</div>
             <h2 className="cn-title a1">{t('winRate.title')}</h2>
             <div className="gauge-wrap pop">
-                <svg viewBox="0 0 300 300">
+                <svg viewBox="0 0 300 300" aria-hidden>
                     <circle cx="150" cy="150" r="124" fill="none" stroke="rgba(255,255,255,.22)" strokeWidth="26" />
                     <circle
                         cx="150"
@@ -320,12 +333,16 @@ export const SlideWinRate = memo(function SlideWinRate({ active, prev }: SlideSt
                     />
                 </svg>
                 <div className="gauge-center">
-                    <div className="m">{t('winRate.month', { month: winRate.bestMonth })}</div>
+                    <div className="m">{monthName(winRate.bestMonth)}</div>
                     <div className="p">{winRate.percent}%</div>
                     <div style={{ fontSize: 15, fontWeight: 800, marginTop: 4 }}>{t('winRate.predictRate')}</div>
                 </div>
             </div>
-            <div className="months a3">
+            <div
+                className="months a3"
+                role="img"
+                aria-label={t('winRate.chartLabel', { month: monthName(winRate.bestMonth) })}
+            >
                 {winRate.monthlyHeights.map((height, index) => (
                     <i
                         key={index}
@@ -334,7 +351,7 @@ export const SlideWinRate = memo(function SlideWinRate({ active, prev }: SlideSt
                     />
                 ))}
             </div>
-            <div className="months-lbl a3">
+            <div className="months-lbl a3" aria-hidden>
                 {Array.from({ length: 12 }, (_, i) => (
                     <span key={i} style={i + 1 === winRate.bestMonth ? { color: '#FFE23D' } : undefined}>
                         {i + 1}
@@ -380,7 +397,9 @@ export const SlideLoss = memo(function SlideLoss({ active, prev, hidden, onToggl
                 <div className="lbl">{t('loss.lbl')}</div>
                 <div className="loss-amt">
                     <span className="real">{loss.amountLabel}</span>
-                    <span className="masked" aria-label={t('loss.hidden')} />
+                    <span className="masked">
+                        <span className="sr-only">{t('loss.hidden')}</span>
+                    </span>
                 </div>
                 <div className="loss-market">{t('loss.marketLabel')}</div>
                 <button
@@ -404,6 +423,7 @@ export const SlideLoss = memo(function SlideLoss({ active, prev, hidden, onToggl
 
 export const SlideBlessing = memo(function SlideBlessing({ active, prev }: SlideState) {
     const t = useTranslations();
+    const monthName = useMonthName();
     const { username, posts, market, winRate } = data;
 
     return (
@@ -435,9 +455,9 @@ export const SlideBlessing = memo(function SlideBlessing({ active, prev }: Slide
                 <p>
                     {t('blessing.p1', {
                         posts: posts.total.toLocaleString('en-US'),
-                        peakMonth: posts.peakMonth,
+                        peakMonth: monthName(posts.peakMonth),
                         market: market.name,
-                        bestMonth: winRate.bestMonth,
+                        bestMonth: monthName(winRate.bestMonth),
                     })}
                 </p>
                 <p>{t('blessing.p2')}</p>
@@ -473,12 +493,13 @@ export const SlidePass = memo(function SlidePass({
     toast,
 }: PassSlideProps) {
     const t = useTranslations();
+    const monthName = useMonthName();
     const { fromFriend, hatPassCount, username, posts, topPost, market, winRate, friends, year } = data;
 
     return (
-        <section className={slideClass('s8', active, prev)} data-title={t('pass.tip')}>
+        <section className={slideClass('s8', active, prev)} aria-label={t('pass.tip')}>
             <div className="bg" />
-            <div className="decor">
+            <div className="decor" aria-hidden>
                 <Snow
                     flakes={[
                         { left: 24, top: 150, size: 18, duration: 7, delay: 0 },
@@ -489,12 +510,12 @@ export const SlidePass = memo(function SlidePass({
                 />
             </div>
             <div className="content">
-                <div className="pass-title a1" style={{ whiteSpace: 'pre-line' }}>
+                <h2 className="pass-title a1" style={{ whiteSpace: 'pre-line' }}>
                     {t.rich('pass.title', {
                         friend: fromFriend,
                         b: renderBold,
                     })}
-                </div>
+                </h2>
                 <div className="avatar-stage pop">
                     <div className="avatar-big">
                         <svg viewBox="0 0 160 160" width="100%" height="100%" aria-hidden>
@@ -547,35 +568,31 @@ export const SlidePass = memo(function SlidePass({
                 </div>
             </div>
 
-            <div className={sheet ? 'modal-mask open' : 'modal-mask'} onClick={onCloseSheet} />
-
-            <div className={sheet === 'pass' ? 'sheet open' : 'sheet'}>
-                <div className="grab" />
-                <h3>{t('pass.sheetTitle')}</h3>
-                <div className="sub2">{t('pass.sheetSub')}</div>
+            <Sheet
+                open={sheet === 'pass'}
+                title={t('pass.sheetTitle')}
+                description={t('pass.sheetSub')}
+                onClose={onCloseSheet}
+            >
                 <div className="friends">
                     {friends.map((friend) => {
                         const selected = selectedFriend === friend.handle;
                         return (
-                            <div
+                            <button
                                 key={friend.handle}
                                 className={selected ? 'friend sel' : 'friend'}
-                                role="button"
-                                tabIndex={0}
+                                type="button"
+                                aria-pressed={selected}
                                 onClick={() => onSelectFriend(selected ? null : friend.handle)}
-                                onKeyDown={(event) => {
-                                    if (event.key === 'Enter' || event.key === ' ') {
-                                        event.preventDefault();
-                                        onSelectFriend(selected ? null : friend.handle);
-                                    }
-                                }}
                             >
-                                <div className="avatar" style={{ background: friend.color }}>
+                                <span className="avatar" style={{ background: friend.color }} aria-hidden>
                                     {friend.letter}
-                                </div>
+                                </span>
                                 <span>@{friend.handle}</span>
-                                <div className="check">{selected ? '✓' : ''}</div>
-                            </div>
+                                <span className="check" aria-hidden>
+                                    {selected ? '✓' : ''}
+                                </span>
+                            </button>
                         );
                     })}
                 </div>
@@ -587,11 +604,9 @@ export const SlidePass = memo(function SlidePass({
                         {t('pass.cancel')}
                     </button>
                 </div>
-            </div>
+            </Sheet>
 
-            <div className={sheet === 'share' ? 'sheet open' : 'sheet'}>
-                <div className="grab" />
-                <h3>{t('pass.shareTitle')}</h3>
+            <Sheet open={sheet === 'share'} title={t('pass.shareTitle')} onClose={onCloseSheet}>
                 <div className="share-card">
                     <div className="sc-bg" />
                     <div className="sc-in">
@@ -626,11 +641,14 @@ export const SlidePass = memo(function SlidePass({
                             <div className="sc-cell">
                                 <div className="l">{t('pass.statWin')}</div>
                                 <div className="v">
-                                    {t('pass.statWinValue', { month: winRate.bestMonth, pct: winRate.percent })}
+                                    {t('pass.statWinValue', {
+                                        month: monthName(winRate.bestMonth, 'short'),
+                                        pct: winRate.percent,
+                                    })}
                                 </div>
                             </div>
                         </div>
-                        <div style={{ marginTop: 'auto', fontSize: 12, fontWeight: 700, opacity: 0.9 }}>
+                        <div style={{ marginTop: 12, fontSize: 12, fontWeight: 700, opacity: 0.9 }}>
                             {t('pass.shareFooter', { friend: fromFriend })}
                         </div>
                     </div>
@@ -643,9 +661,11 @@ export const SlidePass = memo(function SlidePass({
                         {t('pass.close')}
                     </button>
                 </div>
-            </div>
+            </Sheet>
 
-            <div className={toast ? 'toast show' : 'toast'}>{toast}</div>
+            <div className={toast ? 'toast show' : 'toast'} aria-live="polite">
+                {toast}
+            </div>
         </section>
     );
 });

@@ -1,90 +1,10 @@
-/* Same faces and weight range as the HTML demo (Archivo Black + Space Grotesk VF).
-   `block` avoids a system-font flash; FontGate keeps the deck hidden until load. */
-@font-face {
-    font-family: 'AB';
-    src: url('./fonts/AB.ttf') format('truetype');
-    font-display: block;
-}
-@font-face {
-    font-family: 'SG';
-    src: url('./fonts/SG.ttf') format('truetype');
-    font-weight: 300 700;
-    font-display: block;
-}
-
-.font-gate {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    color: #fff;
-    /* System faces only — custom fonts are not ready yet. */
-    font-family:
-        system-ui,
-        -apple-system,
-        'Segoe UI',
-        sans-serif;
-    background: #0b0620;
-}
-/* Santa hat + comic yellow bar — obvious Christmas loading. */
-.font-gate-hat {
-    width: 96px;
-    transform-origin: 50% 100%;
-    overflow: visible;
-    filter: drop-shadow(4px 4px 0 #120a2a);
-}
-.font-gate-bar {
-    width: 148px;
-    height: 12px;
-    border-radius: 999px;
-    border: 2.5px solid #120a2a;
-    background: rgba(255, 255, 255, 0.12);
-    box-shadow: 3px 3px 0 #120a2a;
-    overflow: hidden;
-}
-.font-gate-bar i {
-    display: block;
-    height: 100%;
-    width: 0;
-    border-radius: inherit;
-    background: #ffe23d;
-    animation: font-gate-bar-fill 2.8s cubic-bezier(0.22, 0.8, 0.2, 1) forwards;
-}
-.font-gate-label {
-    max-width: min(280px, calc(100vw - 48px));
-    min-height: 1.2em;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    line-height: 1.2;
-    text-align: center;
-    color: #ffe23d;
-}
-@keyframes font-gate-bar-fill {
-    from {
-        width: 0;
-    }
-    to {
-        width: 100%;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .font-gate-hat {
-        animation: none !important;
-    }
-    .font-gate-bar i {
-        animation: none;
-        width: 100%;
-    }
-}
-
-:root {
+/* On body, where next/font puts its variables. */
+body {
     --pink: #ff3d9a;
     --pink2: #ff7ac6;
+    /* Pink and green that white text passes on: 4.5:1 for small text, 3:1 for headings. */
+    --pink-deep: #d6186f;
+    --green-deep: #00994f;
     --blue: #1e3cff;
     --electric: #2f6bff;
     --yellow: #ffe23d;
@@ -97,8 +17,8 @@
     --ink: #120a2a;
     --red: #e8263b;
     --hatred: #f0353f;
-    --num: 'AB', 'Arial Black', 'Noto Sans CJK SC', Impact, sans-serif;
-    --sans: 'SG', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    --num: var(--font-archivo-black), 'Arial Black', 'Noto Sans CJK SC', Impact, sans-serif;
+    --sans: var(--font-space-grotesk), 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
 }
 * {
     box-sizing: border-box;
@@ -139,6 +59,9 @@ body:before {
     font-size: 13px;
     color: rgba(255, 255, 255, 0.6);
     letter-spacing: 0.04em;
+    line-height: 1.5;
+    /* Stay left of the 414px frame. */
+    max-width: calc(50vw - 260px);
     z-index: 1;
 }
 .desk-note b {
@@ -151,14 +74,18 @@ body:before {
     height: 844px;
     border-radius: 44px;
     overflow: hidden;
+    /* `hidden` still scrolls when a control below the edge takes focus. */
+    overflow: clip;
     box-shadow:
         0 0 0 10px #14102a,
         0 0 0 12px #3b2f6b,
         0 40px 90px rgba(0, 0, 0, 0.6);
     background: #000;
+    /* cqw sizes follow the frame, not the window around it. */
+    container-type: inline-size;
     user-select: none;
     -webkit-user-select: none;
-    touch-action: pan-y;
+    touch-action: pan-y pinch-zoom;
     flex: none;
 }
 .slides {
@@ -172,7 +99,8 @@ body:before {
     visibility: hidden;
     transition:
         opacity 0.35s ease,
-        transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+        transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+        visibility 0s 0.35s;
     transform: translateX(40px);
     /* Visible so hats / light peaks are not cropped; the phone frame still clips. */
     overflow: visible;
@@ -184,13 +112,19 @@ body:before {
     opacity: 1;
     visibility: visible;
     transform: none;
+    transition-delay: 0s;
+}
+/* Pages that are not shown keep no animation running. */
+.slide:not(.active) :is(.snow, .lights .b, .sway) {
+    animation: none;
 }
 .content {
     position: absolute;
-    inset: 0;
-    padding: 84px 28px 64px;
-    /* Clear floating .hint / .pageno; allow short screens to scroll. */
-    padding-bottom: max(72px, calc(env(safe-area-inset-bottom, 0px) + 60px));
+    /* Between the topbar and the pager; short screens scroll and fade out at both edges. */
+    inset: 68px 0 calc(max(14px, env(safe-area-inset-bottom, 0px)) + 38px);
+    padding: 16px 28px 20px;
+    -webkit-mask-image: linear-gradient(transparent, #000 8px calc(100% - 20px), transparent);
+    mask-image: linear-gradient(transparent, #000 8px calc(100% - 20px), transparent);
     display: flex;
     flex-direction: column;
     z-index: 3;
@@ -198,6 +132,9 @@ body:before {
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
+}
+.content > * {
+    flex-shrink: 0;
 }
 .bg {
     position: absolute;
@@ -249,9 +186,6 @@ body:before {
 }
 .phone.light .progress i:after {
     background: var(--ink);
-}
-.phone.light .topbar {
-    color: var(--ink);
 }
 .topbar {
     position: absolute;
@@ -314,7 +248,7 @@ body:before {
         top: 78px;
     }
     .s1 .content {
-        padding-top: 164px;
+        padding-top: 96px;
     }
 }
 .brand {
@@ -322,6 +256,11 @@ body:before {
     align-items: center;
     gap: 6px;
     min-width: 0;
+    padding: 4px 10px 4px 5px;
+    border-radius: 999px;
+    background: var(--ink);
+    font-size: 11px;
+    letter-spacing: 0.04em;
 }
 .brand svg {
     width: 18px;
@@ -345,31 +284,70 @@ body:before {
     box-shadow: 2px 2px 0 #120a2a;
     white-space: nowrap;
 }
-.pageno {
+.pager {
     position: absolute;
-    bottom: 20px;
-    right: 22px;
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
+    left: 18px;
+    right: 18px;
     z-index: 20;
-    font-family: var(--num);
-    font-size: 13px;
-    letter-spacing: 0.1em;
-    opacity: 0.85;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
 }
-.hint {
-    position: absolute;
-    bottom: 20px;
-    left: 22px;
-    z-index: 20;
+.pager button,
+.pageno {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 999px;
     font-size: 12px;
-    opacity: 0.92;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.pager button {
+    position: relative;
+    justify-self: start;
+    padding: 7px 12px;
+}
+.pager button:last-child {
+    justify-self: end;
+}
+.pager button:disabled {
+    visibility: hidden;
+}
+/* Expand the 32px pill to a 44px hit target. */
+.pager button:after {
+    content: '';
+    position: absolute;
+    inset: -6px 0;
+}
+.pageno {
+    padding: 7px 10px;
+    font-family: var(--num);
+    letter-spacing: 0.1em;
+}
+.phone button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 8px var(--ink);
+}
+.sheet button:focus-visible {
+    outline-color: var(--blue);
+    box-shadow: none;
 }
 
 /* typography */
 .kicker {
     font-family: var(--num);
-    letter-spacing: 0.14em;
-    font-size: 15px;
+    letter-spacing: 0.1em;
+    font-size: 12px;
     text-transform: uppercase;
+    /* Same pill as the cover label: readable on every page background. */
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--yellow);
 }
 .big {
     font-family: var(--num);
@@ -496,7 +474,7 @@ body:before {
     color: var(--ink);
 }
 .btn-pink {
-    background: var(--pink);
+    background: var(--pink-deep);
     color: #fff;
 }
 .btn-ghost {
@@ -534,7 +512,7 @@ body:before {
     align-items: center;
     text-align: center;
     /* Clear the hanging bulbs on .cover-lights (top + svg height). */
-    padding-top: 152px;
+    padding-top: 84px;
 }
 .s1 .cover-lights {
     top: 58px;
@@ -551,7 +529,7 @@ body:before {
     border-radius: 999px;
     font-family: var(--num);
     letter-spacing: 0.14em;
-    font-size: clamp(11px, 3.4vw, 15px);
+    font-size: clamp(11px, 3.4cqw, 15px);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -572,7 +550,7 @@ body:before {
 }
 .cover-year {
     font-family: var(--num);
-    font-size: clamp(72px, 28vw, 142px);
+    font-size: clamp(72px, 28cqw, 142px);
     line-height: 0.82;
     letter-spacing: -0.05em;
     color: var(--yellow);
@@ -603,6 +581,7 @@ body:before {
 .cover-title em {
     font-style: normal;
     color: var(--yellow);
+    text-shadow: 3px 3px 0 var(--ink);
 }
 .cover-user {
     margin-top: 18px;
@@ -637,6 +616,10 @@ body:before {
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.05em;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
     position: relative;
     z-index: 3;
 }
@@ -665,11 +648,8 @@ body:before {
     border-radius: 50%;
     background: var(--orange);
 }
-.s2 .kicker {
-    color: var(--blue);
-}
 .s2 .post-num {
-    font-size: clamp(64px, 26vw, 124px);
+    font-size: clamp(64px, 26cqw, 124px);
     white-space: nowrap;
     color: var(--pink);
     -webkit-text-stroke: 3px var(--ink);
@@ -726,7 +706,7 @@ body:before {
     color: #fff;
 }
 .sb-pink {
-    background: var(--pink);
+    background: var(--pink-deep);
     color: #fff;
 }
 .bars {
@@ -782,9 +762,6 @@ body:before {
     height: 360px;
     border-radius: 50%;
     background: var(--yellow);
-}
-.s3 .kicker {
-    color: var(--yellow);
 }
 .s3 h2 {
     font-size: 36px;
@@ -870,9 +847,10 @@ body:before {
 }
 .likes-big .n {
     font-family: var(--num);
-    font-size: 96px;
+    font-size: clamp(64px, 24cqw, 96px);
     line-height: 0.85;
     color: var(--yellow);
+    -webkit-text-stroke: 3px var(--ink);
     text-shadow: 5px 5px 0 var(--ink);
     letter-spacing: -0.04em;
 }
@@ -881,9 +859,13 @@ body:before {
     font-weight: 900;
 }
 
+.s3 .sub {
+    color: var(--ink);
+}
+
 /* ============ 4 MARKET ============ */
 .s4 .bg {
-    background: var(--green);
+    background: var(--green-deep);
 }
 .s4 .bg:before {
     content: '';
@@ -908,23 +890,22 @@ body:before {
     transform: rotate(20deg);
     border-radius: 40px;
 }
-.s4 .kicker {
-    color: var(--yellow);
-}
 .s4 h2 {
     font-size: 28px;
     margin-top: 8px;
     font-weight: 900;
 }
 .market-name {
-    font-size: 58px;
+    font-size: 36px;
     font-weight: 900;
     line-height: 1.05;
     margin-top: 10px;
     color: #fff;
-    text-shadow: 5px 5px 0 var(--ink);
+    text-shadow: 3px 3px 0 var(--ink);
 }
 .market-name span {
+    font-size: 58px;
+    text-shadow: 5px 5px 0 var(--ink);
     font-family: var(--num);
     letter-spacing: -0.02em;
 }
@@ -947,7 +928,7 @@ body:before {
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: var(--green);
+    background: var(--green-deep);
     border: 3px solid var(--ink);
     transform: translateY(-50%);
 }
@@ -1028,10 +1009,7 @@ body:before {
     width: 330px;
     height: 330px;
     border-radius: 50%;
-    background: var(--pink);
-}
-.s5 .kicker {
-    color: var(--yellow);
+    background: var(--pink-deep);
 }
 .s5 h2 {
     font-size: 30px;
@@ -1068,8 +1046,8 @@ body:before {
 }
 .gauge-center .p {
     font-family: var(--num);
-    font-size: 84px;
-    line-height: 0.9;
+    font-size: 56px;
+    line-height: 1.1;
     letter-spacing: -0.04em;
 }
 .months {
@@ -1125,9 +1103,6 @@ body:before {
     border-radius: 50%;
     background: var(--pink);
     opacity: 0.9;
-}
-.s6 .kicker {
-    color: var(--pink2);
 }
 .s6 h2 {
     font-size: 34px;
@@ -1231,12 +1206,6 @@ body:before {
     border-radius: 50%;
     background: #0e7a45;
 }
-.s7 .kicker {
-    color: var(--yellow);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
 .letter {
     position: relative;
     z-index: 3;
@@ -1331,13 +1300,13 @@ body:before {
     right: 0;
     bottom: 0;
     height: 210px;
-    background: var(--pink);
+    background: var(--pink-deep);
     border-radius: 50% 50% 0 0 / 40px 40px 0 0;
 }
 .s8 .content {
     align-items: center;
     text-align: center;
-    padding-top: 80px;
+    padding-top: 12px;
 }
 .pass-title {
     font-size: 30px;
@@ -1391,7 +1360,7 @@ body:before {
     box-shadow: 3px 3px 0 var(--ink);
 }
 .count-pill b {
-    color: var(--red);
+    color: #cf1a2e;
 }
 .pass-actions {
     margin-top: auto;
@@ -1402,7 +1371,7 @@ body:before {
     align-items: center;
     position: relative;
     z-index: 6;
-    padding-bottom: 26px;
+    padding: 14px 0 26px;
 }
 .pass-actions .btn {
     width: 290px;
@@ -1419,13 +1388,15 @@ body:before {
     inset: 0;
     background: rgba(8, 4, 24, 0.62);
     z-index: 30;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.25s;
+    animation: mask-in 0.25s;
 }
-.modal-mask.open {
-    opacity: 1;
-    visibility: visible;
+.modal-mask[data-state='closed'] {
+    animation: mask-in 0.2s reverse forwards;
+}
+@keyframes mask-in {
+    from {
+        opacity: 0;
+    }
 }
 .sheet {
     position: absolute;
@@ -1438,11 +1409,22 @@ body:before {
     border-radius: 28px 28px 0 0;
     border-top: 3px solid var(--ink);
     padding: 14px 22px 26px;
-    transform: translateY(105%);
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    max-height: 100%;
+    overflow-y: auto;
+    animation: sheet-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.sheet.open {
-    transform: none;
+.sheet[data-state='closed'] {
+    animation: sheet-out 0.2s ease-in forwards;
+}
+@keyframes sheet-in {
+    from {
+        transform: translateY(105%);
+    }
+}
+@keyframes sheet-out {
+    to {
+        transform: translateY(105%);
+    }
 }
 .sheet .grab {
     width: 46px;
@@ -1468,6 +1450,8 @@ body:before {
     gap: 8px;
 }
 .friend {
+    width: 100%;
+    text-align: left;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -1535,8 +1519,8 @@ body:before {
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(circle at 85% 10%, var(--yellow) 0 60px, transparent 61px),
-        radial-gradient(circle at 10% 95%, var(--pink) 0 110px, transparent 111px);
+        radial-gradient(circle at 94% 6%, var(--yellow) 0 44px, transparent 45px),
+        radial-gradient(circle at 10% 95%, var(--pink-deep) 0 110px, transparent 111px);
 }
 .share-card .sc-in {
     position: relative;
@@ -1654,7 +1638,7 @@ body:before {
 }
 
 /* mobile: fill screen */
-@media (max-width: 480px), (max-height: 860px) and (max-width: 600px) {
+@media (max-width: 600px), (max-height: 500px) {
     .phone {
         width: 100vw;
         height: 100vh;
@@ -1668,7 +1652,7 @@ body:before {
 }
 
 /* Desktop short screens: fit the 844px frame inside the viewport (P1-1). */
-@media (min-width: 481px) and (max-height: 868px) {
+@media (min-width: 601px) and (min-height: 501px) and (max-height: 868px) {
     .phone {
         transform: scale(calc((100dvh - 24px) / 844px));
         transform-origin: center center;
@@ -1676,23 +1660,26 @@ body:before {
 }
 
 /* Short phones: tighten vertical rhythm so footers stop colliding (P0-1). */
-@media (max-height: 700px) {
+@media (max-width: 600px) and (max-height: 700px), (max-height: 500px) {
     .content {
-        padding-top: 72px;
+        padding-top: 8px;
     }
     .s1 .content {
-        padding-top: 112px;
+        padding-top: 52px;
+    }
+    .avatar-stage {
+        zoom: 0.72;
     }
     .cover-year-wrap {
         margin-top: 8px;
         padding-top: 40px;
     }
     .cover-title {
-        font-size: clamp(28px, 8vw, 36px);
+        font-size: clamp(28px, 8cqw, 36px);
         margin-top: 8px;
     }
     .s2 .post-num {
-        font-size: clamp(56px, 22vw, 88px);
+        font-size: clamp(56px, 22cqw, 88px);
         margin-top: 8px;
     }
     .stat-row {
@@ -1705,5 +1692,22 @@ body:before {
     }
     .chips {
         margin-top: 12px;
+    }
+}
+
+@media (max-width: 860px) {
+    .desk-note {
+        display: none;
+    }
+}
+
+/* Phone on its side: the frame fills the screen and the page scrolls in a centered column. */
+@media (max-height: 500px) {
+    .content {
+        padding-inline: max(28px, calc(50% - 195px));
+    }
+    .sheet {
+        left: max(0px, calc(50% - 240px));
+        right: max(0px, calc(50% - 240px));
     }
 }

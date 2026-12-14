@@ -1,12 +1,14 @@
 import '#/app/wrapped-2026/theme.css';
 
 import { LOCALE_COOKIE } from '@dimensiondev/campaign/i18n/locale';
+import { cn } from '@dimensiondev/utils/cn';
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers.js';
 import type { ReactNode } from 'react';
 
 import { AppLanguageSync } from '#/app/wrapped-2026/components/AppLanguageSync.js';
 import { Providers } from '#/app/wrapped-2026/components/Providers.js';
+import { archivoBlack, spaceGrotesk } from '#/app/wrapped-2026/fonts/index.js';
 import { resolveWrappedLocale, WRAPPED_APP_LOCALE_COOKIE } from '#/app/wrapped-2026/locale.js';
 import { messages } from '#/app/wrapped-2026/messages/index.js';
 import { CampaignDocument } from '#/shared/CampaignDocument.js';
@@ -26,7 +28,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Layout({ children }: { children: ReactNode }) {
     return (
-        <CampaignDocument messages={messages} locale={await getWrappedLocale()} className="antialiased">
+        <CampaignDocument
+            messages={messages}
+            locale={await getWrappedLocale()}
+            className={cn('antialiased', archivoBlack.variable, spaceGrotesk.variable)}
+        >
             <AppLanguageSync />
             <Providers>{children}</Providers>
         </CampaignDocument>

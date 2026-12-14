@@ -5,16 +5,8 @@
     "editionPill": "Edición Navidad",
     "deskNote": "Firefly Wrapped Navidad · Toca a la derecha para siguiente / izquierda para anterior · teclas ← →",
     "prevPage": "← Anterior",
-    "loading": {
-        "tips": {
-            "hats": "Ajustando gorros de Santa…",
-            "posts": "Contando tus posts…",
-            "wrap": "Envolviendo el año…",
-            "sleigh": "Calentando el trineo…",
-            "list": "Revisando la lista de buenos…",
-            "deck": "Barajando tu Wrapped…"
-        }
-    },
+    "nextPage": "Siguiente →",
+    "pageStatus": "Página {page} de {total}: {title}",
     "toast": {
         "pickFriend": "Elige a un amigo primero",
         "hatSent": "🎅 Gorro enviado a @{handle}",
@@ -29,15 +21,15 @@
         "tapTip": "Toca el lado derecho para empezar →"
     },
     "posts": {
-        "kicker": "POSTS · Publicaciones",
-        "title": "posts — las huellas que dejaste on-chain este año",
+        "kicker": "TUS POSTS",
+        "title": "posts — las huellas que dejaste este año",
         "peakMonthLbl": "Mes con más posts",
-        "monthSuffix": "",
         "peakMonthNote": "Publicaste {count} veces ese mes",
         "peakHoursLbl": "Horas favoritas",
         "hoursSuffix": "",
         "peakHoursNote": "Búho nocturno certificado 🦉",
-        "footer": "En X · Farcaster · Lens · Bluesky — un post, cuatro redes ✨"
+        "footer": "En X · Farcaster · Lens · Bluesky — un post, cuatro redes ✨",
+        "chartLabel": "Posts por mes. El mayor: {month}."
     },
     "topPost": {
         "kicker": "TOP POST · Más likes",
@@ -62,10 +54,9 @@
     "winRate": {
         "kicker": "BEST MONTH · Acierto",
         "title": "Tu mes más caliente",
-        "month": "{month}",
-        "monthLabel": "Mes {month}",
         "predictRate": "Acierto en predicciones",
-        "footer": "Ese mes acertaste mejor que la ruta de Santa 🎅"
+        "footer": "Ese mes acertaste mejor que la ruta de Santa 🎅",
+        "chartLabel": "Acierto por mes. El mejor: {month}."
     },
     "loss": {
         "kicker": "OOPS · Huevo de Pascua",
@@ -81,7 +72,7 @@
     "blessing": {
         "kicker": "CHRISTMAS WISH",
         "title": "Un deseo de Navidad para <to>@{username}</to> 🎄",
-        "p1": "Este año escribiste {posts} posts, más de noche en el mes {peakMonth}; operaste con cuidado en {market}, y el mes {bestMonth} fue tu racha más caliente.",
+        "p1": "Este año escribiste {posts} posts, sobre todo de noche en {peakMonth}; operaste con cuidado en {market}, y {bestMonth} fue tu racha más caliente.",
         "p2": "Hasta la pérdida que te hizo taparte la cara era un regalo con papel feo — al abrirlo, sigue siendo crecimiento.",
         "p3": "Que esta Navidad te rodee de cariño y buenas noticias; el año nuevo, sigue encontrando gente interesante e historias por las que apostar en Firefly."
     },
@@ -104,7 +95,7 @@
         "statMarket": "Más operado",
         "statMarketValue": "Predicción {name}",
         "statWin": "Mejor mes de acierto",
-        "statWinValue": "Mes {month} {pct}%",
+        "statWinValue": "{month} {pct}%",
         "shareFooter": "Gorro de @{friend}",
         "save": "Guardar imagen",
         "close": "Cerrar"

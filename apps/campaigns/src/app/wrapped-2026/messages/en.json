@@ -5,16 +5,8 @@
     "editionPill": "Christmas edition",
     "deskNote": "Firefly Wrapped Christmas · Tap right for next / left for previous · ← → keys",
     "prevPage": "← Previous",
-    "loading": {
-        "tips": {
-            "hats": "Fitting Santa hats…",
-            "posts": "Counting your posts…",
-            "wrap": "Wrapping the year…",
-            "sleigh": "Warming up the sleigh…",
-            "list": "Checking the nice list…",
-            "deck": "Shuffling your Wrapped…"
-        }
-    },
+    "nextPage": "Next →",
+    "pageStatus": "Page {page} of {total}: {title}",
     "toast": {
         "pickFriend": "Pick a friend first",
         "hatSent": "🎅 Santa hat sent to @{handle}",
@@ -29,15 +21,15 @@
         "tapTip": "Tap the right side to start →"
     },
     "posts": {
-        "kicker": "POSTS · Posts",
-        "title": "posts — the footprints you left on-chain this year",
+        "kicker": "YOUR POSTS",
+        "title": "posts — the footprints you left this year",
         "peakMonthLbl": "Busiest posting month",
-        "monthSuffix": "",
         "peakMonthNote": "You posted {count} times that month",
-        "peakHoursLbl": "Favorite bubble hours",
+        "peakHoursLbl": "Most active hours",
         "hoursSuffix": "",
         "peakHoursNote": "Night owl certified 🦉",
-        "footer": "Posted to X · Farcaster · Lens · Bluesky — one post, four networks ✨"
+        "footer": "Posted to X · Farcaster · Lens · Bluesky — one post, four networks ✨",
+        "chartLabel": "Posts per month. {month} has the most."
     },
     "topPost": {
         "kicker": "TOP POST · Most liked",
@@ -62,10 +54,9 @@
     "winRate": {
         "kicker": "BEST MONTH · Win rate",
         "title": "Your hottest month",
-        "month": "{month}",
-        "monthLabel": "Month {month}",
         "predictRate": "Prediction win rate",
-        "footer": "That month your calls were sharper than Santa's route 🎅"
+        "footer": "That month your calls were sharper than Santa's route 🎅",
+        "chartLabel": "Win rate per month. {month} is the best."
     },
     "loss": {
         "kicker": "OOPS · Yearly easter egg",
@@ -81,7 +72,7 @@
     "blessing": {
         "kicker": "CHRISTMAS WISH",
         "title": "A Christmas wish for <to>@{username}</to> 🎄",
-        "p1": "This year you wrote {posts} posts, bubbling late into the night most in month {peakMonth}; you made careful calls in {market}, and month {bestMonth} was your hottest streak.",
+        "p1": "This year you wrote {posts} posts, most of them late at night in {peakMonth}; you made careful calls in {market}, and {bestMonth} was your hottest streak.",
         "p2": "Even the loss that made you facepalm was just a gift under the tree with ugly wrapping — open it and it's still growth.",
         "p3": "May this Christmas surround you with kindness and good news; in the new year, keep meeting interesting people and stories worth betting on in Firefly."
     },
@@ -104,7 +95,7 @@
         "statMarket": "Most traded",
         "statMarketValue": "{name} prediction",
         "statWin": "Best win-rate month",
-        "statWinValue": "Month {month} {pct}%",
+        "statWinValue": "{month} {pct}%",
         "shareFooter": "Santa hat from @{friend}",
         "save": "Save image",
         "close": "Close"
