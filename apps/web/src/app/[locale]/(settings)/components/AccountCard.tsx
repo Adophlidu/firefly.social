@@ -11,7 +11,6 @@ import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { ProfileName } from '@dimensiondev/ui/ProfileName';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -38,7 +37,6 @@ import { useAllConnectionsFormattedWithProfiles } from '#/hooks/useAllConnection
 import { useProfileStoreAll } from '#/hooks/useProfileStore.js';
 import { checkBatchCustodyWallet } from '#/providers/firefly/endpoint/checkBatchCustodyWallet.js';
 import type { Account } from '#/providers/types/Account.js';
-import type { LensConnection } from '#/providers/types/Firefly.js';
 
 type SocialConnectionGroup = NonNullable<
     ReturnType<typeof useAllConnectionsFormattedWithProfiles>['data']
@@ -56,7 +54,7 @@ function matchesQuery({ profile }: SocialConnectionItem, query: string) {
     return [profile.displayName, profile.handle].some((x) => x?.toLowerCase().includes(query));
 }
 
-function DisconnectButton({ account, disabled }: { account: Pick<Account, 'profile' | 'origin'>; disabled?: boolean }) {
+function DisconnectButton({ account }: { account: Pick<Account, 'profile' | 'origin'> }) {
     const all = useProfileStoreAll();
     const { data } = useAllConnectionsFormattedWithProfiles();
     const [{ loading }, disconnect] = useAsyncFn(async () => {
@@ -82,16 +80,7 @@ function DisconnectButton({ account, disabled }: { account: Pick<Account, 'profi
         });
     }, [account, all, data]);
 
-    return (
-        <IconButton
-            icon={UnlinkIcon}
-            label={t`Disconnect`}
-            loading={loading}
-            disabled={disabled}
-            className={cn({ '!opacity-40': !!disabled })}
-            onClick={disabled ? undefined : disconnect}
-        />
-    );
+    return <IconButton icon={UnlinkIcon} label={t`Disconnect`} loading={loading} onClick={disconnect} />;
 }
 
 interface AccountRowProps {
@@ -104,9 +93,12 @@ const AccountRow = memo(function AccountRow({ source, item, isCustodyWallet }: A
     const { connection, profile, account } = item;
     const isConnected = isConnectedItem(item);
 
-    // Lens accounts sourced from `lens-account` cannot be set as
-    // primary or disconnected; their action buttons are dimmed.
-    const isActionRestricted = source === Source.Lens && (connection as LensConnection).canDisconnect === false;
+    // The backend refuses to unlink connections it created itself (a Lens account
+    // from `lens-account`, a Farcaster account registered through Firefly), so
+    // those rows show no Disconnect button, like Firefly wallets.
+    const isDisconnectRestricted = connection.canDisconnect === false;
+    // A Firefly-created Lens account cannot be set as primary either.
+    const isPrimaryRestricted = source === Source.Lens && isDisconnectRestricted;
 
     return (
         <motion.li layoutId={profile.profileId} className="flex h-[60px] w-full items-center gap-3 px-3">
@@ -116,7 +108,7 @@ const AccountRow = memo(function AccountRow({ source, item, isCustodyWallet }: A
                     platform={resolveConnectionPlatform(source)}
                     isDefault={connection.isDefault}
                     profile={profile}
-                    disabled={isActionRestricted}
+                    disabled={isPrimaryRestricted}
                     tooltipContent={
                         connection.isDefault ? <Trans>Primary account</Trans> : <Trans>Set as primary account</Trans>
                     }
@@ -146,10 +138,9 @@ const AccountRow = memo(function AccountRow({ source, item, isCustodyWallet }: A
                             <FarcasterAccountActions profile={profile} isCustodyWallet={isCustodyWallet} />
                         ) : null}
                         {source === Source.Lens ? <LensAccountActions profile={profile} /> : null}
-                        <DisconnectButton
-                            account={{ profile, origin: account?.origin }}
-                            disabled={isActionRestricted}
-                        />
+                        {isDisconnectRestricted ? null : (
+                            <DisconnectButton account={{ profile, origin: account?.origin }} />
+                        )}
                     </>
                 ) : null}
             </div>

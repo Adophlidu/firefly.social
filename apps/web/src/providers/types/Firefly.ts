@@ -681,6 +681,8 @@ export interface FarcasterConnection {
     sortIndex?: string;
     isDefault?: boolean;
     connectedAt?: string;
+    // false when the backend refuses to unlink this connection (e.g. a Farcaster account registered through Firefly).
+    canDisconnect?: boolean;
 }
 
 export interface GetVerifiedAddressesResponse {
@@ -695,6 +697,7 @@ export interface GetVerifiedAddressesResponse {
 export interface TwitterConnection {
     handle: string;
     connectedAt?: string;
+    canDisconnect?: boolean;
     id: string;
     isDefault?: false;
     name: string;
@@ -709,6 +712,7 @@ interface TwitterConnectionDisconnected {
 
 export interface BskyConnection {
     connected: boolean;
+    canDisconnect?: boolean;
     id: string;
     isDefault?: boolean;
     name: string;
