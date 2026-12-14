@@ -48,6 +48,81 @@ export const TOKEN_NAME = 'Hermetic Coin';
 export const X_GIF_POST_ID = '990000000000008447';
 export const X_VIDEO_POST_ID = '990000000000008448';
 
+/** Hermetic X profile handles covering poisoned Nitter 404s, SSR deferral, and genuine missing users. */
+export const X_POISONED_NITTER_HANDLE = 'ff8479poisoned';
+export const X_NITTER_MISS_HANDLE = 'ff8479nitterms';
+export const X_MISSING_HANDLE = 'ff8479missing';
+
+/** `GET nitter.r2d2.to/api/:handle/profile` body, or null for any non-fixture handle. */
+export function nitterProfileResponse(handle, isCacheBusted) {
+    const normalized = handle?.toLowerCase();
+    if (normalized === X_POISONED_NITTER_HANDLE) {
+        if (!isCacheBusted) {
+            return { code: -1, error: 'User not found', error_type: 'not_found' };
+        }
+        return {
+            code: 0,
+            data: {
+                user: {
+                    id: '990000000000008478',
+                    username: X_POISONED_NITTER_HANDLE,
+                    fullname: 'Poisoned Nitter Recovered',
+                    location: '',
+                    website: '',
+                    bio: 'recovered.eth',
+                    userPic: '',
+                    banner: '',
+                    pinnedTweet: 0,
+                    following: 13,
+                    followers: 1,
+                    tweets: 25,
+                    likes: 5,
+                    media: 0,
+                    verifiedType: 'None',
+                    protected: false,
+                    suspended: false,
+                    joinDate: 1670151964,
+                },
+                photoRail: [],
+                pinned: null,
+            },
+        };
+    }
+    if (normalized === X_NITTER_MISS_HANDLE) {
+        return { code: -1, error: 'User not found', error_type: 'not_found' };
+    }
+    if (normalized === X_MISSING_HANDLE) {
+        return {
+            code: 0,
+            data: {
+                user: {
+                    id: '',
+                    username: X_MISSING_HANDLE,
+                    fullname: '',
+                    location: '',
+                    website: '',
+                    bio: '',
+                    userPic: '',
+                    banner: '',
+                    pinnedTweet: 0,
+                    following: 0,
+                    followers: 0,
+                    tweets: 0,
+                    likes: 0,
+                    media: 0,
+                    verifiedType: 'None',
+                    protected: false,
+                    suspended: false,
+                    joinDate: -62169984000,
+                },
+                photoRail: [],
+                pinned: null,
+            },
+        };
+    }
+    return null;
+}
+
 /** `GET /v1/logreport/getpoststate?post_id=…` body for the hermetic X tweets, or null otherwise. */
 export function postStateResponse(postId) {
     if (postId !== X_GIF_POST_ID && postId !== X_VIDEO_POST_ID) return null;
@@ -137,8 +212,8 @@ function account(uid, displayName) {
     return { uid, displayName, avatar: IMAGE };
 }
 
-/** `GET /v2/wallet/profileinfo?uid=…` body, or null for any uid that is not a fixture. */
-export function profileInfoResponse(uid) {
+/** `GET /v2/wallet/profileinfo?uid=…|twitterHandle=…` body, or null for any non-fixture identity. */
+export function profileInfoResponse(uid, twitterHandle) {
     const base = {
         walletProfiles: [],
         solanaWalletProfiles: [],
@@ -147,6 +222,13 @@ export function profileInfoResponse(uid) {
         twitterProfiles: [],
         bskyProfiles: [],
     };
+    if (
+        twitterHandle === X_POISONED_NITTER_HANDLE ||
+        twitterHandle === X_NITTER_MISS_HANDLE ||
+        twitterHandle === X_MISSING_HANDLE
+    ) {
+        return { code: 0, data: base };
+    }
     if (uid === PROFILE_WITH_LENS_UID) {
         return {
             code: 0,

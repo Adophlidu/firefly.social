@@ -102,6 +102,40 @@ describe('getSocialProfilePageData', () => {
         expect(cacheLife).toHaveBeenCalledWith({ revalidate: 60 });
     });
 
+    it('defers an unauthenticated X not-found error to the client instead of returning 404', async () => {
+        const { AuthenticationError, NotFoundError } = await import('@dimensiondev/utils/error');
+        getProfileByHandle.mockRejectedValue(
+            new AggregateError(
+                [
+                    new NotFoundError('The twitter profile not found with handle: end2endmask'),
+                    new AuthenticationError('Unauthorized'),
+                ],
+                'At least one of the attempts fails',
+            ),
+        );
+
+        const result = await getSocialProfileResultByHandle(Source.Twitter, 'end2endmask');
+
+        expect(result).toEqual({ kind: 'pending' });
+        expect(cacheLife).toHaveBeenCalledWith({ revalidate: 60 });
+    });
+
+    it('defers a transient X SSR error to the client without caching it', async () => {
+        const { AuthenticationError } = await import('@dimensiondev/utils/error');
+        getProfileByHandle.mockRejectedValue(
+            new AggregateError([new Error('Nitter 502'), new AuthenticationError('Unauthorized')], 'all failed'),
+        );
+
+        const result = await getSocialProfileResultByHandle(Source.Twitter, 'end2endmask');
+
+        expect(result).toEqual({ kind: 'pending' });
+        expect(cacheLife).not.toHaveBeenCalled();
+        expect(loggerWarn).toHaveBeenCalledWith(
+            '[ssr-twitter] social profile fetch failed, deferring to client',
+            expect.objectContaining({ handle: 'end2endmask' }),
+        );
+    });
+
     it('does not convert a transient profile error into a cached absence', async () => {
         getProfileByHandle.mockRejectedValue(new Error('upstream unavailable'));
 

@@ -1,4 +1,4 @@
-import type { SocialSource } from '@dimensiondev/enums';
+import { type SocialSource, Source } from '@dimensiondev/enums';
 import { cacheLife } from 'next/cache.js';
 
 import { compactProfileForPageTransfer } from '#/helpers/compactProfileForPageTransfer.js';
@@ -35,6 +35,10 @@ async function fetchSocialProfileResultForPage(source: SocialSource, handle: str
         }
         if (hasNotFoundError(error)) {
             cacheLife({ revalidate: 60 });
+            // Unauthenticated SSR lookups for X only reach Nitter (the official API fails with
+            // Unauthorized), and Nitter intermittently reports not_found for active accounts. Defer
+            // to the client so signed-in X viewers can still resolve via the official API.
+            if (source === Source.Twitter) return { kind: 'pending' };
             return { kind: 'not-found' };
         }
         // Transient errors throw: a thrown cached function writes no entry, so an
@@ -53,13 +57,23 @@ export async function getSocialProfileResultByHandle(
     source: SocialSource,
     handle: string,
 ): Promise<SocialProfileResult> {
-    const result = await withServerDeadline(
-        () => fetchSocialProfileResultForPage(source, handle),
-        PROFILE_PAGE_DATA_DEADLINE_MS,
-    );
-    if (result.done) return result.value;
-    logger.warn('[ssr-deadline] social profile fetch timed out', { source, handle });
-    return { kind: 'pending' };
+    try {
+        const result = await withServerDeadline(
+            () => fetchSocialProfileResultForPage(source, handle),
+            PROFILE_PAGE_DATA_DEADLINE_MS,
+        );
+        if (result.done) return result.value;
+        logger.warn('[ssr-deadline] social profile fetch timed out', { source, handle });
+        return { kind: 'pending' };
+    } catch (error) {
+        // Unauthenticated X SSR depends on Nitter; defer transient failures to the client
+        // without caching so signed-in X viewers can still resolve via the official API.
+        if (source === Source.Twitter) {
+            logger.warn('[ssr-twitter] social profile fetch failed, deferring to client', { handle, error });
+            return { kind: 'pending' };
+        }
+        throw error;
+    }
 }
 
 export async function getSocialProfileByHandlePageData(source: SocialSource, handle: string): Promise<Profile | null> {

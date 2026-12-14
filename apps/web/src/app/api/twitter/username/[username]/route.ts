@@ -1,7 +1,8 @@
 import { compose } from '@dimensiondev/utils/compose';
-import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
+import { createErrorResponseJson, createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import { z } from 'zod/v3';
 
+import { TWITTER_HANDLE_REGEX } from '#/constants/regexp.js';
 import { TWITTER_USER_OPTIONS } from '#/constants/twitter.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
@@ -17,6 +18,11 @@ export const GET = compose(
     withRequestErrorHandler({ throwError: true }),
     async (request, context) => {
         const { username } = await getParamsWithZodSchema(ParamsSchema, context);
+        if (!TWITTER_HANDLE_REGEX.test(username)) {
+            return createErrorResponseJson(`Not Found Error: Could not find user with username: [${username}].`, {
+                status: 404,
+            });
+        }
 
         const client = await createTwitterClientV2();
         const { data, errors } = await client.v2.userByUsername(username, {

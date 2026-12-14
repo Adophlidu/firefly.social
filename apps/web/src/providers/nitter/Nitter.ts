@@ -23,6 +23,32 @@ function resolveNitterJsonResponse<T>(url: string, { data, error }: Response<T>)
     return data as T;
 }
 
+function withCacheBust(url: string): string {
+    const parsed = new URL(url);
+    parsed.searchParams.set('_', String(Date.now()));
+    return parsed.toString();
+}
+
+async function fetchNitterJsonWithNotFoundRetry<T extends Response<unknown>>(
+    url: string,
+    revalidate: number,
+): Promise<T> {
+    const response = await fetchJson<T>(
+        url,
+        {
+            next: {
+                revalidate,
+            },
+        },
+        { noStrictOK: true },
+    );
+    if (response.error_type !== 'not_found') return response;
+
+    // Cloudflare caches transient Nitter 404s for 4 hours (max-age=14400);
+    // retry once with a fresh query param to bypass a poisoned edge entry.
+    return fetchJson<T>(withCacheBust(url), undefined, { noStrictOK: true });
+}
+
 @LimitConcurrency(2, {
     disabled: () => !bom?.window,
     priority: ['getUserTimelineByHandle', 'search', 'getTweetStatus'],
@@ -65,15 +91,7 @@ class NitterAPI {
         const url = urlcat(FIREFLY_NITTER_URL, '/api/:handle/profile', {
             handle: normalizedHandle,
         });
-        const response = await fetchJson<GetProfileResponse>(
-            url,
-            {
-                next: {
-                    revalidate: 5,
-                },
-            },
-            { noStrictOK: true },
-        );
+        const response = await fetchNitterJsonWithNotFoundRetry<GetProfileResponse>(url, 5);
 
         if (response.error_type === 'not_found') {
             throw new NotFoundError(`The twitter profile not found with handle: ${normalizedHandle}`);
@@ -107,15 +125,7 @@ class NitterAPI {
                   cursor,
               });
 
-        const response = await fetchJson<GetUserTimelineResponse>(
-            url,
-            {
-                next: {
-                    revalidate: 1,
-                },
-            },
-            { noStrictOK: true },
-        );
+        const response = await fetchNitterJsonWithNotFoundRetry<GetUserTimelineResponse>(url, 1);
 
         // A user nitter/X can't resolve has no posts. Return an empty timeline
         // instead of throwing, so missing-user views render cleanly (the profile

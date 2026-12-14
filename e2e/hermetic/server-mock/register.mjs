@@ -11,6 +11,7 @@
  */
 
 import {
+    nitterProfileResponse,
     nitterTweetStatusResponse,
     polymarketEventResponse,
     postStateResponse,
@@ -50,7 +51,9 @@ async function resolveMock(input, init) {
     }
 
     if (FIREFLY_API.test(url.origin)) {
-        if (url.pathname === '/v2/wallet/profileinfo') return profileInfoResponse(url.searchParams.get('uid'));
+        if (url.pathname === '/v2/wallet/profileinfo') {
+            return profileInfoResponse(url.searchParams.get('uid'), url.searchParams.get('twitterHandle'));
+        }
         if (url.pathname === '/v1/polymarket/event/detail')
             return polymarketEventResponse(url.searchParams.get('slug'));
         if (url.pathname === '/v1/logreport/getpoststate') return postStateResponse(url.searchParams.get('post_id'));
@@ -62,6 +65,8 @@ async function resolveMock(input, init) {
     }
 
     if (url.origin === NITTER_API) {
+        const profileMatch = url.pathname.match(/^\/api\/([^/]+)\/profile$/);
+        if (profileMatch) return nitterProfileResponse(profileMatch[1], url.searchParams.has('_'));
         const match = url.pathname.match(/^\/api\/[^/]+\/status\/(\d+)$/);
         if (match) return nitterTweetStatusResponse(match[1]);
         return null;
