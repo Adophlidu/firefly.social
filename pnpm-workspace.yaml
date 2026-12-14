@@ -45,6 +45,10 @@ overrides:
     brace-expansion@5: '>=5.0.12 <6.0.0'
     browserslist: '>=4.28.7 <5.0.0'
     core-js-compat: 3.49.0
+    # GHSA-ghv9-86vm-4v8m / GHSA-m6qr-m48x-3xhh / GHSA-w3gc-668g-rf8f:
+    # Windows command/argument injection in 7.0.x. eslint still resolves 7.0.6;
+    # stay on the 7.x line (8.x is a major).
+    cross-spawn: '>=7.1.2 <8'
     crypto-js@<4.2.0: '>=4.2.0'
     # GHSA-g7r4-m6w7-qqqr: wrangler 4.100.0 pins esbuild 0.27.3. 0.28.2 is already
     # the esbuild apps/web depends on directly.
@@ -133,6 +137,10 @@ overrides:
     # still required by @reown/appkit, @atproto, abitype and @lens-protocol;
     # replacing it with zod 4 changes the default import those packages call.
     zod@4: '>=4.6.6 <5.0.0'
+    # GHSA-v36f-rjg3-3v46 and the other websocket-driver advisories through 0.8.3.
+    # Comes from firebase → @firebase/database → faye-websocket; time-based
+    # resolution still lands 0.7.5 even though faye-websocket asks for >=0.8.0.
+    websocket-driver: '>=0.8.3'
     ws@8: '>=8.21.3'
     wrangler: '>=4.59.1'
 
