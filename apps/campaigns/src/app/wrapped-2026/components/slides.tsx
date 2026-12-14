@@ -334,7 +334,7 @@ export const SlideLoss = memo(function SlideLoss({ active, prev, hidden, onToggl
                 <div className="loss-amt">
                     <span className="real">
                         -$
-                        <CountUp value={loss.amount} active={active && !hidden} decimals={2} delay={0} />
+                        <CountUp value={loss.amount} active={!!active && !hidden} decimals={2} delay={0} />
                     </span>
                     <span className="masked">
                         <span className="sr-only">{t('loss.hidden')}</span>
@@ -467,12 +467,8 @@ export const SlidePass = memo(function SlidePass({
                 </div>
                 <div className="count-pill a3">
                     {t.rich('pass.count', {
-                        count: hatPassCount,
-                        b: () => (
-                            <b>
-                                <CountUp value={hatPassCount} active={active} delay={450} />
-                            </b>
-                        ),
+                        count: <CountUp value={hatPassCount} active={active} delay={450} />,
+                        b: renderBold,
                     })}
                 </div>
                 <div className="pass-actions a4">
