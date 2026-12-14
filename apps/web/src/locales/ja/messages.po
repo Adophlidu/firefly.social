@@ -33,6 +33,9 @@ msgstr[0] "# 票"
 msgid "Pair code"
 msgstr "ペアコード"
 
+msgid "{price}/pack"
+msgstr "{price}/パック"
+
 msgid "Kill Handicap"
 msgstr "キルハンディキャップ"
 
@@ -108,6 +111,9 @@ msgstr "{txStatus, select, success {成功} fail {失敗} pending {保留中} ot
 #. placeholder {0}: error.message
 msgid "Failed to add to Bookmarks. {0}"
 msgstr "ブックマークへの追加に失敗しました。{0}"
+
+msgid "Show front of {name}"
+msgstr "{name}の表面を表示"
 
 msgid "Other"
 msgstr "その他"
@@ -262,6 +268,9 @@ msgstr "全てのウォレットとアカウントのミュートに失敗しま
 msgid "News Headlines"
 msgstr "ニュース見出し"
 
+msgid "Instant Price"
+msgstr "即時価格"
+
 #. placeholder {0}: notification.quote.quoteOn.type
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> があなたの <1>{0, select, Post {投稿} Comment {コメント} Quote {引用} Mirror {リポスト} other {投稿}}</1> を引用しました"
@@ -278,6 +287,9 @@ msgstr "資金調達率 {0}"
 
 msgid "Making 1 Etherscan request"
 msgstr "Etherscan リクエストを 1 件実行中"
+
+msgid "Setting up your Cards account is taking longer than expected. Please try again in a few minutes."
+msgstr "Cardsアカウントの設定に予想以上に時間がかかっています。数分後にもう一度お試しください。"
 
 msgid "Thu"
 msgstr "木"
@@ -310,6 +322,9 @@ msgstr "ミュート済み"
 
 msgid "Failed to reset your computer."
 msgstr "コンピューターのリセットに失敗しました。"
+
+msgid "Legal Disclaimer"
+msgstr "免責事項"
 
 msgid "Trades in the last hour compared with the hourly average of the past day"
 msgstr "直近1時間の取引件数と過去1日の1時間あたり平均との比較"
@@ -371,6 +386,9 @@ msgstr "トランザクション情報の取得に失敗しました"
 
 msgid "Thinking…"
 msgstr "考え中…"
+
+msgid "Failed to load. Please try again."
+msgstr "読み込みに失敗しました。もう一度お試しください。"
 
 msgid "Repost or quote"
 msgstr "リポストまたは引用"
@@ -457,6 +475,9 @@ msgstr "脅迫行為が検出されました。"
 msgid "30-day average"
 msgstr "30日平均"
 
+msgid "New packs drop regularly. Check back soon."
+msgstr "新しいパックは定期的に登場します。またチェックしてください。"
+
 #. placeholder {0}: formatFileSize(maxVideoSize)
 msgid "Failed to upload. Video size exceeds {0}"
 msgstr "アップロードに失敗しました。動画のサイズが {0} を超えています"
@@ -473,6 +494,9 @@ msgstr "このウォレットを読み込めませんでした"
 msgid "<0>Market Cap = Current Price x Circulating Supply</0><1>Refers to the total market value of a cryptocurrency’s circulating supply. It is similar to the stock market’s measurement of multiplying price per share by shares readily available in the market (not held & locked by insiders, governments)</1>"
 msgstr "<0>時価総額 = 現在価格 x 流通供給量</0><1>とは、暗号通貨の流通供給量の合計市場価値を指します。これは株式市場の指標に似ており、1 株あたりの価格に市場の発行済株式数 (内部関係者や政府によって所有および拘束されていない) を乗じたものです。</1>"
 
+msgid "Accept buyback for {instantPrice}"
+msgstr "{instantPrice}で買い戻しを承諾"
+
 msgid "Crypto"
 msgstr "暗号資産"
 
@@ -481,6 +505,9 @@ msgstr "生成中"
 
 msgid "The post you quoted/replied has already deleted"
 msgstr "引用/返信した投稿は既に削除されています。"
+
+msgid "Rip a pack from Live Gacha to start your collection."
+msgstr "Live Gachaでパックを開けてコレクションを始めましょう。"
 
 msgid "Join"
 msgstr "参加"
@@ -544,6 +571,9 @@ msgstr "ランキング #{0}"
 
 msgid "{teamName} 2H Totals"
 msgstr "{teamName} 後半合計"
+
+msgid "Checking buyback offer…"
+msgstr "買い戻しオファーを確認中…"
 
 msgid "No redeemed codes yet"
 msgstr "引き換え済みのコードはまだありません"
@@ -778,6 +808,9 @@ msgstr "税率は変更可能です"
 msgid "Set {setNum} Winner"
 msgstr "第{setNum}セットの勝者"
 
+msgid "Failed to load pull history."
+msgstr "抽選履歴を読み込めませんでした。"
+
 msgid "Fake KYC."
 msgstr "偽の KYC。"
 
@@ -979,6 +1012,9 @@ msgstr "マーケット"
 msgid "Published successfully on {sortedSourceNames}"
 msgstr "{sortedSourceNames} への投稿が完了しました"
 
+msgid "Year"
+msgstr "年"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
 msgid_plural "# casts"
@@ -1015,6 +1051,9 @@ msgstr "トレンド"
 msgid "Artifacts"
 msgstr "Artifacts"
 
+msgid "Grader"
+msgstr "鑑定機関"
+
 msgid "<0>{userName}</0> quoted your <1>transaction</1>"
 msgstr "<0>{userName}</0> があなたの<1>取引</1>を引用しました"
 
@@ -1042,11 +1081,17 @@ msgstr "底値圏"
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "{amount} {symbol} を <0>Firefly ウォレット</0> に受け取りました。"
 
+msgid "Top prize"
+msgstr "最高賞"
+
 msgid "Rewards"
 msgstr "報酬"
 
 msgid "Get Tweet"
 msgstr "ツイートを取得"
+
+msgid "This action needs your wallet payment PIN. Open the Firefly wallet to continue."
+msgstr "この操作にはウォレットの支払い PIN が必要です。Firefly ウォレットを開いて続行してください。"
 
 msgid "Next date"
 msgstr "次の日付"
@@ -1059,6 +1104,9 @@ msgstr "最大"
 
 msgid "No posts yet"
 msgstr "投稿はまだありません"
+
+msgid "Previous card"
+msgstr "前のカード"
 
 msgid "Shown on your profile. Up to 20 characters."
 msgstr "プロフィールに表示されます。20文字以内。"
@@ -1165,6 +1213,9 @@ msgstr "ユーザーはあなたのアカウントをフォローする必要が
 msgid "Failed to create custom theme."
 msgstr "カスタムテーマの作成に失敗しました。"
 
+msgid "EV"
+msgstr "EV"
+
 #. placeholder {0}: formatBalance(1, token.decimals)
 #. placeholder {1}: token.symbol
 msgid "The minimum amount for each share is {0} {1}"
@@ -1221,6 +1272,9 @@ msgstr "コメントへのいいねに失敗しました。"
 
 msgid "Sign in"
 msgstr "ログイン"
+
+msgid "Scroll packs left"
+msgstr "パックを左にスクロール"
 
 msgid "Tell us more"
 msgstr "詳しく教えてください"
@@ -1436,6 +1490,9 @@ msgstr "名前"
 msgid "Restart"
 msgstr "再起動"
 
+msgid "Pull History"
+msgstr "抽選履歴"
+
 msgid "Checking risk"
 msgstr "リスクを確認中"
 
@@ -1579,6 +1636,9 @@ msgstr "トークン使用量"
 msgid "Every version of this skill is deleted. This can't be undone."
 msgstr "このスキルのすべてのバージョンが削除されます。元に戻せません。"
 
+msgid "Scroll packs right"
+msgstr "パックを右にスクロール"
+
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
 msgstr "{0} のチャンネルをミュートしました"
@@ -1668,6 +1728,9 @@ msgstr "ブックマークした予測はまだありません"
 msgid "Minimal"
 msgstr "シンプル"
 
+msgid "Token ID"
+msgstr "トークンID"
+
 msgid "Connect Email"
 msgstr "メールアドレスを連携"
 
@@ -1697,6 +1760,9 @@ msgstr "{label}（任意）"
 
 msgid "Mint function is transparent or non-existent. Hidden mint functions may increase the amount of tokens in circulation and effect the price of the token."
 msgstr "ミント機能は透明または存在しません。隠されたミント機能はトークンの流通量を増やし、価格に影響を与える可能性があります。"
+
+msgid "Instant buyback"
+msgstr "即時買い戻し"
 
 msgid "X desktop login is currently unavailable on mobile."
 msgstr "X のデスクトップログインは現在モバイルでは利用できません。"
@@ -1776,6 +1842,9 @@ msgstr "この QR コードをスキャンし、Farcaster モバイルアプリ�
 msgid "Made 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行しました"
 
+msgid "Renaiss"
+msgstr "Renaiss"
+
 msgid "Your waitlist application has been approved."
 msgstr "ウェイトリストへの申請が承認されました。"
 
@@ -1829,6 +1898,9 @@ msgstr "両チームがドラゴンを討伐"
 
 msgid "Won"
 msgstr "勝利"
+
+msgid "Network error. Please check your connection and try again."
+msgstr "ネットワークエラーです。接続を確認してもう一度お試しください。"
 
 msgid "Computer"
 msgstr "コンピューター"
@@ -2164,6 +2236,9 @@ msgstr "ハニーポット関連のアドレスが検出されました。"
 msgid "Suspected malicious address."
 msgstr "疑わしい悪意のあるアドレスです。"
 
+msgid "By continuing, you acknowledge that you understand and accept the terms and conditions applicable to your region, and that you are responsible for ensuring compliance with all applicable laws and regulations in your jurisdiction."
+msgstr "続行することで、お住まいの地域に適用される利用規約を理解し同意したこと、また、お住まいの法域で適用されるすべての法令を遵守する責任を負うことを認めたものとみなされます。"
+
 msgid "Muted {walletHandle}."
 msgstr "{walletHandle} をミュートしました。"
 
@@ -2187,6 +2262,9 @@ msgstr "制裁対象のアドレスです。"
 
 msgid "No connections"
 msgstr "接続はありません"
+
+msgid "About pull history"
+msgstr "抽選履歴について"
 
 msgid "Coming soon"
 msgstr "近日公開"
@@ -2257,6 +2335,9 @@ msgstr "{sourceName} で {displayName} のミュートを解除できません�
 msgid "Paragraph article"
 msgstr "Paragraph 記事"
 
+msgid "Tier {name}"
+msgstr "Tier {name}"
+
 msgid "Failed to delete scheduled post."
 msgstr "予約投稿の削除に失敗しました。"
 
@@ -2310,6 +2391,9 @@ msgstr "シェア"
 
 msgid "2FA confirmation code"
 msgstr "2FA 確認コード"
+
+msgid "Pack quantity"
+msgstr "パック数"
 
 msgid "Visit mask.io"
 msgstr "mask.io を開く"
@@ -2509,6 +2593,9 @@ msgstr "Ethereum ウォレットを接続"
 msgid "Accounts"
 msgstr "アカウント"
 
+msgid "You got a <0>{name} Card!</0>"
+msgstr "<0>{name}カード</0>を獲得しました！"
+
 msgid "No mutual followers"
 msgstr "共通のフォロワーはいません"
 
@@ -2574,6 +2661,9 @@ msgstr "おすすめのアカウント"
 msgid "Connect the wallet{0} that owns this account and sign to enable auto login."
 msgstr "このアカウントを所有するウォレット{0}を接続し、署名して自動ログインを有効にしてください。"
 
+msgid "The value this collectible's buyback offer is calculated from. It is fixed when the set is formed and does not change for the set's lifetime. It can be higher or lower than the collectible's current FMV."
+msgstr "このコレクティブルの買い戻しオファーの算出基準となる価値です。セット形成時に固定され、セットの存続期間中は変わりません。現在のFMVより高い場合も低い場合もあります。"
+
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "Lens マネージャーのバインドに失敗しました。後でもう一度お試しください。"
 
@@ -2591,6 +2681,9 @@ msgstr "破棄"
 
 msgid "REPLY"
 msgstr "返信"
+
+msgid "Connect on a pack page or make a deposit to create one."
+msgstr "パックのページで「接続」するか、入金すると作成されます。"
 
 msgid "Switch wallet"
 msgstr "ウォレットを切り替え"
@@ -2933,6 +3026,9 @@ msgstr "オーダーブックを非表示"
 msgid "No trades from people you follow yet"
 msgstr "フォロー中のユーザーの取引はまだありません"
 
+msgid "My Collections"
+msgstr "マイコレクション"
+
 msgid "Open Long"
 msgstr "ロングを建てる"
 
@@ -2971,6 +3067,9 @@ msgstr "ウォレット照会を {count} 件実行中"
 
 msgid "Port {port}"
 msgstr "ポート {port}"
+
+msgid "Checking your pull…"
+msgstr "抽選結果を確認中…"
 
 msgid "Get notified when someone likes your Article, NFT or DAO activities."
 msgstr "あなたの記事、NFT、DAO のアクティビティにいいねされたときに通知します。"
@@ -3217,6 +3316,9 @@ msgstr "トークン詳細ページでトークン価格に使用する通貨を
 msgid "Video {n}"
 msgstr "動画 {n}"
 
+msgid "Cards is temporarily unavailable. Please try again later."
+msgstr "Cardsは一時的にご利用いただけません。後でもう一度お試しください。"
+
 msgid "{percent} away"
 msgstr "あと {percent}"
 
@@ -3266,6 +3368,9 @@ msgstr "ポート {list} · {path}"
 
 msgid "Open livestream"
 msgstr "ライブ配信を開く"
+
+msgid "Copy address"
+msgstr "アドレスをコピー"
 
 msgid "The amount of coins that are circulating in the market and are tradeable by the public. It is comparable to looking at shares readily available in the market (not held & locked by insiders, governments)."
 msgstr "市場で流通し、一般の人が取引できるコインの量です。市場ですぐに売買できる株式（インサイダーや政府が保有・ロックしていないもの）に相当します。"
@@ -3441,6 +3546,9 @@ msgstr "拒否済み"
 msgid "Update"
 msgstr "更新"
 
+msgid "BBBV"
+msgstr "BBBV"
+
 msgid "Registered account not found. Please switch to another wallet and try again."
 msgstr "登録済みアカウントが見つかりません。別のウォレットに切り替えてもう一度お試しください。"
 
@@ -3605,6 +3713,9 @@ msgstr "firefly.eth があなたのチップにいいねしました"
 msgid "Articles from {walletHandle} will now be hidden in your home timeline"
 msgstr "{walletHandle} からの記事はホームタイムラインで非表示になります"
 
+msgid "Copy card link"
+msgstr "カードのリンクをコピー"
+
 msgid "Total Rounds"
 msgstr "合計ラウンド"
 
@@ -3616,6 +3727,9 @@ msgstr "共有画像を生成中"
 
 msgid "Close orders submitted."
 msgstr "決済注文を送信しました。"
+
+msgid "Your Cards account is not ready yet. Please try again in a moment."
+msgstr "Cardsアカウントの準備がまだできていません。しばらくしてからもう一度お試しください。"
 
 msgid "Remove from Bookmarks"
 msgstr "ブックマークから削除"
@@ -4015,6 +4129,12 @@ msgstr "再接続"
 msgid "No suspected malicious behavior found."
 msgstr "疑わしい悪意のある行為は検出されませんでした。"
 
+msgid "Invalid request. Please refresh the page and try again."
+msgstr "無効なリクエストです。ページを更新してもう一度お試しください。"
+
+msgid "Log in to rip"
+msgstr "ログインして開封"
+
 msgid "Chains"
 msgstr "チェーン"
 
@@ -4051,6 +4171,9 @@ msgstr "読み込みに失敗しました"
 
 msgid "The frame server failed to process the request."
 msgstr "フレームサーバーがリクエストの処理に失敗しました。"
+
+msgid "Decrease quantity"
+msgstr "数量を減らす"
 
 msgid "Discard Post"
 msgstr "投稿を破棄"
@@ -4093,8 +4216,14 @@ msgstr "リカバリーフレーズを知っている人は誰でもあなたの
 msgid "Upload photo"
 msgstr "写真をアップロード"
 
+msgid "This wallet is not linked to your Firefly account."
+msgstr "このウォレットはFireflyアカウントに連携されていません。"
+
 msgid "Loading redemption history"
 msgstr "引き換え履歴を読み込み中"
+
+msgid "Character Name"
+msgstr "キャラクター名"
 
 msgid "This token contract has a code that states that it cannot be sold. Maybe this is a honeypot."
 msgstr "このトークンコントラクトには売却できない旨のコードがあります。ハニーポットの可能性があります。"
@@ -4205,6 +4334,9 @@ msgstr "注文価格を編集"
 
 msgid "Failed Post"
 msgstr "投稿失敗"
+
+msgid "Pull history"
+msgstr "抽選履歴"
 
 msgid "Internal Server Error. Please try again later."
 msgstr "内部サーバーエラー。後でもう一度お試しください。"
@@ -4338,6 +4470,9 @@ msgstr "投稿するアカウント"
 msgid "Drag to resize, double-click to reset"
 msgstr "ドラッグでサイズ変更、ダブルクリックでリセット"
 
+msgid "Limited"
+msgstr "限定"
+
 msgid "Sort leaderboard by"
 msgstr "リーダーボードの並び替え"
 
@@ -4398,6 +4533,9 @@ msgstr "接続に失敗しました。{0}"
 msgid "# result for {query}"
 msgid_plural "# results for {query}"
 msgstr[0] "{query} の結果 # 件"
+
+msgid "Buy back offer has expired."
+msgstr "買い戻しオファーの期限が切れました。"
 
 msgid "View Source"
 msgstr "ソースを表示"
@@ -4511,6 +4649,9 @@ msgstr "オーナーは残高を変更できます"
 
 msgid "Firefly User"
 msgstr "Firefly ユーザー"
+
+msgid "You are accessing this service from {countryName}. Please note that this service may be subject to different regulatory requirements in your jurisdiction."
+msgstr "あなたは {countryName} からこのサービスにアクセスしています。このサービスはお住まいの法域では異なる規制要件の対象となる場合があります。"
 
 msgid "Next"
 msgstr "次へ"
@@ -4728,6 +4869,10 @@ msgstr "全画面表示を終了"
 msgid "Round of 16"
 msgstr "ベスト16"
 
+#. placeholder {0}: pack.name
+msgid "Open {0}, {price} per pack"
+msgstr "{0}を開く、1パック{price}"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
@@ -4756,6 +4901,9 @@ msgstr "さらに{hiddenCount}件を表示"
 
 msgid "24h volume"
 msgstr "24時間出来高"
+
+msgid "Infinite"
+msgstr "無制限"
 
 msgid "Article collected successfully!"
 msgstr "記事のコレクトに成功しました！"
@@ -4813,8 +4961,14 @@ msgstr "推定ネットワーク手数料"
 msgid "US Dollar (USD)"
 msgstr "米ドル (USD)"
 
+msgid "What is BBBV?"
+msgstr "BBBVとは？"
+
 msgid "Failed to load account data"
 msgstr "口座データを読み込めませんでした"
+
+msgid "Show back of {name}"
+msgstr "{name}の裏面を表示"
 
 #. placeholder {0}: skill.argumentHint
 msgid "Use it with <0>/{name} {0}</0>"
@@ -4845,6 +4999,9 @@ msgstr "カテゴリを左にスクロール"
 
 msgid "Failed to load price data"
 msgstr "価格データを読み込めませんでした"
+
+msgid "Preview {name}"
+msgstr "{name}をプレビュー"
 
 #. placeholder {0}: channel.name
 msgid "Confirm you want to mute /{0}?"
@@ -4890,6 +5047,9 @@ msgstr "制限: <0>1日 {0} 投稿</0>、{1} 秒間隔（投稿、返信、引�
 
 msgid "Platform fee"
 msgstr "プラットフォーム手数料"
+
+msgid "No card pack found."
+msgstr "カードパックが見つかりません。"
 
 msgid "Asset-Backed Stablecoins"
 msgstr "資産担保型ステーブルコイン"
@@ -4997,11 +5157,17 @@ msgstr "<0>{0}</0> の報酬が予測アカウントに送信されました。"
 msgid "Checking wallet status..."
 msgstr "ウォレットの状態を確認中..."
 
+msgid "Opening the pack..."
+msgstr "パックを開封中..."
+
 msgid "Sorry, the provider you entered is invalid"
 msgstr "申し訳ありません。入力したプロバイダーは無効です"
 
 msgid "Your vote is in!"
 msgstr "投票が完了しました！"
+
+msgid "Provably fair odds, verified by Renaiss Fair"
+msgstr "Renaiss Fairにより検証された証明可能な公正確率"
 
 msgid "Send"
 msgstr "送信"
@@ -5303,6 +5469,9 @@ msgstr "コンピューターを再起動しました"
 msgid "<0/> Loading"
 msgstr "<0/> 読み込み中"
 
+msgid "You don’t have a Cards account yet"
+msgstr "Cardsアカウントはまだありません"
+
 msgid "Net Worth"
 msgstr "純資産"
 
@@ -5383,6 +5552,9 @@ msgstr "分離"
 #. placeholder {1}: dayjs(scheduleTime).format('hh:mm A')
 msgid "Will send on <0>{0} at <1>{1}</1></0>"
 msgstr "<0>{0} <1>{1}</1></0> に送信予定"
+
+msgid "Too many requests. Please wait a moment and try again."
+msgstr "リクエストが多すぎます。しばらく待ってからもう一度お試しください。"
 
 msgid "Map {gameNum}"
 msgstr "マップ {gameNum}"
@@ -5540,6 +5712,9 @@ msgstr "投票権がありません"
 msgid "Firefly AI Early Access"
 msgstr "Firefly AI 早期アクセス"
 
+msgid "Opening the pack"
+msgstr "パックを開封中"
+
 msgid "Travel"
 msgstr "旅行"
 
@@ -5641,6 +5816,9 @@ msgstr "決議済みを非表示"
 
 msgid "PNL(ROE%)"
 msgstr "損益(ROE%)"
+
+msgid "Sold for {amount}"
+msgstr "{amount}で売却しました"
 
 #. placeholder {0}: dayjs(space.ended_at).format('MMM DD')
 msgid "Ended on {0}"
@@ -5903,6 +6081,9 @@ msgstr "返信が中断されました。"
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "このトークンコントラクトはオープンソースです。詳細はコントラクトコードを確認してください。ソース不明のトークンコントラクトには、ユーザーの資産を詐取する悪意のある機能がある可能性があります。"
 
+msgid "No live gacha right now"
+msgstr "現在ライブ中のガチャはありません"
+
 msgid "Share image"
 msgstr "画像を共有"
 
@@ -5963,6 +6144,9 @@ msgstr "実行中のタスクは中断されます。ファイルは保持され
 
 msgid "Post details"
 msgstr "投稿詳細"
+
+msgid "Live Gacha"
+msgstr "Live Gacha"
 
 msgid "Predicted next funding"
 msgstr "次回ファンディング予測"
@@ -6055,6 +6239,9 @@ msgstr "カテゴリを右にスクロール"
 
 msgid "Insufficient Balance"
 msgstr "残高不足"
+
+msgid "/pack"
+msgstr "/パック"
 
 msgid "Empty"
 msgstr "空"
@@ -6153,6 +6340,9 @@ msgstr "このアドレスは既に認証済みです"
 msgid "Set {setNum} Total Games"
 msgstr "第{setNum}セットの合計ゲーム"
 
+msgid "The buyback price has changed. Please check the new offer."
+msgstr "買い戻し価格が変更されました。新しいオファーをご確認ください。"
+
 msgid "If order B is filled, cancel order C"
 msgstr "注文 B が約定した場合、注文 C をキャンセル"
 
@@ -6226,6 +6416,9 @@ msgstr "あなたの投稿が {0} に正常に公開されました。"
 
 msgid "Perps"
 msgstr "パープス"
+
+msgid "Increase quantity"
+msgstr "数量を増やす"
 
 msgid "Passed"
 msgstr "可決"
@@ -6303,6 +6496,9 @@ msgstr "株式はありません"
 msgid "Browse Firefly"
 msgstr "Fireflyを見る"
 
+msgid "Please note that this service may be subject to different regulatory requirements in your jurisdiction."
+msgstr "このサービスはお住まいの法域では異なる規制要件の対象となる場合があります。"
+
 msgid "Muted wallets"
 msgstr "ミュートしたウォレット"
 
@@ -6364,6 +6560,9 @@ msgstr "コメントまたはメンション"
 msgid "Filter"
 msgstr "フィルター"
 
+msgid "1 Card"
+msgstr "1枚"
+
 msgid "24H"
 msgstr "24時間"
 
@@ -6420,6 +6619,9 @@ msgstr "BTC ハッシュレート"
 msgid "Address removed on Farcaster"
 msgstr "Farcaster でアドレスが削除されました"
 
+msgid "FMV <0>{value}</0>"
+msgstr "FMV <0>{value}</0>"
+
 msgid "No Firefly updates yet"
 msgstr "まだ Firefly からのお知らせはありません"
 
@@ -6448,6 +6650,9 @@ msgstr "いいね / リポスト / コメント"
 #. placeholder {0}: spreads !== null && !!asks.length && !!bids.length ? `${(spreads * 100).toFixed(1)}¢` : '0.0¢'
 msgid "Spread: {0}"
 msgstr "スプレッド: {0}"
+
+msgid "The ownership of this card has changed."
+msgstr "このカードの所有者が変わりました。"
 
 msgid "Let's go!"
 msgstr "さあ、始めましょう！"
@@ -6513,6 +6718,9 @@ msgstr "{sourceName} で @{0} をブロックしました。"
 
 msgid "Failed to login."
 msgstr "ログインに失敗しました。"
+
+msgid "No pulls yet"
+msgstr "まだ抽選結果はありません"
 
 msgid "Network"
 msgstr "ネットワーク"
@@ -6636,6 +6844,9 @@ msgstr "🙌 「{0}」に投票しました"
 msgid "You can set one or multiple rules to be eligible to win a Lucky Drop."
 msgstr "ラッキードロップの受け取り資格となるルールを 1 つまたは複数設定できます。"
 
+msgid "Rip another pack for {price}"
+msgstr "{price}でもう1パック開封"
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+deleted%7D+other+%7B%23+chats+deleted%7D%7D&pluralize_on=count
 msgid "# chat deleted"
 msgid_plural "# chats deleted"
@@ -6758,6 +6969,9 @@ msgstr[0] "# 件のトランザクション"
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "マルチデバイスログインをオフにすると、予約投稿が失敗します。予定どおりに投稿を送信するには、マルチデバイスログインをオンにしたままにしてください。"
 
+msgid "This pack is no longer available."
+msgstr "このパックはもう利用できません。"
+
 msgid "Failed to load preview"
 msgstr "プレビューを読み込めませんでした"
 
@@ -6817,6 +7031,9 @@ msgstr "この記事は利用できなくなりました"
 
 msgid "Failed to open the composer. Please try again."
 msgstr "投稿画面を開けませんでした。もう一度お試しください。"
+
+msgid "Pack contents are being synced. Ripping still works."
+msgstr "パックの内容を同期中です。開封は引き続き可能です。"
 
 msgid "Team to Advance"
 msgstr "勝ち進出チーム"
@@ -7024,6 +7241,9 @@ msgstr "@Me"
 msgid "View Finished"
 msgstr "終了済みを表示"
 
+msgid "Card Number"
+msgstr "カード番号"
+
 #. placeholder {0}: token.symbol
 msgid "Unlock {0}"
 msgstr "{0} をロック解除"
@@ -7115,6 +7335,9 @@ msgstr "売り注文なし"
 msgid "<0/> PnL(%)"
 msgstr "<0/> 損益(%)"
 
+msgid "You got a new card!"
+msgstr "新しいカードを獲得しました！"
+
 msgid "Buy at {displayPrice}"
 msgstr "{displayPrice} で買い"
 
@@ -7132,6 +7355,12 @@ msgstr "過去7日間に決済した取引はありません"
 
 msgid "1Y"
 msgstr "1年"
+
+msgid "Expires in: <0>{text}</0>"
+msgstr "残り時間: <0>{text}</0>"
+
+msgid "Log in to see your collection"
+msgstr "ログインしてコレクションを表示"
 
 msgid "W"
 msgstr "勝"
@@ -7184,11 +7413,17 @@ msgstr "フィッシング行為。"
 msgid "{value} {token} at {price}"
 msgstr "{value} 相当の {token}、約定価格 {price}"
 
+msgid "Insufficient balance. Deposit USDT to your Cards account and try again."
+msgstr "残高が不足しています。CardsアカウントにUSDTを入金してもう一度お試しください。"
+
 msgid "Failed to join the club."
 msgstr "クラブへの参加に失敗しました。"
 
 msgid "Show more tokens with small balances"
 msgstr "少額残高のトークンをもっと表示"
+
+msgid "Front of {name}"
+msgstr "{name}の表面"
 
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
@@ -7271,6 +7506,9 @@ msgstr "両チームがバロンを討伐"
 msgid "Unwrap"
 msgstr "折り返さない"
 
+msgid "Pulls appear here after their buyback offer period has expired."
+msgstr "買い戻しオファー期間が終了した抽選結果がここに表示されます。"
+
 msgid "Sign in below to switch to that Firefly account, or unbind it from that account first."
 msgstr "下からサインインしてその Firefly アカウントに切り替えるか、先にそのアカウントから連携を解除してください。"
 
@@ -7288,6 +7526,9 @@ msgstr "少額資産を非表示"
 
 msgid "Statistic"
 msgstr "統計"
+
+msgid "Your Cards account is not set up yet. Please try again."
+msgstr "Cardsアカウントがまだ設定されていません。もう一度お試しください。"
 
 msgid "Liq. Price"
 msgstr "強制決済価格"
@@ -7382,6 +7623,9 @@ msgstr "To-do"
 msgid "Failed to hide token."
 msgstr "トークンを非表示にできませんでした。"
 
+msgid "Card Details"
+msgstr "カード詳細"
+
 msgid "per hour"
 msgstr "1時間あたり"
 
@@ -7445,6 +7689,9 @@ msgstr "Lens"
 msgid "This contract is an Admin Upgradeability Proxy. The proxy contract means the contract owner can modify the function of the token and could possibly effect the price.There is possibly a way for the team to Rug or Scam. Please confirm the details with the project team before buying."
 msgstr "このコントラクトは Admin Upgradeability Proxy です。プロキシコントラクトは、コントラクトオーナーがトークンの機能を変更し、価格に影響を与える可能性があることを意味します。チームがラグプルまたは詐欺を行う可能性があります。購入前にプロジェクトチームに詳細を確認してください。"
 
+msgid "This website, the Platform, and the services provided thereon are not intended for, nor offered to, individuals or entities who reside in, are citizens of, or are incorporated in: the United States, Mainland China, Hong Kong, Syria, Sudan, Myanmar, the Balkans region, the Democratic Republic of the Congo, Libya, Somalia, Zimbabwe, Belarus, Canada, Cuba, North Korea, Iran, Russia, the United Kingdom, Venezuela, Yemen, and specific regions in Ukraine and Russia, including the Crimea region, Donetsk People's Republic (DNR), Luhansk People's Republic (LNR), Kherson, and Zaporizhia regions, or other restricted or sanctioned jurisdictions."
+msgstr "本ウェブサイト、本プラットフォームおよびそこで提供されるサービスは、以下の国・地域に居住する、国籍を有する、または設立された個人・団体を対象とせず、提供もしません：米国、中国本土、香港、シリア、スーダン、ミャンマー、バルカン地域、コンゴ民主共和国、リビア、ソマリア、ジンバブエ、ベラルーシ、カナダ、キューバ、北朝鮮、イラン、ロシア、英国、ベネズエラ、イエメン、ならびにクリミア、ドネツク人民共和国（DNR）、ルハンスク人民共和国（LNR）、ヘルソン、ザポリージャを含むウクライナおよびロシアの特定地域、その他の制限または制裁対象の法域。"
+
 msgid "Video progress"
 msgstr "動画の再生位置"
 
@@ -7462,6 +7709,9 @@ msgstr "キル最多"
 
 msgid "How replies are laid out. Applies from your next message."
 msgstr "返信のレイアウト方法です。次のメッセージから適用されます。"
+
+msgid "Variation"
+msgstr "バリエーション"
 
 msgid "Clear all requirements"
 msgstr "すべての条件をクリア"
@@ -7670,6 +7920,9 @@ msgstr "コンピューターを再構築しますか？"
 
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "この機能を使用するには {sourceName} アカウントを接続する必要があります。"
+
+msgid "Confirm in your wallet…"
+msgstr "ウォレットで確認してください…"
 
 #. js-lingui:icu=%7BmaxVideoCount%2C+plural%2C+one+%7BUp+to+%7BmaxImageCount%7D+images+or+%23+video+per+post%7D+other+%7BUp+to+%7BmaxImageCount%7D+images+or+%23+videos+per+post%7D%7D&pluralize_on=maxVideoCount
 msgid "Up to {maxImageCount} images or # video per post"
@@ -8208,6 +8461,9 @@ msgstr "共有リンクのプレビューが見つかりません"
 msgid "Scheduled Post"
 msgstr "予約投稿"
 
+msgid "Wrong payment PIN."
+msgstr "支払い PIN が正しくありません。"
+
 msgid "Suspected malicious address found."
 msgstr "疑わしい悪意のあるアドレスが検出されました。"
 
@@ -8244,6 +8500,9 @@ msgstr "解決済みを表示"
 msgid "Total Games"
 msgstr "合計ゲーム"
 
+msgid "No card found."
+msgstr "カードが見つかりません。"
+
 msgid "Successfully bound Lens manager."
 msgstr "Lens マネージャーのバインドに成功しました。"
 
@@ -8255,6 +8514,9 @@ msgstr "入力 {input} · 出力 {output} · キャッシュ {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "マルチデバイスログインがオフになり、以前のセッションはすべてクリアされました。"
+
+msgid "Unknown card"
+msgstr "不明なカード"
 
 #. Unmute (unblock) a wallet — social, not audio
 #. js-lingui-explicit-id
@@ -8400,6 +8662,9 @@ msgstr "総額"
 msgid "Invalid signer key"
 msgstr "無効な署名キー"
 
+msgid "I Understand, Continue."
+msgstr "理解しました、続行する。"
+
 msgid "Memory"
 msgstr "メモリ"
 
@@ -8491,6 +8756,9 @@ msgstr "このトークンについて質問"
 msgid "You don't have a computer yet. Nothing to reset."
 msgstr "まだコンピューターがありません。リセットする必要はありません。"
 
+msgid "Pack info"
+msgstr "パック情報"
+
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "コントラクトオーナーは取引クールダウンに制限を設けています。"
 
@@ -8553,6 +8821,9 @@ msgstr "ファイルはまだありません"
 msgid "Only mentioned profiles can comment on this post."
 msgstr "メンションされたプロフィールのみがこの投稿にコメントできます。"
 
+msgid "Back of {name}"
+msgstr "{name}の裏面"
+
 msgid "Tue"
 msgstr "火"
 
@@ -8567,6 +8838,9 @@ msgstr "あなたのチップにいいね"
 
 msgid "Collect"
 msgstr "収集"
+
+msgid "You got a <0>Tier {normalized} Card!</0>"
+msgstr "<0>Tier {normalized}カード</0>を獲得しました！"
 
 msgid "Account disabled due to potential risk. Contact us on <0>Telegram</0> to restore access."
 msgstr "潜在的なリスクのためアカウントが無効化されました。アクセスを復元するには <0>Telegram</0> でお問い合わせください。"
@@ -8713,6 +8987,9 @@ msgstr "両チーム得点 - 後半"
 msgid "Failed to archive chats."
 msgstr "チャットをアーカイブできませんでした。"
 
+msgid "Setting up your Cards account…"
+msgstr "Cardsアカウントを設定中…"
+
 msgid "How reasoning and tool calls show while a reply is working."
 msgstr "返信の生成中に推論とツール呼び出しをどう表示するか。"
 
@@ -8770,6 +9047,9 @@ msgstr "APR を使うと、精算間隔が異なる取引所を比較できま�
 msgid "Claim Now"
 msgstr "今すぐ受け取る"
 
+msgid "All Gacha"
+msgstr "すべてのガチャ"
+
 msgid "Failed to load AI usage"
 msgstr "AI 使用量を読み込めませんでした"
 
@@ -8782,6 +9062,9 @@ msgstr "受取人は最大 {0} 人"
 
 msgid "Skip to main content"
 msgstr "メインコンテンツへスキップ"
+
+msgid "Fair market value"
+msgstr "公正市場価値"
 
 msgid "General"
 msgstr "一般"
@@ -8800,6 +9083,9 @@ msgstr "もっとトークンを表示"
 
 msgid "Firefly AI will forget this memory. This can't be undone."
 msgstr "Firefly AI はこのメモリを忘れます。この操作は元に戻せません。"
+
+msgid "Pack contains"
+msgstr "パック内容"
 
 msgid "<0>You</0> recasted"
 msgstr "<0>あなた</0>がリキャストしました"
@@ -8833,6 +9119,9 @@ msgstr "場所"
 
 msgid "There is no limit to the number of token transactions. The number of scam token transactions may be limited (honeypot risk)."
 msgstr "トークン取引回数に制限はありません。詐欺トークンの取引回数は制限される場合があります（ハニーポットリスク）。"
+
+msgid "Buyback Base Value"
+msgstr "買い戻し基準価値"
 
 msgid "Select Token"
 msgstr "トークンを選択"
@@ -8896,6 +9185,9 @@ msgstr "オーダーブックのデータはありません"
 
 msgid "Loading markets"
 msgstr "マーケットを読み込み中"
+
+msgid "You have no cards yet"
+msgstr "まだカードがありません"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "投稿・トークン・DAO・予測をひとつのアカウントで"
@@ -8987,6 +9279,9 @@ msgstr "Firefly アカウントを削除しました"
 msgid "<0>{0}</0> retruthed"
 msgstr "<0>{0}</0>がリツイートしました"
 
+msgid "Owned by"
+msgstr "所有者"
+
 msgid "Failed to connect {displayName}"
 msgstr "{displayName} に接続できませんでした"
 
@@ -9047,6 +9342,9 @@ msgstr "証拠金を追加しました。"
 
 msgid "Keep motion to a minimum."
 msgstr "動きを最小限にします。"
+
+msgid "You successfully sold the item for {amount}"
+msgstr "アイテムを{amount}で売却しました"
 
 msgid "Longs pay shorts"
 msgstr "ロングがショートに支払い"
@@ -9135,6 +9433,9 @@ msgstr "記事のいいね取り消しに失敗しました。"
 
 msgid "Copy frame URL"
 msgstr "Frame URL をコピー"
+
+msgid "Your pull may still be processing. Check your collection in a moment."
+msgstr "抽選はまだ処理中の可能性があります。しばらくしてからコレクションを確認してください。"
 
 msgid "Sell/Short"
 msgstr "売り/ショート"
@@ -9229,6 +9530,9 @@ msgstr "この機能が存在する場合、プロジェクトオーナーは所
 
 msgid "Risk"
 msgstr "リスク"
+
+msgid "Your Cards account is not ready to pay yet. Please try again in a moment."
+msgstr "Cardsアカウントはまだ支払いの準備ができていません。しばらくしてからもう一度お試しください。"
 
 msgid "Refund successfully."
 msgstr "返金に成功しました。"
@@ -9405,6 +9709,9 @@ msgstr "スキルを 1 件読み込みました"
 msgid "Show More"
 msgstr "もっと見る"
 
+msgid "{percent} Community Offer"
+msgstr "コミュニティオファー {percent}"
+
 msgid "Order Type"
 msgstr "注文タイプ"
 
@@ -9454,6 +9761,9 @@ msgstr "使用中の証拠金"
 msgid "Failed to create schedule post."
 msgstr "予約投稿の作成に失敗しました。"
 
+msgid "EV {expectedValue}"
+msgstr "EV {expectedValue}"
+
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "Firefly ウォレットを Lens アカウントマネージャーに設定し、Firefly の自動ログインを許可します。"
 
@@ -9465,6 +9775,9 @@ msgstr "後半合計"
 
 msgid "Could not disconnect. Try again."
 msgstr "切断できませんでした。もう一度お試しください。"
+
+msgid "Serial"
+msgstr "シリアル"
 
 msgid "Snapshot DAO"
 msgstr "Snapshot DAO"
@@ -9489,6 +9802,12 @@ msgstr "Uniswap V3 流動性"
 
 msgid "Japanese Yen (JPY)"
 msgstr "日本円 (JPY)"
+
+msgid "Copy token ID"
+msgstr "トークンIDをコピー"
+
+msgid "What is FMV?"
+msgstr "FMVとは？"
 
 msgid "Transaction completed!"
 msgstr "取引が完了しました！"
@@ -9539,6 +9858,9 @@ msgstr "このウォレットの最近のオンチェーン活動は？"
 
 msgid "Pause GIF"
 msgstr "GIFを一時停止"
+
+msgid "No cards yet"
+msgstr "まだカードがありません"
 
 msgid "Use automatically"
 msgstr "自動で使う"
@@ -9607,6 +9929,9 @@ msgstr "<0>Firefly モバイルアプリ</0><1/>で QR コードをスキャン�
 #. placeholder {1}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> on {1}"
 msgstr "{1} で <0>@{0}</0> に返信"
+
+msgid "Your Cards account is still being set up. Please try again in a moment."
+msgstr "Cardsアカウントはまだ設定中です。しばらくしてからもう一度お試しください。"
 
 msgid "Chinese Yuan (CNY)"
 msgstr "人民元 (CNY)"
@@ -9713,6 +10038,12 @@ msgstr "ホリデーシーズンだけの、ちょっとした季節の彩り。
 msgid "Shorts pay longs"
 msgstr "ショートがロングに支払い"
 
+msgid "Accept for {instantPrice}"
+msgstr "{instantPrice}で承諾"
+
+msgid "Next card"
+msgstr "次のカード"
+
 msgid "Smart"
 msgstr "スマート"
 
@@ -9778,6 +10109,9 @@ msgstr "最近のトレード状況は？"
 msgid "Multi-device login"
 msgstr "マルチデバイスログイン"
 
+msgid "Rip a pack for {priceLabel}"
+msgstr "{priceLabel}でパックを開封"
+
 #. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
 #. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
 msgid "{overlayName}: {direction} {0} at {1}"
@@ -9794,6 +10128,9 @@ msgstr "リアクション"
 
 msgid "Order Filled"
 msgstr "注文が約定しました"
+
+msgid "Grade"
+msgstr "グレード"
 
 msgid "Like your swap"
 msgstr "あなたのスワップにいいね"

@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveDepositEntryTarget, resolveTokensCryptoTarget } from '#/helpers/deposit/depositEntry.js';
+import {
+    resolveDepositAccount,
+    resolveDepositEntryTarget,
+    resolveTokensCryptoTarget,
+} from '#/helpers/deposit/depositEntry.js';
+import { depositSearchSchema } from '#/helpers/deposit/depositSearch.js';
 
 describe('resolveDepositEntryTarget', () => {
     it('tokens always starts at Select Method, even with a remembered network', () => {
@@ -27,6 +32,26 @@ describe('resolveDepositEntryTarget', () => {
 
     it('predictions without a memory starts at Select Token', () => {
         expect(resolveDepositEntryTarget('predictions', null)).toEqual({ to: '/deposit/token' });
+    });
+});
+
+describe('Cards deposit entry (FW-8222)', () => {
+    it('cards always opens Transfer as Tokens → Cards, ignoring any memory', () => {
+        const transfer = { to: '/transfer', search: { from: 'tokens', to: 'cards' } };
+        expect(resolveDepositEntryTarget('cards', null)).toEqual(transfer);
+        expect(resolveDepositEntryTarget('cards', { chainId: 56, tokenAddress: '0xUSDT' })).toEqual(transfer);
+    });
+
+    it('accepts account=cards in the deposit search', () => {
+        expect(depositSearchSchema.parse({ account: 'cards' })).toEqual({ account: 'cards' });
+        expect(depositSearchSchema.safeParse({ account: 'other' }).success).toBe(false);
+    });
+
+    it('falls back to tokens for account=cards while the Cards flag is off', () => {
+        expect(resolveDepositAccount('cards', true)).toBe('cards');
+        expect(resolveDepositAccount('cards', false)).toBe('tokens');
+        expect(resolveDepositAccount(undefined, true)).toBe('tokens');
+        expect(resolveDepositAccount('perps', false)).toBe('perps');
     });
 });
 

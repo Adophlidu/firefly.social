@@ -468,6 +468,8 @@ export const WEB_WALLET_PROFILE_TAB_TYPES: Record<NetworkType, WalletProfileCate
     [NetworkType.Ethereum]: [
         WalletProfileCategory.Transactions,
         WalletProfileCategory.Prediction,
+        // Shown only for wallets with a Renaiss account (ProfileCategoryTabs filters it).
+        WalletProfileCategory.Cards,
         WalletProfileCategory.Activities,
     ],
     [NetworkType.Solana]: [WalletProfileCategory.Transactions],

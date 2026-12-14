@@ -37,7 +37,7 @@ export function resolveTransferDepositRoute(
     withdrawable: TotalPortfolioValue['withdrawable'],
     target: PortfolioAccount,
 ): { from: PortfolioAccount; to: PortfolioAccount } | null {
-    const candidates = (Object.keys(withdrawable) as PortfolioAccount[])
+    const candidates = (Object.keys(withdrawable) as Array<keyof TotalPortfolioValue['withdrawable']>)
         .filter((account) => account !== target)
         .map((account) => ({ account, value: BigNumber(withdrawable[account] ?? 0) }));
     const sum = candidates.reduce((acc, item) => acc.plus(item.value), BigNumber(0));

@@ -224,6 +224,13 @@ export enum IframeBridgeMethod {
      */
     FIREFLY_WALLET_READ_CLIPBOARD = 'firefly_wallet_read_clipboard',
     /**
+     * Host asks the wallet iframe for the payment PIN hash that a Safe submission the host sends
+     * itself (a Cards pull or buyback) must carry. The wallet runs its own PIN check: it answers
+     * `null` at once while the PIN feature is off or the user has no PIN, and otherwise opens its
+     * panel and prompts.
+     */
+    FIREFLY_WALLET_REQUEST_PIN_CODE_HASH = 'firefly_wallet_request_pin_code_hash',
+    /**
      * Wallet iframe tells the host whether the perps order form is on screen. The perps terminal
      * hides its own Long / Short while the form shows, and brings them back when the trader leaves
      * the form for another wallet page, where they are the way back to it.
@@ -466,6 +473,10 @@ export interface IframeBridgeRequestArguments {
         params: PolymarketShareBridgeParams;
     };
     [IframeBridgeMethod.FIREFLY_WALLET_READ_CLIPBOARD]: {};
+    [IframeBridgeMethod.FIREFLY_WALLET_REQUEST_PIN_CODE_HASH]: {
+        /** The backend refused the submission for lacking a PIN (2653): prompt even when the status says none is set. */
+        forceRequired?: boolean;
+    };
     [IframeBridgeMethod.FIREFLY_WALLET_PERPS_ORDER_FORM]: {
         open: boolean;
     };
@@ -490,6 +501,33 @@ export interface FireflyWalletPositionOperationSellData {
 export interface FireflyWalletPositionOperationBuyData {
     action: 'buy';
     address: string;
+}
+
+/**
+ * FIREFLY_WALLET_NOTIFY `type` the wallet sends once after a Cards deposit, withdraw, transfer or
+ * buyback accept moved cash into or out of the Renaiss Safe; the host refreshes its Cards queries.
+ */
+export const CARDS_WALLET_CHANGED_EVENT = 'CARDS_WALLET_CHANGED';
+
+/** FIREFLY_WALLET_NOTIFY `data` of {@link CARDS_WALLET_CHANGED_EVENT}. */
+export interface CardsWalletChangedData {
+    kind: 'deposit' | 'withdraw' | 'transfer' | 'buyback';
+    /** The transaction hash, when the operation produced one. */
+    hash?: string;
+}
+
+/**
+ * FIREFLY_WALLET_NOTIFY `type` the wallet sends while one of its own flows must not be cut short
+ * (its payment PIN prompt is open, a Cards transfer is still being settled): the host counts it
+ * like a request it is waiting on, so its standby reload of the iframe waits too. Sent again with
+ * `busy: false` when the flow ends; an iframe that boots afresh clears every hold it left behind.
+ */
+export const WALLET_BUSY_EVENT = 'WALLET_BUSY';
+
+/** FIREFLY_WALLET_NOTIFY `data` of {@link WALLET_BUSY_EVENT}. */
+export interface WalletBusyData {
+    busy: boolean;
+    reason: 'pin-code' | 'cards-transfer';
 }
 
 export interface IframeBridgeResponseResult {
@@ -553,5 +591,14 @@ export interface IframeBridgeResponseResult {
      * answerable null rather than a rejection, so the iframe can toast on it.
      */
     [IframeBridgeMethod.FIREFLY_WALLET_READ_CLIPBOARD]: { text: string | null };
+    [IframeBridgeMethod.FIREFLY_WALLET_REQUEST_PIN_CODE_HASH]: PinCodeHashResult;
     [IframeBridgeMethod.FIREFLY_WALLET_PERPS_ORDER_FORM]: void;
 }
+
+/**
+ * The answer to FIREFLY_WALLET_REQUEST_PIN_CODE_HASH: the MD5 hash of the PIN the user entered,
+ * or `null` with the reason — the PIN feature is off or the user has none (`none`), or the user
+ * dismissed the prompt (`cancelled`). An answerable null rather than a rejection, so the host can
+ * tell a dismissal from a wallet that failed to answer.
+ */
+export type PinCodeHashResult = { hash: string; reason?: undefined } | { hash: null; reason: 'none' | 'cancelled' };

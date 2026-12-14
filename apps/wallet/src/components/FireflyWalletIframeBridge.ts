@@ -40,6 +40,7 @@ import {
     signAndBroadcastSolanaTransaction,
     signAndBroadcastSolanaTransactions,
 } from '#/helpers/signAndBroadcastSolanaTransaction.js';
+import { requestPinCodeHash } from '#/helpers/withPinCodeCheck.js';
 import { usePrivyWallet } from '#/hooks/usePrivyWallet.js';
 import { useWaitForPrivyLogin } from '#/hooks/useWaitForPrivyLogin.js';
 import { logger } from '#/lib/Logger.js';
@@ -280,6 +281,16 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
                 // Host-only: the clipboard prompt never appears for an iframe-initiated
                 // read, so the wallet asks the host instead (FW-8248).
                 throw new NotImplementedError('Clipboard is read by the host app');
+            },
+            [IframeBridgeMethod.FIREFLY_WALLET_REQUEST_PIN_CODE_HASH]: async ({ forceRequired }) => {
+                // The host sends the Safe submission itself (a Cards pull or buyback) and only needs
+                // the PIN hash; the status check runs on the synced Firefly session, not on Privy.
+                const endHostRequest = beginHostRequest();
+                try {
+                    return await requestPinCodeHash(forceRequired);
+                } finally {
+                    endHostRequest();
+                }
             },
             [IframeBridgeMethod.ENABLE_SYNC_SESSION]: async () => {
                 // Coordinated by the host app; nothing to do inside the wallet iframe.

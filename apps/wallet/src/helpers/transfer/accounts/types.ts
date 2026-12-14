@@ -22,6 +22,13 @@ type LegStatus = 'success' | 'pending' | 'delayed';
 
 export interface LegResult {
     status: LegStatus;
+    /** The leg's transaction or request hash, when it has one. */
+    hash?: string;
+    /**
+     * What the leg delivered at least, in human units of its destination token, when the account
+     * knows it (a Relay quote's minimum).
+     */
+    received?: string;
     /**
      * What a transfer made of this leg alone tells the user once it succeeded; left out, and on a
      * composite, the caller's own completion message.
@@ -86,6 +93,11 @@ export interface TransferAccountDescriptor {
     canDepositFromEoa: boolean;
     /** Whether the account takes part in a withdraw → deposit leg between two non-hub accounts. */
     joinsCompositeLegs: boolean;
+    /**
+     * The default pairs (`resolveTransferPair`) keep this account opposite the hub: its composites are
+     * offered only when the user picks them.
+     */
+    defaultsToHub?: true;
     /** USD floors: `asSource` for what leaves the account, `asDestination` for what arrives in it. */
     minUsd: { asSource: number; asDestination: number };
     amountMode: {
@@ -97,6 +109,8 @@ export interface TransferAccountDescriptor {
     eoaFundingToken?: TransferTokenRef;
     /** The Tokens account's default-token chain when this account is the destination. */
     preferredSourceChainId?: number;
+    /** A Tokens → this account leg spends EVM tokens only (no Solana broadcaster for its deposit yet). */
+    evmSourceOnly?: true;
     /** `none`: no fee endpoint yet (shown as "-"); `quote`: previewed per amount; `free`: the backend pays. */
     feeKind: 'free' | 'quote' | 'none';
     /**

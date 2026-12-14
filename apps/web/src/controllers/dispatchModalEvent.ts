@@ -51,6 +51,10 @@ type ModalName =
     | 'collect-post-modal'
     | 'add-wallet-modal'
     | 'add-custom-erc20-modal'
+    | 'card-viewer-modal'
+    | 'cards-disclaimer-modal'
+    | 'gacha-result-modal'
+    | 'gacha-buyback-success-modal'
     | 'perps-weekly-recap-modal';
 
 export type ModalEvents = Record<ModalName, ModalEventPayload>;
@@ -71,6 +75,8 @@ const WALLET_STACK_MODALS: ReadonlySet<keyof ModalEvents> = new Set<keyof ModalE
 const APP_MODALS: ReadonlySet<keyof ModalEvents> = new Set<keyof ModalEvents>([
     'add-custom-erc20-modal',
     'add-wallet-modal',
+    'card-viewer-modal',
+    'cards-disclaimer-modal',
     'collect-post-modal',
     'confirm-leaving-modal',
     'create-firefly-account-guide-modal',
@@ -78,6 +84,8 @@ const APP_MODALS: ReadonlySet<keyof ModalEvents> = new Set<keyof ModalEvents>([
     'edit-firefly-profile-modal',
     'edit-profile-modal',
     'frame-viewer-modal',
+    'gacha-buyback-success-modal',
+    'gacha-result-modal',
     'perps-weekly-recap-modal',
     'preview-media-modal',
     'post-restriction-modal',

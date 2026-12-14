@@ -1,9 +1,14 @@
 'use client';
 
+import { GachaFlowHost } from '#/components/Cards/Gacha/GachaFlowHost.js';
 import { AddCustomERC20Modal } from '#/modals/AddCustomERC20Modal/AddCustomERC20Modal.js';
 import { AddCustomERC20ModalRef } from '#/modals/AddCustomERC20Modal/refs.js';
 import { AddWalletModal } from '#/modals/AddWalletModal/AddWalletModal.js';
 import { AddWalletModalRef } from '#/modals/AddWalletModal/refs.js';
+import { CardsDisclaimerModal } from '#/modals/CardsDisclaimerModal/CardsDisclaimerModal.js';
+import { CardsDisclaimerModalRef } from '#/modals/CardsDisclaimerModal/refs.js';
+import { CardViewerModal } from '#/modals/CardViewerModal/CardViewerModal.js';
+import { CardViewerModalRef } from '#/modals/CardViewerModal/refs.js';
 import { CollectArticleModal } from '#/modals/CollectArticleModal/CollectArticleModal.js';
 import { CollectArticleModalRef } from '#/modals/CollectArticleModal/refs.js';
 import { CollectPostModal } from '#/modals/CollectPostModal/CollectPostModal.js';
@@ -20,6 +25,10 @@ import { EditProfileModal } from '#/modals/EditProfileModal/EditProfileModal.js'
 import { EditProfileModalRef } from '#/modals/EditProfileModal/refs.js';
 import { FrameViewerModal } from '#/modals/FrameViewerModal/FrameViewerModal.js';
 import { FrameViewerModalRef } from '#/modals/FrameViewerModal/refs.js';
+import { GachaBuybackSuccessModal } from '#/modals/GachaBuybackSuccessModal/GachaBuybackSuccessModal.js';
+import { GachaBuybackSuccessModalRef } from '#/modals/GachaBuybackSuccessModal/refs.js';
+import { GachaResultModal } from '#/modals/GachaResultModal/GachaResultModal.js';
+import { GachaResultModalRef } from '#/modals/GachaResultModal/refs.js';
 import { PerpsWeeklyRecapModal } from '#/modals/PerpsWeeklyRecapModal/PerpsWeeklyRecapModal.js';
 import { PerpsWeeklyRecapModalRef } from '#/modals/PerpsWeeklyRecapModal/refs.js';
 import { PostRestrictionModal } from '#/modals/PostRestrictionModal/PostRestrictionModal.js';
@@ -54,6 +63,8 @@ export function AppModals() {
         <>
             <AddCustomERC20Modal ref={AddCustomERC20ModalRef.register} />
             <AddWalletModal ref={AddWalletModalRef.register} />
+            <CardViewerModal ref={CardViewerModalRef.register} />
+            <CardsDisclaimerModal ref={CardsDisclaimerModalRef.register} />
             <CollectArticleModal ref={CollectArticleModalRef.register} />
             <CollectPostModal ref={CollectPostModalRef.register} />
             <ConfirmLeavingModal ref={ConfirmLeavingModalRef.register} />
@@ -62,6 +73,10 @@ export function AppModals() {
             <EditFireflyProfileModal ref={EditFireflyProfileModalRef.register} />
             <EditProfileModal ref={EditProfileModalRef.register} />
             <FrameViewerModal ref={FrameViewerModalRef.register} />
+            <GachaBuybackSuccessModal ref={GachaBuybackSuccessModalRef.register} />
+            <GachaResultModal ref={GachaResultModalRef.register} />
+            {/* The rip animation of a running pull; outlives the pack page. */}
+            <GachaFlowHost />
             <PerpsWeeklyRecapModal ref={PerpsWeeklyRecapModalRef.register} />
             <PreviewMediaModal ref={PreviewMediaModalRef.register} />
             <PostRestrictionModal ref={PostRestrictionModalRef.register} />

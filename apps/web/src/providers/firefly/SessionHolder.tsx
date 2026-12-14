@@ -178,6 +178,25 @@ class FireflySessionHolder extends SessionHolder<FireflySession> {
         }
     }
 
+    /**
+     * The access token `fetchWithSession` would attach, for requests that must not go through its
+     * 401 refresh-and-retry (the Cards Safe submissions: a pull must never be sent twice, and their
+     * 401 payment-PIN envelopes are not session errors).
+     */
+    async getAccessToken(signal?: AbortSignal): Promise<string> {
+        if (this.unauthorized) throw new FireflyUnauthorizedError();
+
+        const startedProfileId = this.sessionRequired.profileId;
+        this.assertRequestIdentity(startedProfileId);
+
+        const token = nativeBridgeProvider.supported
+            ? await this.waitForToken(() => nativeBridgeProvider.request(SupportedMethod.GET_AUTHORIZATION, {}), signal)
+            : ((await this.waitForToken<string | null>(() => fireflyAuthClient.getAccessToken(), signal)) ??
+              resolveToken(this.sessionRequired));
+        this.assertRequestIdentity(startedProfileId);
+        return token;
+    }
+
     /** Refresh once, then retry. A still-401 means the session is unrecoverable. */
     private async fetchWithTokenAfterRefresh<T>(
         startedProfileId: string,

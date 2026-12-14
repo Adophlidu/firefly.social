@@ -33,6 +33,9 @@ msgstr[0] "# 票"
 msgid "Pair code"
 msgstr "配對碼"
 
+msgid "{price}/pack"
+msgstr "{price}/包"
+
 msgid "Kill Handicap"
 msgstr "擊殺讓分"
 
@@ -108,6 +111,9 @@ msgstr "{txStatus, select, success {成功} fail {失敗} pending {待處理} ot
 #. placeholder {0}: error.message
 msgid "Failed to add to Bookmarks. {0}"
 msgstr "無法加入書籤。{0}"
+
+msgid "Show front of {name}"
+msgstr "顯示 {name} 正面"
 
 msgid "Other"
 msgstr "其他"
@@ -262,6 +268,9 @@ msgstr "無法隱藏所有錢包和帳號。"
 msgid "News Headlines"
 msgstr "新聞頭條"
 
+msgid "Instant Price"
+msgstr "即時價格"
+
 #. placeholder {0}: notification.quote.quoteOn.type
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> 引用了您的<1>{0, select, Post {貼文} Comment {評論} Quote {引用} Mirror {轉發} other {貼文}}</1>"
@@ -278,6 +287,9 @@ msgstr "資金費率 {0}"
 
 msgid "Making 1 Etherscan request"
 msgstr "正在發起 1 次 Etherscan 請求"
+
+msgid "Setting up your Cards account is taking longer than expected. Please try again in a few minutes."
+msgstr "Cards 帳戶開通耗時超出預期，請幾分鐘後重試。"
 
 msgid "Thu"
 msgstr "四"
@@ -310,6 +322,9 @@ msgstr "已隱藏"
 
 msgid "Failed to reset your computer."
 msgstr "重置電腦失敗。"
+
+msgid "Legal Disclaimer"
+msgstr "法律聲明"
 
 msgid "Trades in the last hour compared with the hourly average of the past day"
 msgstr "最近一小時成交筆數與過去一天每小時平均值的對比"
@@ -371,6 +386,9 @@ msgstr "無法取得交易資訊"
 
 msgid "Thinking…"
 msgstr "思考中…"
+
+msgid "Failed to load. Please try again."
+msgstr "載入失敗，請重試。"
 
 msgid "Repost or quote"
 msgstr "轉發或引用"
@@ -457,6 +475,9 @@ msgstr "發現勒索活動。"
 msgid "30-day average"
 msgstr "30 日均值"
 
+msgid "New packs drop regularly. Check back soon."
+msgstr "新卡包會定期上線，敬請期待。"
+
 #. placeholder {0}: formatFileSize(maxVideoSize)
 msgid "Failed to upload. Video size exceeds {0}"
 msgstr "上傳失敗。影片大小超過 {0}"
@@ -473,6 +494,9 @@ msgstr "載入這個錢包失敗"
 msgid "<0>Market Cap = Current Price x Circulating Supply</0><1>Refers to the total market value of a cryptocurrency’s circulating supply. It is similar to the stock market’s measurement of multiplying price per share by shares readily available in the market (not held & locked by insiders, governments)</1>"
 msgstr "<0>市值 = 當前價格 × 流通供應量</0><1>指加密貨幣流通供應的總市場價值，類似於股票市場中流通股（非內部或政府鎖定股）的市值計算。</1>"
 
+msgid "Accept buyback for {instantPrice}"
+msgstr "以 {instantPrice} 接受回購"
+
 msgid "Crypto"
 msgstr "加密貨幣"
 
@@ -481,6 +505,9 @@ msgstr "正在為您生成"
 
 msgid "The post you quoted/replied has already deleted"
 msgstr "您引用/回覆的貼文已經被刪除"
+
+msgid "Rip a pack from Live Gacha to start your collection."
+msgstr "在 Live Gacha 開一個卡包，開始你的收藏。"
 
 msgid "Join"
 msgstr "加入"
@@ -544,6 +571,9 @@ msgstr "排名 #{0}"
 
 msgid "{teamName} 2H Totals"
 msgstr "{teamName} 下半場總分"
+
+msgid "Checking buyback offer…"
+msgstr "正在查詢回購報價…"
 
 msgid "No redeemed codes yet"
 msgstr "暫無已兌換的兌換碼"
@@ -778,6 +808,9 @@ msgstr "稅率可修改"
 msgid "Set {setNum} Winner"
 msgstr "第 {setNum} 盤勝者"
 
+msgid "Failed to load pull history."
+msgstr "出卡記錄載入失敗。"
+
 msgid "Fake KYC."
 msgstr "虛假 KYC。"
 
@@ -979,6 +1012,9 @@ msgstr "市場"
 msgid "Published successfully on {sortedSourceNames}"
 msgstr "已成功發佈至 {sortedSourceNames}"
 
+msgid "Year"
+msgstr "年份"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
 msgid_plural "# casts"
@@ -1015,6 +1051,9 @@ msgstr "熱門"
 msgid "Artifacts"
 msgstr "Artifacts"
 
+msgid "Grader"
+msgstr "鑑定機構"
+
 msgid "<0>{userName}</0> quoted your <1>transaction</1>"
 msgstr "<0>{userName}</0> 引用了你的<1>交易</1>"
 
@@ -1042,11 +1081,17 @@ msgstr "抄底區間"
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "您領取的 {amount} {symbol} 已發送至您的 <0>Firefly 錢包</0>。"
 
+msgid "Top prize"
+msgstr "最高獎"
+
 msgid "Rewards"
 msgstr "獎勵"
 
 msgid "Get Tweet"
 msgstr "取得推文"
+
+msgid "This action needs your wallet payment PIN. Open the Firefly wallet to continue."
+msgstr "此操作需要錢包支付 PIN，請打開 Firefly 錢包繼續。"
 
 msgid "Next date"
 msgstr "下一個日期"
@@ -1059,6 +1104,9 @@ msgstr "最大"
 
 msgid "No posts yet"
 msgstr "暫無貼文"
+
+msgid "Previous card"
+msgstr "上一張卡"
 
 msgid "Shown on your profile. Up to 20 characters."
 msgstr "將顯示在你的個人主頁上，最多 20 個字元。"
@@ -1165,6 +1213,9 @@ msgstr "用戶必須追蹤您的帳戶。"
 msgid "Failed to create custom theme."
 msgstr "創建自訂封面失敗。"
 
+msgid "EV"
+msgstr "EV"
+
 #. placeholder {0}: formatBalance(1, token.decimals)
 #. placeholder {1}: token.symbol
 msgid "The minimum amount for each share is {0} {1}"
@@ -1221,6 +1272,9 @@ msgstr "按讚失敗。"
 
 msgid "Sign in"
 msgstr "登入"
+
+msgid "Scroll packs left"
+msgstr "向左捲動卡包"
 
 msgid "Tell us more"
 msgstr "告訴我們更多"
@@ -1436,6 +1490,9 @@ msgstr "名稱"
 msgid "Restart"
 msgstr "重新啟動"
 
+msgid "Pull History"
+msgstr "出卡記錄"
+
 msgid "Checking risk"
 msgstr "正在檢查風險"
 
@@ -1579,6 +1636,9 @@ msgstr "Token 用量"
 msgid "Every version of this skill is deleted. This can't be undone."
 msgstr "這個技能的所有版本都會被刪除，且無法復原。"
 
+msgid "Scroll packs right"
+msgstr "向右捲動卡包"
+
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
 msgstr "{0} 已隱藏群組"
@@ -1668,6 +1728,9 @@ msgstr "暫無收藏的預測"
 msgid "Minimal"
 msgstr "簡潔"
 
+msgid "Token ID"
+msgstr "Token ID"
+
 msgid "Connect Email"
 msgstr "綁定電子郵件"
 
@@ -1697,6 +1760,9 @@ msgstr "{label}（選填）"
 
 msgid "Mint function is transparent or non-existent. Hidden mint functions may increase the amount of tokens in circulation and effect the price of the token."
 msgstr "鑄造功能透明或不存在。隱藏鑄造功能可能增加流通量並影響代幣價格。"
+
+msgid "Instant buyback"
+msgstr "即時回購"
 
 msgid "X desktop login is currently unavailable on mobile."
 msgstr "移動端暫不支援 X 桌面版登入。"
@@ -1776,6 +1842,9 @@ msgstr "掃描此QR碼，並在 Farcaster 行動版應用中確認註冊認證�
 msgid "Made 1 wallet lookup"
 msgstr "已查詢 1 個錢包"
 
+msgid "Renaiss"
+msgstr "Renaiss"
+
 msgid "Your waitlist application has been approved."
 msgstr "你的候補名單申請已通過。"
 
@@ -1829,6 +1898,9 @@ msgstr "雙方均擊殺小龍"
 
 msgid "Won"
 msgstr "獲勝"
+
+msgid "Network error. Please check your connection and try again."
+msgstr "網路錯誤，請檢查網路連線後重試。"
 
 msgid "Computer"
 msgstr "電腦"
@@ -2164,6 +2236,9 @@ msgstr "發現詐騙相關地址。"
 msgid "Suspected malicious address."
 msgstr "疑似惡意地址"
 
+msgid "By continuing, you acknowledge that you understand and accept the terms and conditions applicable to your region, and that you are responsible for ensuring compliance with all applicable laws and regulations in your jurisdiction."
+msgstr "繼續操作即表示你已理解並接受適用於你所在地區的條款與條件，並有責任確保遵守你所在司法轄區的所有適用法律法規。"
+
 msgid "Muted {walletHandle}."
 msgstr "已隱藏 {walletHandle}。"
 
@@ -2187,6 +2262,9 @@ msgstr "黑名單地址。"
 
 msgid "No connections"
 msgstr "暫無連接"
+
+msgid "About pull history"
+msgstr "關於出卡記錄"
 
 msgid "Coming soon"
 msgstr "即將推出"
@@ -2257,6 +2335,9 @@ msgstr "在 {sourceName} 上取消隱藏 {displayName} 失敗。"
 msgid "Paragraph article"
 msgstr "Paragraph 文章"
 
+msgid "Tier {name}"
+msgstr "Tier {name}"
+
 msgid "Failed to delete scheduled post."
 msgstr "刪除預約貼文失敗。"
 
@@ -2310,6 +2391,9 @@ msgstr "份"
 
 msgid "2FA confirmation code"
 msgstr "2FA 確認碼"
+
+msgid "Pack quantity"
+msgstr "卡包數量"
 
 msgid "Visit mask.io"
 msgstr "訪問 mask.io"
@@ -2509,6 +2593,9 @@ msgstr "連接 EVM 相容錢包"
 msgid "Accounts"
 msgstr "帳戶"
 
+msgid "You got a <0>{name} Card!</0>"
+msgstr "你獲得了一張<0>{name}卡</0>！"
+
 msgid "No mutual followers"
 msgstr "暫無共同追蹤者"
 
@@ -2574,6 +2661,9 @@ msgstr "推薦帳號"
 msgid "Connect the wallet{0} that owns this account and sign to enable auto login."
 msgstr "連接擁有此帳戶的錢包{0}並簽名以啟用自動登入。"
 
+msgid "The value this collectible's buyback offer is calculated from. It is fixed when the set is formed and does not change for the set's lifetime. It can be higher or lower than the collectible's current FMV."
+msgstr "該藏品回購報價的計算基準值。它在卡組形成時固定，在卡組存續期間不會改變，可能高於或低於該藏品目前的 FMV。"
+
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "無法綁定 Lens 管理器，請稍後再試。"
 
@@ -2591,6 +2681,9 @@ msgstr "捨棄"
 
 msgid "REPLY"
 msgstr "回覆"
+
+msgid "Connect on a pack page or make a deposit to create one."
+msgstr "在卡包頁面點擊「連接」或進行儲值即可建立。"
 
 msgid "Switch wallet"
 msgstr "切換錢包"
@@ -2933,6 +3026,9 @@ msgstr "隱藏訂單簿"
 msgid "No trades from people you follow yet"
 msgstr "暫無你追蹤的人的交易"
 
+msgid "My Collections"
+msgstr "我的收藏"
+
 msgid "Open Long"
 msgstr "開多"
 
@@ -2971,6 +3067,9 @@ msgstr "正在查詢 {count} 個錢包"
 
 msgid "Port {port}"
 msgstr "連接埠 {port}"
+
+msgid "Checking your pull…"
+msgstr "正在確認抽卡結果…"
 
 msgid "Get notified when someone likes your Article, NFT or DAO activities."
 msgstr "有人喜歡您的文章、NFT 或 DAO 動態時通知您。"
@@ -3217,6 +3316,9 @@ msgstr "選擇代幣詳情頁中代幣價格所使用的貨幣。"
 msgid "Video {n}"
 msgstr "影片 {n}"
 
+msgid "Cards is temporarily unavailable. Please try again later."
+msgstr "Cards 暫時無法使用，請稍後重試。"
+
 msgid "{percent} away"
 msgstr "距離 {percent}"
 
@@ -3266,6 +3368,9 @@ msgstr "連接埠 {list} · {path}"
 
 msgid "Open livestream"
 msgstr "打開直播"
+
+msgid "Copy address"
+msgstr "複製地址"
 
 msgid "The amount of coins that are circulating in the market and are tradeable by the public. It is comparable to looking at shares readily available in the market (not held & locked by insiders, governments)."
 msgstr "流通量指市場可公開交易的代幣數量，類似於流通股概念"
@@ -3441,6 +3546,9 @@ msgstr "已拒絕"
 msgid "Update"
 msgstr "更新"
 
+msgid "BBBV"
+msgstr "BBBV"
+
 msgid "Registered account not found. Please switch to another wallet and try again."
 msgstr "未發現任意在Firefly註冊帳號，請更改錢包重試。"
 
@@ -3605,6 +3713,9 @@ msgstr "firefly.eth 讚了你的打賞"
 msgid "Articles from {walletHandle} will now be hidden in your home timeline"
 msgstr "{walletHandle} 的文章將從你的主頁動態隱藏"
 
+msgid "Copy card link"
+msgstr "複製卡片連結"
+
 msgid "Total Rounds"
 msgstr "總回合數"
 
@@ -3616,6 +3727,9 @@ msgstr "正在產生分享圖片"
 
 msgid "Close orders submitted."
 msgstr "平倉訂單已提交。"
+
+msgid "Your Cards account is not ready yet. Please try again in a moment."
+msgstr "Cards 帳戶尚未就緒，請稍後重試。"
 
 msgid "Remove from Bookmarks"
 msgstr "從書籤移除"
@@ -4015,6 +4129,12 @@ msgstr "重新連接"
 msgid "No suspected malicious behavior found."
 msgstr "未檢測到可疑惡意行為。"
 
+msgid "Invalid request. Please refresh the page and try again."
+msgstr "請求無效，請重新整理頁面後重試。"
+
+msgid "Log in to rip"
+msgstr "登入後開包"
+
 msgid "Chains"
 msgstr "鏈"
 
@@ -4051,6 +4171,9 @@ msgstr "載入失敗"
 
 msgid "The frame server failed to process the request."
 msgstr "框架伺服器處理請求失敗。"
+
+msgid "Decrease quantity"
+msgstr "減少數量"
 
 msgid "Discard Post"
 msgstr "放棄發佈"
@@ -4093,8 +4216,14 @@ msgstr "任何取得你助記詞的人都可以接管你的 Farcaster 帳戶。"
 msgid "Upload photo"
 msgstr "上傳照片"
 
+msgid "This wallet is not linked to your Firefly account."
+msgstr "該錢包未綁定到你的 Firefly 帳戶。"
+
 msgid "Loading redemption history"
 msgstr "正在載入兌換紀錄"
+
+msgid "Character Name"
+msgstr "角色名稱"
 
 msgid "This token contract has a code that states that it cannot be sold. Maybe this is a honeypot."
 msgstr "此代幣合約包含不可出售條款，可能是有詐騙風險。"
@@ -4205,6 +4334,9 @@ msgstr "編輯委託價格"
 
 msgid "Failed Post"
 msgstr "發佈失敗"
+
+msgid "Pull history"
+msgstr "出卡記錄"
 
 msgid "Internal Server Error. Please try again later."
 msgstr "伺服器錯誤，請稍後重試。"
@@ -4338,6 +4470,9 @@ msgstr "發布身分"
 msgid "Drag to resize, double-click to reset"
 msgstr "拖曳調整高度，雙擊恢復預設"
 
+msgid "Limited"
+msgstr "限量"
+
 msgid "Sort leaderboard by"
 msgstr "排行榜排序方式"
 
@@ -4398,6 +4533,9 @@ msgstr "連接失敗。{0}"
 msgid "# result for {query}"
 msgid_plural "# results for {query}"
 msgstr[0] "# 則結果：{query}"
+
+msgid "Buy back offer has expired."
+msgstr "回購報價已過期。"
 
 msgid "View Source"
 msgstr "查看來源"
@@ -4511,6 +4649,9 @@ msgstr "持有者可變更餘額"
 
 msgid "Firefly User"
 msgstr "Firefly 使用者"
+
+msgid "You are accessing this service from {countryName}. Please note that this service may be subject to different regulatory requirements in your jurisdiction."
+msgstr "你正在從 {countryName} 存取本服務。請注意，本服務在你所在的司法管轄區可能受到不同的監管要求約束。"
 
 msgid "Next"
 msgstr "下一步"
@@ -4728,6 +4869,10 @@ msgstr "退出全螢幕"
 msgid "Round of 16"
 msgstr "16強"
 
+#. placeholder {0}: pack.name
+msgid "Open {0}, {price} per pack"
+msgstr "開啟 {0}，{price}/包"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
@@ -4756,6 +4901,9 @@ msgstr "再顯示 {hiddenCount} 個"
 
 msgid "24h volume"
 msgstr "24小時成交量"
+
+msgid "Infinite"
+msgstr "無限"
 
 msgid "Article collected successfully!"
 msgstr "文章鑄造收集成功！"
@@ -4813,8 +4961,14 @@ msgstr "預估手續費"
 msgid "US Dollar (USD)"
 msgstr "美元 (USD)"
 
+msgid "What is BBBV?"
+msgstr "什麼是 BBBV？"
+
 msgid "Failed to load account data"
 msgstr "載入帳戶資料失敗"
+
+msgid "Show back of {name}"
+msgstr "顯示 {name} 背面"
 
 #. placeholder {0}: skill.argumentHint
 msgid "Use it with <0>/{name} {0}</0>"
@@ -4845,6 +4999,9 @@ msgstr "向左滾動分類"
 
 msgid "Failed to load price data"
 msgstr "載入價格資料失敗"
+
+msgid "Preview {name}"
+msgstr "預覽 {name}"
 
 #. placeholder {0}: channel.name
 msgid "Confirm you want to mute /{0}?"
@@ -4890,6 +5047,9 @@ msgstr "限制：<0>每日 {0} 帖</0>，間隔 {1} 秒（適用於貼文、回�
 
 msgid "Platform fee"
 msgstr "平台費用"
+
+msgid "No card pack found."
+msgstr "未找到該卡包。"
 
 msgid "Asset-Backed Stablecoins"
 msgstr "資產抵押穩定幣"
@@ -4997,11 +5157,17 @@ msgstr "您有 <0>{0}</0> 獎勵已發送至您的預測帳戶。"
 msgid "Checking wallet status..."
 msgstr "錢包狀態檢查中……"
 
+msgid "Opening the pack..."
+msgstr "正在開包..."
+
 msgid "Sorry, the provider you entered is invalid"
 msgstr "抱歉，您輸入的服務提供商無效"
 
 msgid "Your vote is in!"
 msgstr "投票成功！"
+
+msgid "Provably fair odds, verified by Renaiss Fair"
+msgstr "可驗證公平的機率，由 Renaiss Fair 驗證"
 
 msgid "Send"
 msgstr "發送"
@@ -5303,6 +5469,9 @@ msgstr "電腦已重新啟動"
 msgid "<0/> Loading"
 msgstr "<0/> 載入中"
 
+msgid "You don’t have a Cards account yet"
+msgstr "你還沒有 Cards 帳戶"
+
 msgid "Net Worth"
 msgstr "淨值"
 
@@ -5383,6 +5552,9 @@ msgstr "逐倉"
 #. placeholder {1}: dayjs(scheduleTime).format('hh:mm A')
 msgid "Will send on <0>{0} at <1>{1}</1></0>"
 msgstr "將於 <0>{0} <1>{1}</1></0> 發布"
+
+msgid "Too many requests. Please wait a moment and try again."
+msgstr "請求過於頻繁，請稍後重試。"
 
 msgid "Map {gameNum}"
 msgstr "地圖 {gameNum}"
@@ -5540,6 +5712,9 @@ msgstr "無投票權"
 msgid "Firefly AI Early Access"
 msgstr "Firefly AI 搶先體驗"
 
+msgid "Opening the pack"
+msgstr "正在開包"
+
 msgid "Travel"
 msgstr "旅行"
 
@@ -5641,6 +5816,9 @@ msgstr "隱藏已結算"
 
 msgid "PNL(ROE%)"
 msgstr "盈虧(ROE%)"
+
+msgid "Sold for {amount}"
+msgstr "已以 {amount} 售出"
 
 #. placeholder {0}: dayjs(space.ended_at).format('MMM DD')
 msgid "Ended on {0}"
@@ -5903,6 +6081,9 @@ msgstr "回覆已中斷。"
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "此代幣合約為開源，詳情請查閱合約代碼。未開源合約可能包含惡意功能。"
 
+msgid "No live gacha right now"
+msgstr "目前沒有進行中的 Gacha"
+
 msgid "Share image"
 msgstr "分享圖片"
 
@@ -5963,6 +6144,9 @@ msgstr "正在執行的任務會被中斷，檔案會保留。"
 
 msgid "Post details"
 msgstr "貼文詳情"
+
+msgid "Live Gacha"
+msgstr "Live Gacha"
 
 msgid "Predicted next funding"
 msgstr "預測下期資金費率"
@@ -6055,6 +6239,9 @@ msgstr "向右滾動分類"
 
 msgid "Insufficient Balance"
 msgstr "餘額不足"
+
+msgid "/pack"
+msgstr "/包"
 
 msgid "Empty"
 msgstr "空"
@@ -6153,6 +6340,9 @@ msgstr "此地址已驗證"
 msgid "Set {setNum} Total Games"
 msgstr "第 {setNum} 盤總局數"
 
+msgid "The buyback price has changed. Please check the new offer."
+msgstr "回購價格已變動，請查看新的報價。"
+
 msgid "If order B is filled, cancel order C"
 msgstr "如果訂單 B 成交，取消訂單 C"
 
@@ -6226,6 +6416,9 @@ msgstr "您的貼文已成功發佈至 {0}。"
 
 msgid "Perps"
 msgstr "永續"
+
+msgid "Increase quantity"
+msgstr "增加數量"
 
 msgid "Passed"
 msgstr "已通過"
@@ -6303,6 +6496,9 @@ msgstr "暫無股票"
 msgid "Browse Firefly"
 msgstr "瀏覽 Firefly"
 
+msgid "Please note that this service may be subject to different regulatory requirements in your jurisdiction."
+msgstr "請注意，本服務在你所在的司法管轄區可能受到不同的監管要求約束。"
+
 msgid "Muted wallets"
 msgstr "已隱藏錢包"
 
@@ -6364,6 +6560,9 @@ msgstr "留言或提及"
 msgid "Filter"
 msgstr "篩選"
 
+msgid "1 Card"
+msgstr "1 張"
+
 msgid "24H"
 msgstr "24小時"
 
@@ -6420,6 +6619,9 @@ msgstr "BTC 算力"
 msgid "Address removed on Farcaster"
 msgstr "地址已從 Farcaster 移除"
 
+msgid "FMV <0>{value}</0>"
+msgstr "FMV <0>{value}</0>"
+
 msgid "No Firefly updates yet"
 msgstr "暫無 Firefly 動態"
 
@@ -6448,6 +6650,9 @@ msgstr "按讚/轉發/留言"
 #. placeholder {0}: spreads !== null && !!asks.length && !!bids.length ? `${(spreads * 100).toFixed(1)}¢` : '0.0¢'
 msgid "Spread: {0}"
 msgstr "價差：{0}"
+
+msgid "The ownership of this card has changed."
+msgstr "該卡片的所有權已變更。"
 
 msgid "Let's go!"
 msgstr "出發！"
@@ -6513,6 +6718,9 @@ msgstr "已在 {sourceName} 上封鎖 @{0}。"
 
 msgid "Failed to login."
 msgstr "登入失敗"
+
+msgid "No pulls yet"
+msgstr "暫無出卡記錄"
 
 msgid "Network"
 msgstr "網路"
@@ -6636,6 +6844,9 @@ msgstr "🙌 剛投票「{0}」"
 msgid "You can set one or multiple rules to be eligible to win a Lucky Drop."
 msgstr "可設定一或多項規則，作為領取紅包的條件。"
 
+msgid "Rip another pack for {price}"
+msgstr "再開一包（{price}）"
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+deleted%7D+other+%7B%23+chats+deleted%7D%7D&pluralize_on=count
 msgid "# chat deleted"
 msgid_plural "# chats deleted"
@@ -6758,6 +6969,9 @@ msgstr[0] "# 筆交易"
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "關閉多裝置登入將導致排程貼文發送失敗。為確保貼文按計劃發送，請務必保持多裝置登入處於開啟狀態。"
 
+msgid "This pack is no longer available."
+msgstr "該卡包已無法使用。"
+
 msgid "Failed to load preview"
 msgstr "無法載入預覽"
 
@@ -6817,6 +7031,9 @@ msgstr "此文章已不可用"
 
 msgid "Failed to open the composer. Please try again."
 msgstr "無法開啟發佈框，請重試。"
+
+msgid "Pack contents are being synced. Ripping still works."
+msgstr "卡池內容同步中，仍可正常開包。"
 
 msgid "Team to Advance"
 msgstr "球隊晉級"
@@ -7024,6 +7241,9 @@ msgstr "@Me"
 msgid "View Finished"
 msgstr "查看已結束賽事"
 
+msgid "Card Number"
+msgstr "卡片編號"
+
 #. placeholder {0}: token.symbol
 msgid "Unlock {0}"
 msgstr "解鎖 {0}"
@@ -7115,6 +7335,9 @@ msgstr "暫無賣單"
 msgid "<0/> PnL(%)"
 msgstr "<0/> 盈虧(%)"
 
+msgid "You got a new card!"
+msgstr "你獲得了一張新卡！"
+
 msgid "Buy at {displayPrice}"
 msgstr "以 {displayPrice} 買入"
 
@@ -7132,6 +7355,12 @@ msgstr "最近 7 天沒有平倉紀錄"
 
 msgid "1Y"
 msgstr "1年"
+
+msgid "Expires in: <0>{text}</0>"
+msgstr "剩餘時間：<0>{text}</0>"
+
+msgid "Log in to see your collection"
+msgstr "登入後查看你的收藏"
 
 msgid "W"
 msgstr "勝"
@@ -7184,11 +7413,17 @@ msgstr "釣魚活動。"
 msgid "{value} {token} at {price}"
 msgstr "價值 {value} 的 {token}，成交價 {price}"
 
+msgid "Insufficient balance. Deposit USDT to your Cards account and try again."
+msgstr "餘額不足。請向 Cards 帳戶儲值 USDT 後重試。"
+
 msgid "Failed to join the club."
 msgstr "加入群組失敗。"
 
 msgid "Show more tokens with small balances"
 msgstr "顯示更多小額代幣"
+
+msgid "Front of {name}"
+msgstr "{name} 正面"
 
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
@@ -7271,6 +7506,9 @@ msgstr "雙方都擊殺男爵"
 msgid "Unwrap"
 msgstr "不換行"
 
+msgid "Pulls appear here after their buyback offer period has expired."
+msgstr "回購報價期結束後，抽到的卡會顯示在這裡。"
+
 msgid "Sign in below to switch to that Firefly account, or unbind it from that account first."
 msgstr "你可以在下方登入以切換至該 Firefly 帳號，或先於原帳號中解除綁定。"
 
@@ -7288,6 +7526,9 @@ msgstr "隱藏小額資產"
 
 msgid "Statistic"
 msgstr "統計數據"
+
+msgid "Your Cards account is not set up yet. Please try again."
+msgstr "Cards 帳戶尚未開通，請重試。"
 
 msgid "Liq. Price"
 msgstr "強平價格"
@@ -7382,6 +7623,9 @@ msgstr "待辦"
 msgid "Failed to hide token."
 msgstr "隱藏代幣失敗。"
 
+msgid "Card Details"
+msgstr "卡片詳情"
+
 msgid "per hour"
 msgstr "每小時"
 
@@ -7445,6 +7689,9 @@ msgstr "Lens"
 msgid "This contract is an Admin Upgradeability Proxy. The proxy contract means the contract owner can modify the function of the token and could possibly effect the price.There is possibly a way for the team to Rug or Scam. Please confirm the details with the project team before buying."
 msgstr "此合約為由管理員控制的可升級代理合約。代理合約意味著合約擁有者可以修改代幣的功能，並可能影響其價格。這可能成為項目方跑路或詐騙的手段之一。請在購買前務必與項目團隊確認相關細節。"
 
+msgid "This website, the Platform, and the services provided thereon are not intended for, nor offered to, individuals or entities who reside in, are citizens of, or are incorporated in: the United States, Mainland China, Hong Kong, Syria, Sudan, Myanmar, the Balkans region, the Democratic Republic of the Congo, Libya, Somalia, Zimbabwe, Belarus, Canada, Cuba, North Korea, Iran, Russia, the United Kingdom, Venezuela, Yemen, and specific regions in Ukraine and Russia, including the Crimea region, Donetsk People's Republic (DNR), Luhansk People's Republic (LNR), Kherson, and Zaporizhia regions, or other restricted or sanctioned jurisdictions."
+msgstr "本網站、本平台及其提供的服務不面向也不提供給居住於、具有以下國家或地區國籍、或在以下國家或地區註冊成立的個人或實體：美國、中國大陸、中國香港、敘利亞、蘇丹、緬甸、巴爾幹地區、剛果民主共和國、利比亞、索馬利亞、辛巴威、白俄羅斯、加拿大、古巴、北韓、伊朗、俄羅斯、英國、委內瑞拉、葉門，以及烏克蘭和俄羅斯的特定地區（包括克里米亞、頓內茨克人民共和國（DNR）、盧甘斯克人民共和國（LNR）、赫爾松和札波羅結地區），或其他受限制或受制裁的司法轄區。"
+
 msgid "Video progress"
 msgstr "影片進度"
 
@@ -7462,6 +7709,9 @@ msgstr "最多擊殺"
 
 msgid "How replies are laid out. Applies from your next message."
 msgstr "回覆的排版方式，從你的下一則訊息開始生效。"
+
+msgid "Variation"
+msgstr "版本"
 
 msgid "Clear all requirements"
 msgstr "清除所有條件"
@@ -7670,6 +7920,9 @@ msgstr "重建電腦？"
 
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "您需要連接您的 {sourceName} 帳號才可使用此功能。"
+
+msgid "Confirm in your wallet…"
+msgstr "請在錢包中確認…"
 
 #. js-lingui:icu=%7BmaxVideoCount%2C+plural%2C+one+%7BUp+to+%7BmaxImageCount%7D+images+or+%23+video+per+post%7D+other+%7BUp+to+%7BmaxImageCount%7D+images+or+%23+videos+per+post%7D%7D&pluralize_on=maxVideoCount
 msgid "Up to {maxImageCount} images or # video per post"
@@ -8208,6 +8461,9 @@ msgstr "分享連結無法預覽"
 msgid "Scheduled Post"
 msgstr "預約貼文"
 
+msgid "Wrong payment PIN."
+msgstr "支付 PIN 錯誤。"
+
 msgid "Suspected malicious address found."
 msgstr "發現疑似惡意地址。"
 
@@ -8244,6 +8500,9 @@ msgstr "顯示已結算"
 msgid "Total Games"
 msgstr "總局數"
 
+msgid "No card found."
+msgstr "未找到該卡片。"
+
 msgid "Successfully bound Lens manager."
 msgstr "已成功綁定 Lens 管理器。"
 
@@ -8255,6 +8514,9 @@ msgstr "輸入 {input} · 輸出 {output} · 快取 {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "多裝置登入功能已關閉，將清除所有已加密的登入授權。"
+
+msgid "Unknown card"
+msgstr "未知卡片"
 
 #. Unmute (unblock) a wallet — social, not audio
 #. js-lingui-explicit-id
@@ -8400,6 +8662,9 @@ msgstr "總數額"
 msgid "Invalid signer key"
 msgstr "簽名金鑰無效"
 
+msgid "I Understand, Continue."
+msgstr "我已了解，繼續。"
+
 msgid "Memory"
 msgstr "記憶"
 
@@ -8491,6 +8756,9 @@ msgstr "詢問這個代幣"
 msgid "You don't have a computer yet. Nothing to reset."
 msgstr "你還沒有電腦，無需重置。"
 
+msgid "Pack info"
+msgstr "卡包資訊"
+
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "合約擁有者對交易冷卻時間有限制。"
 
@@ -8553,6 +8821,9 @@ msgstr "還沒有檔案"
 msgid "Only mentioned profiles can comment on this post."
 msgstr "只有被提及的帳號才能回覆此貼文。"
 
+msgid "Back of {name}"
+msgstr "{name} 背面"
+
 msgid "Tue"
 msgstr "二"
 
@@ -8567,6 +8838,9 @@ msgstr "喜歡您的打賞"
 
 msgid "Collect"
 msgstr "收集"
+
+msgid "You got a <0>Tier {normalized} Card!</0>"
+msgstr "你獲得了一張<0>Tier {normalized} 卡</0>！"
 
 msgid "Account disabled due to potential risk. Contact us on <0>Telegram</0> to restore access."
 msgstr "帳戶因潛在風險已被禁用。請透過 <0>Telegram</0> 聯繫我們以恢復存取權限。"
@@ -8713,6 +8987,9 @@ msgstr "雙方球隊均得分 - 下半場"
 msgid "Failed to archive chats."
 msgstr "封存聊天失敗。"
 
+msgid "Setting up your Cards account…"
+msgstr "正在開通 Cards 帳戶…"
+
 msgid "How reasoning and tool calls show while a reply is working."
 msgstr "回覆生成時推理與工具呼叫的顯示方式。"
 
@@ -8770,6 +9047,9 @@ msgstr "APR 便於比較結算週期不同的交易平台。"
 msgid "Claim Now"
 msgstr "立即領取"
 
+msgid "All Gacha"
+msgstr "全部 Gacha"
+
 msgid "Failed to load AI usage"
 msgstr "載入 AI 用量失敗"
 
@@ -8782,6 +9062,9 @@ msgstr "最多{0}個接收方"
 
 msgid "Skip to main content"
 msgstr "跳到主要內容"
+
+msgid "Fair market value"
+msgstr "公允市場價值"
 
 msgid "General"
 msgstr "通用"
@@ -8800,6 +9083,9 @@ msgstr "顯示更多代幣"
 
 msgid "Firefly AI will forget this memory. This can't be undone."
 msgstr "Firefly AI 將忘記這則記憶。此操作無法復原。"
+
+msgid "Pack contains"
+msgstr "每包含"
 
 msgid "<0>You</0> recasted"
 msgstr "<0>您</0>轉發了"
@@ -8833,6 +9119,9 @@ msgstr "位置"
 
 msgid "There is no limit to the number of token transactions. The number of scam token transactions may be limited (honeypot risk)."
 msgstr "代幣交易次數沒有限制。但詐騙代幣的交易次數可能受到限制（詐騙風險）。"
+
+msgid "Buyback Base Value"
+msgstr "回購基準價值"
 
 msgid "Select Token"
 msgstr "選擇代幣"
@@ -8896,6 +9185,9 @@ msgstr "暫無訂單簿資料"
 
 msgid "Loading markets"
 msgstr "正在載入市場"
+
+msgid "You have no cards yet"
+msgstr "你還沒有卡片"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "一個帳戶暢享貼文、代幣、DAO 和預測"
@@ -8987,6 +9279,9 @@ msgstr "你的 Firefly 帳戶已刪除"
 msgid "<0>{0}</0> retruthed"
 msgstr "<0>{0}</0> 轉發了"
 
+msgid "Owned by"
+msgstr "持有人"
+
 msgid "Failed to connect {displayName}"
 msgstr "連接 {displayName} 失敗"
 
@@ -9047,6 +9342,9 @@ msgstr "保證金已添加。"
 
 msgid "Keep motion to a minimum."
 msgstr "盡量減少動效。"
+
+msgid "You successfully sold the item for {amount}"
+msgstr "你已成功以 {amount} 售出該物品"
 
 msgid "Longs pay shorts"
 msgstr "多頭支付空頭"
@@ -9135,6 +9433,9 @@ msgstr "取消按赞失敗。"
 
 msgid "Copy frame URL"
 msgstr "複製框架網址"
+
+msgid "Your pull may still be processing. Check your collection in a moment."
+msgstr "你的抽卡可能仍在處理中，請稍後查看你的收藏。"
 
 msgid "Sell/Short"
 msgstr "賣出/做空"
@@ -9229,6 +9530,9 @@ msgstr "如果該功能存在，項目方即使放棄所有權後仍可能重新
 
 msgid "Risk"
 msgstr "風險"
+
+msgid "Your Cards account is not ready to pay yet. Please try again in a moment."
+msgstr "Cards 帳戶尚未完成支付授權，請稍後重試。"
 
 msgid "Refund successfully."
 msgstr "退款成功。"
@@ -9405,6 +9709,9 @@ msgstr "已載入 1 個技能"
 msgid "Show More"
 msgstr "顯示更多"
 
+msgid "{percent} Community Offer"
+msgstr "{percent} 社群報價"
+
 msgid "Order Type"
 msgstr "訂單類型"
 
@@ -9454,6 +9761,9 @@ msgstr "已用保證金"
 msgid "Failed to create schedule post."
 msgstr "創建預約貼文失敗。"
 
+msgid "EV {expectedValue}"
+msgstr "EV {expectedValue}"
+
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "將您的 Firefly 錢包設定為您的 Lens 帳戶管理器，以授權 Firefly 進行自動登錄。"
 
@@ -9465,6 +9775,9 @@ msgstr "下半場總分"
 
 msgid "Could not disconnect. Try again."
 msgstr "中斷連線失敗，請重試。"
+
+msgid "Serial"
+msgstr "序號"
 
 msgid "Snapshot DAO"
 msgstr "Snapshot DAO"
@@ -9489,6 +9802,12 @@ msgstr "Uniswap V3 流動性"
 
 msgid "Japanese Yen (JPY)"
 msgstr "日圓 (JPY)"
+
+msgid "Copy token ID"
+msgstr "複製 Token ID"
+
+msgid "What is FMV?"
+msgstr "什麼是 FMV？"
 
 msgid "Transaction completed!"
 msgstr "交易完成！"
@@ -9539,6 +9858,9 @@ msgstr "這個錢包最近有哪些鏈上活動？"
 
 msgid "Pause GIF"
 msgstr "暫停 GIF"
+
+msgid "No cards yet"
+msgstr "暫無卡片"
 
 msgid "Use automatically"
 msgstr "自動使用"
@@ -9607,6 +9929,9 @@ msgstr "使用<0>Firefly 行動應用</0><1/>掃描 QR 碼，即可在應用內�
 #. placeholder {1}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> on {1}"
 msgstr "在 {1} 上回覆 <0>@{0}</0>"
+
+msgid "Your Cards account is still being set up. Please try again in a moment."
+msgstr "Cards 帳戶仍在開通中，請稍後重試。"
 
 msgid "Chinese Yuan (CNY)"
 msgstr "人民幣 (CNY)"
@@ -9713,6 +10038,12 @@ msgstr "節日限定的小裝飾，假期過後自動收起。"
 msgid "Shorts pay longs"
 msgstr "空頭支付多頭"
 
+msgid "Accept for {instantPrice}"
+msgstr "以 {instantPrice} 接受"
+
+msgid "Next card"
+msgstr "下一張卡"
+
 msgid "Smart"
 msgstr "智慧"
 
@@ -9778,6 +10109,9 @@ msgstr "最近的交易表現如何？"
 msgid "Multi-device login"
 msgstr "多裝置登入"
 
+msgid "Rip a pack for {priceLabel}"
+msgstr "開一包（{priceLabel}）"
+
 #. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
 #. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
 msgid "{overlayName}: {direction} {0} at {1}"
@@ -9794,6 +10128,9 @@ msgstr "互動"
 
 msgid "Order Filled"
 msgstr "訂單已成交"
+
+msgid "Grade"
+msgstr "評級"
 
 msgid "Like your swap"
 msgstr "喜歡您的兌換"

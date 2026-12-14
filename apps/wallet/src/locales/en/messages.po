@@ -79,6 +79,9 @@ msgstr "View orders"
 msgid "Trading crypto and stock assets"
 msgstr "Trading crypto and stock assets"
 
+msgid "No more activity"
+msgstr "No more activity"
+
 msgid "AHR999 Indicator"
 msgstr "AHR999 Indicator"
 
@@ -103,6 +106,9 @@ msgstr "Review typed data request"
 msgid "News Headlines"
 msgstr "News Headlines"
 
+msgid "Instant Price"
+msgstr "Instant Price"
+
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 
@@ -117,6 +123,9 @@ msgstr "Programs"
 
 msgid "Making 1 Etherscan request"
 msgstr "Making 1 Etherscan request"
+
+msgid "Setting up your Cards account is taking longer than expected. Please try again in a few minutes."
+msgstr "Setting up your Cards account is taking longer than expected. Please try again in a few minutes."
 
 msgid "Thu"
 msgstr "Thu"
@@ -176,6 +185,9 @@ msgstr "Failed to load this wallet"
 
 msgid "Failed to disable authentication"
 msgstr "Failed to disable authentication"
+
+msgid "Accept buyback for {instantPrice}"
+msgstr "Accept buyback for {instantPrice}"
 
 msgid "Crypto"
 msgstr "Crypto"
@@ -265,6 +277,9 @@ msgstr "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgid "Previous month"
 msgstr "Previous month"
 
+msgid "A Cards withdrawal is already in progress."
+msgstr "A Cards withdrawal is already in progress."
+
 msgid "FDV"
 msgstr "FDV"
 
@@ -303,6 +318,9 @@ msgstr "View votes"
 
 msgid "Free"
 msgstr "Free"
+
+msgid "Gacha"
+msgstr "Gacha"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
@@ -906,6 +924,9 @@ msgstr "Open in new tab"
 msgid "Connection taking longer than expected"
 msgstr "Connection taking longer than expected"
 
+msgid "{name}-Tier"
+msgstr "{name}-Tier"
+
 msgid "Extreme greed"
 msgstr "Extreme greed"
 
@@ -927,8 +948,14 @@ msgstr "Used {count} tools"
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 
+msgid "Unable to create your Cards account. Please try again."
+msgstr "Unable to create your Cards account. Please try again."
+
 msgid "Derivatives"
 msgstr "Derivatives"
+
+msgid "No activity yet"
+msgstr "No activity yet"
 
 msgid "User Name is not available"
 msgstr "User Name is not available"
@@ -1082,6 +1109,9 @@ msgstr "Editing 1 file"
 msgid "Fund via Firefly Wallet"
 msgstr "Fund via Firefly Wallet"
 
+msgid "The value this collectible's buyback offer is calculated from. It is fixed when the set is formed and does not change for the set's lifetime. It can be higher or lower than the collectible's current FMV."
+msgstr "The value this collectible's buyback offer is calculated from. It is fixed when the set is formed and does not change for the set's lifetime. It can be higher or lower than the collectible's current FMV."
+
 msgid "or"
 msgstr "or"
 
@@ -1115,6 +1145,9 @@ msgstr "DeFiUnited Supporter"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Cards"
+msgstr "Cards"
+
 msgid "Recent"
 msgstr "Recent"
 
@@ -1126,6 +1159,9 @@ msgstr "Pause video"
 
 msgid "Cross"
 msgstr "Cross"
+
+msgid "This can take a few minutes."
+msgstr "This can take a few minutes."
 
 msgid "Size"
 msgstr "Size"
@@ -1283,6 +1319,9 @@ msgstr "The withdrawn funds have not arrived in your wallet yet."
 msgid "to"
 msgstr "to"
 
+msgid "Collections"
+msgstr "Collections"
+
 msgid "Done"
 msgstr "Done"
 
@@ -1326,6 +1365,9 @@ msgstr "Open orders"
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "Approve {who} to spend UNLIMITED {0}"
 
+msgid "View transaction"
+msgstr "View transaction"
+
 msgid "Ports {list} · {path}"
 msgstr "Ports {list} · {path}"
 
@@ -1337,6 +1379,9 @@ msgstr "Remove from Position"
 
 msgid "Loading {count} skills"
 msgstr "Loading {count} skills"
+
+msgid "Pull"
+msgstr "Pull"
 
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>to release</1>"
@@ -1374,6 +1419,9 @@ msgstr "From"
 msgid "Rejected"
 msgstr "Rejected"
 
+msgid "BBBV"
+msgstr "BBBV"
+
 msgid "Order placed"
 msgstr "Order placed"
 
@@ -1403,6 +1451,9 @@ msgstr "Edit"
 
 msgid "Connect OKX"
 msgstr "Connect OKX"
+
+msgid "Still processing. Your balance will update once it settles."
+msgstr "Still processing. Your balance will update once it settles."
 
 msgid "Installed"
 msgstr "Installed"
@@ -1495,8 +1546,14 @@ msgstr "Receive at least"
 msgid "Unable to open this market."
 msgstr "Unable to open this market."
 
+msgid "From {address}"
+msgstr "From {address}"
+
 msgid "Unified Account required"
 msgstr "Unified Account required"
+
+msgid "Cards Account"
+msgstr "Cards Account"
 
 msgid "Show more"
 msgstr "Show more"
@@ -1639,8 +1696,14 @@ msgstr "from"
 msgid "Ends {endLabel}"
 msgstr "Ends {endLabel}"
 
+msgid "Your Cards account is not ready yet."
+msgstr "Your Cards account is not ready yet."
+
 msgid "Set PIN Code"
 msgstr "Set PIN Code"
+
+msgid "Rip card packs on Renaiss"
+msgstr "Rip card packs on Renaiss"
 
 msgid "Failed to copy image. Please try again later."
 msgstr "Failed to copy image. Please try again later."
@@ -1690,6 +1753,12 @@ msgstr "Wrap"
 msgid "Same prices and liquidity as the official app."
 msgstr "Same prices and liquidity as the official app."
 
+msgid "Buy Back"
+msgstr "Buy Back"
+
+msgid "Limited"
+msgstr "Limited"
+
 msgid "New chat"
 msgstr "New chat"
 
@@ -1705,11 +1774,17 @@ msgid_plural "# results for {query}"
 msgstr[0] "# result for {query}"
 msgstr[1] "# results for {query}"
 
+msgid "Buy back offer has expired."
+msgstr "Buy back offer has expired."
+
 msgid "Checking the amount that arrived..."
 msgstr "Checking the amount that arrived..."
 
 msgid "High effort"
 msgstr "High effort"
+
+msgid "To {address}"
+msgstr "To {address}"
 
 msgid "Claim"
 msgstr "Claim"
@@ -1810,6 +1885,9 @@ msgstr "Insufficient Gas"
 msgid "Bad response"
 msgstr "Bad response"
 
+msgid "Cards account"
+msgstr "Cards account"
+
 msgid "Blockscout Transaction"
 msgstr "Blockscout Transaction"
 
@@ -1840,6 +1918,9 @@ msgstr[1] "# results for {label}"
 msgid "Reply"
 msgstr "Reply"
 
+msgid "Infinite"
+msgstr "Infinite"
+
 msgid "Enter an amount"
 msgstr "Enter an amount"
 
@@ -1853,6 +1934,9 @@ msgstr "Lost {0}"
 
 msgid "Connect"
 msgstr "Connect"
+
+msgid "What is BBBV?"
+msgstr "What is BBBV?"
 
 msgid "Take Profit Market"
 msgstr "Take Profit Market"
@@ -1930,6 +2014,9 @@ msgstr "Action submitted."
 
 msgid "Enter no more than 2 decimal places"
 msgstr "Enter no more than 2 decimal places"
+
+msgid "BBBV <0>{value}</0>"
+msgstr "BBBV <0>{value}</0>"
 
 msgid "Failed to enable Auto Redeem"
 msgstr "Failed to enable Auto Redeem"
@@ -2084,6 +2171,9 @@ msgstr "Get Followers"
 
 msgid "Deposit"
 msgstr "Deposit"
+
+msgid "From Tokens Account"
+msgstr "From Tokens Account"
 
 msgid "Margin cannot be removed from this market"
 msgstr "Margin cannot be removed from this market"
@@ -2272,6 +2362,9 @@ msgstr "EVM Transaction Rescue"
 msgid "Sign this message with your Firefly {chain} wallet?"
 msgstr "Sign this message with your Firefly {chain} wallet?"
 
+msgid "Sold for {amount}"
+msgstr "Sold for {amount}"
+
 #. placeholder {0}: classified.chainName
 msgid "{0} (testnet — no real value)"
 msgstr "{0} (testnet — no real value)"
@@ -2337,6 +2430,9 @@ msgstr "Choose a network"
 
 msgid "Confirm new PIN"
 msgstr "Confirm new PIN"
+
+msgid "Your wallet is not ready yet."
+msgstr "Your wallet is not ready yet."
 
 msgid "Activity Rewards"
 msgstr "Activity Rewards"
@@ -2408,6 +2504,9 @@ msgstr "You need {0} more to place this order."
 msgid "Are you sure you want to disable Auto Redeem? You will need to manually claim winnings and close resolved markets."
 msgstr "Are you sure you want to disable Auto Redeem? You will need to manually claim winnings and close resolved markets."
 
+msgid "Sending from your Cards account…"
+msgstr "Sending from your Cards account…"
+
 msgid "Some token data could not be loaded."
 msgstr "Some token data could not be loaded."
 
@@ -2477,11 +2576,17 @@ msgstr "About this chart"
 msgid "No chats yet"
 msgstr "No chats yet"
 
+msgid "Cash:"
+msgstr "Cash:"
+
 msgid "Custom Allowance"
 msgstr "Custom Allowance"
 
 msgid "Failed to add funds."
 msgstr "Failed to add funds."
+
+msgid "The buyback price has changed. Please check the new offer."
+msgstr "The buyback price has changed. Please check the new offer."
 
 msgid "Transfer completed."
 msgstr "Transfer completed."
@@ -2738,9 +2843,9 @@ msgstr "Close-position TP/SL size cannot be modified."
 msgid "Cancel all orders"
 msgstr "Cancel all orders"
 
+#. placeholder {0}: MIN_CARDS_SEND_USD.toFixed(2)
 #. placeholder {0}: MIN_ISOLATED_MARGIN_ADJUST_USD.toFixed(2)
 #. placeholder {0}: minCheckoutUsd.toFixed(2)
-#. placeholder {0}: minUsd.toFixed(2)
 msgid "Minimum ${0}"
 msgstr "Minimum ${0}"
 
@@ -2791,6 +2896,9 @@ msgstr "EVM RPC"
 
 msgid "Open Interest"
 msgstr "Open Interest"
+
+msgid "It will arrive in your Tokens account. Transfer it to your {toLabel} once it lands."
+msgstr "It will arrive in your Tokens account. Transfer it to your {toLabel} once it lands."
 
 msgid "Making 1 trade lookup"
 msgstr "Making 1 trade lookup"
@@ -2864,6 +2972,9 @@ msgstr "Stop loss"
 msgid "Est. Liquidation"
 msgstr "Est. Liquidation"
 
+msgid "Expires in: <0>{text}</0>"
+msgstr "Expires in: <0>{text}</0>"
+
 msgid "Restricted Region"
 msgstr "Restricted Region"
 
@@ -2881,6 +2992,9 @@ msgstr "Swapped"
 
 msgid "PIN is too weak. Avoid sequential digits."
 msgstr "PIN is too weak. Avoid sequential digits."
+
+msgid "To Tokens Account"
+msgstr "To Tokens Account"
 
 msgid "24h Vol"
 msgstr "24h Vol"
@@ -2908,6 +3022,9 @@ msgstr "Read File"
 
 msgid "Execution fee"
 msgstr "Execution fee"
+
+msgid "Failed to load your cards"
+msgstr "Failed to load your cards"
 
 msgid "Unwrap"
 msgstr "Unwrap"
@@ -2941,6 +3058,9 @@ msgstr "Failed to place sell order. "
 
 msgid "User rejected"
 msgstr "User rejected"
+
+msgid "Daily withdrawal limit reached. Contact Firefly Support for help."
+msgstr "Daily withdrawal limit reached. Contact Firefly Support for help."
 
 msgid "Edit 1 file"
 msgstr "Edit 1 file"
@@ -3215,6 +3335,9 @@ msgstr "Cancel order"
 msgid "Deposit via QR code"
 msgstr "Deposit via QR code"
 
+msgid "Withdrawal limit reached"
+msgstr "Withdrawal limit reached"
+
 msgid "Prediction Categories"
 msgstr "Prediction Categories"
 
@@ -3284,6 +3407,9 @@ msgstr "Estimated received"
 
 msgid "Signing In"
 msgstr "Signing In"
+
+msgid "Unknown card"
+msgstr "Unknown card"
 
 msgid "Remove attachment"
 msgstr "Remove attachment"
@@ -3367,6 +3493,9 @@ msgstr "Connect wallet"
 msgid "Good response"
 msgstr "Good response"
 
+msgid "You can’t withdraw to your Cards account itself."
+msgstr "You can’t withdraw to your Cards account itself."
+
 msgid "Binance BTC Long/Short Ratio (12h)"
 msgstr "Binance BTC Long/Short Ratio (12h)"
 
@@ -3401,7 +3530,7 @@ msgstr "Sentiment"
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 
-#. placeholder {0}: flow.to ? formatPortfolioUSD(perAccount[flow.to] ?? 0) : '-'
+#. placeholder {0}: flow.to ? formatPortfolioUSD(flow.toBalanceUsd ?? perAccount[flow.to] ?? 0) : '-'
 msgid "Balance: {0}"
 msgstr "Balance: {0}"
 
@@ -3437,6 +3566,9 @@ msgstr "Enter at least {minimumAmount}"
 
 msgid "Good Till Canceled"
 msgstr "Good Till Canceled"
+
+msgid "Setting up your Cards account…"
+msgstr "Setting up your Cards account…"
 
 msgid "Flows"
 msgstr "Flows"
@@ -3474,6 +3606,9 @@ msgstr "{displayName} authorization timed out."
 msgid "Failed to search"
 msgstr "Failed to search"
 
+msgid "Buyback Base Value"
+msgstr "Buyback Base Value"
+
 msgid "Select Token"
 msgstr "Select Token"
 
@@ -3505,6 +3640,7 @@ msgstr "tokens"
 msgid "Your tokens"
 msgstr "Your tokens"
 
+#. placeholder {0}: formatPortfolioUSD(availableUsd)
 #. placeholder {0}: formatPortfolioUSD(flow.availableUsd ?? 0)
 #. placeholder {0}: formatPortfolioUSD(quote.availableUsd ?? 0)
 msgid "Available: {0}"
@@ -3515,6 +3651,9 @@ msgstr "Trigger Condition"
 
 msgid "Please enter a valid email address."
 msgstr "Please enter a valid email address."
+
+msgid "You have no cards yet"
+msgstr "You have no cards yet"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "One account for posts, tokens, DAOs, and predictions"
@@ -3546,6 +3685,9 @@ msgstr "Polymarket Trader"
 msgid "Predictions Account"
 msgstr "Predictions Account"
 
+msgid "Failed to load the history"
+msgstr "Failed to load the history"
+
 msgid "Reset PIN Code"
 msgstr "Reset PIN Code"
 
@@ -3564,6 +3706,9 @@ msgstr "Firefly Perpetuals only supports Unified Account. After switching, your 
 msgid "Close all"
 msgstr "Close all"
 
+msgid "Transfer failed."
+msgstr "Transfer failed."
+
 msgid "Partly"
 msgstr "Partly"
 
@@ -3572,6 +3717,9 @@ msgstr "This market may have been removed or the link is invalid."
 
 msgid "Followers"
 msgstr "Followers"
+
+msgid "A Cards deposit is already in progress."
+msgstr "A Cards deposit is already in progress."
 
 msgid "Current Margin"
 msgstr "Current Margin"
@@ -3709,6 +3857,9 @@ msgstr "Following"
 msgid "{displayName} connected."
 msgstr "{displayName} connected."
 
+msgid "Transferring to your Cards account..."
+msgstr "Transferring to your Cards account..."
+
 msgid "Switch between USD and token amount"
 msgstr "Switch between USD and token amount"
 
@@ -3742,6 +3893,9 @@ msgstr "Loaded 1 skill"
 msgid "Enter Amount"
 msgstr "Enter Amount"
 
+msgid "{percent} Community Offer"
+msgstr "{percent} Community Offer"
+
 msgid "Search..."
 msgstr "Search..."
 
@@ -3765,6 +3919,9 @@ msgstr "Transaction completed!"
 
 msgid "Limit"
 msgstr "Limit"
+
+msgid "Withdrawals left today"
+msgstr "Withdrawals left today"
 
 msgid "Position settings updated."
 msgstr "Position settings updated."
@@ -3802,6 +3959,9 @@ msgstr "Hours"
 msgid "There are no positions to close."
 msgstr "There are no positions to close."
 
+msgid "Open Telegram"
+msgstr "Open Telegram"
+
 msgid "Close"
 msgstr "Close"
 
@@ -3824,6 +3984,9 @@ msgstr "Running {count} commands"
 
 msgid "Security & Privacy"
 msgstr "Security & Privacy"
+
+msgid "Unable to load your Cards account."
+msgstr "Unable to load your Cards account."
 
 msgid "Checking account mode…"
 msgstr "Checking account mode…"
@@ -3856,6 +4019,12 @@ msgstr "Unmute video"
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} replies"
+
+msgid "Connect to create your Cards account and start ripping packs."
+msgstr "Connect to create your Cards account and start ripping packs."
+
+msgid "Accept for {instantPrice}"
+msgstr "Accept for {instantPrice}"
 
 msgid "Maint. Margin"
 msgstr "Maint. Margin"

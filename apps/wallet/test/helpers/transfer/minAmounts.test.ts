@@ -29,6 +29,12 @@ describe('resolveTransferMinUsd', () => {
         expect(resolveTransferMinUsd({ from: 'predictions', to: 'perps' }, 0.5)).toBe(2);
     });
 
+    it('applies the $1 Cards rule to both directions', () => {
+        expect(resolveTransferMinUsd({ from: 'cards', to: 'tokens' })).toBe(1);
+        expect(resolveTransferMinUsd({ from: 'tokens', to: 'cards' })).toBe(1);
+        expect(resolveTransferMinUsd({ from: 'cards', to: null })).toBe(1);
+    });
+
     // No pair runs through the EOA today; this switches the direct route off to keep the composite rule covered.
     it("raises a composite's minimum by leg A's fee so the delivered amount clears the destination", () => {
         vi.mocked(getDirectTransferLeg).mockReturnValue(undefined);

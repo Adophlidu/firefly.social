@@ -14,6 +14,7 @@ import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 import { mainnet } from 'viem/chains';
 
+import { RenaissProfileCard } from '#/components/Cards/Profile/RenaissProfileCard.js';
 import { Link } from '#/components/Link.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { HyperliquidProfileCard } from '#/components/Perps/HyperliquidProfileCard.js';
@@ -113,7 +114,12 @@ export function WalletInfo({ profile, accountSwitcher }: WalletInfoProps) {
                     </div>
                 </div>
                 <PredictionProfilesCard address={profile.address} />
-                {networkType === NetworkType.Ethereum ? <HyperliquidProfileCard address={profile.address} /> : null}
+                {networkType === NetworkType.Ethereum ? (
+                    <>
+                        <HyperliquidProfileCard address={profile.address} />
+                        <RenaissProfileCard address={profile.address} />
+                    </>
+                ) : null}
             </div>
             {isHacked ? (
                 <div className="mt-3 w-full">

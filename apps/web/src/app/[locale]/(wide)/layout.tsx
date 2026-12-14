@@ -2,7 +2,7 @@ import { type ReactNode, Suspense } from 'react';
 
 import { ComposeWatcher } from '#/components/Compose/ComposeWatcher.js';
 
-// Messages and chat: the content column takes the full width next to the app
+// Messages, chat and cards: the content column takes the full width next to the app
 // shell's navigation sidebar, with no right aside. The right border lives on
 // this shell (not the page embeds) so it survives the segment error boundary —
 // otherwise a crash swaps ChatEmbed/DmEmbed for ErrorHandler and the border

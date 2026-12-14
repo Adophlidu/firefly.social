@@ -13,6 +13,8 @@ import {
     isSameOriginPath,
     type RequestSender,
     toPerpsWalletPath,
+    WALLET_BUSY_EVENT,
+    type WalletBusyData,
 } from '@dimensiondev/iframe-bridge';
 import { readChatPreferences } from '@dimensiondev/utils/chatPreferences';
 import { NotImplementedError } from '@dimensiondev/utils/error';
@@ -60,6 +62,7 @@ import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider
 import { markSiteLocaleChanged } from '#/helpers/siteLocaleChange.js';
 import { transformComposeTextToChars } from '#/helpers/transformComposeTextToChars.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
+import { useRefreshCardsOnWalletEvents } from '#/hooks/cards/useRefreshCardsOnWalletEvents.js';
 import { CHAT_SESSIONS_QUERY_KEY, flattenChatSessionsPages } from '#/hooks/useChatSessions.js';
 import { useWalletTelemetrySubscriber } from '#/hooks/useWalletTelemetrySubscriber.js';
 import { logger } from '#/libs/Logger.js';
@@ -69,6 +72,7 @@ import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
+import { applyWalletBusy, clearWalletStandbyHolds } from '#/store/walletStandbyHold.js';
 
 interface FollowAccountsData {
     accounts: Array<{ source: SocialSource; handle: string; profileId: string }>;
@@ -453,6 +457,8 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
         },
         [IframeBridgeMethod.FIREFLY_WALLET_AUTHORIZED]: async () => {
             useFireflyWalletStore.getState().setIsAuthorized(true);
+            // A fresh iframe: the holds a previous instance left behind must not block its standby reload.
+            clearWalletStandbyHolds();
             // This notification is retried by the iframe, so the bridge response should not wait
             // on connector recovery work that can be slower than the message round trip.
             void import('#/helpers/reconnectPrivyWallet.js')
@@ -500,6 +506,10 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
             // Default: forward to wallet event pub/sub system. Subscribers treat these as the
             // wallet's own word (perps mutation status, telemetry), so only the wallet may send them.
             if (sender.kind !== 'wallet') throw new Error(`Wallet event ${params.type} is for the wallet frame only`);
+            if (params.type === WALLET_BUSY_EVENT) {
+                applyWalletBusy(params.data as WalletBusyData);
+                return;
+            }
             useGlobalState.getState().publishWalletEvent(params.type, params.data);
         },
         [IframeBridgeMethod.FIREFLY_WALLET_EXECUTE_PERPS_MODIFY_ORDER]: async () => {
@@ -599,6 +609,10 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
             const blob = await fetchPolymarketShareImage(shareParams);
             return { dataUrl: await blobToDataUrl(blob) };
         },
+        [IframeBridgeMethod.FIREFLY_WALLET_REQUEST_PIN_CODE_HASH]: async () => {
+            // Wallet-only: the host asks the wallet for the PIN hash, never the other way round.
+            throw new NotImplementedError();
+        },
         [IframeBridgeMethod.FIREFLY_WALLET_READ_CLIPBOARD]: async (_, sender) => {
             // Chrome never prompts for an iframe-initiated clipboard read, so the wallet asks
             // here, where readText() surfaces the normal permission prompt (FW-8248).
@@ -620,6 +634,8 @@ export const IframeBridge = memo(function IframeBridge() {
     const router = useRouter();
 
     useWalletTelemetrySubscriber();
+    // App-level, so a Cards deposit/withdraw/transfer refreshes the Cash even when no Cards page is mounted.
+    useRefreshCardsOnWalletEvents();
 
     useEffect(() => {
         const allEvents = createAllEvents(router);

@@ -458,6 +458,25 @@ export const telemetryEventDictionary: readonly TelemetryEventDefinition[] = [
     // Captured by the wallet iframe and forwarded through the wallet-telemetry bridge.
     { name: 'perps_account_mode_resolved', platforms: ['web', 'wallet'], type: 'interact' },
 
+    // cards (Renaiss gacha)
+    { name: 'cards_click', platforms: ['web'], type: 'interact' },
+    { name: 'cards_pack_click', platforms: ['web'], type: 'interact' },
+    { name: 'cards_rip_click', platforms: ['web'], type: 'interact' },
+    { name: 'cards_rip_success', platforms: ['web'], type: 'interact' },
+    { name: 'cards_rip_failed', platforms: ['web'], type: 'interact' },
+    { name: 'cards_buyback_accept', platforms: ['web'], type: 'interact' },
+    { name: 'cards_deposit_click', platforms: ['web', 'wallet'], type: 'interact' },
+
+    // cards events sent from the wallet iframe (FW-8222)
+    { name: 'cards_account_open_success', platforms: ['web', 'wallet'], type: 'interact' },
+    { name: 'cards_tab_open_success', platforms: ['web', 'wallet'], type: 'interact' },
+    { name: 'cards_explore_click', platforms: ['web', 'wallet'], type: 'interact' },
+    { name: 'cards_buyback_accept_click', platforms: ['web', 'wallet'], type: 'interact' },
+    { name: 'cards_buyback_accept_success', platforms: ['web', 'wallet'], type: 'interact' },
+    { name: 'cards_deposit_success', platforms: ['web', 'wallet'], type: 'interact' },
+    { name: 'cards_withdraw_click', platforms: ['web', 'wallet'], type: 'interact' },
+    { name: 'cards_withdraw_success', platforms: ['web', 'wallet'], type: 'interact' },
+
     // SuperFortune ("fortune-telling predictions") on FIFA World Cup game detail
     { name: 'bets_superfortune_click', platforms: ['web'], type: 'interact' },
     { name: 'bets_superfortune_jump', platforms: ['web'], type: 'interact' },
@@ -487,6 +506,7 @@ export const telemetryEventDictionary: readonly TelemetryEventDefinition[] = [
     { name: 'profile_wallet_activities_click', platforms: ['web'], type: 'interact' },
     { name: 'profile_wallet_txn_click', platforms: ['web'], type: 'interact' },
     { name: 'profile_wallet_predictions_click', platforms: ['web'], type: 'interact' },
+    { name: 'profile_wallet_collections_click', platforms: ['web'], type: 'interact' },
 
     // profile account switching
     { name: 'profile_x_account_click', platforms: ['web'], type: 'interact' },

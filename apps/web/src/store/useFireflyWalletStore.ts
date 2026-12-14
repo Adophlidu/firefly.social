@@ -16,6 +16,10 @@ interface FireflyWalletState {
     setIsConnected: (isConnected: boolean) => void;
     wallets: Wallets;
     setWallet: <N extends NetworkType>(networkType: N, wallets: Wallets[N]) => void;
+    /** Bridge requests the host is waiting on the wallet iframe for (a PIN prompt, say). */
+    pendingRequests: number;
+    /** Counts a request to the wallet iframe as in flight; returns the function that ends it. */
+    beginRequest: () => () => void;
 }
 
 export const useFireflyWalletStore = create<FireflyWalletState, [['zustand/immer', never]]>(
@@ -41,6 +45,20 @@ export const useFireflyWalletStore = create<FireflyWalletState, [['zustand/immer
             set((state) => {
                 state.isConnected = isConnected;
             });
+        },
+        pendingRequests: 0,
+        beginRequest() {
+            set((state) => {
+                state.pendingRequests += 1;
+            });
+            let ended = false;
+            return () => {
+                if (ended) return;
+                ended = true;
+                set((state) => {
+                    state.pendingRequests -= 1;
+                });
+            };
         },
     })),
 );

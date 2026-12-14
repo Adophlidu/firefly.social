@@ -109,6 +109,19 @@ describe('getContextualWalletPathForPathname', () => {
     });
 });
 
+describe('cards surfaces map to the Cards account page', () => {
+    it.each([['/cards'], ['/cards/'], ['/zh-Hans/cards'], ['/cards/pack/pandora-28'], ['/cards/card/123']])(
+        '%s -> /cards',
+        (pathname) => {
+            expect(getContextualWalletPathForPathname(pathname)).toBe('/cards');
+        },
+    );
+
+    it('ignores look-alike paths', () => {
+        expect(getContextualWalletPathForPathname('/cardshop')).toBeUndefined();
+    });
+});
+
 describe('registered contextual wallet path getter', () => {
     // The getter lives in a module singleton — reset it so each case is order-independent.
     beforeEach(() => {

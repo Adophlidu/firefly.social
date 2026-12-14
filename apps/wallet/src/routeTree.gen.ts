@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as HomeRouteImport } from './routes/_home'
 import { Route as BetRouteImport } from './routes/bet'
+import { Route as CardsRouteImport } from './routes/cards'
 import { Route as ChooseWalletRouteImport } from './routes/choose-wallet'
 import { Route as ConnectingWalletsRouteImport } from './routes/connecting-wallets'
 import { Route as DepositRouteImport } from './routes/deposit'
@@ -29,6 +30,7 @@ import { Route as BetDepositRouteImport } from './routes/bet.deposit'
 import { Route as BetDepositViaCryptoRouteImport } from './routes/bet.deposit-via-crypto'
 import { Route as BetPositionRouteImport } from './routes/bet.position'
 import { Route as BetWithdrawRouteImport } from './routes/bet.withdraw'
+import { Route as CardsIndexRouteImport } from './routes/cards.index'
 import { Route as DepositIndexRouteImport } from './routes/deposit.index'
 import { Route as DepositMethodRouteImport } from './routes/deposit.method'
 import { Route as DepositNetworkRouteImport } from './routes/deposit.network'
@@ -70,6 +72,11 @@ const HomeRoute = HomeRouteImport.update({
 const BetRoute = BetRouteImport.update({
   id: '/bet',
   path: '/bet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CardsRoute = CardsRouteImport.update({
+  id: '/cards',
+  path: '/cards',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChooseWalletRoute = ChooseWalletRouteImport.update({
@@ -160,6 +167,11 @@ const BetWithdrawRoute = BetWithdrawRouteImport.update({
   id: '/withdraw',
   path: '/withdraw',
   getParentRoute: () => BetRoute,
+} as any)
+const CardsIndexRoute = CardsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CardsRoute,
 } as any)
 const DepositIndexRoute = DepositIndexRouteImport.update({
   id: '/',
@@ -330,6 +342,7 @@ const BetHomeOrderOpenRoute = BetHomeOrderOpenRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof HomeIndexRoute
   '/bet': typeof BetRouteWithChildren
+  '/cards': typeof CardsRouteWithChildren
   '/choose-wallet': typeof ChooseWalletRoute
   '/connecting-wallets': typeof ConnectingWalletsRoute
   '/deposit': typeof DepositRouteWithChildren
@@ -365,6 +378,7 @@ export interface FileRoutesByFullPath {
   '/swap/select-token': typeof SwapSelectTokenRoute
   '/tokens/activities': typeof TokensActivitiesRoute
   '/tokens/stocks': typeof TokensStocksRoute
+  '/cards/': typeof CardsIndexRoute
   '/deposit/': typeof DepositIndexRoute
   '/perps/': typeof PerpsIndexRoute
   '/security/': typeof SecurityIndexRoute
@@ -412,6 +426,7 @@ export interface FileRoutesByTo {
   '/tokens/activities': typeof TokensActivitiesRoute
   '/tokens/stocks': typeof TokensStocksRoute
   '/': typeof HomeIndexRoute
+  '/cards': typeof CardsIndexRoute
   '/deposit': typeof DepositIndexRoute
   '/perps': typeof PerpsIndexRoute
   '/security': typeof SecurityIndexRoute
@@ -430,6 +445,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_home': typeof HomeRouteWithChildren
   '/bet': typeof BetRouteWithChildren
+  '/cards': typeof CardsRouteWithChildren
   '/choose-wallet': typeof ChooseWalletRoute
   '/connecting-wallets': typeof ConnectingWalletsRoute
   '/deposit': typeof DepositRouteWithChildren
@@ -467,6 +483,7 @@ export interface FileRoutesById {
   '/tokens/activities': typeof TokensActivitiesRoute
   '/tokens/stocks': typeof TokensStocksRoute
   '/_home/': typeof HomeIndexRoute
+  '/cards/': typeof CardsIndexRoute
   '/deposit/': typeof DepositIndexRoute
   '/perps/': typeof PerpsIndexRoute
   '/security/': typeof SecurityIndexRoute
@@ -487,6 +504,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/bet'
+    | '/cards'
     | '/choose-wallet'
     | '/connecting-wallets'
     | '/deposit'
@@ -522,6 +540,7 @@ export interface FileRouteTypes {
     | '/swap/select-token'
     | '/tokens/activities'
     | '/tokens/stocks'
+    | '/cards/'
     | '/deposit/'
     | '/perps/'
     | '/security/'
@@ -569,6 +588,7 @@ export interface FileRouteTypes {
     | '/tokens/activities'
     | '/tokens/stocks'
     | '/'
+    | '/cards'
     | '/deposit'
     | '/perps'
     | '/security'
@@ -586,6 +606,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_home'
     | '/bet'
+    | '/cards'
     | '/choose-wallet'
     | '/connecting-wallets'
     | '/deposit'
@@ -623,6 +644,7 @@ export interface FileRouteTypes {
     | '/tokens/activities'
     | '/tokens/stocks'
     | '/_home/'
+    | '/cards/'
     | '/deposit/'
     | '/perps/'
     | '/security/'
@@ -642,6 +664,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   HomeRoute: typeof HomeRouteWithChildren
   BetRoute: typeof BetRouteWithChildren
+  CardsRoute: typeof CardsRouteWithChildren
   ChooseWalletRoute: typeof ChooseWalletRoute
   ConnectingWalletsRoute: typeof ConnectingWalletsRoute
   DepositRoute: typeof DepositRouteWithChildren
@@ -671,6 +694,13 @@ declare module '@tanstack/react-router' {
       path: '/bet'
       fullPath: '/bet'
       preLoaderRoute: typeof BetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cards': {
+      id: '/cards'
+      path: '/cards'
+      fullPath: '/cards'
+      preLoaderRoute: typeof CardsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/choose-wallet': {
@@ -798,6 +828,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/bet/withdraw'
       preLoaderRoute: typeof BetWithdrawRouteImport
       parentRoute: typeof BetRoute
+    }
+    '/cards/': {
+      id: '/cards/'
+      path: '/'
+      fullPath: '/cards/'
+      preLoaderRoute: typeof CardsIndexRouteImport
+      parentRoute: typeof CardsRoute
     }
     '/deposit/': {
       id: '/deposit/'
@@ -1084,6 +1121,16 @@ const BetRouteChildren: BetRouteChildren = {
 
 const BetRouteWithChildren = BetRoute._addFileChildren(BetRouteChildren)
 
+interface CardsRouteChildren {
+  CardsIndexRoute: typeof CardsIndexRoute
+}
+
+const CardsRouteChildren: CardsRouteChildren = {
+  CardsIndexRoute: CardsIndexRoute,
+}
+
+const CardsRouteWithChildren = CardsRoute._addFileChildren(CardsRouteChildren)
+
 interface DepositRouteChildren {
   DepositMethodRoute: typeof DepositMethodRoute
   DepositNetworkRoute: typeof DepositNetworkRoute
@@ -1197,6 +1244,7 @@ const TokensRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   HomeRoute: HomeRouteWithChildren,
   BetRoute: BetRouteWithChildren,
+  CardsRoute: CardsRouteWithChildren,
   ChooseWalletRoute: ChooseWalletRoute,
   ConnectingWalletsRoute: ConnectingWalletsRoute,
   DepositRoute: DepositRouteWithChildren,

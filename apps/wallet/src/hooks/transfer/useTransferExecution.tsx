@@ -2,6 +2,7 @@ import { Trans } from '@lingui/react/macro';
 import { useNavigate } from '@tanstack/react-router';
 import { useCallback, useRef, useState } from 'react';
 
+import { portfolioAccountLabel } from '#/components/AccountSelectorCard.js';
 import { FundsNotArrivedError } from '#/constants/error.js';
 import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import {
@@ -71,8 +72,9 @@ export function useTransferExecution(context: TransferExecutionContext) {
                 switch (outcome.kind) {
                     case 'done':
                         closeSnackbar(TOAST_ID);
-                        // The next transfer on this pair starts from the token this one spent.
-                        if (getTransferAccountDescriptor(from).isHub && fromToken) {
+                        // The next transfer on this pair starts from the token this one spent, unless
+                        // the leg is still settling (it may yet fail).
+                        if (getTransferAccountDescriptor(from).isHub && fromToken && outcome.leg.status !== 'pending') {
                             store.set(transferTokenAtom(from, to), {
                                 tokenId: fromToken.address,
                                 chainId: fromToken.chainId,
@@ -86,11 +88,19 @@ export function useTransferExecution(context: TransferExecutionContext) {
                         }
                         navigate({ to: SUCCESS_PATH });
                         return;
-                    case 'stopped-after-a':
-                        // A delayed bridge cannot fund leg B; the funds are on their way to the Tokens account.
-                        closeSnackbar(TOAST_ID);
+                    case 'stopped-after-a': {
+                        // A delayed bridge cannot fund leg B; the funds are on their way to the Tokens account,
+                        // so the user has to finish the transfer to the To account once they land.
+                        const toLabel = portfolioAccountLabel(to);
+                        enqueueSuccessMessage(
+                            <Trans>
+                                It will arrive in your Tokens account. Transfer it to your {toLabel} once it lands.
+                            </Trans>,
+                            { toastId: TOAST_ID },
+                        );
                         navigate({ to: SUCCESS_PATH });
                         return;
+                    }
                     case 'b-failed':
                         // The failed hook already toasted its own error. When nothing arrived yet, leg A
                         // still settled, so the funds are on their way to the Tokens account: treat it

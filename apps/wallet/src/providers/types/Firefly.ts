@@ -873,10 +873,14 @@ export interface PerpsWithdrawQuote {
         app?: PerpsWithdrawQuoteFee;
         subsidized?: PerpsWithdrawQuoteFee;
     };
-    /** What the withdraw delivers: `minimumAmount` (raw units, after slippage) or `amountFormatted`. */
+    /**
+     * What the destination receives: `amount` (estimate) and `minimumAmount` (after slippage) in
+     * base units, or `amountFormatted` in decimal units.
+     */
     details?: {
         currencyOut?: {
             currency?: { symbol?: string; decimals?: number };
+            amount?: string;
             amountFormatted?: string;
             minimumAmount?: string;
         };

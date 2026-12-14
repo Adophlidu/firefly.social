@@ -29,6 +29,7 @@ pnpm --filter @dimensiondev/hooks build
 pnpm --filter @dimensiondev/markup build
 pnpm --filter @dimensiondev/perps build
 pnpm --filter @dimensiondev/polymarket build
+pnpm --filter @dimensiondev/renaiss build
 pnpm --filter @dimensiondev/singleton-modal build
 
 # Build workers (depends on the packages built above)

@@ -58,6 +58,12 @@ declare module '*.svg' {
     export default content;
 }
 
+// Static raster imports resolve to Next's image metadata (next-env.d.ts is not in this tsconfig).
+declare module '*.png' {
+    const content: import('next/image.js').StaticImageData;
+    export default content;
+}
+
 declare module '*.css';
 
 declare module '*.svg?url' {

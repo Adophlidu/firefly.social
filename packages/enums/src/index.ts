@@ -307,6 +307,7 @@ export enum PageRoute {
     FireflyHotpot = '/firefly-hotpot',
     PredictionCategory = '/predictions/category',
     Perpetuals = '/perpetuals',
+    Cards = '/cards',
     PrivacyPolicy = '/privacy-policy',
     TermsOfService = '/terms-of-service',
 }
@@ -394,6 +395,7 @@ export enum WalletProfileCategory {
     Transactions = 'transactions',
     Bets = 'bets',
     Prediction = 'prediction',
+    Cards = 'cards',
 }
 
 export type ProfileCategory = FollowCategory | SocialProfileCategory | WalletProfileCategory;

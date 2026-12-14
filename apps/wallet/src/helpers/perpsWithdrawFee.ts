@@ -48,6 +48,21 @@ export function extractPerpsWithdrawFeeUsd(quote: PerpsWithdrawQuote | null | un
 }
 
 /**
+ * The guaranteed minimum a Relay perps-withdraw quote delivers, in human units of the destination
+ * token: `details.currencyOut.minimumAmount` (base units) in `currencyOut.currency.decimals`, else
+ * `fallbackDecimals`. Null when the quote leaves it out (the field is a raw Relay passthrough).
+ */
+export function extractPerpsWithdrawMinReceive(
+    quote: PerpsWithdrawQuote | null | undefined,
+    fallbackDecimals: number,
+): string | null {
+    const currencyOut = quote?.details?.currencyOut;
+    const units = currencyOut?.minimumAmount ?? currencyOut?.amount;
+    if (typeof units !== 'string' || !/^\d+$/.test(units)) return null;
+    return formatUnits(BigInt(units), currencyOut?.currency?.decimals ?? fallbackDecimals);
+}
+
+/**
  * What a Relay perps-withdraw quote delivers, in decimal units of the token it names: the minimum
  * after slippage when the quote has one, otherwise its estimate. Null when the quote names no token
  * or no positive amount, so the page shows no estimate instead of a wrong one.

@@ -12,23 +12,26 @@ import { SubAccountCardsRow } from '#/components/FireflyWallet/SubAccountCardsRo
 import { TotalAssetsCard } from '#/components/FireflyWallet/TotalAssetsCard.js';
 import { normalizeWalletHomeTab, type WalletHomeTab } from '#/components/FireflyWallet/walletHomeTab.js';
 import { UNDERLINE_TAB_ITEM_CLASS_NAME, UNDERLINE_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
+import { isCardsEnabled } from '#/helpers/cards/isCardsEnabled.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 
 /**
  * Firefly Wallets home (FW-8181): aggregated total-assets card, quick actions,
- * sub-account cards and the Crypto/Stocks/Predictions/Perps tabs.
+ * sub-account cards and the Crypto/Stocks/Predictions/Perps/Cards tabs.
  */
 export function FireflyWalletHomePage({ children }: PropsWithChildren) {
     const navigate = useNavigate();
     const { tab } = useSearch({ from: '/_home' });
     const currentTab = normalizeWalletHomeTab(tab);
     const perpsEnabled = envs.external.NEXT_PUBLIC_PERPS_FEATURES === STATUS.Enabled;
+    const cardsEnabled = isCardsEnabled();
 
     const tabs = compact([
         { id: 'crypto', label: <Trans>Crypto</Trans> },
         { id: 'stocks', label: <Trans>Stocks</Trans> },
         { id: 'predictions', label: <Trans>Predictions</Trans> },
         perpsEnabled ? { id: 'perps', label: <Trans>Perps</Trans> } : null,
+        cardsEnabled ? { id: 'cards', label: <Trans>Cards</Trans> } : null,
     ]);
 
     return (
@@ -50,9 +53,10 @@ export function FireflyWalletHomePage({ children }: PropsWithChildren) {
                 }}
                 className="sticky top-0 z-10 mb-2 w-full border-b border-line bg-ui-v2-surface-background px-4"
             >
-                <TabBarList className={cn(UNDERLINE_TAB_LIST_CLASS_NAME, 'w-full')}>
+                {/* Five tabs fit the panel with the tighter Figma gaps (1238:36207); a longer locale scrolls here, not the page. */}
+                <TabBarList className={cn(UNDERLINE_TAB_LIST_CLASS_NAME, 'no-scrollbar -ml-2 -mr-4 overflow-x-auto')}>
                     {tabs.map(({ id, label }) => (
-                        <TabBarItem value={id} key={id} className={UNDERLINE_TAB_ITEM_CLASS_NAME}>
+                        <TabBarItem value={id} key={id} className={cn(UNDERLINE_TAB_ITEM_CLASS_NAME, 'shrink-0 px-2')}>
                             {label}
                         </TabBarItem>
                     ))}

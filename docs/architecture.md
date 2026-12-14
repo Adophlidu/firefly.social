@@ -17,6 +17,7 @@ Layer 0 (base only):
   @dimensiondev/design         — design tokens
   @dimensiondev/md5
   @dimensiondev/perps          — framework-agnostic perps logic shared by web and wallet
+  @dimensiondev/renaiss        — framework-agnostic Renaiss cards logic shared by web and wallet
   @dimensiondev/short-link
   @dimensiondev/telemetry-dictionary — the telemetry event registry shared by the app contract tests
 

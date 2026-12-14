@@ -5,7 +5,7 @@ import { DIRECT_PREDICTIONS_PERPS_MIN_USD, type TransferAccountDescriptor } from
 export const predictionsTransferAccount: TransferAccountDescriptor = {
     id: 'predictions',
     order: 1,
-    defaultRank: 1,
+    defaultRank: 2,
     isEnabled: () => true,
     canWithdrawToEoa: true,
     canDepositFromEoa: true,

@@ -297,10 +297,16 @@ export interface SelectTokenSearch {
     /** Transfer page only: which sub-account's token list to show (predictions is whitelist-filtered). */
     account?: 'tokens' | 'predictions';
     /**
-     * Transfer page only: the pair echoed back to `/transfer` after a pick or a
-     * cancel, so the roundtrip does not reset it (`transferTo` omitted = To
-     * still unchosen).
+     * Transfer page only: the pair and the anchor echoed back to `/transfer` after
+     * a pick or a cancel, so the roundtrip does not reset them (`transferTo`
+     * omitted = To still unchosen).
      */
-    transferFrom?: 'tokens' | 'predictions' | 'perps';
-    transferTo?: 'tokens' | 'predictions' | 'perps';
+    transferFrom?: TransferSearchAccount;
+    transferTo?: TransferSearchAccount;
+    anchor?: 'cards';
+    /** Transfer page only: list EVM tokens only (the destination cannot take a Solana token). */
+    evmOnly?: boolean;
 }
+
+/** The `/transfer` accounts, as the select-token search echoes them. */
+type TransferSearchAccount = 'tokens' | 'predictions' | 'perps' | 'cards';

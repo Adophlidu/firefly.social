@@ -26,5 +26,9 @@ export const imagesConfig: NextConfig['images'] = {
         { hostname: 'assets.coingecko.com' },
         { hostname: 'cdn.simplehash.com' },
         { protocol: 'https', hostname: '*.amazonaws.com' },
+        // Renaiss card renders and pack media (FW-8221)
+        { protocol: 'https', hostname: '*.public.blob.vercel-storage.com' },
+        // Official Renaiss pack renders, not exposed by the API yet (FW-8221)
+        { protocol: 'https', hostname: 'www.renaiss.xyz', pathname: '/pack-renders/**' },
     ],
 };

@@ -113,6 +113,9 @@ const ExternalEnvSchema = z.object({
     NEXT_PUBLIC_FARCASTER_RECOVERY_PHRASE: z.nativeEnum(STATUS).default(STATUS.Enabled),
     NEXT_PUBLIC_X_WEBHOOK_RECEIVER_IDS: z.string().optional(), // comma separated client ids: id1,id2,...
     NEXT_PUBLIC_PERPS_FEATURES: z.nativeEnum(STATUS).default(STATUS.Enabled),
+    NEXT_PUBLIC_CARDS_FEATURES: z.nativeEnum(STATUS).default(STATUS.Disabled),
+    /** Renaiss network every `/v1/renaiss/*` request targets: `mainnet` (BSC 56) or `testnet` (BSC Chapel 97). */
+    NEXT_PUBLIC_RENAISS_NETWORK: z.enum(['mainnet', 'testnet']).default('mainnet'),
 
     // app url scheme
     NEXT_PUBLIC_FIREFLY_DOWNLOAD_LINK: z.string().default('https://5euxu.app.link/PHvNiyVemIb'),
@@ -199,6 +202,8 @@ export const envs = {
         NEXT_PUBLIC_FARCASTER_SIGNUP: process.env.NEXT_PUBLIC_FARCASTER_SIGNUP,
         NEXT_PUBLIC_FARCASTER_RECOVERY_PHRASE: process.env.NEXT_PUBLIC_FARCASTER_RECOVERY_PHRASE,
         NEXT_PUBLIC_X_WEBHOOK_RECEIVER_IDS: process.env.NEXT_PUBLIC_X_WEBHOOK_RECEIVER_IDS,
+        NEXT_PUBLIC_CARDS_FEATURES: process.env.NEXT_PUBLIC_CARDS_FEATURES,
+        NEXT_PUBLIC_RENAISS_NETWORK: process.env.NEXT_PUBLIC_RENAISS_NETWORK,
 
         // app scheme url
         NEXT_PUBLIC_FIREFLY_DOWNLOAD_LINK: process.env.NEXT_PUBLIC_FIREFLY_DOWNLOAD_LINK,

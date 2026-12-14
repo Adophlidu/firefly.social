@@ -23,6 +23,8 @@ const PROXY = '0x00000000000000000000000000000000000000bb';
 const ARB_USDC = '0xaf88d065e77c8cC2239327C5EDb3A432268e5831';
 const BASE_USDC = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
 const POLY_USDCE = '0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174';
+const BSC_USDT = '0x55d398326f99059fF775485246999027B3197955';
+const SAFE = '0x00000000000000000000000000000000000000ff';
 const POLY_USDC = '0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359';
 const POLY_DAI = '0x8f3Cf7ad23Cd3CaDbD9735AFf958023239c6A063';
 const ARB_DAI = '0xDA10009cBd5D07dd0CeCc6364758481a1E35DC3c';
@@ -48,7 +50,8 @@ const W_ARB = whitelistEntry(42161, ARB_USDC, 'USDC');
 const W_POLY = whitelistEntry(137, POLY_USDCE, 'USDC.e');
 
 const mocks = vi.hoisted(() => ({
-    flags: { perps: true },
+    flags: { perps: true, cards: false },
+    cardsCash: '25.678' as string | null,
     navigate: vi.fn(),
     useTokenBalance: vi.fn(),
     useSwapTokenDetail: vi.fn(),
@@ -65,7 +68,7 @@ const mocks = vi.hoisted(() => ({
     withdrawable: '0',
     perpsWithdrawable: '0',
     perpsBlocked: false,
-    perAccount: { tokens: '100', predictions: '0', perps: '0' } as Record<string, string>,
+    perAccount: { tokens: '100', predictions: '0', perps: '0', cards: '0' } as Record<string, string>,
 }));
 
 vi.mock('@dimensiondev/envs/wallet', async (importOriginal) => {
@@ -79,6 +82,19 @@ vi.mock('@dimensiondev/envs/wallet', async (importOriginal) => {
     });
     return { ...actual, envs: { ...actual.envs, external } };
 });
+vi.mock('#/helpers/cards/isCardsEnabled.js', () => ({ isCardsEnabled: () => mocks.flags.cards }));
+vi.mock('#/hooks/cards/useCardsPortfolioValue.js', () => ({
+    useCardsPortfolioValue: () => ({ cash: mocks.cardsCash, isLoading: false }),
+}));
+vi.mock('#/hooks/cards/useRenaissAccount.js', () => ({
+    useRenaissAccount: () => ({ accountAddress: SAFE, isLoading: false }),
+}));
+vi.mock('#/queries/renaiss/getRenaissFundingQueryOptions.js', () => ({
+    getRenaissFundingQueryOptions: () => ({
+        queryKey: ['renaiss-funding-test'],
+        queryFn: async () => ({ chainId: 56, token: { symbol: 'USDT', address: BSC_USDT, decimals: 18 } }),
+    }),
+}));
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
 vi.mock('@dimensiondev/hooks/useDebouncedValue', () => ({ useDebouncedValue: (value: unknown) => value }));
 vi.mock('@dimensiondev/perps-react', () => ({ usePerpsComputedAccountValue: mocks.usePerpsComputedAccountValue }));
@@ -172,6 +188,8 @@ beforeEach(() => {
     root = createRoot(document.createElement('div'));
     window.localStorage.clear();
     mocks.flags.perps = true;
+    mocks.flags.cards = false;
+    mocks.cardsCash = '25.678';
     mocks.whitelist = [W_BASE, W_ARB, W_POLY];
     mocks.walletTokens = [
         { address: ETH, chainId: 1, symbol: 'ETH', balance: '0.2', price: 2500 },
@@ -181,7 +199,7 @@ beforeEach(() => {
     mocks.withdrawable = '7.5';
     mocks.perpsWithdrawable = '20.5';
     mocks.perpsBlocked = false;
-    mocks.perAccount = { tokens: '100', predictions: '0', perps: '0' };
+    mocks.perAccount = { tokens: '100', predictions: '0', perps: '0', cards: '0' };
     mocks.getUserTokenBalancesMultiChain.mockImplementation(
         async () => new Map([[ME.toLowerCase(), mocks.walletTokens]]),
     );
@@ -837,6 +855,186 @@ describe('useTransferFlow — From Perps', () => {
         await render({ from: 'perps', to: 'tokens' });
         await type('5');
         expect(result.validation).toBe('route-unavailable');
+    });
+});
+
+describe('useTransferFlow — From Cards (FW-8222)', () => {
+    beforeEach(() => {
+        mocks.flags.cards = true;
+    });
+
+    it('Cards → Tokens: the Renaiss USDT, USD mode, the cash cut to cents, free fee, $1 minimum', async () => {
+        await render({ from: 'cards', to: 'tokens' });
+
+        expect(result.fromToken).toEqual({
+            key: `cards-56-${BSC_USDT}`,
+            symbol: 'TKN',
+            name: 'Detail name',
+            logoUrl: 'detail.png',
+            chainId: 56,
+        });
+        expect(result.availableUsd).toBe(25.67);
+        expect(result.fee).toBe('free');
+        expect(result.minUsd).toBe(1);
+        expect(result.isTokenAmountMode).toBe(false);
+        expect(result.canPickFromToken).toBe(false);
+        // D-cards-composites: Predictions and Perps pair with Cards through Tokens.
+        expect(result.toCandidates).toEqual(['tokens', 'predictions', 'perps']);
+        await type('25.68');
+        expect(result.validation).toBe('insufficient-balance');
+    });
+
+    it('Perps → Cards previews what leg B deposits: the withdraw quote minimum in BSC USDT, not the typed USD', async () => {
+        mocks.perpsWithdrawQuote.mockResolvedValue({
+            fees: { gas: { amountUsd: '0.1' } },
+            details: { currencyOut: { minimumAmount: '1890000000000000000', currency: { decimals: 18 } } },
+        });
+        await render({ from: 'perps', to: 'cards' });
+        await type('2');
+
+        expect(result.fee).toEqual({ usd: 0.1 });
+        expect(result.receive).toEqual({ amount: '1.89', symbol: 'USDT' });
+    });
+
+    it('Perps → Tokens keeps the typed USD as the receive (no composite)', async () => {
+        await render({ from: 'perps', to: 'tokens' });
+        await type('5');
+        expect(result.receive).toBeUndefined();
+    });
+
+    it('the To caption of Cards is its cash; other accounts leave it to the portfolio value', async () => {
+        await render({ from: 'tokens', to: 'cards' });
+        expect(result.toBalanceUsd).toBe(25.67);
+
+        await render({ from: 'cards', to: 'tokens' });
+        expect(result.toBalanceUsd).toBeUndefined();
+    });
+
+    // D-tokens-to-cards-token (2026-10-09): replaces the locked Renaiss USDT typed in USD.
+    it('Tokens → Cards: EVM tokens only, BSC preferred, token-amount mode, picker, balance × price', async () => {
+        mocks.walletTokens = [
+            ...mocks.walletTokens,
+            { address: BSC_USDT, chainId: 56, symbol: 'USDT', balance: '3', price: 1 },
+        ];
+        await render({ from: 'tokens', to: 'cards' });
+
+        // The supported chains without Solana; BSC is already one of them.
+        expect(mocks.getUserTokenBalancesMultiChain).toHaveBeenCalledWith([ME], [1, 56, 137, 8453, 42161, 10]);
+        expect(mocks.useTokenBalance).toHaveBeenLastCalledWith(
+            expect.objectContaining({ walletAddress: ME, address: BSC_USDT, chainId: 56 }),
+        );
+        expect(result.fromToken).toMatchObject({ key: BSC_USDT, chainId: 56 });
+        expect(result.availableUsd).toBeCloseTo(24.698);
+        expect(result.isTokenAmountMode).toBe(true);
+        expect(result.canPickFromToken).toBe(true);
+        expect(result.fee).toBe('loading');
+        expect(result.minUsd).toBe(1);
+        expect(lastExecutionContext()).toMatchObject({
+            pair: { from: 'tokens', to: 'cards' },
+            fromToken: expect.objectContaining({ address: BSC_USDT, chainId: 56 }),
+        });
+    });
+
+    it('Tokens → Cards without BSC holdings falls back to the highest-USD stablecoin', async () => {
+        await render({ from: 'tokens', to: 'cards' });
+
+        expect(result.fromToken).toMatchObject({ key: BASE_USDC, chainId: 8453 });
+    });
+
+    it('Tokens → Cards spends a token picked in the selector', async () => {
+        await render({ from: 'tokens', to: 'cards', address: ETH, chainId: 1 });
+
+        expect(mocks.getUserTokenBalancesMultiChain).not.toHaveBeenCalled();
+        expect(result.fromToken).toMatchObject({ key: ETH, symbol: 'ETH', chainId: 1 });
+        await type('5');
+        expect(result.amountUsd).toBe(10);
+        expect(result.validation).toBeNull();
+        expect(lastExecutionContext()).toMatchObject({
+            amount: '5',
+            fromToken: expect.objectContaining({ address: ETH, chainId: 1 }),
+        });
+    });
+
+    it('setTo carries the Tokens pick out of Tokens → Cards', async () => {
+        await render({ from: 'tokens', to: 'cards', address: ETH, chainId: 1 });
+        act(() => result.setTo('predictions'));
+        expect(mocks.navigate).toHaveBeenCalledWith({
+            to: '/transfer',
+            search: { from: 'tokens', to: 'predictions', address: ETH, chainId: 1 },
+            replace: true,
+        });
+    });
+
+    it('with no To: the Cards token, the $1 minimum, Tokens, Predictions and Perps on the To side', async () => {
+        await render({ from: 'cards' });
+
+        expect(result.pair).toEqual({ from: 'cards', to: null });
+        expect(result.fromToken).toMatchObject({ chainId: 56 });
+        expect(result.minUsd).toBe(1);
+        expect(result.toCandidates).toEqual(['tokens', 'predictions', 'perps']);
+    });
+
+    it.each([
+        [{ from: 'tokens', to: 'predictions' }, ['tokens', 'perps', 'cards'], ['predictions', 'perps', 'cards']],
+        [{ from: 'tokens' }, ['tokens', 'predictions', 'perps', 'cards'], ['predictions', 'perps', 'cards']],
+        [{ from: 'predictions', to: 'tokens' }, ['predictions', 'perps', 'cards'], ['tokens', 'perps', 'cards']],
+        [{ from: 'perps', to: 'predictions' }, ['tokens', 'perps', 'cards'], ['tokens', 'predictions', 'cards']],
+        [{ from: 'cards', to: 'tokens' }, ['predictions', 'perps', 'cards'], ['tokens', 'predictions', 'perps']],
+    ] as Array<[TransferSearch, string[], string[]]>)(
+        'unanchored %j: from %j, to %j',
+        async (search, fromCandidates, toCandidates) => {
+            await render(search);
+            expect(result.anchor).toBeUndefined();
+            expect(result.fromCandidates).toEqual(fromCandidates);
+            expect(result.toCandidates).toEqual(toCandidates);
+        },
+    );
+
+    it('anchored on Cards: its peers and Cards on both sides, whatever the pair', async () => {
+        const all = ['tokens', 'predictions', 'perps', 'cards'];
+        await render({ from: 'tokens', to: 'cards', anchor: 'cards' });
+        expect(result.fromCandidates).toEqual(all);
+        expect(result.toCandidates).toEqual(all);
+
+        await render({ from: 'tokens', anchor: 'cards' });
+        expect(result.fromCandidates).toEqual(all);
+        expect(result.toCandidates).toEqual(all);
+    });
+});
+
+describe('useTransferFlow — Cards flag off', () => {
+    it('drops Cards from the candidates', async () => {
+        await render({ from: 'tokens', to: 'predictions' });
+
+        expect(result.fromCandidates).toEqual(['tokens', 'perps']);
+        expect(result.toCandidates).toEqual(['predictions', 'perps']);
+    });
+
+    it('a Cards From falls back to the home default and drops To', async () => {
+        await render({ from: 'cards', to: 'tokens' });
+
+        expect(result.pair).toEqual({ from: 'tokens', to: null });
+        expect(result.fromToken).toMatchObject({ key: BASE_USDC });
+    });
+
+    it('a Cards To is dropped', async () => {
+        await render({ from: 'tokens', to: 'cards' });
+
+        expect(result.pair).toEqual({ from: 'tokens', to: null });
+        expect(result.canPickFromToken).toBe(true);
+    });
+
+    it('drops the Cards anchor', async () => {
+        await render({ from: 'tokens', anchor: 'cards' });
+
+        expect(result.anchor).toBeUndefined();
+        expect(result.fromCandidates).toEqual(['tokens', 'predictions', 'perps']);
+    });
+
+    it('the home default ignores the Cards value', async () => {
+        mocks.perAccount = { tokens: '1', predictions: '2', perps: '0', cards: '500' };
+        await render({});
+        expect(result.pair).toEqual({ from: 'predictions', to: null });
     });
 });
 

@@ -78,6 +78,9 @@ msgstr "查看订单"
 msgid "Trading crypto and stock assets"
 msgstr "交易加密与股票资产"
 
+msgid "No more activity"
+msgstr "没有更多记录"
+
 msgid "AHR999 Indicator"
 msgstr "AHR999 指标"
 
@@ -101,6 +104,9 @@ msgstr "审核类型化数据请求"
 msgid "News Headlines"
 msgstr "新闻头条"
 
+msgid "Instant Price"
+msgstr "即时价格"
+
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid 收取固定的 {EXECUTION_FEE} USDC 提现手续费，用于支付 Arbitrum 网络的 Gas 费用。"
 
@@ -115,6 +121,9 @@ msgstr "程序"
 
 msgid "Making 1 Etherscan request"
 msgstr "正在发起 1 次 Etherscan 请求"
+
+msgid "Setting up your Cards account is taking longer than expected. Please try again in a few minutes."
+msgstr "Cards 账户的创建耗时超出预期，请几分钟后再试。"
 
 msgid "Thu"
 msgstr "四"
@@ -174,6 +183,9 @@ msgstr "加载这个钱包失败"
 
 msgid "Failed to disable authentication"
 msgstr "禁用身份验证失败"
+
+msgid "Accept buyback for {instantPrice}"
+msgstr "以 {instantPrice} 接受回购"
 
 msgid "Crypto"
 msgstr "加密货币"
@@ -263,6 +275,9 @@ msgstr "最低 {MINIMUM_WITHDRAWAL} USDC"
 msgid "Previous month"
 msgstr "上个月"
 
+msgid "A Cards withdrawal is already in progress."
+msgstr "已有一笔 Cards 提现正在处理中。"
+
 msgid "FDV"
 msgstr "FDV"
 
@@ -301,6 +316,9 @@ msgstr "查看投票"
 
 msgid "Free"
 msgstr "免费"
+
+msgid "Gacha"
+msgstr "抽卡"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
@@ -902,6 +920,9 @@ msgstr "在新标签页中打开"
 msgid "Connection taking longer than expected"
 msgstr "连接时间较长，请稍候"
 
+msgid "{name}-Tier"
+msgstr "{name} 级"
+
 msgid "Extreme greed"
 msgstr "极度贪婪"
 
@@ -923,8 +944,14 @@ msgstr "已使用 {count} 个工具"
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "订单将在下一个美东时间午夜 12 点到期({dayEtDateText})。"
 
+msgid "Unable to create your Cards account. Please try again."
+msgstr "无法创建你的 Cards 账户，请重试。"
+
 msgid "Derivatives"
 msgstr "衍生品"
+
+msgid "No activity yet"
+msgstr "这里空空如也"
 
 msgid "User Name is not available"
 msgstr "用户名不可用"
@@ -1078,6 +1105,9 @@ msgstr "正在编辑 1 个文件"
 msgid "Fund via Firefly Wallet"
 msgstr "通过 Firefly 钱包充值"
 
+msgid "The value this collectible's buyback offer is calculated from. It is fixed when the set is formed and does not change for the set's lifetime. It can be higher or lower than the collectible's current FMV."
+msgstr "该藏品回购报价的计算基准值。它在卡组形成时固定，在卡组存续期间不会改变，可能高于或低于该藏品当前的 FMV。"
+
 msgid "or"
 msgstr "或"
 
@@ -1111,6 +1141,9 @@ msgstr "DeFiUnited 支持者"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Cards"
+msgstr "Cards"
+
 msgid "Recent"
 msgstr "最近"
 
@@ -1122,6 +1155,9 @@ msgstr "暂停视频"
 
 msgid "Cross"
 msgstr "全仓"
+
+msgid "This can take a few minutes."
+msgstr "这可能需要几分钟。"
 
 msgid "Size"
 msgstr "数量"
@@ -1279,6 +1315,9 @@ msgstr "提现的资金尚未到达您的钱包。"
 msgid "to"
 msgstr "至"
 
+msgid "Collections"
+msgstr "收藏"
+
 msgid "Done"
 msgstr "完成"
 
@@ -1322,6 +1361,9 @@ msgstr "当前订单"
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "授权 {who} 支出无限量的 {0}"
 
+msgid "View transaction"
+msgstr "查看交易"
+
 msgid "Ports {list} · {path}"
 msgstr "端口 {list} · {path}"
 
@@ -1333,6 +1375,9 @@ msgstr "减仓"
 
 msgid "Loading {count} skills"
 msgstr "正在加载 {count} 个技能"
+
+msgid "Pull"
+msgstr "Pull"
 
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>待释放</1>"
@@ -1369,6 +1414,9 @@ msgstr "从"
 msgid "Rejected"
 msgstr "已拒绝"
 
+msgid "BBBV"
+msgstr "BBBV"
+
 msgid "Order placed"
 msgstr "下单成功"
 
@@ -1398,6 +1446,9 @@ msgstr "编辑"
 
 msgid "Connect OKX"
 msgstr "连接 OKX"
+
+msgid "Still processing. Your balance will update once it settles."
+msgstr "仍在处理中，结算后余额会自动更新。"
 
 msgid "Installed"
 msgstr "已安装"
@@ -1490,8 +1541,14 @@ msgstr "至少收到"
 msgid "Unable to open this market."
 msgstr "无法打开该市场。"
 
+msgid "From {address}"
+msgstr "来自 {address}"
+
 msgid "Unified Account required"
 msgstr "需要使用统一账户"
+
+msgid "Cards Account"
+msgstr "Cards 账户"
 
 msgid "Show more"
 msgstr "显示更多"
@@ -1633,8 +1690,14 @@ msgstr "从"
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 截止"
 
+msgid "Your Cards account is not ready yet."
+msgstr "你的 Cards 账户尚未就绪。"
+
 msgid "Set PIN Code"
 msgstr "设置 PIN 码"
+
+msgid "Rip card packs on Renaiss"
+msgstr "在 Renaiss 开卡包"
 
 msgid "Failed to copy image. Please try again later."
 msgstr "复制图片失败。请稍后重试。"
@@ -1683,6 +1746,12 @@ msgstr "换行"
 msgid "Same prices and liquidity as the official app."
 msgstr "价格和深度与官方应用一致。"
 
+msgid "Buy Back"
+msgstr "Buy Back"
+
+msgid "Limited"
+msgstr "限量"
+
 msgid "New chat"
 msgstr "新对话"
 
@@ -1697,11 +1766,17 @@ msgid "# result for {query}"
 msgid_plural "# results for {query}"
 msgstr[0] "# 条结果：{query}"
 
+msgid "Buy back offer has expired."
+msgstr "回购报价已过期。"
+
 msgid "Checking the amount that arrived..."
 msgstr "正在核对到账金额..."
 
 msgid "High effort"
 msgstr "深度思考"
+
+msgid "To {address}"
+msgstr "转至 {address}"
 
 msgid "Claim"
 msgstr "领取"
@@ -1800,6 +1875,9 @@ msgstr "Gas 费不足"
 msgid "Bad response"
 msgstr "回答不佳"
 
+msgid "Cards account"
+msgstr "Cards 账户"
+
 msgid "Blockscout Transaction"
 msgstr "Blockscout 交易"
 
@@ -1829,6 +1907,9 @@ msgstr[0] "# 条结果：{label}"
 msgid "Reply"
 msgstr "回复"
 
+msgid "Infinite"
+msgstr "无限"
+
 msgid "Enter an amount"
 msgstr "输入金额"
 
@@ -1842,6 +1923,9 @@ msgstr "亏损 {0}"
 
 msgid "Connect"
 msgstr "连接"
+
+msgid "What is BBBV?"
+msgstr "什么是 BBBV？"
 
 msgid "Take Profit Market"
 msgstr "止盈市价"
@@ -1919,6 +2003,9 @@ msgstr "操作已提交。"
 
 msgid "Enter no more than 2 decimal places"
 msgstr "最多输入2位小数"
+
+msgid "BBBV <0>{value}</0>"
+msgstr "BBBV <0>{value}</0>"
 
 msgid "Failed to enable Auto Redeem"
 msgstr "开启自动兑付失败"
@@ -2073,6 +2160,9 @@ msgstr "获取关注者"
 
 msgid "Deposit"
 msgstr "充值"
+
+msgid "From Tokens Account"
+msgstr "来自代币账户"
 
 msgid "Margin cannot be removed from this market"
 msgstr "无法从该市场移除保证金"
@@ -2261,6 +2351,9 @@ msgstr "EVM 交易救援"
 msgid "Sign this message with your Firefly {chain} wallet?"
 msgstr "使用你的 Firefly {chain} 钱包签署此消息？"
 
+msgid "Sold for {amount}"
+msgstr "已以 {amount} 售出"
+
 #. placeholder {0}: classified.chainName
 msgid "{0} (testnet — no real value)"
 msgstr "{0}（测试网 — 无实际价值）"
@@ -2324,6 +2417,9 @@ msgstr "选择网络"
 
 msgid "Confirm new PIN"
 msgstr "确认新 PIN 码"
+
+msgid "Your wallet is not ready yet."
+msgstr "你的钱包尚未就绪。"
 
 msgid "Activity Rewards"
 msgstr "活动奖励"
@@ -2395,6 +2491,9 @@ msgstr "还差 {0} 才能下这笔订单。"
 msgid "Are you sure you want to disable Auto Redeem? You will need to manually claim winnings and close resolved markets."
 msgstr "确定要关闭自动兑付吗？关闭后，您需要手动领取中奖收益并关闭已结算的市场。"
 
+msgid "Sending from your Cards account…"
+msgstr "正在从 Cards 账户发送…"
+
 msgid "Some token data could not be loaded."
 msgstr "部分代币数据无法加载。"
 
@@ -2464,11 +2563,17 @@ msgstr "关于此图表"
 msgid "No chats yet"
 msgstr "暂无对话"
 
+msgid "Cash:"
+msgstr "现金："
+
 msgid "Custom Allowance"
 msgstr "自定义额度"
 
 msgid "Failed to add funds."
 msgstr "充值失败。"
+
+msgid "The buyback price has changed. Please check the new offer."
+msgstr "回购价格已变化，请查看新的报价。"
 
 msgid "Transfer completed."
 msgstr "转账已完成。"
@@ -2723,9 +2828,9 @@ msgstr "平仓止盈/止损的数量无法修改。"
 msgid "Cancel all orders"
 msgstr "取消所有订单"
 
+#. placeholder {0}: MIN_CARDS_SEND_USD.toFixed(2)
 #. placeholder {0}: MIN_ISOLATED_MARGIN_ADJUST_USD.toFixed(2)
 #. placeholder {0}: minCheckoutUsd.toFixed(2)
-#. placeholder {0}: minUsd.toFixed(2)
 msgid "Minimum ${0}"
 msgstr "最低 ${0}"
 
@@ -2776,6 +2881,9 @@ msgstr "EVM RPC"
 
 msgid "Open Interest"
 msgstr "未平仓权益"
+
+msgid "It will arrive in your Tokens account. Transfer it to your {toLabel} once it lands."
+msgstr "资金将到达 Tokens 账户，到账后请再转入{toLabel}。"
 
 msgid "Making 1 trade lookup"
 msgstr "正在查询 1 次交易数据"
@@ -2849,6 +2957,9 @@ msgstr "止损"
 msgid "Est. Liquidation"
 msgstr "预计强平"
 
+msgid "Expires in: <0>{text}</0>"
+msgstr "剩余时间：<0>{text}</0>"
+
 msgid "Restricted Region"
 msgstr "受限地区"
 
@@ -2866,6 +2977,9 @@ msgstr "已兑换"
 
 msgid "PIN is too weak. Avoid sequential digits."
 msgstr "PIN 码太弱。请避免使用连续数字。"
+
+msgid "To Tokens Account"
+msgstr "转至代币账户"
 
 msgid "24h Vol"
 msgstr "24 小时交易量"
@@ -2893,6 +3007,9 @@ msgstr "读取文件"
 
 msgid "Execution fee"
 msgstr "执行费用"
+
+msgid "Failed to load your cards"
+msgstr "加载卡片失败"
 
 msgid "Unwrap"
 msgstr "不换行"
@@ -2926,6 +3043,9 @@ msgstr "下单卖出失败。"
 
 msgid "User rejected"
 msgstr "用户已拒绝交易"
+
+msgid "Daily withdrawal limit reached. Contact Firefly Support for help."
+msgstr "今日提款次数已达上限，如需帮助请联系 Firefly 客服"
 
 msgid "Edit 1 file"
 msgstr "编辑了 1 个文件"
@@ -3200,6 +3320,9 @@ msgstr "取消订单"
 msgid "Deposit via QR code"
 msgstr "通过二维码充值"
 
+msgid "Withdrawal limit reached"
+msgstr "提款次数已达上限"
+
 msgid "Prediction Categories"
 msgstr "预测分类"
 
@@ -3269,6 +3392,9 @@ msgstr "预计收到"
 
 msgid "Signing In"
 msgstr "登录中"
+
+msgid "Unknown card"
+msgstr "未知卡片"
 
 msgid "Remove attachment"
 msgstr "移除附件"
@@ -3352,6 +3478,9 @@ msgstr "连接钱包"
 msgid "Good response"
 msgstr "回答很好"
 
+msgid "You can’t withdraw to your Cards account itself."
+msgstr "不能提现到 Cards 账户本身。"
+
 msgid "Binance BTC Long/Short Ratio (12h)"
 msgstr "Binance BTC 多空比（12 小时）"
 
@@ -3386,7 +3515,7 @@ msgstr "情绪"
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "这是无限额授权。在撤销之前，{0} 可以随时将此代币转出钱包，无需进一步确认。"
 
-#. placeholder {0}: flow.to ? formatPortfolioUSD(perAccount[flow.to] ?? 0) : '-'
+#. placeholder {0}: flow.to ? formatPortfolioUSD(flow.toBalanceUsd ?? perAccount[flow.to] ?? 0) : '-'
 msgid "Balance: {0}"
 msgstr "余额：{0}"
 
@@ -3422,6 +3551,9 @@ msgstr "至少输入 {minimumAmount}"
 
 msgid "Good Till Canceled"
 msgstr "取消前有效"
+
+msgid "Setting up your Cards account…"
+msgstr "正在创建 Cards 账户…"
 
 msgid "Flows"
 msgstr "资金流"
@@ -3459,6 +3591,9 @@ msgstr "{displayName} 授权已超时。"
 msgid "Failed to search"
 msgstr "搜索失败"
 
+msgid "Buyback Base Value"
+msgstr "回购基准价值"
+
 msgid "Select Token"
 msgstr "选择代币"
 
@@ -3490,6 +3625,7 @@ msgstr "代币"
 msgid "Your tokens"
 msgstr "您的代币资产"
 
+#. placeholder {0}: formatPortfolioUSD(availableUsd)
 #. placeholder {0}: formatPortfolioUSD(flow.availableUsd ?? 0)
 #. placeholder {0}: formatPortfolioUSD(quote.availableUsd ?? 0)
 msgid "Available: {0}"
@@ -3500,6 +3636,9 @@ msgstr "触发条件"
 
 msgid "Please enter a valid email address."
 msgstr "请输入有效的邮箱地址。"
+
+msgid "You have no cards yet"
+msgstr "你还没有卡片"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "一个账户畅享帖子、代币、DAO 和预测"
@@ -3530,6 +3669,9 @@ msgstr "Polymarket 交易者详情"
 msgid "Predictions Account"
 msgstr "预测市场账户"
 
+msgid "Failed to load the history"
+msgstr "加载记录失败"
+
 msgid "Reset PIN Code"
 msgstr "重置 PIN 码"
 
@@ -3548,6 +3690,9 @@ msgstr "Firefly 合约仅支持统一账户。切换后，你的现货余额可�
 msgid "Close all"
 msgstr "全部平仓"
 
+msgid "Transfer failed."
+msgstr "划转失败。"
+
 msgid "Partly"
 msgstr "部分"
 
@@ -3556,6 +3701,9 @@ msgstr "该市场可能已被移除或链接失效。"
 
 msgid "Followers"
 msgstr "关注者"
+
+msgid "A Cards deposit is already in progress."
+msgstr "已有一笔 Cards 充值正在处理中。"
 
 msgid "Current Margin"
 msgstr "当前保证金"
@@ -3693,6 +3841,9 @@ msgstr "正在关注"
 msgid "{displayName} connected."
 msgstr "{displayName} 已连接。"
 
+msgid "Transferring to your Cards account..."
+msgstr "正在划转到 Cards 账户..."
+
 msgid "Switch between USD and token amount"
 msgstr "在美元和代币金额之间切换"
 
@@ -3726,6 +3877,9 @@ msgstr "已加载 1 个技能"
 msgid "Enter Amount"
 msgstr "输入金额"
 
+msgid "{percent} Community Offer"
+msgstr "{percent} 社区报价"
+
 msgid "Search..."
 msgstr "搜索…"
 
@@ -3749,6 +3903,9 @@ msgstr "交易已完成！"
 
 msgid "Limit"
 msgstr "限价"
+
+msgid "Withdrawals left today"
+msgstr "今日剩余提款次数"
 
 msgid "Position settings updated."
 msgstr "持仓设置已更新。"
@@ -3786,6 +3943,9 @@ msgstr "小时"
 msgid "There are no positions to close."
 msgstr "当前没有可平仓的仓位。"
 
+msgid "Open Telegram"
+msgstr "打开 Telegram"
+
 msgid "Close"
 msgstr "关闭"
 
@@ -3807,6 +3967,9 @@ msgstr "正在运行 {count} 条命令"
 
 msgid "Security & Privacy"
 msgstr "安全与隐私"
+
+msgid "Unable to load your Cards account."
+msgstr "无法加载你的 Cards 账户。"
 
 msgid "Checking account mode…"
 msgstr "正在检查账户模式…"
@@ -3839,6 +4002,12 @@ msgstr "取消视频静音"
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} 回复"
+
+msgid "Connect to create your Cards account and start ripping packs."
+msgstr "连接以创建你的 Cards 账户，开始拆包抽卡。"
+
+msgid "Accept for {instantPrice}"
+msgstr "以 {instantPrice} 接受"
 
 msgid "Maint. Margin"
 msgstr "维持保证金"

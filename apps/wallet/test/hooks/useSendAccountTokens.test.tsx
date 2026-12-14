@@ -57,6 +57,22 @@ vi.mock('#/hooks/useMultiChainTokens.js', () => ({
 }));
 const getPolymarketWithdrawSupportedTokens = vi.hoisted(() => vi.fn());
 
+const cards = vi.hoisted(() => ({
+    network: 'mainnet' as 'mainnet' | 'testnet',
+    funding: {
+        chainId: 56,
+        chainName: 'BNB Chain',
+        token: { address: '0x55d398326f99059fF775485246999027B3197955', symbol: 'USDT', decimals: 18 },
+    },
+}));
+vi.mock('#/constants/cards.js', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('#/constants/cards.js')>()),
+    get RENAISS_NETWORK() {
+        return cards.network;
+    },
+}));
+vi.mock('#/hooks/cards/useRenaissAccount.js', () => ({ useRenaissAccount: () => ({ accountAddress: '0xhosted' }) }));
+vi.mock('#/providers/renaiss/renaissApi.js', () => ({ getRenaissFunding: vi.fn(async () => cards.funding) }));
 vi.mock('#/store/fireflyEndpoint.js', () => ({
     getFireflyEndpoint: () => ({ getPolymarketWithdrawSupportedTokens }),
 }));
@@ -142,6 +158,32 @@ describe('useSendAccountTokens', () => {
         await mount('perps');
 
         expect(result.data).toEqual([]);
+    });
+
+    it('lists the Cards USDT first, then the relay whitelist, native tokens included (FW-8222)', async () => {
+        cards.network = 'mainnet';
+        getPolymarketWithdrawSupportedTokens.mockResolvedValue([
+            ...WHITELIST,
+            { ...WHITELIST[0], token_address: '0x0000000000000000000000000000000000000000', token_symbol: 'POL' },
+        ]);
+        await mount('cards');
+
+        expect(result.data.map((token) => [token.chainId, token.symbol])).toEqual([
+            [56, 'USDT'],
+            [137, 'USDC'],
+            [101, 'USDC'],
+            [137, 'POL'],
+        ]);
+        expect(result.data[0]).toMatchObject({ id: '0x55d398326f99059fF775485246999027B3197955', decimals: 18 });
+    });
+
+    it('lists only the Cards USDT on testnet, where nothing relays', async () => {
+        cards.network = 'testnet';
+        await mount('cards');
+
+        expect(result.data.map((token) => token.symbol)).toEqual(['USDT']);
+        expect(getPolymarketWithdrawSupportedTokens).not.toHaveBeenCalled();
+        cards.network = 'mainnet';
     });
 
     it('keeps listing the holdings for the tokens account', async () => {

@@ -5,6 +5,8 @@ import { useQuery } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
 
 import { InvalidPolymarketAccountError } from '#/constants/error.js';
+import { isCardsEnabled } from '#/helpers/cards/isCardsEnabled.js';
+import { useCardsPortfolioValue } from '#/hooks/cards/useCardsPortfolioValue.js';
 import { useCachedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { usePolymarketBalance } from '#/hooks/usePolymarketBalance.js';
 import { useTotalBalance } from '#/hooks/useTotalBalance.js';
@@ -17,6 +19,7 @@ export interface TotalPortfolioValue {
         tokens: string;
         predictions: string;
         perps: string;
+        cards: string;
     };
     /** Transferable/withdrawable USD per account (excludes locked positions and margin in use). */
     withdrawable: {
@@ -31,18 +34,21 @@ export interface TotalPortfolioValue {
         tokens: boolean;
         predictions: boolean;
         perps: boolean;
+        cards: boolean;
     };
     /** Per-account fetch error, so failed requests never masquerade as a $0 balance. */
     hasError: {
         tokens: boolean;
         predictions: boolean;
         perps: boolean;
+        cards: boolean;
     };
     /** Accounts not opened yet render a plus affordance instead of a value. */
     activated: {
         tokens: boolean;
         predictions: boolean;
         perps: boolean;
+        cards: boolean;
     };
 }
 
@@ -76,18 +82,26 @@ export function useTotalPortfolioValue(): TotalPortfolioValue {
         enabled: perpsEnabled && Boolean(evmAddress),
     });
 
+    // Cards (FW-8222): cash + the card value that loaded (a failed card list counts as 0); unknown
+    // (loading, or funding failed) counts as 0 so it never blocks the total. The hook's queries are
+    // disabled while the flag is off.
+    const cardsEnabled = isCardsEnabled();
+    const cardsValue = useCardsPortfolioValue();
+    const cardsBalance = cardsEnabled && cardsValue.portfolio ? cardsValue.portfolio.toFixed() : ZERO;
+
     const perpsBalance = perpsEnabled && accountValue ? String(accountValue) : ZERO;
     const perAccount = {
         tokens: tokensBalance ?? ZERO,
         predictions: proxyAddress ? predictionsBalance : ZERO,
         perps: perpsBalance,
+        cards: cardsBalance,
     };
     const withdrawable = {
         tokens: tokensBalance ?? ZERO,
         predictions: proxyAddress ? predictionsAvailable : ZERO,
         perps: perpsEnabled && perpsWithdrawable ? String(perpsWithdrawable) : ZERO,
     };
-    const total = [perAccount.tokens, perAccount.predictions, perAccount.perps].reduce(
+    const total = [perAccount.tokens, perAccount.predictions, perAccount.perps, perAccount.cards].reduce(
         (acc, value) => acc.plus(value ?? 0),
         BigNumber(0),
     );
@@ -97,6 +111,7 @@ export function useTotalPortfolioValue(): TotalPortfolioValue {
         tokens: !isPrivyReady || isLoadingTokens,
         predictions: isLoadingAccount || isLoadingPredictions,
         perps: perpsEnabled && (isLoadingAddresses || (Boolean(evmAddress) && isLoadingPerps)),
+        cards: cardsEnabled && cardsValue.isLoading,
     };
 
     const hasError = {
@@ -109,13 +124,16 @@ export function useTotalPortfolioValue(): TotalPortfolioValue {
             Boolean(evmAddress) &&
             !isLoadingPerps &&
             (Boolean(perpsError) || accountValue === undefined),
+        // The cash is unknown once the funding request failed; a failed card list only makes the
+        // value partial.
+        cards: cardsEnabled && !cardsValue.isLoading && cardsValue.portfolio === null,
     };
 
     return {
         total: total.toString(),
         perAccount,
         withdrawable,
-        isLoading: loading.tokens || loading.predictions || loading.perps,
+        isLoading: loading.tokens || loading.predictions || loading.perps || loading.cards,
         loading,
         hasError,
         activated: {
@@ -124,6 +142,7 @@ export function useTotalPortfolioValue(): TotalPortfolioValue {
             tokens: Boolean(evmAddress || solanaAddress),
             predictions: Boolean(proxyAddress),
             perps: perpsEnabled && Boolean(accountValue),
+            cards: cardsEnabled && cardsValue.hasAccount,
         },
     };
 }

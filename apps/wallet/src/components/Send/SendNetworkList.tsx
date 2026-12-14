@@ -31,7 +31,9 @@ export const SendNetworkList = memo(function SendNetworkList({
 
     const keywordLower = keyword.trim().toLowerCase();
     const filtered = keywordLower
-        ? variants.filter((variant) => sendChainName(variant.chainId).toLowerCase().includes(keywordLower))
+        ? variants.filter((variant) =>
+              sendChainName(variant.chainId, variant.chain).toLowerCase().includes(keywordLower),
+          )
         : variants;
 
     return (
@@ -57,7 +59,7 @@ export const SendNetworkList = memo(function SendNetworkList({
                         >
                             <ChainIcon chainId={variant.chainId} icon={variant.chainLogoUrl} size={40} />
                             <span className="min-w-0 flex-1 truncate text-medium font-semibold leading-[22px] text-ui-v2-text-primary">
-                                {sendChainName(variant.chainId)}
+                                {sendChainName(variant.chainId, variant.chain)}
                             </span>
                             {showBalances ? (
                                 <span className="flex shrink-0 flex-col items-end">

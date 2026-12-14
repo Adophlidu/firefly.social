@@ -13,6 +13,7 @@ export function handleDisabledRoutes(request: NextRequest) {
         // loads alike.
         (!isDmEnabled && pathname === '/messages') ||
         (!FEATURE_FLAGS.perpetuals && (pathname === '/perpetuals' || pathname.startsWith('/perpetuals/'))) ||
+        (!FEATURE_FLAGS.cards && (pathname === '/cards' || pathname.startsWith('/cards/'))) ||
         (envs.external.NEXT_PUBLIC_CHAT !== STATUS.Enabled &&
             (pathname === '/chat' || pathname.startsWith('/chat/'))) ||
         // The /dm-iframe rewrite points at firefly-social-dm.firefly.social;

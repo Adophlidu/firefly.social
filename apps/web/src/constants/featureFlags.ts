@@ -8,6 +8,7 @@ export const FEATURE_FLAGS = {
     // Reserved Group Chat floating dock slot & mini-panel.
     groupChat: envs.external.NEXT_PUBLIC_GROUP_CHAT === STATUS.Enabled,
     perpetuals: envs.external.NEXT_PUBLIC_PERPS_FEATURES === STATUS.Enabled,
+    cards: envs.external.NEXT_PUBLIC_CARDS_FEATURES === STATUS.Enabled,
     // Sign in or bind a Farcaster account by entering its recovery phrase.
     farcasterRecoveryPhrase: envs.external.NEXT_PUBLIC_FARCASTER_RECOVERY_PHRASE === STATUS.Enabled,
     // Takes (LTP-1): Home and profile Takes, and the Takes tab of the perps, token

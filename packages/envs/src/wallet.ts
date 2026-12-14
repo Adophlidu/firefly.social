@@ -20,6 +20,9 @@ const ExternalEnvSchema = z.object({
     NEXT_PUBLIC_FIREFLY_JWT_V3: z.nativeEnum(STATUS).default(STATUS.Enabled),
     NEXT_PUBLIC_DEV_SITE: z.nativeEnum(STATUS).default(STATUS.Disabled),
     NEXT_PUBLIC_PERPS_FEATURES: z.nativeEnum(STATUS).default(STATUS.Disabled),
+    NEXT_PUBLIC_CARDS_FEATURES: z.nativeEnum(STATUS).default(STATUS.Disabled),
+    /** Renaiss network every `/v1/renaiss/*` request targets; must match apps/web. */
+    NEXT_PUBLIC_RENAISS_NETWORK: z.enum(['mainnet', 'testnet']).default('mainnet'),
     NEXT_PUBLIC_PIN_CODE: z.nativeEnum(STATUS).default(STATUS.Disabled),
     NEXT_PUBLIC_W3M_PROJECT_ID: z.string().default('invalid_w3m_project_id'),
 });
@@ -42,6 +45,8 @@ export const envs = {
         NEXT_PUBLIC_FIREFLY_JWT_V3: getEnvValue('NEXT_PUBLIC_FIREFLY_JWT_V3'),
         NEXT_PUBLIC_DEV_SITE: getEnvValue('NEXT_PUBLIC_DEV_SITE'),
         NEXT_PUBLIC_PERPS_FEATURES: getEnvValue('NEXT_PUBLIC_PERPS_FEATURES'),
+        NEXT_PUBLIC_CARDS_FEATURES: getEnvValue('NEXT_PUBLIC_CARDS_FEATURES'),
+        NEXT_PUBLIC_RENAISS_NETWORK: getEnvValue('NEXT_PUBLIC_RENAISS_NETWORK'),
         NEXT_PUBLIC_PIN_CODE: getEnvValue('NEXT_PUBLIC_PIN_CODE'),
         NEXT_PUBLIC_W3M_PROJECT_ID: getEnvValue('NEXT_PUBLIC_W3M_PROJECT_ID'),
     }),

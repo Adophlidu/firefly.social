@@ -78,6 +78,9 @@ msgstr "주문 보기"
 msgid "Trading crypto and stock assets"
 msgstr "암호화폐와 주식 자산 거래"
 
+msgid "No more activity"
+msgstr "더 이상 활동이 없습니다"
+
 msgid "AHR999 Indicator"
 msgstr "AHR999 지표"
 
@@ -101,6 +104,9 @@ msgstr "타입 데이터 요청 검토"
 msgid "News Headlines"
 msgstr "뉴스 헤드라인"
 
+msgid "Instant Price"
+msgstr "즉시 가격"
+
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid는 Arbitrum 가스 비용을 충당하기 위해 {EXECUTION_FEE} USDC의 고정 출금 수수료를 부과합니다."
 
@@ -115,6 +121,9 @@ msgstr "프로그램"
 
 msgid "Making 1 Etherscan request"
 msgstr "Etherscan 요청 1회 진행 중"
+
+msgid "Setting up your Cards account is taking longer than expected. Please try again in a few minutes."
+msgstr "Cards 계정 설정이 예상보다 오래 걸리고 있습니다. 몇 분 후에 다시 시도해 주세요."
 
 msgid "Thu"
 msgstr "목"
@@ -174,6 +183,9 @@ msgstr "이 지갑을 불러오지 못했습니다"
 
 msgid "Failed to disable authentication"
 msgstr "인증 비활성화 실패"
+
+msgid "Accept buyback for {instantPrice}"
+msgstr "{instantPrice}에 바이백 수락"
 
 msgid "Crypto"
 msgstr "암호화폐"
@@ -263,6 +275,9 @@ msgstr "최소 {MINIMUM_WITHDRAWAL} USDC"
 msgid "Previous month"
 msgstr "이전 달"
 
+msgid "A Cards withdrawal is already in progress."
+msgstr "Cards 출금이 이미 진행 중입니다."
+
 msgid "FDV"
 msgstr "FDV"
 
@@ -301,6 +316,9 @@ msgstr "투표 보기"
 
 msgid "Free"
 msgstr "무료"
+
+msgid "Gacha"
+msgstr "가챠"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
@@ -902,6 +920,9 @@ msgstr "새 탭에서 열기"
 msgid "Connection taking longer than expected"
 msgstr "연결이 예상보다 오래 걸리고 있습니다"
 
+msgid "{name}-Tier"
+msgstr "{name} 등급"
+
 msgid "Extreme greed"
 msgstr "극단적 탐욕"
 
@@ -923,8 +944,14 @@ msgstr "도구 {count}개를 사용함"
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "다음 동부시간 오전 12시에 만료됩니다({dayEtDateText})."
 
+msgid "Unable to create your Cards account. Please try again."
+msgstr "Cards 계정을 만들 수 없습니다. 다시 시도해 주세요."
+
 msgid "Derivatives"
 msgstr "파생상품"
+
+msgid "No activity yet"
+msgstr "아직 활동이 없습니다"
 
 msgid "User Name is not available"
 msgstr "사용자 이름을 사용할 수 없습니다"
@@ -1078,6 +1105,9 @@ msgstr "파일 1개 편집 중"
 msgid "Fund via Firefly Wallet"
 msgstr "Firefly 지갑으로 입금"
 
+msgid "The value this collectible's buyback offer is calculated from. It is fixed when the set is formed and does not change for the set's lifetime. It can be higher or lower than the collectible's current FMV."
+msgstr "이 수집품의 바이백 제안을 계산하는 기준 가치입니다. 세트가 구성될 때 고정되며 세트가 존속하는 동안 변하지 않습니다. 수집품의 현재 FMV보다 높거나 낮을 수 있습니다."
+
 msgid "or"
 msgstr "또는"
 
@@ -1111,6 +1141,9 @@ msgstr "DeFiUnited 서포터"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Cards"
+msgstr "Cards"
+
 msgid "Recent"
 msgstr "최근"
 
@@ -1122,6 +1155,9 @@ msgstr "동영상 일시정지"
 
 msgid "Cross"
 msgstr "교차"
+
+msgid "This can take a few minutes."
+msgstr "몇 분 정도 걸릴 수 있습니다."
 
 msgid "Size"
 msgstr "수량"
@@ -1279,6 +1315,9 @@ msgstr "인출한 자금이 아직 지갑에 도착하지 않았습니다."
 msgid "to"
 msgstr "에게"
 
+msgid "Collections"
+msgstr "컬렉션"
+
 msgid "Done"
 msgstr "완료"
 
@@ -1322,6 +1361,9 @@ msgstr "미체결 주문"
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "{who}이(가) {0}을(를) 무제한으로 사용하도록 승인"
 
+msgid "View transaction"
+msgstr "트랜잭션 보기"
+
 msgid "Ports {list} · {path}"
 msgstr "포트 {list} · {path}"
 
@@ -1333,6 +1375,9 @@ msgstr "포지션에서 제거"
 
 msgid "Loading {count} skills"
 msgstr "스킬 {count}개 불러오는 중"
+
+msgid "Pull"
+msgstr "Pull"
 
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>해제 예정</1>"
@@ -1369,6 +1414,9 @@ msgstr "보내는 곳"
 msgid "Rejected"
 msgstr "거부됨"
 
+msgid "BBBV"
+msgstr "BBBV"
+
 msgid "Order placed"
 msgstr "주문 완료"
 
@@ -1398,6 +1446,9 @@ msgstr "편집"
 
 msgid "Connect OKX"
 msgstr "OKX 연결"
+
+msgid "Still processing. Your balance will update once it settles."
+msgstr "아직 처리 중입니다. 정산되면 잔액이 업데이트됩니다."
 
 msgid "Installed"
 msgstr "설치됨"
@@ -1490,8 +1541,14 @@ msgstr "최소 수령"
 msgid "Unable to open this market."
 msgstr "이 마켓을 열 수 없습니다."
 
+msgid "From {address}"
+msgstr "{address}에서"
+
 msgid "Unified Account required"
 msgstr "통합 계정 필요"
+
+msgid "Cards Account"
+msgstr "Cards 계정"
 
 msgid "Show more"
 msgstr "더 보기"
@@ -1633,8 +1690,14 @@ msgstr "에서"
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 종료"
 
+msgid "Your Cards account is not ready yet."
+msgstr "Cards 계정이 아직 준비되지 않았습니다."
+
 msgid "Set PIN Code"
 msgstr "PIN 코드 설정"
+
+msgid "Rip card packs on Renaiss"
+msgstr "Renaiss에서 카드 팩 개봉"
 
 msgid "Failed to copy image. Please try again later."
 msgstr "이미지를 복사하지 못했습니다. 나중에 다시 시도해 주세요."
@@ -1683,6 +1746,12 @@ msgstr "줄 바꿈"
 msgid "Same prices and liquidity as the official app."
 msgstr "가격과 유동성은 공식 앱과 동일합니다."
 
+msgid "Buy Back"
+msgstr "Buy Back"
+
+msgid "Limited"
+msgstr "한정"
+
 msgid "New chat"
 msgstr "새 채팅"
 
@@ -1697,11 +1766,17 @@ msgid "# result for {query}"
 msgid_plural "# results for {query}"
 msgstr[0] "{query}의 결과 #개"
 
+msgid "Buy back offer has expired."
+msgstr "바이백 제안이 만료되었습니다."
+
 msgid "Checking the amount that arrived..."
 msgstr "도착한 금액 확인 중..."
 
 msgid "High effort"
 msgstr "깊이 생각함"
+
+msgid "To {address}"
+msgstr "{address}(으)로"
 
 msgid "Claim"
 msgstr "수령"
@@ -1800,6 +1875,9 @@ msgstr "가스 부족"
 msgid "Bad response"
 msgstr "좋지 않은 응답"
 
+msgid "Cards account"
+msgstr "Cards 계정"
+
 msgid "Blockscout Transaction"
 msgstr "Blockscout 트랜잭션"
 
@@ -1829,6 +1907,9 @@ msgstr[0] "{label}의 결과 #개"
 msgid "Reply"
 msgstr "답장"
 
+msgid "Infinite"
+msgstr "무제한"
+
 msgid "Enter an amount"
 msgstr "금액을 입력하세요"
 
@@ -1842,6 +1923,9 @@ msgstr "손실 {0}"
 
 msgid "Connect"
 msgstr "연결"
+
+msgid "What is BBBV?"
+msgstr "BBBV란?"
 
 msgid "Take Profit Market"
 msgstr "테이크 프로핏 마켓"
@@ -1919,6 +2003,9 @@ msgstr "작업이 제출되었습니다."
 
 msgid "Enter no more than 2 decimal places"
 msgstr "소수점 이하 2자리까지 입력하세요"
+
+msgid "BBBV <0>{value}</0>"
+msgstr "BBBV <0>{value}</0>"
 
 msgid "Failed to enable Auto Redeem"
 msgstr "자동 상환 활성화 실패"
@@ -2073,6 +2160,9 @@ msgstr "팔로워 가져오기"
 
 msgid "Deposit"
 msgstr "입금"
+
+msgid "From Tokens Account"
+msgstr "토큰 계정에서"
 
 msgid "Margin cannot be removed from this market"
 msgstr "이 마켓에서는 마진을 제거할 수 없습니다"
@@ -2261,6 +2351,9 @@ msgstr "EVM 트랜잭션 복구"
 msgid "Sign this message with your Firefly {chain} wallet?"
 msgstr "Firefly {chain} 지갑으로 이 메시지에 서명할까요?"
 
+msgid "Sold for {amount}"
+msgstr "{amount}에 판매됨"
+
 #. placeholder {0}: classified.chainName
 msgid "{0} (testnet — no real value)"
 msgstr "{0} (테스트넷 — 실제 가치 없음)"
@@ -2324,6 +2417,9 @@ msgstr "네트워크 선택"
 
 msgid "Confirm new PIN"
 msgstr "새 PIN 확인"
+
+msgid "Your wallet is not ready yet."
+msgstr "지갑이 아직 준비되지 않았습니다."
 
 msgid "Activity Rewards"
 msgstr "활동 보상"
@@ -2395,6 +2491,9 @@ msgstr "이 주문을 하려면 {0}이(가) 더 필요합니다."
 msgid "Are you sure you want to disable Auto Redeem? You will need to manually claim winnings and close resolved markets."
 msgstr "자동 상환을 비활성화하시겠습니까? 비활성화하면 당첨 상금을 직접 수령하고 정산된 마켓을 직접 닫아야 합니다."
 
+msgid "Sending from your Cards account…"
+msgstr "Cards 계정에서 보내는 중…"
+
 msgid "Some token data could not be loaded."
 msgstr "일부 토큰 데이터를 불러오지 못했습니다."
 
@@ -2464,11 +2563,17 @@ msgstr "이 차트 정보"
 msgid "No chats yet"
 msgstr "아직 채팅이 없어요"
 
+msgid "Cash:"
+msgstr "현금:"
+
 msgid "Custom Allowance"
 msgstr "사용자 지정 한도"
 
 msgid "Failed to add funds."
 msgstr "자금 추가 실패."
+
+msgid "The buyback price has changed. Please check the new offer."
+msgstr "바이백 가격이 변경되었습니다. 새 제안을 확인해 주세요."
 
 msgid "Transfer completed."
 msgstr "이체가 완료되었습니다."
@@ -2723,9 +2828,9 @@ msgstr "청산 포지션의 TP/SL 수량은 수정할 수 없습니다."
 msgid "Cancel all orders"
 msgstr "모든 주문 취소"
 
+#. placeholder {0}: MIN_CARDS_SEND_USD.toFixed(2)
 #. placeholder {0}: MIN_ISOLATED_MARGIN_ADJUST_USD.toFixed(2)
 #. placeholder {0}: minCheckoutUsd.toFixed(2)
-#. placeholder {0}: minUsd.toFixed(2)
 msgid "Minimum ${0}"
 msgstr "최소 ${0}"
 
@@ -2776,6 +2881,9 @@ msgstr "EVM RPC"
 
 msgid "Open Interest"
 msgstr "미결제약정"
+
+msgid "It will arrive in your Tokens account. Transfer it to your {toLabel} once it lands."
+msgstr "Tokens 계정으로 도착합니다. 도착하면 {toLabel}(으)로 이체하세요."
 
 msgid "Making 1 trade lookup"
 msgstr "거래 조회 1회 진행 중"
@@ -2849,6 +2957,9 @@ msgstr "스탑 로스"
 msgid "Est. Liquidation"
 msgstr "예상 청산"
 
+msgid "Expires in: <0>{text}</0>"
+msgstr "만료까지: <0>{text}</0>"
+
 msgid "Restricted Region"
 msgstr "제한 지역"
 
@@ -2866,6 +2977,9 @@ msgstr "스왑됨"
 
 msgid "PIN is too weak. Avoid sequential digits."
 msgstr "PIN이 너무 약합니다. 연속된 숫자를 사용하지 마세요."
+
+msgid "To Tokens Account"
+msgstr "토큰 계정으로"
 
 msgid "24h Vol"
 msgstr "24시간 거래량"
@@ -2893,6 +3007,9 @@ msgstr "파일 읽기"
 
 msgid "Execution fee"
 msgstr "실행 수수료"
+
+msgid "Failed to load your cards"
+msgstr "카드를 불러오지 못했습니다"
 
 msgid "Unwrap"
 msgstr "줄 바꿈 해제"
@@ -2926,6 +3043,9 @@ msgstr "매도 주문 실패. "
 
 msgid "User rejected"
 msgstr "사용자가 거부함"
+
+msgid "Daily withdrawal limit reached. Contact Firefly Support for help."
+msgstr "오늘 출금 횟수 한도에 도달했습니다. 도움이 필요하면 Firefly 고객지원에 문의하세요."
 
 msgid "Edit 1 file"
 msgstr "파일 1개 편집"
@@ -3200,6 +3320,9 @@ msgstr "주문 취소"
 msgid "Deposit via QR code"
 msgstr "QR 코드로 입금"
 
+msgid "Withdrawal limit reached"
+msgstr "출금 횟수 한도에 도달했습니다"
+
 msgid "Prediction Categories"
 msgstr "예측 카테고리"
 
@@ -3269,6 +3392,9 @@ msgstr "예상 수령액"
 
 msgid "Signing In"
 msgstr "로그인 중"
+
+msgid "Unknown card"
+msgstr "알 수 없는 카드"
 
 msgid "Remove attachment"
 msgstr "첨부파일 제거"
@@ -3352,6 +3478,9 @@ msgstr "지갑 연결"
 msgid "Good response"
 msgstr "좋은 응답"
 
+msgid "You can’t withdraw to your Cards account itself."
+msgstr "Cards 계정 자체로는 출금할 수 없습니다."
+
 msgid "Binance BTC Long/Short Ratio (12h)"
 msgstr "Binance BTC 롱/숏 비율 (12시간)"
 
@@ -3386,7 +3515,7 @@ msgstr "심리"
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "무제한 승인입니다. 승인이 철회될 때까지 {0}은(는) 추가 확인 없이 언제든지 이 토큰을 지갑에서 이동할 수 있습니다."
 
-#. placeholder {0}: flow.to ? formatPortfolioUSD(perAccount[flow.to] ?? 0) : '-'
+#. placeholder {0}: flow.to ? formatPortfolioUSD(flow.toBalanceUsd ?? perAccount[flow.to] ?? 0) : '-'
 msgid "Balance: {0}"
 msgstr "잔액: {0}"
 
@@ -3422,6 +3551,9 @@ msgstr "최소 {minimumAmount} 입력"
 
 msgid "Good Till Canceled"
 msgstr "취소 시까지 유효"
+
+msgid "Setting up your Cards account…"
+msgstr "Cards 계정 설정 중…"
 
 msgid "Flows"
 msgstr "자금 흐름"
@@ -3459,6 +3591,9 @@ msgstr "{displayName} 인증 시간이 초과되었습니다."
 msgid "Failed to search"
 msgstr "검색에 실패했습니다"
 
+msgid "Buyback Base Value"
+msgstr "바이백 기준 가치"
+
 msgid "Select Token"
 msgstr "토큰 선택"
 
@@ -3490,6 +3625,7 @@ msgstr "토큰"
 msgid "Your tokens"
 msgstr "내 토큰"
 
+#. placeholder {0}: formatPortfolioUSD(availableUsd)
 #. placeholder {0}: formatPortfolioUSD(flow.availableUsd ?? 0)
 #. placeholder {0}: formatPortfolioUSD(quote.availableUsd ?? 0)
 msgid "Available: {0}"
@@ -3500,6 +3636,9 @@ msgstr "트리거 조건"
 
 msgid "Please enter a valid email address."
 msgstr "유효한 이메일 주소를 입력해 주세요."
+
+msgid "You have no cards yet"
+msgstr "아직 카드가 없습니다"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "게시물, 토큰, DAO, 예측을 하나의 계정으로"
@@ -3530,6 +3669,9 @@ msgstr "Polymarket 트레이더"
 msgid "Predictions Account"
 msgstr "예측 마켓 계정"
 
+msgid "Failed to load the history"
+msgstr "내역을 불러오지 못했습니다"
+
 msgid "Reset PIN Code"
 msgstr "PIN 코드 재설정"
 
@@ -3548,6 +3690,9 @@ msgstr "Firefly Perpetuals는 통합 계정만 지원합니다. 전환 후 현�
 msgid "Close all"
 msgstr "전체 종료"
 
+msgid "Transfer failed."
+msgstr "이체에 실패했습니다."
+
 msgid "Partly"
 msgstr "부분적"
 
@@ -3556,6 +3701,9 @@ msgstr "이 마켓이 삭제되었거나 링크가 유효하지 않을 수 있�
 
 msgid "Followers"
 msgstr "팔로워"
+
+msgid "A Cards deposit is already in progress."
+msgstr "Cards 입금이 이미 진행 중입니다."
 
 msgid "Current Margin"
 msgstr "현재 마진"
@@ -3693,6 +3841,9 @@ msgstr "팔로잉"
 msgid "{displayName} connected."
 msgstr "{displayName}이(가) 연결되었습니다."
 
+msgid "Transferring to your Cards account..."
+msgstr "Cards 계정으로 이체 중..."
+
 msgid "Switch between USD and token amount"
 msgstr "USD와 토큰 금액 전환"
 
@@ -3726,6 +3877,9 @@ msgstr "스킬 1개를 불러옴"
 msgid "Enter Amount"
 msgstr "금액 입력"
 
+msgid "{percent} Community Offer"
+msgstr "커뮤니티 제안 {percent}"
+
 msgid "Search..."
 msgstr "검색..."
 
@@ -3749,6 +3903,9 @@ msgstr "트랜잭션 완료!"
 
 msgid "Limit"
 msgstr "지정가"
+
+msgid "Withdrawals left today"
+msgstr "오늘 남은 출금 횟수"
 
 msgid "Position settings updated."
 msgstr "포지션 설정이 업데이트되었습니다."
@@ -3786,6 +3943,9 @@ msgstr "시간"
 msgid "There are no positions to close."
 msgstr "청산할 포지션이 없습니다."
 
+msgid "Open Telegram"
+msgstr "Telegram 열기"
+
 msgid "Close"
 msgstr "닫기"
 
@@ -3807,6 +3967,9 @@ msgstr "명령 {count}개 실행 중"
 
 msgid "Security & Privacy"
 msgstr "보안 및 개인정보"
+
+msgid "Unable to load your Cards account."
+msgstr "Cards 계정을 불러올 수 없습니다."
 
 msgid "Checking account mode…"
 msgstr "계정 모드 확인 중…"
@@ -3839,6 +4002,12 @@ msgstr "동영상 음소거 해제"
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "답글 {0}"
+
+msgid "Connect to create your Cards account and start ripping packs."
+msgstr "연결하여 Cards 계정을 만들고 팩을 개봉해 보세요."
+
+msgid "Accept for {instantPrice}"
+msgstr "{instantPrice}에 수락"
 
 msgid "Maint. Margin"
 msgstr "유지 마진"

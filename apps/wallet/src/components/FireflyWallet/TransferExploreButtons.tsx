@@ -13,16 +13,24 @@ interface Props {
     account: PortfolioAccount;
     /** Host path the Explore button opens (e.g. `/explore/tokens`). */
     explorePath: string;
+    /** Runs before Explore navigates (e.g. the account's own telemetry). */
+    onExplore?: () => void;
     className?: string;
 }
 
 /** Transfer + Explore pill pair in the footer of the sub-account portfolio cards. */
-export const TransferExploreButtons = memo(function TransferExploreButtons({ account, explorePath, className }: Props) {
+export const TransferExploreButtons = memo(function TransferExploreButtons({
+    account,
+    explorePath,
+    onExplore,
+    className,
+}: Props) {
     const { openTransfer } = useAccountActions();
 
     const openExplore = useCallback(() => {
+        onExplore?.();
         iframeBridgeProvider.request(IframeBridgeMethod.NAVIGATE, { path: explorePath });
-    }, [explorePath]);
+    }, [explorePath, onExplore]);
 
     return (
         <div className={cn('grid w-full grid-cols-2 gap-3', className)}>

@@ -136,7 +136,11 @@ export function FireflyWallet() {
         const iframe = document.getElementById(FIREFLY_WALLET_IFRAME_ID) as HTMLIFrameElement | null;
         // In production the wallet frame is cross-origin, so reassigning src reloads without
         // throwing a SecurityError on contentWindow.location.reload().
-        if (iframe) iframe.src = FIREFLY_WALLET_IFRAME_SRC;
+        if (iframe) {
+            // Whatever the iframe was asked and has not answered dies with it; fail those callers now.
+            iframeBridgeProvider.abortPendingRequests('[iframe-bridge] the wallet iframe was reloaded.');
+            iframe.src = FIREFLY_WALLET_IFRAME_SRC;
+        }
         // The reloaded wallet starts on its home page, and a document that is torn down cannot
         // report that it left the order form.
         useGlobalState.getState().updatePerpsOrderFormIsOpen(false);
@@ -275,6 +279,9 @@ export function FireflyWallet() {
 
             if (Date.now() - lastReloadAtRef.current < AUTO_RELOAD_COOLDOWN) return;
             if (!hiddenAtRef.current) return;
+            // A reload would drop a request the host is waiting on (a PIN prompt the user left to
+            // look something up, say); the next return to the tab gets to refresh the iframe instead.
+            if (useFireflyWalletStore.getState().pendingRequests > 0) return;
             if (Date.now() - hiddenAtRef.current >= STANDBY_THRESHOLD) {
                 hiddenAtRef.current = 0;
                 handleRefresh();

@@ -5,7 +5,7 @@ import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { solana } from '@dimensiondev/web3/chains/sol';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, Navigate, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 
 import {
@@ -25,9 +25,11 @@ import {
     isWhitelistDepositAccount,
     type WhitelistDepositAccount,
 } from '#/helpers/deposit/depositAccounts.js';
+import { CARDS_FUNDING_TRANSFER_SEARCH } from '#/helpers/deposit/depositEntry.js';
 import { depositSearchSchema } from '#/helpers/deposit/depositSearch.js';
 import { findDepositChainToken, resolveDepositTokenSymbol } from '#/helpers/deposit/depositSupportedTokens.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { useRenaissAccount } from '#/hooks/cards/useRenaissAccount.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import type { DepositAllSupportedTokensChain } from '#/providers/types/Firefly.js';
 import { getPolymarketDepositAddressQueryOptions } from '#/queries/firefly/getPolymarketDepositAddressQueryOptions.js';
@@ -62,6 +64,7 @@ function DepositQrPage() {
     const search = Route.useSearch();
     const navigate = useNavigate();
     const account = search.account ?? 'tokens';
+    const cardsAccount = useRenaissAccount();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const { evmAddress, solanaAddress } = useEmbeddedWalletAddresses();
 
@@ -82,7 +85,7 @@ function DepositQrPage() {
 
     // Remember the completed selection so the next entry skips the pickers.
     useEffect(() => {
-        if (search.chain === undefined) return;
+        if (search.chain === undefined || account === 'cards') return;
         if (account !== 'tokens' && !search.token) return;
         store.set(depositSelectionAtom(account), {
             chainId: search.chain,
@@ -92,6 +95,14 @@ function DepositQrPage() {
 
     // The QR page's close exits the whole deposit flow (back only returns one step).
     const exitDeposit = () => navigate({ to: '/', replace: true });
+
+    // Cards is funded through Transfer, Tokens → Cards (FW-8222); without a Cards account yet, the
+    // Cards page offers Connect first.
+    if (account === 'cards') {
+        if (cardsAccount.isLoading) return <LoadingPanel />;
+        if (!cardsAccount.isReady) return <Navigate to="/cards" replace />;
+        return <Navigate to="/transfer" search={CARDS_FUNDING_TRANSFER_SEARCH} replace />;
+    }
 
     if (account === 'tokens') {
         const chainId = search.chain ?? TOKENS_QR_CHAINS[0].chainId;

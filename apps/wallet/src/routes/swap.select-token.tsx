@@ -109,7 +109,7 @@ function toStockTokenItemData(token: SwapToken, supportedChains: readonly Suppor
 }
 
 export function SelectTokenPage() {
-    const { side, from, account, transferFrom, transferTo } = useSearch({
+    const { side, from, account, transferFrom, transferTo, anchor, evmOnly } = useSearch({
         from: '/swap/select-token',
     }) as Partial<SelectTokenSearch>;
     const navigate = useNavigate();
@@ -175,10 +175,12 @@ export function SelectTokenPage() {
     });
     const { data: supportedChains, isLoading: isLoadingChains } = useSwapSupportedChains();
     const depositChainIds = useMemo(() => new Set([...POLYMARKET_DEPOSIT_EVM_CHAIN_IDS, 101]), []);
-    const filteredSupportedChains = useMemo(
-        () => (isBetPage ? supportedChains?.filter((c) => depositChainIds.has(c.chainId)) : supportedChains),
-        [isBetPage, supportedChains, depositChainIds],
-    );
+    // A Transfer into an EVM-only destination (Cards) lists no Solana chain or token.
+    const isEvmOnly = from === SwapFromPage.Transfer && evmOnly === true;
+    const filteredSupportedChains = useMemo(() => {
+        const chains = isBetPage ? supportedChains?.filter((c) => depositChainIds.has(c.chainId)) : supportedChains;
+        return isEvmOnly ? chains.filter((chain) => !isSolanaChain(chain.chainId)) : chains;
+    }, [isBetPage, isEvmOnly, supportedChains, depositChainIds]);
     const stockSupportedChains = useMemo(
         () => supportedChains.filter((chain) => chain.isStockSwap === true),
         [supportedChains],
@@ -307,6 +309,7 @@ export function SelectTokenPage() {
                     token: { address: token.address, chainId: token.chainId },
                     transferFrom,
                     transferTo,
+                    anchor,
                 });
                 return;
             }
@@ -354,13 +357,16 @@ export function SelectTokenPage() {
             from,
             transferFrom,
             transferTo,
+            anchor,
         ],
     );
 
     // Filter by search and selected chain
     const filterTokens = useCallback(
         (tokens: SwapToken[]) => {
-            let filtered = tokens.filter((token) => token.isStockToken !== true);
+            let filtered = tokens.filter(
+                (token) => token.isStockToken !== true && !(isEvmOnly && isSolanaChain(token.chainId)),
+            );
             if (activeCryptoChainId !== null) {
                 filtered = filtered.filter((token) => isSameSwapChain(token.chainId, activeCryptoChainId));
             }
@@ -375,7 +381,7 @@ export function SelectTokenPage() {
             }
             return filtered;
         },
-        [activeCryptoChainId, search],
+        [activeCryptoChainId, isEvmOnly, search],
     );
 
     const filteredMyTokens = useMemo(() => filterTokens(myTokens), [filterTokens, myTokens]);

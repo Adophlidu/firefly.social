@@ -1,4 +1,5 @@
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
+import { cardsTransferAccount } from '#/helpers/transfer/accounts/cards.js';
 import { perpsTransferAccount } from '#/helpers/transfer/accounts/perps.js';
 import { predictionsTransferAccount } from '#/helpers/transfer/accounts/predictions.js';
 import { tokensTransferAccount } from '#/helpers/transfer/accounts/tokens.js';
@@ -8,6 +9,7 @@ const DESCRIPTORS = {
     tokens: tokensTransferAccount,
     predictions: predictionsTransferAccount,
     perps: perpsTransferAccount,
+    cards: cardsTransferAccount,
 } satisfies Record<PortfolioAccount, TransferAccountDescriptor>;
 
 /** Every Transfer account, in picker order. */
@@ -37,6 +39,16 @@ export function isTransferLeg(from: PortfolioAccount, to: PortfolioAccount): boo
         source.joinsCompositeLegs &&
         destination.joinsCompositeLegs
     );
+}
+
+/**
+ * Whether `from → to` may be a default pair (`resolveTransferPair`): a leg that is not a composite
+ * with an account that defaults to the hub.
+ */
+export function isDefaultTransferLeg(from: PortfolioAccount, to: PortfolioAccount): boolean {
+    if (!isTransferLeg(from, to)) return false;
+    if (!isCompositeTransferLeg(from, to)) return true;
+    return !DESCRIPTORS[from].defaultsToHub && !DESCRIPTORS[to].defaultsToHub;
 }
 
 /** The source's one-hop route to `to`, when it has one. */

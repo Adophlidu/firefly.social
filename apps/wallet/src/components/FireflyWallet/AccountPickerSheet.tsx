@@ -29,6 +29,8 @@ function accountSubtitle(account: PortfolioAccount): ReactNode {
             return <Trans>Predicting markets on Polymarket</Trans>;
         case 'perps':
             return <Trans>Trading perpetuals on Hyperliquid</Trans>;
+        case 'cards':
+            return <Trans>Rip card packs on Renaiss</Trans>;
     }
 }
 

@@ -21,6 +21,7 @@ import { useFormContext, useWatch } from 'react-hook-form';
 
 import { FlowStepper } from '#/components/FlowStepper.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
+import { CardsSendAmountForm } from '#/components/Send/CardsSendAmountForm.js';
 import { CompositeAmountForm } from '#/components/Send/CompositeAmountForm.js';
 import { SendFeeLine, SendNetworkFeeLine } from '#/components/Send/SendFeeLine.js';
 import { SendQuickAmounts } from '#/components/Send/SendQuickAmounts.js';
@@ -80,9 +81,16 @@ export function EnterAmountView() {
                 <Trans>Enter Amount</Trans>
             </NavigationBar>
             <div className="flex min-h-0 w-full flex-1 flex-col gap-3 overflow-hidden px-4 pb-2 pt-3">
-                {/* The tokens account sends its own holdings; the other accounts run the
-                    withdraw + on-chain composite (FW-8185 §4). */}
-                {account === 'predictions' || account === 'perps' ? <CompositeAmountForm /> : <AmountForm />}
+                {/* The tokens account sends its own holdings; Predictions and Perps run the
+                    withdraw + on-chain composite (FW-8185 §4); Cards withdraws straight to the
+                    recipient (FW-8222). */}
+                {account === 'cards' ? (
+                    <CardsSendAmountForm />
+                ) : account === 'predictions' || account === 'perps' ? (
+                    <CompositeAmountForm />
+                ) : (
+                    <AmountForm />
+                )}
             </div>
         </div>
     );

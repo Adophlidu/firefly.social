@@ -6,9 +6,9 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router';
 import { useState } from 'react';
-import { z } from 'zod/v3';
 
 import { portfolioAccountLabel } from '#/components/AccountSelectorCard.js';
+import { CardsAccountGuard } from '#/components/Cards/CardsAccountGuard.js';
 import { AccountPickerSheet } from '#/components/FireflyWallet/AccountPickerSheet.js';
 import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
 import { FromToAccountsCard } from '#/components/Transfer/FromToAccountsCard.js';
@@ -18,22 +18,26 @@ import { formatTokenAmount } from '#/helpers/swap/formatSwapAmount.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { getTransferAccountDescriptor } from '#/helpers/transfer/accounts/registry.js';
 import { resolveTransferQuickTokenAmount, resolveTransferQuickUsdAmount } from '#/helpers/transfer/quickAmount.js';
-import { transferCandidates } from '#/helpers/transfer/routeMatrix.js';
+import { transferSearchSchema } from '#/helpers/transfer/transferSearch.js';
 import { useTotalPortfolioValue } from '#/hooks/useTotalPortfolioValue.js';
 import { useTransferFlow } from '#/hooks/useTransferFlow.js';
 
-const transferSearchSchema = z.object({
-    from: z.enum(['tokens', 'predictions', 'perps']).optional(),
-    to: z.enum(['tokens', 'predictions', 'perps']).optional(),
-    // Set on return from /swap/select-token.
-    address: z.string().optional(),
-    chainId: z.coerce.number().optional(),
-});
-
 export const Route = createFileRoute('/transfer')({
     validateSearch: transferSearchSchema,
-    component: TransferPage,
+    component: TransferRoute,
 });
+
+/** A Transfer with Cards on either side needs the Cards account; the guard offers Connect until it exists. */
+function TransferRoute() {
+    const { from, to } = Route.useSearch();
+    const navigate = useNavigate();
+    if (from !== 'cards' && to !== 'cards') return <TransferPage />;
+    return (
+        <CardsAccountGuard onBack={() => navigate({ to: '/', replace: true })}>
+            <TransferPage />
+        </CardsAccountGuard>
+    );
+}
 
 function TransferPage() {
     const search = Route.useSearch();
@@ -125,23 +129,29 @@ function TransferPage() {
             <NavigationBar onBack={() => (canGoBack ? router.history.back() : navigate({ to: '/', replace: true }))}>
                 <Trans>Transfer</Trans>
                 {/* Every destination account has a QR deposit flow of its own (the
-                    whitelist one for predictions/perps, FW-8386), so the shortcut
-                    no longer round-trips back here (reverses FW-8280). */}
-                <NavigationBarRight>
-                    <IconButton
-                        icon={QrcodeIcon}
-                        label={t`Deposit`}
-                        size="lg"
-                        className="text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated active:bg-ui-v2-surface-elevated"
-                        onClick={() => {
-                            // Explicit QR entry for perps, so its funnel telemetry fires (#11606).
-                            if (flow.to === 'perps') {
-                                captureWalletTelemetryEvent(WalletTelemetryEventId.PERPS_DEPOSIT_VIA_CRYPTO_CLICK, {});
-                            }
-                            navigate({ to: '/deposit', search: { account: flow.to ?? 'tokens' } });
-                        }}
-                    />
-                </NavigationBarRight>
+                    whitelist one for predictions/perps, FW-8386), except Cards, whose
+                    deposit entry is this Transfer itself (FW-8222): the shortcut would
+                    round-trip back here (FW-8342). */}
+                {flow.to !== 'cards' && (
+                    <NavigationBarRight>
+                        <IconButton
+                            icon={QrcodeIcon}
+                            label={t`Deposit`}
+                            size="lg"
+                            className="text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated active:bg-ui-v2-surface-elevated"
+                            onClick={() => {
+                                // Explicit QR entry for perps, so its funnel telemetry fires (#11606).
+                                if (flow.to === 'perps') {
+                                    captureWalletTelemetryEvent(
+                                        WalletTelemetryEventId.PERPS_DEPOSIT_VIA_CRYPTO_CLICK,
+                                        {},
+                                    );
+                                }
+                                navigate({ to: '/deposit', search: { account: flow.to ?? 'tokens' } });
+                            }}
+                        />
+                    </NavigationBarRight>
+                )}
             </NavigationBar>
 
             <div className="flex w-full flex-1 flex-col justify-between gap-4 px-4 pb-4 pt-2">
@@ -159,7 +169,9 @@ function TransferPage() {
                     amountPlaceholder={flow.isTokenAmountMode ? '0' : '$0'}
                     availableCaption={availableCaption}
                     toBalanceCaption={
-                        <Trans>Balance: {flow.to ? formatPortfolioUSD(perAccount[flow.to] ?? 0) : '-'}</Trans>
+                        <Trans>
+                            Balance: {flow.to ? formatPortfolioUSD(flow.toBalanceUsd ?? perAccount[flow.to] ?? 0) : '-'}
+                        </Trans>
                     }
                     receiveText={receiveText}
                 />
@@ -178,12 +190,10 @@ function TransferPage() {
                 open={pickerSide !== null}
                 onClose={() => setPickerSide(null)}
                 title={<Trans>Choose Account</Trans>}
-                options={transferCandidates(pickerSide === 'from' ? flow.to : flow.from, flow.perpsEnabled).map(
-                    (account) => ({
-                        account,
-                        label: portfolioAccountLabel(account),
-                    }),
-                )}
+                options={(pickerSide === 'from' ? flow.fromCandidates : flow.toCandidates).map((account) => ({
+                    account,
+                    label: portfolioAccountLabel(account),
+                }))}
                 onSelect={(account) => {
                     if (pickerSide === 'from') flow.setFrom(account);
                     else if (pickerSide === 'to') flow.setTo(account);

@@ -667,6 +667,24 @@ describe('useSwapExecuteCore stock execution', () => {
         getSignatureStatuses.mockRestore();
     });
 
+    it('swaps a call-time fromAmount instead of the rendered one, and the rendered one otherwise', async () => {
+        const endpoint = createEndpoint();
+        const quote = createQuote({ mode: 'INTENT', quoteId: 'quote-1', signData: createSignData() });
+        vi.mocked(endpoint.getStockQuote).mockResolvedValue(quote);
+        vi.mocked(endpoint.createStockOrder).mockResolvedValue({ routerResult: quote, orderUid: 'order-1' });
+        mocks.endpoint = endpoint;
+        const callbacks = createCallbacks();
+        await renderHook(callbacks);
+
+        await act(async () => {
+            await currentResult?.execute({ fromAmount: '0.5' });
+        });
+        expect(vi.mocked(endpoint.getStockQuote).mock.calls.at(-1)?.[0]).toMatchObject({ amount: '0.5' });
+
+        await execute();
+        expect(vi.mocked(endpoint.getStockQuote).mock.calls.at(-1)?.[0]).toMatchObject({ amount: '1' });
+    });
+
     it('waits for token classification before starting execution', async () => {
         const endpoint = createEndpoint();
         mocks.endpoint = endpoint;

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 const { envState, flagState } = vi.hoisted(() => ({
     envState: { NEXT_PUBLIC_CHAT: 'disabled' },
-    flagState: { messages: false, perpetuals: true },
+    flagState: { messages: false, perpetuals: true, cards: false },
 }));
 
 vi.mock('@dimensiondev/envs/web', () => ({ envs: { external: envState } }));
@@ -20,6 +20,7 @@ beforeEach(() => {
     envState.NEXT_PUBLIC_CHAT = STATUS.Disabled;
     flagState.messages = false;
     flagState.perpetuals = true;
+    flagState.cards = false;
 });
 
 describe('disabled routes handler', () => {
@@ -45,6 +46,25 @@ describe('disabled routes handler', () => {
             expect(visit(pathname)).toBeUndefined();
         },
     );
+
+    test.each(['/cards', '/en/cards', '/cards/pack/pandora-28', '/zh-Hans/cards/card/123'])(
+        'returns 404 for %s while the cards flag is off',
+        (pathname) => {
+            expect(visit(pathname)).toHaveProperty('status', 404);
+        },
+    );
+
+    test('the cards flag opens every /cards route', () => {
+        flagState.cards = true;
+
+        expect(visit('/cards')).toBeUndefined();
+        expect(visit('/cards/pack/pandora-28')).toBeUndefined();
+        expect(visit('/cards/card/123')).toBeUndefined();
+    });
+
+    test('does not treat look-alike paths as cards routes', () => {
+        expect(visit('/cardshop')).toBeUndefined();
+    });
 
     test('allows enabled routes to continue', () => {
         expect(visit('/following/posts')).toBeUndefined();

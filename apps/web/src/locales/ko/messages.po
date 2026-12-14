@@ -33,6 +33,9 @@ msgstr[0] "# 표"
 msgid "Pair code"
 msgstr "페어링 코드"
 
+msgid "{price}/pack"
+msgstr "{price}/팩"
+
 msgid "Kill Handicap"
 msgstr "킬 핸디캡"
 
@@ -108,6 +111,9 @@ msgstr "{txStatus, select, success {성공} fail {실패} pending {처리 중} o
 #. placeholder {0}: error.message
 msgid "Failed to add to Bookmarks. {0}"
 msgstr "북마크 추가에 실패했습니다. {0}"
+
+msgid "Show front of {name}"
+msgstr "{name} 앞면 보기"
 
 msgid "Other"
 msgstr "기타"
@@ -262,6 +268,9 @@ msgstr "모든 지갑 및 계정 숨기기에 실패했습니다."
 msgid "News Headlines"
 msgstr "뉴스 헤드라인"
 
+msgid "Instant Price"
+msgstr "즉시 가격"
+
 #. placeholder {0}: notification.quote.quoteOn.type
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/>님이 회원님의 <1>{0, select, Post {게시물} Comment {댓글} Quote {인용} Mirror {리포스트} other {게시물}}</1>을(를) 인용했습니다"
@@ -278,6 +287,9 @@ msgstr "펀딩 비율 {0}"
 
 msgid "Making 1 Etherscan request"
 msgstr "Etherscan 요청 1회 진행 중"
+
+msgid "Setting up your Cards account is taking longer than expected. Please try again in a few minutes."
+msgstr "Cards 계정 설정이 예상보다 오래 걸리고 있습니다. 몇 분 후 다시 시도해 주세요."
 
 msgid "Thu"
 msgstr "목"
@@ -310,6 +322,9 @@ msgstr "숨겨짐"
 
 msgid "Failed to reset your computer."
 msgstr "컴퓨터를 초기화하지 못했습니다."
+
+msgid "Legal Disclaimer"
+msgstr "법적 고지"
 
 msgid "Trades in the last hour compared with the hourly average of the past day"
 msgstr "최근 1시간 체결 건수와 지난 하루 시간당 평균의 비교"
@@ -371,6 +386,9 @@ msgstr "트랜잭션 정보를 가져오지 못했습니다"
 
 msgid "Thinking…"
 msgstr "생각 중…"
+
+msgid "Failed to load. Please try again."
+msgstr "불러오지 못했습니다. 다시 시도해 주세요."
 
 msgid "Repost or quote"
 msgstr "리포스트 또는 인용"
@@ -457,6 +475,9 @@ msgstr "갈취 행위가 발견되었습니다."
 msgid "30-day average"
 msgstr "30일 평균"
 
+msgid "New packs drop regularly. Check back soon."
+msgstr "새 팩이 정기적으로 출시됩니다. 곧 다시 확인해 주세요."
+
 #. placeholder {0}: formatFileSize(maxVideoSize)
 msgid "Failed to upload. Video size exceeds {0}"
 msgstr "업로드에 실패했습니다. 동영상 크기가 {0}을(를) 초과합니다"
@@ -473,6 +494,9 @@ msgstr "이 지갑을 불러오지 못했습니다"
 msgid "<0>Market Cap = Current Price x Circulating Supply</0><1>Refers to the total market value of a cryptocurrency’s circulating supply. It is similar to the stock market’s measurement of multiplying price per share by shares readily available in the market (not held & locked by insiders, governments)</1>"
 msgstr "<0>시가총액 = 현재 가격 x 유통량</0><1>은 암호화폐 유통량의 총 시장 가치를 나타냅니다. 이는 주당 가격에 시장에 발행된 주식(내부자, 정부가 소유하고 보유하지 않은 주식)을 곱한 주식 시장 측정치와 유사합니다.</1>"
 
+msgid "Accept buyback for {instantPrice}"
+msgstr "{instantPrice}에 바이백 수락"
+
 msgid "Crypto"
 msgstr "암호화폐"
 
@@ -481,6 +505,9 @@ msgstr "생성 중"
 
 msgid "The post you quoted/replied has already deleted"
 msgstr "인용/답글한 게시물이 이미 삭제되었습니다"
+
+msgid "Rip a pack from Live Gacha to start your collection."
+msgstr "Live Gacha에서 팩을 열어 컬렉션을 시작하세요."
 
 msgid "Join"
 msgstr "참여"
@@ -544,6 +571,9 @@ msgstr "순위 #{0}"
 
 msgid "{teamName} 2H Totals"
 msgstr "{teamName} 후반 합계"
+
+msgid "Checking buyback offer…"
+msgstr "바이백 제안을 확인하는 중…"
 
 msgid "No redeemed codes yet"
 msgstr "아직 사용한 코드가 없어요"
@@ -778,6 +808,9 @@ msgstr "세율이 수정될 수 있습니다"
 msgid "Set {setNum} Winner"
 msgstr "{setNum}세트 승자"
 
+msgid "Failed to load pull history."
+msgstr "뽑기 기록을 불러오지 못했습니다."
+
 msgid "Fake KYC."
 msgstr "가짜 KYC."
 
@@ -979,6 +1012,9 @@ msgstr "마켓"
 msgid "Published successfully on {sortedSourceNames}"
 msgstr "{sortedSourceNames}에 성공적으로 게시되었습니다"
 
+msgid "Year"
+msgstr "년"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
 msgid_plural "# casts"
@@ -1015,6 +1051,9 @@ msgstr "트렌딩"
 msgid "Artifacts"
 msgstr "Artifacts"
 
+msgid "Grader"
+msgstr "감정 기관"
+
 msgid "<0>{userName}</0> quoted your <1>transaction</1>"
 msgstr "<0>{userName}</0>님이 회원님의 <1>거래</1>를 인용했습니다"
 
@@ -1042,11 +1081,17 @@ msgstr "바닥 구간"
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "{amount} {symbol}이(가) <0>Firefly 지갑</0>으로 수령되었습니다."
 
+msgid "Top prize"
+msgstr "최고 상품"
+
 msgid "Rewards"
 msgstr "보상"
 
 msgid "Get Tweet"
 msgstr "트윗 가져오기"
+
+msgid "This action needs your wallet payment PIN. Open the Firefly wallet to continue."
+msgstr "이 작업에는 지갑 결제 PIN이 필요합니다. Firefly 지갑을 열어 계속하세요."
 
 msgid "Next date"
 msgstr "다음 날짜"
@@ -1059,6 +1104,9 @@ msgstr "최대"
 
 msgid "No posts yet"
 msgstr "아직 게시물이 없어요"
+
+msgid "Previous card"
+msgstr "이전 카드"
 
 msgid "Shown on your profile. Up to 20 characters."
 msgstr "프로필에 표시됩니다. 최대 20자."
@@ -1165,6 +1213,9 @@ msgstr "사용자가 회원님의 계정을 팔로우해야 합니다."
 msgid "Failed to create custom theme."
 msgstr "커스텀 테마 생성에 실패했습니다."
 
+msgid "EV"
+msgstr "EV"
+
 #. placeholder {0}: formatBalance(1, token.decimals)
 #. placeholder {1}: token.symbol
 msgid "The minimum amount for each share is {0} {1}"
@@ -1221,6 +1272,9 @@ msgstr "댓글 좋아요에 실패했습니다."
 
 msgid "Sign in"
 msgstr "로그인"
+
+msgid "Scroll packs left"
+msgstr "팩을 왼쪽으로 스크롤"
 
 msgid "Tell us more"
 msgstr "자세히 알려주세요"
@@ -1436,6 +1490,9 @@ msgstr "이름"
 msgid "Restart"
 msgstr "다시 시작"
 
+msgid "Pull History"
+msgstr "뽑기 기록"
+
 msgid "Checking risk"
 msgstr "위험 확인 중"
 
@@ -1579,6 +1636,9 @@ msgstr "토큰 사용량"
 msgid "Every version of this skill is deleted. This can't be undone."
 msgstr "이 스킬의 모든 버전이 삭제됩니다. 되돌릴 수 없습니다."
 
+msgid "Scroll packs right"
+msgstr "팩을 오른쪽으로 스크롤"
+
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
 msgstr "{0} 숨겨진 채널"
@@ -1668,6 +1728,9 @@ msgstr "아직 북마크한 예측이 없어요"
 msgid "Minimal"
 msgstr "간단히"
 
+msgid "Token ID"
+msgstr "토큰 ID"
+
 msgid "Connect Email"
 msgstr "이메일 연결"
 
@@ -1697,6 +1760,9 @@ msgstr "{label} (선택 사항)"
 
 msgid "Mint function is transparent or non-existent. Hidden mint functions may increase the amount of tokens in circulation and effect the price of the token."
 msgstr "민팅 기능이 투명하거나 존재하지 않습니다. 숨겨진 민팅 기능은 유통 토큰 수를 늘려 토큰 가격에 영향을 줄 수 있습니다."
+
+msgid "Instant buyback"
+msgstr "즉시 바이백"
 
 msgid "X desktop login is currently unavailable on mobile."
 msgstr "모바일에서는 현재 X 데스크톱 로그인을 사용할 수 없습니다."
@@ -1776,6 +1842,9 @@ msgstr "이 QR 코드를 스캔하고 Farcaster 모바일 앱에서 확인하여
 msgid "Made 1 wallet lookup"
 msgstr "지갑 조회 1회를 완료함"
 
+msgid "Renaiss"
+msgstr "Renaiss"
+
 msgid "Your waitlist application has been approved."
 msgstr "대기자 명단 신청이 승인되었습니다."
 
@@ -1829,6 +1898,9 @@ msgstr "양 팀 드래곤 처치"
 
 msgid "Won"
 msgstr "승리"
+
+msgid "Network error. Please check your connection and try again."
+msgstr "네트워크 오류입니다. 연결을 확인하고 다시 시도해 주세요."
 
 msgid "Computer"
 msgstr "컴퓨터"
@@ -2164,6 +2236,9 @@ msgstr "허니팟 관련 주소가 발견되었습니다."
 msgid "Suspected malicious address."
 msgstr "악성 주소가 의심됩니다."
 
+msgid "By continuing, you acknowledge that you understand and accept the terms and conditions applicable to your region, and that you are responsible for ensuring compliance with all applicable laws and regulations in your jurisdiction."
+msgstr "계속 진행하면 귀하의 지역에 적용되는 이용 약관을 이해하고 동의하며, 귀하의 관할권에서 적용되는 모든 법률과 규정을 준수할 책임이 귀하에게 있음을 인정하는 것입니다."
+
 msgid "Muted {walletHandle}."
 msgstr "{walletHandle}을(를) 숨겼습니다."
 
@@ -2187,6 +2262,9 @@ msgstr "제재 대상 주소입니다."
 
 msgid "No connections"
 msgstr "연결이 없어요"
+
+msgid "About pull history"
+msgstr "뽑기 기록 정보"
 
 msgid "Coming soon"
 msgstr "곧 제공 예정"
@@ -2257,6 +2335,9 @@ msgstr "{sourceName}에서 {displayName}님 숨김을 해제하지 못했습니�
 msgid "Paragraph article"
 msgstr "Paragraph 아티클"
 
+msgid "Tier {name}"
+msgstr "Tier {name}"
+
 msgid "Failed to delete scheduled post."
 msgstr "예약 게시물 삭제에 실패했습니다."
 
@@ -2310,6 +2391,9 @@ msgstr "지분"
 
 msgid "2FA confirmation code"
 msgstr "2FA 확인 코드"
+
+msgid "Pack quantity"
+msgstr "팩 수량"
 
 msgid "Visit mask.io"
 msgstr "mask.io 방문"
@@ -2509,6 +2593,9 @@ msgstr "이더리움 지갑 연결"
 msgid "Accounts"
 msgstr "계정"
 
+msgid "You got a <0>{name} Card!</0>"
+msgstr "<0>{name} 카드</0>를 획득했습니다!"
+
 msgid "No mutual followers"
 msgstr "공통 팔로워가 없어요"
 
@@ -2574,6 +2661,9 @@ msgstr "추천 계정"
 msgid "Connect the wallet{0} that owns this account and sign to enable auto login."
 msgstr "이 계정을 소유한 지갑{0}을 연결하고 서명하여 자동 로그인을 활성화하세요."
 
+msgid "The value this collectible's buyback offer is calculated from. It is fixed when the set is formed and does not change for the set's lifetime. It can be higher or lower than the collectible's current FMV."
+msgstr "이 수집품의 바이백 제안을 계산하는 기준 가치입니다. 세트가 구성될 때 고정되며 세트가 존속하는 동안 변하지 않습니다. 수집품의 현재 FMV보다 높거나 낮을 수 있습니다."
+
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "Lens 매니저 연결에 실패했습니다. 나중에 다시 시도해 주세요."
 
@@ -2591,6 +2681,9 @@ msgstr "삭제"
 
 msgid "REPLY"
 msgstr "답글"
+
+msgid "Connect on a pack page or make a deposit to create one."
+msgstr "팩 페이지에서 연결하거나 입금하면 생성됩니다."
 
 msgid "Switch wallet"
 msgstr "지갑 전환"
@@ -2933,6 +3026,9 @@ msgstr "호가창 숨기기"
 msgid "No trades from people you follow yet"
 msgstr "아직 팔로우한 사람의 거래가 없어요"
 
+msgid "My Collections"
+msgstr "내 컬렉션"
+
 msgid "Open Long"
 msgstr "롱 진입"
 
@@ -2971,6 +3067,9 @@ msgstr "지갑 조회 {count}회 진행 중"
 
 msgid "Port {port}"
 msgstr "포트 {port}"
+
+msgid "Checking your pull…"
+msgstr "뽑기 결과를 확인하는 중…"
 
 msgid "Get notified when someone likes your Article, NFT or DAO activities."
 msgstr "누군가 회원님의 아티클, NFT 또는 DAO 활동에 좋아요를 누르면 알려드립니다."
@@ -3217,6 +3316,9 @@ msgstr "토큰 상세 페이지의 토큰 가격에 사용되는 통화를 선�
 msgid "Video {n}"
 msgstr "동영상 {n}"
 
+msgid "Cards is temporarily unavailable. Please try again later."
+msgstr "Cards를 일시적으로 이용할 수 없습니다. 나중에 다시 시도해 주세요."
+
 msgid "{percent} away"
 msgstr "{percent} 남음"
 
@@ -3266,6 +3368,9 @@ msgstr "포트 {list} · {path}"
 
 msgid "Open livestream"
 msgstr "라이브스트림 열기"
+
+msgid "Copy address"
+msgstr "주소 복사"
 
 msgid "The amount of coins that are circulating in the market and are tradeable by the public. It is comparable to looking at shares readily available in the market (not held & locked by insiders, governments)."
 msgstr "시장에서 유통되며 대중이 거래할 수 있는 코인 수량입니다. 시장에서 즉시 거래 가능한 주식(내부자·정부가 보유·잠금한 주식 제외)과 비슷합니다."
@@ -3441,6 +3546,9 @@ msgstr "거부됨"
 msgid "Update"
 msgstr "업데이트"
 
+msgid "BBBV"
+msgstr "BBBV"
+
 msgid "Registered account not found. Please switch to another wallet and try again."
 msgstr "등록된 계정을 찾을 수 없습니다. 다른 지갑으로 전환하여 다시 시도해 주세요."
 
@@ -3605,6 +3713,9 @@ msgstr "firefly.eth가 회원님의 팁에 좋아요를 눌렀습니다"
 msgid "Articles from {walletHandle} will now be hidden in your home timeline"
 msgstr "{walletHandle}의 아티클이 홈 타임라인에서 숨겨집니다"
 
+msgid "Copy card link"
+msgstr "카드 링크 복사"
+
 msgid "Total Rounds"
 msgstr "총 라운드"
 
@@ -3616,6 +3727,9 @@ msgstr "공유 이미지 생성 중"
 
 msgid "Close orders submitted."
 msgstr "종료 주문이 제출되었습니다."
+
+msgid "Your Cards account is not ready yet. Please try again in a moment."
+msgstr "Cards 계정이 아직 준비되지 않았습니다. 잠시 후 다시 시도해 주세요."
 
 msgid "Remove from Bookmarks"
 msgstr "북마크에서 제거"
@@ -4015,6 +4129,12 @@ msgstr "다시 연결"
 msgid "No suspected malicious behavior found."
 msgstr "악성 행위가 의심되지 않습니다."
 
+msgid "Invalid request. Please refresh the page and try again."
+msgstr "잘못된 요청입니다. 페이지를 새로고침한 후 다시 시도해 주세요."
+
+msgid "Log in to rip"
+msgstr "로그인하고 개봉하기"
+
 msgid "Chains"
 msgstr "체인"
 
@@ -4051,6 +4171,9 @@ msgstr "불러오지 못했습니다"
 
 msgid "The frame server failed to process the request."
 msgstr "frame 서버가 요청을 처리하지 못했습니다."
+
+msgid "Decrease quantity"
+msgstr "수량 줄이기"
 
 msgid "Discard Post"
 msgstr "게시물 삭제"
@@ -4093,8 +4216,14 @@ msgstr "복구 문구를 가진 사람은 누구나 Farcaster 계정을 탈취�
 msgid "Upload photo"
 msgstr "사진 업로드"
 
+msgid "This wallet is not linked to your Firefly account."
+msgstr "이 지갑은 Firefly 계정에 연결되어 있지 않습니다."
+
 msgid "Loading redemption history"
 msgstr "사용 기록 불러오는 중"
+
+msgid "Character Name"
+msgstr "캐릭터 이름"
 
 msgid "This token contract has a code that states that it cannot be sold. Maybe this is a honeypot."
 msgstr "이 토큰 컨트랙트에는 판매할 수 없다는 코드가 있습니다. 허니팟일 수 있습니다."
@@ -4205,6 +4334,9 @@ msgstr "주문 가격 수정"
 
 msgid "Failed Post"
 msgstr "게시 실패"
+
+msgid "Pull history"
+msgstr "뽑기 기록"
 
 msgid "Internal Server Error. Please try again later."
 msgstr "내부 서버 오류입니다. 나중에 다시 시도해 주세요."
@@ -4338,6 +4470,9 @@ msgstr "게시 계정"
 msgid "Drag to resize, double-click to reset"
 msgstr "드래그하여 크기 조정, 더블 클릭하여 초기화"
 
+msgid "Limited"
+msgstr "한정"
+
 msgid "Sort leaderboard by"
 msgstr "리더보드 정렬 기준"
 
@@ -4398,6 +4533,9 @@ msgstr "연결에 실패했습니다. {0}"
 msgid "# result for {query}"
 msgid_plural "# results for {query}"
 msgstr[0] "{query}의 결과 #개"
+
+msgid "Buy back offer has expired."
+msgstr "바이백 제안이 만료되었습니다."
 
 msgid "View Source"
 msgstr "원문 보기"
@@ -4511,6 +4649,9 @@ msgstr "소유자가 잔액을 변경할 수 있음"
 
 msgid "Firefly User"
 msgstr "Firefly 사용자"
+
+msgid "You are accessing this service from {countryName}. Please note that this service may be subject to different regulatory requirements in your jurisdiction."
+msgstr "현재 {countryName}에서 이 서비스에 접속하고 있습니다. 이 서비스는 귀하의 관할 지역에서 다른 규제 요건의 적용을 받을 수 있습니다."
 
 msgid "Next"
 msgstr "다음"
@@ -4728,6 +4869,10 @@ msgstr "전체 화면 종료"
 msgid "Round of 16"
 msgstr "16강"
 
+#. placeholder {0}: pack.name
+msgid "Open {0}, {price} per pack"
+msgstr "{0} 열기, 팩당 {price}"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
@@ -4756,6 +4901,9 @@ msgstr "{hiddenCount}개 더 보기"
 
 msgid "24h volume"
 msgstr "24시간 거래량"
+
+msgid "Infinite"
+msgstr "무제한"
 
 msgid "Article collected successfully!"
 msgstr "아티클 수집에 성공했습니다!"
@@ -4813,8 +4961,14 @@ msgstr "예상 네트워크 수수료"
 msgid "US Dollar (USD)"
 msgstr "미국 달러 (USD)"
 
+msgid "What is BBBV?"
+msgstr "BBBV란?"
+
 msgid "Failed to load account data"
 msgstr "계정 데이터를 불러오지 못했습니다"
+
+msgid "Show back of {name}"
+msgstr "{name} 뒷면 보기"
 
 #. placeholder {0}: skill.argumentHint
 msgid "Use it with <0>/{name} {0}</0>"
@@ -4845,6 +4999,9 @@ msgstr "카테고리 왼쪽으로 스크롤"
 
 msgid "Failed to load price data"
 msgstr "가격 데이터를 불러오지 못했습니다"
+
+msgid "Preview {name}"
+msgstr "{name} 미리보기"
 
 #. placeholder {0}: channel.name
 msgid "Confirm you want to mute /{0}?"
@@ -4890,6 +5047,9 @@ msgstr "제한: <0>하루 {0}게시물</0>, {1}초 간격(게시물, 답글, 인
 
 msgid "Platform fee"
 msgstr "플랫폼 수수료"
+
+msgid "No card pack found."
+msgstr "카드 팩을 찾을 수 없습니다."
 
 msgid "Asset-Backed Stablecoins"
 msgstr "자산 담보 스테이블코인"
@@ -4997,11 +5157,17 @@ msgstr "<0>{0}</0>의 보상이 예측 계정으로 전송되었습니다."
 msgid "Checking wallet status..."
 msgstr "지갑 상태 확인 중..."
 
+msgid "Opening the pack..."
+msgstr "팩을 여는 중..."
+
 msgid "Sorry, the provider you entered is invalid"
 msgstr "죄송합니다. 입력한 제공자가 유효하지 않습니다"
 
 msgid "Your vote is in!"
 msgstr "투표가 완료되었습니다!"
+
+msgid "Provably fair odds, verified by Renaiss Fair"
+msgstr "Renaiss Fair가 검증한 증명 가능한 공정 확률"
 
 msgid "Send"
 msgstr "보내기"
@@ -5303,6 +5469,9 @@ msgstr "컴퓨터를 다시 시작했습니다"
 msgid "<0/> Loading"
 msgstr "<0/> 로딩 중"
 
+msgid "You don’t have a Cards account yet"
+msgstr "아직 Cards 계정이 없습니다"
+
 msgid "Net Worth"
 msgstr "순자산"
 
@@ -5383,6 +5552,9 @@ msgstr "격리"
 #. placeholder {1}: dayjs(scheduleTime).format('hh:mm A')
 msgid "Will send on <0>{0} at <1>{1}</1></0>"
 msgstr "<0>{0} <1>{1}</1></0>에 발송 예정"
+
+msgid "Too many requests. Please wait a moment and try again."
+msgstr "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요."
 
 msgid "Map {gameNum}"
 msgstr "맵 {gameNum}"
@@ -5540,6 +5712,9 @@ msgstr "투표권 없음"
 msgid "Firefly AI Early Access"
 msgstr "Firefly AI 얼리 액세스"
 
+msgid "Opening the pack"
+msgstr "팩을 여는 중"
+
 msgid "Travel"
 msgstr "여행"
 
@@ -5641,6 +5816,9 @@ msgstr "결산된 항목 숨기기"
 
 msgid "PNL(ROE%)"
 msgstr "손익(ROE%)"
+
+msgid "Sold for {amount}"
+msgstr "{amount}에 판매됨"
 
 #. placeholder {0}: dayjs(space.ended_at).format('MMM DD')
 msgid "Ended on {0}"
@@ -5903,6 +6081,9 @@ msgstr "응답이 중단되었습니다."
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "이 토큰 컨트랙트는 오픈 소스입니다. 컨트랙트 코드에서 자세한 내용을 확인할 수 있습니다. 출처가 불분명한 토큰 컨트랙트는 사용자 자산을 사취하는 악성 기능이 있을 수 있습니다."
 
+msgid "No live gacha right now"
+msgstr "지금은 진행 중인 가챠가 없습니다"
+
 msgid "Share image"
 msgstr "이미지 공유"
 
@@ -5963,6 +6144,9 @@ msgstr "실행 중인 작업이 중단됩니다. 파일은 유지됩니다."
 
 msgid "Post details"
 msgstr "게시물 상세"
+
+msgid "Live Gacha"
+msgstr "Live Gacha"
 
 msgid "Predicted next funding"
 msgstr "다음 펀딩비 예측"
@@ -6055,6 +6239,9 @@ msgstr "카테고리 오른쪽으로 스크롤"
 
 msgid "Insufficient Balance"
 msgstr "잔액 부족"
+
+msgid "/pack"
+msgstr "/팩"
 
 msgid "Empty"
 msgstr "비어 있음"
@@ -6153,6 +6340,9 @@ msgstr "이 주소는 이미 인증되었습니다"
 msgid "Set {setNum} Total Games"
 msgstr "{setNum}세트 총 게임"
 
+msgid "The buyback price has changed. Please check the new offer."
+msgstr "바이백 가격이 변경되었습니다. 새 제안을 확인해 주세요."
+
 msgid "If order B is filled, cancel order C"
 msgstr "주문 B가 체결되면 주문 C 취소"
 
@@ -6226,6 +6416,9 @@ msgstr "게시물이 {0}에 성공적으로 게시되었습니다."
 
 msgid "Perps"
 msgstr "퍼프"
+
+msgid "Increase quantity"
+msgstr "수량 늘리기"
 
 msgid "Passed"
 msgstr "통과"
@@ -6303,6 +6496,9 @@ msgstr "주식 없음"
 msgid "Browse Firefly"
 msgstr "Firefly 둘러보기"
 
+msgid "Please note that this service may be subject to different regulatory requirements in your jurisdiction."
+msgstr "이 서비스는 귀하의 관할 지역에서 다른 규제 요건의 적용을 받을 수 있습니다."
+
 msgid "Muted wallets"
 msgstr "숨긴 지갑"
 
@@ -6364,6 +6560,9 @@ msgstr "댓글 또는 멘션"
 msgid "Filter"
 msgstr "필터"
 
+msgid "1 Card"
+msgstr "1장"
+
 msgid "24H"
 msgstr "24시간"
 
@@ -6420,6 +6619,9 @@ msgstr "BTC 해시레이트"
 msgid "Address removed on Farcaster"
 msgstr "Farcaster에서 주소가 제거됨"
 
+msgid "FMV <0>{value}</0>"
+msgstr "FMV <0>{value}</0>"
+
 msgid "No Firefly updates yet"
 msgstr "아직 Firefly 소식이 없습니다"
 
@@ -6448,6 +6650,9 @@ msgstr "좋아요 / 리포스트 / 댓글"
 #. placeholder {0}: spreads !== null && !!asks.length && !!bids.length ? `${(spreads * 100).toFixed(1)}¢` : '0.0¢'
 msgid "Spread: {0}"
 msgstr "스프레드: {0}"
+
+msgid "The ownership of this card has changed."
+msgstr "이 카드의 소유권이 변경되었습니다."
 
 msgid "Let's go!"
 msgstr "시작해요!"
@@ -6513,6 +6718,9 @@ msgstr "{sourceName}에서 @{0}을(를) 차단했습니다."
 
 msgid "Failed to login."
 msgstr "로그인에 실패했습니다."
+
+msgid "No pulls yet"
+msgstr "아직 뽑기 기록이 없습니다"
 
 msgid "Network"
 msgstr "네트워크"
@@ -6636,6 +6844,9 @@ msgstr "🙌 “{0}”에 투표했습니다"
 msgid "You can set one or multiple rules to be eligible to win a Lucky Drop."
 msgstr "럭키 드롭 수령 자격을 위해 하나 이상의 규칙을 설정할 수 있습니다."
 
+msgid "Rip another pack for {price}"
+msgstr "{price}에 팩 하나 더 열기"
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+deleted%7D+other+%7B%23+chats+deleted%7D%7D&pluralize_on=count
 msgid "# chat deleted"
 msgid_plural "# chats deleted"
@@ -6758,6 +6969,9 @@ msgstr[0] "트랜잭션 #개"
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "다중 기기 로그인을 끄면 예약 게시물이 실패할 수 있습니다. 예약대로 게시되도록 다중 기기 로그인을 켜 두세요."
 
+msgid "This pack is no longer available."
+msgstr "이 팩은 더 이상 이용할 수 없습니다."
+
 msgid "Failed to load preview"
 msgstr "미리보기를 불러오지 못했습니다"
 
@@ -6817,6 +7031,9 @@ msgstr "이 아티클은 더 이상 이용할 수 없습니다"
 
 msgid "Failed to open the composer. Please try again."
 msgstr "작성 창을 열지 못했습니다. 다시 시도해 주세요."
+
+msgid "Pack contents are being synced. Ripping still works."
+msgstr "팩 내용을 동기화하는 중입니다. 개봉은 계속 가능합니다."
 
 msgid "Team to Advance"
 msgstr "진출 팀"
@@ -7024,6 +7241,9 @@ msgstr "@Me"
 msgid "View Finished"
 msgstr "종료된 항목 보기"
 
+msgid "Card Number"
+msgstr "카드 번호"
+
 #. placeholder {0}: token.symbol
 msgid "Unlock {0}"
 msgstr "{0} 잠금 해제"
@@ -7115,6 +7335,9 @@ msgstr "매도 호가 없음"
 msgid "<0/> PnL(%)"
 msgstr "<0/> 손익(%)"
 
+msgid "You got a new card!"
+msgstr "새 카드를 획득했습니다!"
+
 msgid "Buy at {displayPrice}"
 msgstr "{displayPrice}에 매수"
 
@@ -7132,6 +7355,12 @@ msgstr "최근 7일간 청산한 거래가 없습니다"
 
 msgid "1Y"
 msgstr "1년"
+
+msgid "Expires in: <0>{text}</0>"
+msgstr "만료까지: <0>{text}</0>"
+
+msgid "Log in to see your collection"
+msgstr "로그인하고 컬렉션 보기"
 
 msgid "W"
 msgstr "승"
@@ -7184,11 +7413,17 @@ msgstr "피싱 활동."
 msgid "{value} {token} at {price}"
 msgstr "{value} 상당의 {token}, 체결가 {price}"
 
+msgid "Insufficient balance. Deposit USDT to your Cards account and try again."
+msgstr "잔액이 부족합니다. Cards 계정에 USDT를 입금한 후 다시 시도해 주세요."
+
 msgid "Failed to join the club."
 msgstr "클럽 참여에 실패했습니다."
 
 msgid "Show more tokens with small balances"
 msgstr "소액 잔액 토큰 더 보기"
+
+msgid "Front of {name}"
+msgstr "{name} 앞면"
 
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
@@ -7271,6 +7506,9 @@ msgstr "양 팀 바론 처치"
 msgid "Unwrap"
 msgstr "줄 바꿈 해제"
 
+msgid "Pulls appear here after their buyback offer period has expired."
+msgstr "바이백 제안 기간이 끝난 뽑기가 여기에 표시됩니다."
+
 msgid "Sign in below to switch to that Firefly account, or unbind it from that account first."
 msgstr "아래에서 로그인하여 해당 Firefly 계정으로 전환하거나, 먼저 해당 계정에서 연결을 해제하세요."
 
@@ -7288,6 +7526,9 @@ msgstr "소액 자산 숨기기"
 
 msgid "Statistic"
 msgstr "통계"
+
+msgid "Your Cards account is not set up yet. Please try again."
+msgstr "Cards 계정이 아직 설정되지 않았습니다. 다시 시도해 주세요."
 
 msgid "Liq. Price"
 msgstr "청산가"
@@ -7382,6 +7623,9 @@ msgstr "할 일"
 msgid "Failed to hide token."
 msgstr "토큰을 숨기지 못했습니다."
 
+msgid "Card Details"
+msgstr "카드 상세 정보"
+
 msgid "per hour"
 msgstr "시간당"
 
@@ -7445,6 +7689,9 @@ msgstr "Lens"
 msgid "This contract is an Admin Upgradeability Proxy. The proxy contract means the contract owner can modify the function of the token and could possibly effect the price.There is possibly a way for the team to Rug or Scam. Please confirm the details with the project team before buying."
 msgstr "이 컨트랙트는 관리자 업그레이드 가능 프록시입니다. 프록시 컨트랙트는 컨트랙트 소유자가 토큰 기능을 수정하여 가격에 영향을 줄 수 있음을 의미합니다. 팀이 러그풀 또는 사기를 할 가능성이 있습니다. 구매 전 프로젝트 팀에 세부 사항을 확인하세요."
 
+msgid "This website, the Platform, and the services provided thereon are not intended for, nor offered to, individuals or entities who reside in, are citizens of, or are incorporated in: the United States, Mainland China, Hong Kong, Syria, Sudan, Myanmar, the Balkans region, the Democratic Republic of the Congo, Libya, Somalia, Zimbabwe, Belarus, Canada, Cuba, North Korea, Iran, Russia, the United Kingdom, Venezuela, Yemen, and specific regions in Ukraine and Russia, including the Crimea region, Donetsk People's Republic (DNR), Luhansk People's Republic (LNR), Kherson, and Zaporizhia regions, or other restricted or sanctioned jurisdictions."
+msgstr "본 웹사이트, 플랫폼 및 그에서 제공되는 서비스는 다음 지역에 거주하거나 해당 국적을 보유하거나 해당 지역에서 설립된 개인 또는 단체를 대상으로 하지 않으며 제공되지 않습니다: 미국, 중국 본토, 홍콩, 시리아, 수단, 미얀마, 발칸 지역, 콩고민주공화국, 리비아, 소말리아, 짐바브웨, 벨라루스, 캐나다, 쿠바, 북한, 이란, 러시아, 영국, 베네수엘라, 예멘, 그리고 크림 지역, 도네츠크 인민공화국(DNR), 루한스크 인민공화국(LNR), 헤르손, 자포리자를 포함한 우크라이나 및 러시아의 특정 지역, 기타 제한 또는 제재 대상 관할권."
+
 msgid "Video progress"
 msgstr "동영상 진행률"
 
@@ -7462,6 +7709,9 @@ msgstr "최다 킬"
 
 msgid "How replies are laid out. Applies from your next message."
 msgstr "답변이 표시되는 방식입니다. 다음 메시지부터 적용됩니다."
+
+msgid "Variation"
+msgstr "변형"
 
 msgid "Clear all requirements"
 msgstr "모든 요구 사항 지우기"
@@ -7670,6 +7920,9 @@ msgstr "컴퓨터를 재구성할까요?"
 
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "이 기능을 사용하려면 {sourceName} 계정을 연결해야 합니다."
+
+msgid "Confirm in your wallet…"
+msgstr "지갑에서 확인해 주세요…"
 
 #. js-lingui:icu=%7BmaxVideoCount%2C+plural%2C+one+%7BUp+to+%7BmaxImageCount%7D+images+or+%23+video+per+post%7D+other+%7BUp+to+%7BmaxImageCount%7D+images+or+%23+videos+per+post%7D%7D&pluralize_on=maxVideoCount
 msgid "Up to {maxImageCount} images or # video per post"
@@ -8208,6 +8461,9 @@ msgstr "공유 링크 미리보기를 찾을 수 없습니다"
 msgid "Scheduled Post"
 msgstr "예약 게시물"
 
+msgid "Wrong payment PIN."
+msgstr "결제 PIN이 올바르지 않습니다."
+
 msgid "Suspected malicious address found."
 msgstr "악성 주소가 의심됩니다."
 
@@ -8244,6 +8500,9 @@ msgstr "해결된 항목 보기"
 msgid "Total Games"
 msgstr "총 게임"
 
+msgid "No card found."
+msgstr "카드를 찾을 수 없습니다."
+
 msgid "Successfully bound Lens manager."
 msgstr "Lens 매니저가 연결되었습니다."
 
@@ -8255,6 +8514,9 @@ msgstr "입력 {input} · 출력 {output} · 캐시 {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "다중 기기 로그인이 꺼졌으며 이전 세션이 모두 삭제되었습니다."
+
+msgid "Unknown card"
+msgstr "알 수 없는 카드"
 
 #. Unmute (unblock) a wallet — social, not audio
 #. js-lingui-explicit-id
@@ -8400,6 +8662,9 @@ msgstr "총 금액"
 msgid "Invalid signer key"
 msgstr "유효하지 않은 서명 키"
 
+msgid "I Understand, Continue."
+msgstr "이해했습니다. 계속하기."
+
 msgid "Memory"
 msgstr "메모리"
 
@@ -8491,6 +8756,9 @@ msgstr "이 토큰에 대해 질문하기"
 msgid "You don't have a computer yet. Nothing to reset."
 msgstr "아직 컴퓨터가 없습니다. 초기화할 필요가 없습니다."
 
+msgid "Pack info"
+msgstr "팩 정보"
+
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "컨트랙트 소유자에게 거래 쿨다운 제한이 있습니다."
 
@@ -8553,6 +8821,9 @@ msgstr "아직 파일이 없습니다"
 msgid "Only mentioned profiles can comment on this post."
 msgstr "멘션된 프로필만 이 게시물에 댓글을 달 수 있습니다."
 
+msgid "Back of {name}"
+msgstr "{name} 뒷면"
+
 msgid "Tue"
 msgstr "화"
 
@@ -8567,6 +8838,9 @@ msgstr "회원님의 팁에 좋아요"
 
 msgid "Collect"
 msgstr "수집"
+
+msgid "You got a <0>Tier {normalized} Card!</0>"
+msgstr "<0>Tier {normalized} 카드</0>를 획득했습니다!"
 
 msgid "Account disabled due to potential risk. Contact us on <0>Telegram</0> to restore access."
 msgstr "잠재적 위험으로 계정이 비활성화되었습니다. <0>Telegram</0>으로 문의하여 액세스를 복구하세요."
@@ -8713,6 +8987,9 @@ msgstr "양 팀 득점 - 후반"
 msgid "Failed to archive chats."
 msgstr "채팅을 보관하지 못했습니다."
 
+msgid "Setting up your Cards account…"
+msgstr "Cards 계정을 설정하는 중…"
+
 msgid "How reasoning and tool calls show while a reply is working."
 msgstr "답변을 생성하는 동안 추론과 도구 호출을 표시하는 방식입니다."
 
@@ -8770,6 +9047,9 @@ msgstr "APR로 정산 주기가 다른 거래소를 비교할 수 있습니다."
 msgid "Claim Now"
 msgstr "지금 받기"
 
+msgid "All Gacha"
+msgstr "모든 가챠"
+
 msgid "Failed to load AI usage"
 msgstr "AI 사용량을 불러오지 못했습니다"
 
@@ -8782,6 +9062,9 @@ msgstr "최대 {0}명의 수신자"
 
 msgid "Skip to main content"
 msgstr "본문으로 건너뛰기"
+
+msgid "Fair market value"
+msgstr "공정 시장 가치"
 
 msgid "General"
 msgstr "일반"
@@ -8800,6 +9083,9 @@ msgstr "더 많은 토큰 표시"
 
 msgid "Firefly AI will forget this memory. This can't be undone."
 msgstr "Firefly AI가 이 메모리를 잊게 됩니다. 이 작업은 되돌릴 수 없습니다."
+
+msgid "Pack contains"
+msgstr "팩 구성"
 
 msgid "<0>You</0> recasted"
 msgstr "<0>회원님</0>이 리캐스트함"
@@ -8833,6 +9119,9 @@ msgstr "위치"
 
 msgid "There is no limit to the number of token transactions. The number of scam token transactions may be limited (honeypot risk)."
 msgstr "토큰 거래 횟수에 제한이 없습니다. 사기 토큰 거래 횟수는 제한될 수 있습니다(허니팟 위험)."
+
+msgid "Buyback Base Value"
+msgstr "바이백 기준 가치"
 
 msgid "Select Token"
 msgstr "토큰 선택"
@@ -8896,6 +9185,9 @@ msgstr "오더북 데이터가 없어요"
 
 msgid "Loading markets"
 msgstr "마켓 로딩 중"
+
+msgid "You have no cards yet"
+msgstr "아직 카드가 없습니다"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "게시물, 토큰, DAO, 예측을 하나의 계정으로"
@@ -8987,6 +9279,9 @@ msgstr "Firefly 계정이 삭제되었습니다"
 msgid "<0>{0}</0> retruthed"
 msgstr "<0>{0}</0>이(가) 리트루스함"
 
+msgid "Owned by"
+msgstr "소유자"
+
 msgid "Failed to connect {displayName}"
 msgstr "{displayName} 연결에 실패했습니다"
 
@@ -9047,6 +9342,9 @@ msgstr "마진이 추가되었습니다."
 
 msgid "Keep motion to a minimum."
 msgstr "움직임을 최소화합니다."
+
+msgid "You successfully sold the item for {amount}"
+msgstr "아이템을 {amount}에 판매했습니다"
 
 msgid "Longs pay shorts"
 msgstr "롱이 숏에게 지급"
@@ -9135,6 +9433,9 @@ msgstr "아티클 좋아요 취소에 실패했습니다."
 
 msgid "Copy frame URL"
 msgstr "Frame URL 복사"
+
+msgid "Your pull may still be processing. Check your collection in a moment."
+msgstr "뽑기가 아직 처리 중일 수 있습니다. 잠시 후 컬렉션을 확인해 주세요."
 
 msgid "Sell/Short"
 msgstr "매도/숏"
@@ -9229,6 +9530,9 @@ msgstr "이 기능이 존재하면 프로젝트 소유자가 소유권을 포기
 
 msgid "Risk"
 msgstr "위험"
+
+msgid "Your Cards account is not ready to pay yet. Please try again in a moment."
+msgstr "Cards 계정이 아직 결제할 준비가 되지 않았습니다. 잠시 후 다시 시도해 주세요."
 
 msgid "Refund successfully."
 msgstr "환불되었습니다."
@@ -9405,6 +9709,9 @@ msgstr "스킬 1개를 불러옴"
 msgid "Show More"
 msgstr "더 보기"
 
+msgid "{percent} Community Offer"
+msgstr "커뮤니티 제안 {percent}"
+
 msgid "Order Type"
 msgstr "주문 유형"
 
@@ -9454,6 +9761,9 @@ msgstr "사용 마진"
 msgid "Failed to create schedule post."
 msgstr "예약 게시물 생성에 실패했습니다."
 
+msgid "EV {expectedValue}"
+msgstr "EV {expectedValue}"
+
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "Firefly 지갑을 Lens 계정 관리자로 지정하여 Firefly 자동 로그인을 승인하세요."
 
@@ -9465,6 +9775,9 @@ msgstr "후반 합계"
 
 msgid "Could not disconnect. Try again."
 msgstr "연결을 해제하지 못했습니다. 다시 시도해 주세요."
+
+msgid "Serial"
+msgstr "일련번호"
 
 msgid "Snapshot DAO"
 msgstr "Snapshot DAO"
@@ -9489,6 +9802,12 @@ msgstr "Uniswap V3 유동성"
 
 msgid "Japanese Yen (JPY)"
 msgstr "일본 엔화 (JPY)"
+
+msgid "Copy token ID"
+msgstr "토큰 ID 복사"
+
+msgid "What is FMV?"
+msgstr "FMV란?"
 
 msgid "Transaction completed!"
 msgstr "거래가 완료되었습니다!"
@@ -9539,6 +9858,9 @@ msgstr "이 지갑의 최근 온체인 활동은 무엇인가요?"
 
 msgid "Pause GIF"
 msgstr "GIF 일시정지"
+
+msgid "No cards yet"
+msgstr "아직 카드가 없습니다"
 
 msgid "Use automatically"
 msgstr "자동으로 사용"
@@ -9607,6 +9929,9 @@ msgstr "<0>Firefly 모바일 앱</0><1/>으로 QR 코드를 스캔하여 앱에�
 #. placeholder {1}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> on {1}"
 msgstr "{1}에서 <0>@{0}</0>에게 답글"
+
+msgid "Your Cards account is still being set up. Please try again in a moment."
+msgstr "Cards 계정을 아직 설정하는 중입니다. 잠시 후 다시 시도해 주세요."
 
 msgid "Chinese Yuan (CNY)"
 msgstr "위안화 (CNY)"
@@ -9713,6 +10038,12 @@ msgstr "연휴 기간에만 만날 수 있는 작은 축제 분위기."
 msgid "Shorts pay longs"
 msgstr "숏이 롱에게 지급"
 
+msgid "Accept for {instantPrice}"
+msgstr "{instantPrice}에 수락"
+
+msgid "Next card"
+msgstr "다음 카드"
+
 msgid "Smart"
 msgstr "스마트"
 
@@ -9778,6 +10109,9 @@ msgstr "최근 거래 현황은 어떤가요?"
 msgid "Multi-device login"
 msgstr "다중 기기 로그인"
 
+msgid "Rip a pack for {priceLabel}"
+msgstr "{priceLabel}에 팩 열기"
+
 #. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
 #. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
 msgid "{overlayName}: {direction} {0} at {1}"
@@ -9794,6 +10128,9 @@ msgstr "리액션"
 
 msgid "Order Filled"
 msgstr "주문 체결 완료"
+
+msgid "Grade"
+msgstr "등급"
 
 msgid "Like your swap"
 msgstr "회원님의 스왑에 좋아요"

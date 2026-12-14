@@ -78,6 +78,13 @@ vi.mock('#/queries/polymarket/refetchPolymarketBalances.js', () => ({
     refetchPolymarketBalances: mocks.refetchPolymarketBalances,
 }));
 vi.mock('#/helpers/transfer/clampAmountToDelivered.js', () => ({ readTokenBalance: mocks.readTokenBalance }));
+// The Cards legs are pinned in useTransferExecution.cards.test.tsx; here they only mount.
+vi.mock('#/hooks/cards/useCardsWithdraw.js', () => ({
+    useCardsWithdraw: () => ({ isPending: false, mutateAsync: vi.fn() }),
+}));
+vi.mock('#/hooks/cards/useCardsDeposit.js', () => ({
+    useCardsDeposit: () => ({ isPending: false, mutateAsync: vi.fn() }),
+}));
 vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
     useEmbeddedWalletAddresses: () => ({
         evmAddress: '0x0000000000000000000000000000000000000e0a',

@@ -78,6 +78,9 @@ msgstr "注文を表示"
 msgid "Trading crypto and stock assets"
 msgstr "暗号資産と株式を取引"
 
+msgid "No more activity"
+msgstr "これ以上のアクティビティはありません"
+
 msgid "AHR999 Indicator"
 msgstr "AHR999 指標"
 
@@ -101,6 +104,9 @@ msgstr "型付きデータのリクエストを確認"
 msgid "News Headlines"
 msgstr "ニュース見出し"
 
+msgid "Instant Price"
+msgstr "即時価格"
+
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid は Arbitrum のガス代を賄うため、{EXECUTION_FEE} USDC の固定出金手数料を請求します。"
 
@@ -115,6 +121,9 @@ msgstr "プログラム"
 
 msgid "Making 1 Etherscan request"
 msgstr "Etherscan リクエストを 1 件実行中"
+
+msgid "Setting up your Cards account is taking longer than expected. Please try again in a few minutes."
+msgstr "Cards アカウントの設定に通常より時間がかかっています。数分後にもう一度お試しください。"
 
 msgid "Thu"
 msgstr "木"
@@ -174,6 +183,9 @@ msgstr "このウォレットを読み込めませんでした"
 
 msgid "Failed to disable authentication"
 msgstr "認証の無効化に失敗しました"
+
+msgid "Accept buyback for {instantPrice}"
+msgstr "{instantPrice}で買い戻しを承諾"
 
 msgid "Crypto"
 msgstr "暗号資産"
@@ -263,6 +275,9 @@ msgstr "最低{MINIMUM_WITHDRAWAL} USDC"
 msgid "Previous month"
 msgstr "前の月"
 
+msgid "A Cards withdrawal is already in progress."
+msgstr "Cards の出金はすでに処理中です。"
+
 msgid "FDV"
 msgstr "FDV"
 
@@ -301,6 +316,9 @@ msgstr "投票を表示"
 
 msgid "Free"
 msgstr "無料"
+
+msgid "Gacha"
+msgstr "ガチャ"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
@@ -902,6 +920,9 @@ msgstr "新しいタブで開く"
 msgid "Connection taking longer than expected"
 msgstr "接続に予想以上の時間がかかっています"
 
+msgid "{name}-Tier"
+msgstr "{name} ティア"
+
 msgid "Extreme greed"
 msgstr "極度の強欲"
 
@@ -923,8 +944,14 @@ msgstr "ツールを {count} 件使用しました"
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "次の東部時間午前 0 時に期限切れになります({dayEtDateText})。"
 
+msgid "Unable to create your Cards account. Please try again."
+msgstr "Cards アカウントを作成できませんでした。もう一度お試しください。"
+
 msgid "Derivatives"
 msgstr "デリバティブ"
+
+msgid "No activity yet"
+msgstr "まだアクティビティがありません"
 
 msgid "User Name is not available"
 msgstr "ユーザー名は使用できません"
@@ -1078,6 +1105,9 @@ msgstr "1 件のファイルを編集中"
 msgid "Fund via Firefly Wallet"
 msgstr "Fireflyウォレットで入金"
 
+msgid "The value this collectible's buyback offer is calculated from. It is fixed when the set is formed and does not change for the set's lifetime. It can be higher or lower than the collectible's current FMV."
+msgstr "このコレクティブルの買い戻しオファーの算出基準となる価値です。セット形成時に固定され、セットの存続期間中は変わりません。現在のFMVより高い場合も低い場合もあります。"
+
 msgid "or"
 msgstr "または"
 
@@ -1111,6 +1141,9 @@ msgstr "DeFiUnited サポーター"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Cards"
+msgstr "Cards"
+
 msgid "Recent"
 msgstr "最近"
 
@@ -1122,6 +1155,9 @@ msgstr "動画を一時停止"
 
 msgid "Cross"
 msgstr "クロス"
+
+msgid "This can take a few minutes."
+msgstr "数分かかる場合があります。"
 
 msgid "Size"
 msgstr "数量"
@@ -1279,6 +1315,9 @@ msgstr "出金した資金はまだウォレットに到着していません。
 msgid "to"
 msgstr "宛先"
 
+msgid "Collections"
+msgstr "コレクション"
+
 msgid "Done"
 msgstr "完了"
 
@@ -1322,6 +1361,9 @@ msgstr "未決注文"
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "{who} が無制限の {0} を使用することを承認"
 
+msgid "View transaction"
+msgstr "トランザクションを表示"
+
 msgid "Ports {list} · {path}"
 msgstr "ポート {list} · {path}"
 
@@ -1333,6 +1375,9 @@ msgstr "ポジションから削除"
 
 msgid "Loading {count} skills"
 msgstr "スキルを {count} 件読み込み中"
+
+msgid "Pull"
+msgstr "Pull"
 
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>解放予定</1>"
@@ -1369,6 +1414,9 @@ msgstr "差出人"
 msgid "Rejected"
 msgstr "拒否済み"
 
+msgid "BBBV"
+msgstr "BBBV"
+
 msgid "Order placed"
 msgstr "注文しました"
 
@@ -1398,6 +1446,9 @@ msgstr "編集"
 
 msgid "Connect OKX"
 msgstr "OKX を接続"
+
+msgid "Still processing. Your balance will update once it settles."
+msgstr "まだ処理中です。確定すると残高が更新されます。"
 
 msgid "Installed"
 msgstr "インストール済み"
@@ -1490,8 +1541,14 @@ msgstr "最低受取額"
 msgid "Unable to open this market."
 msgstr "このマーケットを開けません。"
 
+msgid "From {address}"
+msgstr "{address} から"
+
 msgid "Unified Account required"
 msgstr "統合アカウントが必要です"
+
+msgid "Cards Account"
+msgstr "Cards アカウント"
 
 msgid "Show more"
 msgstr "もっと見る"
@@ -1633,8 +1690,14 @@ msgstr "送付元"
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 終了"
 
+msgid "Your Cards account is not ready yet."
+msgstr "Cards アカウントはまだ準備できていません。"
+
 msgid "Set PIN Code"
 msgstr "PIN コードを設定"
+
+msgid "Rip card packs on Renaiss"
+msgstr "Renaiss でカードパックを開封"
 
 msgid "Failed to copy image. Please try again later."
 msgstr "画像をコピーできませんでした。後でもう一度お試しください。"
@@ -1683,6 +1746,12 @@ msgstr "折り返す"
 msgid "Same prices and liquidity as the official app."
 msgstr "価格と流動性は公式アプリと同じです。"
 
+msgid "Buy Back"
+msgstr "Buy Back"
+
+msgid "Limited"
+msgstr "限定"
+
 msgid "New chat"
 msgstr "新規チャット"
 
@@ -1697,11 +1766,17 @@ msgid "# result for {query}"
 msgid_plural "# results for {query}"
 msgstr[0] "{query} の結果 # 件"
 
+msgid "Buy back offer has expired."
+msgstr "買い戻しオファーの期限が切れました。"
+
 msgid "Checking the amount that arrived..."
 msgstr "着金額を確認中..."
 
 msgid "High effort"
 msgstr "じっくり思考"
+
+msgid "To {address}"
+msgstr "{address} へ"
 
 msgid "Claim"
 msgstr "受け取る"
@@ -1800,6 +1875,9 @@ msgstr "Gas 不足"
 msgid "Bad response"
 msgstr "良くない回答"
 
+msgid "Cards account"
+msgstr "Cards アカウント"
+
 msgid "Blockscout Transaction"
 msgstr "Blockscout トランザクション"
 
@@ -1829,6 +1907,9 @@ msgstr[0] "{label} の結果 # 件"
 msgid "Reply"
 msgstr "返信"
 
+msgid "Infinite"
+msgstr "無制限"
+
 msgid "Enter an amount"
 msgstr "金額を入力"
 
@@ -1842,6 +1923,9 @@ msgstr "損失 {0}"
 
 msgid "Connect"
 msgstr "接続"
+
+msgid "What is BBBV?"
+msgstr "BBBVとは？"
 
 msgid "Take Profit Market"
 msgstr "テイクプロフィットマーケット"
@@ -1919,6 +2003,9 @@ msgstr "操作を送信しました。"
 
 msgid "Enter no more than 2 decimal places"
 msgstr "小数点以下2桁までで入力してください"
+
+msgid "BBBV <0>{value}</0>"
+msgstr "BBBV <0>{value}</0>"
 
 msgid "Failed to enable Auto Redeem"
 msgstr "自動清算を有効にできませんでした"
@@ -2073,6 +2160,9 @@ msgstr "フォロワーを取得"
 
 msgid "Deposit"
 msgstr "入金"
+
+msgid "From Tokens Account"
+msgstr "トークンアカウントから"
 
 msgid "Margin cannot be removed from this market"
 msgstr "このマーケットでは証拠金を削除できません"
@@ -2261,6 +2351,9 @@ msgstr "EVM トランザクション救援"
 msgid "Sign this message with your Firefly {chain} wallet?"
 msgstr "Firefly の {chain} ウォレットでこのメッセージに署名しますか？"
 
+msgid "Sold for {amount}"
+msgstr "{amount}で売却しました"
+
 #. placeholder {0}: classified.chainName
 msgid "{0} (testnet — no real value)"
 msgstr "{0}（テストネット — 実価値なし）"
@@ -2324,6 +2417,9 @@ msgstr "ネットワークを選択"
 
 msgid "Confirm new PIN"
 msgstr "新しい PIN を確認"
+
+msgid "Your wallet is not ready yet."
+msgstr "ウォレットはまだ準備できていません。"
 
 msgid "Activity Rewards"
 msgstr "アクティビティ報酬"
@@ -2395,6 +2491,9 @@ msgstr "この注文にはあと {0} 必要です。"
 msgid "Are you sure you want to disable Auto Redeem? You will need to manually claim winnings and close resolved markets."
 msgstr "自動清算を無効にしてもよろしいですか？無効にすると、当選賞金の受取と決済済みマーケットの清算を手動で行う必要があります。"
 
+msgid "Sending from your Cards account…"
+msgstr "Cards アカウントから送金中…"
+
 msgid "Some token data could not be loaded."
 msgstr "一部のトークンデータを読み込めませんでした。"
 
@@ -2464,11 +2563,17 @@ msgstr "このチャートについて"
 msgid "No chats yet"
 msgstr "チャットはまだありません"
 
+msgid "Cash:"
+msgstr "現金:"
+
 msgid "Custom Allowance"
 msgstr "カスタム承認額"
 
 msgid "Failed to add funds."
 msgstr "入金に失敗しました。"
+
+msgid "The buyback price has changed. Please check the new offer."
+msgstr "買い戻し価格が変更されました。新しいオファーをご確認ください。"
 
 msgid "Transfer completed."
 msgstr "送金が完了しました。"
@@ -2723,9 +2828,9 @@ msgstr "決済ポジションの TP/SL 数量は変更できません。"
 msgid "Cancel all orders"
 msgstr "すべての注文をキャンセル"
 
+#. placeholder {0}: MIN_CARDS_SEND_USD.toFixed(2)
 #. placeholder {0}: MIN_ISOLATED_MARGIN_ADJUST_USD.toFixed(2)
 #. placeholder {0}: minCheckoutUsd.toFixed(2)
-#. placeholder {0}: minUsd.toFixed(2)
 msgid "Minimum ${0}"
 msgstr "最低 ${0}"
 
@@ -2776,6 +2881,9 @@ msgstr "EVM RPC"
 
 msgid "Open Interest"
 msgstr "建玉"
+
+msgid "It will arrive in your Tokens account. Transfer it to your {toLabel} once it lands."
+msgstr "Tokens アカウントに届きます。届いたら {toLabel} に振り替えてください。"
 
 msgid "Making 1 trade lookup"
 msgstr "取引照会を 1 件実行中"
@@ -2849,6 +2957,9 @@ msgstr "ストップロス"
 msgid "Est. Liquidation"
 msgstr "推定強制決済"
 
+msgid "Expires in: <0>{text}</0>"
+msgstr "残り時間: <0>{text}</0>"
+
 msgid "Restricted Region"
 msgstr "制限地域"
 
@@ -2866,6 +2977,9 @@ msgstr "スワップ済み"
 
 msgid "PIN is too weak. Avoid sequential digits."
 msgstr "PIN が弱すぎます。連続した数字は避けてください。"
+
+msgid "To Tokens Account"
+msgstr "トークンアカウントへ"
 
 msgid "24h Vol"
 msgstr "24時間取引量"
@@ -2893,6 +3007,9 @@ msgstr "ファイルを読み取り"
 
 msgid "Execution fee"
 msgstr "実行手数料"
+
+msgid "Failed to load your cards"
+msgstr "カードを読み込めませんでした"
 
 msgid "Unwrap"
 msgstr "折り返さない"
@@ -2926,6 +3043,9 @@ msgstr "売り注文の発注に失敗しました。"
 
 msgid "User rejected"
 msgstr "ユーザーが拒否しました"
+
+msgid "Daily withdrawal limit reached. Contact Firefly Support for help."
+msgstr "本日の出金回数の上限に達しました。お困りの場合は Firefly サポートにお問い合わせください。"
 
 msgid "Edit 1 file"
 msgstr "1 件のファイルを編集"
@@ -3200,6 +3320,9 @@ msgstr "注文をキャンセル"
 msgid "Deposit via QR code"
 msgstr "QR コードで入金"
 
+msgid "Withdrawal limit reached"
+msgstr "出金回数の上限に達しました"
+
 msgid "Prediction Categories"
 msgstr "予測カテゴリ"
 
@@ -3269,6 +3392,9 @@ msgstr "受取予定"
 
 msgid "Signing In"
 msgstr "サインイン中"
+
+msgid "Unknown card"
+msgstr "不明なカード"
 
 msgid "Remove attachment"
 msgstr "添付ファイルを削除"
@@ -3352,6 +3478,9 @@ msgstr "ウォレット接続"
 msgid "Good response"
 msgstr "良い回答"
 
+msgid "You can’t withdraw to your Cards account itself."
+msgstr "Cards アカウント自体へは出金できません。"
+
 msgid "Binance BTC Long/Short Ratio (12h)"
 msgstr "Binance BTC ロング/ショート比率（12時間）"
 
@@ -3386,7 +3515,7 @@ msgstr "センチメント"
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "これは無制限の承認です。取り消されるまで、{0} はこのトークンをいつでもウォレットから移動でき、追加の確認はありません。"
 
-#. placeholder {0}: flow.to ? formatPortfolioUSD(perAccount[flow.to] ?? 0) : '-'
+#. placeholder {0}: flow.to ? formatPortfolioUSD(flow.toBalanceUsd ?? perAccount[flow.to] ?? 0) : '-'
 msgid "Balance: {0}"
 msgstr "残高：{0}"
 
@@ -3422,6 +3551,9 @@ msgstr "最低 {minimumAmount} を入力"
 
 msgid "Good Till Canceled"
 msgstr "キャンセルまで有効"
+
+msgid "Setting up your Cards account…"
+msgstr "Cards アカウントを設定しています…"
 
 msgid "Flows"
 msgstr "フロー"
@@ -3459,6 +3591,9 @@ msgstr "{displayName} の認証がタイムアウトしました。"
 msgid "Failed to search"
 msgstr "検索に失敗しました"
 
+msgid "Buyback Base Value"
+msgstr "買い戻し基準価値"
+
 msgid "Select Token"
 msgstr "トークンを選択"
 
@@ -3490,6 +3625,7 @@ msgstr "トークン"
 msgid "Your tokens"
 msgstr "保有トークン"
 
+#. placeholder {0}: formatPortfolioUSD(availableUsd)
 #. placeholder {0}: formatPortfolioUSD(flow.availableUsd ?? 0)
 #. placeholder {0}: formatPortfolioUSD(quote.availableUsd ?? 0)
 msgid "Available: {0}"
@@ -3500,6 +3636,9 @@ msgstr "トリガー条件"
 
 msgid "Please enter a valid email address."
 msgstr "有効なメールアドレスを入力してください。"
+
+msgid "You have no cards yet"
+msgstr "まだカードがありません"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "投稿・トークン・DAO・予測をひとつのアカウントで"
@@ -3530,6 +3669,9 @@ msgstr "Polymarket トレーダー"
 msgid "Predictions Account"
 msgstr "予測市場アカウント"
 
+msgid "Failed to load the history"
+msgstr "履歴を読み込めませんでした"
+
 msgid "Reset PIN Code"
 msgstr "PIN コードをリセット"
 
@@ -3548,6 +3690,9 @@ msgstr "Firefly Perpetualsは統合アカウントのみをサポートしてい
 msgid "Close all"
 msgstr "すべて決済"
 
+msgid "Transfer failed."
+msgstr "振替に失敗しました。"
+
 msgid "Partly"
 msgstr "一部"
 
@@ -3556,6 +3701,9 @@ msgstr "このマーケットは削除されたか、リンクが無効です。
 
 msgid "Followers"
 msgstr "フォロワー"
+
+msgid "A Cards deposit is already in progress."
+msgstr "Cards の入金はすでに処理中です。"
 
 msgid "Current Margin"
 msgstr "現在の証拠金"
@@ -3693,6 +3841,9 @@ msgstr "フォロー中"
 msgid "{displayName} connected."
 msgstr "{displayName} を接続しました。"
 
+msgid "Transferring to your Cards account..."
+msgstr "Cards アカウントへ振替中..."
+
 msgid "Switch between USD and token amount"
 msgstr "USDとトークン金額を切り替える"
 
@@ -3726,6 +3877,9 @@ msgstr "スキルを 1 件読み込みました"
 msgid "Enter Amount"
 msgstr "金額を入力"
 
+msgid "{percent} Community Offer"
+msgstr "コミュニティオファー {percent}"
+
 msgid "Search..."
 msgstr "検索..."
 
@@ -3749,6 +3903,9 @@ msgstr "トランザクションが完了しました！"
 
 msgid "Limit"
 msgstr "指値"
+
+msgid "Withdrawals left today"
+msgstr "本日の残り出金回数"
 
 msgid "Position settings updated."
 msgstr "ポジション設定を更新しました。"
@@ -3786,6 +3943,9 @@ msgstr "時間"
 msgid "There are no positions to close."
 msgstr "決済するポジションはありません。"
 
+msgid "Open Telegram"
+msgstr "Telegram を開く"
+
 msgid "Close"
 msgstr "閉じる"
 
@@ -3807,6 +3967,9 @@ msgstr "{count} 件のコマンドを実行中"
 
 msgid "Security & Privacy"
 msgstr "セキュリティとプライバシー"
+
+msgid "Unable to load your Cards account."
+msgstr "Cards アカウントを読み込めませんでした。"
 
 msgid "Checking account mode…"
 msgstr "アカウントモードを確認しています…"
@@ -3839,6 +4002,12 @@ msgstr "動画のミュートを解除"
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} 返信"
+
+msgid "Connect to create your Cards account and start ripping packs."
+msgstr "接続して Cards アカウントを作成し、パックを開封しましょう。"
+
+msgid "Accept for {instantPrice}"
+msgstr "{instantPrice}で承諾"
 
 msgid "Maint. Margin"
 msgstr "維持証拠金"

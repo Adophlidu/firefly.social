@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
     extractPerpsWithdrawFeeUsd,
+    extractPerpsWithdrawMinReceive,
     extractPerpsWithdrawReceive,
     resolvePerpsWithdrawSendAmount,
 } from '#/helpers/perpsWithdrawFee.js';
@@ -134,5 +135,24 @@ describe('resolvePerpsWithdrawSendAmount', () => {
         expect(resolvePerpsWithdrawSendAmount('1')).toBe('0');
         expect(resolvePerpsWithdrawSendAmount('0.5')).toBe('0');
         expect(resolvePerpsWithdrawSendAmount('')).toBe('0');
+    });
+});
+
+describe('extractPerpsWithdrawMinReceive', () => {
+    it('reads currencyOut.minimumAmount in the currency decimals', () => {
+        const quote = {
+            details: { currencyOut: { currency: { decimals: 18 }, minimumAmount: '4950000000000000000' } },
+        };
+        expect(extractPerpsWithdrawMinReceive(quote, 6)).toBe('4.95');
+    });
+
+    it('falls back to the estimate and to the given decimals', () => {
+        expect(extractPerpsWithdrawMinReceive({ details: { currencyOut: { amount: '4990000' } } }, 6)).toBe('4.99');
+    });
+
+    it('is null without a usable amount', () => {
+        expect(extractPerpsWithdrawMinReceive(null, 6)).toBeNull();
+        expect(extractPerpsWithdrawMinReceive({ steps: [] }, 6)).toBeNull();
+        expect(extractPerpsWithdrawMinReceive({ details: { currencyOut: { minimumAmount: '1.5' } } }, 6)).toBeNull();
     });
 });

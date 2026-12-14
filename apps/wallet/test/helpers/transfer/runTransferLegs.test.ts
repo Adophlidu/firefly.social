@@ -11,6 +11,11 @@ vi.mock('#/helpers/transfer/accounts/registry.js', async (importOriginal) => {
 });
 
 const ARB_USDC = expect.objectContaining({ chainId: ARBITRUM_CHAIN_ID, address: ARBITRUM_USDC_ADDRESS });
+const BSC_USDT = expect.objectContaining({
+    chainId: 56,
+    address: '0x55d398326f99059fF775485246999027B3197955',
+    decimals: 18,
+});
 
 function account(
     withdraw?: () => Promise<LegResult>,
@@ -198,5 +203,72 @@ describe('runTransferLegs', () => {
 
             expect(outcome).toEqual({ kind: 'b-failed', error });
         });
+    });
+});
+
+describe('runTransferLegs — the Cards composites', () => {
+    it.each(['perps', 'predictions'] as const)(
+        'Cards → %s withdraws Arbitrum USDC from Cards, then deposits it',
+        async (toId) => {
+            const from = account(async () => ({ status: 'success', hash: '0xbsc', received: '4.95' }));
+            const to = account();
+            const outcome = await runTransferLegs({
+                fromId: 'cards',
+                toId,
+                from,
+                to,
+                amount: '5',
+            });
+
+            expect(outcome).toEqual({ kind: 'done', leg: { status: 'success' } });
+            expect(from.withdrawToEoa).toHaveBeenCalledWith({
+                amount: '5',
+                destination: ARB_USDC,
+            });
+            expect(to.depositFromEoa).toHaveBeenCalledWith({ amount: '5' });
+        },
+    );
+
+    it.each(['perps', 'predictions'] as const)(
+        '%s → Cards withdraws BSC USDT, then deposits it into Cards',
+        async (fromId) => {
+            const from = account(async () => ({ status: 'success', received: '4.9' }));
+            const to = account();
+            await runTransferLegs({ fromId, toId: 'cards', from, to, amount: '5' });
+
+            expect(from.withdrawToEoa).toHaveBeenCalledWith({
+                amount: '5',
+                destination: BSC_USDT,
+            });
+            expect(to.depositFromEoa).toHaveBeenCalledWith({ amount: '5' });
+        },
+    );
+
+    it('stops after a Cards leg A still pending at the deadline', async () => {
+        const from = account(async () => ({ status: 'pending', hash: '0xbsc' }));
+        const to = account();
+        const outcome = await runTransferLegs({
+            fromId: 'cards',
+            toId: 'perps',
+            from,
+            to,
+            amount: '5',
+        });
+
+        expect(outcome).toEqual({ kind: 'stopped-after-a', leg: { status: 'pending', hash: '0xbsc' } });
+        expect(to.depositFromEoa).not.toHaveBeenCalled();
+    });
+
+    it('reports a failing Cards deposit after Perps delivered as b-failed', async () => {
+        const error = new Error('no gas');
+        const outcome = await runTransferLegs({
+            fromId: 'perps',
+            toId: 'cards',
+            from: account(),
+            to: account(undefined, async () => Promise.reject(error)),
+            amount: '5',
+        });
+
+        expect(outcome).toEqual({ kind: 'b-failed', error });
     });
 });

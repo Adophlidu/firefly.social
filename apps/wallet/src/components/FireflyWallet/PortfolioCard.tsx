@@ -17,6 +17,8 @@ import { walletPrivacyMaskedAtom } from '#/store/walletPrivacy.js';
 interface Props {
     /** Sub-account USD value as a decimal string. */
     value: string;
+    /** Overrides the formatted value (e.g. `$--` while a part of it is unknown). */
+    formattedValue?: string;
     isLoading?: boolean;
     /** Overrides the default "Portfolio" label. */
     label?: ReactNode;
@@ -28,8 +30,8 @@ interface Props {
     actions?: ReactNode;
     /** Wallet address feeding the portfolio summary / chart queries. */
     address?: string;
-    /** Which sub-account bucket the sparkline and expanded chart render. */
-    accountType: PortfolioAccountType;
+    /** Which sub-account bucket the sparkline and expanded chart render; no chart without one. */
+    accountType?: PortfolioAccountType;
     className?: string;
 }
 
@@ -41,6 +43,7 @@ interface Props {
  */
 export const PortfolioCard = memo(function PortfolioCard({
     value,
+    formattedValue,
     isLoading,
     label,
     labelExtra,
@@ -76,7 +79,10 @@ export const PortfolioCard = memo(function PortfolioCard({
                                     className="origin-left"
                                     style={scale < 1 ? { transform: `scale(${scale})` } : undefined}
                                 >
-                                    <CurrencyAmount amount={value} formatted={formatPortfolioUSD(value)} />
+                                    <CurrencyAmount
+                                        amount={value}
+                                        formatted={formattedValue ?? formatPortfolioUSD(value)}
+                                    />
                                 </div>
                             </MaskedValue>
                         )}
@@ -84,18 +90,21 @@ export const PortfolioCard = memo(function PortfolioCard({
                     {children}
                 </div>
                 {/* Reserved like the wallets-home hero: loading or expanding the
-                    chart must not shift the card below. */}
-                <div className="h-16 w-[88px] shrink-0">
-                    {chartExpanded ? null : (
-                        <PortfolioChart
-                            address={address}
-                            accountType={accountType}
-                            onExpand={() => setChartExpanded(true)}
-                        />
-                    )}
-                </div>
+                    chart must not shift the card below. A card without a chart (no
+                    `accountType`) has no slot, so its label extra sits flush right. */}
+                {accountType ? (
+                    <div className="h-16 w-[88px] shrink-0">
+                        {chartExpanded ? null : (
+                            <PortfolioChart
+                                address={address}
+                                accountType={accountType}
+                                onExpand={() => setChartExpanded(true)}
+                            />
+                        )}
+                    </div>
+                ) : null}
             </div>
-            {!chartExpanded ? null : (
+            {!accountType || !chartExpanded ? null : (
                 <PortfolioChart
                     variant="expanded"
                     address={address}

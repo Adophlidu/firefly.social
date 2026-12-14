@@ -1,10 +1,12 @@
 import type { Address } from 'viem';
 
 import type { FeeValue } from '#/components/FeeRow.js';
+import type { CardsTransferToken } from '#/helpers/transfer/cardsTransfer.js';
 import type { RememberedTransferToken } from '#/helpers/transfer/defaultToken.js';
 import type { TransferProgressReporter } from '#/helpers/transfer/progress.js';
 import type { TransferReceive } from '#/helpers/transfer/resolveHubReceive.js';
 import type { TransferPair } from '#/helpers/transfer/routeMatrix.js';
+import type { TransferAnchor } from '#/helpers/transfer/transferSearch.js';
 import type { PolymarketWithdrawTarget } from '#/hooks/transfer/usePolymarketWithdrawToWallet.js';
 import type { SwapToken } from '#/providers/swap/types.js';
 
@@ -27,6 +29,11 @@ export interface TransferAccountView {
     isTokenLoading: boolean;
     isAvailableLoading: boolean;
     availableUsd: number | null;
+    /**
+     * Read only for the To side: the account's spendable balance for the To caption (Cards: the cash,
+     * not the card value). Left out, the page shows the account's portfolio value.
+     */
+    balanceUsd?: number | null;
     /**
      * USD the From account pays on top of the amount, so Max and the balance check keep it back.
      * Fees taken out of the amount (`sendFeeUsd`, or out of what arrives) are not part of it. Known
@@ -58,6 +65,11 @@ export interface TransferAccountView {
      * only the Tokens account re-resolves its default per pair, so only it sets them.
      */
     tokenSearch?: { address?: string; chainId?: number };
+    /**
+     * Read only for the To side: what this account receives on the current pair, previewed by the
+     * destination itself (the Cards deposit quote). The From account's `sourceReceive` overrides it.
+     */
+    receive?: TransferReceive;
 }
 
 export interface TransferViewContext {
@@ -71,6 +83,10 @@ export interface TransferViewContext {
     /** The typed amount, debounced for the fee previews. */
     debouncedAmount: string;
     proxyAddress?: Address;
+    /** The account the page keeps on one side; echoed through the token picker. */
+    anchor?: TransferAnchor;
+    /** The Renaiss USDT the Cards account holds, on a pair with Cards; null outside one. */
+    legToken: { token: CardsTransferToken | null; isLoading: boolean };
 }
 
 export interface TransferExecutionContext {

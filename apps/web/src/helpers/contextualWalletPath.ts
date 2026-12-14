@@ -3,6 +3,7 @@ import { toPerpsWalletPath } from '@dimensiondev/iframe-bridge';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 
+import { CARDS_WALLET_PATH } from '#/constants/cards.js';
 import { PREDICTION_PROFILE_WALLET_PATH } from '#/helpers/prediction/eventContextualWalletPath.js';
 
 // The /perpetuals/<coin> page route; the coin segment is URI-encoded (see toPerpsMarketPath).
@@ -56,7 +57,7 @@ function getContextualPerpsWalletPath(pathname: string): string | undefined {
 /**
  * Resolve the in-wallet path the globally docked Firefly Wallet should open on for the given web
  * pathname (FW-8151): prediction surfaces open the Prediction Profile, a perps market opens its
- * order panel pre-set to Buy/Long. Returns `undefined` for a normal (non-contextual) wallet open.
+ * order panel pre-set to Buy/Long, cards surfaces open the Cards account page. Returns `undefined` for a normal (non-contextual) wallet open.
  */
 export function getContextualWalletPathForPathname(pathname: string): string | undefined {
     // Normalize: drop a leading locale segment and trailing slashes so route matching behaves the
@@ -73,6 +74,9 @@ export function getContextualWalletPathForPathname(pathname: string): string | u
     }
     if (normalizedPathname.startsWith(PageRoute.Perpetuals)) {
         return getContextualPerpsWalletPath(normalizedPathname);
+    }
+    if (isRoutePathname(normalizedPathname, PageRoute.Cards)) {
+        return CARDS_WALLET_PATH;
     }
     return undefined;
 }

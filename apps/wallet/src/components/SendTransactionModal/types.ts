@@ -22,7 +22,7 @@ export enum RoutePath {
  */
 export const sendSearchSchema = z.object({
     /** Sub-account whose assets the flow sends; the default keeps legacy links. */
-    account: z.enum(['tokens', 'predictions', 'perps']).optional(),
+    account: z.enum(['tokens', 'predictions', 'perps', 'cards']).optional(),
 });
 
 export type SendSearch = z.infer<typeof sendSearchSchema>;

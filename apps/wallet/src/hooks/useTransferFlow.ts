@@ -9,7 +9,15 @@ import {
     resolveTransferAmountMode,
 } from '#/helpers/transfer/accounts/registry.js';
 import { resolveTransferMinUsd } from '#/helpers/transfer/minAmounts.js';
-import { isEnabledTransferAccount, isValidTransferPair, type TransferPair } from '#/helpers/transfer/routeMatrix.js';
+import {
+    anchoredTransferCandidates,
+    isEnabledTransferAccount,
+    isValidTransferPair,
+    resolveAnchoredPair,
+    transferCandidates,
+    type TransferPair,
+} from '#/helpers/transfer/routeMatrix.js';
+import type { TransferAnchor } from '#/helpers/transfer/transferSearch.js';
 import { resolveTransferValidation, type TransferValidation } from '#/helpers/transfer/validation.js';
 import { usePolymarketProxyAddress } from '#/hooks/transfer/accounts/usePredictionsTransferAccount.js';
 import { useTransferAccountViews } from '#/hooks/transfer/useTransferAccounts.js';
@@ -19,6 +27,8 @@ import { useTotalPortfolioValue } from '#/hooks/useTotalPortfolioValue.js';
 export interface TransferSearch {
     from?: PortfolioAccount;
     to?: PortfolioAccount;
+    /** The account kept on one side whatever the user picks (the Cards page opens Transfer anchored on Cards). */
+    anchor?: TransferAnchor;
     /** Set on return from /swap/select-token. */
     address?: string;
     chainId?: number;
@@ -35,6 +45,7 @@ function noop() {}
 export function useTransferFlow(search: TransferSearch) {
     const navigate = useNavigate();
     const perpsEnabled = getTransferAccountDescriptor('perps').isEnabled();
+    const cardsEnabled = getTransferAccountDescriptor('cards').isEnabled();
     const { perAccount } = useTotalPortfolioValue();
 
     const [amount, setAmount] = useState('');
@@ -42,27 +53,53 @@ export function useTransferFlow(search: TransferSearch) {
     const pair = useMemo<TransferPair>(() => {
         // To starts unchosen (Figma 2290:3870); only callers that know their
         // destination navigate with the full pair. Changing From resets To the
-        // same way. A disabled account (Perps with its flag off) in the URL counts as missing.
+        // same way. A disabled account (Perps or Cards with its flag off) in the URL counts as
+        // missing; a pair outside the matrix (e.g. one with Perps while its flag is off) leaves To unset.
         const from = isEnabledTransferAccount(search.from)
             ? search.from
-            : resolveTransferPair(perAccount, perpsEnabled).from;
+            : resolveTransferPair(perAccount, perpsEnabled, undefined, cardsEnabled).from;
         if (search.to && isValidTransferPair(from, search.to)) return { from, to: search.to };
         return { from, to: null };
-    }, [perAccount, perpsEnabled, search.from, search.to]);
+    }, [cardsEnabled, perAccount, perpsEnabled, search.from, search.to]);
     const { from, to } = pair;
+
+    // Dropped while its account is unavailable (the Cards flag off).
+    const anchor = isEnabledTransferAccount(search.anchor) ? search.anchor : undefined;
 
     const setFrom = useCallback(
         (account: PortfolioAccount) => {
             if (account === from) return;
             setAmount('');
+            if (anchor) {
+                const next = resolveAnchoredPair(anchor, 'from', account, pair);
+                navigate({ to: '/transfer', search: { ...next, anchor }, replace: true });
+                return;
+            }
             navigate({ to: '/transfer', search: { from: account }, replace: true });
         },
-        [from, navigate],
+        [anchor, from, navigate, pair],
     );
     const swapDirection = useCallback(() => {
         if (to === null) return;
-        navigate({ to: '/transfer', search: { from: to, to: from }, replace: true });
-    }, [from, to, navigate]);
+        navigate({ to: '/transfer', search: { from: to, to: from, ...(anchor ? { anchor } : {}) }, replace: true });
+    }, [anchor, from, to, navigate]);
+
+    // Picker options per side: anchored, only the anchor and its peers (picking the account on the
+    // other side swaps the direction); otherwise every account that pairs with the other side.
+    const fromCandidates = useMemo(
+        () =>
+            anchor
+                ? anchoredTransferCandidates(anchor, perpsEnabled, cardsEnabled)
+                : transferCandidates(to, perpsEnabled),
+        [anchor, cardsEnabled, perpsEnabled, to],
+    );
+    const toCandidates = useMemo(
+        () =>
+            anchor
+                ? anchoredTransferCandidates(anchor, perpsEnabled, cardsEnabled)
+                : transferCandidates(from, perpsEnabled),
+        [anchor, cardsEnabled, from, perpsEnabled],
+    );
 
     // ---------------------------------------------------------------- accounts
     const proxyAddress = usePolymarketProxyAddress(pair);
@@ -70,18 +107,32 @@ export function useTransferFlow(search: TransferSearch) {
         () => ({ address: search.address, chainId: search.chainId }),
         [search.address, search.chainId],
     );
-    const accounts = useTransferAccountViews({ pair, picked, amount, proxyAddress });
+    const accounts = useTransferAccountViews({ pair, picked, amount, proxyAddress, anchor });
     const view = accounts[from];
     const fromToken = view.token;
 
     // Switching only the destination must not re-pick the From token (FW-8230):
     // the carried address/chainId pin the resolution the new pair's default
-    // query (remembered atom + preferred chain) would otherwise restart.
+    // query (remembered atom + preferred chain) would otherwise restart. An anchored pick that
+    // moves the anchor to the From side changes From, so it resets the amount and carries nothing.
     const tokenSearch = view.tokenSearch;
     const setTo = useCallback(
-        (account: PortfolioAccount) =>
-            navigate({ to: '/transfer', search: { from, to: account, ...tokenSearch }, replace: true }),
-        [from, navigate, tokenSearch],
+        (account: PortfolioAccount) => {
+            if (!anchor) {
+                navigate({ to: '/transfer', search: { from, to: account, ...tokenSearch }, replace: true });
+                return;
+            }
+            if (account === to) return;
+            const next = resolveAnchoredPair(anchor, 'to', account, pair);
+            const isFromKept = next.from === from;
+            if (!isFromKept) setAmount('');
+            navigate({
+                to: '/transfer',
+                search: { ...next, anchor, ...(isFromKept ? tokenSearch : {}) },
+                replace: true,
+            });
+        },
+        [anchor, from, navigate, pair, to, tokenSearch],
     );
 
     // The From view's fee is leg A's fee in a composite, which the delivered amount must cover. A fee
@@ -101,7 +152,9 @@ export function useTransferFlow(search: TransferSearch) {
         ? Number(amount) * (isTokenAmountMode ? (fromToken?.swapToken?.price ?? 0) : 1)
         : 0;
 
-    const receive = view.sourceReceive;
+    // The From account's preview of what arrives (a direct leg, leg A of a composite, the hub's
+    // deposit), else the To account's own preview.
+    const receive = view.sourceReceive !== undefined || to === null ? view.sourceReceive : accounts[to].receive;
     // A direct leg's floor is on what leaves the source (the backend checks the amount sent), so
     // what it delivers is shown but not held against it.
     const isDirect = Boolean(getDirectTransferLeg(from, to));
@@ -143,6 +196,10 @@ export function useTransferFlow(search: TransferSearch) {
         setFrom,
         setTo,
         swapDirection,
+        /** The account kept on one side, if the page was opened anchored. */
+        anchor,
+        fromCandidates,
+        toCandidates,
         amount,
         setAmount,
         /** USD value of the typed amount; the validation/telemetry basis. */
@@ -167,6 +224,8 @@ export function useTransferFlow(search: TransferSearch) {
         receive,
         /** USD value of what arrives when there is no `receive`: the amount less what the account takes out of it. */
         receiveUsd: Math.max(amountUsd - sendFeeUsd, 0),
+        /** The To account's own balance caption; undefined = show its portfolio value. */
+        toBalanceUsd: to === null ? undefined : accounts[to].balanceUsd,
         execute,
         perpsEnabled,
         // Block submits while the From balance or the delivered amount is still resolving, so a

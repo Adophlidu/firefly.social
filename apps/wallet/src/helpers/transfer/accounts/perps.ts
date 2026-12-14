@@ -40,7 +40,7 @@ export const PERPS_USDC_WITHDRAW_TARGET = {
 export const perpsTransferAccount: TransferAccountDescriptor = {
     id: 'perps',
     order: 2,
-    defaultRank: 2,
+    defaultRank: 3,
     isEnabled: () => envs.external.NEXT_PUBLIC_PERPS_FEATURES === STATUS.Enabled,
     canWithdrawToEoa: true,
     canDepositFromEoa: true,

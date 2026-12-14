@@ -37,6 +37,10 @@
         animation: aci-turn var(--aci-duration) var(--aci-spring) both;
     }
 
+    [data-icon-playing] .aci-cards .aci-card {
+        animation: aci-turn-over var(--aci-duration) var(--aci-spring) both;
+    }
+
     [data-icon-playing] .aci-perps .aci-ribbon {
         animation: aci-dim var(--aci-duration) ease-in-out both;
     }
@@ -64,6 +68,17 @@
     }
     100% {
         transform: rotate(90deg);
+    }
+}
+
+/* cards: the card turns over top-to-bottom, like a pulled card being revealed; the glyph is
+   symmetric about both axes, so the half turn lands back on itself. */
+@keyframes aci-turn-over {
+    0% {
+        transform: perspective(80px) rotateX(0deg);
+    }
+    100% {
+        transform: perspective(80px) rotateX(180deg);
     }
 }
 

@@ -22,6 +22,16 @@ import {
 const mocks = vi.hoisted(() => ({
     goBack: vi.fn(),
     useSwapTokens: vi.fn(),
+    search: { side: 'pay', from: 'swap' } as Record<string, unknown>,
+    solanaToken: {
+        address: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+        symbol: 'USDC',
+        name: 'Solana USD Coin',
+        decimals: 6,
+        chainId: 101,
+        balance: '5',
+        usdValue: 5,
+    },
     ethereumToken: {
         address: '0xcrypto-1',
         symbol: 'ETH',
@@ -56,7 +66,7 @@ vi.mock('@tanstack/react-router', () => ({
     createFileRoute: () => (options: unknown) => options,
     useLocation: () => ({ pathname: '/swap/select-token', search: {} }),
     useNavigate: () => vi.fn(),
-    useSearch: () => ({ side: 'pay', from: 'swap' }),
+    useSearch: () => mocks.search,
 }));
 vi.mock('#/components/ChainIcon.js', () => ({ ChainIcon: () => null }));
 vi.mock('#/components/NavigationBar.js', () => ({ NavigationBar: () => null, NavigationBarRight: () => null }));
@@ -104,6 +114,7 @@ vi.mock('#/hooks/swap/useSwapSupportedChains.js', () => ({
         data: [
             { chainId: 1, chainName: 'Ethereum', isStockSwap: true },
             { chainId: 56, chainName: 'BNB Chain', isStockSwap: true },
+            { chainId: 101, chainName: 'Solana' },
         ],
         isLoading: false,
     }),
@@ -113,7 +124,7 @@ vi.mock('#/hooks/swap/useSwapTokens.js', () => ({
     useSwapTokens: (options: unknown) => {
         mocks.useSwapTokens(options);
         return {
-            myTokens: [mocks.ethereumToken, mocks.bnbToken],
+            myTokens: [mocks.ethereumToken, mocks.bnbToken, mocks.solanaToken],
             recentTokens: [],
             trendingTokens: [],
             isLoading: false,
@@ -140,8 +151,27 @@ afterAll(() => {
     reactTestEnvironment.IS_REACT_ACT_ENVIRONMENT = false;
 });
 
+async function renderPage() {
+    await act(async () => {
+        root.render(
+            createElement(
+                I18nProvider,
+                { i18n },
+                createElement(Provider, { store: testStore }, createElement(SelectTokenPage)),
+            ),
+        );
+    });
+}
+
+function findTokenButton(name: string) {
+    return [...container.querySelectorAll<HTMLButtonElement>('button')].find((button) =>
+        [...button.querySelectorAll('span')].some((span) => span.textContent === name),
+    );
+}
+
 beforeEach(async () => {
     vi.clearAllMocks();
+    mocks.search = { side: 'pay', from: 'swap' };
     testStore = createStore();
     testStore.set(fromAddressAtom, mocks.bnbToken.address);
     testStore.set(fromChainIdAtom, mocks.bnbToken.chainId);
@@ -153,16 +183,7 @@ beforeEach(async () => {
     testStore.set(toTokenKindAtom, 'stock');
     container = document.createElement('div');
     root = createRoot(container);
-
-    await act(async () => {
-        root.render(
-            createElement(
-                I18nProvider,
-                { i18n },
-                createElement(Provider, { store: testStore }, createElement(SelectTokenPage)),
-            ),
-        );
-    });
+    await renderPage();
 });
 
 afterEach(() => {
@@ -193,5 +214,33 @@ describe('swap token selector network policy', () => {
         expect(testStore.get(toStockTokenAtom)).toBeNull();
         expect(testStore.get(toTokenKindAtom)).toBe('crypto');
         expect(mocks.goBack).toHaveBeenCalledOnce();
+    });
+});
+
+describe('token selector for a Transfer into Cards', () => {
+    it('lists no Solana chain or token and echoes the pair and the anchor back', async () => {
+        expect(findTokenButton(mocks.solanaToken.name)).toBeDefined();
+
+        mocks.search = {
+            side: 'pay',
+            from: 'transfer',
+            account: 'tokens',
+            transferFrom: 'tokens',
+            transferTo: 'cards',
+            anchor: 'cards',
+            evmOnly: true,
+        };
+        await renderPage();
+
+        expect(container.querySelector('button[data-chain-id="101"]')).toBeNull();
+        expect(findTokenButton(mocks.solanaToken.name)).toBeUndefined();
+
+        await act(async () => findTokenButton(mocks.ethereumToken.name)!.click());
+        expect(mocks.goBack).toHaveBeenCalledWith({
+            token: { address: mocks.ethereumToken.address, chainId: 1 },
+            transferFrom: 'tokens',
+            transferTo: 'cards',
+            anchor: 'cards',
+        });
     });
 });

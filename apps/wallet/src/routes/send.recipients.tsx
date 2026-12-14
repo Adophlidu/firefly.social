@@ -41,7 +41,7 @@ function SelectRecipientPage() {
             buildSendFlowSteps({
                 token: pickedToken,
                 chainId: pickedToken?.chainId,
-                chainName: pickedToken ? sendChainName(pickedToken.chainId) : undefined,
+                chainName: pickedToken ? sendChainName(pickedToken.chainId, pickedToken.chain) : undefined,
             }),
         [pickedToken],
     );
@@ -95,6 +95,6 @@ export const Route = createFileRoute('/send/recipients')({
     component: SelectRecipientPage,
     validateSearch: z.object({
         keyword: z.string().optional(),
-        account: z.enum(['tokens', 'predictions', 'perps']).optional(),
+        account: z.enum(['tokens', 'predictions', 'perps', 'cards']).optional(),
     }),
 });

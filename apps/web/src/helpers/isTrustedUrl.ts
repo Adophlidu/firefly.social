@@ -71,6 +71,7 @@ const trustedHosts = [
     'discord.com',
     'pump.fun',
     'polymarket.com',
+    'renaiss.xyz', // Cards: Renaiss Fair verification and the pack marketplace
     'x.com',
     'twitter.com',
     'vxtwitter.com', // third-party twitter url converter

@@ -114,7 +114,7 @@ export const FromToAccountsCard = memo(function FromToAccountsCard({
                         <TokenPill
                             token={fromToken}
                             isLoading={isFromTokenLoading}
-                            selectable
+                            selectable={canPickFromToken}
                             onClick={onPickFromToken}
                         />
                     ) : null}

@@ -127,6 +127,11 @@
     .sidebar-nav-link[data-icon-playing] .smi-settings .smi-nut {
         animation: smi-turn var(--smi-duration) var(--smi-spring) both;
     }
+
+    /* cards: the raster card logo (apps/web CardsMenuIcon) swells. */
+    .sidebar-nav-link[data-icon-playing] .smi-cards {
+        animation: smi-swell var(--smi-duration) var(--smi-spring) both;
+    }
 }
 
 @keyframes smi-hop {

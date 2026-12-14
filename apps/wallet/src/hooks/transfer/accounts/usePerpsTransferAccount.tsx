@@ -6,20 +6,26 @@ import { useMemo } from 'react';
 import { polygon } from 'viem/chains';
 
 import type { FeeValue } from '#/components/FeeRow.js';
+import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
 import { P_USDC_POLYGON_ADDRESS } from '#/constants/ethereum.js';
-import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS, arbUsdcTokenFallback } from '#/constants/hyperliquid.js';
+import { ARBITRUM_CHAIN_ID, arbUsdcTokenFallback } from '#/constants/hyperliquid.js';
 import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import {
     extractPerpsWithdrawFeeUsd,
+    extractPerpsWithdrawMinReceive,
     extractPerpsWithdrawReceive,
     PERPS_WITHDRAW_TRANSFER_GAS_USD,
     resolvePerpsWithdrawSendAmount,
 } from '#/helpers/perpsWithdrawFee.js';
 import { resolvePerpsWithdrawOutcome } from '#/helpers/perpsWithdrawStatus.js';
 import { ARBITRUM_USDC_TRANSFER_TOKEN } from '#/helpers/transfer/accounts/perps.js';
-import { getDirectTransferLeg } from '#/helpers/transfer/accounts/registry.js';
-import type { TransferAccountLegs } from '#/helpers/transfer/accounts/types.js';
+import {
+    getDirectTransferLeg,
+    getTransferAccountDescriptor,
+    isCompositeTransferLeg,
+} from '#/helpers/transfer/accounts/registry.js';
+import type { TransferAccountLegs, TransferTokenRef } from '#/helpers/transfer/accounts/types.js';
 import { readEoaFundingBalance } from '#/helpers/transfer/readEoaFundingBalance.js';
 import { resolveEoaDepositToken } from '#/helpers/transfer/resolveEoaDepositToken.js';
 import type { TransferReceive } from '#/helpers/transfer/resolveHubReceive.js';
@@ -41,11 +47,20 @@ const PREDICTIONS_WITHDRAW = {
     destination: 'polymarket',
 } as const satisfies Omit<PerpsWithdrawQuoteInput, 'amount'>;
 
+/** What a Perps withdraw delivers to the EOA: the destination's funding token on a composite, else Arbitrum USDC. */
+function resolvePerpsWithdrawDestination(from: PortfolioAccount, to: PortfolioAccount | null): TransferTokenRef {
+    const funding =
+        to !== null && isCompositeTransferLeg(from, to) ? getTransferAccountDescriptor(to).eoaFundingToken : undefined;
+    return funding ?? ARBITRUM_USDC_TRANSFER_TOKEN;
+}
+
 /**
  * The Perps account as the From side: withdraws Arbitrum USDC (Polygon pUSD straight into
  * Predictions), the withdrawable USD is the balance and the Relay quote the fee, and on the direct
- * leg also what arrives. The amount is what leaves the account: the withdraw sends it less the
- * Hyperliquid transfer gas. A geoblock blocks every leg with Perps on either side.
+ * leg also what arrives. On a composite (Perps → Cards) the withdraw delivers the destination's
+ * funding token and the quote's minimum is what the To account receives, as leg B deposits that.
+ * The amount is what leaves the account: the withdraw sends it less the Hyperliquid transfer gas.
+ * A geoblock blocks every leg with Perps on either side.
  */
 export function usePerpsTransferView({
     pair: { from, to },
@@ -61,6 +76,8 @@ export function usePerpsTransferView({
         isFrom ? (evmAddress as PerpsAddress | undefined) : undefined,
     );
 
+    // The withdraw delivers the destination's funding token on a composite (BSC USDT for Cards).
+    const destination = resolvePerpsWithdrawDestination(from, to);
     const sendAmount = resolvePerpsWithdrawSendAmount(debouncedAmount);
     const { data: quote, isLoading: isQuoteLoading } = useQuery(
         getPerpsWithdrawQuoteQueryOptions(
@@ -69,8 +86,8 @@ export function usePerpsTransferView({
                     ? { amount: sendAmount, ...PREDICTIONS_WITHDRAW }
                     : {
                           amount: sendAmount,
-                          destinationChainId: ARBITRUM_CHAIN_ID,
-                          destinationCurrency: ARBITRUM_USDC_ADDRESS,
+                          destinationChainId: destination.chainId,
+                          destinationCurrency: destination.address,
                       }
                 : null,
         ),
@@ -83,12 +100,25 @@ export function usePerpsTransferView({
         return usd === 0 ? 'free' : { usd };
     }, [isQuoteLoading, quote]);
 
-    // Only the direct leg shows what arrives; a withdraw to the Tokens account keeps the USD value.
+    // The direct leg and a composite show what arrives; a withdraw to the Tokens account keeps the USD value.
+    const isComposite = isFrom && isCompositeTransferLeg(from, to);
     const sourceReceive = useMemo<TransferReceive | undefined>(() => {
-        if (!isDirect || !(Number(resolvePerpsWithdrawSendAmount(amount)) > 0)) return undefined;
+        if (!(isDirect || isComposite) || !(Number(resolvePerpsWithdrawSendAmount(amount)) > 0)) return undefined;
         if (isQuoteLoading || amount !== debouncedAmount) return 'loading';
-        return extractPerpsWithdrawReceive(quote);
-    }, [amount, debouncedAmount, isDirect, isQuoteLoading, quote]);
+        if (isDirect) return extractPerpsWithdrawReceive(quote);
+        const minimum = extractPerpsWithdrawMinReceive(quote, destination.decimals);
+        // Without a minimum the page falls back to the typed amount's USD value.
+        return minimum === null ? undefined : { amount: minimum, symbol: destination.symbol };
+    }, [
+        amount,
+        debouncedAmount,
+        destination.decimals,
+        destination.symbol,
+        isComposite,
+        isDirect,
+        isQuoteLoading,
+        quote,
+    ]);
 
     return {
         token: isFrom

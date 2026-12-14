@@ -26,19 +26,25 @@ import { getSwapEndpoint } from '#/store/swapEndpoint.js';
 
 /**
  * The Tokens account as the From side: default = remembered → highest-USD stablecoin → highest-USD
- * (restricted to the destination's preferred chain, Arbitrum for Perps), or the token picked in the
- * selector; amounts in token units.
+ * (restricted to the destination's preferred chain: Arbitrum for Perps, BSC for Cards), or the token
+ * picked in the selector; amounts in token units. A destination that takes EVM tokens only (Cards)
+ * leaves Solana out of the default scan and the picker, and cannot run with a Solana token carried in.
  */
 export function useTokensTransferView({
     pair: { from, to },
     picked,
     rememberedToken,
+    anchor,
     amount,
     debouncedAmount,
     proxyAddress,
+    legToken,
 }: TransferViewContext): TransferAccountView {
     const navigate = useNavigate();
     const isFrom = from === 'tokens';
+    const destination = to ? getTransferAccountDescriptor(to) : null;
+    const preferredChainId = destination?.preferredSourceChainId;
+    const isEvmOnly = destination?.evmSourceOnly === true;
     const { evmAddress, solanaAddress } = useEmbeddedWalletAddresses();
     const shouldScanDefault = isFrom && !picked.address;
     const { data: supportedChains, isLoading: isSupportedChainsLoading } = useSwapSupportedChains({
@@ -58,14 +64,13 @@ export function useTokensTransferView({
         staleTime: 1000 * 60,
         retry: false,
         queryFn: async () => {
-            const tokenMap = await getSwapEndpoint().getUserTokenBalancesMultiChain(
-                compact([evmAddress, solanaAddress]),
-                defaultScanChainIds,
-            );
-            return [
-                ...(tokenMap.get((evmAddress ?? '').toLowerCase()) ?? []),
-                ...(tokenMap.get((solanaAddress ?? '').toLowerCase()) ?? []),
-            ];
+            const chainIds = defaultScanChainIds.filter((chainId) => !isEvmOnly || !isSolanaChain(chainId));
+            if (preferredChainId !== undefined && !chainIds.includes(preferredChainId)) {
+                chainIds.push(preferredChainId);
+            }
+            const owners = isEvmOnly ? [evmAddress] : [evmAddress, solanaAddress];
+            const tokenMap = await getSwapEndpoint().getUserTokenBalancesMultiChain(compact(owners), chainIds);
+            return compact(owners).flatMap((owner) => tokenMap.get(owner.toLowerCase()) ?? []);
         },
         select: (tokens: SwapToken[]) =>
             resolveTransferDefaultToken({
@@ -78,7 +83,7 @@ export function useTokensTransferView({
                         symbol: token.symbol,
                         usdValue: Number(token.balance ?? 0) * (token.price ?? 0),
                     })),
-                preferredChainId: to ? getTransferAccountDescriptor(to).preferredSourceChainId : undefined,
+                preferredChainId,
             }),
     });
 
@@ -104,7 +109,9 @@ export function useTokensTransferView({
 
     // FW-8229: would this deposit be gas-free? Only direct (non-swap) routes can be, and the check
     // mirrors the tx type the fund hook submits; the backend check is the single source of truth.
-    const freeGasCheck = isFrom ? resolveTransferFreeGasCheck(to, selectedChainId, selectedAddress) : null;
+    const freeGasCheck = isFrom
+        ? resolveTransferFreeGasCheck(to, selectedChainId, selectedAddress, legToken.token)
+        : null;
     const { data: isFreeGas } = useQuery({
         queryKey: ['transfer-free-gas-check', evmAddress, freeGasCheck],
         enabled: Boolean(evmAddress) && freeGasCheck !== null,
@@ -199,9 +206,11 @@ export function useTokensTransferView({
                 from: SwapFromPage.Transfer,
                 account: 'tokens',
                 // Echoed back so the picker roundtrip keeps the pair — including
-                // an unchosen To (omitted, not null: search params have no null).
+                // an unchosen To (omitted, not null: search params have no null) — and the anchor.
                 transferFrom: from,
                 ...(to ? { transferTo: to } : {}),
+                ...(anchor ? { anchor } : {}),
+                ...(isEvmOnly ? { evmOnly: true } : {}),
             },
             // Replace, like every other picker entry point (useGoToSelectToken):
             // the return replaces the picker's entry, so a pushed entry would
@@ -209,7 +218,7 @@ export function useTokensTransferView({
             // a second press (the first would revert the picked token).
             replace: true,
         });
-    }, [from, isFrom, navigate, to]);
+    }, [anchor, from, isEvmOnly, isFrom, navigate, to]);
 
     const swapToken = token?.swapToken;
     const availableUsd = swapToken ? Number(swapToken.balance ?? 0) * (swapToken.price ?? 0) : null;
@@ -259,7 +268,8 @@ export function useTokensTransferView({
         ...(gasReserve ? { reserveTokenAmount: gasReserve } : {}),
         fee,
         sourceReceive,
-        routeUnavailable: false,
+        // A Solana token carried in from another pair cannot fund an EVM-only destination.
+        routeUnavailable: isFrom && isEvmOnly && isSolanaToken,
         pickToken,
         tokenSearch,
     };

@@ -16,6 +16,10 @@ vi.mock('@dimensiondev/envs/wallet', () => ({
 }));
 vi.mock('@dimensiondev/perps-react', () => ({ usePerpsComputedAccountValue: () => state.perps }));
 vi.mock('@tanstack/react-query', () => ({ useQuery: () => state.account }));
+vi.mock('#/helpers/cards/isCardsEnabled.js', () => ({ isCardsEnabled: () => false }));
+vi.mock('#/hooks/cards/useCardsPortfolioValue.js', () => ({
+    useCardsPortfolioValue: () => ({ portfolio: null, isLoading: false, hasAccount: false }),
+}));
 vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({ useCachedWalletAddresses: () => state.addresses }));
 vi.mock('#/hooks/usePolymarketBalance.js', () => ({ usePolymarketBalance: () => state.predictions }));
 vi.mock('#/hooks/useTotalBalance.js', () => ({ useTotalBalance: () => state.tokens }));
@@ -48,13 +52,13 @@ describe('useTotalPortfolioValue', () => {
         const { total, isLoading, loading } = read();
         expect(total).toBe('18');
         expect(isLoading).toBe(false);
-        expect(loading).toEqual({ tokens: false, predictions: false, perps: false });
+        expect(loading).toEqual({ tokens: false, predictions: false, perps: false, cards: false });
     });
 
     it('keeps a slow predictions account from holding back the others', () => {
         state.account = { data: undefined, isLoading: true };
         const { isLoading, loading, perAccount } = read();
-        expect(loading).toEqual({ tokens: false, predictions: true, perps: false });
+        expect(loading).toEqual({ tokens: false, predictions: true, perps: false, cards: false });
         expect(perAccount).toMatchObject({ tokens: '10', perps: '3' });
         expect(isLoading).toBe(true);
     });
@@ -62,24 +66,24 @@ describe('useTotalPortfolioValue', () => {
     it('reports tokens as loading while cached addresses wait for Privy', () => {
         state.addresses = { ...state.addresses, isPrivyReady: false };
         state.tokens = { data: undefined, isLoading: false };
-        expect(read().loading).toEqual({ tokens: true, predictions: false, perps: false });
+        expect(read().loading).toEqual({ tokens: true, predictions: false, perps: false, cards: false });
     });
 
     it('reports withdrawable balances apart from the account values', () => {
         state.predictions = { totalBalance: '50', availableBalance: '2', isLoading: false };
         state.perps = { accountValue: '30', withdrawable: '4', isQueryPending: false, error: null };
         const { perAccount, withdrawable } = read();
-        expect(perAccount).toEqual({ tokens: '10', predictions: '50', perps: '30' });
+        expect(perAccount).toEqual({ tokens: '10', predictions: '50', perps: '30', cards: '0' });
         expect(withdrawable).toEqual({ tokens: '10', predictions: '2', perps: '4' });
     });
 
     it('reports no error once every account is loaded', () => {
-        expect(read().hasError).toEqual({ tokens: false, predictions: false, perps: false });
+        expect(read().hasError).toEqual({ tokens: false, predictions: false, perps: false, cards: false });
     });
 
     it('reports a Perps error even when a partial failure leaves a $0 value', () => {
         state.perps = { accountValue: '0.0', withdrawable: '0.0', isQueryPending: false, error: new Error('down') };
-        expect(read().hasError).toEqual({ tokens: false, predictions: false, perps: true });
+        expect(read().hasError).toEqual({ tokens: false, predictions: false, perps: true, cards: false });
     });
 
     it('waits for the pending Perps requests before reporting an error', () => {

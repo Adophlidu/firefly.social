@@ -16,6 +16,7 @@ import { memo } from 'react';
 import { Link } from '#/components/Link.js';
 import { DEFAULT_PERPS_MARKET, toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
 import { BookmarkMenu } from '#/components/SideBar/BookmarkMenu.js';
+import { CardsMenuIcon } from '#/components/SideBar/CardsMenuIcon.js';
 import { ChatMenu } from '#/components/SideBar/ChatMenu.js';
 import { ExclusiveEvents } from '#/components/SideBar/ExclusiveEvents.js';
 import { ExploreEntranceMenu } from '#/components/SideBar/ExploreEntranceMenu.js';
@@ -32,6 +33,7 @@ import { usePathname } from '#/esm/navigation.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useSignedInSlotState } from '#/hooks/useSignedInSlotState.js';
+import { captureCardsEvent } from '#/providers/telemetry/captureCardsEvent.js';
 import { capturePerpsEvent } from '#/providers/telemetry/capturePerpsEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
@@ -100,6 +102,14 @@ export const Menu = memo(function Menu({ collapsed = false, footer = 'embedded' 
                         name: <Trans>Predictions</Trans>,
                         match: () => pathname.startsWith(PageRoute.PredictionCategory),
                     },
+                    FEATURE_FLAGS.cards
+                        ? {
+                              href: PageRoute.Cards,
+                              name: <Trans>Cards</Trans>,
+                              icon: <CardsMenuIcon />,
+                              match: () => pathname.startsWith(PageRoute.Cards),
+                          }
+                        : null,
                     FEATURE_FLAGS.messages
                         ? {
                               href: PageRoute.Messages,
@@ -170,6 +180,7 @@ export const Menu = memo(function Menu({ collapsed = false, footer = 'embedded' 
                             data-session-only={isReserved ? '' : undefined}
                             onClick={() => {
                                 if (isPerpetuals) capturePerpsEvent(EventId.PERPS_CLICK, {});
+                                if (item.href === PageRoute.Cards) captureCardsEvent(EventId.CARDS_CLICK, {});
                                 updateSidebarOpen(false);
                             }}
                         >
@@ -195,7 +206,8 @@ export const Menu = memo(function Menu({ collapsed = false, footer = 'embedded' 
                                     collapsed={collapsed}
                                     menuName={item.name}
                                     icon={
-                                        item.iconName && item.selectedIcon ? (
+                                        item.icon ??
+                                        (item.iconName && item.selectedIcon ? (
                                             <MenuIcon
                                                 name={item.iconName}
                                                 SelectedIcon={item.selectedIcon}
@@ -203,7 +215,7 @@ export const Menu = memo(function Menu({ collapsed = false, footer = 'embedded' 
                                             />
                                         ) : (
                                             <></>
-                                        )
+                                        ))
                                     }
                                     LinkComponent={Link}
                                 />

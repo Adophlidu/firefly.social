@@ -34,6 +34,7 @@
         { "path": "../../packages/native-bridge" },
         { "path": "../../packages/perps" },
         { "path": "../../packages/polymarket" },
+        { "path": "../../packages/renaiss" },
         { "path": "../../packages/types" },
         { "path": "../../packages/ui" },
         { "path": "../../packages/utils" },

@@ -11,6 +11,11 @@ import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions
  * picker row marks itself with `data-icon-playing` while the one-shot hover animation runs (see
  * AccountIcon.css), where every glyph has its own keyframes but shares one duration and easing.
  */
+/** The Cards account badge: gradient `#ec4e9d → #6b56d6` with a card glyph (FW-8222). */
+export function CardsAccountIcon({ size, className }: { size?: number; className?: string }) {
+    return <AccountIcon account="cards" size={size} className={className} />;
+}
+
 export const AccountIcon = memo(function AccountIcon({
     account,
     size = 40,
@@ -94,6 +99,35 @@ export const AccountIcon = memo(function AccountIcon({
             );
             break;
         }
+        case 'cards':
+            glyph = (
+                <>
+                    <circle cx="20" cy="20" r="20" fill="url(#firefly-wallet-cards-gradient)" />
+                    <g className="aci-card">
+                        <path
+                            transform="translate(10 10)"
+                            d="M12.1682 13.8021H7.83594M7.83507 6.19792H12.1728M7.08333 13.0553V6.94017M12.9167 6.94543V13.057M3.75 2.86458H16.25V17.1354H3.75V2.86458Z"
+                            stroke="#E9E7FF"
+                            strokeWidth={1.5}
+                        />
+                    </g>
+                    <defs>
+                        {/* Figma 1238:36695: 135deg accent/500 → primary/500. */}
+                        <linearGradient
+                            id="firefly-wallet-cards-gradient"
+                            x1="0"
+                            y1="0"
+                            x2="40"
+                            y2="40"
+                            gradientUnits="userSpaceOnUse"
+                        >
+                            <stop stopColor="#EC4E9D" />
+                            <stop offset={1} stopColor="#6B56D6" />
+                        </linearGradient>
+                    </defs>
+                </>
+            );
+            break;
     }
 
     return (

@@ -1,4 +1,5 @@
 import type { ProfileSource, SocialSource } from '@dimensiondev/enums';
+import { FireflyApiError } from '@dimensiondev/utils/error';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
@@ -288,5 +289,50 @@ export class TwitterAppCredentialRevokedError extends Error {
 
     constructor(message?: string) {
         super(message ?? 'Your X login is no longer valid. Please sign in to X again.');
+    }
+}
+
+/**
+ * A Firefly `{ code, error, data }` failure that keeps `data`. Renaiss routes put the upstream
+ * reason there (`{ code: 2697, data: { code: 'INSUFFICIENT_USDT_AMOUNT' } }`), which
+ * `resolveFireflyResponseData` drops.
+ */
+export class FireflyApiDataError extends FireflyApiError {
+    override name = 'FireflyApiDataError';
+
+    constructor(
+        message: string,
+        code?: number,
+        public data?: unknown,
+        public status?: number,
+    ) {
+        super(message, code);
+    }
+
+    /** The upstream reason from `data.code`, e.g. `INSUFFICIENT_USDT_AMOUNT`. */
+    get dataCode(): string | undefined {
+        if (!this.data || typeof this.data !== 'object') return;
+        const code = (this.data as { code?: unknown }).code;
+        return typeof code === 'string' ? code : undefined;
+    }
+
+    /** Builds the error from a failed envelope; `null` when the value is not a failed envelope. */
+    static fromEnvelope(envelope: unknown, status?: number): FireflyApiDataError | null {
+        if (!envelope || typeof envelope !== 'object') return null;
+        const { code, error, data } = envelope as { code?: unknown; error?: unknown; data?: unknown };
+        const numericCode = typeof code === 'number' ? code : undefined;
+        if (!error && (numericCode === undefined || numericCode === 0)) return null;
+
+        const message =
+            (Array.isArray(error)
+                ? error.find((x) => typeof x === 'string')
+                : typeof error === 'string'
+                  ? error
+                  : '') ||
+            (data && typeof data === 'object' && typeof (data as { message?: unknown }).message === 'string'
+                ? (data as { message: string }).message
+                : '') ||
+            'Unknown error';
+        return new FireflyApiDataError(message, numericCode, data, status);
     }
 }

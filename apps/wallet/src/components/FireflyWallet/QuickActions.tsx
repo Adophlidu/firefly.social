@@ -8,6 +8,7 @@ import { memo, useCallback, useMemo, useState } from 'react';
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
 import { type AccountPickerOption, AccountPickerSheet } from '#/components/FireflyWallet/AccountPickerSheet.js';
 import { QuickActionIcon, type QuickActionName } from '#/components/FireflyWallet/QuickActionIcon.js';
+import { isCardsEnabled } from '#/helpers/cards/isCardsEnabled.js';
 import { formatPortfolioUSD } from '#/helpers/formatPortfolioUSD.js';
 import { iconPlayingHandlers } from '#/helpers/iconPlayingHandlers.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
@@ -17,7 +18,8 @@ import { resetSwapWalletContext } from '#/store/swap/swapState.js';
 
 type QuickAction = QuickActionName;
 
-const ACCOUNTS: PortfolioAccount[] = ['tokens', 'predictions', 'perps'];
+// FW-8222: Cards comes last (Figma 1238:36626); its Send is the Cards withdraw screen.
+const ACCOUNTS: PortfolioAccount[] = ['tokens', 'predictions', 'perps', 'cards'];
 
 function accountLabel(account: PortfolioAccount): React.ReactNode {
     switch (account) {
@@ -27,6 +29,8 @@ function accountLabel(account: PortfolioAccount): React.ReactNode {
             return <Trans>Predictions Account</Trans>;
         case 'perps':
             return <Trans>Perps Account</Trans>;
+        case 'cards':
+            return <Trans>Cards Account</Trans>;
     }
 }
 
@@ -71,7 +75,7 @@ export const QuickActions = memo(function QuickActions({ className }: { classNam
     const { perAccount, loading, hasError } = useTotalPortfolioValue();
 
     const accountOptions = useMemo<AccountPickerOption[]>(() => {
-        return ACCOUNTS.map((account) => {
+        return ACCOUNTS.filter((account) => account !== 'cards' || isCardsEnabled()).map((account) => {
             // Only show a balance or disable a Send row once that account's balance
             // actually loaded: a still-loading or failed fetch must never look like $0.
             const isUnavailable = loading[account] || hasError[account];

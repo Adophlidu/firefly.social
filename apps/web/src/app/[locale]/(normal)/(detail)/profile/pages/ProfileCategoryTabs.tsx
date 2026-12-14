@@ -24,10 +24,12 @@ import { ActivitiesFilter } from '#/components/HomeTab/ActivitiesFilter.js';
 import { Link } from '#/components/Link.js';
 import { TradesTypeFilter } from '#/components/Transactions/TradesTypeFilter.js';
 import { ToggleEnableButton } from '#/components/TrumpTruthSocial/ToggleEnableButton.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { TRUMP_TWITTER_PROFILE } from '#/constants/mentions.js';
 import { ProfileContext } from '#/contexts/ProfileContext.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
+import { useRenaissUser } from '#/hooks/cards/useRenaissUser.js';
 import { useCurrentFireflyProfilesAll } from '#/hooks/useCurrentFireflyProfiles.js';
 import { useExploreDataSwitchConfig } from '#/hooks/useExploreDataSwitchConfig.js';
 import {
@@ -96,18 +98,26 @@ export function ProfileCategoryTabs({
             [WalletProfileCategory.Activities]: <Trans>Activities</Trans>,
             [WalletProfileCategory.Transactions]: <Trans>Trades</Trans>,
             [WalletProfileCategory.Prediction]: <Trans>Predictions</Trans>,
+            [WalletProfileCategory.Cards]: <Trans>Collections</Trans>,
         }),
         [],
     );
 
     const addressType = getAddressType(resolvedId, false);
+    // The Collections tab stays hidden until the wallet is known to have a Renaiss account, except
+    // when it is the open tab (a direct link), so the active tab never disappears. Never shown (and
+    // never looked up) while the Cards feature flag is off.
+    const { hasAccount } = useRenaissUser(FEATURE_FLAGS.cards && isWalletSource ? resolvedId : null);
+    const showCollectionsTab = FEATURE_FLAGS.cards && (hasAccount || category === WalletProfileCategory.Cards);
     const categories = useMemo(() => {
-        if (source === Source.Wallet || source === Source.WalletMix) {
+        if (isWalletSource) {
             const tabs =
                 addressType === NetworkType.Solana
                     ? WEB_WALLET_PROFILE_TAB_TYPES.solana
                     : WEB_WALLET_PROFILE_TAB_TYPES.ethereum;
-            return tabs.map((type) => ({ type, title: tabTitles[type] }));
+            return tabs
+                .filter((type) => type !== WalletProfileCategory.Cards || showCollectionsTab)
+                .map((type) => ({ type, title: tabTitles[type] }));
         }
 
         return [
@@ -146,7 +156,7 @@ export function ProfileCategoryTabs({
 
             return (isCurrentProfile ? LOGIN_SORTED_PROFILE_TAB_TYPE : SORTED_PROFILE_TAB_TYPE)[source].includes(type);
         });
-    }, [id, source, tabTitles, isCurrentProfile, status, addressType]);
+    }, [id, source, tabTitles, isCurrentProfile, status, addressType, isWalletSource, showCollectionsTab]);
 
     const hasLimo = source === Source.Wallet && isSameEthereumAddress(resolvedId, VITALIK_ADDRESS);
 
@@ -168,6 +178,8 @@ export function ProfileCategoryTabs({
                 TelemetryProvider.captureEventInSafe(EventId.PROFILE_WALLET_TRANSACTIONS_TAB_CLICK, {});
             } else if (cat === WalletProfileCategory.Prediction) {
                 TelemetryProvider.captureEventInSafe(EventId.PROFILE_WALLET_PREDICTIONS_TAB_CLICK, {});
+            } else if (cat === WalletProfileCategory.Cards) {
+                TelemetryProvider.captureEventInSafe(EventId.PROFILE_WALLET_COLLECTIONS_TAB_CLICK, {});
             }
         } else {
             captureProfileTabClickSimple(source, id, id, tabType);

@@ -474,6 +474,24 @@ export enum EventId {
     // Captured by the wallet iframe and forwarded through the wallet-telemetry bridge.
     PERPS_ACCOUNT_MODE_RESOLVED = 'perps_account_mode_resolved',
 
+    // cards (Renaiss gacha)
+    CARDS_CLICK = 'cards_click',
+    CARDS_PACK_CLICK = 'cards_pack_click',
+    CARDS_RIP_CLICK = 'cards_rip_click',
+    CARDS_RIP_SUCCESS = 'cards_rip_success',
+    CARDS_RIP_FAILED = 'cards_rip_failed',
+    CARDS_BUYBACK_ACCEPT = 'cards_buyback_accept',
+    CARDS_DEPOSIT_CLICK = 'cards_deposit_click',
+    // cards events sent from the wallet iframe (FW-8222)
+    CARDS_ACCOUNT_OPEN_SUCCESS = 'cards_account_open_success',
+    CARDS_TAB_OPEN_SUCCESS = 'cards_tab_open_success',
+    CARDS_EXPLORE_CLICK = 'cards_explore_click',
+    CARDS_BUYBACK_ACCEPT_CLICK = 'cards_buyback_accept_click',
+    CARDS_BUYBACK_ACCEPT_SUCCESS = 'cards_buyback_accept_success',
+    CARDS_DEPOSIT_SUCCESS = 'cards_deposit_success',
+    CARDS_WITHDRAW_CLICK = 'cards_withdraw_click',
+    CARDS_WITHDRAW_SUCCESS = 'cards_withdraw_success',
+
     // SuperFortune ("fortune-telling predictions") on FIFA World Cup game detail
     BETS_SUPERFORTUNE_CLICK = 'bets_superfortune_click',
     BETS_SUPERFORTUNE_JUMP = 'bets_superfortune_jump',
@@ -503,6 +521,7 @@ export enum EventId {
     PROFILE_WALLET_ACTIVITIES_TAB_CLICK = 'profile_wallet_activities_click',
     PROFILE_WALLET_TRANSACTIONS_TAB_CLICK = 'profile_wallet_txn_click',
     PROFILE_WALLET_PREDICTIONS_TAB_CLICK = 'profile_wallet_predictions_click',
+    PROFILE_WALLET_COLLECTIONS_TAB_CLICK = 'profile_wallet_collections_click',
 
     // profile account switching
     PROFILE_X_ACCOUNT_CLICK = 'profile_x_account_click',
@@ -2220,6 +2239,12 @@ export interface Events extends Record<EventId, Event> {
             firefly_account_id: string;
         };
     };
+    [EventId.PROFILE_WALLET_COLLECTIONS_TAB_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+        };
+    };
 
     // profile account switching
     [EventId.PROFILE_X_ACCOUNT_CLICK]: {
@@ -3134,6 +3159,95 @@ export interface Events extends Record<EventId, Event> {
             type: 'buy' | 'sell';
             order_type: 'market' | 'limit';
             target_order_type: 'market' | 'limit';
+        };
+    };
+
+    [EventId.CARDS_CLICK]: {
+        type: EventType.Interact;
+        parameters: {};
+    };
+    [EventId.CARDS_PACK_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            slug: string;
+        };
+    };
+    [EventId.CARDS_RIP_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            slug: string;
+            quantity: number;
+        };
+    };
+    [EventId.CARDS_RIP_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            slug: string;
+            quantity: number;
+            /** The rarest tier among the draws. */
+            tier: string;
+        };
+    };
+    [EventId.CARDS_RIP_FAILED]: {
+        type: EventType.Interact;
+        parameters: {
+            slug: string;
+            quantity: number;
+            /** The Firefly code, the upstream `data.code` or the error name; never the message. */
+            code: string;
+        };
+    };
+    [EventId.CARDS_BUYBACK_ACCEPT]: {
+        type: EventType.Interact;
+        parameters: {
+            token_id: string;
+        };
+    };
+    [EventId.CARDS_DEPOSIT_CLICK]: {
+        type: EventType.Interact;
+        parameters: {};
+    };
+    [EventId.CARDS_ACCOUNT_OPEN_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {};
+    };
+    [EventId.CARDS_TAB_OPEN_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {};
+    };
+    [EventId.CARDS_EXPLORE_CLICK]: {
+        type: EventType.Interact;
+        parameters: {};
+    };
+    [EventId.CARDS_BUYBACK_ACCEPT_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            token_id: string;
+        };
+    };
+    [EventId.CARDS_BUYBACK_ACCEPT_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            token_id: string;
+            amount_usd?: string;
+        };
+    };
+    [EventId.CARDS_DEPOSIT_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            amount_usd: string;
+        };
+    };
+    [EventId.CARDS_WITHDRAW_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            amount_usd?: string;
+        };
+    };
+    [EventId.CARDS_WITHDRAW_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            amount_usd: string;
         };
     };
     [EventId.PERPS_ORDER_AMOUNT_INPUT]: {

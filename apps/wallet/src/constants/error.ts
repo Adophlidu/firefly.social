@@ -1,5 +1,8 @@
 export const FIREFLY_API_ERROR_CODES = {
+    InvalidParameter: 1001,
     PinCodeRequired: 2653,
+    /** Cards: the daily allowance of withdrawals is used up (resets at the next UTC midnight). */
+    RenaissWithdrawQuotaExceeded: 2720,
 };
 
 /** EIP-1193 provider error codes the embedded wallet raises itself. */

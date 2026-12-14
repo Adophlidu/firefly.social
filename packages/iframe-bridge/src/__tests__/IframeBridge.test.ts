@@ -246,3 +246,33 @@ describe('IframeBridgeProvider.request response binding', () => {
         await expect(pending).resolves.toBe('0xreal');
     });
 });
+
+describe('IframeBridgeProvider.abortPendingRequests', () => {
+    afterEach(() => {
+        vi.unstubAllGlobals();
+        vi.mocked(getTargetWindow).mockReset();
+    });
+
+    it('rejects every request still waiting for an answer, with the given reason', async () => {
+        // An embedded page whose parent answers nothing.
+        const parent = createWindow().win;
+        Object.assign(parent, { document: { readyState: 'complete' }, postMessage: vi.fn() });
+        const { win } = createWindow(parent);
+        vi.stubGlobal('window', win);
+        vi.mocked(getTargetWindow).mockResolvedValue(parent);
+        const provider = new IframeBridgeProvider();
+
+        const first = provider.request(IframeBridgeMethod.FIREFLY_WALLET_EVM_RPC, { method: 'eth_chainId' });
+        const second = provider.request(IframeBridgeMethod.FIREFLY_WALLET_SIGN_MESSAGE, {
+            chainId: '0x1',
+            address: '0x1',
+            message: 'm',
+        });
+        await flush();
+
+        provider.abortPendingRequests('reloaded');
+
+        await expect(first).rejects.toThrow('reloaded');
+        await expect(second).rejects.toThrow('reloaded');
+    });
+});

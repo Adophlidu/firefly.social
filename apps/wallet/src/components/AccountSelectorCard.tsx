@@ -14,6 +14,8 @@ export function portfolioAccountLabel(account: PortfolioAccount): ReactNode {
             return <Trans>Predictions Account</Trans>;
         case 'perps':
             return <Trans>Perps Account</Trans>;
+        case 'cards':
+            return <Trans>Cards Account</Trans>;
     }
 }
 

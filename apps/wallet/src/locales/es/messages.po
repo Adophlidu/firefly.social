@@ -79,6 +79,9 @@ msgstr "Ver órdenes"
 msgid "Trading crypto and stock assets"
 msgstr "Opera con cripto y acciones"
 
+msgid "No more activity"
+msgstr "No hay más actividad"
+
 msgid "AHR999 Indicator"
 msgstr "Indicador AHR999"
 
@@ -103,6 +106,9 @@ msgstr "Revisar solicitud de datos tipados"
 msgid "News Headlines"
 msgstr "Titulares de noticias"
 
+msgid "Instant Price"
+msgstr "Precio instantáneo"
+
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid cobra una comisión fija de retiro de {EXECUTION_FEE} USDC para cubrir los costes de gas de Arbitrum."
 
@@ -117,6 +123,9 @@ msgstr "Programas"
 
 msgid "Making 1 Etherscan request"
 msgstr "Haciendo 1 solicitud a Etherscan"
+
+msgid "Setting up your Cards account is taking longer than expected. Please try again in a few minutes."
+msgstr "La configuración de tu cuenta de Cards está tardando más de lo esperado. Inténtalo de nuevo en unos minutos."
 
 msgid "Thu"
 msgstr "Jue"
@@ -176,6 +185,9 @@ msgstr "No se pudo cargar esta billetera"
 
 msgid "Failed to disable authentication"
 msgstr "Error al deshabilitar la autenticación"
+
+msgid "Accept buyback for {instantPrice}"
+msgstr "Aceptar recompra por {instantPrice}"
 
 msgid "Crypto"
 msgstr "Cripto"
@@ -265,6 +277,9 @@ msgstr "Mínimo {MINIMUM_WITHDRAWAL} USDC"
 msgid "Previous month"
 msgstr "Mes anterior"
 
+msgid "A Cards withdrawal is already in progress."
+msgstr "Ya hay un retiro de Cards en curso."
+
 msgid "FDV"
 msgstr "FDV"
 
@@ -303,6 +318,9 @@ msgstr "Ver votos"
 
 msgid "Free"
 msgstr "Gratis"
+
+msgid "Gacha"
+msgstr "Gacha"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
@@ -906,6 +924,9 @@ msgstr "Abrir en una pestaña nueva"
 msgid "Connection taking longer than expected"
 msgstr "La conexión está tardando más de lo esperado"
 
+msgid "{name}-Tier"
+msgstr "Nivel {name}"
+
 msgid "Extreme greed"
 msgstr "Codicia extrema"
 
@@ -927,8 +948,14 @@ msgstr "Usó {count} herramientas"
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "La orden caduca a la próxima medianoche ET ({dayEtDateText} ET)."
 
+msgid "Unable to create your Cards account. Please try again."
+msgstr "No se pudo crear tu cuenta de Cards. Inténtalo de nuevo."
+
 msgid "Derivatives"
 msgstr "Derivados"
+
+msgid "No activity yet"
+msgstr "Sin actividad aún"
 
 msgid "User Name is not available"
 msgstr "Nombre de Usuario no está disponible"
@@ -1082,6 +1109,9 @@ msgstr "Editando 1 archivo"
 msgid "Fund via Firefly Wallet"
 msgstr "Fondear con Firefly Wallet"
 
+msgid "The value this collectible's buyback offer is calculated from. It is fixed when the set is formed and does not change for the set's lifetime. It can be higher or lower than the collectible's current FMV."
+msgstr "El valor a partir del cual se calcula la oferta de recompra de este coleccionable. Se fija cuando se forma el conjunto y no cambia durante su vigencia. Puede ser mayor o menor que el FMV actual del coleccionable."
+
 msgid "or"
 msgstr "o"
 
@@ -1115,6 +1145,9 @@ msgstr "DeFiUnited Colaborador"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Cards"
+msgstr "Cards"
+
 msgid "Recent"
 msgstr "Recientes"
 
@@ -1126,6 +1159,9 @@ msgstr "Pausar vídeo"
 
 msgid "Cross"
 msgstr "Cruzado"
+
+msgid "This can take a few minutes."
+msgstr "Esto puede tardar unos minutos."
 
 msgid "Size"
 msgstr "Tamaño"
@@ -1283,6 +1319,9 @@ msgstr "Los fondos retirados aún no han llegado a su cartera."
 msgid "to"
 msgstr "a"
 
+msgid "Collections"
+msgstr "Colecciones"
+
 msgid "Done"
 msgstr "Listo"
 
@@ -1326,6 +1365,9 @@ msgstr "Órdenes abiertas"
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "Aprobar que {who} gaste una cantidad ILIMITADA de {0}"
 
+msgid "View transaction"
+msgstr "Ver transacción"
+
 msgid "Ports {list} · {path}"
 msgstr "Puertos {list} · {path}"
 
@@ -1337,6 +1379,9 @@ msgstr "Quitar de la posición"
 
 msgid "Loading {count} skills"
 msgstr "Cargando {count} habilidades"
+
+msgid "Pull"
+msgstr "Pull"
 
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>para liberar</1>"
@@ -1374,6 +1419,9 @@ msgstr "Desde"
 msgid "Rejected"
 msgstr "Rechazado"
 
+msgid "BBBV"
+msgstr "BBBV"
+
 msgid "Order placed"
 msgstr "Orden colocada"
 
@@ -1403,6 +1451,9 @@ msgstr "Editar"
 
 msgid "Connect OKX"
 msgstr "Conectar OKX"
+
+msgid "Still processing. Your balance will update once it settles."
+msgstr "Todavía en proceso. Tu saldo se actualizará cuando se liquide."
 
 msgid "Installed"
 msgstr "Instalado"
@@ -1495,8 +1546,14 @@ msgstr "Recibir al menos"
 msgid "Unable to open this market."
 msgstr "No se puede abrir este mercado."
 
+msgid "From {address}"
+msgstr "Desde {address}"
+
 msgid "Unified Account required"
 msgstr "Se requiere una Cuenta unificada"
+
+msgid "Cards Account"
+msgstr "Cuenta de Cards"
 
 msgid "Show more"
 msgstr "Mostrar más"
@@ -1639,8 +1696,14 @@ msgstr "de"
 msgid "Ends {endLabel}"
 msgstr "Finaliza {endLabel}"
 
+msgid "Your Cards account is not ready yet."
+msgstr "Tu cuenta de Cards aún no está lista."
+
 msgid "Set PIN Code"
 msgstr "Establecer PIN"
+
+msgid "Rip card packs on Renaiss"
+msgstr "Abre sobres de cartas en Renaiss"
 
 msgid "Failed to copy image. Please try again later."
 msgstr "No se pudo copiar la imagen. Inténtalo de nuevo más tarde."
@@ -1690,6 +1753,12 @@ msgstr "Ajustar"
 msgid "Same prices and liquidity as the official app."
 msgstr "Los mismos precios y liquidez que la app oficial."
 
+msgid "Buy Back"
+msgstr "Buy Back"
+
+msgid "Limited"
+msgstr "Limitado"
+
 msgid "New chat"
 msgstr "Nuevo chat"
 
@@ -1705,11 +1774,17 @@ msgid_plural "# results for {query}"
 msgstr[0] "# resultado de {query}"
 msgstr[1] "# resultados de {query}"
 
+msgid "Buy back offer has expired."
+msgstr "La oferta de recompra ha caducado."
+
 msgid "Checking the amount that arrived..."
 msgstr "Comprobando el importe recibido..."
 
 msgid "High effort"
 msgstr "Alto esfuerzo"
+
+msgid "To {address}"
+msgstr "A {address}"
 
 msgid "Claim"
 msgstr "Reclamar"
@@ -1810,6 +1885,9 @@ msgstr "Gas insuficiente"
 msgid "Bad response"
 msgstr "Mala respuesta"
 
+msgid "Cards account"
+msgstr "Cuenta de Cards"
+
 msgid "Blockscout Transaction"
 msgstr "Transacción de Blockscout"
 
@@ -1840,6 +1918,9 @@ msgstr[1] "# resultados de {label}"
 msgid "Reply"
 msgstr "Responder"
 
+msgid "Infinite"
+msgstr "Infinito"
+
 msgid "Enter an amount"
 msgstr "Ingrese un monto"
 
@@ -1853,6 +1934,9 @@ msgstr "Pérdida de {0}"
 
 msgid "Connect"
 msgstr "Conectar"
+
+msgid "What is BBBV?"
+msgstr "¿Qué es BBBV?"
 
 msgid "Take Profit Market"
 msgstr "Take Profit Market"
@@ -1930,6 +2014,9 @@ msgstr "Acción enviada."
 
 msgid "Enter no more than 2 decimal places"
 msgstr "Introduce como máximo 2 decimales"
+
+msgid "BBBV <0>{value}</0>"
+msgstr "BBBV <0>{value}</0>"
 
 msgid "Failed to enable Auto Redeem"
 msgstr "No se pudo activar el canje automático"
@@ -2084,6 +2171,9 @@ msgstr "Obtener seguidores"
 
 msgid "Deposit"
 msgstr "Depositar"
+
+msgid "From Tokens Account"
+msgstr "Desde la cuenta de tokens"
 
 msgid "Margin cannot be removed from this market"
 msgstr "No se puede retirar margen de este mercado"
@@ -2272,6 +2362,9 @@ msgstr "Rescate de transacción EVM"
 msgid "Sign this message with your Firefly {chain} wallet?"
 msgstr "¿Firmar este mensaje con tu cartera Firefly de {chain}?"
 
+msgid "Sold for {amount}"
+msgstr "Vendida por {amount}"
+
 #. placeholder {0}: classified.chainName
 msgid "{0} (testnet — no real value)"
 msgstr "{0} (testnet — sin valor real)"
@@ -2337,6 +2430,9 @@ msgstr "Elegir una red"
 
 msgid "Confirm new PIN"
 msgstr "Confirmar nuevo PIN"
+
+msgid "Your wallet is not ready yet."
+msgstr "Tu billetera aún no está lista."
 
 msgid "Activity Rewards"
 msgstr "Recompensas por actividad"
@@ -2408,6 +2504,9 @@ msgstr "Necesitas {0} más para colocar esta orden."
 msgid "Are you sure you want to disable Auto Redeem? You will need to manually claim winnings and close resolved markets."
 msgstr "¿Seguro que quieres desactivar el canje automático? Tendrás que reclamar las ganancias y cerrar los mercados resueltos manualmente."
 
+msgid "Sending from your Cards account…"
+msgstr "Enviando desde tu cuenta de Cards…"
+
 msgid "Some token data could not be loaded."
 msgstr "No se pudieron cargar algunos datos del token."
 
@@ -2477,11 +2576,17 @@ msgstr "Acerca de este gráfico"
 msgid "No chats yet"
 msgstr "Aún no hay chats"
 
+msgid "Cash:"
+msgstr "Efectivo:"
+
 msgid "Custom Allowance"
 msgstr "Límite personalizado"
 
 msgid "Failed to add funds."
 msgstr "Error al agregar fondos."
+
+msgid "The buyback price has changed. Please check the new offer."
+msgstr "El precio de recompra ha cambiado. Revisa la nueva oferta."
 
 msgid "Transfer completed."
 msgstr "Transferencia completada."
@@ -2738,9 +2843,9 @@ msgstr "La cantidad de TP/SL de una posición de cierre no se puede modificar."
 msgid "Cancel all orders"
 msgstr "Cancelar todas las órdenes"
 
+#. placeholder {0}: MIN_CARDS_SEND_USD.toFixed(2)
 #. placeholder {0}: MIN_ISOLATED_MARGIN_ADJUST_USD.toFixed(2)
 #. placeholder {0}: minCheckoutUsd.toFixed(2)
-#. placeholder {0}: minUsd.toFixed(2)
 msgid "Minimum ${0}"
 msgstr "Mínimo ${0}"
 
@@ -2791,6 +2896,9 @@ msgstr "EVM RPC"
 
 msgid "Open Interest"
 msgstr "Interés Abierto"
+
+msgid "It will arrive in your Tokens account. Transfer it to your {toLabel} once it lands."
+msgstr "Llegará a tu cuenta de Tokens. Transfiérelo a tu {toLabel} cuando llegue."
 
 msgid "Making 1 trade lookup"
 msgstr "Consultando 1 dato de trading"
@@ -2864,6 +2972,9 @@ msgstr "stop loss"
 msgid "Est. Liquidation"
 msgstr "Liquidación est."
 
+msgid "Expires in: <0>{text}</0>"
+msgstr "Caduca en: <0>{text}</0>"
+
 msgid "Restricted Region"
 msgstr "Región restringida"
 
@@ -2881,6 +2992,9 @@ msgstr "Intercambiado"
 
 msgid "PIN is too weak. Avoid sequential digits."
 msgstr "El PIN es demasiado débil. Evite dígitos secuenciales."
+
+msgid "To Tokens Account"
+msgstr "A la cuenta de tokens"
 
 msgid "24h Vol"
 msgstr "Vol 24h"
@@ -2908,6 +3022,9 @@ msgstr "Leer archivo"
 
 msgid "Execution fee"
 msgstr "Tarifa de ejecución"
+
+msgid "Failed to load your cards"
+msgstr "No se pudieron cargar tus cartas"
 
 msgid "Unwrap"
 msgstr "No ajustar"
@@ -2941,6 +3058,9 @@ msgstr "Error al colocar la orden de venta. "
 
 msgid "User rejected"
 msgstr "Usuario rechazó"
+
+msgid "Daily withdrawal limit reached. Contact Firefly Support for help."
+msgstr "Has alcanzado el límite diario de retiros. Contacta con el soporte de Firefly si necesitas ayuda."
 
 msgid "Edit 1 file"
 msgstr "Editar 1 archivo"
@@ -3215,6 +3335,9 @@ msgstr "Cancelar orden"
 msgid "Deposit via QR code"
 msgstr "Depositar mediante código QR"
 
+msgid "Withdrawal limit reached"
+msgstr "Límite de retiros alcanzado"
+
 msgid "Prediction Categories"
 msgstr "Categorías de predicción"
 
@@ -3284,6 +3407,9 @@ msgstr "Importe estimado a recibir"
 
 msgid "Signing In"
 msgstr "Iniciando sesión"
+
+msgid "Unknown card"
+msgstr "Carta desconocida"
 
 msgid "Remove attachment"
 msgstr "Eliminar adjunto"
@@ -3367,6 +3493,9 @@ msgstr "Conectar billetera"
 msgid "Good response"
 msgstr "Buena respuesta"
 
+msgid "You can’t withdraw to your Cards account itself."
+msgstr "No puedes retirar a tu propia cuenta de Cards."
+
 msgid "Binance BTC Long/Short Ratio (12h)"
 msgstr "Ratio long/short de BTC en Binance (12 h)"
 
@@ -3401,7 +3530,7 @@ msgstr "Sentimiento"
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "Esta es una aprobación ilimitada. {0} puede retirar este token de la cartera en cualquier momento, sin más confirmación, hasta que se revoque la aprobación."
 
-#. placeholder {0}: flow.to ? formatPortfolioUSD(perAccount[flow.to] ?? 0) : '-'
+#. placeholder {0}: flow.to ? formatPortfolioUSD(flow.toBalanceUsd ?? perAccount[flow.to] ?? 0) : '-'
 msgid "Balance: {0}"
 msgstr "Saldo: {0}"
 
@@ -3437,6 +3566,9 @@ msgstr "Ingrese al menos {minimumAmount}"
 
 msgid "Good Till Canceled"
 msgstr "Válido hasta cancelar"
+
+msgid "Setting up your Cards account…"
+msgstr "Configurando tu cuenta de Cards…"
 
 msgid "Flows"
 msgstr "Flujos"
@@ -3474,6 +3606,9 @@ msgstr "La autorización de {displayName} expiró."
 msgid "Failed to search"
 msgstr "Error al buscar"
 
+msgid "Buyback Base Value"
+msgstr "Valor base de recompra"
+
 msgid "Select Token"
 msgstr "Seleccionar token"
 
@@ -3505,6 +3640,7 @@ msgstr "tokens"
 msgid "Your tokens"
 msgstr "Sus tokens"
 
+#. placeholder {0}: formatPortfolioUSD(availableUsd)
 #. placeholder {0}: formatPortfolioUSD(flow.availableUsd ?? 0)
 #. placeholder {0}: formatPortfolioUSD(quote.availableUsd ?? 0)
 msgid "Available: {0}"
@@ -3515,6 +3651,9 @@ msgstr "Condición de activación"
 
 msgid "Please enter a valid email address."
 msgstr "Ingrese una dirección de correo electrónico válida."
+
+msgid "You have no cards yet"
+msgstr "Aún no tienes cartas"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "Una sola cuenta para publicaciones, tokens, DAOs y predicciones"
@@ -3546,6 +3685,9 @@ msgstr "Trader de Polymarket"
 msgid "Predictions Account"
 msgstr "Cuenta de predicciones"
 
+msgid "Failed to load the history"
+msgstr "No se pudo cargar el historial"
+
 msgid "Reset PIN Code"
 msgstr "Restablecer PIN"
 
@@ -3564,6 +3706,9 @@ msgstr "Firefly Perpetuals solo admite la Cuenta unificada. Después del cambio,
 msgid "Close all"
 msgstr "Cerrar todo"
 
+msgid "Transfer failed."
+msgstr "La transferencia falló."
+
 msgid "Partly"
 msgstr "Parcialmente"
 
@@ -3572,6 +3717,9 @@ msgstr "Es posible que este mercado haya sido eliminado o que el enlace no sea v
 
 msgid "Followers"
 msgstr "Seguidores"
+
+msgid "A Cards deposit is already in progress."
+msgstr "Ya hay un depósito de Cards en curso."
 
 msgid "Current Margin"
 msgstr "Margen actual"
@@ -3709,6 +3857,9 @@ msgstr "Siguiendo"
 msgid "{displayName} connected."
 msgstr "{displayName} conectado."
 
+msgid "Transferring to your Cards account..."
+msgstr "Transfiriendo a tu cuenta de Cards..."
+
 msgid "Switch between USD and token amount"
 msgstr "Alternar entre USD y tokens"
 
@@ -3742,6 +3893,9 @@ msgstr "Cargó 1 habilidad"
 msgid "Enter Amount"
 msgstr "Introducir el importe"
 
+msgid "{percent} Community Offer"
+msgstr "Oferta comunitaria del {percent}"
+
 msgid "Search..."
 msgstr "Buscar..."
 
@@ -3765,6 +3919,9 @@ msgstr "¡Transacción completada!"
 
 msgid "Limit"
 msgstr "Límite"
+
+msgid "Withdrawals left today"
+msgstr "Retiros restantes hoy"
 
 msgid "Position settings updated."
 msgstr "Configuración de la posición actualizada."
@@ -3802,6 +3959,9 @@ msgstr "Horas"
 msgid "There are no positions to close."
 msgstr "No hay posiciones que cerrar."
 
+msgid "Open Telegram"
+msgstr "Abrir Telegram"
+
 msgid "Close"
 msgstr "Cerrar"
 
@@ -3824,6 +3984,9 @@ msgstr "Ejecutando {count} comandos"
 
 msgid "Security & Privacy"
 msgstr "Seguridad y privacidad"
+
+msgid "Unable to load your Cards account."
+msgstr "No se pudo cargar tu cuenta de Cards."
 
 msgid "Checking account mode…"
 msgstr "Comprobando el modo de cuenta…"
@@ -3856,6 +4019,12 @@ msgstr "Activar sonido del vídeo"
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} respuestas"
+
+msgid "Connect to create your Cards account and start ripping packs."
+msgstr "Conéctate para crear tu cuenta de Cards y empezar a abrir sobres."
+
+msgid "Accept for {instantPrice}"
+msgstr "Aceptar por {instantPrice}"
 
 msgid "Maint. Margin"
 msgstr "Margen de mantenimiento"

@@ -1,4 +1,5 @@
 import { SwapFromPage } from '@dimensiondev/enums';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { t } from '@lingui/core/macro';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
@@ -8,7 +9,11 @@ import { useCallback, useMemo } from 'react';
 import type { FeeValue } from '#/components/FeeRow.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
 import { ARBITRUM_USDC_TRANSFER_TOKEN, PERPS_USDC_WITHDRAW_TARGET } from '#/helpers/transfer/accounts/perps.js';
-import { getDirectTransferLeg } from '#/helpers/transfer/accounts/registry.js';
+import {
+    getDirectTransferLeg,
+    getTransferAccountDescriptor,
+    isCompositeTransferLeg,
+} from '#/helpers/transfer/accounts/registry.js';
 import type { TransferAccountLegs } from '#/helpers/transfer/accounts/types.js';
 import { resolvePredictionsWithdrawToken } from '#/helpers/transfer/predictionsWithdrawToken.js';
 import { readEoaFundingBalance } from '#/helpers/transfer/readEoaFundingBalance.js';
@@ -83,7 +88,8 @@ export function usePolymarketProxyAddress({ from, to }: TransferPair) {
 /**
  * The Predictions account as the From side: the Polymarket withdraw whitelist is the candidate set
  * (picked → remembered → Polygon USDC → Polygon → first), except on the direct leg to Perps, which
- * withdraws to Perps USDC on Hypercore; the withdrawable USD is the balance and the withdraw preview
+ * withdraws to Perps USDC on Hypercore, and on a composite, which locks it to the destination's
+ * funding token (BSC USDT for Cards); the withdrawable USD is the balance and the withdraw preview
  * the fee, and on the direct leg also what arrives.
  */
 export function usePredictionsTransferView({
@@ -103,10 +109,28 @@ export function usePredictionsTransferView({
         ...getPolymarketWithdrawSupportedTokensQueryOptions(),
         enabled: isFrom && !isDirect,
     });
+    // A composite locks the withdraw to the destination's funding token (BSC USDT for Cards), when
+    // the whitelist has it.
+    const funding =
+        isFrom && isCompositeTransferLeg(from, to) && to !== null
+            ? getTransferAccountDescriptor(to).eoaFundingToken
+            : undefined;
+    const whitelistFunding = useMemo(
+        () =>
+            funding
+                ? withdrawWhitelist?.find(
+                      (token) =>
+                          token.chain_id === funding.chainId &&
+                          isSameEthereumAddress(token.token_address, funding.address),
+                  )
+                : undefined,
+        [funding, withdrawWhitelist],
+    );
 
     const token = useMemo<TransferFromToken | null>(() => {
         if (!isFrom) return null;
         if (isDirect) return PERPS_DIRECT_FROM_TOKEN;
+        if (funding) return whitelistFunding ? toFromToken(whitelistFunding) : null;
         const picks: Array<{ address: string; chainId: number }> = compact([
             picked.address && picked.chainId ? { address: picked.address, chainId: picked.chainId } : null,
             rememberedToken
@@ -115,7 +139,16 @@ export function usePredictionsTransferView({
         ]);
         const target = resolvePredictionsWithdrawToken(withdrawWhitelist, picks);
         return target ? toFromToken(target) : null;
-    }, [isDirect, isFrom, picked.address, picked.chainId, rememberedToken, withdrawWhitelist]);
+    }, [
+        funding,
+        isDirect,
+        isFrom,
+        picked.address,
+        picked.chainId,
+        rememberedToken,
+        whitelistFunding,
+        withdrawWhitelist,
+    ]);
 
     const { data: withdrawableAmount, isLoading: isWithdrawableLoading } = useQuery({
         ...getPolymarketWithdrawableAmountQueryOptions(proxyAddress),
@@ -161,8 +194,9 @@ export function usePredictionsTransferView({
             : null;
     }, [amount, debouncedAmount, isDirect, isPreviewLoading, withdrawPreview]);
 
-    // The withdraw can land in any whitelisted token, except on the direct leg, which has one target.
-    const canPickToken = isFrom && !isDirect;
+    // The withdraw can land in any whitelisted token, except on the direct leg and on a composite,
+    // which have one target.
+    const canPickToken = isFrom && !isDirect && !funding;
     const pickToken = useCallback(() => {
         navigate({
             to: '/swap/select-token',
@@ -192,7 +226,7 @@ export function usePredictionsTransferView({
         reserveUsd: 0,
         fee,
         ...(sourceReceive === undefined ? {} : { sourceReceive }),
-        routeUnavailable: false,
+        routeUnavailable: isFrom && !!funding && !whitelistFunding,
     };
 }
 

@@ -12,10 +12,11 @@ function ceilToCents(usd: number) {
 
 /**
  * Minimum transfer amount in USD for a leg: the stricter of the From side's `asSource` and the To
- * side's `asDestination` rule (Jira FW-8185). A composite's leg A delivers the amount minus its fee,
- * so the destination rule applies to what arrives: the minimum grows by `legAFeeUsd` (FW-8277). A
- * leg without a destination yet has no to-side rule (submit is blocked by `destination-required`
- * first). A direct leg has a single floor of its own, on what leaves the source.
+ * side's `asDestination` rule (Jira FW-8185; FW-8222 Q6: $1 in/out of Cards). A composite's leg A
+ * delivers the amount minus its fee, so the destination rule applies to what arrives: the minimum
+ * grows by `legAFeeUsd` (FW-8277). A leg without a destination yet has no to-side rule (submit is
+ * blocked by `destination-required` first). A direct leg has a single floor of its own, on what
+ * leaves the source.
  */
 export function resolveTransferMinUsd({ from, to }: TransferPair, legAFeeUsd = 0): number {
     const sourceMin = getTransferAccountDescriptor(from).minUsd.asSource;

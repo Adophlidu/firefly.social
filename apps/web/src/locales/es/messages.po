@@ -35,6 +35,9 @@ msgstr[1] "# votos"
 msgid "Pair code"
 msgstr "Código de emparejamiento"
 
+msgid "{price}/pack"
+msgstr "{price}/sobre"
+
 msgid "Kill Handicap"
 msgstr "Handicap de bajas"
 
@@ -111,6 +114,9 @@ msgstr "{txStatus, select, success {Correcto} fail {Fallido} pending {Pendiente}
 #. placeholder {0}: error.message
 msgid "Failed to add to Bookmarks. {0}"
 msgstr "No se pudo añadir a marcadores. {0}"
+
+msgid "Show front of {name}"
+msgstr "Mostrar el anverso de {name}"
 
 msgid "Other"
 msgstr "Otro"
@@ -266,6 +272,9 @@ msgstr "No se pudo silenciar todas las billeteras y cuentas."
 msgid "News Headlines"
 msgstr "Titulares de noticias"
 
+msgid "Instant Price"
+msgstr "Precio instantáneo"
+
 #. placeholder {0}: notification.quote.quoteOn.type
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> citó tu <1>{0, select, Post {publicación {post}} Comment {comentario {comment}} Quote {cita {quote}} Mirror {republicación {repost}} other {publicación {post}}}</1>"
@@ -282,6 +291,9 @@ msgstr "Financiación {0}"
 
 msgid "Making 1 Etherscan request"
 msgstr "Haciendo 1 solicitud a Etherscan"
+
+msgid "Setting up your Cards account is taking longer than expected. Please try again in a few minutes."
+msgstr "La configuración de tu cuenta de Cards está tardando más de lo esperado. Inténtalo de nuevo en unos minutos."
 
 msgid "Thu"
 msgstr "Jue"
@@ -314,6 +326,9 @@ msgstr "Silenciado"
 
 msgid "Failed to reset your computer."
 msgstr "No se pudo restablecer tu ordenador."
+
+msgid "Legal Disclaimer"
+msgstr "Aviso legal"
 
 msgid "Trades in the last hour compared with the hourly average of the past day"
 msgstr "Operaciones de la última hora frente al promedio por hora del último día"
@@ -375,6 +390,9 @@ msgstr "No se pudo obtener la información de la transacción"
 
 msgid "Thinking…"
 msgstr "Pensando…"
+
+msgid "Failed to load. Please try again."
+msgstr "No se pudo cargar. Inténtalo de nuevo."
 
 msgid "Repost or quote"
 msgstr "Recompartir o citar"
@@ -461,6 +479,9 @@ msgstr "Se encontraron actividades de chantaje."
 msgid "30-day average"
 msgstr "Media de 30 días"
 
+msgid "New packs drop regularly. Check back soon."
+msgstr "Hay sobres nuevos con regularidad. Vuelve pronto."
+
 #. placeholder {0}: formatFileSize(maxVideoSize)
 msgid "Failed to upload. Video size exceeds {0}"
 msgstr "No se pudo subir. El tamaño del vídeo supera {0}"
@@ -477,6 +498,9 @@ msgstr "No se pudo cargar esta billetera"
 msgid "<0>Market Cap = Current Price x Circulating Supply</0><1>Refers to the total market value of a cryptocurrency’s circulating supply. It is similar to the stock market’s measurement of multiplying price per share by shares readily available in the market (not held & locked by insiders, governments)</1>"
 msgstr "<0>Capitalización de mercado = Precio actual x Suministro en circulación</0><1>Se refiere al valor total de mercado del suministro en circulación de una criptomoneda. Es similar a la medida del mercado de valores de multiplicar el precio por acción por las acciones disponibles en el mercado (no retenidas ni bloqueadas por personas con información privilegiada o por gobiernos)</1>"
 
+msgid "Accept buyback for {instantPrice}"
+msgstr "Aceptar recompra por {instantPrice}"
+
 msgid "Crypto"
 msgstr "Cripto"
 
@@ -485,6 +509,9 @@ msgstr "Generando"
 
 msgid "The post you quoted/replied has already deleted"
 msgstr "La publicación que citaste/respondiste ya fue eliminada"
+
+msgid "Rip a pack from Live Gacha to start your collection."
+msgstr "Abre un sobre en Live Gacha para empezar tu colección."
 
 msgid "Join"
 msgstr "Unirse"
@@ -548,6 +575,9 @@ msgstr "Puesto #{0}"
 
 msgid "{teamName} 2H Totals"
 msgstr "Totales 2H de {teamName}"
+
+msgid "Checking buyback offer…"
+msgstr "Comprobando la oferta de recompra…"
 
 msgid "No redeemed codes yet"
 msgstr "Aún no hay códigos canjeados"
@@ -783,6 +813,9 @@ msgstr "El impuesto se puede modificar"
 msgid "Set {setNum} Winner"
 msgstr "Establecer Ganador del Set {setNum}"
 
+msgid "Failed to load pull history."
+msgstr "No se pudo cargar el historial de tiradas."
+
 msgid "Fake KYC."
 msgstr "KYC falso."
 
@@ -985,6 +1018,9 @@ msgstr "MERCADO"
 msgid "Published successfully on {sortedSourceNames}"
 msgstr "Publicado correctamente en {sortedSourceNames}"
 
+msgid "Year"
+msgstr "Año"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
 msgid_plural "# casts"
@@ -1022,6 +1058,9 @@ msgstr "Tendencias"
 msgid "Artifacts"
 msgstr "Artefactos"
 
+msgid "Grader"
+msgstr "Evaluador"
+
 msgid "<0>{userName}</0> quoted your <1>transaction</1>"
 msgstr "<0>{userName}</0> citó tu <1>transacción</1>"
 
@@ -1049,11 +1088,17 @@ msgstr "Zona de suelo"
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "Has reclamado {amount} {symbol} a tu <0>Firefly Wallet</0>."
 
+msgid "Top prize"
+msgstr "Premio máximo"
+
 msgid "Rewards"
 msgstr "Recompensas"
 
 msgid "Get Tweet"
 msgstr "Obtener tweet"
+
+msgid "This action needs your wallet payment PIN. Open the Firefly wallet to continue."
+msgstr "Esta acción requiere el PIN de pago de tu wallet. Abre la wallet de Firefly para continuar."
 
 msgid "Next date"
 msgstr "Fecha siguiente"
@@ -1066,6 +1111,9 @@ msgstr "MÁX"
 
 msgid "No posts yet"
 msgstr "Aún no hay publicaciones"
+
+msgid "Previous card"
+msgstr "Carta anterior"
 
 msgid "Shown on your profile. Up to 20 characters."
 msgstr "Se muestra en tu perfil. Hasta 20 caracteres."
@@ -1172,6 +1220,9 @@ msgstr "Los usuarios deben seguir tu cuenta."
 msgid "Failed to create custom theme."
 msgstr "No se pudo crear el tema personalizado."
 
+msgid "EV"
+msgstr "EV"
+
 #. placeholder {0}: formatBalance(1, token.decimals)
 #. placeholder {1}: token.symbol
 msgid "The minimum amount for each share is {0} {1}"
@@ -1228,6 +1279,9 @@ msgstr "No se pudo dar Me gusta al comentario."
 
 msgid "Sign in"
 msgstr "Iniciar sesión"
+
+msgid "Scroll packs left"
+msgstr "Desplazar sobres a la izquierda"
 
 msgid "Tell us more"
 msgstr "Cuéntanos más"
@@ -1445,6 +1499,9 @@ msgstr "Nombre"
 msgid "Restart"
 msgstr "Reiniciar"
 
+msgid "Pull History"
+msgstr "Historial de tiradas"
+
 msgid "Checking risk"
 msgstr "Comprobando riesgo"
 
@@ -1589,6 +1646,9 @@ msgstr "Uso de tokens"
 msgid "Every version of this skill is deleted. This can't be undone."
 msgstr "Se eliminarán todas las versiones de esta habilidad. No se puede deshacer."
 
+msgid "Scroll packs right"
+msgstr "Desplazar sobres a la derecha"
+
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
 msgstr "{0} canales silenciados"
@@ -1678,6 +1738,9 @@ msgstr "Aún no hay predicciones guardadas"
 msgid "Minimal"
 msgstr "Mínimo"
 
+msgid "Token ID"
+msgstr "Token ID"
+
 msgid "Connect Email"
 msgstr "Conectar correo electrónico"
 
@@ -1707,6 +1770,9 @@ msgstr "{label} (opcional)"
 
 msgid "Mint function is transparent or non-existent. Hidden mint functions may increase the amount of tokens in circulation and effect the price of the token."
 msgstr "La función de acuñado es transparente o inexistente. Las funciones de acuñado ocultas pueden aumentar la cantidad de tokens en circulación y afectar el precio del token."
+
+msgid "Instant buyback"
+msgstr "Recompra instantánea"
 
 msgid "X desktop login is currently unavailable on mobile."
 msgstr "Nota: el inicio de sesión de X en escritorio no está disponible actualmente en móvil."
@@ -1786,6 +1852,9 @@ msgstr "Escanea este código QR y confirma en tu aplicación móvil de Farcaster
 msgid "Made 1 wallet lookup"
 msgstr "Consultó 1 wallet"
 
+msgid "Renaiss"
+msgstr "Renaiss"
+
 msgid "Your waitlist application has been approved."
 msgstr "Tu solicitud a la lista de espera ha sido aprobada."
 
@@ -1839,6 +1908,9 @@ msgstr "Ambos Equipos Matan al Dragón"
 
 msgid "Won"
 msgstr "Ganado"
+
+msgid "Network error. Please check your connection and try again."
+msgstr "Error de red. Comprueba tu conexión e inténtalo de nuevo."
 
 msgid "Computer"
 msgstr "Ordenador"
@@ -2175,6 +2247,9 @@ msgstr "Dirección relacionada con honeypot encontrada."
 msgid "Suspected malicious address."
 msgstr "Dirección posiblemente maliciosa."
 
+msgid "By continuing, you acknowledge that you understand and accept the terms and conditions applicable to your region, and that you are responsible for ensuring compliance with all applicable laws and regulations in your jurisdiction."
+msgstr "Al continuar, reconoces que entiendes y aceptas los términos y condiciones aplicables a tu región, y que eres responsable de cumplir con todas las leyes y regulaciones aplicables en tu jurisdicción."
+
 msgid "Muted {walletHandle}."
 msgstr "Silenciado {walletHandle}."
 
@@ -2198,6 +2273,9 @@ msgstr "Dirección sancionada."
 
 msgid "No connections"
 msgstr "No hay conexiones"
+
+msgid "About pull history"
+msgstr "Acerca del historial de tiradas"
 
 msgid "Coming soon"
 msgstr "Próximamente"
@@ -2268,6 +2346,9 @@ msgstr "No se pudo dejar de silenciar a {displayName} en {sourceName}."
 msgid "Paragraph article"
 msgstr "Artículo de párrafo"
 
+msgid "Tier {name}"
+msgstr "Nivel {name}"
+
 msgid "Failed to delete scheduled post."
 msgstr "No se pudo eliminar la publicación programada."
 
@@ -2321,6 +2402,9 @@ msgstr "Acciones"
 
 msgid "2FA confirmation code"
 msgstr "Código de confirmación 2FA"
+
+msgid "Pack quantity"
+msgstr "Cantidad de sobres"
 
 msgid "Visit mask.io"
 msgstr "Visitar mask.io"
@@ -2521,6 +2605,9 @@ msgstr "Conectar cartera de Ethereum"
 msgid "Accounts"
 msgstr "Cuentas"
 
+msgid "You got a <0>{name} Card!</0>"
+msgstr "¡Te ha tocado una <0>carta {name}!</0>"
+
 msgid "No mutual followers"
 msgstr "No hay seguidores en común"
 
@@ -2586,6 +2673,9 @@ msgstr "Cuentas sugeridas"
 msgid "Connect the wallet{0} that owns this account and sign to enable auto login."
 msgstr "Conecte la billetera{0} que posee esta cuenta y firme para habilitar el inicio de sesión automático."
 
+msgid "The value this collectible's buyback offer is calculated from. It is fixed when the set is formed and does not change for the set's lifetime. It can be higher or lower than the collectible's current FMV."
+msgstr "El valor a partir del cual se calcula la oferta de recompra de este coleccionable. Se fija cuando se forma el conjunto y no cambia durante su vigencia. Puede ser mayor o menor que el FMV actual del coleccionable."
+
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "No se pudo vincular el administrador de Lens. Vuelva a intentarlo más tarde."
 
@@ -2603,6 +2693,9 @@ msgstr "Descartar"
 
 msgid "REPLY"
 msgstr "RESPONDER"
+
+msgid "Connect on a pack page or make a deposit to create one."
+msgstr "Pulsa Conectar en la página de un sobre o haz un depósito para crearla."
 
 msgid "Switch wallet"
 msgstr "Cambiar monedero"
@@ -2946,6 +3039,9 @@ msgstr "Ocultar libro de órdenes"
 msgid "No trades from people you follow yet"
 msgstr "Aún no hay operaciones de las personas que sigues"
 
+msgid "My Collections"
+msgstr "Mis colecciones"
+
 msgid "Open Long"
 msgstr "Abrir Long"
 
@@ -2984,6 +3080,9 @@ msgstr "Consultando {count} wallets"
 
 msgid "Port {port}"
 msgstr "Puerto {port}"
+
+msgid "Checking your pull…"
+msgstr "Comprobando tu tirada…"
 
 msgid "Get notified when someone likes your Article, NFT or DAO activities."
 msgstr "Recibe una notificación cuando a alguien le guste tu artículo, NFT o actividad DAO."
@@ -3231,6 +3330,9 @@ msgstr "Elige la moneda que se usa para el precio del token en la página de det
 msgid "Video {n}"
 msgstr "Vídeo {n}"
 
+msgid "Cards is temporarily unavailable. Please try again later."
+msgstr "Cards no está disponible temporalmente. Inténtalo más tarde."
+
 msgid "{percent} away"
 msgstr "a {percent} de distancia"
 
@@ -3280,6 +3382,9 @@ msgstr "Puertos {list} · {path}"
 
 msgid "Open livestream"
 msgstr "Abrir transmisión en vivo"
+
+msgid "Copy address"
+msgstr "Copiar dirección"
 
 msgid "The amount of coins that are circulating in the market and are tradeable by the public. It is comparable to looking at shares readily available in the market (not held & locked by insiders, governments)."
 msgstr "La cantidad de monedas que circulan en el mercado y son comerciables por el público. Es comparable a observar las acciones disponibles en el mercado (no las que están en posesión y bloqueadas por personas con información privilegiada, gobiernos)."
@@ -3458,6 +3563,9 @@ msgstr "Rechazado"
 msgid "Update"
 msgstr "Actualizar"
 
+msgid "BBBV"
+msgstr "BBBV"
+
 msgid "Registered account not found. Please switch to another wallet and try again."
 msgstr "Cuenta registrada no encontrada. Cambia a otra billetera e inténtalo de nuevo."
 
@@ -3622,6 +3730,9 @@ msgstr "firefly.eth le gustaron tus consejos"
 msgid "Articles from {walletHandle} will now be hidden in your home timeline"
 msgstr "Los artículos de {walletHandle} ahora estarán ocultos en tu cronología de inicio"
 
+msgid "Copy card link"
+msgstr "Copiar enlace de la carta"
+
 msgid "Total Rounds"
 msgstr "Rondas totales"
 
@@ -3633,6 +3744,9 @@ msgstr "Generando la imagen para compartir"
 
 msgid "Close orders submitted."
 msgstr "Órdenes de cierre enviadas."
+
+msgid "Your Cards account is not ready yet. Please try again in a moment."
+msgstr "Tu cuenta de Cards aún no está lista. Inténtalo de nuevo en un momento."
 
 msgid "Remove from Bookmarks"
 msgstr "Eliminar de Marcadores"
@@ -4034,6 +4148,12 @@ msgstr "Reconectar"
 msgid "No suspected malicious behavior found."
 msgstr "No se ha detectado comportamiento posiblemente malicioso."
 
+msgid "Invalid request. Please refresh the page and try again."
+msgstr "Solicitud no válida. Actualiza la página e inténtalo de nuevo."
+
+msgid "Log in to rip"
+msgstr "Inicia sesión para abrir"
+
 msgid "Chains"
 msgstr "Cadenas"
 
@@ -4070,6 +4190,9 @@ msgstr "Error al cargar"
 
 msgid "The frame server failed to process the request."
 msgstr "El servidor de fotogramas no pudo procesar la solicitud."
+
+msgid "Decrease quantity"
+msgstr "Reducir cantidad"
 
 msgid "Discard Post"
 msgstr "Descartar Publicación"
@@ -4113,8 +4236,14 @@ msgstr "Cualquiera que tenga tu frase de recuperación puede tomar el control de
 msgid "Upload photo"
 msgstr "Subir foto"
 
+msgid "This wallet is not linked to your Firefly account."
+msgstr "Esta billetera no está vinculada a tu cuenta de Firefly."
+
 msgid "Loading redemption history"
 msgstr "Cargando historial de canjes"
+
+msgid "Character Name"
+msgstr "Nombre del personaje"
 
 msgid "This token contract has a code that states that it cannot be sold. Maybe this is a honeypot."
 msgstr "Este contrato de token tiene un código que indica que no se puede vender. Podría ser un honeypot."
@@ -4226,6 +4355,9 @@ msgstr "Editar precio de la orden"
 
 msgid "Failed Post"
 msgstr "Publicación Fallida"
+
+msgid "Pull history"
+msgstr "Historial de tiradas"
 
 msgid "Internal Server Error. Please try again later."
 msgstr "Error interno del servidor. Por favor, inténtelo de nuevo más tarde."
@@ -4360,6 +4492,9 @@ msgstr "Publicar como"
 msgid "Drag to resize, double-click to reset"
 msgstr "Arrastra para redimensionar, doble clic para restablecer"
 
+msgid "Limited"
+msgstr "Limitado"
+
 msgid "Sort leaderboard by"
 msgstr "Ordenar clasificación por"
 
@@ -4421,6 +4556,9 @@ msgid "# result for {query}"
 msgid_plural "# results for {query}"
 msgstr[0] "# resultado de {query}"
 msgstr[1] "# resultados de {query}"
+
+msgid "Buy back offer has expired."
+msgstr "La oferta de recompra ha caducado."
 
 msgid "View Source"
 msgstr "Ver código fuente"
@@ -4535,6 +4673,9 @@ msgstr "El propietario puede cambiar el saldo"
 
 msgid "Firefly User"
 msgstr "Usuario de Firefly"
+
+msgid "You are accessing this service from {countryName}. Please note that this service may be subject to different regulatory requirements in your jurisdiction."
+msgstr "Estás accediendo a este servicio desde {countryName}. Ten en cuenta que este servicio puede estar sujeto a requisitos regulatorios distintos en tu jurisdicción."
 
 msgid "Next"
 msgstr "Siguiente"
@@ -4753,6 +4894,10 @@ msgstr "Salir de pantalla completa"
 msgid "Round of 16"
 msgstr "Octavos de final"
 
+#. placeholder {0}: pack.name
+msgid "Open {0}, {price} per pack"
+msgstr "Abrir {0}, {price} por sobre"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
@@ -4782,6 +4927,9 @@ msgstr "Mostrar {hiddenCount} más"
 
 msgid "24h volume"
 msgstr "Volumen 24h"
+
+msgid "Infinite"
+msgstr "Infinito"
 
 msgid "Article collected successfully!"
 msgstr "¡Artículo recogido con éxito!"
@@ -4839,8 +4987,14 @@ msgstr "Tarifa de red estimada"
 msgid "US Dollar (USD)"
 msgstr "Dólar estadounidense (USD)"
 
+msgid "What is BBBV?"
+msgstr "¿Qué es BBBV?"
+
 msgid "Failed to load account data"
 msgstr "No se pudieron cargar los datos de la cuenta"
+
+msgid "Show back of {name}"
+msgstr "Mostrar el reverso de {name}"
 
 #. placeholder {0}: skill.argumentHint
 msgid "Use it with <0>/{name} {0}</0>"
@@ -4871,6 +5025,9 @@ msgstr "Desplazar categorías a la izquierda"
 
 msgid "Failed to load price data"
 msgstr "No se pudieron cargar los datos de precio"
+
+msgid "Preview {name}"
+msgstr "Vista previa de {name}"
 
 #. placeholder {0}: channel.name
 msgid "Confirm you want to mute /{0}?"
@@ -4916,6 +5073,9 @@ msgstr "Límites: <0>{0} publicaciones/día</0> con intervalos de {1} segundos (
 
 msgid "Platform fee"
 msgstr "Tarifa de plataforma"
+
+msgid "No card pack found."
+msgstr "No se encontró el sobre."
 
 msgid "Asset-Backed Stablecoins"
 msgstr "Stablecoins respaldadas por activos"
@@ -5024,11 +5184,17 @@ msgstr "Tienes <0>{0}</0> en recompensas enviadas a tu cuenta de predicciones."
 msgid "Checking wallet status..."
 msgstr "Comprobando el estado del monedero..."
 
+msgid "Opening the pack..."
+msgstr "Abriendo el sobre..."
+
 msgid "Sorry, the provider you entered is invalid"
 msgstr "Lo sentimos, el proveedor que ingresaste no es válido"
 
 msgid "Your vote is in!"
 msgstr "¡Tu voto ha sido registrado!"
+
+msgid "Provably fair odds, verified by Renaiss Fair"
+msgstr "Probabilidades demostrablemente justas, verificadas por Renaiss Fair"
 
 msgid "Send"
 msgstr "Enviar"
@@ -5333,6 +5499,9 @@ msgstr "Ordenador reiniciado"
 msgid "<0/> Loading"
 msgstr "<0/> Cargando"
 
+msgid "You don’t have a Cards account yet"
+msgstr "Aún no tienes una cuenta de Cards"
+
 msgid "Net Worth"
 msgstr "Patrimonio neto"
 
@@ -5413,6 +5582,9 @@ msgstr "Aislado"
 #. placeholder {1}: dayjs(scheduleTime).format('hh:mm A')
 msgid "Will send on <0>{0} at <1>{1}</1></0>"
 msgstr "Se enviará el <0>{0} a las <1>{1}</1></0>"
+
+msgid "Too many requests. Please wait a moment and try again."
+msgstr "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo."
 
 msgid "Map {gameNum}"
 msgstr "Mapa {gameNum}"
@@ -5571,6 +5743,9 @@ msgstr "Sin poder de voto"
 msgid "Firefly AI Early Access"
 msgstr "Acceso anticipado a Firefly AI"
 
+msgid "Opening the pack"
+msgstr "Abriendo el sobre"
+
 msgid "Travel"
 msgstr "Viajes"
 
@@ -5672,6 +5847,9 @@ msgstr "Ocultar resueltos"
 
 msgid "PNL(ROE%)"
 msgstr "Ganancias/Pérdidas (ROE%)"
+
+msgid "Sold for {amount}"
+msgstr "Vendida por {amount}"
 
 #. placeholder {0}: dayjs(space.ended_at).format('MMM DD')
 msgid "Ended on {0}"
@@ -5937,6 +6115,9 @@ msgstr "La respuesta se interrumpió."
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "Este contrato de token es de código abierto. Puede consultar el código del contrato para más detalles. Los contratos de tokens sin código fuente probablemente tengan funciones maliciosas para defraudar a sus usuarios de sus activos."
 
+msgid "No live gacha right now"
+msgstr "No hay gacha en vivo ahora mismo"
+
 msgid "Share image"
 msgstr "Compartir imagen"
 
@@ -5997,6 +6178,9 @@ msgstr "Las tareas en curso se detendrán. Tus archivos se conservan."
 
 msgid "Post details"
 msgstr "Detalles de la publicación"
+
+msgid "Live Gacha"
+msgstr "Live Gacha"
 
 msgid "Predicted next funding"
 msgstr "Próxima financiación prevista"
@@ -6089,6 +6273,9 @@ msgstr "Desplazar categorías a la derecha"
 
 msgid "Insufficient Balance"
 msgstr "Saldo Insuficiente"
+
+msgid "/pack"
+msgstr "/sobre"
 
 msgid "Empty"
 msgstr "Vacío"
@@ -6187,6 +6374,9 @@ msgstr "Esta dirección ya está verificada"
 msgid "Set {setNum} Total Games"
 msgstr "Total de juegos del set {setNum}"
 
+msgid "The buyback price has changed. Please check the new offer."
+msgstr "El precio de recompra ha cambiado. Revisa la nueva oferta."
+
 msgid "If order B is filled, cancel order C"
 msgstr "Si se ejecuta la orden B, cancelar la orden C"
 
@@ -6260,6 +6450,9 @@ msgstr "Tus publicaciones se han publicado con éxito en {0}."
 
 msgid "Perps"
 msgstr "Perps"
+
+msgid "Increase quantity"
+msgstr "Aumentar cantidad"
 
 msgid "Passed"
 msgstr "Aprobado"
@@ -6337,6 +6530,9 @@ msgstr "Sin acciones"
 msgid "Browse Firefly"
 msgstr "Explorar Firefly"
 
+msgid "Please note that this service may be subject to different regulatory requirements in your jurisdiction."
+msgstr "Ten en cuenta que este servicio puede estar sujeto a requisitos regulatorios distintos en tu jurisdicción."
+
 msgid "Muted wallets"
 msgstr "Billeteras silenciadas"
 
@@ -6399,6 +6595,9 @@ msgstr "Comentar o Mencionar"
 msgid "Filter"
 msgstr "Filtrar"
 
+msgid "1 Card"
+msgstr "1 carta"
+
 msgid "24H"
 msgstr "24H"
 
@@ -6456,6 +6655,9 @@ msgstr "Tasa de hash de BTC"
 msgid "Address removed on Farcaster"
 msgstr "Dirección eliminada en Farcaster"
 
+msgid "FMV <0>{value}</0>"
+msgstr "FMV <0>{value}</0>"
+
 msgid "No Firefly updates yet"
 msgstr "Aún no hay novedades de Firefly"
 
@@ -6484,6 +6686,9 @@ msgstr "Me gusta / Repostear / Comentar"
 #. placeholder {0}: spreads !== null && !!asks.length && !!bids.length ? `${(spreads * 100).toFixed(1)}¢` : '0.0¢'
 msgid "Spread: {0}"
 msgstr "Diferencial: {0}"
+
+msgid "The ownership of this card has changed."
+msgstr "La propiedad de esta carta ha cambiado."
 
 msgid "Let's go!"
 msgstr "¡Vamos!"
@@ -6550,6 +6755,9 @@ msgstr "Bloqueaste a @{0} en {sourceName}."
 
 msgid "Failed to login."
 msgstr "No se pudo iniciar sesión."
+
+msgid "No pulls yet"
+msgstr "Aún no hay tiradas"
 
 msgid "Network"
 msgstr "Red"
@@ -6672,6 +6880,9 @@ msgstr "🙌 Acabo de votar en “{0}”"
 
 msgid "You can set one or multiple rules to be eligible to win a Lucky Drop."
 msgstr "Puedes establecer una o varias reglas para ser elegible para ganar un Lucky Drop."
+
+msgid "Rip another pack for {price}"
+msgstr "Abrir otro sobre por {price}"
 
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+deleted%7D+other+%7B%23+chats+deleted%7D%7D&pluralize_on=count
 msgid "# chat deleted"
@@ -6797,6 +7008,9 @@ msgstr[1] "# transacciones"
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "Desactivar el inicio de sesión multidispositivo provocará que las publicaciones programadas fallen. Para asegurar que las publicaciones se envíen según lo programado, asegúrate de que el inicio de sesión multidispositivo permanezca activado."
 
+msgid "This pack is no longer available."
+msgstr "Este sobre ya no está disponible."
+
 msgid "Failed to load preview"
 msgstr "No se pudo cargar la vista previa"
 
@@ -6857,6 +7071,9 @@ msgstr "Este artículo ya no está disponible"
 
 msgid "Failed to open the composer. Please try again."
 msgstr "No se pudo abrir el editor. Inténtalo de nuevo."
+
+msgid "Pack contents are being synced. Ripping still works."
+msgstr "El contenido del sobre se está sincronizando. Aún puedes abrirlo."
 
 msgid "Team to Advance"
 msgstr "Equipo que avanza"
@@ -7065,6 +7282,9 @@ msgstr "@Me"
 msgid "View Finished"
 msgstr "Ver finalizado"
 
+msgid "Card Number"
+msgstr "Número de carta"
+
 #. placeholder {0}: token.symbol
 msgid "Unlock {0}"
 msgstr "Desbloquear {0}"
@@ -7156,6 +7376,9 @@ msgstr "Sin solicitudes"
 msgid "<0/> PnL(%)"
 msgstr "<0/> PnL(%)"
 
+msgid "You got a new card!"
+msgstr "¡Tienes una carta nueva!"
+
 msgid "Buy at {displayPrice}"
 msgstr "Comprar a {displayPrice}"
 
@@ -7173,6 +7396,12 @@ msgstr "Sin operaciones cerradas en los últimos 7 días"
 
 msgid "1Y"
 msgstr "1A"
+
+msgid "Expires in: <0>{text}</0>"
+msgstr "Caduca en: <0>{text}</0>"
+
+msgid "Log in to see your collection"
+msgstr "Inicia sesión para ver tu colección"
 
 msgid "W"
 msgstr "V"
@@ -7225,11 +7454,17 @@ msgstr "Actividades de phishing."
 msgid "{value} {token} at {price}"
 msgstr "{value} de {token} a {price}"
 
+msgid "Insufficient balance. Deposit USDT to your Cards account and try again."
+msgstr "Saldo insuficiente. Deposita USDT en tu cuenta de Cards e inténtalo de nuevo."
+
 msgid "Failed to join the club."
 msgstr "No se pudo unir al club."
 
 msgid "Show more tokens with small balances"
 msgstr "Mostrar más tokens con saldos pequeños"
+
+msgid "Front of {name}"
+msgstr "Anverso de {name}"
 
 #. placeholder {0}: status.payload.farcasterChannelId
 msgid "Member of <0>/{0}</0>"
@@ -7313,6 +7548,9 @@ msgstr "Ambos equipos matan a Barón"
 msgid "Unwrap"
 msgstr "No ajustar"
 
+msgid "Pulls appear here after their buyback offer period has expired."
+msgstr "Las tiradas aparecen aquí cuando termina su periodo de oferta de recompra."
+
 msgid "Sign in below to switch to that Firefly account, or unbind it from that account first."
 msgstr "Inicia sesión abajo para cambiar a esa cuenta de Firefly, o desvincúlala primero de esa cuenta."
 
@@ -7330,6 +7568,9 @@ msgstr "Ocultar activos de bajo valor"
 
 msgid "Statistic"
 msgstr "Estadística"
+
+msgid "Your Cards account is not set up yet. Please try again."
+msgstr "Tu cuenta de Cards aún no está configurada. Inténtalo de nuevo."
 
 msgid "Liq. Price"
 msgstr "Precio Liq."
@@ -7424,6 +7665,9 @@ msgstr "Tareas"
 msgid "Failed to hide token."
 msgstr "No se pudo ocultar el token."
 
+msgid "Card Details"
+msgstr "Detalles de la carta"
+
 msgid "per hour"
 msgstr "por hora"
 
@@ -7487,6 +7731,9 @@ msgstr "Lens"
 msgid "This contract is an Admin Upgradeability Proxy. The proxy contract means the contract owner can modify the function of the token and could possibly effect the price.There is possibly a way for the team to Rug or Scam. Please confirm the details with the project team before buying."
 msgstr "Este contrato es un Proxy de Actualización Administrativa. El contrato proxy significa que el propietario del contrato puede modificar la función del token y posiblemente afectar el precio. Posiblemente exista una forma para que el equipo haga rug pull o estafe. Por favor confirme los detalles con el equipo del proyecto antes de comprar."
 
+msgid "This website, the Platform, and the services provided thereon are not intended for, nor offered to, individuals or entities who reside in, are citizens of, or are incorporated in: the United States, Mainland China, Hong Kong, Syria, Sudan, Myanmar, the Balkans region, the Democratic Republic of the Congo, Libya, Somalia, Zimbabwe, Belarus, Canada, Cuba, North Korea, Iran, Russia, the United Kingdom, Venezuela, Yemen, and specific regions in Ukraine and Russia, including the Crimea region, Donetsk People's Republic (DNR), Luhansk People's Republic (LNR), Kherson, and Zaporizhia regions, or other restricted or sanctioned jurisdictions."
+msgstr "Este sitio web, la Plataforma y los servicios que se ofrecen en ella no están destinados ni se ofrecen a personas o entidades que residan, sean ciudadanas o estén constituidas en: Estados Unidos, China continental, Hong Kong, Siria, Sudán, Myanmar, la región de los Balcanes, la República Democrática del Congo, Libia, Somalia, Zimbabue, Bielorrusia, Canadá, Cuba, Corea del Norte, Irán, Rusia, el Reino Unido, Venezuela, Yemen, y determinadas regiones de Ucrania y Rusia, incluidas Crimea, la República Popular de Donetsk (DNR), la República Popular de Lugansk (LNR), Jersón y Zaporiyia, u otras jurisdicciones restringidas o sancionadas."
+
 msgid "Video progress"
 msgstr "Progreso del vídeo"
 
@@ -7504,6 +7751,9 @@ msgstr "Más muertes"
 
 msgid "How replies are laid out. Applies from your next message."
 msgstr "Cómo se presentan las respuestas. Se aplica a partir de tu próximo mensaje."
+
+msgid "Variation"
+msgstr "Variante"
 
 msgid "Clear all requirements"
 msgstr "Borrar todos los requisitos"
@@ -7712,6 +7962,9 @@ msgstr "¿Reconstruir el ordenador?"
 
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "Necesitas conectar tu cuenta de {sourceName} para usar esta función."
+
+msgid "Confirm in your wallet…"
+msgstr "Confirma en tu wallet…"
 
 #. js-lingui:icu=%7BmaxVideoCount%2C+plural%2C+one+%7BUp+to+%7BmaxImageCount%7D+images+or+%23+video+per+post%7D+other+%7BUp+to+%7BmaxImageCount%7D+images+or+%23+videos+per+post%7D%7D&pluralize_on=maxVideoCount
 msgid "Up to {maxImageCount} images or # video per post"
@@ -8251,6 +8504,9 @@ msgstr "No se encontró una vista previa para el enlace compartido"
 msgid "Scheduled Post"
 msgstr "Publicación Programada"
 
+msgid "Wrong payment PIN."
+msgstr "PIN de pago incorrecto."
+
 msgid "Suspected malicious address found."
 msgstr "Se ha detectado una dirección posiblemente maliciosa."
 
@@ -8287,6 +8543,9 @@ msgstr "Mostrar resueltos"
 msgid "Total Games"
 msgstr "Juegos totales"
 
+msgid "No card found."
+msgstr "No se encontró la carta."
+
 msgid "Successfully bound Lens manager."
 msgstr "Administrador de Lens vinculado correctamente."
 
@@ -8298,6 +8557,9 @@ msgstr "Entrada {input} · Salida {output} · En caché {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "El inicio de sesión multidispositivo ahora está desactivado y todas las sesiones anteriores se han borrado."
+
+msgid "Unknown card"
+msgstr "Carta desconocida"
 
 #. Unmute (unblock) a wallet — social, not audio
 #. js-lingui-explicit-id
@@ -8443,6 +8705,9 @@ msgstr "Monto total"
 msgid "Invalid signer key"
 msgstr "Clave del firmante inválida"
 
+msgid "I Understand, Continue."
+msgstr "Entiendo, continuar."
+
 msgid "Memory"
 msgstr "Memoria"
 
@@ -8534,6 +8799,9 @@ msgstr "Pregunta sobre este token"
 msgid "You don't have a computer yet. Nothing to reset."
 msgstr "Todavía no tienes un ordenador. No hay nada que restablecer."
 
+msgid "Pack info"
+msgstr "Información del sobre"
+
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "El propietario del contrato tiene restricciones sobre el periodo de enfriamiento de negociación."
 
@@ -8596,6 +8864,9 @@ msgstr "Aún no hay archivos"
 msgid "Only mentioned profiles can comment on this post."
 msgstr "Solo los perfiles mencionados pueden comentar esta publicación."
 
+msgid "Back of {name}"
+msgstr "Reverso de {name}"
+
 msgid "Tue"
 msgstr "Mar"
 
@@ -8610,6 +8881,9 @@ msgstr "Les gusta tu propina"
 
 msgid "Collect"
 msgstr "Coleccionar"
+
+msgid "You got a <0>Tier {normalized} Card!</0>"
+msgstr "¡Te ha tocado una <0>carta de nivel {normalized}!</0>"
 
 msgid "Account disabled due to potential risk. Contact us on <0>Telegram</0> to restore access."
 msgstr "Cuenta deshabilitada por riesgo potencial. Contáctanos en <0>Telegram</0> para restaurar el acceso."
@@ -8757,6 +9031,9 @@ msgstr "Ambos equipos marcan - 2.ª parte"
 msgid "Failed to archive chats."
 msgstr "No se pudieron archivar los chats."
 
+msgid "Setting up your Cards account…"
+msgstr "Configurando tu cuenta de Cards…"
+
 msgid "How reasoning and tool calls show while a reply is working."
 msgstr "Cómo se muestran el razonamiento y las llamadas a herramientas mientras se genera una respuesta."
 
@@ -8814,6 +9091,9 @@ msgstr "El APR permite comparar plataformas que liquidan en intervalos distintos
 msgid "Claim Now"
 msgstr "Reclamar Ahora"
 
+msgid "All Gacha"
+msgstr "Todos los gacha"
+
 msgid "Failed to load AI usage"
 msgstr "No se pudo cargar el uso de IA"
 
@@ -8826,6 +9106,9 @@ msgstr "Como máximo {0} destinatarios"
 
 msgid "Skip to main content"
 msgstr "Saltar al contenido principal"
+
+msgid "Fair market value"
+msgstr "Valor justo de mercado"
 
 msgid "General"
 msgstr "General"
@@ -8844,6 +9127,9 @@ msgstr "Mostrar más tokens"
 
 msgid "Firefly AI will forget this memory. This can't be undone."
 msgstr "Firefly AI olvidará esta memoria. Esta acción no se puede deshacer."
+
+msgid "Pack contains"
+msgstr "El sobre contiene"
 
 msgid "<0>You</0> recasted"
 msgstr "<0>Tú</0> recompartiste"
@@ -8877,6 +9163,9 @@ msgstr "Ubicación"
 
 msgid "There is no limit to the number of token transactions. The number of scam token transactions may be limited (honeypot risk)."
 msgstr "No hay límite en el número de transacciones de tokens. El número de transacciones de tokens fraudulentos puede estar limitado (riesgo de honeypot)."
+
+msgid "Buyback Base Value"
+msgstr "Valor base de recompra"
 
 msgid "Select Token"
 msgstr "Seleccionar Token"
@@ -8941,6 +9230,9 @@ msgstr "No hay datos del libro de órdenes"
 
 msgid "Loading markets"
 msgstr "Cargando mercados"
+
+msgid "You have no cards yet"
+msgstr "Aún no tienes cartas"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "Una sola cuenta para publicaciones, tokens, DAOs y predicciones"
@@ -9033,6 +9325,9 @@ msgstr "Cuenta de Firefly eliminada"
 msgid "<0>{0}</0> retruthed"
 msgstr "<0>{0}</0> republicó"
 
+msgid "Owned by"
+msgstr "Propietario"
+
 msgid "Failed to connect {displayName}"
 msgstr "No se pudo conectar {displayName}"
 
@@ -9093,6 +9388,9 @@ msgstr "Margen añadido."
 
 msgid "Keep motion to a minimum."
 msgstr "Reducir el movimiento al mínimo."
+
+msgid "You successfully sold the item for {amount}"
+msgstr "Has vendido el artículo por {amount}"
 
 msgid "Longs pay shorts"
 msgstr "Los longs pagan a los shorts"
@@ -9181,6 +9479,9 @@ msgstr "No se pudo quitar el me gusta del artículo."
 
 msgid "Copy frame URL"
 msgstr "Copiar URL del marco"
+
+msgid "Your pull may still be processing. Check your collection in a moment."
+msgstr "Es posible que tu tirada aún se esté procesando. Revisa tu colección en un momento."
 
 msgid "Sell/Short"
 msgstr "Vender/Short"
@@ -9275,6 +9576,9 @@ msgstr "Si esta función existe, es posible que el propietario del proyecto recu
 
 msgid "Risk"
 msgstr "Riesgo"
+
+msgid "Your Cards account is not ready to pay yet. Please try again in a moment."
+msgstr "Tu cuenta de Cards aún no puede pagar. Inténtalo de nuevo en un momento."
 
 msgid "Refund successfully."
 msgstr "Reembolso realizado con éxito."
@@ -9451,6 +9755,9 @@ msgstr "Cargó 1 habilidad"
 msgid "Show More"
 msgstr "Mostrar más"
 
+msgid "{percent} Community Offer"
+msgstr "Oferta comunitaria del {percent}"
+
 msgid "Order Type"
 msgstr "Tipo de orden"
 
@@ -9500,6 +9807,9 @@ msgstr "Margen usado"
 msgid "Failed to create schedule post."
 msgstr "No se pudo crear la publicación programada."
 
+msgid "EV {expectedValue}"
+msgstr "EV {expectedValue}"
+
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "Asigna tu Firefly Wallet como administrador de tu cuenta de Lens para autorizar a Firefly el inicio de sesión automático."
 
@@ -9511,6 +9821,9 @@ msgstr "Totales 2.ª parte"
 
 msgid "Could not disconnect. Try again."
 msgstr "No se pudo desconectar. Inténtalo de nuevo."
+
+msgid "Serial"
+msgstr "Número de serie"
 
 msgid "Snapshot DAO"
 msgstr "Snapshot DAO"
@@ -9535,6 +9848,12 @@ msgstr "Liquidez Uniswap V3"
 
 msgid "Japanese Yen (JPY)"
 msgstr "Yen japonés (JPY)"
+
+msgid "Copy token ID"
+msgstr "Copiar Token ID"
+
+msgid "What is FMV?"
+msgstr "¿Qué es FMV?"
 
 msgid "Transaction completed!"
 msgstr "Transacción completada!"
@@ -9585,6 +9904,9 @@ msgstr "¿Qué ha hecho esta wallet on-chain últimamente?"
 
 msgid "Pause GIF"
 msgstr "Pausar GIF"
+
+msgid "No cards yet"
+msgstr "Aún no hay cartas"
 
 msgid "Use automatically"
 msgstr "Usar automáticamente"
@@ -9654,6 +9976,9 @@ msgstr "Escanea el código QR con la <0>aplicación móvil Firefly</0><1/>para i
 #. placeholder {1}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> on {1}"
 msgstr "Respondiendo a <0>@{0}</0> en {1}"
+
+msgid "Your Cards account is still being set up. Please try again in a moment."
+msgstr "Tu cuenta de Cards todavía se está configurando. Inténtalo de nuevo en un momento."
 
 msgid "Chinese Yuan (CNY)"
 msgstr "Yuan chino (CNY)"
@@ -9760,6 +10085,12 @@ msgstr "Detalles festivos que llegan y se van con las fiestas."
 msgid "Shorts pay longs"
 msgstr "Los shorts pagan a los longs"
 
+msgid "Accept for {instantPrice}"
+msgstr "Aceptar por {instantPrice}"
+
+msgid "Next card"
+msgstr "Carta siguiente"
+
 msgid "Smart"
 msgstr "Inteligente"
 
@@ -9826,6 +10157,9 @@ msgstr "¿Cómo ha estado operando últimamente?"
 msgid "Multi-device login"
 msgstr "Inicio de sesión multi-dispositivo"
 
+msgid "Rip a pack for {priceLabel}"
+msgstr "Abrir un sobre por {priceLabel}"
+
 #. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
 #. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
 msgid "{overlayName}: {direction} {0} at {1}"
@@ -9842,6 +10176,9 @@ msgstr "Reacciones"
 
 msgid "Order Filled"
 msgstr "Orden ejecutada"
+
+msgid "Grade"
+msgstr "Calificación"
 
 msgid "Like your swap"
 msgstr "Les gusta tu intercambio"

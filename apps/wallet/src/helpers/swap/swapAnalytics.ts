@@ -107,6 +107,17 @@ export enum WalletTelemetryEventId {
     PERPS_DEPOSIT_VIA_CRYPTO_CLICK = 'perps_deposit_via_crypto_click',
     PERPS_DEPOSIT_VIA_CRYPTO_CHANGE_CHAIN = 'perps_deposit_via_crypto_change_chain',
     PERPS_DEPOSIT_VIA_CRYPTO_CHANGE_TOKEN = 'perps_deposit_via_crypto_change_token',
+
+    // cards (Renaiss)
+    CARDS_ACCOUNT_OPEN_SUCCESS = 'cards_account_open_success',
+    CARDS_TAB_OPEN_SUCCESS = 'cards_tab_open_success',
+    CARDS_EXPLORE_CLICK = 'cards_explore_click',
+    CARDS_BUYBACK_ACCEPT_CLICK = 'cards_buyback_accept_click',
+    CARDS_BUYBACK_ACCEPT_SUCCESS = 'cards_buyback_accept_success',
+    CARDS_DEPOSIT_CLICK = 'cards_deposit_click',
+    CARDS_DEPOSIT_SUCCESS = 'cards_deposit_success',
+    CARDS_WITHDRAW_CLICK = 'cards_withdraw_click',
+    CARDS_WITHDRAW_SUCCESS = 'cards_withdraw_success',
 }
 
 export function captureWalletTelemetryEvent(event: WalletTelemetryEventId, params: Record<string, unknown>) {

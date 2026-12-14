@@ -193,6 +193,18 @@ export class IframeBridgeProvider {
     }
 
     /**
+     * Reject every request still waiting for an answer. For the host to call right before it
+     * reloads a frame: the frame's pending work is lost with it, and without this the callers would
+     * only hear back from the request timeout.
+     */
+    abortPendingRequests(reason: string) {
+        const pending = Array.from(this.callbacks.values());
+        this.callbacks.clear();
+
+        for (const request of pending) request.settle({ error: reason });
+    }
+
+    /**
      * Handle incoming requests from iframe or parent window.
      * This method should be called to set up the request handler.
      *

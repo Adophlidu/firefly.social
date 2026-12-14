@@ -1,10 +1,11 @@
-import type {
-    PredictionPlatform,
-    ProfileCategory,
-    ProfilePageSource,
-    SignupStep,
-    Source,
-    TipsDetailViewType,
+import {
+    PageRoute,
+    type PredictionPlatform,
+    type ProfileCategory,
+    type ProfilePageSource,
+    type SignupStep,
+    type Source,
+    type TipsDetailViewType,
 } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import urlcat from 'urlcat';
@@ -112,5 +113,17 @@ export class RouteResolver {
         const path = segments.join('/') || 'trending';
         const tabSegment = isPredictionCategoryPathTab(tab) ? `/${tab}` : '';
         return urlcat(appendRoot ? SITE_URL : '', `/predictions/category/${path}${tabSegment}`);
+    }
+
+    static cards() {
+        return PageRoute.Cards;
+    }
+
+    static cardPack(slug: string) {
+        return urlcat(PageRoute.Cards, '/pack/:slug', { slug });
+    }
+
+    static card(tokenId: string) {
+        return urlcat(PageRoute.Cards, '/card/:tokenId', { tokenId });
     }
 }

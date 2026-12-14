@@ -25,7 +25,7 @@ export function useSendFormSteps({
             buildSendFlowSteps({
                 token,
                 chainId: token.chainId,
-                chainName: sendChainName(token.chainId),
+                chainName: sendChainName(token.chainId, token.chain),
                 recipientAddress: hasRecipient ? recipientAddress : undefined,
             }),
         [hasRecipient, recipientAddress, token],

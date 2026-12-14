@@ -27,7 +27,7 @@ const sendTokensSearchSchema = z.object({
     token: z.string().optional(),
     to: z.string().optional(),
     amount: sendAmountSearchParam,
-    account: z.enum(['tokens', 'predictions', 'perps']).optional(),
+    account: z.enum(['tokens', 'predictions', 'perps', 'cards']).optional(),
 });
 
 export const Route = createFileRoute('/send/tokens')({
