@@ -731,6 +731,8 @@ export interface WalletConnection {
     twitterId: string;
     isDefault?: boolean;
     isConnected?: boolean;
+    // false when the backend refuses to unlink this wallet (e.g. a Firefly wallet).
+    canDisconnect?: boolean;
 }
 
 export type FireflyWalletConnection = WalletConnection & {

@@ -27,6 +27,9 @@ interface WalletItemProps {
 export function WalletItem({ connection, noAction = false }: WalletItemProps) {
     const isMPCWallet = connection.source === WalletSource.Particle || connection.source === WalletSource.Privy;
     const isConnected = 'isDefault' in connection && connection.isConnected;
+    // Firefly wallets cannot be unlinked; `canDisconnect` is the backend's own answer
+    // and is absent on API versions that predate it.
+    const canDisconnect = isConnected && !isMPCWallet && connection.canDisconnect !== false;
 
     const isMedium = useIsMedium();
     const addressSize = isMedium ? 8 : 4;
@@ -97,11 +100,7 @@ export function WalletItem({ connection, noAction = false }: WalletItemProps) {
                     {connection.canReport ? (
                         <ReportButton connection={connection} />
                     ) : (
-                        <>
-                            {isMPCWallet ? null : (
-                                <>{isConnected ? <DisconnectBindAddressButton connection={connection} /> : null}</>
-                            )}
-                        </>
+                        <>{canDisconnect ? <DisconnectBindAddressButton connection={connection} /> : null}</>
                     )}
                 </>
             )}
