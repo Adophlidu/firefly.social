@@ -40,7 +40,7 @@ export const mockWrapped = {
         gaugeDashOffset: 242,
     },
     loss: {
-        amountLabel: '-$326.40',
+        amount: 326.4,
     },
     friends: [
         { handle: 'alice', letter: 'A', color: '#FF7AC6' },

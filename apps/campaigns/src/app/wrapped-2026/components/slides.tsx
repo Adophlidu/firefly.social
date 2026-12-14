@@ -1,9 +1,10 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { memo, type ReactNode } from 'react';
+import { type CSSProperties, memo, type ReactNode } from 'react';
 
 import { ChristmasHat } from '#/app/wrapped-2026/components/ChristmasHat.js';
+import { CountUp } from '#/app/wrapped-2026/components/CountUp.js';
 import { Lights } from '#/app/wrapped-2026/components/Lights.js';
 import { Sheet } from '#/app/wrapped-2026/components/Sheet.js';
 import { Snow } from '#/app/wrapped-2026/components/Snow.js';
@@ -51,6 +52,9 @@ const renderBold = (chunks: ReactNode) => <b>{chunks}</b>;
 
 const data = mockWrapped;
 
+/** Position in a group whose items come in one after another. */
+const stagger = (index: number, style?: CSSProperties) => ({ ...style, '--i': index }) as CSSProperties;
+
 export const SlideCover = memo(function SlideCover({ active, prev }: SlideState) {
     const t = useTranslations();
 
@@ -62,13 +66,7 @@ export const SlideCover = memo(function SlideCover({ active, prev }: SlideState)
             prev={prev}
             decor={
                 <>
-                    <Snow
-                        flakes={[
-                            { left: 22, top: 470, size: 18, duration: 7, delay: 0 },
-                            { left: 352, top: 470, size: 22, duration: 8, delay: 2 },
-                            { left: 346, top: 640, size: 14, duration: 9, delay: 4 },
-                        ]}
-                    />
+                    <Snow />
                     <Lights className="cover-lights" />
                     <svg
                         style={{ position: 'absolute', left: -70, top: 520, width: 170, opacity: 0.95 }}
@@ -111,23 +109,11 @@ export const SlidePosts = memo(function SlidePosts({ active, prev }: SlideState)
     const monthNumber = /^\d+/.exec(peakMonth)?.[0];
 
     return (
-        <SlideShell
-            className="s2"
-            title={t('posts.kicker')}
-            active={active}
-            prev={prev}
-            decor={
-                <Snow
-                    flakes={[
-                        { left: 356, top: 300, size: 20, duration: 7, delay: 0 },
-                        { left: 14, top: 620, size: 16, duration: 8, delay: 2 },
-                        { left: 356, top: 560, size: 12, duration: 9, delay: 4 },
-                    ]}
-                />
-            }
-        >
+        <SlideShell className="s2" title={t('posts.kicker')} active={active} prev={prev} decor={<Snow />}>
             <div className="kicker a1">{t('posts.kicker')}</div>
-            <div className="big post-num pop">{posts.total.toLocaleString('en-US')}</div>
+            <div className="big post-num pop">
+                <CountUp value={posts.total} active={active} />
+            </div>
             <h2 className="cn-title a2" style={{ whiteSpace: 'pre-line' }}>
                 {t('posts.title')}
             </h2>
@@ -149,16 +135,12 @@ export const SlidePosts = memo(function SlidePosts({ active, prev }: SlideState)
                     <div className="note">{t('posts.peakHoursNote')}</div>
                 </div>
             </div>
-            <div
-                className="bars a4"
-                role="img"
-                aria-label={t('posts.chartLabel', { month: monthName(posts.peakMonth) })}
-            >
+            <div className="bars" role="img" aria-label={t('posts.chartLabel', { month: monthName(posts.peakMonth) })}>
                 {posts.monthlyHeights.map((height, index) => (
                     <i
                         key={index}
                         className={index === posts.peakMonth - 1 ? 'hot' : undefined}
-                        style={{ height: `${height}%` }}
+                        style={stagger(index, { height: `${height}%` })}
                     />
                 ))}
             </div>
@@ -179,20 +161,7 @@ export const SlideTopPost = memo(function SlideTopPost({ active, prev }: SlideSt
     const { topPost, displayName, username, avatarLetter, avatarColor } = data;
 
     return (
-        <SlideShell
-            className="s3"
-            title={t('topPost.kicker')}
-            active={active}
-            prev={prev}
-            decor={
-                <Snow
-                    flakes={[
-                        { left: 356, top: 200, size: 18, duration: 7, delay: 0 },
-                        { left: 16, top: 640, size: 20, duration: 8, delay: 2 },
-                    ]}
-                />
-            }
-        >
+        <SlideShell className="s3" title={t('topPost.kicker')} active={active} prev={prev} decor={<Snow />}>
             <div className="kicker a1">{t('topPost.kicker')}</div>
             <h2 className="cn-title a1" style={{ whiteSpace: 'pre-line' }}>
                 {t('topPost.title')}
@@ -224,7 +193,9 @@ export const SlideTopPost = memo(function SlideTopPost({ active, prev }: SlideSt
                 </div>
             </div>
             <div className="likes-big a3">
-                <div className="n">{topPost.likes.toLocaleString('en-US')}</div>
+                <div className="n">
+                    <CountUp value={topPost.likes} active={active} delay={350} />
+                </div>
                 <div className="t">{t('topPost.likesUnit')}</div>
             </div>
             <div className="sub a4" style={{ marginTop: 14, fontWeight: 700 }}>
@@ -239,20 +210,7 @@ export const SlideMarket = memo(function SlideMarket({ active, prev }: SlideStat
     const { market } = data;
 
     return (
-        <SlideShell
-            className="s4"
-            title={t('market.kicker')}
-            active={active}
-            prev={prev}
-            decor={
-                <Snow
-                    flakes={[
-                        { left: 356, top: 200, size: 18, duration: 7, delay: 0 },
-                        { left: 18, top: 700, size: 16, duration: 8, delay: 2 },
-                    ]}
-                />
-            }
-        >
+        <SlideShell className="s4" title={t('market.kicker')} active={active} prev={prev} decor={<Snow />}>
             <div className="kicker a1">{t('market.kicker')}</div>
             <h2 className="a2" style={{ whiteSpace: 'pre-line' }}>
                 {t('market.title')}
@@ -266,13 +224,14 @@ export const SlideMarket = memo(function SlideMarket({ active, prev }: SlideStat
                 <div className="t-row">
                     <span>{t('market.trades')}</span>
                     <span className="v">
-                        {market.trades} <small>{t('market.tradesUnit')}</small>
+                        <CountUp value={market.trades} active={active} delay={350} />{' '}
+                        <small>{t('market.tradesUnit')}</small>
                     </span>
                 </div>
                 <div className="t-row">
                     <span>{t('market.share')}</span>
                     <span className="v">
-                        {market.sharePercent}
+                        <CountUp value={market.sharePercent} active={active} delay={350} />
                         <small>%</small>
                     </span>
                 </div>
@@ -283,9 +242,9 @@ export const SlideMarket = memo(function SlideMarket({ active, prev }: SlideStat
                     </span>
                 </div>
             </div>
-            <div className="chips a4">
-                {market.chips.map((chip) => (
-                    <div key={chip.key} className={chip.active ? 'chip on' : 'chip'}>
+            <div className="chips">
+                {market.chips.map((chip, index) => (
+                    <div key={chip.key} className={chip.active ? 'chip on' : 'chip'} style={stagger(index)}>
                         {t(`market.${chip.key}`, { pct: chip.percent })}
                     </div>
                 ))}
@@ -300,24 +259,11 @@ export const SlideWinRate = memo(function SlideWinRate({ active, prev }: SlideSt
     const { winRate } = data;
 
     return (
-        <SlideShell
-            className="s5"
-            title={t('winRate.kicker')}
-            active={active}
-            prev={prev}
-            decor={
-                <Snow
-                    flakes={[
-                        { left: 18, top: 300, size: 16, duration: 7, delay: 0 },
-                        { left: 356, top: 360, size: 20, duration: 8, delay: 2 },
-                        { left: 20, top: 640, size: 14, duration: 9, delay: 4 },
-                    ]}
-                />
-            }
-        >
+        <SlideShell className="s5" title={t('winRate.kicker')} active={active} prev={prev} decor={<Snow />}>
             <div className="kicker a1">{t('winRate.kicker')}</div>
             <h2 className="cn-title a1">{t('winRate.title')}</h2>
-            <div className="gauge-wrap pop">
+            <div className="gauge-wrap">
+                <div className="rays" aria-hidden />
                 <svg viewBox="0 0 300 300" aria-hidden>
                     <circle cx="150" cy="150" r="124" fill="none" stroke="rgba(255,255,255,.22)" strokeWidth="26" />
                     <circle
@@ -329,17 +275,20 @@ export const SlideWinRate = memo(function SlideWinRate({ active, prev }: SlideSt
                         strokeWidth="26"
                         strokeLinecap="round"
                         strokeDasharray="779"
+                        className="gauge-arc"
                         strokeDashoffset={winRate.gaugeDashOffset}
                     />
                 </svg>
                 <div className="gauge-center">
                     <div className="m">{monthName(winRate.bestMonth)}</div>
-                    <div className="p">{winRate.percent}%</div>
+                    <div className="p">
+                        <CountUp value={winRate.percent} active={active} decimals={1} suffix="%" delay={300} />
+                    </div>
                     <div style={{ fontSize: 15, fontWeight: 800, marginTop: 4 }}>{t('winRate.predictRate')}</div>
                 </div>
             </div>
             <div
-                className="months a3"
+                className="months"
                 role="img"
                 aria-label={t('winRate.chartLabel', { month: monthName(winRate.bestMonth) })}
             >
@@ -347,7 +296,7 @@ export const SlideWinRate = memo(function SlideWinRate({ active, prev }: SlideSt
                     <i
                         key={index}
                         className={index === winRate.bestMonth - 1 ? 'hot' : undefined}
-                        style={{ height: `${height}%` }}
+                        style={stagger(index, { height: `${height}%` })}
                     />
                 ))}
             </div>
@@ -375,20 +324,7 @@ export const SlideLoss = memo(function SlideLoss({ active, prev, hidden, onToggl
     const { loss } = data;
 
     return (
-        <SlideShell
-            className="s6"
-            title={t('loss.kicker')}
-            active={active}
-            prev={prev}
-            decor={
-                <Snow
-                    flakes={[
-                        { left: 356, top: 200, size: 18, duration: 7, delay: 0 },
-                        { left: 18, top: 700, size: 16, duration: 8, delay: 2 },
-                    ]}
-                />
-            }
-        >
+        <SlideShell className="s6" title={t('loss.kicker')} active={active} prev={prev} decor={<Snow />}>
             <div className="kicker a1">{t('loss.kicker')}</div>
             <h2 className="cn-title a1" style={{ whiteSpace: 'pre-line' }}>
                 {t('loss.title')}
@@ -396,7 +332,10 @@ export const SlideLoss = memo(function SlideLoss({ active, prev, hidden, onToggl
             <div className={hidden ? 'loss-box a2 hidden-amt' : 'loss-box a2'}>
                 <div className="lbl">{t('loss.lbl')}</div>
                 <div className="loss-amt">
-                    <span className="real">{loss.amountLabel}</span>
+                    <span className="real">
+                        -$
+                        <CountUp value={loss.amount} active={active && !hidden} decimals={2} delay={0} />
+                    </span>
                     <span className="masked">
                         <span className="sr-only">{t('loss.hidden')}</span>
                     </span>
@@ -434,12 +373,7 @@ export const SlideBlessing = memo(function SlideBlessing({ active, prev }: Slide
             prev={prev}
             decor={
                 <>
-                    <Snow
-                        flakes={[
-                            { left: 20, top: 600, size: 16, duration: 7, delay: 0 },
-                            { left: 352, top: 600, size: 20, duration: 8, delay: 2 },
-                        ]}
-                    />
+                    <Snow />
                     <Lights style={{ bottom: 44 }} />
                 </>
             }
@@ -500,14 +434,7 @@ export const SlidePass = memo(function SlidePass({
         <section className={slideClass('s8', active, prev)} aria-label={t('pass.tip')}>
             <div className="bg" />
             <div className="decor" aria-hidden>
-                <Snow
-                    flakes={[
-                        { left: 24, top: 150, size: 18, duration: 7, delay: 0 },
-                        { left: 350, top: 170, size: 22, duration: 8, delay: 2 },
-                        { left: 30, top: 470, size: 14, duration: 9, delay: 4 },
-                        { left: 344, top: 470, size: 16, duration: 10, delay: 6 },
-                    ]}
-                />
+                <Snow />
             </div>
             <div className="content">
                 <h2 className="pass-title a1" style={{ whiteSpace: 'pre-line' }}>
@@ -517,6 +444,7 @@ export const SlidePass = memo(function SlidePass({
                     })}
                 </h2>
                 <div className="avatar-stage pop">
+                    <div className="rays" aria-hidden />
                     <div className="avatar-big">
                         <svg viewBox="0 0 160 160" width="100%" height="100%" aria-hidden>
                             <rect width="160" height="160" fill="#C4A8FF" />
@@ -540,7 +468,11 @@ export const SlidePass = memo(function SlidePass({
                 <div className="count-pill a3">
                     {t.rich('pass.count', {
                         count: hatPassCount,
-                        b: renderBold,
+                        b: () => (
+                            <b>
+                                <CountUp value={hatPassCount} active={active} delay={450} />
+                            </b>
+                        ),
                     })}
                 </div>
                 <div className="pass-actions a4">

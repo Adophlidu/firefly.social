@@ -115,7 +115,7 @@ body:before {
     transition-delay: 0s;
 }
 /* Pages that are not shown keep no animation running. */
-.slide:not(.active) :is(.snow, .lights .b, .sway) {
+.slide:not(.active) :is(.snow, .snow > *, .lights .b, .sway) {
     animation: none;
 }
 .content {
@@ -424,10 +424,93 @@ body:before {
 }
 @keyframes fall {
     from {
-        transform: translateY(0);
+        transform: translateY(-4%);
     }
     to {
-        transform: translateY(60px);
+        transform: translateY(102%);
+    }
+}
+@keyframes drift {
+    from {
+        transform: translateX(calc(var(--sway) / -2)) rotate(-40deg);
+    }
+    to {
+        transform: translateX(calc(var(--sway) / 2)) rotate(40deg);
+    }
+}
+/* Charts draw themselves when their page opens: bars grow from the floor, the gauge is traced. */
+@keyframes grow {
+    from {
+        transform: scaleY(0);
+    }
+}
+@keyframes trace {
+    from {
+        stroke-dashoffset: 779;
+    }
+}
+.active :is(.bars, .months) i {
+    transform-origin: bottom;
+    animation: grow 0.6s calc(0.45s + var(--i) * 45ms) backwards cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.active .gauge-arc {
+    animation: trace 1.2s 0.3s backwards cubic-bezier(0.25, 1, 0.5, 1);
+}
+.active .chip {
+    animation: pop 0.45s calc(0.6s + var(--i) * 80ms) backwards cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.count-up {
+    display: inline-grid;
+}
+.count-up > * {
+    grid-area: 1 / 1;
+}
+/* Transparent, not `visibility: hidden`: this is the copy a screen reader reads. */
+.count-up-size {
+    opacity: 0;
+}
+
+/* Light beams around the gauge and the avatar. They sit in the element they light, so they stay
+   centered on it whatever the title above wraps to. */
+.rays {
+    --beam: rgba(255, 255, 255, 0.16);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: -1;
+    /* No wider than the page: the disc would otherwise make it scroll sideways. */
+    width: min(560px, 100cqw);
+    height: 560px;
+    transform: translate(-50%, -50%);
+    overflow: clip;
+    pointer-events: none;
+}
+.rays:before {
+    content: '';
+    position: absolute;
+    left: calc(50% - 280px);
+    top: 0;
+    width: 560px;
+    height: 560px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(var(--beam) 0 10deg, transparent 10deg 24deg);
+    -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent 92%);
+    mask-image: radial-gradient(closest-side, #000 35%, transparent 92%);
+}
+.active .rays:before {
+    animation:
+        rays-in 0.9s 0.15s backwards cubic-bezier(0.2, 0.8, 0.2, 1),
+        rays-turn 60s linear infinite;
+}
+@keyframes rays-in {
+    from {
+        opacity: 0;
+        scale: 0.4;
+    }
+}
+@keyframes rays-turn {
+    to {
+        rotate: 360deg;
     }
 }
 .sway {
@@ -435,7 +518,8 @@ body:before {
     transform-origin: 50% 100%;
 }
 @media (prefers-reduced-motion: reduce) {
-    * {
+    *,
+    *:before {
         animation: none !important;
         transition: none !important;
     }
@@ -985,22 +1069,6 @@ body:before {
 .s5 .bg {
     background: var(--purple);
 }
-.s5 .bg:before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: conic-gradient(
-        from 200deg at 80% 20%,
-        rgba(255, 255, 255, 0.1) 0 10deg,
-        transparent 10deg 30deg,
-        rgba(255, 255, 255, 0.1) 30deg 40deg,
-        transparent 40deg 60deg,
-        rgba(255, 255, 255, 0.1) 60deg 70deg,
-        transparent 70deg 90deg,
-        rgba(255, 255, 255, 0.1) 90deg 100deg,
-        transparent 100deg
-    );
-}
 .s5 .bg:after {
     content: '';
     position: absolute;
@@ -1022,7 +1090,12 @@ body:before {
     height: 300px;
     margin: 18px auto 0;
     flex-shrink: 0;
-    z-index: 3;
+    /* Its own layer below the text around it, which the beams reach. */
+    z-index: 0;
+}
+.s5 :is(.kicker, h2, .sub) {
+    position: relative;
+    z-index: 1;
 }
 .gauge-wrap svg {
     width: 100%;
@@ -1282,17 +1355,6 @@ body:before {
 .s8 .bg {
     background: #1b0f4a;
 }
-.s8 .bg:before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: 130px;
-    width: 520px;
-    height: 520px;
-    margin-left: -260px;
-    border-radius: 50%;
-    background: repeating-conic-gradient(from 0deg, rgba(255, 226, 61, 0.16) 0 9deg, transparent 9deg 18deg);
-}
 .s8 .bg:after {
     content: '';
     position: absolute;
@@ -1323,8 +1385,13 @@ body:before {
     width: 210px;
     height: 210px;
     margin-top: 22px;
-    z-index: 3;
+    z-index: 0;
     overflow: visible;
+}
+.avatar-stage .rays {
+    --beam: rgba(255, 226, 61, 0.2);
+    /* Center of .avatar-big, not of the stage. */
+    top: 120px;
 }
 .avatar-big {
     position: absolute;
@@ -1628,13 +1695,30 @@ body:before {
 .lights .b:nth-child(3n) {
     animation-delay: 1s;
 }
+.snowfall {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+/* As tall as the page, so a fall in percent covers it on any screen. */
 .snow {
     position: absolute;
+    top: 0;
+    width: var(--size);
+    height: 100%;
     color: #fff;
-    opacity: 0.9;
-    z-index: 2;
-    pointer-events: none;
-    animation: fall linear infinite;
+    animation: fall var(--fall) var(--delay) linear infinite;
+}
+.snow > * {
+    display: block;
+    width: var(--size);
+    height: var(--size);
+    opacity: 0.7;
+    animation: drift calc(var(--fall) / 4) var(--delay) ease-in-out infinite alternate;
+}
+.snow b {
+    border-radius: 50%;
+    background: currentColor;
 }
 
 /* mobile: fill screen */
@@ -1669,6 +1753,10 @@ body:before {
     }
     .avatar-stage {
         zoom: 0.72;
+    }
+    /* Undo the zoom, so the beams still end at the page edge. */
+    .avatar-stage .rays {
+        width: min(560px, calc(100cqw / 0.72));
     }
     .cover-year-wrap {
         margin-top: 8px;
