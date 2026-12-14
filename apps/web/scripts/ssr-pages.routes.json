@@ -64,12 +64,7 @@
         ],
         "token": ["/en/token/cex/bitcoin"],
         "prediction": ["/en/predictions/leaderboard", "/en/predictions/category/politics"],
-        "markets": [
-            "/en/polymarket/event/12345",
-            "/en/polymarket/profile/0x0000000000000000000000000000000000000001",
-            "/en/opinion/event/3",
-            "/en/opinion/profile/0x0000000000000000000000000000000000000001"
-        ],
+        "markets": ["/en/polymarket/event/12345", "/en/polymarket/profile/0x0000000000000000000000000000000000000001"],
         "article": ["/en/article/1"]
     },
     "paths": [],

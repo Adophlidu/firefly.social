@@ -82,8 +82,6 @@ function BrandMark({ icon, isDark }: { icon: StarterPromptBrand; isDark: boolean
     switch (icon) {
         case 'polymarket':
             return <PredictionPlatformIcon platform={PredictionPlatform.Polymarket} size={16} />;
-        case 'opinion':
-            return <PredictionPlatformIcon platform={PredictionPlatform.Opinion} size={16} />;
         case 'farcaster':
             return <SocialSourceIcon source={Source.Farcaster} size={16} />;
         case 'x':

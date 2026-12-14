@@ -24,9 +24,6 @@ msgstr[0] "# 票"
 msgid "Checking 1 market"
 msgstr "1 件のマーケットを確認中"
 
-msgid "Volume"
-msgstr "取引量"
-
 msgid "Updated todos"
 msgstr "To-do を更新しました"
 
@@ -216,9 +213,6 @@ msgstr "投票を表示"
 msgid "What it does, who backs it and who builds it."
 msgstr "何をしているか、出資者とチーム。"
 
-msgid "Opinion"
-msgstr "意見"
-
 msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 msgstr "ユーザー名は小文字、数字、ハイフン（-）のみ使用できます。ハイフンで始めることはできません"
 
@@ -273,9 +267,6 @@ msgstr "ユーザー名は文字または数字で始まる必要があり、中
 msgid "# cast"
 msgid_plural "# casts"
 msgstr[0] "# 件の Cast"
-
-msgid "Explore Opinion markets"
-msgstr "Opinion のマーケットを見る"
 
 msgid "BTC New Addresses"
 msgstr "BTC 新規アドレス"
@@ -631,9 +622,6 @@ msgstr "速度と品質のバランス"
 
 msgid "Every chain's TVL and its share of the total."
 msgstr "各チェーンの TVL と全体に占める割合。"
-
-msgid "What markets are trading on Opinion right now? Pick one and show me the details."
-msgstr "いま Opinion ではどんなマーケットが取引されている？一つ選んで詳細を見せて。"
 
 msgid "See what vitalik.eth holds and has been doing onchain."
 msgstr "vitalik.eth の保有資産と最近のオンチェーン活動。"
@@ -1097,9 +1085,6 @@ msgstr "最新の Web3 ニュースを読む"
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 終了"
 
-msgid "What's trading on Opinion now, with one market up close."
-msgstr "Opinion で取引中のマーケットと、その一つの詳細。"
-
 msgid "What's the price of PEPE right now?"
 msgstr "PEPE は今いくら？"
 
@@ -1196,9 +1181,6 @@ msgstr "{0} を開く"
 
 msgid "Output truncated"
 msgstr "出力が切り詰められました"
-
-msgid "Opinion Markets"
-msgstr "Opinion マーケット"
 
 msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
 msgstr "オンチェーンで起きていることを探そう。つながり、協力し、影響力を広げよう。"

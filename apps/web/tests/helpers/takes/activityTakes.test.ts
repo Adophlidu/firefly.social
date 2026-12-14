@@ -186,7 +186,6 @@ describe('Prediction activity → polymarket-trade', () => {
 
     test('the button needs a Polymarket trade the context can describe', () => {
         expect(resolvePredictionTakeEventSlug(bet())).toBe('presidential-election-winner-2028');
-        expect(resolvePredictionTakeEventSlug(bet({ platform: PredictionPlatform.Opinion }))).toBeNull();
         expect(resolvePredictionTakeEventSlug(bet({ topicId: '' }))).toBeNull();
         expect(resolvePredictionTakeEventSlug(bet({ transactionHash: '0xopen' }))).toBeNull();
         expect(resolvePredictionTakeEventSlug(bet({ transactionHash: ZERO_HASH }))).toBeNull();

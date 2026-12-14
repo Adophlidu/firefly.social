@@ -37,7 +37,6 @@ export interface PredictionTraderCardProps extends Omit<HTMLAttributes<HTMLEleme
 
 const PLATFORM_ENUM: Record<PredictionTraderCardData['platform'], PredictionPlatform> = {
     polymarket: PredictionPlatform.Polymarket,
-    opinion: PredictionPlatform.Opinion,
 };
 
 function signedUsd(value: number): string {
@@ -162,9 +161,6 @@ export const PredictionTraderCard = memo(function PredictionTraderCard({
                 ) : null}
                 {data.positionsTraded !== undefined ? (
                     <ClientCardStat label={<Trans>Traded</Trans>} value={String(data.positionsTraded)} />
-                ) : null}
-                {data.volumeUsd !== undefined ? (
-                    <ClientCardStat label={<Trans>Volume</Trans>} value={formatMarketCap(data.volumeUsd, 1, '$')} />
                 ) : null}
             </ClientCardStats>
         </CardSurface>

@@ -602,12 +602,7 @@ async function PredictionEventOgImage({
                                     display: 'flex',
                                 }}
                             >
-                                <SimplePriceChart
-                                    data={priceHistory}
-                                    marketId={platform === PredictionPlatform.Opinion ? market.questionId : market.id}
-                                    width={558}
-                                    height={200}
-                                />
+                                <SimplePriceChart data={priceHistory} marketId={market.id} width={558} height={200} />
                             </div>
                         ) : null}
                         {firstOutcome || secondOutcome ? (
@@ -953,7 +948,7 @@ async function createPredictionEventOgImageResponse({
 }
 
 const ParamsSchema = z.object({
-    platform: z.enum([PredictionPlatform.Polymarket, PredictionPlatform.Opinion]),
+    platform: z.enum([PredictionPlatform.Polymarket]),
     id: z.string().optional(),
 });
 
@@ -967,7 +962,7 @@ export const GET = compose(withRequestErrorHandler(), async (request: NextReques
 
     const { type } = getSearchParamsWithZodSchema(request, SearchParamsSchema);
 
-    const event = await getEventDetail(platform, { id, isMutil: type === 'multi' });
+    const event = await getEventDetail(platform, { id });
     if (!event) return createProxyImageResponse(getDefaultOgImageUrl());
 
     const sharerHandle = await getSharerHandle(request.nextUrl.searchParams.get('sid'));

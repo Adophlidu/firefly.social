@@ -184,7 +184,6 @@ export const FireflyPredictionPositions = memo<Props>(function FireflyPrediction
                 // Resolved (redeemable) positions are settled, so they stay out of this list.
                 return await getPredictionPositionList(PLATFORM, {
                     address: proxyAddress || address,
-                    isProxyAddress: !!proxyAddress,
                     indicator,
                     positionType: 'current',
                     locale,

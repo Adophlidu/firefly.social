@@ -1,5 +1,4 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { NotImplementedError } from '@dimensiondev/utils/error';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 import { has } from 'lodash-es';
 
@@ -69,9 +68,6 @@ export async function getBetsMarketOrderBook(
                 spreads,
                 showSpreadSetting: Number.isFinite(tickSize) && tickSize < 0.01,
             };
-        }
-        case PredictionPlatform.Opinion: {
-            throw new NotImplementedError();
         }
         default:
             unreachable(platform);

@@ -1,10 +1,8 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { first } from 'lodash-es';
 import { cacheLife } from 'next/cache.js';
 
-import { getPredictionPortfolio } from '#/providers/firefly/prediction/getPredictionPortfolio.js';
 import { getProfile } from '#/providers/firefly/prediction/getProfile.js';
 import type { BetPortfolioItem } from '#/providers/types/Firefly.js';
 
@@ -28,20 +26,6 @@ export async function getPredictionProfilePageData(
                         wallet: data.wallet,
                         proxy: data.proxy,
                         platform_name: data.platform_name,
-                    };
-                }
-                case PredictionPlatform.Opinion: {
-                    const response = await getPredictionPortfolio([address], {
-                        isProxyAddress: false,
-                        platform,
-                    });
-                    const profile = first(response?.result);
-                    if (!profile) return null;
-
-                    return {
-                        wallet: profile.wallet,
-                        proxy: profile.proxy,
-                        platform_name: profile.platform_name,
                     };
                 }
                 default:

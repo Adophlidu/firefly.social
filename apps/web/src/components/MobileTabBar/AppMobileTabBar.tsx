@@ -26,7 +26,7 @@ import { useNewestNotification } from '#/hooks/useNewestNotification.js';
 import { useOpenContextualFireflyWallet } from '#/hooks/useOpenContextualFireflyWallet.js';
 import { usePredictionsEntryHref } from '#/hooks/usePredictionsEntryHref.js';
 
-const TRADE_PATH_PREFIXES = ['/predictions', '/polymarket', '/opinion', PageRoute.Perpetuals];
+const TRADE_PATH_PREFIXES = ['/predictions', '/polymarket', PageRoute.Perpetuals];
 
 function resolveActiveKey(pathname: string) {
     if (isHomePathname(pathname)) return 'home';

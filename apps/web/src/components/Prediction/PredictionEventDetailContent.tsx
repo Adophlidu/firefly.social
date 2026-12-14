@@ -46,7 +46,7 @@ export async function PredictionEventDetailContent({
     setupLocaleFromParams(locale); // Ensure i18n is set for <Trans> in this server component
     const resolvedLocale = resolveLocale(locale);
     const event =
-        initialEvent ?? (await runInSafeAsync(() => getEventDetail(platform, { id, isMutil, locale: resolvedLocale })));
+        initialEvent ?? (await runInSafeAsync(() => getEventDetail(platform, { id, locale: resolvedLocale })));
     if (!event) notFound();
 
     const markets = event.markets || EMPTY_LIST;

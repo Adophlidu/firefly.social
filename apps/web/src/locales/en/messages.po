@@ -789,9 +789,6 @@ msgstr "Fake KYC."
 msgid "Requested from <0>{0}</0>"
 msgstr "Requested from <0>{0}</0>"
 
-msgid "Opinion"
-msgstr "Opinion"
-
 msgid "Draw"
 msgstr "Draw"
 
@@ -2419,9 +2416,6 @@ msgstr "POST"
 
 msgid "No scheduled posts"
 msgstr "No scheduled posts"
-
-msgid "No opinion profile found."
-msgstr "No opinion profile found."
 
 msgid "Wallet Transactions"
 msgstr "Wallet Transactions"
@@ -4553,9 +4547,6 @@ msgstr "Output truncated"
 
 msgid "Goals"
 msgstr "Goals"
-
-msgid "Opinion Markets"
-msgstr "Opinion Markets"
 
 msgid "Sign in with Lens"
 msgstr "Sign in with Lens"
@@ -7492,9 +7483,6 @@ msgstr "Skill Files"
 msgid "Most Kills"
 msgstr "Most Kills"
 
-msgid "Volume Traded"
-msgstr "Volume Traded"
-
 msgid "How replies are laid out. Applies from your next message."
 msgstr "How replies are laid out. Applies from your next message."
 
@@ -8451,9 +8439,6 @@ msgstr "Bio should be at least {extra} characters"
 msgid "Edit size"
 msgstr "Edit size"
 
-msgid "No opinion event found."
-msgstr "No opinion event found."
-
 msgid "Fear and Greed"
 msgstr "Fear and Greed"
 
@@ -8502,9 +8487,6 @@ msgstr "Unfollowed /{0} on {sourceName}"
 
 msgid "Enter code here"
 msgstr "Enter code here"
-
-msgid "End Date"
-msgstr "End Date"
 
 msgid "Continue only if you just chose Telegram on Firefly to sign in. If someone sent you this link, cancel."
 msgstr "Continue only if you just chose Telegram on Firefly to sign in. If someone sent you this link, cancel."

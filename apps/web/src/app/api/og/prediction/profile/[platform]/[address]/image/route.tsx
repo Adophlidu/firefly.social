@@ -458,7 +458,7 @@ export const GET = compose(
         const { address, platform } = await getParamsWithZodSchema(ParamsSchema, context);
         if (!address || !platform) return createProxyImageResponse(predictionDefaultOgImage);
 
-        const profileData = await fetchPredictionProfile(address, platform, true);
+        const profileData = await fetchPredictionProfile(address, platform);
         if (!profileData) {
             return createProxyImageResponse(predictionDefaultOgImage);
         }

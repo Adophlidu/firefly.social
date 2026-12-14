@@ -1,24 +1,21 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseOpinionTrader, parsePolymarketTrader, parsePredictionTraderPayload } from '#/predictionTraderData.js';
+import { parsePolymarketTrader, parsePredictionTraderPayload } from '#/predictionTraderData.js';
 
 const SITE = 'https://firefly.social';
 const ADDR = '0x1234abcd1234abcd1234abcd1234abcd1234abcd';
 
 describe('parsePredictionTraderPayload', () => {
-    it('accepts a polymarket / opinion address', () => {
+    it('accepts a polymarket address', () => {
         expect(parsePredictionTraderPayload({ platform: 'polymarket', address: ADDR })).toEqual({
             platform: 'polymarket',
-            address: ADDR,
-        });
-        expect(parsePredictionTraderPayload({ platform: 'opinion', address: ADDR })).toEqual({
-            platform: 'opinion',
             address: ADDR,
         });
     });
 
     it('rejects a bad platform or address', () => {
         expect(parsePredictionTraderPayload({ platform: 'kalshi', address: ADDR })).toBeNull();
+        expect(parsePredictionTraderPayload({ platform: 'unknown', address: ADDR })).toBeNull();
         expect(parsePredictionTraderPayload({ platform: 'polymarket' })).toBeNull();
         expect(parsePredictionTraderPayload({ platform: 'polymarket', address: '0xnope' })).toBeNull();
     });
@@ -67,36 +64,5 @@ describe('parsePolymarketTrader', () => {
 
     it('returns null for a non-object body', () => {
         expect(parsePolymarketTrader({ data: null }, ADDR, SITE)).toBeNull();
-    });
-});
-
-describe('parseOpinionTrader', () => {
-    it('maps the first bets/portfolio result onto the compact card shape', () => {
-        const raw = {
-            data: {
-                result: [
-                    {
-                        platform_name: 'Opinion Whale',
-                        platform_avatar: 'https://img/whale.png',
-                        wallet: ADDR,
-                        pnl: 1200,
-                        volume: 2_100_000,
-                    },
-                ],
-            },
-        };
-        expect(parseOpinionTrader(raw, ADDR, SITE)).toEqual({
-            platform: 'opinion',
-            name: 'Opinion Whale',
-            avatar: 'https://img/whale.png',
-            address: '0x1234…abcd',
-            pnlUsd: 1200,
-            volumeUsd: 2_100_000,
-            href: `https://firefly.social/opinion/profile/${ADDR}`,
-        });
-    });
-
-    it('returns null when the result list is empty', () => {
-        expect(parseOpinionTrader({ data: { result: [] } }, ADDR, SITE)).toBeNull();
     });
 });

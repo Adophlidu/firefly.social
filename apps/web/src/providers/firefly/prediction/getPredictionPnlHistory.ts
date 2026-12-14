@@ -1,4 +1,4 @@
-import { PredictionPlatform } from '@dimensiondev/enums';
+import type { PredictionPlatform } from '@dimensiondev/enums';
 import type { Response } from '@dimensiondev/types/firefly';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
@@ -12,10 +12,6 @@ export async function getPredictionPnlHistory(
     platform: PredictionPlatform,
     period = 30,
 ): Promise<PredictionPnlHistory | undefined> {
-    if (platform !== PredictionPlatform.Polymarket) {
-        return;
-    }
-
     try {
         const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/bets/pnl/history', {
             proxy_address: proxyAddress,

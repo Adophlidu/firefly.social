@@ -10,10 +10,7 @@ import { formatPolymarketNumber } from '#/components/Polymarket/formatPolymarket
 import { Link } from '#/esm/Link.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { useProxyWalletInfo } from '#/hooks/prediction/useProxyWalletInfo.js';
-import {
-    captureOpinionProfileDetailClick,
-    capturePolymarketProfileDetailClick,
-} from '#/providers/telemetry/capturePolymarketEvent.js';
+import { capturePolymarketProfileDetailClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 import type { BetPortfolioItem } from '#/providers/types/Firefly.js';
 
 interface PredictionProfileCardUIProps {
@@ -38,14 +35,6 @@ export const PredictionProfileCardUI = memo<PredictionProfileCardUIProps>(functi
         if (profile.platform === PredictionPlatform.Polymarket) {
             capturePolymarketProfileDetailClick({
                 target_polymarket_name: profile.platform_name,
-                target_proxy_wallet_address: profile.proxy,
-                target_wallet_address: profile.wallet,
-                is_firefly_user: isFireflyUser,
-                target_firefly_account_id: targetFireflyAccountId,
-            });
-        } else if (profile.platform === PredictionPlatform.Opinion) {
-            captureOpinionProfileDetailClick({
-                target_opinion_name: profile.platform_name,
                 target_proxy_wallet_address: profile.proxy,
                 target_wallet_address: profile.wallet,
                 is_firefly_user: isFireflyUser,

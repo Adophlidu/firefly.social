@@ -1,6 +1,6 @@
 'use client';
 
-import type { PredictionPlatform } from '@dimensiondev/enums';
+import { PredictionPlatform } from '@dimensiondev/enums';
 import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
@@ -8,10 +8,7 @@ import { memo } from 'react';
 
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
 import { MarketsAccountTabType } from '#/providers/prediction/polymarket/constants.js';
-import {
-    captureOpinionEventTabClick,
-    capturePolymarketEventTabClick,
-} from '#/providers/telemetry/capturePolymarketEvent.js';
+import { capturePolymarketEventTabClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 
 const tabNameMap = {
     [MarketsAccountTabType.Markets]: 'Markets',
@@ -55,10 +52,8 @@ export const MarketsAccountDataTab = memo<Props>(function MarketsAccountDataTab(
                         onTabChange(tab.value);
                         const tabName = tabNameMap[tab.value];
                         if (!tabName) return;
-                        if (platform === 'polymarket') {
+                        if (platform === PredictionPlatform.Polymarket) {
                             capturePolymarketEventTabClick(eventSlug, tabName);
-                        } else if (platform === 'opinion') {
-                            captureOpinionEventTabClick(eventSlug, tabName);
                         }
                     }}
                 >

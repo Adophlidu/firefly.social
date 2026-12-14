@@ -1,6 +1,6 @@
 import { compact } from 'lodash-es';
 
-import type { BetPortfolioItem, PolymarketProfileData } from '#/providers/types/Firefly.js';
+import type { PolymarketProfileData } from '#/providers/types/Firefly.js';
 import type { PredictionProfileDataForUI } from '#/types/prediction.js';
 
 export function formatPolymarketProfile(data: PolymarketProfileData): PredictionProfileDataForUI {
@@ -19,19 +19,5 @@ export function formatPolymarketProfile(data: PolymarketProfileData): Prediction
         losses: data.losses,
         gains: data.gains,
         pnl_rate: data.pnl_rate,
-    };
-}
-
-export function formatOpinionProfile(data: BetPortfolioItem): PredictionProfileDataForUI {
-    return {
-        balance: data.balance,
-        cash_balance: data.cash_balance,
-        notfill_balance: data.notfill_balance,
-        platform_name: data.platform_name,
-        platform_avatar: data.platform_avatar,
-        pnl: data.pnl,
-        proxy: data.proxy,
-        wallet: data.wallet || data.proxy,
-        volume: data.volume,
     };
 }

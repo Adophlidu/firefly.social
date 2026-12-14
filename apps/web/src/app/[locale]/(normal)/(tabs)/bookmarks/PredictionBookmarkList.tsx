@@ -1,4 +1,4 @@
-import { ScrollListKey, Source } from '@dimensiondev/enums';
+import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
@@ -31,7 +31,12 @@ export function PredictionBookmarkList() {
             if (lastPage?.data.length === 0) return;
             return lastPage?.nextIndicator?.id;
         },
-        select: (data) => compact(data.pages.flatMap((x) => x?.data)),
+        // Old bookmarks can point at platforms Firefly no longer supports. Filtered here, not in
+        // the fetcher, because an empty page would stop pagination.
+        select: (data) =>
+            compact(data.pages.flatMap((x) => x?.data)).filter(
+                (x) => !x.platform || x.platform === PredictionPlatform.Polymarket,
+            ),
     });
 
     if (!query.data && query.isFetching) return <Loading />;

@@ -65,7 +65,6 @@ const getPositionItem = ({
                     address: predictionProfile.wallet,
                     proxyAddress: predictionProfile.proxy,
                     polymarketName: predictionProfile.platform_name,
-                    opinionName: predictionProfile.platform_name,
                     isFireflyUser: !!fireflyAccountId,
                     fireflyAccountId,
                 }}
@@ -136,7 +135,6 @@ export const PredictionProfilePositionList = memo<Props>(function PredictionProf
             try {
                 return await getPredictionPositionList(platform, {
                     address: fetchAddress,
-                    isProxyAddress: !!proxyAddress,
                     includeClaimable: platform === PredictionPlatform.Polymarket,
                     indicator,
                     positionType: 'current',
@@ -159,7 +157,6 @@ export const PredictionProfilePositionList = memo<Props>(function PredictionProf
             try {
                 return await getPredictionPositionList(platform, {
                     address: fetchAddress,
-                    isProxyAddress: !!proxyAddress,
                     indicator,
                     positionType: 'closed',
                     sortBy: 'TIMESTAMP',

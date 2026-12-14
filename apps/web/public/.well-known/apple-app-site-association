@@ -8,7 +8,6 @@
                 ],
                 "appID": "7LFDZ96332.io.mask.Mask",
                 "paths": [
-                    "/opinion/*",
                     "/polymarket/*",
                     "/perpetuals/*",
                     "/post/*",
@@ -91,10 +90,6 @@
                     {
                         "/": "/perpetuals/*",
                         "comment": "Matches any URL with a path that starts with /perpetuals/."
-                    },
-                    {
-                        "/": "/opinion/*",
-                        "comment": "Matches any URL with a path that starts with /opinion/."
                     },
                     {
                         "/": "/chat/*",

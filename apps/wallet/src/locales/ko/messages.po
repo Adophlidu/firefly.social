@@ -36,9 +36,6 @@ msgstr "트랜잭션 확인을 기다리는 중..."
 msgid "Close all positions"
 msgstr "모든 포지션 종료"
 
-msgid "Volume"
-msgstr "거래량"
-
 msgid "Updated todos"
 msgstr "할 일을 업데이트함"
 
@@ -304,9 +301,6 @@ msgstr "투표 보기"
 
 msgid "Free"
 msgstr "무료"
-
-msgid "Opinion"
-msgstr "의견"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
@@ -1773,9 +1767,6 @@ msgstr "저가치 자산 표시"
 
 msgid "Paste"
 msgstr "붙여넣기"
-
-msgid "Opinion Markets"
-msgstr "Opinion 마켓"
 
 msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
 msgstr "온체인에서 일어나는 일을 살펴보세요. 연결하고, 협업하고, 영향력을 키우세요."

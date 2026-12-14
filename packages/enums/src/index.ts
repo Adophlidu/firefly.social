@@ -858,7 +858,6 @@ export enum SnapshotState {
 
 export enum PredictionPlatform {
     Polymarket = 'polymarket',
-    Opinion = 'opinion',
 }
 
 export enum PolymarketBetType {

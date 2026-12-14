@@ -190,12 +190,6 @@ describe('predictionEventToChatClientTool', () => {
         });
         expect(toUserClientToolInvocation(tool)).toEqual(tool);
     });
-
-    it('marks a multi-market Opinion topic', () => {
-        const tool = predictionEventToChatClientTool(PredictionPlatform.Opinion, '1234', true);
-        expect(tool.payload).toEqual({ platform: 'opinion', id: '1234', multi: true });
-        expect(toUserClientToolInvocation(tool)).toEqual(tool);
-    });
 });
 
 describe('predictionTraderToChatClientTool', () => {

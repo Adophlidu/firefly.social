@@ -785,9 +785,6 @@ msgstr "虛假 KYC。"
 msgid "Requested from <0>{0}</0>"
 msgstr "請求來自 <0>{0}</0>"
 
-msgid "Opinion"
-msgstr "Opinion"
-
 msgid "Draw"
 msgstr "平局"
 
@@ -2409,9 +2406,6 @@ msgstr "貼文"
 
 msgid "No scheduled posts"
 msgstr "暫無排程貼文"
-
-msgid "No opinion profile found."
-msgstr "未發現觀點個人檔案。"
 
 msgid "Wallet Transactions"
 msgstr "錢包交易"
@@ -4530,9 +4524,6 @@ msgstr "輸出已截斷"
 
 msgid "Goals"
 msgstr "進球"
-
-msgid "Opinion Markets"
-msgstr "Opinion 市場"
 
 msgid "Sign in with Lens"
 msgstr "透過 Lens 登入"
@@ -7451,9 +7442,6 @@ msgstr "技能檔案"
 msgid "Most Kills"
 msgstr "最多擊殺"
 
-msgid "Volume Traded"
-msgstr "成交量"
-
 msgid "How replies are laid out. Applies from your next message."
 msgstr "回覆的排版方式，從你的下一則訊息開始生效。"
 
@@ -8409,9 +8397,6 @@ msgstr "個人簡介至少需要 {extra} 個字元"
 msgid "Edit size"
 msgstr "編輯數量"
 
-msgid "No opinion event found."
-msgstr "未找到 Opinion 市場。"
-
 msgid "Fear and Greed"
 msgstr "恐懼貪婪指數"
 
@@ -8460,9 +8445,6 @@ msgstr "在 {sourceName} 取消追蹤 /{0}"
 
 msgid "Enter code here"
 msgstr "在此輸入兌換碼"
-
-msgid "End Date"
-msgstr "結束日期"
 
 msgid "Continue only if you just chose Telegram on Firefly to sign in. If someone sent you this link, cancel."
 msgstr "僅當您剛剛在 Firefly 上選擇了用 Telegram 登入時才繼續。如果這個連結是別人傳給您的，請取消。"

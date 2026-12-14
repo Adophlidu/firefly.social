@@ -26,7 +26,8 @@ export const PredictionPortfolioCardDemo = memo(function PredictionPortfolioCard
                 LinkComponent={DemoLink}
             />
             <PredictionPortfolioCard
-                platform={PredictionPlatform.Opinion}
+                platform={PredictionPlatform.Polymarket}
+                platformName="rekt.eth"
                 proxyAddress="0xaa11bb22cc33dd44ee55ff66aa77bb88cc99dd00"
                 proxyLabel="0xaa11…dd00"
                 portfolio="$842.00"

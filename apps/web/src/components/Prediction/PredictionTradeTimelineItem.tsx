@@ -14,10 +14,7 @@ import { isSocialSource } from '#/helpers/isSource.js';
 import { toFixedTrimmed } from '#/helpers/polymarket.js';
 import { resolveBetActivityTraderInfo } from '#/helpers/resolveTraderInfoForBetActivity.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
-import {
-    captureOpinionEventTradesProfileClick,
-    capturePolymarketEventTradesProfileClick,
-} from '#/providers/telemetry/capturePolymarketEvent.js';
+import { capturePolymarketEventTradesProfileClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 interface PredictionTradeTimelineItemProps {
@@ -41,14 +38,9 @@ export function PredictionTradeTimelineItem({ trade, platform, eventSlug }: Pred
 
     const handleProfileClick = () => {
         if (!eventSlug || !walletAddress) return;
-        if (platform === PredictionPlatform.Polymarket) {
-            capturePolymarketEventTradesProfileClick(eventSlug, walletAddress, displayName);
-        } else {
-            captureOpinionEventTradesProfileClick(eventSlug, walletAddress, displayName);
-        }
+        capturePolymarketEventTradesProfileClick(eventSlug, walletAddress, displayName);
     };
-    const marketTitle =
-        platform === PredictionPlatform.Polymarket ? trade.rawData?.groupItemTitle || trade.title : trade.title;
+    const marketTitle = trade.rawData?.groupItemTitle || trade.title;
     const usdValue = multipliedBy(trade.size, trade.price).toNumber();
 
     return (

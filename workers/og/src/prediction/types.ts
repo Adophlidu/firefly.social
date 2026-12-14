@@ -1,35 +1,5 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
 
-export interface OpinionMarketDetail {
-    title: string;
-    titleShort: string;
-    topicId: number;
-    totalPrice: string;
-    volume: string;
-    volume7d: string;
-    volume24h: string;
-    /**
-     * 4-resolved, 3-resolving, 2-activated, else-created
-     */
-    status: number;
-    thumbnailUrl: string;
-    cutoffTime: number;
-    yesLabel: string;
-    yesMarketPrice: string;
-    yesPos: string;
-    yesRemainToken: string;
-    noLabel: string;
-    noMarketPrice: string;
-    noPos: string;
-    noRemainToken: string;
-    conditionId: string;
-    rules: string;
-    questionId: string;
-    resultPos: string;
-    createTime: number; // timestamp in seconds
-    childList?: Array<Omit<OpinionMarketDetail, 'childList'>>;
-}
-
 export interface PolymarketProfileData {
     balance: number;
     buy_count: number;

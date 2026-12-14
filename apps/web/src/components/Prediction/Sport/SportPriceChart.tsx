@@ -353,7 +353,6 @@ export const SportPriceChart = memo(function SportPriceChart({ event }: SportPri
                 {effectiveTab === 'market' ? (
                     <div className="flex min-w-0 items-start justify-center gap-3 max-md:w-full md:flex-1 md:justify-start">
                         <TimeRangeSettings
-                            platform={event.platform}
                             timeRange={timeRange}
                             onTimeRangeChange={(range) => void setTimeRange(range)}
                             className="justify-center md:justify-start"

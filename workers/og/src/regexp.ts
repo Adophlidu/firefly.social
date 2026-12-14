@@ -22,18 +22,10 @@ export const POLYMARKET_PROFILE_USERNAME_REGEX = /^https:\/\/polymarket\.com\/@(
 export const POLYMARKET_PROFILE_WALLET_REGEX = /^https:\/\/polymarket\.com\/profile\/([^/?#]+)\/?(?:\?.*)?$/;
 export const POLYMARKET_EVENT_REGEX = /^https:\/\/polymarket\.com\/event\/([^/?#]+)\/?(?:\?.*)?$/;
 
-// Opinion patterns
-export const OPINION_PROFILE_REGEX = /^https:\/\/app\.opinion\.trade\/profile\/?\?address=([^&#]+)(?:&.*)?$/;
-export const OPINION_EVENT_REGEX =
-    /^https:\/\/app\.opinion\.trade\/detail\/?\?topicId=([^&#]+)(?:&type=([^&#]+))?(?:&.*)?$/;
-
 // Firefly-hosted prediction events, e.g. https://firefly.social/polymarket/event/<slug>?sid=…
 // Also matches locale-prefixed paths (/en/polymarket/event/<slug>) and firefly.land / *.firefly.social hosts.
 const FIREFLY_HOST = '(?:[^/?#]+\\.)?firefly\\.(?:social|land)';
 const LOCALE_PREFIX = `(?:${Object.values(Locale).join('|')})/`;
 export const FIREFLY_POLYMARKET_EVENT_REGEX = new RegExp(
     `^https://${FIREFLY_HOST}/(?:${LOCALE_PREFIX})?polymarket/event/([^/?#]+)/?(?:[?#].*)?$`,
-);
-export const FIREFLY_OPINION_EVENT_REGEX = new RegExp(
-    `^https://${FIREFLY_HOST}/(?:${LOCALE_PREFIX})?opinion/event/([^/?#]+)/?(?:[?#].*)?$`,
 );

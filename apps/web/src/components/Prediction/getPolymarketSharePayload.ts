@@ -109,7 +109,7 @@ function fetchEventDetailCached(eventSlug: string): Promise<BetsEventDataForUI |
     const cached = eventDetailCache.get(eventSlug);
     if (cached) return cached;
 
-    const promise = getEventDetail(PredictionPlatform.Polymarket, { id: eventSlug, isMutil: false });
+    const promise = getEventDetail(PredictionPlatform.Polymarket, { id: eventSlug });
     eventDetailCache.set(eventSlug, promise);
     void promise.catch(() => eventDetailCache.delete(eventSlug));
     return promise;

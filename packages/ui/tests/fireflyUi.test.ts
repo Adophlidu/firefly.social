@@ -112,9 +112,9 @@ describe('parseFireflyUiComment', () => {
 
     it('rejects a prediction-event payload with an unknown key or missing id', () => {
         expect(
-            parseFireflyUiComment(comment('@firefly/prediction-event', '{"platform":"opinion","id":"1","x":1}')),
+            parseFireflyUiComment(comment('@firefly/prediction-event', '{"platform":"unknown","id":"1","x":1}')),
         ).toBeNull();
-        expect(parseFireflyUiComment(comment('@firefly/prediction-event', '{"platform":"opinion"}'))).toBeNull();
+        expect(parseFireflyUiComment(comment('@firefly/prediction-event', '{"platform":"unknown"}'))).toBeNull();
     });
 
     it('parses a prediction-trader payload', () => {
@@ -132,10 +132,10 @@ describe('parseFireflyUiComment', () => {
     it('rejects a prediction-trader payload with an unknown key or missing address', () => {
         expect(
             parseFireflyUiComment(
-                comment('@firefly/prediction-trader', '{"platform":"opinion","address":"0x0","x":1}'),
+                comment('@firefly/prediction-trader', '{"platform":"unknown","address":"0x0","x":1}'),
             ),
         ).toBeNull();
-        expect(parseFireflyUiComment(comment('@firefly/prediction-trader', '{"platform":"opinion"}'))).toBeNull();
+        expect(parseFireflyUiComment(comment('@firefly/prediction-trader', '{"platform":"unknown"}'))).toBeNull();
     });
 
     it('parses an article-card payload', () => {

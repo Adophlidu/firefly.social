@@ -280,11 +280,7 @@ function SportMarketGraph({
             ) : null}
             {homeTeam && awayTeam ? (
                 <div className="mt-2">
-                    <TimeRangeSettings
-                        platform={platform}
-                        timeRange={timeRange}
-                        onTimeRangeChange={(r) => void setTimeRange(r)}
-                    />
+                    <TimeRangeSettings timeRange={timeRange} onTimeRangeChange={(r) => void setTimeRange(r)} />
                 </div>
             ) : null}
         </div>

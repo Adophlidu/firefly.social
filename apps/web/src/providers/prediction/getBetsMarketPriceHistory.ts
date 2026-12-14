@@ -1,16 +1,13 @@
 import { BetsPriceTimeRange, PredictionPlatform } from '@dimensiondev/enums';
 import type { PolymarketPriceHistory, PriceHistoryInterval } from '@dimensiondev/polymarket/types';
 import { unreachable } from '@dimensiondev/utils/unreachable';
-import dayjs from 'dayjs';
 import { first } from 'lodash-es';
 
 import { alignPriceHistories } from '#/helpers/prediction/alignPriceHistories.js';
-import { getOpinionMarketPriceHistory } from '#/providers/firefly/prediction/getOpinionMarketPriceHistory.js';
 import {
     getPriceHistory,
     POLYMARKET_PRICE_HISTORY_MAX_WINDOW_SEC,
 } from '#/providers/prediction/polymarket/getPriceHistory.js';
-import type { OpinionPriceHistory } from '#/providers/types/Firefly.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
 interface Options {
@@ -20,24 +17,6 @@ interface Options {
     isSingleMarket?: boolean;
     endTime?: number;
     signal?: AbortSignal;
-}
-
-function formatOpinionTimeRange(timeRange: BetsPriceTimeRange) {
-    switch (timeRange) {
-        case BetsPriceTimeRange.OneDay:
-            return { period: '5min', size: 288 };
-        case BetsPriceTimeRange.OneWeek:
-            return { period: '15min', size: 672 };
-        case BetsPriceTimeRange.OneMonth:
-            return { period: '1hour', size: 720 };
-        case BetsPriceTimeRange.All:
-            return { period: '1hour', size: 2000 };
-        case BetsPriceTimeRange.OneHour:
-        case BetsPriceTimeRange.SixHours:
-            return { period: '', size: 0 };
-        default:
-            unreachable(timeRange);
-    }
 }
 
 // `getPriceHistory` fetches a window longer than the Data API limit as several
@@ -78,22 +57,6 @@ export function formatPolymarketTimeRange(
     }
 }
 
-function formatOpinionPricesData(questions: OpinionPriceHistory[], outcomeId: string) {
-    return alignPriceHistories(
-        questions.flatMap((question) => {
-            if (question.symbols.length !== 2) return [];
-            return [
-                {
-                    id: question.question_id,
-                    history: question.symbols[outcomeId === 'yes' ? 0 : 1].data.map((point) => ({
-                        time: point.id,
-                        price: Number(point.open || '0'),
-                    })),
-                },
-            ];
-        }),
-    );
-}
 function formatPolymarketPricesData(
     data: Array<{
         market: BetsMarketDataForUI;
@@ -110,7 +73,7 @@ function formatPolymarketPricesData(
 
 export async function getBetsMarketPriceHistory(
     platform: PredictionPlatform,
-    { markets, timeRange, outcomeId, isSingleMarket, endTime, signal }: Options,
+    { markets, timeRange, outcomeId, isSingleMarket, signal }: Options,
 ) {
     switch (platform) {
         case PredictionPlatform.Polymarket: {
@@ -141,26 +104,6 @@ export async function getBetsMarketPriceHistory(
                     history: result[index]?.history || [],
                 })),
             );
-        }
-        case PredictionPlatform.Opinion: {
-            const createTime = dayjs(Math.min(...markets.map((m) => m.createTime))).unix();
-            const { period, size } = formatOpinionTimeRange(timeRange);
-            const endTime = dayjs().unix();
-            const startTime =
-                timeRange === BetsPriceTimeRange.All
-                    ? createTime
-                    : endTime - createTime < 24 * 3600
-                      ? createTime
-                      : endTime - 24 * 3600;
-            const res = await getOpinionMarketPriceHistory({
-                period,
-                start_time: startTime,
-                end_time: endTime,
-                size,
-                signal,
-                question_ids: markets.map((m) => m.questionId),
-            });
-            return formatOpinionPricesData(res, outcomeId);
         }
         default:
             unreachable(platform);

@@ -25,7 +25,6 @@ export function betsEventBySlugQueryOptions(slug: string | undefined, locale: Lo
             : () =>
                   getEventDetail(PredictionPlatform.Polymarket, {
                       id: slug,
-                      isMutil: false,
                       locale,
                   }),
     });
@@ -42,7 +41,7 @@ export function canonicalBetsEventBySlugQueryOptions(slug: string | undefined) {
         queryKey: [Source.Prediction, 'event', PolymarketCanonical, slug],
         staleTime: STALE_TIMES.MINUTE_30,
         enabled: !!slug,
-        queryFn: !slug ? skipToken : () => getEventDetail(PredictionPlatform.Polymarket, { id: slug, isMutil: false }),
+        queryFn: !slug ? skipToken : () => getEventDetail(PredictionPlatform.Polymarket, { id: slug }),
     });
 }
 

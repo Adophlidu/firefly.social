@@ -785,9 +785,6 @@ msgstr "偽の KYC。"
 msgid "Requested from <0>{0}</0>"
 msgstr "<0>{0}</0> からのリクエスト"
 
-msgid "Opinion"
-msgstr "意見"
-
 msgid "Draw"
 msgstr "引き分け"
 
@@ -2409,9 +2406,6 @@ msgstr "投稿"
 
 msgid "No scheduled posts"
 msgstr "予約投稿はありません"
-
-msgid "No opinion profile found."
-msgstr "Opinion プロフィールが見つかりません。"
 
 msgid "Wallet Transactions"
 msgstr "ウォレット取引"
@@ -4530,9 +4524,6 @@ msgstr "出力が切り詰められました"
 
 msgid "Goals"
 msgstr "ゴール"
-
-msgid "Opinion Markets"
-msgstr "Opinion マーケット"
 
 msgid "Sign in with Lens"
 msgstr "Lens でログイン"
@@ -7451,9 +7442,6 @@ msgstr "スキルのファイル"
 msgid "Most Kills"
 msgstr "キル最多"
 
-msgid "Volume Traded"
-msgstr "取引量"
-
 msgid "How replies are laid out. Applies from your next message."
 msgstr "返信のレイアウト方法です。次のメッセージから適用されます。"
 
@@ -8409,9 +8397,6 @@ msgstr "自己紹介は {extra} 文字以上にしてください"
 msgid "Edit size"
 msgstr "数量を編集"
 
-msgid "No opinion event found."
-msgstr "Opinion イベントが見つかりません。"
-
 msgid "Fear and Greed"
 msgstr "恐怖と貪欲指数"
 
@@ -8460,9 +8445,6 @@ msgstr "{sourceName} で /{0} のフォローを解除しました"
 
 msgid "Enter code here"
 msgstr "コードを入力してください"
-
-msgid "End Date"
-msgstr "終了日"
 
 msgid "Continue only if you just chose Telegram on Firefly to sign in. If someone sent you this link, cancel."
 msgstr "Firefly で Telegram ログインを選択した直後の場合のみ続行してください。このリンクが誰かから送られてきたものであれば、キャンセルしてください。"

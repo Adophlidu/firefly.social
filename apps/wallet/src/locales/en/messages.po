@@ -37,9 +37,6 @@ msgstr "Waiting for the transaction to confirm..."
 msgid "Close all positions"
 msgstr "Close all positions"
 
-msgid "Volume"
-msgstr "Volume"
-
 msgid "Updated todos"
 msgstr "Updated todos"
 
@@ -306,9 +303,6 @@ msgstr "View votes"
 
 msgid "Free"
 msgstr "Free"
-
-msgid "Opinion"
-msgstr "Opinion"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
@@ -1782,9 +1776,6 @@ msgstr "Show low value assets"
 
 msgid "Paste"
 msgstr "Paste"
-
-msgid "Opinion Markets"
-msgstr "Opinion Markets"
 
 msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
 msgstr "Explore what's happening onchain. Connect, collaborate, and grow influence."

@@ -27,9 +27,6 @@ msgstr "1 件のマーケットを確認中"
 msgid "Refunded"
 msgstr "返金済み"
 
-msgid "Volume"
-msgstr "取引量"
-
 msgid "Updated todos"
 msgstr "To-do を更新しました"
 
@@ -170,9 +167,6 @@ msgstr "オンチェーン照会を {count} 件実行しました"
 
 msgid "View votes"
 msgstr "投票を表示"
-
-msgid "Opinion"
-msgstr "意見"
 
 msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 msgstr "ユーザー名は小文字、数字、ハイフン（-）のみ使用できます。ハイフンで始めることはできません"
@@ -987,9 +981,6 @@ msgstr "スキルのモード"
 
 msgid "Output truncated"
 msgstr "出力が切り詰められました"
-
-msgid "Opinion Markets"
-msgstr "Opinion マーケット"
 
 msgid "Sign in with Lens"
 msgstr "Lens でログイン"

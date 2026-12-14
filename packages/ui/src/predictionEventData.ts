@@ -1,10 +1,10 @@
 const ID = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
-export type PredictionEventPlatform = 'polymarket' | 'opinion';
+export type PredictionEventPlatform = 'polymarket';
 
 export interface PredictionEventTarget {
     platform: PredictionEventPlatform;
-    /** Polymarket event slug, or Opinion numeric topic id. */
+    /** Polymarket event slug. */
     id: string;
     /** The event groups several sub-markets rather than one Yes/No question. */
     multi: boolean;
@@ -18,7 +18,7 @@ export interface PredictionEventTarget {
 export function parsePredictionEventPayload(payload: Record<string, unknown>): PredictionEventTarget | null {
     const { platform, id, multi } = payload;
 
-    if (platform !== 'polymarket' && platform !== 'opinion') return null;
+    if (platform !== 'polymarket') return null;
     if (typeof id !== 'string' || !ID.test(id)) return null;
     if (multi !== undefined && typeof multi !== 'boolean') return null;
 
@@ -153,49 +153,5 @@ export function parsePolymarketEvent(
         closed: data.closed === true,
         outcomes: finalizeOutcomes(outcomes),
         href: `${siteUrl}/polymarket/event/${encodeURIComponent(id)}${query}`,
-    };
-}
-
-/** Map `/v1/opinion/market/detail` (`.result.data`) onto the compact card shape. */
-export function parseOpinionEvent(
-    raw: unknown,
-    id: string,
-    multi: boolean,
-    siteUrl: string,
-): PredictionEventCardData | null {
-    let detail = unwrapFireflyData(raw);
-    // Opinion nests the payload one more level: { errno, result: { data } }.
-    if (isPlainObject(detail) && isPlainObject(detail.result) && isPlainObject(detail.result.data)) {
-        detail = detail.result.data;
-    }
-    if (!isPlainObject(detail)) return null;
-
-    const title = toStr(detail.title);
-    if (!title) return null;
-
-    const children = Array.isArray(detail.childList) ? detail.childList.filter(isPlainObject) : [];
-
-    const outcomes: PredictionOutcome[] = children.length
-        ? children.map((child) => ({
-              label: toStr(child.titleShort) || toStr(child.title),
-              percent: toPercent(child.yesMarketPrice) ?? Number.NaN,
-          }))
-        : [
-              { label: toStr(detail.yesLabel) || 'Yes', percent: toPercent(detail.yesMarketPrice) ?? Number.NaN },
-              { label: toStr(detail.noLabel) || 'No', percent: toPercent(detail.noMarketPrice) ?? Number.NaN },
-          ];
-
-    const cutoff = toNumber(detail.cutoffTime);
-    const query = multi ? '?type=multi' : '';
-
-    return {
-        platform: 'opinion',
-        title,
-        image: toStr(detail.thumbnailUrl) || undefined,
-        endDate: cutoff ? cutoff * 1000 : undefined,
-        volumeUsd: toPositive(detail.volume),
-        closed: detail.status === 4,
-        outcomes: finalizeOutcomes(outcomes),
-        href: `${siteUrl}/opinion/event/${encodeURIComponent(id)}${query}`,
     };
 }

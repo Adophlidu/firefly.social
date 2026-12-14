@@ -1,5 +1,5 @@
 import type { Source } from '@dimensiondev/enums';
-import { PredictionPlatform, SearchType } from '@dimensiondev/enums';
+import { SearchType } from '@dimensiondev/enums';
 import { createIndicator, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { type InfiniteData, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
@@ -61,11 +61,8 @@ export function useSearchPredictionContent<T>(
             // Prepend pinned prediction on first page
             if (!pageParam && isPredictionUrl && urlResult.identifier && urlResult.platform) {
                 try {
-                    const isMutil =
-                        urlResult.platform === PredictionPlatform.Opinion ? Boolean(urlResult.isMultiple) : false;
                     const event = await getEventDetail(urlResult.platform, {
                         id: urlResult.identifier,
-                        isMutil,
                     });
                     if (event) events.unshift(event);
                 } catch (error) {

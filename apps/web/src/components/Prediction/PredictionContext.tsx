@@ -67,7 +67,6 @@ export const PredictionContextProvider = memo<PropsWithChildren<PredictionContex
                 : () =>
                       getEventDetail(platform, {
                           id: event.slug!,
-                          isMutil: markets.length > 1,
                           locale,
                       }),
         });

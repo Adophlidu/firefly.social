@@ -1,7 +1,6 @@
 import { BetsPriceTimeRange, PredictionPlatform } from '@dimensiondev/enums';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { getOpinionMarketPriceHistory } from '#/providers/firefly/prediction/getOpinionMarketPriceHistory.js';
 import { getBetsMarketPriceHistory } from '#/providers/prediction/getBetsMarketPriceHistory.js';
 import { getPriceHistory } from '#/providers/prediction/polymarket/getPriceHistory.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';
@@ -9,9 +8,6 @@ import type { BetsMarketDataForUI } from '#/types/prediction.js';
 vi.mock('#/providers/prediction/polymarket/getPriceHistory.js', async (importOriginal) => ({
     ...(await importOriginal<typeof import('#/providers/prediction/polymarket/getPriceHistory.js')>()),
     getPriceHistory: vi.fn(),
-}));
-vi.mock('#/providers/firefly/prediction/getOpinionMarketPriceHistory.js', () => ({
-    getOpinionMarketPriceHistory: vi.fn(),
 }));
 
 function market(id: string, createTime: string): BetsMarketDataForUI {
@@ -33,47 +29,6 @@ const time = (date: string) => Date.parse(date) / 1000;
 afterEach(() => {
     vi.resetAllMocks();
     vi.useRealTimers();
-});
-
-it('aligns Opinion histories for the shared time axis and preserves outcome selection', async () => {
-    const candle = (id: number, open: string) => ({
-        id,
-        open,
-        close: open,
-        high: open,
-        low: open,
-        amount: '0',
-        count: 0,
-        vol: '0',
-    });
-    vi.mocked(getOpinionMarketPriceHistory).mockResolvedValue([
-        {
-            question_id: 'a',
-            symbols: [
-                { symbol_type: 0, data: [candle(20, '0.8')] },
-                { symbol_type: 1, data: [candle(20, '0.2')] },
-            ],
-        },
-        {
-            question_id: 'b',
-            symbols: [
-                { symbol_type: 0, data: [] },
-                { symbol_type: 1, data: [candle(30, '0.7'), candle(10, '0.6')] },
-            ],
-        },
-    ]);
-
-    expect(
-        await getBetsMarketPriceHistory(PredictionPlatform.Opinion, {
-            markets: [market('a', '2026-09-01T00:00:00Z'), market('b', '2026-09-01T00:00:00Z')],
-            timeRange: BetsPriceTimeRange.All,
-            outcomeId: 'no',
-        }),
-    ).toEqual([
-        { time: 10, b: 0.6 },
-        { time: 20, a: 0.2, b: 0.6 },
-        { time: 30, a: 0.2, b: 0.7 },
-    ]);
 });
 
 describe('Polymarket event price history', () => {

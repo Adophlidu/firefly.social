@@ -1,16 +1,24 @@
 'use client';
 
-import { BetsPriceTimeRange, PredictionPlatform } from '@dimensiondev/enums';
+import { BetsPriceTimeRange } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
-import { memo, useMemo } from 'react';
+import { memo } from 'react';
 
 import { capturePolymarketEventChartChange } from '#/providers/telemetry/capturePolymarketEvent.js';
 
+const TIME_RANGES = [
+    BetsPriceTimeRange.OneHour,
+    BetsPriceTimeRange.SixHours,
+    BetsPriceTimeRange.OneDay,
+    BetsPriceTimeRange.OneWeek,
+    BetsPriceTimeRange.OneMonth,
+    BetsPriceTimeRange.All,
+];
+
 interface TimeRangeSettingsProps {
-    platform: PredictionPlatform;
     timeRange: BetsPriceTimeRange;
     onTimeRangeChange: (timeRange: BetsPriceTimeRange) => void;
     className?: string;
@@ -38,35 +46,14 @@ function TimeRangeLabel({ timeRange }: { timeRange: BetsPriceTimeRange }) {
 }
 
 export const TimeRangeSettings = memo<TimeRangeSettingsProps>(function TimeRangeSettings({
-    platform,
     timeRange,
     onTimeRangeChange,
     className,
     eventSlug,
 }) {
-    const timeRanges = useMemo(
-        () =>
-            platform === PredictionPlatform.Polymarket
-                ? [
-                      BetsPriceTimeRange.OneHour,
-                      BetsPriceTimeRange.SixHours,
-                      BetsPriceTimeRange.OneDay,
-                      BetsPriceTimeRange.OneWeek,
-                      BetsPriceTimeRange.OneMonth,
-                      BetsPriceTimeRange.All,
-                  ]
-                : [
-                      BetsPriceTimeRange.OneDay,
-                      BetsPriceTimeRange.OneWeek,
-                      BetsPriceTimeRange.OneMonth,
-                      BetsPriceTimeRange.All,
-                  ],
-        [platform],
-    );
-
     return (
         <div className={cn('flex min-w-0 flex-1 flex-wrap items-center gap-1 max-md:gap-2', className)}>
-            {timeRanges.map((range) => (
+            {TIME_RANGES.map((range) => (
                 <ClickableButton
                     key={range}
                     className={cn(

@@ -5,7 +5,6 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
-import dayjs from 'dayjs';
 import { memo, type ReactNode } from 'react';
 
 import { PredictionDescription } from '#/components/Prediction/PredictionDescription.js';
@@ -58,15 +57,11 @@ export const PredictionEventInfo = memo<PredictionEventInfoProps>(function Predi
         <div className="space-y-4 p-4">
             <div className="flex gap-3">
                 <InfoItem label={<Trans>Volume</Trans>} value={nFormatter(+props.volume, 2, undefined, true)} />
-                {props.platform === PredictionPlatform.Polymarket ? (
-                    <InfoItem
-                        loading={isLoading}
-                        label={<Trans>Open Interest</Trans>}
-                        value={nFormatter(data ?? 0, 2, undefined, true)}
-                    />
-                ) : (
-                    <InfoItem label={<Trans>End Date</Trans>} value={dayjs(props.endDate).format('MMM DD, YYYY')} />
-                )}
+                <InfoItem
+                    loading={isLoading}
+                    label={<Trans>Open Interest</Trans>}
+                    value={nFormatter(data ?? 0, 2, undefined, true)}
+                />
             </div>
             {props.tags?.length ? (
                 <div className="flex flex-wrap gap-2">

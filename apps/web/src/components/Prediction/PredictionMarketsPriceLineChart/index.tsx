@@ -138,12 +138,7 @@ export function PredictionMarketsPriceLineChart({
                     onPayloadChange={setPayload}
                 />
                 <div className="mt-4 flex items-start gap-3">
-                    <TimeRangeSettings
-                        platform={platform}
-                        timeRange={timeRange}
-                        onTimeRangeChange={setTimeRange}
-                        eventSlug={eventSlug}
-                    />
+                    <TimeRangeSettings timeRange={timeRange} onTimeRangeChange={setTimeRange} eventSlug={eventSlug} />
                     {markets.length > 1 ? (
                         <MarketSettings
                             markets={marketsWithSettings}

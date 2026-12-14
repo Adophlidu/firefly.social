@@ -49,14 +49,10 @@ export function PredictionBaseInfoTabContent({
     eventTitle,
 }: PredictionBaseInfoTabContentProps) {
     const { event: detail, market } = use(PredictionContext);
-    // Comments tab is Polymarket-only (not Opinion), for every event with a slug.
     const showTakes = FEATURE_FLAGS.takes && platform === PredictionPlatform.Polymarket && !!eventSlug;
     const [tab] = useBetsEventInfoTab(showResolution, showTakes);
 
-    const marketIds = useMemo(
-        () => detail?.markets.map((x) => (platform === PredictionPlatform.Opinion ? x.questionId : x.conditionId)),
-        [detail?.markets, platform],
-    );
+    const marketIds = useMemo(() => detail?.markets.map((x) => x.conditionId), [detail?.markets]);
 
     const containerRef = useRef<HTMLDivElement>(null);
 

@@ -39,13 +39,11 @@ import {
     PredictionEventBinaryDemo,
     PredictionEventErrorDemo,
     PredictionEventFieldDemo,
-    PredictionEventOpinionDemo,
     PredictionEventPendingDemo,
 } from '#/components/catalog/product/client-tools/PredictionEventCardDemo.js';
 import {
     PredictionTraderDownDemo,
     PredictionTraderErrorDemo,
-    PredictionTraderOpinionDemo,
     PredictionTraderPendingDemo,
     PredictionTraderPolymarketDemo,
 } from '#/components/catalog/product/client-tools/PredictionTraderCardDemo.js';
@@ -326,7 +324,7 @@ collectSavedArtifacts(message.parts).map((artifact) => <SavedArtifactCard key={a
             slug: 'prediction-event',
             title: 'Prediction Event',
             description:
-                'Live @dimensiondev/ui/PredictionEventCard — a compact prediction-market card (title, image, end date, volume, top outcomes with odds) that links to the Firefly event page. The payload carries identity only: platform (polymarket | opinion) + id (Polymarket event slug or Opinion topic id), and multi when the event groups several sub-markets. The card fetches /v1/polymarket/event/detail or /v1/opinion/market/detail itself and shows a Yes/No split or up to four ranked candidates.',
+                'Live @dimensiondev/ui/PredictionEventCard — a compact prediction-market card (title, image, end date, volume, top outcomes with odds) that links to the Firefly event page. The payload carries identity only: platform (polymarket) + id (Polymarket event slug), and multi when the event groups several sub-markets. The card fetches /v1/polymarket/event/detail itself and shows a Yes/No split or up to four ranked candidates.',
             examples: [
                 {
                     label: 'html comment',
@@ -354,12 +352,6 @@ collectSavedArtifacts(message.parts).map((artifact) => <SavedArtifactCard key={a
                     usage: `<PredictionEventCard target={{ platform: 'polymarket', id: 'presidential-election-winner-2028', multi: true }} />`,
                 },
                 {
-                    label: 'opinion',
-                    description: 'Firefly Opinion market — same card, opinion platform badge and deep link.',
-                    render: <PredictionEventOpinionDemo />,
-                    usage: `<PredictionEventCard target={{ platform: 'opinion', id: '9931', multi: false }} />`,
-                },
-                {
                     label: 'pending',
                     description: 'Forced skeleton — same state as an in-flight fetch.',
                     render: <PredictionEventPendingDemo />,
@@ -377,7 +369,7 @@ collectSavedArtifacts(message.parts).map((artifact) => <SavedArtifactCard key={a
             slug: 'prediction-trader',
             title: 'Prediction Trader',
             description:
-                'Live @dimensiondev/ui/PredictionTraderCard — a compact trader card (avatar, name, wallet, all-time PnL, and win rate on Polymarket or lifetime volume on Opinion) that links to the Firefly trader profile. The payload carries identity only: platform (polymarket | opinion) + address (0x wallet). The card fetches /v1/polymarket/profile/info or /v1/bets/portfolio itself. PnL is green above zero, red below.',
+                'Live @dimensiondev/ui/PredictionTraderCard — a compact trader card (avatar, name, wallet, all-time PnL, and win rate) that links to the Firefly trader profile. The payload carries identity only: platform (polymarket) + address (0x wallet). The card fetches /v1/polymarket/profile/info itself. PnL is green above zero, red below.',
             examples: [
                 {
                     label: 'html comment',
@@ -402,12 +394,6 @@ collectSavedArtifacts(message.parts).map((artifact) => <SavedArtifactCard key={a
                     description: 'Same card, negative PnL and return render in red.',
                     render: <PredictionTraderDownDemo />,
                     usage: `<PredictionTraderCard target={{ platform: 'polymarket', address: '0x…' }} />`,
-                },
-                {
-                    label: 'opinion',
-                    description: 'Firefly Opinion trader — PnL and lifetime volume, opinion badge and deep link.',
-                    render: <PredictionTraderOpinionDemo />,
-                    usage: `<PredictionTraderCard target={{ platform: 'opinion', address: '0x…' }} />`,
                 },
                 {
                     label: 'pending',

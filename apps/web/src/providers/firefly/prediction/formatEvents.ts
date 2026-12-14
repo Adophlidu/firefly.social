@@ -13,7 +13,6 @@ import { resolveSportData } from '#/helpers/prediction/polymarket/resolveSportDa
 import { matchesTeamLabel } from '#/helpers/prediction/sportScoreUtils.js';
 import { resolveCryptoFromPolymarketEvent } from '#/providers/firefly/prediction/resolveCryptoFromPolymarketEvent.js';
 import { getPredictionRecurrenceFromPolymarketEvent } from '#/providers/prediction/polymarket/resolveCryptoUpDownFromEvent.js';
-import type { OpinionMarketDetail } from '#/providers/types/Firefly.js';
 import type { BetsEventDataForUI, BetsMarketDataForUI, SportTeam } from '#/types/prediction.js';
 
 function filterAndSortPolymarketMarkets(detail: PolymarketEvent) {
@@ -674,50 +673,5 @@ export function mergeSportGroupedMarkets(
     return {
         ...event,
         markets: sortMarkets([...updatedMarkets, ...additionalMarkets]),
-    };
-}
-
-function formatOpinionMarket(market: OpinionMarketDetail): BetsMarketDataForUI {
-    const isResolved = market.status === 4;
-
-    return {
-        id: `${market.topicId}`,
-        questionId: market.questionId,
-        conditionId: market.conditionId,
-        title: market.title,
-        image: market.thumbnailUrl,
-        volume: market.volume,
-        isResolved,
-        isClosed: false,
-        resolvedOutcomeId:
-            isResolved && market.resultPos
-                ? market.resultPos === market.yesPos
-                    ? 'yes'
-                    : market.resultPos === market.noPos
-                      ? 'no'
-                      : undefined
-                : undefined,
-        createTime: market.createTime * 1000,
-        outcomes: [
-            { id: 'yes', label: market.yesLabel || 'YES', price: market.yesMarketPrice || '0' },
-            { id: 'no', label: market.noLabel || 'NO', price: market.noMarketPrice || '0' },
-        ],
-    };
-}
-
-export function formatOpinionEvent(detail: OpinionMarketDetail): BetsEventDataForUI {
-    const markets = (detail.childList || []).map(formatOpinionMarket);
-
-    return {
-        id: detail.questionId,
-        title: detail.title,
-        image: detail.thumbnailUrl,
-        status: 'active',
-        description: detail.rules,
-        platform: PredictionPlatform.Opinion,
-        endTime: detail.cutoffTime * 1000,
-        volume: detail.volume,
-        isSingleEvent: markets.length === 0,
-        markets: markets.length ? sortMarkets(markets) : [formatOpinionMarket(detail)],
     };
 }

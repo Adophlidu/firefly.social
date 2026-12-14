@@ -27,9 +27,6 @@ msgstr "마켓 1개 확인 중"
 msgid "Refunded"
 msgstr "환불됨"
 
-msgid "Volume"
-msgstr "거래량"
-
 msgid "Updated todos"
 msgstr "할 일을 업데이트함"
 
@@ -170,9 +167,6 @@ msgstr "온체인 조회 {count}회를 완료함"
 
 msgid "View votes"
 msgstr "투표 보기"
-
-msgid "Opinion"
-msgstr "의견"
 
 msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 msgstr "사용자 이름은 소문자, 숫자, 하이픈(-)만 포함할 수 있으며 하이픈(-)으로 시작할 수 없습니다"
@@ -987,9 +981,6 @@ msgstr "스킬 모드"
 
 msgid "Output truncated"
 msgstr "출력이 잘림"
-
-msgid "Opinion Markets"
-msgstr "Opinion 마켓"
 
 msgid "Sign in with Lens"
 msgstr "Lens로 로그인"

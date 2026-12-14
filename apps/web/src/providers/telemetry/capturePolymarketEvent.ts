@@ -44,24 +44,6 @@ export function capturePolymarketEventOpenSuccess(
     });
 }
 
-// Opinion event open
-export function captureOpinionEventOpenSuccess(
-    eventSlug: string,
-    source?:
-        | 'for you'
-        | 'following'
-        | 'explore'
-        | 'search'
-        | 'predict profile detail'
-        | 'wallet profile'
-        | 'firefly wallet',
-) {
-    return TelemetryProvider.captureEventInSafe(EventId.OPINION_EVENT_OPEN_SUCCESS, {
-        event_slug: eventSlug,
-        source,
-    });
-}
-
 // Polymarket category view
 export function capturePolymarketCategoryView(categorySlug: string, categoryName: string) {
     return TelemetryProvider.captureEventInSafe(EventId.POLYMARKET_CATEGORY_VIEW, {
@@ -76,17 +58,6 @@ export function capturePolymarketEventTabClick(
     tab: 'Order book' | 'Positions' | 'Open order' | 'Top holders' | 'Trades' | 'Info' | 'Resolution' | 'Markets',
 ) {
     return TelemetryProvider.captureEventInSafe(EventId.POLYMARKET_EVENT_TAB_CLICK, {
-        event_slug: eventSlug,
-        tab,
-    });
-}
-
-// Opinion event tab click
-export function captureOpinionEventTabClick(
-    eventSlug: string,
-    tab: 'Top holders' | 'Trades' | 'Info' | 'Resolution' | 'Markets' | 'Positions' | 'Open order',
-) {
-    return TelemetryProvider.captureEventInSafe(EventId.OPINION_EVENT_TAB_CLICK, {
         event_slug: eventSlug,
         tab,
     });
@@ -170,65 +141,24 @@ export function capturePolymarketSearchEventClick(eventSlug: string, eventTitle:
     });
 }
 
-// Opinion profile positions event click
-export function captureOpinionProfilePositionsEventClick(parameters: {
-    target_opinion_name?: string;
-    target_proxy_wallet_address: string;
-    target_wallet_address?: string;
-    is_firefly_user: boolean;
-    target_firefly_account_id?: string;
-    event_slug: string;
-    market_title: string;
-    outcome_name: string;
-}) {
-    return TelemetryProvider.captureEventInSafe(EventId.OPINION_PROFILE_POSITIONS_EVENT_CLICK, parameters);
-}
-
-// Opinion profile trades event click
-export function captureOpinionProfileTradesEventClick(parameters: {
-    target_opinion_name?: string;
-    target_proxy_wallet_address: string;
-    target_wallet_address?: string;
-    is_firefly_user: boolean;
-    target_firefly_account_id?: string;
-    event_slug: string;
-    market_title: string;
-    outcome_name: string;
-}) {
-    return TelemetryProvider.captureEventInSafe(EventId.OPINION_PROFILE_TRADES_EVENT_CLICK, parameters);
-}
-
 // Legacy events - kept for backward compatibility, should use renamed versions above
 export function captureProfilePolymarketLinkClick() {
     return TelemetryProvider.captureEventInSafe(EventId.PROFILE_POLYMARKET_LINK_CLICK, {});
 }
 
-// Polymarket/Opinion profile click events with detailed parameters
+// Polymarket profile click events with detailed parameters
 
-interface BasePredictionProfileClickParams {
+interface PolymarketProfileClickParams {
     target_proxy_wallet_address: string;
     target_wallet_address?: string;
     is_firefly_user: boolean;
     target_firefly_account_id?: string;
-}
-
-interface PolymarketProfileClickParams extends BasePredictionProfileClickParams {
     target_polymarket_name?: string;
-}
-
-interface OpinionProfileClickParams extends BasePredictionProfileClickParams {
-    target_opinion_name?: string;
 }
 
 export function capturePolymarketProfileDetailClick(params: PolymarketProfileClickParams) {
     return runInSafeAsync(() => {
         return TelemetryProvider.captureEvent(EventId.PROFILE_WALLET_POLYMARKET_PROFILE_CLICK, params);
-    });
-}
-
-export function captureOpinionProfileDetailClick(params: OpinionProfileClickParams) {
-    return runInSafeAsync(() => {
-        return TelemetryProvider.captureEvent(EventId.PROFILE_WALLET_OPINION_PROFILE_CLICK, params);
     });
 }
 
@@ -314,18 +244,5 @@ export function capturePolymarketEventTradesProfileClick(
         event_slug: eventSlug,
         target_proxy_wallet_address: targetProxyWalletAddress,
         target_polymarket_name: targetPolymarketName,
-    });
-}
-
-// Opinion event trades profile click
-export function captureOpinionEventTradesProfileClick(
-    eventSlug: string,
-    targetProxyWalletAddress: string,
-    targetOpinionName?: string,
-) {
-    return TelemetryProvider.captureEventInSafe(EventId.OPINION_EVENT_TRADES_PROFILE_CLICK, {
-        event_slug: eventSlug,
-        target_proxy_wallet_address: targetProxyWalletAddress,
-        target_opinion_name: targetOpinionName,
     });
 }

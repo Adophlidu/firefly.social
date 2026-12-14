@@ -38,9 +38,7 @@ export const SportRecommendationsSidebarLoader = memo(function SportRecommendati
         enabled: isLoggedIn && !!resolvedId,
         staleTime: STALE_TIMES.MINUTE_5,
         placeholderData: keepPreviousData,
-        queryFn: resolvedId
-            ? () => getEventDetail(PredictionPlatform.Polymarket, { id: resolvedId, isMutil: false })
-            : skipToken,
+        queryFn: resolvedId ? () => getEventDetail(PredictionPlatform.Polymarket, { id: resolvedId }) : skipToken,
     });
 
     const sportData = detail?.sportData;

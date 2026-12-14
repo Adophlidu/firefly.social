@@ -24,10 +24,7 @@ import { usePolymarketOrderCancelledSubscriber } from '#/hooks/usePolymarketOrde
 import { getAccountMarketPositions } from '#/providers/firefly/prediction/getAccountMarketPositions.js';
 import { getPredictionOpenOrders } from '#/providers/prediction/getPredictionOpenOrders.js';
 import { MarketsAccountTabType } from '#/providers/prediction/polymarket/constants.js';
-import {
-    captureOpinionEventTabClick,
-    capturePolymarketEventTabClick,
-} from '#/providers/telemetry/capturePolymarketEvent.js';
+import { capturePolymarketEventTabClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 interface PredictionMarketsAccountTabProps {
@@ -111,10 +108,8 @@ export const PredictionMarketsAccountTab = memo<PredictionMarketsAccountTabProps
             const tabName = tab === MarketsAccountTabType.Positions ? 'Positions' : 'Open order';
             const slug = eventSlug || event?.id;
             if (!slug) return;
-            if (platform === 'polymarket') {
+            if (platform === PredictionPlatform.Polymarket) {
                 capturePolymarketEventTabClick(slug, tabName);
-            } else if (platform === 'opinion') {
-                captureOpinionEventTabClick(slug, tabName);
             }
         },
         [eventSlug, event?.id, platform],

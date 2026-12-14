@@ -6,7 +6,6 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
-import { isZero } from '@dimensiondev/web3/numbers';
 import { Trans } from '@lingui/react/macro';
 import { first, sumBy } from 'lodash-es';
 import { memo, use, useCallback } from 'react';
@@ -17,7 +16,6 @@ import { PredictionMarketBuyButtons } from '#/components/Prediction/PredictionMa
 import { PLATFORMS_SUPPORTING_ORDER_BOOK } from '#/constants/bets.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { bedStead } from '#/fonts/bedStead/index.js';
-import { toFixedTrimmed } from '#/helpers/polymarket.js';
 import { useToggleMarkets } from '#/hooks/prediction/useToggleMarkets.js';
 import { capturePolymarketEventMarketClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';
@@ -81,7 +79,6 @@ export const PredictionMarketList = memo(function PredictionMarketList({
     return (
         <div className="mt-6 space-y-6 px-4">
             {displayedMarkets.map((market) => {
-                const isZeroPrice = market.outcomes.every((outcome) => isZero(outcome.price));
                 const totalPrice = sumBy(market.outcomes, (outcome) =>
                     Number.isNaN(+outcome.price) ? 0 : +outcome.price,
                 );
@@ -134,37 +131,6 @@ export const PredictionMarketList = memo(function PredictionMarketList({
                                 >{`${yesPercent < 1 ? '<1' : Math.round(yesPercent)}%`}</span>
                             )}
                         </ClickableButton>
-                        {!market.isResolved && platform !== PredictionPlatform.Polymarket ? (
-                            <div>
-                                <div className="flex justify-between">
-                                    {market.outcomes.map((outcome, i) => {
-                                        return (
-                                            <span
-                                                key={outcome.id}
-                                                className={cn(
-                                                    'text-sm font-semibold',
-                                                    i === 0 ? 'text-success' : 'text-danger',
-                                                    bedStead.className,
-                                                )}
-                                            >{`${outcome.label} ${toFixedTrimmed(+outcome.price * 100, 2)}¢`}</span>
-                                        );
-                                    })}
-                                </div>
-                                {!isZeroPrice ? (
-                                    <div className="mt-1 flex gap-1">
-                                        {market.outcomes.map((outcome, i) => {
-                                            return (
-                                                <div
-                                                    key={outcome.id}
-                                                    style={{ flex: outcome.price }}
-                                                    className={cn('h-1', i === 0 ? 'bg-success' : 'bg-danger')}
-                                                />
-                                            );
-                                        })}
-                                    </div>
-                                ) : null}
-                            </div>
-                        ) : null}
                         {actionEnabled && platform === PredictionPlatform.Polymarket ? (
                             <PredictionMarketBuyButtons
                                 showPrice

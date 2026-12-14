@@ -8,7 +8,6 @@ import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
 vi.mock('#/providers/firefly/prediction/getBetsTopHolders.js', () => ({
     getPolymarketBetsTopHolders: vi.fn(),
-    getOpinionBetsTopHolders: vi.fn(),
 }));
 
 const market: BetsMarketDataForUI = {

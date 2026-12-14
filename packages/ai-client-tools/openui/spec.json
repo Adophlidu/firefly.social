@@ -162,11 +162,11 @@
             "description": "Perpetual market card: price, funding, open interest."
         },
         "PredictionEvent": {
-            "signature": "PredictionEvent(platform: \"polymarket\" | \"opinion\", id: string, multi?: boolean)",
+            "signature": "PredictionEvent(platform: \"polymarket\", id: string, multi?: boolean)",
             "description": "Prediction market event card: question, outcomes and odds."
         },
         "PredictionTrader": {
-            "signature": "PredictionTrader(platform: \"polymarket\" | \"opinion\", address: string)",
+            "signature": "PredictionTrader(platform: \"polymarket\", address: string)",
             "description": "Prediction market trader card: profit, volume, rank."
         },
         "ArticleCard": {
@@ -992,8 +992,7 @@
                     "platform": {
                         "type": "string",
                         "enum": [
-                            "polymarket",
-                            "opinion"
+                            "polymarket"
                         ]
                     },
                     "id": {
@@ -1016,8 +1015,7 @@
                     "platform": {
                         "type": "string",
                         "enum": [
-                            "polymarket",
-                            "opinion"
+                            "polymarket"
                         ]
                     },
                     "address": {

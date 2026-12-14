@@ -17,7 +17,6 @@ describe('resolveSignedOutPromo', () => {
         ['/article/abc', 'article', true, true],
         ['/polymarket/profile/0xabc', 'wallet-profile', true, false],
         ['/perps/profile/0xabc', 'wallet-profile', true, false],
-        ['/opinion/event/1', 'prediction-event', false, false],
         ['/token/hyperliquid/BTC', 'token', false, false],
         ['/tx/1/0xabc', 'tx', false, false],
         ['/profile/farcaster/dwr', 'profile', false, true],

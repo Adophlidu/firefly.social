@@ -6,14 +6,11 @@ import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { getPredictionPositionList, mapV2ToUI } from '#/services/getPredictionPositionList.js';
 import type { PolymarketPositionV2Data } from '#/providers/types/Firefly.js';
 
-const { getCurrentPositionsMock, getRedeemablePositionsMock, getClosedPositionsMock, getHistoryListMock } = vi.hoisted(
-    () => ({
-        getCurrentPositionsMock: vi.fn(),
-        getRedeemablePositionsMock: vi.fn(),
-        getClosedPositionsMock: vi.fn(),
-        getHistoryListMock: vi.fn(),
-    }),
-);
+const { getCurrentPositionsMock, getRedeemablePositionsMock, getClosedPositionsMock } = vi.hoisted(() => ({
+    getCurrentPositionsMock: vi.fn(),
+    getRedeemablePositionsMock: vi.fn(),
+    getClosedPositionsMock: vi.fn(),
+}));
 
 vi.mock('#/providers/firefly/prediction/getCurrentPositions.js', () => ({
     getCurrentPositions: getCurrentPositionsMock,
@@ -23,10 +20,6 @@ vi.mock('#/providers/firefly/prediction/getRedeemablePositions.js', () => ({
 }));
 vi.mock('#/providers/firefly/prediction/getClosedPositions.js', () => ({
     getClosedPositions: getClosedPositionsMock,
-}));
-// Not under test here, but mocked so importing the module under test stays side-effect free.
-vi.mock('#/providers/firefly/prediction/getPredictionHistoryList.js', () => ({
-    getPredictionHistoryList: getHistoryListMock,
 }));
 
 const ADDRESS = '0xf5335e5dd5B30772c2D7CA53065cb9670cdc455b';

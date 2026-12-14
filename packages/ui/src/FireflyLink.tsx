@@ -41,7 +41,6 @@ const SOCIAL_SOURCE: Record<FireflyLinkSocialSource, SocialSource> = {
 
 const PREDICTION_PLATFORM: Record<FireflyLinkPredictionPlatform, PredictionPlatform> = {
     polymarket: PredictionPlatform.Polymarket,
-    opinion: PredictionPlatform.Opinion,
 };
 
 /** People, wallets and coins are round; events, clubs and articles are rounded squares. */

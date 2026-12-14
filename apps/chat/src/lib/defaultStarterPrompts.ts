@@ -292,13 +292,6 @@ export const DEFAULT_STARTER_PROMPTS: readonly StarterPromptDescriptor[] = [
         prompt: msg`Which traders have made the most on Polymarket this month?`,
     },
     {
-        id: 'opinion-markets',
-        icon: 'opinion',
-        title: msg`Explore Opinion markets`,
-        description: msg`What's trading on Opinion now, with one market up close.`,
-        prompt: msg`What markets are trading on Opinion right now? Pick one and show me the details.`,
-    },
-    {
         id: 'firefly-sports-markets',
         icon: 'football',
         title: msg`Sports prediction markets`,

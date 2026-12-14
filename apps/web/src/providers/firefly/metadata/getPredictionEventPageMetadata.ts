@@ -11,21 +11,19 @@ import { getEventDetail } from '#/providers/firefly/prediction/getEventDetail.js
 
 export async function getPredictionEventPageMetadata({
     id,
-    isMutil,
     locale,
     platform,
     pathname,
     type,
 }: {
     id: string;
-    isMutil: boolean;
     locale?: string;
     platform: PredictionPlatform;
     pathname: string;
     type?: string;
 }): Promise<Metadata> {
     const resolvedLocale = locale ? resolveLocale(locale) : undefined;
-    const event = await runInSafeAsync(() => getEventDetail(platform, { id, isMutil, locale: resolvedLocale }));
+    const event = await runInSafeAsync(() => getEventDetail(platform, { id, locale: resolvedLocale }));
 
     if (event) {
         return createPredictionEventMetadataFromEvent(event, pathname, platform, id, type);

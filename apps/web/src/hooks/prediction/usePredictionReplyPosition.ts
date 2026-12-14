@@ -66,7 +66,6 @@ export function usePredictionReplyPosition({
             getPredictionPositionList(PredictionPlatform.Polymarket, {
                 address: proxyAddress,
                 eventId: batchEventIds.join(','),
-                isProxyAddress: true,
                 positionType: 'current',
             }),
         staleTime: STALE_TIMES.MINUTE_5,

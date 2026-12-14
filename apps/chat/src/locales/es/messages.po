@@ -26,9 +26,6 @@ msgstr[1] "# votos"
 msgid "Checking 1 market"
 msgstr "Consultando 1 mercado"
 
-msgid "Volume"
-msgstr "Volumen"
-
 msgid "Updated todos"
 msgstr "Tareas actualizadas"
 
@@ -219,9 +216,6 @@ msgstr "Ver votos"
 msgid "What it does, who backs it and who builds it."
 msgstr "Qué hace, quién lo respalda y quién lo construye."
 
-msgid "Opinion"
-msgstr "Opinión"
-
 msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 msgstr "Nombre de usuario solo puede contener letras minúsculas, números y -, y no debe empezar con -"
 
@@ -278,9 +272,6 @@ msgid "# cast"
 msgid_plural "# casts"
 msgstr[0] "# Cast"
 msgstr[1] "# Casts"
-
-msgid "Explore Opinion markets"
-msgstr "Explora los mercados de Opinion"
 
 msgid "BTC New Addresses"
 msgstr "Direcciones nuevas de BTC"
@@ -636,9 +627,6 @@ msgstr "Velocidad y calidad"
 
 msgid "Every chain's TVL and its share of the total."
 msgstr "El TVL de cada cadena y su participación en el total."
-
-msgid "What markets are trading on Opinion right now? Pick one and show me the details."
-msgstr "¿Qué mercados se están negociando en Opinion ahora mismo? Elige uno y muéstrame los detalles."
 
 msgid "See what vitalik.eth holds and has been doing onchain."
 msgstr "Mira qué tiene vitalik.eth y qué ha hecho onchain."
@@ -1104,9 +1092,6 @@ msgstr "Leer las últimas noticias de Web3"
 msgid "Ends {endLabel}"
 msgstr "Finaliza {endLabel}"
 
-msgid "What's trading on Opinion now, with one market up close."
-msgstr "Lo que se negocia en Opinion ahora, con un mercado en detalle."
-
 msgid "What's the price of PEPE right now?"
 msgstr "¿Cuál es el precio de PEPE ahora mismo?"
 
@@ -1205,9 +1190,6 @@ msgstr "Abrir {0}"
 
 msgid "Output truncated"
 msgstr "Salida truncada"
-
-msgid "Opinion Markets"
-msgstr "Mercados de Opinion"
 
 msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
 msgstr "Explora lo que está pasando on-chain. Conecta, colabora y haz crecer tu influencia."

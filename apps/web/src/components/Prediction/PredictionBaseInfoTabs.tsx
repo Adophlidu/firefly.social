@@ -10,10 +10,7 @@ import { TakesFilterButton } from '#/components/Takes/TakesFilterButton.js';
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { BetsEventInfoTab, useBetsEventInfoTab } from '#/hooks/prediction/useBetsEventInfoTab.js';
-import {
-    captureOpinionEventTabClick,
-    capturePolymarketEventTabClick,
-} from '#/providers/telemetry/capturePolymarketEvent.js';
+import { capturePolymarketEventTabClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 
 const tabs = [
     { value: BetsEventInfoTab.Takes, label: <Trans>Takes</Trans> },
@@ -49,7 +46,6 @@ export const PredictionBaseInfoTabs = memo<PredictionBaseInfoTabsProps>(function
     eventSlug,
 }) {
     const { platform } = useContext(PredictionContext);
-    // Comments tab is Polymarket-only (not Opinion), for every event with a slug.
     const showTakes = FEATURE_FLAGS.takes && platform === PredictionPlatform.Polymarket && !!eventSlug;
     const [tab, setTab] = useBetsEventInfoTab(showResolution, showTakes);
 
@@ -60,10 +56,8 @@ export const PredictionBaseInfoTabs = memo<PredictionBaseInfoTabsProps>(function
         const tabName = tabNameMap[newTab];
         if (!tabName) return;
 
-        if (platform === 'polymarket') {
+        if (platform === PredictionPlatform.Polymarket) {
             capturePolymarketEventTabClick(eventSlug, tabName);
-        } else if (platform === 'opinion') {
-            captureOpinionEventTabClick(eventSlug, tabName);
         }
     };
 

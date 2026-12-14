@@ -8,7 +8,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
-import { compact, first, isUndefined } from 'lodash-es';
+import { first, isUndefined } from 'lodash-es';
 import { useState } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -23,10 +23,7 @@ import { Image } from '#/esm/Image.js';
 import type { PolymarketShareIdentity } from '#/helpers/polymarketShareImage.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
-import {
-    captureOpinionProfilePositionsEventClick,
-    capturePolymarketProfilePositionsEventClick,
-} from '#/providers/telemetry/capturePolymarketEvent.js';
+import { capturePolymarketProfilePositionsEventClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 import type { PredictionPositionDataForUI } from '#/types/prediction.js';
 
 interface PredictionPositionItemProps {
@@ -39,7 +36,6 @@ interface PredictionPositionItemProps {
         address: string;
         proxyAddress?: string;
         polymarketName?: string;
-        opinionName?: string;
         isFireflyUser?: boolean;
         fireflyAccountId?: string;
     };
@@ -51,12 +47,6 @@ function resolveEventUrl(platform: PredictionPlatform, positionData: PredictionP
             const eventSlug = first(positionData.event_slugs) || positionData.marketSlug;
             return eventSlug ? RouteResolver.betsEventDetail(PredictionPlatform.Polymarket, eventSlug) : undefined;
         }
-        case PredictionPlatform.Opinion:
-            return positionData.topicId
-                ? RouteResolver.betsEventDetail(PredictionPlatform.Opinion, positionData.topicId.toString(), {
-                      multiple: Boolean(positionData.is_mutil),
-                  })
-                : undefined;
         default:
             safeUnreachable(platform);
             return;
@@ -95,10 +85,7 @@ export function PredictionPositionItem({
         if (sharePayload) setShareSheetOpen(true);
     });
 
-    const displayTitle =
-        platform === PredictionPlatform.Opinion
-            ? compact([position.parent_title, position.title]).join(' - ')
-            : position.title;
+    const displayTitle = position.title;
     if (isUndefined(displayTitle)) return null;
 
     const isGreen = position.outcomeIndex === 0 || ['yes', 'up'].includes(position.vote_status.toLowerCase());
@@ -136,17 +123,10 @@ export function PredictionPositionItem({
             outcome_name: position.vote_status,
         };
 
-        if (platform === PredictionPlatform.Polymarket) {
-            capturePolymarketProfilePositionsEventClick({
-                ...baseParams,
-                target_polymarket_name: targetProfileInfo.polymarketName,
-            });
-        } else if (platform === PredictionPlatform.Opinion) {
-            captureOpinionProfilePositionsEventClick({
-                ...baseParams,
-                target_opinion_name: targetProfileInfo.opinionName,
-            });
-        }
+        capturePolymarketProfilePositionsEventClick({
+            ...baseParams,
+            target_polymarket_name: targetProfileInfo.polymarketName,
+        });
     };
 
     if (position.is_closed) {

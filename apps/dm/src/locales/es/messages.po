@@ -28,9 +28,6 @@ msgstr "Consultando 1 mercado"
 msgid "Refunded"
 msgstr "Reembolsado"
 
-msgid "Volume"
-msgstr "Volumen"
-
 msgid "Updated todos"
 msgstr "Tareas actualizadas"
 
@@ -172,9 +169,6 @@ msgstr "Consultó {count} datos on-chain"
 
 msgid "View votes"
 msgstr "Ver votos"
-
-msgid "Opinion"
-msgstr "Opinión"
 
 msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 msgstr "Nombre de usuario solo puede contener letras minúsculas, números y -, y no debe empezar con -"
@@ -995,9 +989,6 @@ msgstr "Modo de la habilidad"
 
 msgid "Output truncated"
 msgstr "Salida truncada"
-
-msgid "Opinion Markets"
-msgstr "Mercados de Opinion"
 
 msgid "Sign in with Lens"
 msgstr "Iniciar sesión con Lens"

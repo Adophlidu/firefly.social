@@ -278,7 +278,7 @@ export const BetItem = memo(function BetItem({
                                                     {winningOutcome}
                                                 </span>
                                             </div>
-                                        ) : platform !== PredictionPlatform.Opinion ? (
+                                        ) : (
                                             <div className="flex w-full min-w-0 shrink-0 gap-2 md:w-auto">
                                                 <PredictionOutcomeButton
                                                     className={cn(
@@ -305,12 +305,12 @@ export const BetItem = memo(function BetItem({
                                                     </PredictionOutcomeButton>
                                                 ) : null}
                                             </div>
-                                        ) : null}
+                                        )}
                                     </div>
                                 );
                             })}
                         </div>
-                    ) : !resolvedOutcome && platform !== PredictionPlatform.Opinion ? (
+                    ) : !resolvedOutcome ? (
                         // A settled single market shows its result under the title, so only an
                         // open one gets the buy buttons.
                         <div className="flex min-w-0 gap-2">

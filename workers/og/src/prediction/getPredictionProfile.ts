@@ -2,7 +2,6 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import { FIREFLY_STAMP_DEV_URL, FIREFLY_STAMP_URL } from '@dimensiondev/workers-shared/constants/metadata.js';
 import { fetchJson } from '@dimensiondev/workers-shared/helpers/fetchJson.js';
-import { first } from '@dimensiondev/workers-shared/helpers/first.js';
 import { resolveFireflyRootUrl } from '@dimensiondev/workers-shared/helpers/resolveFireflyRootUrl.js';
 import { safeUnreachable } from '@dimensiondev/workers-shared/helpers/unreachable.js';
 import { urlcat } from '@dimensiondev/workers-shared/helpers/urlcat.js';
@@ -42,31 +41,10 @@ async function getPolyMarketProfile(address: string, c: Context) {
     return portfolio;
 }
 
-async function getOpinionMarketProfile(address: string, c: Context) {
-    const url = urlcat(resolveFireflyRootUrl(c), '/v1/bets/portfolio');
-    const response = await fetchJson<FireflyResponse<{ result: BetPortfolioItem[] }>>(url, {
-        method: 'POST',
-        context: c,
-        body: JSON.stringify({
-            wallet: [address],
-            is_proxy: false,
-            platform: PredictionPlatform.Opinion,
-        }),
-    });
-
-    const data = resolveFireflyResponseData(response);
-
-    const profile = first(data.result);
-
-    return profile || null;
-}
-
 export async function getPredictionProfile(platform: PredictionPlatform, address: string, c: Context) {
     switch (platform) {
         case PredictionPlatform.Polymarket:
             return getPolyMarketProfile(address, c);
-        case PredictionPlatform.Opinion:
-            return getOpinionMarketProfile(address, c);
         default:
             safeUnreachable(platform);
             return null;

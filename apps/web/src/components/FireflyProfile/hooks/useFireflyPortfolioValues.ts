@@ -93,7 +93,7 @@ export function fireflyProfilePredictionQueryOptions(proxy: string | null) {
         queryKey: ['prediction', 'profile-detail', PREDICTION_PLATFORM, proxy],
         enabled: !!proxy,
         staleTime: STALE_TIMES.MINUTE_1,
-        queryFn: async () => (await fetchPredictionProfile(proxy!, PREDICTION_PLATFORM, true)) ?? null,
+        queryFn: async () => (await fetchPredictionProfile(proxy!, PREDICTION_PLATFORM)) ?? null,
     });
 }
 

@@ -135,9 +135,6 @@ import { Tooltip } from 'recharts';
                             <Swatch label="Polymarket">
                                 <PredictionPlatformIcon platform={PredictionPlatform.Polymarket} size={24} />
                             </Swatch>
-                            <Swatch label="Opinion">
-                                <PredictionPlatformIcon platform={PredictionPlatform.Opinion} size={24} />
-                            </Swatch>
                         </>
                     ),
                     usage: `import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
@@ -253,9 +250,6 @@ import { Tooltip } from 'recharts';
                         <>
                             <Swatch label="Polymarket">
                                 <PredictionPlatformName platform={PredictionPlatform.Polymarket} />
-                            </Swatch>
-                            <Swatch label="Opinion">
-                                <PredictionPlatformName platform={PredictionPlatform.Opinion} />
                             </Swatch>
                         </>
                     ),

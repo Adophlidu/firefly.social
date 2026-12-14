@@ -3,11 +3,7 @@ import type { PolymarketHolder } from '@dimensiondev/polymarket/types';
 import { createIndicator, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 
-import {
-    getOpinionBetsTopHolders,
-    getPolymarketBetsTopHolders,
-} from '#/providers/firefly/prediction/getBetsTopHolders.js';
-import type { OpinionHolder } from '#/providers/types/Firefly.js';
+import { getPolymarketBetsTopHolders } from '#/providers/firefly/prediction/getBetsTopHolders.js';
 import type { BetsMarketDataForUI, BetsMarketOutcome, BetsTopHolderForUI } from '#/types/prediction.js';
 
 interface Options {
@@ -25,14 +21,6 @@ function formatPolymarketHolders(holder: PolymarketHolder): BetsTopHolderForUI {
         shares: holder.amount,
         name: (isPlaceholderName ? '' : holder.name) || holder.pseudonym || undefined,
         avatar: holder.profileImageOptimized || holder.profileImage,
-    };
-}
-function formatOpinionHolder(holder: OpinionHolder): BetsTopHolderForUI {
-    return {
-        wallet: holder.proxy || holder.walletAddress,
-        shares: Number(holder.sharesAmount),
-        name: holder.userName,
-        avatar: holder.avatar,
     };
 }
 
@@ -60,23 +48,6 @@ export async function getBetsMarketTopHolders(
                 );
                 return { outcome: x, holders };
             });
-        }
-        case PredictionPlatform.Opinion: {
-            const data = await Promise.all(
-                market.outcomes.map(async (outcome) =>
-                    getOpinionBetsTopHolders({
-                        id: market.id,
-                        outcome: outcome.id,
-                        limit: 20,
-                        indicator,
-                        signal,
-                    }),
-                ),
-            );
-            return market.outcomes.map((x, i) => ({
-                outcome: x,
-                holders: (data[i]?.data || []).map(formatOpinionHolder),
-            }));
         }
         default:
             unreachable(platform);

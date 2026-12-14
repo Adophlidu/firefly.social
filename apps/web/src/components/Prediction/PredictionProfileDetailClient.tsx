@@ -17,7 +17,7 @@ interface Props {
 const PredictionProfileDetailQuery = memo(function PredictionProfileDetailQuery({ address, platform }: Props) {
     const { data: predictionProfile } = useSuspenseQuery({
         queryKey: ['prediction', 'profile-detail', platform, address],
-        queryFn: async () => (await fetchPredictionProfile(address, platform, true)) ?? null,
+        queryFn: async () => (await fetchPredictionProfile(address, platform)) ?? null,
     });
 
     if (!predictionProfile) notFound();

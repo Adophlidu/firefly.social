@@ -2,7 +2,7 @@
 
 export type FireflyLinkSocialSource = 'farcaster' | 'lens' | 'x' | 'bsky';
 export type FireflyLinkClubSource = Exclude<FireflyLinkSocialSource, 'x'>;
-export type FireflyLinkPredictionPlatform = 'polymarket' | 'opinion';
+export type FireflyLinkPredictionPlatform = 'polymarket';
 type FireflyLinkSearchType = 'users' | 'posts' | 'tokens' | 'prediction' | 'clubs';
 
 export type FireflyLinkTarget =
@@ -104,8 +104,7 @@ export function parseFireflyLinkUrl(href: string): FireflyLinkTarget | null {
             if (!source || !isId(third)) return null;
             return { kind: 'profile', source, handle: third.replace(/^@/, '') };
         }
-        case 'polymarket':
-        case 'opinion': {
+        case 'polymarket': {
             if (count !== 3 || !isId(third)) return null;
             if (second === 'event') {
                 return {
@@ -236,7 +235,6 @@ const PLATFORM_NAMES: Record<FireflyLinkSocialSource | FireflyLinkPredictionPlat
     x: 'X',
     bsky: 'Bluesky',
     polymarket: 'Polymarket',
-    opinion: 'Opinion',
 };
 
 export function fireflyLinkPlatformName(platform: FireflyLinkSocialSource | FireflyLinkPredictionPlatform): string {

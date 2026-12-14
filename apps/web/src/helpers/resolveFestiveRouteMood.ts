@@ -18,7 +18,6 @@ const CALM_ROUTES = [
     '/perps', // perps trader profiles: PnL charts, positions
     '/token', // token pages: kline and swap
     '/polymarket', // prediction market detail and trader profiles
-    '/opinion', // Opinion market detail and profiles
     '/predictions', // prediction market lists, categories, leaderboard
     '/explore/prediction', // explore: prediction market odds
     '/explore/tokens', // explore: token prices

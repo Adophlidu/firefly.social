@@ -26,16 +26,6 @@ const POLYMARKET_DOWN: PredictionTraderCardData = {
     positionsTraded: 57,
 };
 
-const OPINION: PredictionTraderCardData = {
-    platform: 'opinion',
-    name: 'Opinion Whale',
-    avatar: 'https://media.firefly.land/opinion/whale.png',
-    address: '0x1234…abcd',
-    pnlUsd: 1_200,
-    volumeUsd: 2_100_000,
-    href: `https://firefly.social/opinion/profile/${ADDR}`,
-};
-
 export const PredictionTraderPolymarketDemo = memo(function PredictionTraderPolymarketDemo() {
     return (
         <div className="w-full max-w-lg">
@@ -48,14 +38,6 @@ export const PredictionTraderDownDemo = memo(function PredictionTraderDownDemo()
     return (
         <div className="w-full max-w-lg">
             <PredictionTraderCard target={{ platform: 'polymarket', address: ADDR }} data={POLYMARKET_DOWN} />
-        </div>
-    );
-});
-
-export const PredictionTraderOpinionDemo = memo(function PredictionTraderOpinionDemo() {
-    return (
-        <div className="w-full max-w-lg">
-            <PredictionTraderCard target={{ platform: 'opinion', address: ADDR }} data={OPINION} />
         </div>
     );
 });

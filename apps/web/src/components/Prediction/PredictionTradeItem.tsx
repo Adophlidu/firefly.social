@@ -8,7 +8,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { rightShift } from '@dimensiondev/web3/numbers';
 import { Plural, Trans } from '@lingui/react/macro';
-import { compact, first } from 'lodash-es';
+import { first } from 'lodash-es';
 import type { HTMLProps } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -16,10 +16,7 @@ import { PredictionTime } from '#/components/Prediction/PredictionTime.js';
 import { Image } from '#/esm/Image.js';
 import { toFixedTrimmed } from '#/helpers/polymarket.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
-import {
-    captureOpinionProfileTradesEventClick,
-    capturePolymarketProfileTradesEventClick,
-} from '#/providers/telemetry/capturePolymarketEvent.js';
+import { capturePolymarketProfileTradesEventClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 interface PredictionTradeItemProps extends HTMLProps<HTMLDivElement> {
@@ -29,7 +26,6 @@ interface PredictionTradeItemProps extends HTMLProps<HTMLDivElement> {
         address: string;
         proxyAddress?: string;
         polymarketName?: string;
-        opinionName?: string;
         isFireflyUser?: boolean;
         fireflyAccountId?: string;
     };
@@ -60,19 +56,8 @@ function BetsTradeType({ type, onlyIcon = false, className }: BetsTradeTypeProps
 
 export function PredictionTradeItem({ trade, platform, className, targetProfileInfo }: PredictionTradeItemProps) {
     const isGreen = trade.outcomeIndex === 0;
-    const displayTitle =
-        platform === PredictionPlatform.Opinion ? compact([trade.parent_title, trade.title]).join(' - ') : trade.title;
-    const eventUrl = trade.topicId
-        ? RouteResolver.betsEventDetail(
-              platform,
-              trade.topicId,
-              platform === PredictionPlatform.Opinion
-                  ? {
-                        multiple: Boolean(trade.isMutil),
-                    }
-                  : undefined,
-          )
-        : trade.url;
+    const displayTitle = trade.title;
+    const eventUrl = trade.topicId ? RouteResolver.betsEventDetail(platform, trade.topicId) : trade.url;
     const eventImage = trade.image || first(trade.rawData?.events)?.image;
 
     const handleEventClick = () => {
@@ -88,17 +73,10 @@ export function PredictionTradeItem({ trade, platform, className, targetProfileI
             outcome_name: trade.outcome?.toString() || '',
         };
 
-        if (platform === PredictionPlatform.Polymarket) {
-            capturePolymarketProfileTradesEventClick({
-                ...baseParams,
-                target_polymarket_name: targetProfileInfo.polymarketName,
-            });
-        } else if (platform === PredictionPlatform.Opinion) {
-            captureOpinionProfileTradesEventClick({
-                ...baseParams,
-                target_opinion_name: targetProfileInfo.opinionName,
-            });
-        }
+        capturePolymarketProfileTradesEventClick({
+            ...baseParams,
+            target_polymarket_name: targetProfileInfo.polymarketName,
+        });
     };
 
     return (

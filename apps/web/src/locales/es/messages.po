@@ -790,9 +790,6 @@ msgstr "KYC falso."
 msgid "Requested from <0>{0}</0>"
 msgstr "Solicitado desde <0>{0}</0>"
 
-msgid "Opinion"
-msgstr "Opinión"
-
 msgid "Draw"
 msgstr "Empate"
 
@@ -2420,9 +2417,6 @@ msgstr "PUBLICAR"
 
 msgid "No scheduled posts"
 msgstr "No hay publicaciones programadas"
-
-msgid "No opinion profile found."
-msgstr "No se encontró perfil de opinión."
 
 msgid "Wallet Transactions"
 msgstr "Transacciones de wallet"
@@ -4554,9 +4548,6 @@ msgstr "Salida truncada"
 
 msgid "Goals"
 msgstr "Goles"
-
-msgid "Opinion Markets"
-msgstr "Mercados de Opinion"
 
 msgid "Sign in with Lens"
 msgstr "Iniciar sesión con Lens"
@@ -7493,9 +7484,6 @@ msgstr "Archivos de la habilidad"
 msgid "Most Kills"
 msgstr "Más muertes"
 
-msgid "Volume Traded"
-msgstr "Volumen Negociado"
-
 msgid "How replies are laid out. Applies from your next message."
 msgstr "Cómo se presentan las respuestas. Se aplica a partir de tu próximo mensaje."
 
@@ -8452,9 +8440,6 @@ msgstr "La biografía debe tener al menos {extra} caracteres"
 msgid "Edit size"
 msgstr "Editar cantidad"
 
-msgid "No opinion event found."
-msgstr "No se encontró evento de opinión."
-
 msgid "Fear and Greed"
 msgstr "Miedo y avaricia"
 
@@ -8503,9 +8488,6 @@ msgstr "Dejaste de seguir a /{0} en {sourceName}"
 
 msgid "Enter code here"
 msgstr "Introduce aquí el código"
-
-msgid "End Date"
-msgstr "Fecha de finalización"
 
 msgid "Continue only if you just chose Telegram on Firefly to sign in. If someone sent you this link, cancel."
 msgstr "Continúa solo si acabas de elegir Telegram en Firefly para iniciar sesión. Si alguien te envió este enlace, cancela."

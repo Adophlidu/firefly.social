@@ -28,9 +28,6 @@ msgstr "Checking 1 market"
 msgid "Refunded"
 msgstr "Refunded"
 
-msgid "Volume"
-msgstr "Volume"
-
 msgid "Updated todos"
 msgstr "Updated todos"
 
@@ -172,9 +169,6 @@ msgstr "Made {count} on-chain lookups"
 
 msgid "View votes"
 msgstr "View votes"
-
-msgid "Opinion"
-msgstr "Opinion"
 
 msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 msgstr "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
@@ -995,9 +989,6 @@ msgstr "Skill Mode"
 
 msgid "Output truncated"
 msgstr "Output truncated"
-
-msgid "Opinion Markets"
-msgstr "Opinion Markets"
 
 msgid "Sign in with Lens"
 msgstr "Sign in with Lens"

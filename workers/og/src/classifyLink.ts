@@ -108,7 +108,7 @@ export async function classifyLink(
             }),
             createCachedAttempt(
                 'prediction',
-                1,
+                2,
                 async () => {
                     const result = await getPredictionFromUrl(url, c);
                     if (!result) return null;

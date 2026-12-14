@@ -10,8 +10,6 @@ export function PredictionPlatformName({ platform }: PredictionPlatformNameProps
     switch (platform) {
         case PredictionPlatform.Polymarket:
             return <Trans>Polymarket</Trans>;
-        case PredictionPlatform.Opinion:
-            return <Trans>Opinion</Trans>;
         default:
             safeUnreachable(platform);
             return null;

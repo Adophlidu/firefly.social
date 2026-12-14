@@ -24,9 +24,6 @@ msgstr[0] "# 票"
 msgid "Checking 1 market"
 msgstr "正在查看 1 個市場"
 
-msgid "Volume"
-msgstr "交易量"
-
 msgid "Updated todos"
 msgstr "已更新待辦"
 
@@ -216,9 +213,6 @@ msgstr "查看投票"
 msgid "What it does, who backs it and who builds it."
 msgstr "項目做什麼、誰投資、誰在做。"
 
-msgid "Opinion"
-msgstr "Opinion"
-
 msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 msgstr "使用者名稱只能包含小寫字母、數字和連字號 (-)，且不能以連字號開頭"
 
@@ -273,9 +267,6 @@ msgstr "使用者名稱必須以字母或數字開頭，中間僅允許使用下
 msgid "# cast"
 msgid_plural "# casts"
 msgstr[0] "# 則 Cast"
-
-msgid "Explore Opinion markets"
-msgstr "逛逛 Opinion 市場"
 
 msgid "BTC New Addresses"
 msgstr "BTC 新增地址"
@@ -631,9 +622,6 @@ msgstr "速度與品質兼顧"
 
 msgid "Every chain's TVL and its share of the total."
 msgstr "各條鏈的 TVL 及其佔比。"
-
-msgid "What markets are trading on Opinion right now? Pick one and show me the details."
-msgstr "Opinion 上最近有哪些市場在交易？挑一個看詳情。"
 
 msgid "See what vitalik.eth holds and has been doing onchain."
 msgstr "看看 vitalik.eth 持有什麼、最近在鏈上做了什麼。"
@@ -1097,9 +1085,6 @@ msgstr "閱讀最新 Web3 新聞"
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 截止"
 
-msgid "What's trading on Opinion now, with one market up close."
-msgstr "Opinion 上正在交易的市場，挑一個看詳情。"
-
 msgid "What's the price of PEPE right now?"
 msgstr "PEPE 現在多少錢？"
 
@@ -1196,9 +1181,6 @@ msgstr "開啟 {0}"
 
 msgid "Output truncated"
 msgstr "輸出已截斷"
-
-msgid "Opinion Markets"
-msgstr "Opinion 市場"
 
 msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
 msgstr "探索鏈上正在發生的事。連接、協作，擴大影響力。"

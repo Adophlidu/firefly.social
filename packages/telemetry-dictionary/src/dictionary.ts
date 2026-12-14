@@ -352,20 +352,15 @@ export const telemetryEventDictionary: readonly TelemetryEventDefinition[] = [
     // GA4 keeps 40 characters. The previous name was 41, so BigQuery stored it as "...succes".
     { name: 'polymarket_event_add_to_favorite_success', platforms: ['web'], type: 'interact' },
     { name: 'polymarket_event_open_success', platforms: ['web', 'cs2-major-2026', 'campaigns'], type: 'interact' },
-    { name: 'opinion_event_open_success', platforms: ['web'], type: 'interact' },
     { name: 'polymarket_category_view', platforms: ['web'], type: 'interact' },
     { name: 'polymarket_event_tab_click', platforms: ['web'], type: 'interact' },
-    { name: 'opinion_event_tab_click', platforms: ['web'], type: 'interact' },
     { name: 'polymarket_event_market_click', platforms: ['web'], type: 'interact' },
     { name: 'polymarket_event_top_holder_change_market_click', platforms: ['web'], type: 'interact' },
     { name: 'polymarket_event_trades_tab_click', platforms: ['web'], type: 'interact' },
     { name: 'polymarket_profile_positions_event_click', platforms: ['web'], type: 'interact' },
     { name: 'polymarket_profile_trades_event_click', platforms: ['web'], type: 'interact' },
     { name: 'polymarket_search_event_click', platforms: ['web'], type: 'interact' },
-    { name: 'opinion_profile_positions_event_click', platforms: ['web'], type: 'interact' },
-    { name: 'opinion_profile_trades_event_click', platforms: ['web'], type: 'interact' },
     { name: 'polymarket_profile_follow_click', platforms: ['web'], type: 'interact' },
-    { name: 'opinion_profile_follow_click', platforms: ['web'], type: 'interact' },
 
     // polymarket exploration & detail page
     { name: 'polymarket_home_category_click', platforms: ['web'], type: 'interact' },
@@ -378,7 +373,6 @@ export const telemetryEventDictionary: readonly TelemetryEventDefinition[] = [
     { name: 'polymarket_event_steam_option_click', platforms: ['web'], type: 'interact' },
     { name: 'polymarket_order_click', platforms: ['web'], type: 'interact' },
     { name: 'polymarket_event_trades_profile_click', platforms: ['web'], type: 'interact' },
-    { name: 'opinion_event_trades_profile_click', platforms: ['web'], type: 'interact' },
 
     // bets wallet
     { name: 'bets_account_open_success', platforms: ['web', 'wallet'], type: 'interact' },
@@ -507,9 +501,8 @@ export const telemetryEventDictionary: readonly TelemetryEventDefinition[] = [
     { name: 'profile_farcaster_tab_click', platforms: ['web'], type: 'interact' },
     { name: 'profile_bsky_tab_click', platforms: ['web'], type: 'interact' },
 
-    // profile polymarket/opinion clicks
+    // profile polymarket clicks
     { name: 'profile_wallet_polymarket_profile_click', platforms: ['web'], type: 'interact' },
-    { name: 'profile_wallet_opinion_profile_click', platforms: ['web'], type: 'interact' },
 
     { name: 'event_join_click', platforms: ['lol-worlds-2026', 'cs2-major-2026', 'campaigns'] },
     { name: 'event_join_success', platforms: ['lol-worlds-2026'] },

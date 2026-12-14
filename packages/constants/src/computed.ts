@@ -346,7 +346,7 @@ export const EDIT_PROFILE_FIELDS: Record<SocialSource, ProfileEditableField[]> =
 
 export const TOKEN_CATEGORIES: TokenCategory[] = [TokenCategory.Transactions, TokenCategory.Feeds];
 
-export const SORTED_BETS_PLATFORM: PredictionPlatform[] = [PredictionPlatform.Polymarket, PredictionPlatform.Opinion];
+export const SORTED_BETS_PLATFORM: PredictionPlatform[] = [PredictionPlatform.Polymarket];
 
 export const X_WEBHOOK_WHITELIST_CLIENT_IDS = [
     '295218901', // vk

@@ -24,7 +24,6 @@ describe('resolveFestiveRouteMood', () => {
         '/perps/profile/0x123',
         '/token/binance/btc',
         '/polymarket/event/123',
-        '/opinion/event/9',
         '/predictions',
         '/predictions/category/sports',
         '/predictions/leaderboard',

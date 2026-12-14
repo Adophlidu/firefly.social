@@ -36,9 +36,6 @@ msgstr "正在等待交易確認..."
 msgid "Close all positions"
 msgstr "平掉所有倉位"
 
-msgid "Volume"
-msgstr "交易量"
-
 msgid "Updated todos"
 msgstr "已更新待辦"
 
@@ -304,9 +301,6 @@ msgstr "查看投票"
 
 msgid "Free"
 msgstr "免費"
-
-msgid "Opinion"
-msgstr "Opinion"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
@@ -1773,9 +1767,6 @@ msgstr "顯示低價值資產"
 
 msgid "Paste"
 msgstr "貼上"
-
-msgid "Opinion Markets"
-msgstr "Opinion 市場"
 
 msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
 msgstr "探索鏈上正在發生的事。連接、協作，擴大影響力。"

@@ -24,7 +24,6 @@ describe('parseFireflyLinkUrl', () => {
         ['/profile/bsky/jay.bsky.team/replies', { kind: 'profile', source: 'bsky', handle: 'jay.bsky.team' }],
         [`/profile/wallet/${EVM}`, { kind: 'wallet', address: EVM, chain: 'evm' }],
         [`/profile/wallets/${SOL}/transactions`, { kind: 'wallet', address: SOL, chain: 'solana' }],
-        ['/opinion/event/9931?type=multi', { kind: 'prediction', platform: 'opinion', id: '9931', multi: true }],
         [
             '/polymarket/event/presidential-election-winner-2028?sid=1',
             { kind: 'prediction', platform: 'polymarket', id: 'presidential-election-winner-2028', multi: false },
@@ -88,8 +87,11 @@ describe('resolveFireflyLinkPath', () => {
         [{ kind: 'post', source: 'bsky', id: 'did_rkey' }, '/post/bsky/did_rkey'],
         [{ kind: 'profile', source: 'bsky', handle: 'jay.bsky.team' }, '/profile/bsky/jay.bsky.team'],
         [{ kind: 'wallet', address: EVM, chain: 'evm' }, `/profile/wallet/${EVM}`],
-        [{ kind: 'prediction', platform: 'opinion', id: '9931', multi: true }, '/opinion/event/9931?type=multi'],
         [{ kind: 'prediction', platform: 'polymarket', id: 'slug-a', multi: false }, '/polymarket/event/slug-a'],
+        [
+            { kind: 'prediction', platform: 'polymarket', id: 'slug-m', multi: true },
+            '/polymarket/event/slug-m?type=multi',
+        ],
         [{ kind: 'predictionTrader', platform: 'polymarket', address: EVM }, `/polymarket/profile/${EVM}`],
         [{ kind: 'token', market: 'cex', coingeckoId: 'bitcoin' }, '/token/cex/bitcoin'],
         [{ kind: 'token', market: 'dex', chainId: 8453, address: EVM }, `/token/dex/8453/${EVM}`],

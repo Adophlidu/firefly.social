@@ -1,4 +1,3 @@
-import OpinionIcon from '@dimensiondev/assets/opinion.svg';
 import PolymarketIcon from '@dimensiondev/assets/polymarket.svg';
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -13,8 +12,6 @@ export function PredictionPlatformIcon({ platform, size = 15, className }: Predi
     switch (platform) {
         case PredictionPlatform.Polymarket:
             return <PolymarketIcon width={size} height={size} className={className} />;
-        case PredictionPlatform.Opinion:
-            return <OpinionIcon width={size} height={size} className={className} />;
         default:
             safeUnreachable(platform);
             return null;

@@ -13,6 +13,6 @@ describe('canonicalBetsEventBySlugQueryOptions', () => {
         const canonical = canonicalBetsEventBySlugQueryOptions('fed');
         expect(canonical.queryKey).not.toEqual(betsEventBySlugQueryOptions('fed', Locale.zhHans).queryKey);
         await (canonical.queryFn as () => Promise<unknown>)();
-        expect(getEventDetail).toHaveBeenCalledWith(PredictionPlatform.Polymarket, { id: 'fed', isMutil: false });
+        expect(getEventDetail).toHaveBeenCalledWith(PredictionPlatform.Polymarket, { id: 'fed' });
     });
 });

@@ -165,11 +165,6 @@ describe('Take button visibility on the trade cells', () => {
             () => createElement(PredictionActivityAction, { activity: { ...BET, transactionHash: '0xopen' } }),
         ],
         [
-            'Opinion prediction',
-            () =>
-                createElement(PredictionActivityAction, { activity: { ...BET, platform: 'opinion' } as BetsActivity }),
-        ],
-        [
             'Perps with an all-zero hash',
             () => createElement(PerpsActions, { activity: { ...PERPS, hash: ZERO_HASH, tx_key: 'tid:1' } }),
         ],

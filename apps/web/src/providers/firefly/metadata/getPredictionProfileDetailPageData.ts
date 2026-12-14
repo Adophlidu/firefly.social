@@ -15,7 +15,7 @@ async function getCachedPredictionProfile(address: string, platform: PredictionP
     'use cache';
     cacheLife({ revalidate: 60 });
 
-    return (await fetchPredictionProfile(address, platform, true)) ?? null;
+    return (await fetchPredictionProfile(address, platform)) ?? null;
 }
 
 /**

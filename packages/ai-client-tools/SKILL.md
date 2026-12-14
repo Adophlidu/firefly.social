@@ -185,11 +185,11 @@ DEX token: `{"chain_id":8453,"address":"0x42000000000000000000000000000000000000
 
 Compact prediction-market event card — title, image, end date, total volume, and the top outcomes with their odds, linking to the Firefly event page. After `prediction_events_search` (or any prediction lookup) succeeds, copy `platform` and `id`:
 
-- `platform` — `polymarket` or `opinion`.
-- `id` — the Polymarket event **slug** (`will-trump-win-the-2024-election`) or the Opinion numeric **topic id**. Same value as `/polymarket/event/:id` and `/opinion/event/:id`.
+- `platform` — `polymarket`.
+- `id` — the Polymarket event **slug** (`will-trump-win-the-2024-election`). Same value as `/polymarket/event/:id`.
 - `multi` — set `true` when the event is a candidate field of several sub-markets rather than one Yes/No question. It picks the multi-market lookup and the `?type=multi` deep link.
 
-The card fetches `/v1/polymarket/event/detail` or `/v1/opinion/market/detail` itself — never put outcomes, prices, or volume in the payload. Do not guess a slug.
+The card fetches `/v1/polymarket/event/detail` itself — never put outcomes, prices, or volume in the payload. Do not guess a slug.
 
 ````markdown
 The market gives it about a 62% chance.
@@ -203,9 +203,9 @@ The market gives it about a 62% chance.
 
 ### `@firefly/prediction-trader`
 
-Compact prediction-market trader card — avatar, name, wallet, all-time PnL, and win rate (Polymarket) or lifetime volume (Opinion), linking to the Firefly trader profile. After a prediction trader lookup succeeds, copy `platform` (`polymarket` | `opinion`) and `address` (the trader's `0x…` wallet, same value as `/polymarket/profile/:address` and `/opinion/profile/:address`).
+Compact prediction-market trader card — avatar, name, wallet, all-time PnL, and win rate, linking to the Firefly trader profile. After a prediction trader lookup succeeds, copy `platform` (`polymarket`) and `address` (the trader's `0x…` wallet, same value as `/polymarket/profile/:address`).
 
-The card fetches `/v1/polymarket/profile/info` or `/v1/bets/portfolio` itself — never put PnL, win rate, or volume in the payload. Do not guess an address.
+The card fetches `/v1/polymarket/profile/info` itself — never put PnL, win rate, or volume in the payload. Do not guess an address.
 
 ````markdown
 This wallet is up about $48k on Polymarket this year.
@@ -404,7 +404,7 @@ When the reply names something Firefly has a page for, link it with an **ordinar
 | Post                      | `/post/{farcaster\|lens\|x\|bsky}/{id}` (cast hash, Lens slug or id, tweet id, bsky `{did}_{rkey}`) |
 | Profile                   | `/profile/{farcaster\|lens\|x\|bsky}/{handle}`                                                      |
 | Wallet                    | `/profile/wallet/{address}`                                                                         |
-| Prediction event / trader | `/{polymarket\|opinion}/event/{slug_or_id}`, `/{polymarket\|opinion}/profile/{address}`             |
+| Prediction event / trader | `/polymarket/event/{slug}`, `/polymarket/profile/{address}`                                         |
 | Token                     | `/token/cex/{coingecko_id}`, `/token/dex/{chain_id}/{address}`                                      |
 | Perps                     | `/perpetuals/{coin}`                                                                                |
 | Transaction               | `/tx/{chain_id}/{hash}`                                                                             |

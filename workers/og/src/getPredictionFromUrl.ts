@@ -5,12 +5,9 @@ import type { Context } from 'hono';
 
 import { getEventDetail } from '#/prediction/getEventDetail.js';
 import { getPredictionProfile } from '#/prediction/getPredictionProfile.js';
-import type { BetPortfolioItem, BetsEventDataForUI, OpinionMarketDetail } from '#/prediction/types.js';
+import type { BetPortfolioItem, BetsEventDataForUI } from '#/prediction/types.js';
 import {
-    FIREFLY_OPINION_EVENT_REGEX,
     FIREFLY_POLYMARKET_EVENT_REGEX,
-    OPINION_EVENT_REGEX,
-    OPINION_PROFILE_REGEX,
     POLYMARKET_EVENT_REGEX,
     POLYMARKET_PROFILE_USERNAME_REGEX,
     POLYMARKET_PROFILE_WALLET_REGEX,
@@ -20,13 +17,6 @@ import { searchPolymarketProfile } from '#/searchPolymarketProfile.js';
 interface PredictionResult {
     prediction_profile?: BetPortfolioItem;
     prediction_event?: BetsEventDataForUI;
-}
-
-function sortMarkets(markets: BetsEventDataForUI['markets']) {
-    return [
-        ...markets.filter((market) => !market.isResolved && !market.isClosed),
-        ...markets.filter((market) => market.isResolved || market.isClosed),
-    ];
 }
 
 function formatPolymarketEvent(event: PolymarketEvent): BetsEventDataForUI {
@@ -85,75 +75,6 @@ function formatPolymarketEvent(event: PolymarketEvent): BetsEventDataForUI {
     };
 }
 
-function formatOpinionEvent(detail: OpinionMarketDetail): BetsEventDataForUI {
-    const markets: BetsEventDataForUI['markets'] = (detail.childList || []).map((market) => {
-        const isResolved = market.status === 4;
-
-        return {
-            id: `${market.topicId}`,
-            questionId: market.questionId,
-            conditionId: market.conditionId,
-            title: market.title,
-            image: market.thumbnailUrl,
-            volume: market.volume,
-            isResolved,
-            isClosed: false,
-            resolvedOutcomeId:
-                isResolved && market.resultPos
-                    ? market.resultPos === market.yesPos
-                        ? 'yes'
-                        : market.resultPos === market.noPos
-                          ? 'no'
-                          : undefined
-                    : undefined,
-            createTime: market.createTime * 1000,
-            outcomes: [
-                { id: 'yes', label: market.yesLabel || 'YES', price: market.yesMarketPrice || '0' },
-                { id: 'no', label: market.noLabel || 'NO', price: market.noMarketPrice || '0' },
-            ],
-        };
-    });
-
-    return {
-        id: `${detail.topicId}`,
-        title: detail.title,
-        image: detail.thumbnailUrl,
-        status: 'active',
-        description: detail.rules,
-        platform: PredictionPlatform.Opinion,
-        endTime: detail.cutoffTime * 1000,
-        volume: detail.volume,
-        isSingleEvent: markets.length === 0,
-        markets: markets.length
-            ? sortMarkets(markets)
-            : [
-                  {
-                      id: `${detail.topicId}`,
-                      questionId: detail.questionId,
-                      conditionId: detail.conditionId,
-                      title: detail.title,
-                      image: detail.thumbnailUrl,
-                      volume: detail.volume,
-                      isResolved: detail.status === 4,
-                      isClosed: false,
-                      createTime: detail.createTime * 1000,
-                      outcomes: [
-                          { id: 'yes', label: detail.yesLabel || 'YES', price: detail.yesMarketPrice || '0' },
-                          { id: 'no', label: detail.noLabel || 'NO', price: detail.noMarketPrice || '0' },
-                      ],
-                  },
-              ],
-    };
-}
-
-async function resolveOpinionEvent(topicId: string, isMutil: boolean, c: Context): Promise<PredictionResult | null> {
-    const eventData = await getEventDetail(PredictionPlatform.Opinion, { id: topicId, isMutil }, c);
-    if (!eventData) return null;
-
-    const event = formatOpinionEvent(eventData as OpinionMarketDetail);
-    return { prediction_event: event };
-}
-
 export async function getPredictionFromUrl(url: string, c: Context): Promise<PredictionResult | null> {
     try {
         // Polymarket profile with username
@@ -188,34 +109,6 @@ export async function getPredictionFromUrl(url: string, c: Context): Promise<Pre
 
             const event = formatPolymarketEvent(eventData as PolymarketEvent);
             return { prediction_event: event };
-        }
-
-        // Opinion profile
-        const opinionProfileMatch = url.match(OPINION_PROFILE_REGEX);
-        if (opinionProfileMatch) {
-            const address = opinionProfileMatch[1];
-            const profile = await getPredictionProfile(PredictionPlatform.Opinion, address, c);
-            if (!profile) return null;
-
-            return { prediction_profile: profile };
-        }
-
-        // Opinion event
-        const opinionEventMatch = url.match(OPINION_EVENT_REGEX);
-        if (opinionEventMatch) {
-            const topicId = opinionEventMatch[1];
-            const isMutil = opinionEventMatch[2] === 'multi';
-
-            return resolveOpinionEvent(topicId, isMutil, c);
-        }
-
-        // Firefly-hosted Opinion event (https://firefly.social/opinion/event/<topicId>?type=multi&sid=…)
-        const fireflyOpinionEventMatch = url.match(FIREFLY_OPINION_EVENT_REGEX);
-        if (fireflyOpinionEventMatch) {
-            const topicId = fireflyOpinionEventMatch[1];
-            const isMutil = new URL(url).searchParams.get('type') === 'multi';
-
-            return resolveOpinionEvent(topicId, isMutil, c);
         }
 
         return null;

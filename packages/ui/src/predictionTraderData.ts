@@ -1,6 +1,6 @@
 const ADDRESS = /^0x[a-fA-F0-9]{40}$/;
 
-export type PredictionTraderPlatform = 'polymarket' | 'opinion';
+export type PredictionTraderPlatform = 'polymarket';
 
 export interface PredictionTraderTarget {
     platform: PredictionTraderPlatform;
@@ -14,7 +14,7 @@ export interface PredictionTraderTarget {
  */
 export function parsePredictionTraderPayload(payload: Record<string, unknown>): PredictionTraderTarget | null {
     const { platform, address } = payload;
-    if (platform !== 'polymarket' && platform !== 'opinion') return null;
+    if (platform !== 'polymarket') return null;
     if (typeof address !== 'string' || !ADDRESS.test(address)) return null;
     return { platform, address };
 }
@@ -33,8 +33,6 @@ export interface PredictionTraderCardData {
     winRatePercent?: number;
     /** Positions traded. Polymarket only. */
     positionsTraded?: number;
-    /** Lifetime volume, USD. Opinion only. */
-    volumeUsd?: number;
     /** firefly.social trader profile page. */
     href: string;
 }
@@ -56,11 +54,6 @@ function toNumber(value: unknown): number | undefined {
         return Number.isFinite(parsed) ? parsed : undefined;
     }
     return undefined;
-}
-
-function toPositive(value: unknown): number | undefined {
-    const n = toNumber(value);
-    return n !== undefined && n > 0 ? n : undefined;
 }
 
 function toStr(value: unknown): string {
@@ -98,26 +91,5 @@ export function parsePolymarketTrader(raw: unknown, address: string, siteUrl: st
         winRatePercent: winRate !== undefined ? Math.round(winRate * 1000) / 10 : undefined,
         positionsTraded: toNumber(data.position_traded),
         href: `${siteUrl}/polymarket/profile/${encodeURIComponent(address)}`,
-    };
-}
-
-/** Map `/v1/bets/portfolio` (`.result[0]`) onto the compact card shape. */
-export function parseOpinionTrader(raw: unknown, address: string, siteUrl: string): PredictionTraderCardData | null {
-    const data = unwrapFireflyData(raw);
-    const list = isPlainObject(data) && Array.isArray(data.result) ? data.result : Array.isArray(data) ? data : [];
-    const item = list.find(isPlainObject);
-    if (!item) return null;
-
-    const wallet = toStr(item.wallet) || toStr(item.proxy) || address;
-    const name = toStr(item.platform_name) || shortAddress(wallet);
-
-    return {
-        platform: 'opinion',
-        name,
-        avatar: toStr(item.platform_avatar) || undefined,
-        address: shortAddress(wallet),
-        pnlUsd: toNumber(item.pnl),
-        volumeUsd: toPositive(item.volume),
-        href: `${siteUrl}/opinion/profile/${encodeURIComponent(address)}`,
     };
 }

@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseOpinionEvent, parsePolymarketEvent, parsePredictionEventPayload } from '#/predictionEventData.js';
+import { parsePolymarketEvent, parsePredictionEventPayload } from '#/predictionEventData.js';
 
 const SITE = 'https://firefly.social';
 
 describe('parsePredictionEventPayload', () => {
-    it('accepts polymarket and opinion targets', () => {
+    it('accepts polymarket targets', () => {
         expect(parsePredictionEventPayload({ platform: 'polymarket', id: 'will-it-rain-in-nyc-today' })).toEqual({
             platform: 'polymarket',
             id: 'will-it-rain-in-nyc-today',
             multi: false,
         });
-        expect(parsePredictionEventPayload({ platform: 'opinion', id: '12345', multi: true })).toEqual({
-            platform: 'opinion',
+        expect(parsePredictionEventPayload({ platform: 'polymarket', id: '12345', multi: true })).toEqual({
+            platform: 'polymarket',
             id: '12345',
             multi: true,
         });
@@ -144,66 +144,5 @@ describe('parsePolymarketEvent', () => {
     it('returns null for an error body or a missing title', () => {
         expect(parsePolymarketEvent({ error: 'not found' }, 'x', false, SITE)).toBeNull();
         expect(parsePolymarketEvent({ data: { markets: [] } }, 'x', false, SITE)).toBeNull();
-    });
-});
-
-describe('parseOpinionEvent', () => {
-    it('maps a binary market from the nested result.data envelope', () => {
-        const raw = {
-            errno: 0,
-            result: {
-                data: {
-                    title: 'Will BTC close above $100k this year?',
-                    thumbnailUrl: 'https://img/btc.png',
-                    cutoffTime: 1767225600,
-                    volume: '48000',
-                    status: 2,
-                    yesLabel: 'Yes',
-                    yesMarketPrice: '0.71',
-                    noLabel: 'No',
-                    noMarketPrice: '0.29',
-                },
-            },
-        };
-        expect(parseOpinionEvent(raw, '9931', false, SITE)).toEqual({
-            platform: 'opinion',
-            title: 'Will BTC close above $100k this year?',
-            image: 'https://img/btc.png',
-            endDate: 1767225600 * 1000,
-            volumeUsd: 48000,
-            closed: false,
-            outcomes: [
-                { label: 'Yes', percent: 71 },
-                { label: 'No', percent: 29 },
-            ],
-            href: 'https://firefly.social/opinion/event/9931',
-        });
-    });
-
-    it('maps a multi market from childList and marks status 4 as closed', () => {
-        const raw = {
-            result: {
-                data: {
-                    title: 'Award winner?',
-                    thumbnailUrl: 'https://img/award.png',
-                    cutoffTime: 1780000000,
-                    volume: '5000',
-                    status: 4,
-                    childList: [
-                        { titleShort: 'Film A', yesMarketPrice: '0.20' },
-                        { titleShort: 'Film B', yesMarketPrice: '0.65' },
-                        { title: 'Film C', yesMarketPrice: '0.15' },
-                    ],
-                },
-            },
-        };
-        const card = parseOpinionEvent(raw, '77', true, SITE)!;
-        expect(card.closed).toBe(true);
-        expect(card.outcomes).toEqual([
-            { label: 'Film B', percent: 65 },
-            { label: 'Film A', percent: 20 },
-            { label: 'Film C', percent: 15 },
-        ]);
-        expect(card.href).toBe('https://firefly.social/opinion/event/77?type=multi');
     });
 });

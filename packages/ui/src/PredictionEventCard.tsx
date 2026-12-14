@@ -30,7 +30,6 @@ export interface PredictionEventCardProps extends Omit<HTMLAttributes<HTMLElemen
 
 const PLATFORM_ENUM: Record<PredictionEventCardData['platform'], PredictionPlatform> = {
     polymarket: PredictionPlatform.Polymarket,
-    opinion: PredictionPlatform.Opinion,
 };
 
 function EventImage({ src, title }: { src?: string; title: string }) {

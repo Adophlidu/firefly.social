@@ -24,9 +24,6 @@ msgstr[0] "# 표"
 msgid "Checking 1 market"
 msgstr "마켓 1개 확인 중"
 
-msgid "Volume"
-msgstr "거래량"
-
 msgid "Updated todos"
 msgstr "할 일을 업데이트함"
 
@@ -216,9 +213,6 @@ msgstr "투표 보기"
 msgid "What it does, who backs it and who builds it."
 msgstr "무엇을 하는지, 투자자와 팀까지."
 
-msgid "Opinion"
-msgstr "의견"
-
 msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 msgstr "사용자 이름은 소문자, 숫자, 하이픈(-)만 포함할 수 있으며 하이픈(-)으로 시작할 수 없습니다"
 
@@ -273,9 +267,6 @@ msgstr "사용자 이름은 문자 또는 숫자로 시작해야 하며 중간�
 msgid "# cast"
 msgid_plural "# casts"
 msgstr[0] "Cast #개"
-
-msgid "Explore Opinion markets"
-msgstr "Opinion 마켓 둘러보기"
 
 msgid "BTC New Addresses"
 msgstr "BTC 신규 주소"
@@ -631,9 +622,6 @@ msgstr "속도와 품질의 균형"
 
 msgid "Every chain's TVL and its share of the total."
 msgstr "각 체인의 TVL과 전체 대비 비중."
-
-msgid "What markets are trading on Opinion right now? Pick one and show me the details."
-msgstr "지금 Opinion에서 어떤 마켓이 거래되고 있나요? 하나 골라서 자세히 보여 주세요."
 
 msgid "See what vitalik.eth holds and has been doing onchain."
 msgstr "vitalik.eth가 무엇을 보유하고 온체인에서 무엇을 했는지 확인하세요."
@@ -1097,9 +1085,6 @@ msgstr "최신 Web3 뉴스 읽기"
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 종료"
 
-msgid "What's trading on Opinion now, with one market up close."
-msgstr "Opinion에서 거래 중인 마켓과 그중 하나의 상세 정보."
-
 msgid "What's the price of PEPE right now?"
 msgstr "PEPE 지금 얼마예요?"
 
@@ -1196,9 +1181,6 @@ msgstr "{0} 열기"
 
 msgid "Output truncated"
 msgstr "출력이 잘림"
-
-msgid "Opinion Markets"
-msgstr "Opinion 마켓"
 
 msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
 msgstr "온체인에서 일어나는 일을 살펴보세요. 연결하고, 협업하고, 영향력을 키우세요."

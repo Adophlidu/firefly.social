@@ -1,6 +1,5 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import type { PolymarketEvent } from '@dimensiondev/polymarket/types';
-import { NotImplementedError } from '@dimensiondev/utils/error';
 import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 import urlcat from 'urlcat';
@@ -43,8 +42,6 @@ export async function getEventsBySeries(platform: PredictionPlatform, seriesId: 
     switch (platform) {
         case PredictionPlatform.Polymarket:
             return getPolymarketEventsBySeriesWithCount(seriesId, limit);
-        case PredictionPlatform.Opinion:
-            throw new NotImplementedError();
         default:
             unreachable(platform);
     }

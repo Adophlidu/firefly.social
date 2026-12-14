@@ -33,7 +33,7 @@ export const SHORT_LINK_FIREFLY_PROFILE_SOURCE = 'firefly';
 export const SHORT_LINK_CLUB_SOURCES = ['farcaster', 'lens', 'bsky'] as const;
 export type ShortLinkClubSource = (typeof SHORT_LINK_CLUB_SOURCES)[number];
 
-export const SHORT_LINK_PREDICTION_PLATFORMS = ['polymarket', 'opinion'] as const;
+export const SHORT_LINK_PREDICTION_PLATFORMS = ['polymarket'] as const;
 export type ShortLinkPredictionPlatform = (typeof SHORT_LINK_PREDICTION_PLATFORMS)[number];
 
 export interface ShortLinkIdentity {

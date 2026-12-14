@@ -4,7 +4,7 @@
     "schemaVersion": 1,
     "execution": "client",
     "hydrateFrom": ["prediction_events_search"],
-    "description": "Render a compact prediction-market event card (title, image, end date, volume, and the top outcomes with their odds) inline in the reply, after the sentence it supports. This is a client UI tool — do not call it as a server function. The card self-hydrates from Firefly's public prediction API; the payload carries only identity. platform is polymarket or opinion. id is the event slug on Polymarket (e.g. will-it-rain-in-nyc-today) or the numeric topic id on Opinion. Set multi: true when the event groups several sub-markets (a 'who will win' field rather than one Yes/No question) — it selects the multi-market lookup and deep link. Copy platform and id from the prediction lookup tool; do not guess a slug.",
+    "description": "Render a compact prediction-market event card (title, image, end date, volume, and the top outcomes with their odds) inline in the reply, after the sentence it supports. This is a client UI tool — do not call it as a server function. The card self-hydrates from Firefly's public prediction API; the payload carries only identity. platform is polymarket. id is the Polymarket event slug (e.g. will-it-rain-in-nyc-today). Set multi: true when the event groups several sub-markets (a 'who will win' field rather than one Yes/No question) — it selects the multi-market lookup and deep link. Copy platform and id from the prediction lookup tool; do not guess a slug.",
     "schema": {
         "$id": "https://firefly.social/client-tools/@firefly/prediction-event/v1",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -20,15 +20,15 @@
             },
             "platform": {
                 "type": "string",
-                "enum": ["polymarket", "opinion"],
-                "description": "Prediction platform. polymarket = Polymarket; opinion = Firefly Opinion."
+                "enum": ["polymarket"],
+                "description": "Prediction platform. polymarket = Polymarket."
             },
             "id": {
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 200,
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-                "description": "Polymarket: the event slug (will-trump-win-the-2024-election). Opinion: the numeric topic id. Same value used by /polymarket/event/:id and /opinion/event/:id."
+                "description": "Polymarket event slug (e.g. will-trump-win-the-2024-election). Same value used by /polymarket/event/:id."
             },
             "multi": {
                 "type": "boolean",

@@ -33,20 +33,6 @@ const FIELD: PredictionEventCardData = {
     href: 'https://firefly.social/polymarket/event/2028-election?type=multi',
 };
 
-const OPINION: PredictionEventCardData = {
-    platform: 'opinion',
-    title: 'Will BTC close above $150k this year?',
-    image: 'https://media.firefly.land/opinion/btc.png',
-    endDate: Date.parse('2026-12-31T00:00:00Z'),
-    volumeUsd: 48_000,
-    closed: false,
-    outcomes: [
-        { label: 'Yes', percent: 33 },
-        { label: 'No', percent: 67 },
-    ],
-    href: 'https://firefly.social/opinion/event/9931',
-};
-
 export const PredictionEventBinaryDemo = memo(function PredictionEventBinaryDemo() {
     return (
         <div className="w-full max-w-lg">
@@ -65,14 +51,6 @@ export const PredictionEventFieldDemo = memo(function PredictionEventFieldDemo()
                 target={{ platform: 'polymarket', id: 'presidential-election-winner-2028', multi: true }}
                 data={FIELD}
             />
-        </div>
-    );
-});
-
-export const PredictionEventOpinionDemo = memo(function PredictionEventOpinionDemo() {
-    return (
-        <div className="w-full max-w-lg">
-            <PredictionEventCard target={{ platform: 'opinion', id: '9931', multi: false }} data={OPINION} />
         </div>
     );
 });

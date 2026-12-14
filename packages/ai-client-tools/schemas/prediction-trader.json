@@ -4,7 +4,7 @@
     "schemaVersion": 1,
     "execution": "client",
     "hydrateFrom": ["prediction_traders_search"],
-    "description": "Render a compact prediction-market trader card (avatar, name, wallet, PnL, and win rate or volume) inline in the reply, after the sentence it supports. This is a client UI tool — do not call it as a server function. The card self-hydrates from Firefly's public prediction API; the payload carries only identity. platform is polymarket or opinion. address is the trader's wallet address (0x…). Copy platform and address from the trader lookup tool; do not guess an address.",
+    "description": "Render a compact prediction-market trader card (avatar, name, wallet, PnL, and win rate) inline in the reply, after the sentence it supports. This is a client UI tool — do not call it as a server function. The card self-hydrates from Firefly's public prediction API; the payload carries only identity. platform is polymarket. address is the trader's wallet address (0x…). Copy platform and address from the trader lookup tool; do not guess an address.",
     "schema": {
         "$id": "https://firefly.social/client-tools/@firefly/prediction-trader/v1",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -20,13 +20,13 @@
             },
             "platform": {
                 "type": "string",
-                "enum": ["polymarket", "opinion"],
-                "description": "Prediction platform. polymarket = Polymarket; opinion = Firefly Opinion."
+                "enum": ["polymarket"],
+                "description": "Prediction platform. polymarket = Polymarket."
             },
             "address": {
                 "type": "string",
                 "pattern": "^0x[a-fA-F0-9]{40}$",
-                "description": "The trader's wallet address. Same value used by /polymarket/profile/:address and /opinion/profile/:address."
+                "description": "The trader's wallet address. Same value used by /polymarket/profile/:address."
             },
             "ref": {
                 "type": "string",

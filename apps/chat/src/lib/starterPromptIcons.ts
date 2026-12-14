@@ -9,7 +9,7 @@ export const STARTER_PROMPT_CHAIN_IDS = {
     solana: 101,
 } as const;
 
-export const STARTER_PROMPT_BRANDS = ['polymarket', 'opinion', 'farcaster', 'x', 'hyperliquid', 'football'] as const;
+export const STARTER_PROMPT_BRANDS = ['polymarket', 'farcaster', 'x', 'hyperliquid', 'football'] as const;
 
 export type StarterPromptBrand = (typeof STARTER_PROMPT_BRANDS)[number];
 

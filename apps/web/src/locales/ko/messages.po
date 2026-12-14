@@ -785,9 +785,6 @@ msgstr "가짜 KYC."
 msgid "Requested from <0>{0}</0>"
 msgstr "<0>{0}</0>에서 요청됨"
 
-msgid "Opinion"
-msgstr "의견"
-
 msgid "Draw"
 msgstr "무승부"
 
@@ -2409,9 +2406,6 @@ msgstr "게시"
 
 msgid "No scheduled posts"
 msgstr "예약된 게시물이 없어요"
-
-msgid "No opinion profile found."
-msgstr "Opinion 프로필을 찾을 수 없습니다."
 
 msgid "Wallet Transactions"
 msgstr "지갑 거래"
@@ -4530,9 +4524,6 @@ msgstr "출력이 잘림"
 
 msgid "Goals"
 msgstr "득점"
-
-msgid "Opinion Markets"
-msgstr "Opinion 마켓"
 
 msgid "Sign in with Lens"
 msgstr "Lens로 로그인"
@@ -7451,9 +7442,6 @@ msgstr "스킬 파일"
 msgid "Most Kills"
 msgstr "최다 킬"
 
-msgid "Volume Traded"
-msgstr "거래량"
-
 msgid "How replies are laid out. Applies from your next message."
 msgstr "답변이 표시되는 방식입니다. 다음 메시지부터 적용됩니다."
 
@@ -8409,9 +8397,6 @@ msgstr "소개는 최소 {extra}자 이상이어야 합니다"
 msgid "Edit size"
 msgstr "수량 수정"
 
-msgid "No opinion event found."
-msgstr "Opinion 이벤트를 찾을 수 없습니다."
-
 msgid "Fear and Greed"
 msgstr "공포와 탐욕 지수"
 
@@ -8460,9 +8445,6 @@ msgstr "{sourceName}에서 /{0} 팔로우를 취소했습니다"
 
 msgid "Enter code here"
 msgstr "코드를 입력하세요"
-
-msgid "End Date"
-msgstr "종료일"
 
 msgid "Continue only if you just chose Telegram on Firefly to sign in. If someone sent you this link, cancel."
 msgstr "방금 Firefly에서 Telegram 로그인을 선택한 경우에만 계속하세요. 다른 사람이 보낸 링크라면 취소하세요."

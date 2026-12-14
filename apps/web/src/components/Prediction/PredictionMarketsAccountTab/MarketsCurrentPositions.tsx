@@ -127,7 +127,6 @@ export const MarketsCurrentPositions = memo<Props>(function MarketsCurrentPositi
             getPredictionPositionList(platform, {
                 address: proxyAddress,
                 eventId,
-                isProxyAddress: true,
                 positionType: 'current',
                 locale,
             }),
