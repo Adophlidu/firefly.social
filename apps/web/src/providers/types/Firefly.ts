@@ -32,7 +32,6 @@ import type {
     VerifiedSource,
     WalletProfile,
     WalletProfileIdentity,
-    WalletProfiles,
 } from '@dimensiondev/types/firefly';
 import type { MediaToken } from '@dimensiondev/workers-s3';
 import type { ReactNode } from 'react';
