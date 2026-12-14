@@ -4,7 +4,6 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { useEffect } from 'react';
 
 import {
-    captureOpinionEventOpenSuccess,
     capturePolymarketCategoryView,
     capturePolymarketEventOpenSuccess,
 } from '@/providers/telemetry/capturePolymarketEvent.js';
@@ -20,8 +19,6 @@ export function PolymarketEventTracker({ platform, eventSlug, tags }: Polymarket
     useEffect(() => {
         if (platform === PredictionPlatform.Polymarket) {
             capturePolymarketEventOpenSuccess(eventSlug);
-        } else if (platform === PredictionPlatform.Opinion) {
-            captureOpinionEventOpenSuccess(eventSlug);
         }
 
         if (platform === PredictionPlatform.Polymarket && tags) {

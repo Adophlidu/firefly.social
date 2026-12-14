@@ -15,7 +15,6 @@ interface PredictionEventImageProps extends ImageProps {
 
 const platformDefaultImages: Record<PredictionPlatform, string | null> = {
     [PredictionPlatform.Polymarket]: null,
-    [PredictionPlatform.Opinion]: null,
 };
 
 export const PredictionEventImage = memo<PredictionEventImageProps>(function PredictionEventImage({

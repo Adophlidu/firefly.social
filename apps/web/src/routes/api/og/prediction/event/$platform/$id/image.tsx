@@ -629,7 +629,7 @@ async function PredictionEventOgImage({
                             >
                                 <SimplePriceChart
                                     data={priceHistory}
-                                    marketId={platform === PredictionPlatform.Opinion ? market.questionId : market.id}
+                                    marketId={market.id}
                                     width={558}
                                     height={200}
                                 />
@@ -959,7 +959,7 @@ async function PredictionEventOgImage({
 }
 
 const ParamsSchema = z.object({
-    platform: z.enum([PredictionPlatform.Polymarket, PredictionPlatform.Opinion]),
+    platform: z.enum([PredictionPlatform.Polymarket]),
     id: z.string().optional(),
 });
 

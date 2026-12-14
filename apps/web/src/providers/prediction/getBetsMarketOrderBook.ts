@@ -1,5 +1,5 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { NotImplementedError, unreachable } from '@dimensiondev/utils';
+import { unreachable } from '@dimensiondev/utils';
 import { has } from 'lodash-es';
 
 import { getPolymarketLastPrice } from '@/providers/firefly/prediction/getPolymarketLastPrice.js';
@@ -73,9 +73,6 @@ export async function getBetsMarketOrderBook(
                 spreads,
                 showSpreadSetting: hasIntegerPrices && hasFloatPrices,
             };
-        }
-        case PredictionPlatform.Opinion: {
-            throw new NotImplementedError();
         }
         default:
             unreachable(platform);

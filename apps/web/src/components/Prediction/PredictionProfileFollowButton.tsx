@@ -71,10 +71,10 @@ export const PredictionProfileFollowButton = memo<Props>(function PredictionProf
 
     const onBetProfileFollowButtonClick = useCallback(() => {
         if (!isLogin || (isSocialSource(source) && !profilesAll[source]?.profileId))
-            return captureBetProfileFollowEvent(platform, 'login');
-        if (isSocialSource(source) || source === Source.Wallet) return captureBetProfileFollowEvent(platform, source);
-        return captureBetProfileFollowEvent(platform, 'proxy_wallet');
-    }, [source, platform, isLogin, profilesAll]);
+            return captureBetProfileFollowEvent('login');
+        if (isSocialSource(source) || source === Source.Wallet) return captureBetProfileFollowEvent(source);
+        return captureBetProfileFollowEvent('proxy_wallet');
+    }, [source, isLogin, profilesAll]);
 
     if (isLoading || isRelatedProfile || isProfileLoading) return null;
     if (socialProfile) {

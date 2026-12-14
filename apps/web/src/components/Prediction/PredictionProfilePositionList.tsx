@@ -57,7 +57,6 @@ const getPositionItem = ({
                     address: predictionProfile.wallet,
                     proxyAddress: predictionProfile.proxy,
                     polymarketName: predictionProfile.platform_name,
-                    opinionName: predictionProfile.platform_name,
                     isFireflyUser: !!fireflyAccountId,
                     fireflyAccountId,
                 }}

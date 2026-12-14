@@ -63,24 +63,4 @@ describe('resolveSearchUrlType', () => {
             identifier: 'us-election',
         });
     });
-
-    test('should resolve opinion prediction and parse multiple from type', () => {
-        expect(resolveSearchUrlType('https://app.opinion.trade/detail?topicId=123&type=multi')).toEqual({
-            kind: SearchUrlKind.Prediction,
-            searchType: SearchType.Prediction,
-            platform: PredictionPlatform.Opinion,
-            identifier: '123',
-            isMultiple: true,
-        });
-    });
-
-    test('should resolve opinion prediction and parse multiple from isMulti', () => {
-        expect(resolveSearchUrlType('https://app.opinion.trade/detail/?topicId=123&isMulti=1')).toEqual({
-            kind: SearchUrlKind.Prediction,
-            searchType: SearchType.Prediction,
-            platform: PredictionPlatform.Opinion,
-            identifier: '123',
-            isMultiple: true,
-        });
-    });
 });

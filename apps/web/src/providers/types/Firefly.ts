@@ -2994,63 +2994,6 @@ export interface BetsPosition {
     marketSlug: string;
 }
 
-export interface OpinionMarketDetail {
-    title: string;
-    titleShort: string;
-    topicId: number;
-    totalPrice: string;
-    volume: string;
-    volume7d: string;
-    volume24h: string;
-    /**
-     * 4-resolved, 3-resolving, 2-activated, else-created
-     */
-    status: number;
-    thumbnailUrl: string;
-    cutoffTime: number;
-    yesLabel: string;
-    yesMarketPrice: string;
-    yesPos: string;
-    yesRemainToken: string;
-    noLabel: string;
-    noMarketPrice: string;
-    noPos: string;
-    noRemainToken: string;
-    conditionId: string;
-    rules: string;
-    questionId: string;
-    resultPos: string;
-    createTime: number; // timestamp in seconds
-    childList?: Array<Omit<OpinionMarketDetail, 'childList'>>;
-}
-
-export interface OpinionHolder {
-    avatar: string;
-    profit: string;
-    proxy: string;
-    sharesAmount: string;
-    userName: string;
-    walletAddress: string;
-    profile: WalletProfiles | null;
-}
-
-export interface OpinionPriceHistory {
-    question_id: string;
-    symbols: Array<{
-        symbol_type: number;
-        data: Array<{
-            amount: string;
-            close: string;
-            count: number;
-            high: string;
-            id: number;
-            low: string;
-            open: string;
-            vol: string;
-        }>;
-    }>;
-}
-
 export interface PolymarketOrderBookData {
     market: string;
     asset_id: string;

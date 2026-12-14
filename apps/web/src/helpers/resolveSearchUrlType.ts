@@ -152,25 +152,6 @@ function resolvePolymarketUrl(url: URL): SearchUrlResult | null {
     return null;
 }
 
-function resolveOpinionUrl(url: URL): SearchUrlResult | null {
-    if (/^\/detail\/?$/.test(url.pathname)) {
-        const topicId = url.searchParams.get('topicId');
-        if (topicId) {
-            const type = url.searchParams.get('type');
-            const multiFlag = (url.searchParams.get('isMulti') || url.searchParams.get('isMutil') || '').toLowerCase();
-            return {
-                kind: SearchUrlKind.Prediction,
-                searchType: SearchType.Prediction,
-                platform: PredictionPlatform.Opinion,
-                identifier: topicId,
-                isMultiple: type === 'multi' || multiFlag === '1' || multiFlag === 'true',
-            };
-        }
-    }
-
-    return null;
-}
-
 function resolveFireflyUrl(url: URL): SearchUrlResult | null {
     return {
         kind: SearchUrlKind.FireflyInternal,
@@ -209,10 +190,6 @@ export function resolveSearchUrlType(input: string): SearchUrlResult | null {
 
     if (matchDomainSuffix(normalizedUrl, 'polymarket.com')) {
         return resolvePolymarketUrl(url);
-    }
-
-    if (matchDomainSuffix(normalizedUrl, 'app.opinion.trade')) {
-        return resolveOpinionUrl(url);
     }
 
     if (matchDomainSuffix(normalizedUrl, 'firefly.social') || matchDomainSuffix(normalizedUrl, 'firefly.land')) {

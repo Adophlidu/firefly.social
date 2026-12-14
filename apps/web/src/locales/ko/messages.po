@@ -489,8 +489,6 @@ msgstr "가짜 KYC."
 msgid "Requested from <0>{0}</0>"
 msgstr "<0>{0}</0>에서 요청됨"
 
-msgid "Opinion"
-msgstr "의견"
 
 msgid "Draw"
 msgstr "무승부"

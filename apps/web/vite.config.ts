@@ -132,8 +132,7 @@ export default defineConfig({
                     path.startsWith('frame/') ||
                     path.startsWith('redirect/') ||
                     // Interactive trading apps, not SEO content.
-                    path.startsWith('polymarket/') ||
-                    path.startsWith('opinion/')
+                    path.startsWith('polymarket/')
                 );
             },
         }),

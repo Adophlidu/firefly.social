@@ -26,7 +26,6 @@ const LINKS = [
     'https://firefly.social/token/cex/mask-network',
     'https://firefly.social/token/dex/56/0xda7ad9dea9397cffddae2f8a052b82f1484252b3',
     'https://firefly.social/polymarket/profile/0x45d6fcdefd1188d3c3028eb649b6ad0f2981da4c',
-    'https://firefly.social/opinion/profile/0xabc123?sid=1000234567',
     'https://firefly.social/tx/9745/0xc14631ce48904392bbf2f85b5b7fec5cbdcca64577d7c93729d81207e88f1f50',
     'https://firefly.social/tx/9745/0xc14631ce48904392bbf2f85b5b7fec5cbdcca64577d7c93729d81207e88f1f50?view=receiver',
     'https://firefly.social/tx/9745/0xc14631ce48904392bbf2f85b5b7fec5cbdcca64577d7c93729d81207e88f1f50?view=sender',
@@ -186,11 +185,6 @@ describe('parseLink', () => {
             source: 'polymarket',
             id: '123',
         });
-        expect(parseLink('https://firefly.social/opinion/event/123')).toEqual({
-            kind: 'prediction',
-            source: 'opinion',
-            id: '123',
-        });
     });
 
     it('rejects prediction links with an unknown platform', () => {
@@ -258,11 +252,6 @@ describe('parseLink', () => {
         expect(parseLink('https://firefly.social/polymarket/profile/0xabc')).toEqual({
             kind: 'predictionProfile',
             source: 'polymarket',
-            id: '0xabc',
-        });
-        expect(parseLink('https://firefly.social/opinion/profile/0xabc')).toEqual({
-            kind: 'predictionProfile',
-            source: 'opinion',
             id: '0xabc',
         });
     });

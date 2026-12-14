@@ -19,7 +19,6 @@ interface PredictionTradeListProps {
     platform: PredictionPlatform;
     proxyAddress?: string;
     polymarketName?: string;
-    opinionName?: string;
 }
 interface Options {
     trade: BetsActivity;
@@ -30,7 +29,6 @@ interface Options {
         address: string;
         proxyAddress?: string;
         polymarketName?: string;
-        opinionName?: string;
         isFireflyUser?: boolean;
         fireflyAccountId?: string;
     };
@@ -52,7 +50,6 @@ export function PredictionTradeList({
     platform,
     proxyAddress,
     polymarketName,
-    opinionName,
 }: PredictionTradeListProps) {
     const locale = useLocale();
     const { currentProfileSession } = useFireflyProfileStore();
@@ -113,7 +110,6 @@ export function PredictionTradeList({
                                 address,
                                 proxyAddress,
                                 polymarketName,
-                                opinionName,
                                 isFireflyUser: !!currentProfileSession,
                                 fireflyAccountId: currentProfileSession?.profileId?.toString(),
                             },

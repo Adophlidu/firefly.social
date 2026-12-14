@@ -1,9 +1,7 @@
 'use client';
 
-import { PredictionPlatform } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
-import { compact } from 'lodash-es';
 import { type CSSProperties, memo, type ReactNode } from 'react';
 
 import { PredictionActivityRate } from '@/components/Prediction/PredictionActivityRate.js';
@@ -78,10 +76,7 @@ export const PredictionActivityBody = memo<PredictionActivityBodyProps>(function
         '--danger-color': isDarkMode ? '#66120D' : '#FFD5D2',
         ...style,
     } as CSSProperties;
-    const displayTitle =
-        activity.platform === PredictionPlatform.Opinion
-            ? compact([activity.parent_title, activity.title]).join(' - ')
-            : activity.title;
+    const displayTitle = activity.title;
 
     // Compact card — shared by non-sport activities and sport activities that aren't a
     // moneyline-team "Yes" bet (Moneyline "No", Spread, Totals, Other).

@@ -492,8 +492,6 @@ msgstr "KYC falso."
 msgid "Requested from <0>{0}</0>"
 msgstr "Solicitado desde <0>{0}</0>"
 
-msgid "Opinion"
-msgstr "Opinión"
 
 msgid "Draw"
 msgstr "Empate"

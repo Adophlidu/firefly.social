@@ -54,8 +54,8 @@ export function PredictionBaseInfoTabContent({
     const [tab] = useBetsEventInfoTab(showResolution, showComments);
 
     const marketIds = useMemo(
-        () => detail?.markets.map((x) => (platform === PredictionPlatform.Opinion ? x.questionId : x.conditionId)),
-        [detail?.markets, platform],
+        () => detail?.markets.map((x) => x.conditionId),
+        [detail?.markets],
     );
 
     if (!detail || !marketIds) return null;

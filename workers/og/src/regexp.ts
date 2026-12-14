@@ -17,8 +17,3 @@ export const EVM_ADDRESS = /\b(0x[a-fA-F0-9]{40})\b/gu;
 export const POLYMARKET_PROFILE_USERNAME_REGEX = /^https:\/\/polymarket\.com\/@([^/?#]+)\/?(?:\?.*)?$/;
 export const POLYMARKET_PROFILE_WALLET_REGEX = /^https:\/\/polymarket\.com\/profile\/([^/?#]+)\/?(?:\?.*)?$/;
 export const POLYMARKET_EVENT_REGEX = /^https:\/\/polymarket\.com\/event\/([^/?#]+)\/?(?:\?.*)?$/;
-
-// Opinion patterns
-export const OPINION_PROFILE_REGEX = /^https:\/\/app\.opinion\.trade\/profile\/?\?address=([^&#]+)(?:&.*)?$/;
-export const OPINION_EVENT_REGEX =
-    /^https:\/\/app\.opinion\.trade\/detail\/?\?topicId=([^&#]+)(?:&type=([^&#]+))?(?:&.*)?$/;

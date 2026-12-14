@@ -44,10 +44,7 @@ enum SingleMarketTabType {
 }
 
 function getAvailableTabs(market: BetsMarketDataForUI, platform: PredictionPlatform) {
-    if (
-        platform === PredictionPlatform.Opinion ||
-        ((market.isResolved || market.isClosed) && !market.statusList?.length)
-    )
+    if ((market.isResolved || market.isClosed) && !market.statusList?.length)
         return [
             {
                 value: SingleMarketTabType.PriceChart,

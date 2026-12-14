@@ -15,7 +15,7 @@ import { useIsLogin } from '@/hooks/useIsLogin.js';
 import { useGlobalState } from '@/store/useGlobalStore.js';
 
 function isPredictionPage(pathname: string) {
-    return pathname.startsWith('/polymarket') || pathname.startsWith('/opinion');
+    return pathname.startsWith('/polymarket');
 }
 
 export function ComposeButtonForMobile() {

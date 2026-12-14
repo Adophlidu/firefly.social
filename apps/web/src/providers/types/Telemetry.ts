@@ -324,20 +324,15 @@ export enum EventId {
     // polymarket
     PROFILE_POLYMARKET_LINK_CLICK = 'profile_wallet_bets_click',
     POLYMARKET_EVENT_OPEN_SUCCESS = 'polymarket_event_open_success',
-    OPINION_EVENT_OPEN_SUCCESS = 'opinion_event_open_success',
     POLYMARKET_CATEGORY_VIEW = 'polymarket_category_view',
     POLYMARKET_EVENT_TAB_CLICK = 'polymarket_event_tab_click',
-    OPINION_EVENT_TAB_CLICK = 'opinion_event_tab_click',
     POLYMARKET_EVENT_MARKET_CLICK = 'polymarket_event_market_click',
     POLYMARKET_EVENT_TOP_HOLDER_CHANGE_MARKET_CLICK = 'polymarket_event_top_holder_change_market_click',
     POLYMARKET_EVENT_TRADES_TAB_CLICK = 'polymarket_event_trades_tab_click',
     POLYMARKET_PROFILE_POSITIONS_EVENT_CLICK = 'polymarket_profile_positions_event_click',
     POLYMARKET_PROFILE_TRADES_EVENT_CLICK = 'polymarket_profile_trades_event_click',
     POLYMARKET_SEARCH_EVENT_CLICK = 'polymarket_search_event_click',
-    OPINION_PROFILE_POSITIONS_EVENT_CLICK = 'opinion_profile_positions_event_click',
-    OPINION_PROFILE_TRADES_EVENT_CLICK = 'opinion_profile_trades_event_click',
     POLYMARKET_PROFILE_FOLLOW_CLICK = 'polymarket_profile_follow_click',
-    OPINION_PROFILE_FOLLOW_CLICK = 'opinion_profile_follow_click',
 
     // polymarket exploration & detail page
     POLYMARKET_HOME_CATEGORY_CLICK = 'polymarket_home_category_click',
@@ -350,7 +345,6 @@ export enum EventId {
     POLYMARKET_EVENT_STEAM_OPTION_CLICK = 'polymarket_event_steam_option_click',
     POLYMARKET_ORDER_CLICK = 'polymarket_order_click',
     POLYMARKET_EVENT_TRADES_PROFILE_CLICK = 'polymarket_event_trades_profile_click',
-    OPINION_EVENT_TRADES_PROFILE_CLICK = 'opinion_event_trades_profile_click',
 
     // bets wallet
     BETS_ACCOUNT_OPEN_SUCCESS = 'bets_account_open_success',
@@ -422,9 +416,8 @@ export enum EventId {
     PROFILE_FARCASTER_TAB_CLICK = 'profile_farcaster_tab_click',
     PROFILE_BSKY_TAB_CLICK = 'profile_bsky_tab_click',
 
-    // profile polymarket/opinion clicks
+    // profile polymarket clicks
     PROFILE_WALLET_POLYMARKET_PROFILE_CLICK = 'profile_wallet_polymarket_profile_click',
-    PROFILE_WALLET_OPINION_PROFILE_CLICK = 'profile_wallet_opinion_profile_click',
 }
 
 interface Event {
@@ -536,20 +529,12 @@ interface ConnectWalletEventParameters extends WalletEventParameters {
     connect_duration: number;
 }
 
-// Polymarket/Opinion profile click events with detailed parameters
-interface BasePredictionProfileClickParams {
+export interface PolymarketProfileClickParams {
+    target_polymarket_name?: string;
     target_proxy_wallet_address: string;
     target_wallet_address?: string;
     is_firefly_user: boolean;
     target_firefly_account_id?: string;
-}
-
-export interface PolymarketProfileClickParams extends BasePredictionProfileClickParams {
-    target_polymarket_name?: string;
-}
-
-export interface OpinionProfileClickParams extends BasePredictionProfileClickParams {
-    target_opinion_name?: string;
 }
 
 export interface ComposeEventParameters {
@@ -1956,35 +1941,16 @@ export interface Events extends Record<EventId, Event> {
         };
     };
 
-    // profile polymarket/opinion clicks
+    // profile polymarket clicks
     [EventId.PROFILE_WALLET_POLYMARKET_PROFILE_CLICK]: {
         type: EventType.Interact;
         parameters: PolymarketProfileClickParams;
-    };
-    [EventId.PROFILE_WALLET_OPINION_PROFILE_CLICK]: {
-        type: EventType.Interact;
-        parameters: OpinionProfileClickParams;
     };
 
     // ----------------
     // polymarket
     // ----------------
     [EventId.POLYMARKET_EVENT_OPEN_SUCCESS]: {
-        type: EventType.Interact;
-        parameters: {
-            firefly_account_id: string;
-            event_slug: string;
-            source?:
-                | 'for you'
-                | 'following'
-                | 'explore'
-                | 'search'
-                | 'predict profile detail'
-                | 'wallet profile'
-                | 'firefly wallet';
-        };
-    };
-    [EventId.OPINION_EVENT_OPEN_SUCCESS]: {
         type: EventType.Interact;
         parameters: {
             firefly_account_id: string;
@@ -2021,14 +1987,6 @@ export interface Events extends Record<EventId, Event> {
                 | 'Info'
                 | 'Resolution'
                 | 'Markets';
-        };
-    };
-    [EventId.OPINION_EVENT_TAB_CLICK]: {
-        type: EventType.Interact;
-        parameters: {
-            firefly_account_id: string;
-            event_slug: string;
-            tab: 'Top holders' | 'Trades' | 'Info' | 'Resolution' | 'Markets' | 'Positions' | 'Open order';
         };
     };
     [EventId.POLYMARKET_EVENT_MARKET_CLICK]: {
@@ -2118,47 +2076,12 @@ export interface Events extends Record<EventId, Event> {
             event_title: string;
         };
     };
-    [EventId.OPINION_PROFILE_POSITIONS_EVENT_CLICK]: {
-        type: EventType.Interact;
-        parameters: {
-            firefly_account_id: string;
-            target_opinion_name?: string;
-            target_proxy_wallet_address: string;
-            target_wallet_address?: string;
-            is_firefly_user: boolean;
-            target_firefly_account_id?: string;
-            event_slug: string;
-            market_title: string;
-            outcome_name: string;
-        };
-    };
-    [EventId.OPINION_PROFILE_TRADES_EVENT_CLICK]: {
-        type: EventType.Interact;
-        parameters: {
-            firefly_account_id: string;
-            target_opinion_name?: string;
-            target_proxy_wallet_address: string;
-            target_wallet_address?: string;
-            is_firefly_user: boolean;
-            target_firefly_account_id?: string;
-            event_slug: string;
-            market_title: string;
-            outcome_name: string;
-        };
-    };
     [EventId.POLYMARKET_PROFILE_FOLLOW_CLICK]: {
         type: EventType.Interact;
         parameters: {
             follow_type: SocialSource | Source.Wallet | 'login' | 'proxy_wallet';
         };
     };
-    [EventId.OPINION_PROFILE_FOLLOW_CLICK]: {
-        type: EventType.Interact;
-        parameters: {
-            follow_type: SocialSource | Source.Wallet | 'login' | 'proxy_wallet';
-        };
-    };
-
     // polymarket exploration & detail page
     [EventId.POLYMARKET_HOME_CATEGORY_CLICK]: {
         type: EventType.Interact;
@@ -2212,15 +2135,6 @@ export interface Events extends Record<EventId, Event> {
             target_proxy_wallet_address: string;
         };
     };
-    [EventId.OPINION_EVENT_TRADES_PROFILE_CLICK]: {
-        type: EventType.Interact;
-        parameters: {
-            event_slug: string;
-            target_opinion_name?: string;
-            target_proxy_wallet_address: string;
-        };
-    };
-
     // bets wallet
     [EventId.BETS_ACCOUNT_OPEN_SUCCESS]: {
         type: EventType.Interact;

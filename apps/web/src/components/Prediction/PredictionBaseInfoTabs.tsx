@@ -9,10 +9,7 @@ import { Tab, Tabs } from '@/components/Tabs/index.js';
 import { FIFA_SLUG } from '@/constants/bets.js';
 import { IS_APPLE, IS_SAFARI } from '@/constants/browser.js';
 import { BetsEventInfoTab, useBetsEventInfoTab } from '@/hooks/prediction/useBetsEventInfoTab.js';
-import {
-    captureOpinionEventTabClick,
-    capturePolymarketEventTabClick,
-} from '@/providers/telemetry/capturePolymarketEvent.js';
+import { capturePolymarketEventTabClick } from '@/providers/telemetry/capturePolymarketEvent.js';
 
 const tabs = [
     { value: BetsEventInfoTab.Comments, label: <Trans>Comments</Trans> },
@@ -61,8 +58,6 @@ export const PredictionBaseInfoTabs = memo<PredictionBaseInfoTabsProps>(function
 
         if (platform === 'polymarket') {
             capturePolymarketEventTabClick(eventSlug, tabName);
-        } else if (platform === 'opinion') {
-            captureOpinionEventTabClick(eventSlug, tabName);
         }
     };
 

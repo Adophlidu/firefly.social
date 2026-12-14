@@ -323,7 +323,7 @@ export const BetItem = memo(function BetItem({
                                                 {winningOutcome}
                                             </span>
                                         </div>
-                                    ) : platform !== PredictionPlatform.Opinion ? (
+                                    ) : (
                                         <div className="flex w-full min-w-0 shrink-0 gap-2 md:w-auto">
                                             <PredictionOutcomeButton
                                                 className={classNames(
@@ -350,7 +350,7 @@ export const BetItem = memo(function BetItem({
                                                 </PredictionOutcomeButton>
                                             ) : null}
                                         </div>
-                                    ) : null}
+                                    )}
                                 </div>
                             );
                         })}
@@ -417,8 +417,7 @@ export const BetItem = memo(function BetItem({
                         )}
 
                         {!isResolved || !resolvedOutcome ? (
-                            platform !== PredictionPlatform.Opinion ? (
-                                <div className="flex min-w-0 gap-2">
+                            <div className="flex min-w-0 gap-2">
                                     {firstOutcome ? (
                                         <PredictionOutcomeButton
                                             className={classNames(
@@ -449,8 +448,7 @@ export const BetItem = memo(function BetItem({
                                             </span>
                                         </PredictionOutcomeButton>
                                     ) : null}
-                                </div>
-                            ) : null
+                            </div>
                         ) : null}
                     </>
                 )}

@@ -26,6 +26,5 @@ export const imagesConfig: NextConfig['images'] = {
         { hostname: 'assets.coingecko.com' },
         { hostname: 'cdn.simplehash.com' },
         { protocol: 'https', hostname: '*.amazonaws.com' },
-        { protocol: 'https', hostname: 'images.opinion.trade' },
     ],
 };

@@ -5,7 +5,6 @@ import { unreachable } from '@dimensiondev/utils';
 
 import { getClosedPositions } from '@/providers/firefly/prediction/getClosedPositions.js';
 import { getCurrentPositions } from '@/providers/firefly/prediction/getCurrentPositions.js';
-import { getPredictionHistoryList } from '@/providers/firefly/prediction/getPredictionHistoryList.js';
 import { getRedeemablePositions } from '@/providers/firefly/prediction/getRedeemablePositions.js';
 import type {
     PolymarketPositionV2Data,
@@ -132,31 +131,6 @@ export async function getPredictionPositionList(
             return {
                 ...result,
                 data: result.data.map((position) => mapV2ToUI(position, false)),
-            };
-        }
-        case PredictionPlatform.Opinion: {
-            const result = await getPredictionHistoryList({
-                wallet: options.address,
-                is_proxy: options.isProxyAddress ?? false,
-                limit: options.limit,
-                indicator: options.indicator,
-                platform: PredictionPlatform.Opinion,
-            });
-
-            return {
-                ...result,
-                data: result.data.map<PredictionPositionDataForUI>((position) => ({
-                    ...position,
-                    event_slugs: [],
-                    Id: position.conditionId,
-                    IsClaim: false,
-                    is_closed: false,
-                    pnl: position.notfill_pnl,
-                    pnl_rate: position.pnl_rate,
-                    outcomeIndex: position.offset,
-                    total_buy: position.shares || 0,
-                    current_value: (position.cur_price || 0) * (position.shares || 0),
-                })),
             };
         }
         default:

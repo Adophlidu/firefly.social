@@ -35,8 +35,7 @@ function PredictionProfileTabContentList({ platform, predictionProfile: profile,
                     platform={platform}
                     address={address}
                     proxyAddress={profile.proxy}
-                    polymarketName={platform === PredictionPlatform.Polymarket ? profile.platform_name : undefined}
-                    opinionName={platform === PredictionPlatform.Opinion ? profile.platform_name : undefined}
+                    polymarketName={profile.platform_name}
                 />
             );
         default:

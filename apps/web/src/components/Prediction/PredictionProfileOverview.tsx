@@ -30,10 +30,7 @@ import { usePredictionProfileData } from '@/hooks/prediction/usePredictionProfil
 import { useShareUrl } from '@/hooks/useShareUrl.js';
 import { useShortShareUrl } from '@/hooks/useShortShareUrl.js';
 import { getPolymarketProfileBalance } from '@/providers/firefly/prediction/getPolymarketProfileBalance.js';
-import {
-    captureOpinionProfileDetailClick,
-    capturePolymarketProfileDetailClick,
-} from '@/providers/telemetry/capturePolymarketEvent.js';
+import { capturePolymarketProfileDetailClick } from '@/providers/telemetry/capturePolymarketEvent.js';
 import type { PredictionProfileDataForUI } from '@/types/prediction.js';
 
 interface PredictionProfileOverviewProps {
@@ -43,8 +40,6 @@ interface PredictionProfileOverviewProps {
 }
 
 export function PredictionProfileOverview({ profile, platform, address }: PredictionProfileOverviewProps) {
-    const isOpinion = platform === PredictionPlatform.Opinion;
-
     const shareBaseUrl = urlcat(SITE_URL, RouteResolver.betsProfile(address, { platform }));
     const shareLongUrl = useShareUrl(shareBaseUrl);
     const { register: registerShareLink } = useShortShareUrl(shareLongUrl);
@@ -56,11 +51,11 @@ export function PredictionProfileOverview({ profile, platform, address }: Predic
     });
     const { data } = useQuery({
         queryKey: ['polymarket-balance', profile.proxy],
-        enabled: !!profile.proxy && !isOpinion,
+        enabled: !!profile.proxy,
         queryFn: () => getPolymarketProfileBalance(profile.proxy, true),
     });
     const { balance, positionValue, cashBalance } = useMemo(() => {
-        if (isOpinion || !data?.wallet)
+        if (!data?.wallet)
             return {
                 balance: profile.balance,
                 positionValue: profile.notfill_balance,
@@ -72,7 +67,7 @@ export function PredictionProfileOverview({ profile, platform, address }: Predic
             positionValue: data.position_balance || 0,
             cashBalance: data.cash_balance || 0,
         };
-    }, [profile, isOpinion, data]);
+    }, [profile, data]);
 
     const dataConfig = useMemo(() => {
         return compact([
@@ -91,32 +86,28 @@ export function PredictionProfileOverview({ profile, platform, address }: Predic
                     </span>
                 ),
             },
-            isOpinion
-                ? null
-                : {
-                      label: <Trans>Total Gains</Trans>,
-                      value: (
-                          <span>
-                              {formatPolymarketNumber(profile.gains, {
+            {
+                label: <Trans>Total Gains</Trans>,
+                value: (
+                    <span>
+                        {formatPolymarketNumber(profile.gains, {
+                            sign: true,
+                        })}
+                    </span>
+                ),
+            },
+            {
+                label: <Trans>Total Losses</Trans>,
+                value: (
+                    <span>
+                        {profile.losses
+                            ? `${formatPolymarketNumber(-Math.abs(profile.losses), {
                                   sign: true,
-                              })}
-                          </span>
-                      ),
-                  },
-            isOpinion
-                ? null
-                : {
-                      label: <Trans>Total Losses</Trans>,
-                      value: (
-                          <span>
-                              {profile.losses
-                                  ? `${formatPolymarketNumber(-Math.abs(profile.losses), {
-                                        sign: true,
-                                    })}`
-                                  : 0}
-                          </span>
-                      ),
-                  },
+                              })}`
+                            : 0}
+                    </span>
+                ),
+            },
             {
                 label: <Trans>Total Value</Trans>,
                 value: <span>{formatPolymarketNumber(balance)}</span>,
@@ -129,38 +120,28 @@ export function PredictionProfileOverview({ profile, platform, address }: Predic
                 label: <Trans>Available Balance</Trans>,
                 value: <span>{isZero(cashBalance) ? '$0' : `${formatTokenUSD(cashBalance)}`}</span>,
             },
-            isOpinion
-                ? null
-                : {
-                      label: <Trans>Biggest Win</Trans>,
-                      value: (
-                          <span>
-                              {profile.largest_win !== undefined && profile.largest_win !== null
-                                  ? formatPolymarketNumber(profile.largest_win, { sign: true })
-                                  : '-'}
-                          </span>
-                      ),
-                  },
-            isOpinion
-                ? null
-                : {
-                      label: <Trans>Markets Traded</Trans>,
-                      value: <span>{profile.position_traded ?? '-'}</span>,
-                  },
             {
-                label: isOpinion ? <Trans>Volume Traded</Trans> : <Trans>Volume Traded(shares)</Trans>,
-                value: isOpinion ? (
-                    profile.volume && profile.volume > 1 ? (
-                        Math.floor(profile.volume)
-                    ) : (
-                        formatPolymarketNumber(profile.volume) || '0'
-                    )
-                ) : (
+                label: <Trans>Biggest Win</Trans>,
+                value: (
+                    <span>
+                        {profile.largest_win !== undefined && profile.largest_win !== null
+                            ? formatPolymarketNumber(profile.largest_win, { sign: true })
+                            : '-'}
+                    </span>
+                ),
+            },
+            {
+                label: <Trans>Markets Traded</Trans>,
+                value: <span>{profile.position_traded ?? '-'}</span>,
+            },
+            {
+                label: <Trans>Volume Traded(shares)</Trans>,
+                value: (
                     <PolymarketVolumeTraded key="volume-traded" address={address} proxyAddress={profile.proxy} />
                 ),
             },
         ]);
-    }, [address, profile, isOpinion, platform, balance, positionValue, cashBalance]);
+    }, [address, profile, platform, balance, positionValue, cashBalance]);
 
     const profileUrl =
         isSocialSource(source) && handle
@@ -171,23 +152,13 @@ export function PredictionProfileOverview({ profile, platform, address }: Predic
         const isFireflyUser = !!socialProfile?.account;
         const targetFireflyAccountId = socialProfile?.account?.accountID || socialProfile?.fireflyAccountId;
 
-        if (platform === PredictionPlatform.Polymarket) {
-            capturePolymarketProfileDetailClick({
-                target_polymarket_name: profile.platform_name,
-                target_proxy_wallet_address: profile.proxy,
-                target_wallet_address: profile.wallet,
-                is_firefly_user: isFireflyUser,
-                target_firefly_account_id: targetFireflyAccountId,
-            });
-        } else if (platform === PredictionPlatform.Opinion) {
-            captureOpinionProfileDetailClick({
-                target_opinion_name: profile.platform_name,
-                target_proxy_wallet_address: profile.proxy,
-                target_wallet_address: profile.wallet,
-                is_firefly_user: isFireflyUser,
-                target_firefly_account_id: targetFireflyAccountId,
-            });
-        }
+        capturePolymarketProfileDetailClick({
+            target_polymarket_name: profile.platform_name,
+            target_proxy_wallet_address: profile.proxy,
+            target_wallet_address: profile.wallet,
+            is_firefly_user: isFireflyUser,
+            target_firefly_account_id: targetFireflyAccountId,
+        });
     };
 
     return (

@@ -8,7 +8,6 @@
                 ],
                 "appID": "7LFDZ96332.io.mask.Mask",
                 "paths": [
-		            "/opinion/*",
 		            "/polymarket/*",
                     "/post/*",
                     "/profile/*",
@@ -85,10 +84,6 @@
                     {
                         "/": "/polymarket/*",
                         "comment": "Matches any URL with a path that starts with /polymarket/."
-                    },
-                    {
-                        "/": "/opinion/*",
-                        "comment": "Matches any URL with a path that starts with /opinion/."
                     }
                 ]
             }

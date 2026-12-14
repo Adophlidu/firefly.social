@@ -1,5 +1,5 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { NotImplementedError, unreachable } from '@dimensiondev/utils';
+import { unreachable } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '@/helpers/fetchJson.js';
@@ -42,8 +42,6 @@ export async function getEventsBySeries(platform: PredictionPlatform, seriesId: 
     switch (platform) {
         case PredictionPlatform.Polymarket:
             return getPolymarketEventsBySeriesWithCount(seriesId, limit);
-        case PredictionPlatform.Opinion:
-            throw new NotImplementedError();
         default:
             unreachable(platform);
     }

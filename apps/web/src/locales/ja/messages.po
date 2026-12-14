@@ -489,8 +489,6 @@ msgstr "偽の KYC。"
 msgid "Requested from <0>{0}</0>"
 msgstr "<0>{0}</0> からのリクエスト"
 
-msgid "Opinion"
-msgstr "意見"
 
 msgid "Draw"
 msgstr "引き分け"

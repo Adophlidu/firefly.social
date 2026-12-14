@@ -1,12 +1,9 @@
 import { BetsPriceTimeRange, PredictionPlatform } from '@dimensiondev/enums';
 import { unreachable } from '@dimensiondev/utils';
-import dayjs from 'dayjs';
 import { compact, first } from 'lodash-es';
 
-import { getOpinionMarketPriceHistory } from '@/providers/firefly/prediction/getOpinionMarketPriceHistory.js';
 import { getPriceHistory } from '@/providers/prediction/polymarket/getPriceHistory.js';
 import type { PolymarketPriceHistory } from '@/providers/prediction/polymarket/type.js';
-import type { OpinionPriceHistory } from '@/providers/types/Firefly.js';
 import type { BetsMarketDataForUI } from '@/types/prediction.js';
 
 interface Options {
@@ -16,24 +13,6 @@ interface Options {
     isSingleMarket?: boolean;
     endTime?: number;
     signal?: AbortSignal;
-}
-
-function formatOpinionTimeRange(timeRange: BetsPriceTimeRange) {
-    switch (timeRange) {
-        case BetsPriceTimeRange.OneDay:
-            return { period: '5min', size: 288 };
-        case BetsPriceTimeRange.OneWeek:
-            return { period: '15min', size: 672 };
-        case BetsPriceTimeRange.OneMonth:
-            return { period: '1hour', size: 720 };
-        case BetsPriceTimeRange.All:
-            return { period: '1hour', size: 2000 };
-        case BetsPriceTimeRange.OneHour:
-        case BetsPriceTimeRange.SixHours:
-            return { period: '', size: 0 };
-        default:
-            unreachable(timeRange);
-    }
 }
 
 // The CLOB /prices-history endpoint returns an empty result when both startTs and
@@ -86,47 +65,6 @@ export function formatPolymarketTimeRange(
     }
 }
 
-function formatOpinionPricesData(questions: OpinionPriceHistory[], outcomeId: string) {
-    const data = compact(
-        questions.map((question) => {
-            if (question.symbols.length !== 2) return null;
-
-            const list = question.symbols[outcomeId === 'yes' ? 0 : 1].data.map((x) => ({
-                id: x.id,
-                time: x.id,
-                price: x.open || '0',
-                priceStr: `${Math.round(Number(x.open || '0') * 1000) / 10}%`,
-                questionId: question.question_id,
-            }));
-            list.sort((a, b) => a.time - b.time);
-
-            return list;
-        }),
-    );
-
-    const maxLength = Math.max(...data.map((list) => list.length));
-    const chartData = compact(
-        Array.from({ length: maxLength }, (_, index) => {
-            const time = data.find((list) => !!list[index]?.time)?.[index]?.time;
-            if (!time) return null;
-
-            return data.reduce<Record<string, string | number>>(
-                (acc, list) => {
-                    const item = index < list.length ? list[index] : null;
-                    return {
-                        ...acc,
-                        ...(item ? { [item.questionId]: Number.isNaN(+item.price) ? 0 : +item.price } : {}),
-                    };
-                },
-                {
-                    time,
-                },
-            );
-        }),
-    );
-
-    return chartData;
-}
 function formatPolymarketPricesData(
     data: Array<{
         market: BetsMarketDataForUI;
@@ -188,26 +126,6 @@ export async function getBetsMarketPriceHistory(
                     history: result[index]?.history || [],
                 })),
             );
-        }
-        case PredictionPlatform.Opinion: {
-            const createTime = dayjs(Math.min(...markets.map((m) => m.createTime))).unix();
-            const { period, size } = formatOpinionTimeRange(timeRange);
-            const endTime = dayjs().unix();
-            const startTime =
-                timeRange === BetsPriceTimeRange.All
-                    ? createTime
-                    : endTime - createTime < 24 * 3600
-                      ? createTime
-                      : endTime - 24 * 3600;
-            const res = await getOpinionMarketPriceHistory({
-                period,
-                start_time: startTime,
-                end_time: endTime,
-                size,
-                signal,
-                question_ids: markets.map((m) => m.questionId),
-            });
-            return formatOpinionPricesData(res, outcomeId);
         }
         default:
             unreachable(platform);

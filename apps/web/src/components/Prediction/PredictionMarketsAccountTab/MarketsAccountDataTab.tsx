@@ -8,10 +8,7 @@ import { memo } from 'react';
 import { Tab, Tabs } from '@/components/Tabs/index.js';
 import { IS_APPLE, IS_SAFARI } from '@/constants/browser.js';
 import { MarketsAccountTabType } from '@/providers/prediction/polymarket/constants.js';
-import {
-    captureOpinionEventTabClick,
-    capturePolymarketEventTabClick,
-} from '@/providers/telemetry/capturePolymarketEvent.js';
+import { capturePolymarketEventTabClick } from '@/providers/telemetry/capturePolymarketEvent.js';
 
 const tabNameMap = {
     [MarketsAccountTabType.Markets]: 'Markets',
@@ -55,8 +52,6 @@ export const MarketsAccountDataTab = memo<Props>(function MarketsAccountDataTab(
                         if (!tabName) return;
                         if (platform === 'polymarket') {
                             capturePolymarketEventTabClick(eventSlug, tabName);
-                        } else if (platform === 'opinion') {
-                            captureOpinionEventTabClick(eventSlug, tabName);
                         }
                     }}
                 >
