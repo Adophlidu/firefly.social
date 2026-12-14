@@ -1,8 +1,8 @@
 import { useLingui } from '@lingui/react/macro';
 import { useCallback, useState } from 'react';
 
-import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import type { TurnAddress } from '#/hooks/useChatAgent.js';
+import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { createShare } from '#/lib/api.js';
 import { isEmbedded } from '#/lib/iframeBridge.js';
 import { buildManageSharesUrl, buildPublicShareUrl } from '#/lib/shareUrl.js';

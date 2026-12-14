@@ -2,8 +2,8 @@ import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
 import { useLingui } from '@lingui/react/macro';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import type { TurnAddress } from '#/hooks/useChatAgent.js';
+import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { useHostMessage } from '#/hooks/useHostMessage.js';
 import {
     type ChatSessionHistory,
