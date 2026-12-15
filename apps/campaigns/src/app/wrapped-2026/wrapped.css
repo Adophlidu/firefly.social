@@ -1836,13 +1836,12 @@ body:before {
     overflow-wrap: anywhere;
 }
 
-/* cover while the review loads */
+/* cover while the review loads: only the light string and the status */
 .cover-loading {
     margin: auto 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 22px;
 }
 .cover-loading .tap-tip {
     margin-top: 0;
@@ -1866,125 +1865,21 @@ body:before {
     animation-delay: 1s;
 }
 
-/* gift loader: the year dropping into a box, then the unwrap */
-.gift-loader {
-    width: 190px;
-    height: 210px;
-    overflow: visible;
-}
-.gift-item {
-    transform: translate(var(--x), -30px);
-    opacity: 0;
-    animation: gift-drop 2.5s ease-in infinite;
-    animation-delay: var(--d);
-}
-@keyframes gift-drop {
-    0% {
-        transform: translate(var(--x), -30px) rotate(-25deg);
-        opacity: 0;
-    }
-    15% {
-        opacity: 1;
-    }
-    70% {
-        transform: translate(var(--x), 120px) rotate(20deg);
-        opacity: 1;
-    }
-    100% {
-        transform: translate(var(--x), 150px) rotate(30deg);
-        opacity: 0;
-    }
-}
-.gift-lid {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    transform: translate(-14px, -62px) rotate(-14deg);
-    animation: lid-hover 1.8s ease-in-out infinite;
-}
-@keyframes lid-hover {
-    0%,
-    100% {
-        transform: translate(-14px, -62px) rotate(-14deg);
-    }
-    50% {
-        transform: translate(-10px, -72px) rotate(-10deg);
-    }
-}
-.gift-bow {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-}
-.gift-box {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-}
-.gift-confetti circle {
-    opacity: 0;
-}
-/* Unwrap, 1.6s (UNWRAP_MS): lid shuts, bow pops, box wobbles, then the lid flies off in confetti. */
-.gift-loader.done .gift-item {
+/* loader: the bulbs light up one by one (useLitBulbs), then blink together while waiting */
+.lights.progress .b {
     animation: none;
-    opacity: 0;
+    transition:
+        opacity 0.3s,
+        filter 0.3s;
 }
-.gift-loader.done .gift-lid {
-    animation: lid-unwrap 1.6s cubic-bezier(0.3, 0.7, 0.4, 1) forwards;
+.lights.progress .b.off {
+    opacity: 0.45;
+    filter: grayscale(1) brightness(0.35);
 }
-.gift-loader.done .gift-bow {
-    animation: bow-pop 0.5s 0.3s ease-out both;
+.lights.progress .b.on {
+    filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
 }
-.gift-loader.done .gift-box {
-    animation: box-wobble 0.6s 0.45s ease-in-out;
-}
-.gift-loader.done .gift-confetti circle {
-    animation: confetti-burst 0.7s 1s ease-out forwards;
-}
-@keyframes lid-unwrap {
-    0% {
-        transform: translate(-14px, -62px) rotate(-14deg);
-    }
-    20%,
-    60% {
-        transform: translate(0, 0) rotate(0);
-        opacity: 1;
-    }
-    100% {
-        transform: translate(30px, -160px) rotate(28deg);
-        opacity: 0;
-    }
-}
-@keyframes bow-pop {
-    0% {
-        transform: scale(0.3);
-    }
-    60% {
-        transform: scale(1.25);
-    }
-    100% {
-        transform: scale(1);
-    }
-}
-@keyframes box-wobble {
-    0%,
-    100% {
-        transform: rotate(0);
-    }
-    25% {
-        transform: rotate(-5deg);
-    }
-    75% {
-        transform: rotate(5deg);
-    }
-}
-@keyframes confetti-burst {
-    0% {
-        transform: translate(0, 0) scale(0.5);
-        opacity: 1;
-    }
-    75% {
-        opacity: 1;
-    }
-    100% {
-        transform: translate(var(--dx), var(--dy)) scale(1);
-        opacity: 0;
-    }
+/* All on: the whole string blinks together until the review is in. */
+.lights.progress.all .b {
+    animation: blink 0.9s ease-in-out infinite;
 }

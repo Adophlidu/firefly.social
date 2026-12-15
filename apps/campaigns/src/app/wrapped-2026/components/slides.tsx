@@ -6,7 +6,6 @@ import { type CSSProperties, memo, type ReactNode } from 'react';
 import { ChristmasHat } from '#/app/wrapped-2026/components/ChristmasHat.js';
 import { ChristmasTree } from '#/app/wrapped-2026/components/ChristmasTree.js';
 import { CountUp } from '#/app/wrapped-2026/components/CountUp.js';
-import { GiftLoader } from '#/app/wrapped-2026/components/GiftLoader.js';
 import { Lights } from '#/app/wrapped-2026/components/Lights.js';
 import { Sheet } from '#/app/wrapped-2026/components/Sheet.js';
 import { Snow } from '#/app/wrapped-2026/components/Snow.js';
@@ -103,10 +102,10 @@ interface CoverSlideProps extends SlideState {
     username: string | null;
     /** Sign-in, loading or retry; nothing once the review is ready. */
     action: ReactNode;
-    /** The review is on its way: the cover is only the gift loader and the action. */
+    /** The review is on its way: the cover is only the light string and the action. */
     loading: boolean;
-    /** Everything is in and the gift is being unwrapped. */
-    unwrapping: boolean;
+    /** Bulbs on while loading, see useLitBulbs. */
+    litBulbs: number;
 }
 
 export const SlideCover = memo(function SlideCover({
@@ -115,7 +114,7 @@ export const SlideCover = memo(function SlideCover({
     username,
     action,
     loading,
-    unwrapping,
+    litBulbs,
 }: CoverSlideProps) {
     const t = useTranslations();
 
@@ -128,16 +127,13 @@ export const SlideCover = memo(function SlideCover({
             decor={
                 <>
                     <Snow />
-                    <Lights className="cover-lights" />
+                    <Lights className="cover-lights" lit={loading ? litBulbs : undefined} />
                     <ChristmasTree className="cover-tree" />
                 </>
             }
         >
             {loading ? (
-                <div className="cover-loading">
-                    <GiftLoader done={unwrapping} />
-                    {action}
-                </div>
+                <div className="cover-loading">{action}</div>
             ) : (
                 <>
                     <div className="wrapped-label a1">{t.rich('cover.brand', { wrapped: renderSpan })}</div>

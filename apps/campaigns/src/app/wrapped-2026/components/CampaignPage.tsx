@@ -18,6 +18,7 @@ import {
 } from '#/app/wrapped-2026/components/slides.js';
 import { WrappedDataContext } from '#/app/wrapped-2026/components/WrappedDataContext.js';
 import { useImageReady } from '#/app/wrapped-2026/hooks/useImageReady.js';
+import { useLitBulbs } from '#/app/wrapped-2026/hooks/useLitBulbs.js';
 import { useUnwrap } from '#/app/wrapped-2026/hooks/useUnwrap.js';
 import { useYearReview } from '#/app/wrapped-2026/hooks/useYearReview.js';
 import type { YearReviewResult } from '#/app/wrapped-2026/services/yearReview.js';
@@ -53,6 +54,9 @@ function getSlides(review: YearReviewResult | null): SlideId[] {
     ];
 }
 
+/** How long the lit string and the "all set" text stay once the review is in, before the cover fills in. */
+const LOADER_FINISH_MS = 900;
+
 /** Taps on these never turn the page. */
 const INTERACTIVE_SELECTOR = 'button, .sheet, .modal-mask, .campaign-back-bar';
 
@@ -64,10 +68,11 @@ export const CampaignPage = memo(function CampaignPage() {
     const avatarUrl = account?.avatar.url || null;
     const avatarReady = useImageReady(avatarUrl);
     const [{ loading: loggingIn }, login] = useLogin();
-    // Held back until the account and its avatar are in too, and the gift is unwrapped, so the deck appears at once.
+    // Held back until the account and its avatar are in too, and the "all set" pause is over, so the deck appears at once.
     const dataReady = !!yearReview.result && !accountProfile.isLoading && avatarReady;
-    const revealed = useUnwrap(dataReady);
+    const revealed = useUnwrap(dataReady, LOADER_FINISH_MS);
     const unwrapping = dataReady && !revealed;
+    const litBulbs = useLitBulbs(yearReview.signedIn !== false && !yearReview.failed, dataReady);
     const review = revealed ? yearReview.result : null;
     const slides = useMemo(() => getSlides(review), [review]);
     const slideCount = slides.length;
@@ -222,15 +227,11 @@ export const CampaignPage = memo(function CampaignPage() {
             </>
         ) : review ? null : (
             <div className="tap-tip" role="status">
-                {unwrapping
-                    ? t('cover.packed')
-                    : yearReview.estimatedSeconds
-                      ? t('cover.loadingEta', { seconds: yearReview.estimatedSeconds })
-                      : t('cover.loading')}
+                {unwrapping ? t('cover.packed') : t('cover.loading')}
             </div>
         );
 
-    // Signed in and waiting for the review: the cover shows the gift loader and no page count yet.
+    // Signed in and waiting for the review: the cover shows the light-string loader and no page count yet.
     const loading = !review && yearReview.signedIn !== false && !yearReview.failed;
 
     const slideState = (id: SlideId) => {
@@ -280,7 +281,7 @@ export const CampaignPage = memo(function CampaignPage() {
                         username={username}
                         action={coverAction}
                         loading={loading}
-                        unwrapping={unwrapping}
+                        litBulbs={litBulbs}
                     />
                     {data ? (
                         <>

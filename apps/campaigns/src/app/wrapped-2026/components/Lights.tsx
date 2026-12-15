@@ -1,3 +1,4 @@
+import { cn } from '@dimensiondev/utils/cn';
 import { type CSSProperties, memo } from 'react';
 
 const BULBS = [
@@ -18,12 +19,17 @@ const BULBS = [
 interface Props {
     className?: string;
     style?: CSSProperties;
+    /** Loader mode: only the first `lit` bulbs glow. Undefined keeps them all blinking. */
+    lit?: number;
 }
 
 /** Christmas light string — stretches to the phone width via preserveAspectRatio="none". */
-export const Lights = memo(function Lights({ className, style }: Props) {
+export const Lights = memo(function Lights({ className, style, lit }: Props) {
     return (
-        <div className={className ? `lights ${className}` : 'lights'} style={style}>
+        <div
+            className={cn('lights', className, { progress: lit !== undefined, all: lit === BULBS.length })}
+            style={style}
+        >
             {/* Extra Y room so wire peaks / bulb bottoms are not clipped; X stays 0–390 for full bleed. */}
             <svg viewBox="0 -18 390 78" preserveAspectRatio="none" aria-hidden>
                 <path
@@ -32,8 +38,8 @@ export const Lights = memo(function Lights({ className, style }: Props) {
                     stroke="#120A2A"
                     strokeWidth="3"
                 />
-                {BULBS.map((bulb) => (
-                    <g className="b" key={bulb.x}>
+                {BULBS.map((bulb, index) => (
+                    <g className={cn('b', lit === undefined ? undefined : index < lit ? 'on' : 'off')} key={bulb.x}>
                         <line x1={bulb.x} y1={bulb.y} x2={bulb.x} y2={bulb.y + 8} stroke="#120A2A" strokeWidth="2" />
                         <ellipse
                             cx={bulb.x}
