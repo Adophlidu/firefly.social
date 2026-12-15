@@ -2,9 +2,9 @@
 
 import { BackBar } from '@dimensiondev/campaign/components/BackBar';
 import { useTranslations } from 'next-intl';
-import { memo, type PointerEvent, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { memo, type PointerEvent, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 
-import { campaignEvents } from '#/app/wrapped-2026/campaign.js';
+import { campaignEvents, useAccountProfile, useLogin } from '#/app/wrapped-2026/campaign.js';
 import { BrandMark } from '#/app/wrapped-2026/components/BrandMark.js';
 import {
     SlideBlessing,
@@ -16,20 +16,39 @@ import {
     SlideTopPost,
     SlideWinRate,
 } from '#/app/wrapped-2026/components/slides.js';
+import { WrappedDataContext } from '#/app/wrapped-2026/components/WrappedDataContext.js';
+import { useYearReview } from '#/app/wrapped-2026/hooks/useYearReview.js';
+import type { YearReviewResult } from '#/app/wrapped-2026/services/yearReview.js';
 
 /** Message key of each slide's name, read out when the slide changes. */
-const SLIDE_TITLES = [
-    'title',
-    'posts.kicker',
-    'topPost.kicker',
-    'market.kicker',
-    'winRate.kicker',
-    'loss.kicker',
-    'blessing.kicker',
-    'pass.tip',
-] as const;
+const SLIDE_TITLES = {
+    cover: 'title',
+    posts: 'posts.kicker',
+    topPost: 'topPost.kicker',
+    market: 'market.kicker',
+    winRate: 'winRate.kicker',
+    loss: 'loss.kicker',
+    blessing: 'blessing.kicker',
+    pass: 'pass.tip',
+} as const;
 
-const SLIDE_COUNT = SLIDE_TITLES.length;
+type SlideId = keyof typeof SLIDE_TITLES;
+
+/** Only the cover until the review is ready; then the pages the API does not ask to skip. */
+function getSlides(review: YearReviewResult | null): SlideId[] {
+    if (!review) return ['cover'];
+    const hasWinRate = !review.win_rate.skip && !!review.win_rate.peak_winrate_month;
+    return [
+        'cover',
+        'posts',
+        ...(review.top_liked_post.skip ? [] : (['topPost'] as const)),
+        'market',
+        // The loss page is still mock, so it only follows a year with settled trades.
+        ...(hasWinRate ? (['winRate', 'loss'] as const) : []),
+        'blessing',
+        'pass',
+    ];
+}
 
 /** Taps on these never turn the page. */
 const INTERACTIVE_SELECTOR = 'button, .sheet, .modal-mask, .campaign-back-bar';
@@ -40,7 +59,23 @@ function pad(n: number) {
 
 export const CampaignPage = memo(function CampaignPage() {
     const t = useTranslations();
-    const [index, setIndex] = useState(0);
+    const yearReview = useYearReview();
+    const { data: account } = useAccountProfile();
+    const [{ loading: loggingIn }, login] = useLogin();
+    const review = yearReview.result;
+    const slides = useMemo(() => getSlides(review), [review]);
+    const slideCount = slides.length;
+    const [rawIndex, setIndex] = useState(0);
+    const index = Math.min(rawIndex, slideCount - 1);
+    const slideId = slides[index];
+    const username = account?.nickname ?? null;
+    const data = useMemo(
+        () =>
+            review
+                ? { review, profile: { username: username ?? 'Firefly', avatarUrl: account?.avatar.url || null } }
+                : null,
+        [review, username, account?.avatar.url],
+    );
     // Hidden first, so a glance or a screenshot does not give the amount away.
     const [lossHidden, setLossHidden] = useState(true);
     const [sheet, setSheet] = useState<'pass' | 'share' | null>(null);
@@ -59,12 +94,12 @@ export const CampaignPage = memo(function CampaignPage() {
     }, []);
 
     const go = useEffectEvent((nextIndex: number) => {
-        setIndex(Math.max(0, Math.min(SLIDE_COUNT - 1, nextIndex)));
+        setIndex(Math.max(0, Math.min(slideCount - 1, nextIndex)));
         setSheet(null);
     });
 
     const next = useEffectEvent(() => {
-        if (index < SLIDE_COUNT - 1) go(index + 1);
+        if (index < slideCount - 1) go(index + 1);
     });
 
     const prev = useEffectEvent(() => {
@@ -155,21 +190,63 @@ export const CampaignPage = memo(function CampaignPage() {
         showToast(t('toast.shareReady'));
     };
 
+    const coverAction =
+        yearReview.signedIn === false ? (
+            <button
+                className="btn btn-yellow"
+                type="button"
+                disabled={loggingIn}
+                onClick={(event) => {
+                    event.stopPropagation();
+                    void login();
+                }}
+            >
+                {t('cover.signIn')}
+            </button>
+        ) : yearReview.failed ? (
+            <>
+                <div className="tap-tip">{t('cover.failed')}</div>
+                <button
+                    className="btn btn-yellow"
+                    type="button"
+                    onClick={(event) => {
+                        event.stopPropagation();
+                        yearReview.retry();
+                    }}
+                >
+                    {t('cover.retry')}
+                </button>
+            </>
+        ) : review ? (
+            <div className="tap-tip">{t('cover.tapTip')}</div>
+        ) : (
+            <div className="tap-tip" role="status">
+                {yearReview.estimatedSeconds
+                    ? t('cover.loadingEta', { seconds: yearReview.estimatedSeconds })
+                    : t('cover.loading')}
+            </div>
+        );
+
+    const slideState = (id: SlideId) => {
+        const position = slides.indexOf(id);
+        return { active: position === index, prev: position !== -1 && position < index };
+    };
+
     return (
-        <>
+        <WrappedDataContext value={data}>
             <div className="desk-note">{t('deskNote')}</div>
 
             <main
                 ref={phoneRef}
                 id="phone"
-                className={index === 1 ? 'phone light' : 'phone'}
+                className={slideId === 'posts' ? 'phone light' : 'phone'}
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
             >
                 <h1 className="sr-only">{t('title')}</h1>
                 <div className="progress" aria-hidden>
-                    {Array.from({ length: SLIDE_COUNT }, (_, i) => (
+                    {Array.from({ length: slideCount }, (_, i) => (
                         <i key={i} className={i < index ? 'done' : i === index ? 'cur' : undefined} />
                     ))}
                 </div>
@@ -189,34 +266,39 @@ export const CampaignPage = memo(function CampaignPage() {
                 </div>
 
                 <div className="slides">
-                    <SlideCover active={index === 0} prev={index > 0} />
-                    <SlidePosts active={index === 1} prev={index > 1} />
-                    <SlideTopPost active={index === 2} prev={index > 2} />
-                    <SlideMarket active={index === 3} prev={index > 3} />
-                    <SlideWinRate active={index === 4} prev={index > 4} />
-                    <SlideLoss
-                        active={index === 5}
-                        prev={index > 5}
-                        hidden={lossHidden}
-                        onToggleHide={() => setLossHidden((value) => !value)}
-                    />
-                    <SlideBlessing active={index === 6} prev={index > 6} />
-                    <SlidePass
-                        active={index === 7}
-                        prev={false}
-                        selectedFriend={selectedFriend}
-                        onSelectFriend={setSelectedFriend}
-                        sheet={sheet}
-                        onOpenPass={() => setSheet('pass')}
-                        onOpenShare={() => {
-                            setSheet('share');
-                            void campaignEvents.captureShareClick();
-                        }}
-                        onCloseSheet={closeSheet}
-                        onSendHat={handleSendHat}
-                        onSaveShare={handleSaveShare}
-                        toast={toast}
-                    />
+                    <SlideCover {...slideState('cover')} username={username} action={coverAction} />
+                    {data ? (
+                        <>
+                            <SlidePosts {...slideState('posts')} />
+                            {slides.includes('topPost') ? <SlideTopPost {...slideState('topPost')} /> : null}
+                            <SlideMarket {...slideState('market')} />
+                            {slides.includes('winRate') ? <SlideWinRate {...slideState('winRate')} /> : null}
+                            {slides.includes('loss') ? (
+                                <SlideLoss
+                                    {...slideState('loss')}
+                                    hidden={lossHidden}
+                                    onToggleHide={() => setLossHidden((value) => !value)}
+                                />
+                            ) : null}
+                            <SlideBlessing {...slideState('blessing')} />
+                            <SlidePass
+                                active={slideId === 'pass'}
+                                prev={false}
+                                selectedFriend={selectedFriend}
+                                onSelectFriend={setSelectedFriend}
+                                sheet={sheet}
+                                onOpenPass={() => setSheet('pass')}
+                                onOpenShare={() => {
+                                    setSheet('share');
+                                    void campaignEvents.captureShareClick();
+                                }}
+                                onCloseSheet={closeSheet}
+                                onSendHat={handleSendHat}
+                                onSaveShare={handleSaveShare}
+                                toast={toast}
+                            />
+                        </>
+                    ) : null}
                 </div>
 
                 <nav className="pager">
@@ -225,16 +307,16 @@ export const CampaignPage = memo(function CampaignPage() {
                         {t('prevPage')}
                     </button>
                     <div className="pageno" aria-hidden>
-                        {pad(index + 1)} / {pad(SLIDE_COUNT)}
+                        {pad(index + 1)} / {pad(slideCount)}
                     </div>
-                    <button type="button" disabled={index === SLIDE_COUNT - 1} onClick={() => setIndex(index + 1)}>
+                    <button type="button" disabled={index === slideCount - 1} onClick={() => setIndex(index + 1)}>
                         {t('nextPage')}
                     </button>
                 </nav>
                 <div className="sr-only" aria-live="polite">
-                    {t('pageStatus', { page: index + 1, total: SLIDE_COUNT, title: t(SLIDE_TITLES[index]) })}
+                    {t('pageStatus', { page: index + 1, total: slideCount, title: t(SLIDE_TITLES[slideId]) })}
                 </div>
             </main>
-        </>
+        </WrappedDataContext>
     );
 });

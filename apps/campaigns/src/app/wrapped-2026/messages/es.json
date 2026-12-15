@@ -18,7 +18,12 @@
         "titleEm": "con gorro de Santa",
         "userYear": "El año de @{username}",
         "wish": "🎄 Que esta Navidad te envuelva en cariño y buenas noticias.",
-        "tapTip": "Toca el lado derecho para empezar →"
+        "tapTip": "Toca el lado derecho para empezar →",
+        "signIn": "Inicia sesión para ver tu año",
+        "loading": "Envolviendo tu año…",
+        "loadingEta": "Envolviendo tu año… faltan unos {seconds} s",
+        "failed": "No pudimos preparar tu año",
+        "retry": "Reintentar"
     },
     "posts": {
         "kicker": "TUS POSTS",
@@ -28,35 +33,39 @@
         "peakHoursLbl": "Horas favoritas",
         "hoursSuffix": "",
         "peakHoursNote": "Búho nocturno certificado 🦉",
-        "footer": "En X · Farcaster · Lens · Bluesky — un post, cuatro redes ✨",
-        "chartLabel": "Posts por mes. El mayor: {month}."
+        "footer": "Publicado en {platforms} ✨",
+        "chartLabel": "Posts por mes. El mayor: {month}.",
+        "emptyTitle": "Aún no publicaste este año —\nun verdadero explorador 🧭",
+        "emptyFooter": "Observar también cuenta. Saluda el próximo año ✨",
+        "unavailable": "Esta vez no pudimos cargar {platforms}"
     },
     "topPost": {
         "kicker": "TOP POST · Más likes",
         "title": "Este se llevó el cariño de todos ❤️",
         "likesUnit": "likes",
-        "footer": "{times}× tu media anual por post — este sí habló."
+        "footer": "{times}× tu media anual por post — este sí habló.",
+        "latestTitle": "Tu publicación más reciente 📝"
     },
     "market": {
         "kicker": "FAVORITE MARKET · Más operado",
-        "title": "Este año, el mercado que más operaste fue",
-        "trades": "Operaciones",
-        "tradesUnit": "",
-        "share": "Del total anual",
-        "favoriteSub": "Submercado favorito",
-        "kind": "mercado de predicción",
-        "chipGta": "🎮 GTA VI {pct}%",
-        "chipEsports": "🏆 Esports {pct}%",
-        "chipNews": "🗳️ Actualidad {pct}%",
-        "chipHoliday": "🎄 Festivos {pct}%",
-        "chipOther": "Otros {pct}%"
+        "title": "Este año, la categoría en la que más operaste fue",
+        "kind": "predicciones",
+        "volume": "Volumen total",
+        "peakMonth": "Mes con más volumen",
+        "peakMonthValue": "{month} · {volume}",
+        "events": "Eventos",
+        "eventsUnit": "",
+        "chip": "{emoji} {label} {pct}%",
+        "emptyTitle": "Este año observaste\ndesde la barrera 👀",
+        "emptyFooter": "Aún sin operaciones — quizá el próximo año sea tu jugada 🎯"
     },
     "winRate": {
         "kicker": "BEST MONTH · Acierto",
         "title": "Tu mes más caliente",
         "predictRate": "Acierto en predicciones",
         "footer": "Ese mes acertaste mejor que la ruta de Santa 🎅",
-        "chartLabel": "Acierto por mes. El mejor: {month}."
+        "chartLabel": "Acierto por mes. El mejor: {month}.",
+        "bestTrade": "Mejor operación: {profit} en \"{market}\" ({outcome})"
     },
     "loss": {
         "kicker": "OOPS · Huevo de Pascua",
@@ -71,10 +80,7 @@
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",
-        "title": "Un deseo de Navidad para <to>@{username}</to> 🎄",
-        "p1": "Este año escribiste {posts} posts, sobre todo de noche en {peakMonth}; operaste con cuidado en {market}, y {bestMonth} fue tu racha más caliente.",
-        "p2": "Hasta la pérdida que te hizo taparte la cara era un regalo con papel feo — al abrirlo, sigue siendo crecimiento.",
-        "p3": "Que esta Navidad te rodee de cariño y buenas noticias; el año nuevo, sigue encontrando gente interesante e historias por las que apostar en Firefly."
+        "title": "Un deseo de Navidad para <to>@{username}</to> 🎄"
     },
     "pass": {
         "title": "<b>@{friend}</b>\nte puso un gorro de Santa 🎅",
@@ -99,10 +105,5 @@
         "shareFooter": "Gorro de @{friend}",
         "save": "Guardar imagen",
         "close": "Cerrar"
-    },
-    "mock": {
-        "dateLabel": "14 ago",
-        "postText": "Brisa de verano, charlando en Firefly hasta el alba. Otro día leyendo el tablero y surfeando el feed 🌊",
-        "favoriteSub": "Puntuación Metacritic"
     }
 }

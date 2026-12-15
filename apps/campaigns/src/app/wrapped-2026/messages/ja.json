@@ -18,7 +18,12 @@
         "titleEm": "サンタ帽をかぶって",
         "userYear": "@{username} の一年",
         "wish": "🎄 このクリスマスが優しさと良い知らせに包まれますように。",
-        "tapTip": "右側をタップしてスタート →"
+        "tapTip": "右側をタップしてスタート →",
+        "signIn": "ログインして1年を振り返る",
+        "loading": "あなたの1年をまとめています…",
+        "loadingEta": "あなたの1年をまとめています… 残り約{seconds}秒",
+        "failed": "作成できませんでした",
+        "retry": "もう一度試す"
     },
     "posts": {
         "kicker": "POSTS · 投稿",
@@ -28,35 +33,39 @@
         "peakHoursLbl": "いちばん賑やかな時間帯",
         "hoursSuffix": "時",
         "peakHoursNote": "夜型認定 🦉",
-        "footer": "X · Farcaster · Lens · Bluesky に同時投稿 — 1つで4ネットワーク ✨",
-        "chartLabel": "月ごとの投稿数。{month}が最多"
+        "footer": "{platforms} に投稿 ✨",
+        "chartLabel": "月ごとの投稿数。{month}が最多",
+        "emptyTitle": "今年はまだ投稿なし——\nあなたは探検家 🧭",
+        "emptyFooter": "見ているだけでも参加のうち。来年はひと言どうぞ ✨",
+        "unavailable": "{platforms} を今回は読み込めませんでした"
     },
     "topPost": {
         "kicker": "TOP POST · 最多いいね",
         "title": "この投稿が、みんなのいいねを集めた ❤️",
         "likesUnit": "いいね",
-        "footer": "年間平均の {times} 倍 — 本当に刺さった一本。"
+        "footer": "年間平均の {times} 倍 — 本当に刺さった一本。",
+        "latestTitle": "あなたの最新の投稿 📝"
     },
     "market": {
         "kicker": "FAVORITE MARKET · 最多取引",
-        "title": "今年いちばん取引した市場は",
-        "trades": "取引回数",
-        "tradesUnit": "回",
-        "share": "年間取引に占める割合",
-        "favoriteSub": "お気に入りのサブ市場",
-        "kind": "予測市場",
-        "chipGta": "🎮 GTA VI {pct}%",
-        "chipEsports": "🏆 eスポーツ {pct}%",
-        "chipNews": "🗳️ 時事 {pct}%",
-        "chipHoliday": "🎄 ホリデー {pct}%",
-        "chipOther": "その他 {pct}%"
+        "title": "今年いちばん取引した\nカテゴリーは",
+        "kind": "予測",
+        "volume": "年間取引額",
+        "peakMonth": "取引が最も多い月",
+        "peakMonthValue": "{month} · {volume}",
+        "events": "参加イベント",
+        "eventsUnit": "件",
+        "chip": "{emoji} {label} {pct}%",
+        "emptyTitle": "今年は\n様子見の1年 👀",
+        "emptyFooter": "まだ取引なし——来年はあなたの出番かも 🎯"
     },
     "winRate": {
         "kicker": "BEST MONTH · 勝率",
         "title": "いちばん調子が良かった月",
         "predictRate": "予測勝率",
         "footer": "その月の判断はサンタのルートより正確だった 🎅",
-        "chartLabel": "月ごとの勝率。{month}が最高"
+        "chartLabel": "月ごとの勝率。{month}が最高",
+        "bestTrade": "ベストトレード：「{market}」で {outcome}、{profit}"
     },
     "loss": {
         "kicker": "OOPS · 年間イースターエッグ",
@@ -71,10 +80,7 @@
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",
-        "title": "<to>@{username}</to> への\nクリスマスの願い 🎄",
-        "p1": "今年は {posts} 件の投稿を残し、{peakMonth}は深夜のつぶやきが最多。{market} では丁寧に判断し、{bestMonth}がいちばん熱かった。",
-        "p2": "顔を覆いたくなる損失も、ツリーの下のラッピングが少し不細工な贈り物 — 開けば、それは成長。",
-        "p3": "このクリスマスが優しさと良い知らせに包まれますように。新しい年も Firefly で面白い人や賭けたくなる物語に出会って。"
+        "title": "<to>@{username}</to> への\nクリスマスの願い 🎄"
     },
     "pass": {
         "title": "<b>@{friend}</b>\nがサンタ帽をかぶせてくれた 🎅",
@@ -99,10 +105,5 @@
         "shareFooter": "@{friend} からのサンタ帽",
         "save": "画像を保存",
         "close": "閉じる"
-    },
-    "mock": {
-        "dateLabel": "8月14日",
-        "postText": "夏の夜風、Firefly で夜明けまでおしゃべり。今日も盤面を読んでフィードをサーフィン 🌊",
-        "favoriteSub": "Metacritic スコア"
     }
 }

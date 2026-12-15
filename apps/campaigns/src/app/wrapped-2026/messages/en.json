@@ -18,7 +18,12 @@
         "titleEm": "wearing a Santa hat",
         "userYear": "@{username}'s year in review",
         "wish": "🎄 May this Christmas wrap you in kindness and good news.",
-        "tapTip": "Tap the right side to start →"
+        "tapTip": "Tap the right side to start →",
+        "signIn": "Sign in to unwrap your year",
+        "loading": "Wrapping up your year…",
+        "loadingEta": "Wrapping up your year… about {seconds}s left",
+        "failed": "Couldn't wrap your year",
+        "retry": "Try again"
     },
     "posts": {
         "kicker": "YOUR POSTS",
@@ -28,35 +33,39 @@
         "peakHoursLbl": "Most active hours",
         "hoursSuffix": "",
         "peakHoursNote": "Night owl certified 🦉",
-        "footer": "Posted to X · Farcaster · Lens · Bluesky — one post, four networks ✨",
-        "chartLabel": "Posts per month. {month} has the most."
+        "footer": "Posted on {platforms} ✨",
+        "chartLabel": "Posts per month. {month} has the most.",
+        "emptyTitle": "No posts yet this year —\na true explorer 🧭",
+        "emptyFooter": "Lurking counts too. Say hi next year ✨",
+        "unavailable": "Couldn't load {platforms} this time"
     },
     "topPost": {
         "kicker": "TOP POST · Most liked",
         "title": "This one earned the room's love ❤️",
         "likesUnit": "likes",
-        "footer": "{times}× your yearly average per post — this one really spoke."
+        "footer": "{times}× your yearly average per post — this one really spoke.",
+        "latestTitle": "Your latest post 📝"
     },
     "market": {
         "kicker": "FAVORITE MARKET · Most traded",
-        "title": "This year, the market you traded most was",
-        "trades": "Trades placed",
-        "tradesUnit": "",
-        "share": "Share of yearly trades",
-        "favoriteSub": "Favorite sub-market",
-        "kind": "prediction market",
-        "chipGta": "🎮 GTA VI {pct}%",
-        "chipEsports": "🏆 Esports {pct}%",
-        "chipNews": "🗳️ Current events {pct}%",
-        "chipHoliday": "🎄 Holidays {pct}%",
-        "chipOther": "Other {pct}%"
+        "title": "This year, the category you traded most was",
+        "kind": "predictions",
+        "volume": "Total volume",
+        "peakMonth": "Busiest month",
+        "peakMonthValue": "{month} · {volume}",
+        "events": "Events joined",
+        "eventsUnit": "",
+        "chip": "{emoji} {label} {pct}%",
+        "emptyTitle": "This year you watched from\nthe sidelines 👀",
+        "emptyFooter": "No trades yet — maybe next year is your call 🎯"
     },
     "winRate": {
         "kicker": "BEST MONTH · Win rate",
         "title": "Your hottest month",
         "predictRate": "Prediction win rate",
         "footer": "That month your calls were sharper than Santa's route 🎅",
-        "chartLabel": "Win rate per month. {month} is the best."
+        "chartLabel": "Win rate per month. {month} is the best.",
+        "bestTrade": "Best trade: {profit} on \"{market}\" ({outcome})"
     },
     "loss": {
         "kicker": "OOPS · Yearly easter egg",
@@ -71,10 +80,7 @@
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",
-        "title": "A Christmas wish for <to>@{username}</to> 🎄",
-        "p1": "This year you wrote {posts} posts, most of them late at night in {peakMonth}; you made careful calls in {market}, and {bestMonth} was your hottest streak.",
-        "p2": "Even the loss that made you facepalm was just a gift under the tree with ugly wrapping — open it and it's still growth.",
-        "p3": "May this Christmas surround you with kindness and good news; in the new year, keep meeting interesting people and stories worth betting on in Firefly."
+        "title": "A Christmas wish for <to>@{username}</to> 🎄"
     },
     "pass": {
         "title": "<b>@{friend}</b>\ngave you a Santa hat 🎅",
@@ -99,10 +105,5 @@
         "shareFooter": "Santa hat from @{friend}",
         "save": "Save image",
         "close": "Close"
-    },
-    "mock": {
-        "dateLabel": "Aug 14",
-        "postText": "Summer night breeze, chatting with friends on Firefly until dawn. Another day of reading the board and surfing the feed 🌊",
-        "favoriteSub": "Metacritic score"
     }
 }

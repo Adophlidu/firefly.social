@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
 import { type CSSProperties, memo, type ReactNode } from 'react';
 
 import { ChristmasHat } from '#/app/wrapped-2026/components/ChristmasHat.js';
@@ -9,7 +9,9 @@ import { Lights } from '#/app/wrapped-2026/components/Lights.js';
 import { Sheet } from '#/app/wrapped-2026/components/Sheet.js';
 import { Snow } from '#/app/wrapped-2026/components/Snow.js';
 import { useMonthName } from '#/app/wrapped-2026/components/useMonthName.js';
+import { useWrappedData } from '#/app/wrapped-2026/components/WrappedDataContext.js';
 import { mockWrapped } from '#/app/wrapped-2026/mock.js';
+import type { YearReviewCategoryKey, YearReviewPlatform } from '#/app/wrapped-2026/services/yearReview.js';
 
 function slideClass(base: string, active: boolean, prev: boolean) {
     return ['slide', base, active ? 'active' : '', prev ? 'prev' : ''].filter(Boolean).join(' ');
@@ -55,12 +57,48 @@ const renderBoldCountUp = (value: number, active: boolean) => () => (
     </b>
 );
 
-const data = mockWrapped;
+const mock = mockWrapped;
+const YEAR = mock.year;
+
+const PLATFORM_NAMES: Record<YearReviewPlatform, string> = {
+    x: 'X',
+    farcaster: 'Farcaster',
+    lens: 'Lens',
+    bsky: 'Bluesky',
+};
+
+const CATEGORY_EMOJI: Record<YearReviewCategoryKey, string> = {
+    crypto: '🪙',
+    sports: '⚽',
+    esports: '🏆',
+    politics: '🗳️',
+    finance: '📈',
+    weather: '🌦️',
+    other: '✨',
+};
+
+/** Gauge circle circumference (r = 124). */
+const GAUGE_LENGTH = 779;
+
+function formatUsd(value: number) {
+    return `$${Math.abs(value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+/** Mock monthly bars with the real peak month raised to the top. */
+function barHeights(heights: readonly number[], peakMonth: number | null | undefined) {
+    return heights.map((height, index) => (peakMonth && index === peakMonth - 1 ? 100 : Math.min(height, 90)));
+}
 
 /** Position in a group whose items come in one after another. */
 const stagger = (index: number, style?: CSSProperties) => ({ ...style, '--i': index }) as CSSProperties;
 
-export const SlideCover = memo(function SlideCover({ active, prev }: SlideState) {
+interface CoverSlideProps extends SlideState {
+    username: string | null;
+    /** Sign-in, loading or retry; the tap tip once the review is ready. */
+    action: ReactNode;
+}
+
+export const SlideCover = memo(function SlideCover({ active, prev, username, action }: CoverSlideProps) {
     const t = useTranslations();
 
     return (
@@ -90,17 +128,17 @@ export const SlideCover = memo(function SlideCover({ active, prev }: SlideState)
         >
             <div className="wrapped-label a1">{t.rich('cover.brand', { wrapped: renderSpan })}</div>
             <div className="cover-year-wrap pop">
-                <div className="cover-year">{data.year}</div>
+                <div className="cover-year">{YEAR}</div>
                 <ChristmasHat className="cover-hat" />
             </div>
             <h2 className="cover-title a2">
-                {t('cover.titleBefore', { year: data.year })}
+                {t('cover.titleBefore', { year: YEAR })}
                 <br />
                 <em>{t('cover.titleEm')}</em>
             </h2>
-            <div className="cover-user a3">{t('cover.userYear', { username: data.username })}</div>
+            {username ? <div className="cover-user a3">{t('cover.userYear', { username })}</div> : null}
             <div className="cover-demo a4">{t('cover.wish')}</div>
-            <div className="tap-tip a5">{t('cover.tapTip')}</div>
+            <div className="cover-action a5">{action}</div>
         </SlideShell>
     );
 });
@@ -108,152 +146,223 @@ export const SlideCover = memo(function SlideCover({ active, prev }: SlideState)
 export const SlidePosts = memo(function SlidePosts({ active, prev }: SlideState) {
     const t = useTranslations();
     const monthName = useMonthName();
-    const { posts } = data;
-    const peakMonth = monthName(posts.peakMonth, 'short');
+    const { social } = useWrappedData().review;
+    const peak = social.peak_post_month;
+    const peakMonth = peak ? monthName(peak.month, 'short') : null;
     // "8月": the digits are set big and the unit small; "Aug" stays whole.
-    const monthNumber = /^\d+/.exec(peakMonth)?.[0];
+    const monthNumber = peakMonth ? /^\d+/.exec(peakMonth)?.[0] : undefined;
+    const platforms = social.show_firefly
+        ? 'Firefly'
+        : social.active_platforms.map((platform) => platform.name).join(' · ');
+    const unavailable = social.unavailable_platforms.map((id) => PLATFORM_NAMES[id]).join(' · ');
 
     return (
         <SlideShell className="s2" title={t('posts.kicker')} active={active} prev={prev} decor={<Snow />}>
             <div className="kicker a1">{t('posts.kicker')}</div>
             <div className="big post-num pop">
-                <CountUp value={posts.total} active={active} />
+                <CountUp value={social.total_posts} active={active} />
             </div>
             <h2 className="cn-title a2" style={{ whiteSpace: 'pre-line' }}>
-                {t('posts.title')}
+                {social.empty ? t('posts.emptyTitle') : t('posts.title')}
             </h2>
-            <div className="stat-row a3">
-                <div className="stat-box sb-blue">
-                    <div className="lbl">{t('posts.peakMonthLbl')}</div>
-                    <div className="val">
-                        {monthNumber}
-                        {monthNumber ? <small>{peakMonth.slice(monthNumber.length)}</small> : peakMonth}
+            {social.empty ? null : (
+                <>
+                    <div className="stat-row a3">
+                        <div className="stat-box sb-blue">
+                            <div className="lbl">{t('posts.peakMonthLbl')}</div>
+                            <div className="val">
+                                {monthNumber}
+                                {monthNumber && peakMonth ? (
+                                    <small>{peakMonth.slice(monthNumber.length)}</small>
+                                ) : (
+                                    (peakMonth ?? '—')
+                                )}
+                            </div>
+                            {peak ? (
+                                <div className="note">{t('posts.peakMonthNote', { count: peak.count })}</div>
+                            ) : null}
+                        </div>
+                        <div className="stat-box sb-pink">
+                            <div className="lbl">{t('posts.peakHoursLbl')}</div>
+                            <div className="val" style={{ fontSize: 38, paddingTop: 8, whiteSpace: 'nowrap' }}>
+                                {mock.posts.peakHours}
+                                <small>{t('posts.hoursSuffix')}</small>
+                            </div>
+                            <div className="note">{t('posts.peakHoursNote')}</div>
+                        </div>
                     </div>
-                    <div className="note">{t('posts.peakMonthNote', { count: posts.peakMonthCount })}</div>
-                </div>
-                <div className="stat-box sb-pink">
-                    <div className="lbl">{t('posts.peakHoursLbl')}</div>
-                    <div className="val" style={{ fontSize: 38, paddingTop: 8, whiteSpace: 'nowrap' }}>
-                        {posts.peakHours}
-                        <small>{t('posts.hoursSuffix')}</small>
+                    <div
+                        className="bars"
+                        role="img"
+                        aria-label={peak ? t('posts.chartLabel', { month: monthName(peak.month) }) : undefined}
+                    >
+                        {barHeights(mock.posts.monthlyHeights, peak?.month).map((height, index) => (
+                            <i
+                                key={index}
+                                className={peak && index === peak.month - 1 ? 'hot' : undefined}
+                                style={stagger(index, { height: `${height}%` })}
+                            />
+                        ))}
                     </div>
-                    <div className="note">{t('posts.peakHoursNote')}</div>
-                </div>
-            </div>
-            <div className="bars" role="img" aria-label={t('posts.chartLabel', { month: monthName(posts.peakMonth) })}>
-                {posts.monthlyHeights.map((height, index) => (
-                    <i
-                        key={index}
-                        className={index === posts.peakMonth - 1 ? 'hot' : undefined}
-                        style={stagger(index, { height: `${height}%` })}
-                    />
-                ))}
-            </div>
-            <div className="bars-lbl a4" aria-hidden>
-                {Array.from({ length: 12 }, (_, i) => (
-                    <span key={i}>{i + 1}</span>
-                ))}
-            </div>
+                    <div className="bars-lbl a4" aria-hidden>
+                        {Array.from({ length: 12 }, (_, i) => (
+                            <span key={i}>{i + 1}</span>
+                        ))}
+                    </div>
+                </>
+            )}
             <div className="sub a5" style={{ marginTop: 18, fontWeight: 700 }}>
-                {t('posts.footer')}
+                {social.empty ? t('posts.emptyFooter') : platforms ? t('posts.footer', { platforms }) : null}
             </div>
+            {unavailable ? (
+                <div className="sub a5" style={{ marginTop: 6, fontSize: 13 }}>
+                    {t('posts.unavailable', { platforms: unavailable })}
+                </div>
+            ) : null}
         </SlideShell>
     );
 });
 
 export const SlideTopPost = memo(function SlideTopPost({ active, prev }: SlideState) {
     const t = useTranslations();
-    const { topPost, displayName, username, avatarLetter, avatarColor } = data;
+    const format = useFormatter();
+    const { review, profile } = useWrappedData();
+    const post = review.top_liked_post;
+    if (post.skip) return null;
 
     return (
         <SlideShell className="s3" title={t('topPost.kicker')} active={active} prev={prev} decor={<Snow />}>
             <div className="kicker a1">{t('topPost.kicker')}</div>
             <h2 className="cn-title a1" style={{ whiteSpace: 'pre-line' }}>
-                {t('topPost.title')}
+                {post.emphasize_likes ? t('topPost.title') : t('topPost.latestTitle')}
             </h2>
             <div className="post-card a2">
                 <div className="post-head">
-                    <div className="avatar" style={{ background: avatarColor }}>
-                        {avatarLetter}
+                    <div className="avatar" style={{ background: mock.avatarColor }}>
+                        {profile.avatarUrl ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={profile.avatarUrl} alt="" />
+                        ) : (
+                            profile.username.charAt(0).toUpperCase()
+                        )}
                     </div>
                     <div className="post-name">
-                        {displayName}
+                        {profile.username}
                         <small>
-                            @{username} · {t('mock.dateLabel')}
+                            {format.dateTime(new Date(post.created_at * 1000), {
+                                month: 'short',
+                                day: 'numeric',
+                                timeZone: 'UTC',
+                            })}
                         </small>
                     </div>
-                    <div className="post-net">{topPost.network}</div>
+                    <div className="post-net">{PLATFORM_NAMES[post.platform]}</div>
                 </div>
-                <div className="post-text">{t('mock.postText')}</div>
+                <div className="post-text">{post.text}</div>
                 <div className="post-stats">
                     <span>
-                        💬 <b>{topPost.replies}</b>
+                        💬 <b>{post.reply_count.toLocaleString('en-US')}</b>
                     </span>
                     <span>
-                        🔁 <b>{topPost.reposts}</b>
+                        🔁 <b>{(post.repost_count + post.quote_count).toLocaleString('en-US')}</b>
                     </span>
                     <span>
-                        ❤️ <b>{topPost.likes.toLocaleString('en-US')}</b>
+                        ❤️ <b>{post.like_count.toLocaleString('en-US')}</b>
                     </span>
                 </div>
             </div>
-            <div className="likes-big a3">
-                <div className="n">
-                    <CountUp value={topPost.likes} active={active} delay={350} />
-                </div>
-                <div className="t">{t('topPost.likesUnit')}</div>
-            </div>
-            <div className="sub a4" style={{ marginTop: 14, fontWeight: 700 }}>
-                {t('topPost.footer', { times: topPost.likesVsAverage })}
-            </div>
+            {post.emphasize_likes ? (
+                <>
+                    <div className="likes-big a3">
+                        <div className="n">
+                            <CountUp value={post.like_count} active={active} delay={350} />
+                        </div>
+                        <div className="t">{t('topPost.likesUnit')}</div>
+                    </div>
+                    <div className="sub a4" style={{ marginTop: 14, fontWeight: 700 }}>
+                        {t('topPost.footer', { times: mock.topPost.likesVsAverage })}
+                    </div>
+                </>
+            ) : null}
         </SlideShell>
     );
 });
 
 export const SlideMarket = memo(function SlideMarket({ active, prev }: SlideState) {
     const t = useTranslations();
-    const { market } = data;
+    const monthName = useMonthName();
+    const { prediction, categories } = useWrappedData().review;
+    const [top] = categories.top;
+    const peak = prediction.peak_volume_month;
 
     return (
         <SlideShell className="s4" title={t('market.kicker')} active={active} prev={prev} decor={<Snow />}>
             <div className="kicker a1">{t('market.kicker')}</div>
             <h2 className="a2" style={{ whiteSpace: 'pre-line' }}>
-                {t('market.title')}
+                {prediction.empty ? t('market.emptyTitle') : t('market.title')}
             </h2>
-            <div className="market-name pop">
-                <span>{market.name}</span>
-                <br />
-                {t('market.kind')}
-            </div>
+            {!prediction.empty && top ? (
+                <div className="market-name pop">
+                    <span>
+                        {CATEGORY_EMOJI[top.key]} {top.label}
+                    </span>
+                    <br />
+                    {t('market.kind')}
+                </div>
+            ) : null}
             <div className="ticket a3">
+                {prediction.empty ? null : (
+                    <>
+                        <div className="t-row">
+                            <span>{t('market.volume')}</span>
+                            <span className="v">
+                                $
+                                <CountUp
+                                    value={prediction.total_prediction_volume}
+                                    active={active}
+                                    decimals={2}
+                                    delay={350}
+                                />
+                            </span>
+                        </div>
+                        {peak ? (
+                            <div className="t-row">
+                                <span>{t('market.peakMonth')}</span>
+                                <span className="v" style={{ fontFamily: 'var(--sans)', fontSize: 17 }}>
+                                    {t('market.peakMonthValue', {
+                                        month: monthName(peak.month, 'short'),
+                                        volume: formatUsd(peak.volume),
+                                    })}
+                                </span>
+                            </div>
+                        ) : null}
+                    </>
+                )}
                 <div className="t-row">
-                    <span>{t('market.trades')}</span>
+                    <span>{t('market.events')}</span>
                     <span className="v">
-                        <CountUp value={market.trades} active={active} delay={350} />{' '}
-                        <small>{t('market.tradesUnit')}</small>
-                    </span>
-                </div>
-                <div className="t-row">
-                    <span>{t('market.share')}</span>
-                    <span className="v">
-                        <CountUp value={market.sharePercent} active={active} delay={350} />
-                        <small>%</small>
-                    </span>
-                </div>
-                <div className="t-row">
-                    <span>{t('market.favoriteSub')}</span>
-                    <span className="v" style={{ fontFamily: 'var(--sans)', fontSize: 17 }}>
-                        {t('mock.favoriteSub')}
+                        <CountUp value={prediction.joined_events_count} active={active} delay={350} />{' '}
+                        <small>{t('market.eventsUnit')}</small>
                     </span>
                 </div>
             </div>
-            <div className="chips">
-                {market.chips.map((chip, index) => (
-                    <div key={chip.key} className={chip.active ? 'chip on' : 'chip'} style={stagger(index)}>
-                        {t(`market.${chip.key}`, { pct: chip.percent })}
-                    </div>
-                ))}
-            </div>
+            {prediction.empty ? (
+                <div className="sub a4" style={{ marginTop: 18, fontWeight: 700 }}>
+                    {t('market.emptyFooter')}
+                </div>
+            ) : (
+                <div className="chips">
+                    {categories.top.map((category, index) => (
+                        <div key={category.key} className={index === 0 ? 'chip on' : 'chip'} style={stagger(index)}>
+                            {t('market.chip', {
+                                emoji: CATEGORY_EMOJI[category.key],
+                                label: category.label,
+                                pct: category.percentage,
+                            })}
+                        </div>
+                    ))}
+                </div>
+            )}
         </SlideShell>
     );
 });
@@ -261,7 +370,11 @@ export const SlideMarket = memo(function SlideMarket({ active, prev }: SlideStat
 export const SlideWinRate = memo(function SlideWinRate({ active, prev }: SlideState) {
     const t = useTranslations();
     const monthName = useMonthName();
-    const { winRate } = data;
+    const { win_rate: winRate } = useWrappedData().review;
+    const bestMonth = winRate.peak_winrate_month;
+    const percent = winRate.peak_winrate_value ?? 0;
+    const trade = winRate.best_single_trade;
+    if (winRate.skip || !bestMonth) return null;
 
     return (
         <SlideShell className="s5" title={t('winRate.kicker')} active={active} prev={prev} decor={<Snow />}>
@@ -279,41 +392,43 @@ export const SlideWinRate = memo(function SlideWinRate({ active, prev }: SlideSt
                         stroke="#FFE23D"
                         strokeWidth="26"
                         strokeLinecap="round"
-                        strokeDasharray="779"
+                        strokeDasharray={GAUGE_LENGTH}
                         className="gauge-arc"
-                        strokeDashoffset={winRate.gaugeDashOffset}
+                        strokeDashoffset={GAUGE_LENGTH * (1 - Math.min(100, Math.max(0, percent)) / 100)}
                     />
                 </svg>
                 <div className="gauge-center">
-                    <div className="m">{monthName(winRate.bestMonth)}</div>
+                    <div className="m">{monthName(bestMonth)}</div>
                     <div className="p">
-                        <CountUp value={winRate.percent} active={active} decimals={1} suffix="%" delay={300} />
+                        <CountUp value={percent} active={active} decimals={1} suffix="%" delay={300} />
                     </div>
                     <div style={{ fontSize: 15, fontWeight: 800, marginTop: 4 }}>{t('winRate.predictRate')}</div>
                 </div>
             </div>
-            <div
-                className="months"
-                role="img"
-                aria-label={t('winRate.chartLabel', { month: monthName(winRate.bestMonth) })}
-            >
-                {winRate.monthlyHeights.map((height, index) => (
+            <div className="months" role="img" aria-label={t('winRate.chartLabel', { month: monthName(bestMonth) })}>
+                {barHeights(mock.winRate.monthlyHeights, bestMonth).map((height, index) => (
                     <i
                         key={index}
-                        className={index === winRate.bestMonth - 1 ? 'hot' : undefined}
+                        className={index === bestMonth - 1 ? 'hot' : undefined}
                         style={stagger(index, { height: `${height}%` })}
                     />
                 ))}
             </div>
             <div className="months-lbl a3" aria-hidden>
                 {Array.from({ length: 12 }, (_, i) => (
-                    <span key={i} style={i + 1 === winRate.bestMonth ? { color: '#FFE23D' } : undefined}>
+                    <span key={i} style={i + 1 === bestMonth ? { color: '#FFE23D' } : undefined}>
                         {i + 1}
                     </span>
                 ))}
             </div>
             <div className="sub a4" style={{ marginTop: 20, textAlign: 'center', fontWeight: 700 }}>
-                {t('winRate.footer')}
+                {trade
+                    ? t('winRate.bestTrade', {
+                          profit: `${trade.profit < 0 ? '-' : '+'}${formatUsd(trade.profit)}`,
+                          market: trade.market_title,
+                          outcome: trade.outcome,
+                      })
+                    : t('winRate.footer')}
             </div>
         </SlideShell>
     );
@@ -324,9 +439,10 @@ interface LossSlideProps extends SlideState {
     onToggleHide: () => void;
 }
 
+/** Still mock: the API has no largest loss yet. */
 export const SlideLoss = memo(function SlideLoss({ active, prev, hidden, onToggleHide }: LossSlideProps) {
     const t = useTranslations();
-    const { loss } = data;
+    const { loss } = mock;
 
     return (
         <SlideShell className="s6" title={t('loss.kicker')} active={active} prev={prev} decor={<Snow />}>
@@ -367,8 +483,8 @@ export const SlideLoss = memo(function SlideLoss({ active, prev, hidden, onToggl
 
 export const SlideBlessing = memo(function SlideBlessing({ active, prev }: SlideState) {
     const t = useTranslations();
-    const monthName = useMonthName();
-    const { username, posts, market, winRate } = data;
+    const { review, profile } = useWrappedData();
+    const paragraphs = review.greeting.text.split(/\n+/).filter(Boolean);
 
     return (
         <SlideShell
@@ -387,20 +503,13 @@ export const SlideBlessing = memo(function SlideBlessing({ active, prev }: Slide
             <div className="letter a2">
                 <h2 style={{ whiteSpace: 'pre-line' }}>
                     {t.rich('blessing.title', {
-                        username,
+                        username: profile.username,
                         to: renderToSpan,
                     })}
                 </h2>
-                <p>
-                    {t('blessing.p1', {
-                        posts: posts.total.toLocaleString('en-US'),
-                        peakMonth: monthName(posts.peakMonth),
-                        market: market.name,
-                        bestMonth: monthName(winRate.bestMonth),
-                    })}
-                </p>
-                <p>{t('blessing.p2')}</p>
-                <p>{t('blessing.p3')}</p>
+                {paragraphs.map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                ))}
             </div>
         </SlideShell>
     );
@@ -433,7 +542,14 @@ export const SlidePass = memo(function SlidePass({
 }: PassSlideProps) {
     const t = useTranslations();
     const monthName = useMonthName();
-    const { fromFriend, hatPassCount, username, posts, topPost, market, winRate, friends, year } = data;
+    const { review, profile } = useWrappedData();
+    // The hat, friends and pass count are still mock; the share card stats are real.
+    const { fromFriend, hatPassCount, friends } = mock;
+    const username = profile.username;
+    const year = YEAR;
+    const topPost = review.top_liked_post;
+    const [topCategory] = review.categories.top;
+    const winRate = review.win_rate;
 
     return (
         <section className={slideClass('s8', active, prev)} aria-label={t('pass.tip')}>
@@ -559,25 +675,29 @@ export const SlidePass = memo(function SlidePass({
                         <div className="sc-grid">
                             <div className="sc-cell">
                                 <div className="l">{t('pass.statPosts')}</div>
-                                <div className="v">{posts.total.toLocaleString('en-US')}</div>
+                                <div className="v">{review.social.total_posts.toLocaleString('en-US')}</div>
                             </div>
                             <div className="sc-cell">
                                 <div className="l">{t('pass.statLikes')}</div>
-                                <div className="v">{topPost.likes.toLocaleString('en-US')}</div>
+                                <div className="v">
+                                    {topPost.skip ? '—' : topPost.like_count.toLocaleString('en-US')}
+                                </div>
                             </div>
                             <div className="sc-cell">
                                 <div className="l">{t('pass.statMarket')}</div>
                                 <div className="v" style={{ fontFamily: 'var(--sans)', fontWeight: 900, fontSize: 18 }}>
-                                    {t('pass.statMarketValue', { name: market.name })}
+                                    {topCategory ? t('pass.statMarketValue', { name: topCategory.label }) : '—'}
                                 </div>
                             </div>
                             <div className="sc-cell">
                                 <div className="l">{t('pass.statWin')}</div>
                                 <div className="v">
-                                    {t('pass.statWinValue', {
-                                        month: monthName(winRate.bestMonth, 'short'),
-                                        pct: winRate.percent,
-                                    })}
+                                    {winRate.peak_winrate_month && winRate.peak_winrate_value !== null
+                                        ? t('pass.statWinValue', {
+                                              month: monthName(winRate.peak_winrate_month, 'short'),
+                                              pct: winRate.peak_winrate_value,
+                                          })
+                                        : '—'}
                                 </div>
                             </div>
                         </div>

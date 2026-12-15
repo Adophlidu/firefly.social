@@ -18,7 +18,12 @@
         "titleEm": "산타 모자를 쓰고",
         "userYear": "@{username}의 한 해 돌아보기",
         "wish": "🎄 이번 크리스마스가 다정함과 좋은 소식으로 가득하길.",
-        "tapTip": "오른쪽을 눌러 시작 →"
+        "tapTip": "오른쪽을 눌러 시작 →",
+        "signIn": "로그인하고 올해를 돌아보기",
+        "loading": "당신의 한 해를 정리하는 중…",
+        "loadingEta": "당신의 한 해를 정리하는 중… 약 {seconds}초 남음",
+        "failed": "만들지 못했어요",
+        "retry": "다시 시도"
     },
     "posts": {
         "kicker": "POSTS · 게시물",
@@ -28,35 +33,39 @@
         "peakHoursLbl": "가장 활발한 시간대",
         "hoursSuffix": "시",
         "peakHoursNote": "올빼미 인증 🦉",
-        "footer": "X · Farcaster · Lens · Bluesky에 동시 게시 — 하나면 네 네트워크 ✨",
-        "chartLabel": "월별 게시물 수, {month}이 가장 많음"
+        "footer": "{platforms}에 게시 ✨",
+        "chartLabel": "월별 게시물 수, {month}이 가장 많음",
+        "emptyTitle": "올해는 아직 게시물이 없어요 —\n당신은 탐험가 🧭",
+        "emptyFooter": "지켜보는 것도 참여예요. 내년엔 인사해 주세요 ✨",
+        "unavailable": "이번에는 {platforms}을(를) 불러오지 못했어요"
     },
     "topPost": {
         "kicker": "TOP POST · 최다 좋아요",
         "title": "이 게시물이 모두의 마음을 받았어요 ❤️",
         "likesUnit": "좋아요",
-        "footer": "연간 평균의 {times}배 — 정말 와닿은 한 줄."
+        "footer": "연간 평균의 {times}배 — 정말 와닿은 한 줄.",
+        "latestTitle": "가장 최근 게시물 📝"
     },
     "market": {
         "kicker": "FAVORITE MARKET · 최다 거래",
-        "title": "올해 가장 많이 거래한 마켓은",
-        "trades": "거래 횟수",
-        "tradesUnit": "회",
-        "share": "연간 거래 비중",
-        "favoriteSub": "좋아하는 하위 마켓",
-        "kind": "예측 마켓",
-        "chipGta": "🎮 GTA VI {pct}%",
-        "chipEsports": "🏆 e스포츠 {pct}%",
-        "chipNews": "🗳️ 시사 {pct}%",
-        "chipHoliday": "🎄 홀리데이 {pct}%",
-        "chipOther": "기타 {pct}%"
+        "title": "올해 가장 많이 거래한\n카테고리는",
+        "kind": "예측",
+        "volume": "연간 거래액",
+        "peakMonth": "거래가 가장 많은 달",
+        "peakMonthValue": "{month} · {volume}",
+        "events": "참여 이벤트",
+        "eventsUnit": "개",
+        "chip": "{emoji} {label} {pct}%",
+        "emptyTitle": "올해는 조용히\n지켜본 한 해 👀",
+        "emptyFooter": "아직 거래가 없어요 — 내년엔 당신 차례일지도 🎯"
     },
     "winRate": {
         "kicker": "BEST MONTH · 승률",
         "title": "가장 핫했던 달",
         "predictRate": "예측 승률",
         "footer": "그달의 판단은 산타 루트보다 정확했어요 🎅",
-        "chartLabel": "월별 승률, {month}이 가장 높음"
+        "chartLabel": "월별 승률, {month}이 가장 높음",
+        "bestTrade": "최고의 거래: \"{market}\" {outcome}, {profit}"
     },
     "loss": {
         "kicker": "OOPS · 연간 이스터에그",
@@ -71,10 +80,7 @@
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",
-        "title": "<to>@{username}</to>에게 보내는\n크리스마스 응원 🎄",
-        "p1": "올해 {posts}개의 게시물을 남겼고, {peakMonth}에 가장 밤늦게 수다 떨었으며, {market}에서 신중히 판단했고, {bestMonth}이 가장 핫한 달이었어요.",
-        "p2": "얼굴을 가리고 싶은 손실도 트리 아래 포장이 조금 못생긴 선물일 뿐 — 열어 보면 성장이에요.",
-        "p3": "이번 크리스마스가 다정함과 좋은 소식으로 가득하고, 새해에도 Firefly에서 흥미로운 사람과 걸어볼 만한 이야기를 만나길."
+        "title": "<to>@{username}</to>에게 보내는\n크리스마스 응원 🎄"
     },
     "pass": {
         "title": "<b>@{friend}</b>\n이(가) 산타 모자를 씌워 줬어요 🎅",
@@ -99,10 +105,5 @@
         "shareFooter": "@{friend}이(가) 보낸 산타 모자",
         "save": "이미지 저장",
         "close": "닫기"
-    },
-    "mock": {
-        "dateLabel": "8월 14일",
-        "postText": "여름밤 바람, Firefly에서 친구들과 새벽까지. 오늘도 보드를 읽고 피드를 서핑 🌊",
-        "favoriteSub": "Metacritic 점수"
     }
 }

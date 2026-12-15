@@ -18,7 +18,12 @@
         "titleEm": "戴上聖誕帽",
         "userYear": "@{username} 的年度回顧",
         "wish": "🎄 願這個聖誕，你被溫柔和好消息包圍。",
-        "tapTip": "點擊右側開始 →"
+        "tapTip": "點擊右側開始 →",
+        "signIn": "登入查看你的年度回顧",
+        "loading": "正在打包你的這一年…",
+        "loadingEta": "正在打包你的這一年… 約 {seconds} 秒",
+        "failed": "產生失敗了",
+        "retry": "再試一次"
     },
     "posts": {
         "kicker": "POSTS · 發帖",
@@ -28,35 +33,39 @@
         "peakHoursLbl": "最愛冒泡的時段",
         "hoursSuffix": "點",
         "peakHoursNote": "夜貓子認證 🦉",
-        "footer": "同步發佈到 X · Farcaster · Lens · Bluesky，一條頂四條 ✨",
-        "chartLabel": "每月發帖數，{month}最多"
+        "footer": "發佈在 {platforms} ✨",
+        "chartLabel": "每月發帖數，{month}最多",
+        "emptyTitle": "今年還沒有發文——\n你是一位探索者 🧭",
+        "emptyFooter": "潛水也是一種參與，明年來打個招呼吧 ✨",
+        "unavailable": "{platforms} 這次沒能載入"
     },
     "topPost": {
         "kicker": "TOP POST · 最多讚",
         "title": "這一條，\n全場為你按讚 ❤️",
         "likesUnit": "個讚",
-        "footer": "是你全年平均每條的 {times} 倍，這條是真的會說話。"
+        "footer": "是你全年平均每條的 {times} 倍，這條是真的會說話。",
+        "latestTitle": "你最新的一則 📝"
     },
     "market": {
         "kicker": "FAVORITE MARKET · 最常交易",
-        "title": "這一年，你最常出手的\n市場是",
-        "trades": "參與交易次數",
-        "tradesUnit": "次",
-        "share": "佔全年交易",
-        "favoriteSub": "最愛的子盤",
-        "kind": "預測市場",
-        "chipGta": "🎮 GTA VI {pct}%",
-        "chipEsports": "🏆 電競 {pct}%",
-        "chipNews": "🗳️ 時事 {pct}%",
-        "chipHoliday": "🎄 節日 {pct}%",
-        "chipOther": "其他 {pct}%"
+        "title": "這一年，你最常出手的\n類別是",
+        "kind": "預測",
+        "volume": "全年成交額",
+        "peakMonth": "成交最多的月份",
+        "peakMonthValue": "{month} · {volume}",
+        "events": "參與活動",
+        "eventsUnit": "個",
+        "chip": "{emoji} {label} {pct}%",
+        "emptyTitle": "這一年，你選擇了\n靜靜觀望 👀",
+        "emptyFooter": "還沒有成交——明年也許就是你出手的時候 🎯"
     },
     "winRate": {
         "kicker": "BEST MONTH · 勝率",
         "title": "你手感最燙的一個月",
         "predictRate": "預測勝率",
         "footer": "那個月你的判斷，比聖誕老人的路線還準 🎅",
-        "chartLabel": "每月勝率，{month}最高"
+        "chartLabel": "每月勝率，{month}最高",
+        "bestTrade": "最佳一筆：「{market}」押 {outcome}，{profit}"
     },
     "loss": {
         "kicker": "OOPS · 年度彩蛋",
@@ -71,10 +80,7 @@
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",
-        "title": "致 <to>@{username}</to> 的\n聖誕祝福 🎄",
-        "p1": "這一年，你寫下了 {posts} 條帖子，在 {peakMonth}最愛深夜冒泡；你在 {market} 的盤口裡認真做判斷，也在 {bestMonth}迎來了手感最燙的時刻。",
-        "p2": "就算有一筆讓你摀臉的虧損，也只是聖誕樹下那個包裝醜了一點的禮物——拆開以後，依然是成長。",
-        "p3": "願這個聖誕，你被溫柔和好消息包圍；新的一年，繼續在 Firefly 遇見有趣的人和值得下注的故事。"
+        "title": "致 <to>@{username}</to> 的\n聖誕祝福 🎄"
     },
     "pass": {
         "title": "<b>@{friend}</b>\n給你戴上了聖誕帽 🎅",
@@ -99,10 +105,5 @@
         "shareFooter": "由 @{friend} 送上聖誕帽",
         "save": "儲存圖片",
         "close": "關閉"
-    },
-    "mock": {
-        "dateLabel": "8月14日",
-        "postText": "夏夜晚風，和朋友們在 Firefly 上聊到凌晨。今天也是認真看盤、認真衝浪的一天 🌊",
-        "favoriteSub": "Metacritic 評分"
     }
 }
