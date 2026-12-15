@@ -1,7 +1,7 @@
 'use client';
 
 import { useFormatter, useTranslations } from 'next-intl';
-import { type CSSProperties, memo, type ReactNode } from 'react';
+import { type CSSProperties, memo, type ReactNode, useRef } from 'react';
 
 import { ChristmasHat } from '#/app/wrapped-2026/components/ChristmasHat.js';
 import { ChristmasTree } from '#/app/wrapped-2026/components/ChristmasTree.js';
@@ -52,11 +52,6 @@ interface SlideState {
 const renderSpan = (chunks: ReactNode) => <span>{chunks}</span>;
 const renderToSpan = (chunks: ReactNode) => <span className="to">{chunks}</span>;
 const renderBold = (chunks: ReactNode) => <b>{chunks}</b>;
-const renderBoldCountUp = (value: number, active: boolean) => () => (
-    <b>
-        <CountUp value={value} active={active} delay={450} />
-    </b>
-);
 
 const mock = mockWrapped;
 const YEAR = mock.year;
@@ -570,40 +565,35 @@ export const SlideBlessing = memo(function SlideBlessing({ active, prev }: Slide
 });
 
 interface PassSlideProps extends SlideState {
-    selectedFriend: string | null;
-    onSelectFriend: (handle: string | null) => void;
-    sheet: 'pass' | 'share' | null;
-    onOpenPass: () => void;
+    sheet: 'share' | null;
     onOpenShare: () => void;
     onCloseSheet: () => void;
-    onSendHat: () => void;
-    onSaveShare: () => void;
+    /** @-a-friend share; a placeholder until the Following list and Compose hand-off exist. */
+    onMentionShare: () => void;
+    /** Gets the rendered share card, which is redrawn into the saved image. */
+    onSaveShare: (card: HTMLElement) => void;
     toast: { text: string; shown: boolean } | null;
 }
 
 export const SlidePass = memo(function SlidePass({
     active,
     prev,
-    selectedFriend,
-    onSelectFriend,
     sheet,
-    onOpenPass,
     onOpenShare,
     onCloseSheet,
-    onSendHat,
+    onMentionShare,
     onSaveShare,
     toast,
 }: PassSlideProps) {
     const t = useTranslations();
     const monthName = useMonthName();
     const { review, profile } = useWrappedData();
-    // The hat, friends and pass count are still mock; the share card stats are real.
-    const { fromFriend, hatPassCount, friends } = mock;
     const username = profile.username;
     const year = YEAR;
     const topPost = review.top_liked_post;
     const [topCategory] = review.categories.top;
     const winRate = review.win_rate;
+    const shareCardRef = useRef<HTMLDivElement>(null);
 
     return (
         <section className={slideClass('s8', active, prev)} aria-label={t('pass.tip')}>
@@ -613,38 +603,34 @@ export const SlidePass = memo(function SlidePass({
             </div>
             <div className="content">
                 <h2 className="pass-title a1" style={{ whiteSpace: 'pre-line' }}>
-                    {t.rich('pass.title', {
-                        friend: fromFriend,
-                        b: renderBold,
-                    })}
+                    {t.rich('pass.title', { username, b: renderBold })}
                 </h2>
                 <div className="avatar-stage pop">
                     <div className="rays" aria-hidden />
                     <div className="avatar-big">
-                        <svg viewBox="0 0 160 160" width="100%" height="100%" aria-hidden>
-                            <rect width="160" height="160" fill="#C4A8FF" />
-                            <circle cx="80" cy="66" r="34" fill="#FFD2B0" />
-                            <path d="M22 160c4-40 30-56 58-56s54 16 58 56z" fill="#2F6BFF" />
-                            <circle cx="68" cy="66" r="4" fill="#120A2A" />
-                            <circle cx="92" cy="66" r="4" fill="#120A2A" />
-                            <path
-                                d="M68 80c6 6 18 6 24 0"
-                                stroke="#120A2A"
-                                strokeWidth="3.5"
-                                fill="none"
-                                strokeLinecap="round"
-                            />
-                            <circle cx="58" cy="76" r="5" fill="#FF7AC6" opacity=".7" />
-                            <circle cx="102" cy="76" r="5" fill="#FF7AC6" opacity=".7" />
-                        </svg>
+                        {profile.avatarUrl ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={profile.avatarUrl} alt="" />
+                        ) : (
+                            <svg viewBox="0 0 160 160" width="100%" height="100%" aria-hidden>
+                                <rect width="160" height="160" fill="#C4A8FF" />
+                                <circle cx="80" cy="66" r="34" fill="#FFD2B0" />
+                                <path d="M22 160c4-40 30-56 58-56s54 16 58 56z" fill="#2F6BFF" />
+                                <circle cx="68" cy="66" r="4" fill="#120A2A" />
+                                <circle cx="92" cy="66" r="4" fill="#120A2A" />
+                                <path
+                                    d="M68 80c6 6 18 6 24 0"
+                                    stroke="#120A2A"
+                                    strokeWidth="3.5"
+                                    fill="none"
+                                    strokeLinecap="round"
+                                />
+                                <circle cx="58" cy="76" r="5" fill="#FF7AC6" opacity=".7" />
+                                <circle cx="102" cy="76" r="5" fill="#FF7AC6" opacity=".7" />
+                            </svg>
+                        )}
                     </div>
                     <ChristmasHat className="hat sway" />
-                </div>
-                <div className="count-pill a3">
-                    {t.rich('pass.count', {
-                        count: hatPassCount,
-                        b: renderBoldCountUp(hatPassCount, active),
-                    })}
                 </div>
                 <div className="pass-actions a4">
                     <div className="pass-tip">{t('pass.tip')}</div>
@@ -653,64 +639,26 @@ export const SlidePass = memo(function SlidePass({
                         type="button"
                         onClick={(event) => {
                             event.stopPropagation();
-                            onOpenPass();
+                            onOpenShare();
                         }}
                     >
-                        {t('pass.sendHat')}
+                        {t('pass.shareCard')}
                     </button>
                     <button
                         className="btn btn-ghost"
                         type="button"
                         onClick={(event) => {
                             event.stopPropagation();
-                            onOpenShare();
+                            onMentionShare();
                         }}
                     >
-                        {t('pass.shareCard')}
+                        {t('pass.mentionShare')}
                     </button>
                 </div>
             </div>
 
-            <Sheet
-                open={sheet === 'pass'}
-                title={t('pass.sheetTitle')}
-                description={t('pass.sheetSub')}
-                onClose={onCloseSheet}
-            >
-                <div className="friends">
-                    {friends.map((friend) => {
-                        const selected = selectedFriend === friend.handle;
-                        return (
-                            <button
-                                key={friend.handle}
-                                className={selected ? 'friend sel' : 'friend'}
-                                type="button"
-                                aria-pressed={selected}
-                                onClick={() => onSelectFriend(selected ? null : friend.handle)}
-                            >
-                                <span className="avatar" style={{ background: friend.color }} aria-hidden>
-                                    {friend.letter}
-                                </span>
-                                <span>@{friend.handle}</span>
-                                <span className="check" aria-hidden>
-                                    {selected ? '✓' : ''}
-                                </span>
-                            </button>
-                        );
-                    })}
-                </div>
-                <div className="share-row">
-                    <button className="btn btn-pink" type="button" onClick={onSendHat}>
-                        {t('pass.send')}
-                    </button>
-                    <button className="btn btn-white" type="button" onClick={onCloseSheet}>
-                        {t('pass.cancel')}
-                    </button>
-                </div>
-            </Sheet>
-
             <Sheet open={sheet === 'share'} title={t('pass.shareTitle')} onClose={onCloseSheet}>
-                <div className="share-card">
+                <div className="share-card" ref={shareCardRef}>
                     <div className="sc-bg" />
                     <div className="sc-in">
                         <div className="sc-head">
@@ -722,9 +670,11 @@ export const SlidePass = memo(function SlidePass({
                             <div className="demo-pill">{t('pass.shareEdition')}</div>
                         </div>
                         <div style={{ fontSize: 26, fontWeight: 900, marginTop: 10, lineHeight: 1.15 }}>
-                            {t('pass.shareHeadline', { username, year })}
+                            <span className="sc-headline">{t('pass.shareHeadline', { username, year })}</span>
                             <br />
-                            <span style={{ color: '#FFE23D' }}>{t('pass.shareHatLine')}</span>
+                            <span className="sc-hat-line" style={{ color: '#FFE23D' }}>
+                                {t('pass.shareHatLine')}
+                            </span>
                         </div>
                         <div className="sc-grid">
                             <div className="sc-cell">
@@ -739,7 +689,10 @@ export const SlidePass = memo(function SlidePass({
                             </div>
                             <div className="sc-cell">
                                 <div className="l">{t('pass.statMarket')}</div>
-                                <div className="v" style={{ fontFamily: 'var(--sans)', fontWeight: 900, fontSize: 18 }}>
+                                <div
+                                    className="v text"
+                                    style={{ fontFamily: 'var(--sans)', fontWeight: 900, fontSize: 18 }}
+                                >
                                     {topCategory ? t('pass.statMarketValue', { name: topCategory.label }) : '—'}
                                 </div>
                             </div>
@@ -755,13 +708,22 @@ export const SlidePass = memo(function SlidePass({
                                 </div>
                             </div>
                         </div>
-                        <div style={{ marginTop: 12, fontSize: 12, fontWeight: 700, opacity: 0.9 }}>
-                            {t('pass.shareFooter', { friend: fromFriend })}
+                        <div
+                            className="sc-footer"
+                            style={{ marginTop: 12, fontSize: 12, fontWeight: 700, opacity: 0.9 }}
+                        >
+                            {t('pass.shareFooter')}
                         </div>
                     </div>
                 </div>
                 <div className="share-row">
-                    <button className="btn btn-yellow" type="button" onClick={onSaveShare}>
+                    <button
+                        className="btn btn-yellow"
+                        type="button"
+                        onClick={() => {
+                            if (shareCardRef.current) onSaveShare(shareCardRef.current);
+                        }}
+                    >
                         {t('pass.save')}
                     </button>
                     <button className="btn btn-white" type="button" onClick={onCloseSheet}>

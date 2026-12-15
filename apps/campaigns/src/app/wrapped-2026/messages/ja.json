@@ -8,9 +8,9 @@
     "nextPage": "次へ →",
     "pageStatus": "{total} ページ中 {page} ページ目：{title}",
     "toast": {
-        "pickFriend": "まず友達を選んでください",
-        "hatSent": "🎅 @{handle} にサンタ帽を送りました",
-        "shareReady": "🖼️ シェア画像の準備ができました"
+        "saved": "🖼️ 画像を保存しました",
+        "saveFailed": "画像を保存できませんでした。もう一度お試しください",
+        "comingSoon": "🎄 友達とのシェアはまもなく公開"
     },
     "cover": {
         "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · クリスマス",
@@ -87,15 +87,10 @@
         "title": "<to>@{username}</to> への\nクリスマスの願い 🎄"
     },
     "pass": {
-        "title": "<b>@{friend}</b>\nがサンタ帽をかぶせてくれた 🎅",
-        "count": "このサンタ帽は <b>{count}</b> 回受け継がれました",
-        "tip": "サンタ帽を渡そう 🎁",
-        "sendHat": "🎅 サンタ帽を送る",
-        "shareCard": "🖼️ シェア画像を作る",
-        "sheetTitle": "サンタ帽を渡そう 🎁",
-        "sheetSub": "友達を選んでサンタ帽をかぶせよう",
-        "send": "送る 🎅",
-        "cancel": "キャンセル",
+        "title": "<b>@{username}</b>\nがサンタ帽をかぶりました 🎅",
+        "tip": "あなたの2026をシェアしよう 🎁",
+        "shareCard": "🖼️ シェア画像を保存",
+        "mentionShare": "🎄 友達に@してシェア",
         "shareTitle": "シェア画像プレビュー",
         "shareEdition": "クリスマス版",
         "shareHeadline": "@{username} の {year}",
@@ -106,7 +101,7 @@
         "statMarketValue": "{name} 予測",
         "statWin": "最高勝率の月",
         "statWinValue": "{month} {pct}%",
-        "shareFooter": "@{friend} からのサンタ帽",
+        "shareFooter": "あなたの2026もFireflyで · firefly.social",
         "save": "画像を保存",
         "close": "閉じる"
     }

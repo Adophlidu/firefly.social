@@ -8,9 +8,9 @@
     "nextPage": "下一頁 →",
     "pageStatus": "第 {page} 頁，共 {total} 頁：{title}",
     "toast": {
-        "pickFriend": "請先選一位朋友",
-        "hatSent": "🎅 已把聖誕帽送給 @{handle}",
-        "shareReady": "🖼️ 分享圖已準備好"
+        "saved": "🖼️ 圖片已儲存",
+        "saveFailed": "圖片儲存失敗，請重試",
+        "comingSoon": "🎄 @好友分享即將上線"
     },
     "cover": {
         "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · 聖誕版",
@@ -87,15 +87,10 @@
         "title": "致 <to>@{username}</to> 的\n聖誕祝福 🎄"
     },
     "pass": {
-        "title": "<b>@{friend}</b>\n給你戴上了聖誕帽 🎅",
-        "count": "這頂聖誕帽已經傳遞了 <b>{count}</b> 次",
-        "tip": "把聖誕帽傳下去 🎁",
-        "sendHat": "🎅 送出聖誕帽",
-        "shareCard": "🖼️ 產生分享圖",
-        "sheetTitle": "把聖誕帽傳下去 🎁",
-        "sheetSub": "選一位朋友，給他 / 她戴上聖誕帽",
-        "send": "送出 🎅",
-        "cancel": "取消",
+        "title": "<b>@{username}</b>\n戴上了聖誕帽 🎅",
+        "tip": "把你的 2026 分享出去 🎁",
+        "shareCard": "🖼️ 儲存分享圖",
+        "mentionShare": "🎄 @好友 分享",
         "shareTitle": "分享圖預覽",
         "shareEdition": "聖誕版",
         "shareHeadline": "@{username} 的 {year}",
@@ -106,7 +101,7 @@
         "statMarketValue": "{name} 預測",
         "statWin": "最高勝率月份",
         "statWinValue": "{month} {pct}%",
-        "shareFooter": "由 @{friend} 送上聖誕帽",
+        "shareFooter": "來 Firefly 看看你的 2026 · firefly.social",
         "save": "儲存圖片",
         "close": "關閉"
     }

@@ -8,9 +8,9 @@
     "nextPage": "다음 →",
     "pageStatus": "{total}페이지 중 {page}페이지: {title}",
     "toast": {
-        "pickFriend": "먼저 친구를 선택하세요",
-        "hatSent": "🎅 @{handle}에게 산타 모자를 보냈어요",
-        "shareReady": "🖼️ 공유 카드가 준비됐어요"
+        "saved": "🖼️ 이미지를 저장했어요",
+        "saveFailed": "이미지를 저장하지 못했어요. 다시 시도해 주세요",
+        "comingSoon": "🎄 친구와 공유는 곧 열려요"
     },
     "cover": {
         "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · 크리스마스",
@@ -87,15 +87,10 @@
         "title": "<to>@{username}</to>에게 보내는\n크리스마스 응원 🎄"
     },
     "pass": {
-        "title": "<b>@{friend}</b>\n이(가) 산타 모자를 씌워 줬어요 🎅",
-        "count": "이 산타 모자는 <b>{count}</b>번 전달됐어요",
-        "tip": "산타 모자를 전하세요 🎁",
-        "sendHat": "🎅 산타 모자 보내기",
-        "shareCard": "🖼️ 공유 카드 만들기",
-        "sheetTitle": "산타 모자를 전하세요 🎁",
-        "sheetSub": "모자를 씌울 친구를 고르세요",
-        "send": "보내기 🎅",
-        "cancel": "취소",
+        "title": "<b>@{username}</b>\n산타 모자를 썼어요 🎅",
+        "tip": "나의 2026을 공유해 보세요 🎁",
+        "shareCard": "🖼️ 공유 이미지 저장",
+        "mentionShare": "🎄 친구를 태그해 공유",
         "shareTitle": "공유 카드 미리보기",
         "shareEdition": "크리스마스 에디션",
         "shareHeadline": "@{username}의 {year}",
@@ -106,7 +101,7 @@
         "statMarketValue": "{name} 예측",
         "statWin": "최고 승률 달",
         "statWinValue": "{month} {pct}%",
-        "shareFooter": "@{friend}이(가) 보낸 산타 모자",
+        "shareFooter": "Firefly에서 나의 2026 보기 · firefly.social",
         "save": "이미지 저장",
         "close": "닫기"
     }

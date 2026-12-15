@@ -18,6 +18,7 @@ import {
     SlideWinRate,
 } from '#/app/wrapped-2026/components/slides.js';
 import { WrappedDataContext } from '#/app/wrapped-2026/components/WrappedDataContext.js';
+import { saveShareCard } from '#/app/wrapped-2026/helpers/saveShareCard.js';
 import { useImageReady } from '#/app/wrapped-2026/hooks/useImageReady.js';
 import { useLitBulbs } from '#/app/wrapped-2026/hooks/useLitBulbs.js';
 import { useReveal } from '#/app/wrapped-2026/hooks/useReveal.js';
@@ -87,8 +88,7 @@ export const CampaignPage = memo(function CampaignPage() {
     );
     // Hidden first, so a glance or a screenshot does not give the amount away.
     const [lossHidden, setLossHidden] = useState(true);
-    const [sheet, setSheet] = useState<'pass' | 'share' | null>(null);
-    const [selectedFriend, setSelectedFriend] = useState<string | null>(null);
+    const [sheet, setSheet] = useState<'share' | null>(null);
     // The text stays while the bubble fades out; `shown` alone drives the fade.
     const [toast, setToast] = useState<{ text: string; shown: boolean } | null>(null);
     const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -185,19 +185,10 @@ export const CampaignPage = memo(function CampaignPage() {
         else prev();
     };
 
-    const handleSendHat = () => {
-        if (!selectedFriend) {
-            showToast(t('toast.pickFriend'));
-            setSheet('pass');
-            return;
-        }
-        closeSheet();
-        showToast(t('toast.hatSent', { handle: selectedFriend }));
-    };
-
-    const handleSaveShare = () => {
-        closeSheet();
-        showToast(t('toast.shareReady'));
+    const handleSaveShare = async (card: HTMLElement) => {
+        const saved = await saveShareCard(card, 'firefly-wrapped-2026.png').catch(() => false);
+        if (saved) closeSheet();
+        showToast(saved ? t('toast.saved') : t('toast.saveFailed'));
     };
 
     const coverAction =
@@ -303,16 +294,13 @@ export const CampaignPage = memo(function CampaignPage() {
                             <SlidePass
                                 active={slideId === 'pass'}
                                 prev={false}
-                                selectedFriend={selectedFriend}
-                                onSelectFriend={setSelectedFriend}
                                 sheet={sheet}
-                                onOpenPass={() => setSheet('pass')}
                                 onOpenShare={() => {
                                     setSheet('share');
                                     void campaignEvents.captureShareClick();
                                 }}
                                 onCloseSheet={closeSheet}
-                                onSendHat={handleSendHat}
+                                onMentionShare={() => showToast(t('toast.comingSoon'))}
                                 onSaveShare={handleSaveShare}
                                 toast={toast}
                             />

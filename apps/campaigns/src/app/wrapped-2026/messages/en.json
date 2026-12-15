@@ -8,9 +8,9 @@
     "nextPage": "Next →",
     "pageStatus": "Page {page} of {total}: {title}",
     "toast": {
-        "pickFriend": "Pick a friend first",
-        "hatSent": "🎅 Santa hat sent to @{handle}",
-        "shareReady": "🖼️ Share card is ready"
+        "saved": "🖼️ Image saved",
+        "saveFailed": "Could not save the image, try again",
+        "comingSoon": "🎄 Sharing with friends is coming soon"
     },
     "cover": {
         "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · Christmas",
@@ -87,15 +87,10 @@
         "title": "A Christmas wish for <to>@{username}</to> 🎄"
     },
     "pass": {
-        "title": "<b>@{friend}</b>\ngave you a Santa hat 🎅",
-        "count": "This Santa hat has been passed <b>{count}</b> times",
-        "tip": "Pass the Santa hat on 🎁",
-        "sendHat": "🎅 Send a Santa hat",
-        "shareCard": "🖼️ Make a share card",
-        "sheetTitle": "Pass the Santa hat on 🎁",
-        "sheetSub": "Pick a friend to wear the Santa hat",
-        "send": "Send 🎅",
-        "cancel": "Cancel",
+        "title": "<b>@{username}</b>\ngot a Santa hat 🎅",
+        "tip": "Share your 2026 🎁",
+        "shareCard": "🖼️ Save share image",
+        "mentionShare": "🎄 Share with a friend",
         "shareTitle": "Share card preview",
         "shareEdition": "Christmas edition",
         "shareHeadline": "@{username}'s {year}",
@@ -106,7 +101,7 @@
         "statMarketValue": "{name} prediction",
         "statWin": "Best win-rate month",
         "statWinValue": "{month} {pct}%",
-        "shareFooter": "Santa hat from @{friend}",
+        "shareFooter": "See your own 2026 on Firefly · firefly.social",
         "save": "Save image",
         "close": "Close"
     }
