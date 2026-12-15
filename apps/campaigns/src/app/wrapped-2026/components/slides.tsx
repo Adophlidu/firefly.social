@@ -6,12 +6,14 @@ import { type CSSProperties, memo, type ReactNode, useRef } from 'react';
 import { ChristmasHat } from '#/app/wrapped-2026/components/ChristmasHat.js';
 import { ChristmasTree } from '#/app/wrapped-2026/components/ChristmasTree.js';
 import { CountUp } from '#/app/wrapped-2026/components/CountUp.js';
+import { FriendPicker } from '#/app/wrapped-2026/components/FriendPicker.js';
 import { Lights } from '#/app/wrapped-2026/components/Lights.js';
 import { Sheet } from '#/app/wrapped-2026/components/Sheet.js';
 import { Snow } from '#/app/wrapped-2026/components/Snow.js';
 import { useMonthName } from '#/app/wrapped-2026/components/useMonthName.js';
 import { useWrappedData } from '#/app/wrapped-2026/components/WrappedDataContext.js';
 import { mockWrapped } from '#/app/wrapped-2026/mock.js';
+import type { Friend } from '#/app/wrapped-2026/services/friends.js';
 import type { YearReviewCategoryKey, YearReviewPlatform } from '#/app/wrapped-2026/services/yearReview.js';
 
 function slideClass(base: string, active: boolean, prev: boolean) {
@@ -565,13 +567,18 @@ export const SlideBlessing = memo(function SlideBlessing({ active, prev }: Slide
 });
 
 interface PassSlideProps extends SlideState {
-    sheet: 'share' | null;
+    sheet: 'share' | 'friends' | null;
     onOpenShare: () => void;
     onCloseSheet: () => void;
-    /** @-a-friend share; a placeholder until the Following list and Compose hand-off exist. */
+    /** Opens the friend picker; picking one comes back through `onPickFriend`. */
     onMentionShare: () => void;
+    /** The friend the share card goes to, if the user picked one. */
+    friend: Friend | null;
+    onPickFriend: (friend: Friend) => void;
     /** Gets the rendered share card, which is redrawn into the saved image. */
     onSaveShare: (card: HTMLElement) => void;
+    /** Opens Compose for `friend` with the rendered share card. */
+    onShareToFriend: (card: HTMLElement) => void;
     toast: { text: string; shown: boolean } | null;
 }
 
@@ -582,7 +589,10 @@ export const SlidePass = memo(function SlidePass({
     onOpenShare,
     onCloseSheet,
     onMentionShare,
+    friend,
+    onPickFriend,
     onSaveShare,
+    onShareToFriend,
     toast,
 }: PassSlideProps) {
     const t = useTranslations();
@@ -717,8 +727,19 @@ export const SlidePass = memo(function SlidePass({
                     </div>
                 </div>
                 <div className="share-row">
+                    {friend ? (
+                        <button
+                            className="btn btn-yellow"
+                            type="button"
+                            onClick={() => {
+                                if (shareCardRef.current) onShareToFriend(shareCardRef.current);
+                            }}
+                        >
+                            {t('pass.shareTo', { handle: friend.handle })}
+                        </button>
+                    ) : null}
                     <button
-                        className="btn btn-yellow"
+                        className={friend ? 'btn btn-white' : 'btn btn-yellow'}
                         type="button"
                         onClick={() => {
                             if (shareCardRef.current) onSaveShare(shareCardRef.current);
@@ -726,10 +747,16 @@ export const SlidePass = memo(function SlidePass({
                     >
                         {t('pass.save')}
                     </button>
-                    <button className="btn btn-white" type="button" onClick={onCloseSheet}>
-                        {t('pass.close')}
-                    </button>
+                    {friend ? null : (
+                        <button className="btn btn-white" type="button" onClick={onCloseSheet}>
+                            {t('pass.close')}
+                        </button>
+                    )}
                 </div>
+            </Sheet>
+
+            <Sheet open={sheet === 'friends'} title={t('pass.friendsTitle')} onClose={onCloseSheet}>
+                {sheet === 'friends' ? <FriendPicker onPick={onPickFriend} /> : null}
             </Sheet>
 
             <div className={toast?.shown ? 'toast show' : 'toast'} aria-live="polite">

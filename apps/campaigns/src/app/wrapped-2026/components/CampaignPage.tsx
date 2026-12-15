@@ -18,11 +18,13 @@ import {
     SlideWinRate,
 } from '#/app/wrapped-2026/components/slides.js';
 import { WrappedDataContext } from '#/app/wrapped-2026/components/WrappedDataContext.js';
-import { saveShareCard } from '#/app/wrapped-2026/helpers/saveShareCard.js';
+import { composeWithFriend } from '#/app/wrapped-2026/helpers/composeWithFriend.js';
+import { saveShareCard, shareCardDataUrl } from '#/app/wrapped-2026/helpers/saveShareCard.js';
 import { useImageReady } from '#/app/wrapped-2026/hooks/useImageReady.js';
 import { useLitBulbs } from '#/app/wrapped-2026/hooks/useLitBulbs.js';
 import { useReveal } from '#/app/wrapped-2026/hooks/useReveal.js';
 import { useYearReview } from '#/app/wrapped-2026/hooks/useYearReview.js';
+import type { Friend } from '#/app/wrapped-2026/services/friends.js';
 import type { YearReviewResult } from '#/app/wrapped-2026/services/yearReview.js';
 
 /** Message key of each slide's name, read out when the slide changes. */
@@ -88,7 +90,8 @@ export const CampaignPage = memo(function CampaignPage() {
     );
     // Hidden first, so a glance or a screenshot does not give the amount away.
     const [lossHidden, setLossHidden] = useState(true);
-    const [sheet, setSheet] = useState<'share' | null>(null);
+    const [sheet, setSheet] = useState<'share' | 'friends' | null>(null);
+    const [friend, setFriend] = useState<Friend | null>(null);
     // The text stays while the bubble fades out; `shown` alone drives the fade.
     const [toast, setToast] = useState<{ text: string; shown: boolean } | null>(null);
     const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -189,6 +192,20 @@ export const CampaignPage = memo(function CampaignPage() {
         const saved = await saveShareCard(card, 'firefly-wrapped-2026.png').catch(() => false);
         if (saved) closeSheet();
         showToast(saved ? t('toast.saved') : t('toast.saveFailed'));
+    };
+
+    const handleShareToFriend = async (card: HTMLElement) => {
+        if (!friend) return;
+        const image = await shareCardDataUrl(card).catch(() => null);
+        const opened = await composeWithFriend(friend, t('pass.composeText', { handle: friend.handle }), image).catch(
+            () => null,
+        );
+        if (opened) {
+            closeSheet();
+            return;
+        }
+        // false: no Compose outside Firefly; null: the hand-off failed.
+        showToast(opened === false ? t('toast.openInFirefly') : t('toast.composeFailed'));
     };
 
     const coverAction =
@@ -296,12 +313,19 @@ export const CampaignPage = memo(function CampaignPage() {
                                 prev={false}
                                 sheet={sheet}
                                 onOpenShare={() => {
+                                    setFriend(null);
                                     setSheet('share');
                                     void campaignEvents.captureShareClick();
                                 }}
                                 onCloseSheet={closeSheet}
-                                onMentionShare={() => showToast(t('toast.comingSoon'))}
+                                onMentionShare={() => setSheet('friends')}
+                                friend={friend}
+                                onPickFriend={(picked) => {
+                                    setFriend(picked);
+                                    setSheet('share');
+                                }}
                                 onSaveShare={handleSaveShare}
+                                onShareToFriend={handleShareToFriend}
                                 toast={toast}
                             />
                         </>

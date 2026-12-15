@@ -10,7 +10,8 @@
     "toast": {
         "saved": "🖼️ Image saved",
         "saveFailed": "Could not save the image, try again",
-        "comingSoon": "🎄 Sharing with friends is coming soon"
+        "openInFirefly": "Open Firefly to share with a friend",
+        "composeFailed": "Could not open the composer, try again"
     },
     "cover": {
         "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · Christmas",
@@ -91,6 +92,13 @@
         "tip": "Share your 2026 🎁",
         "shareCard": "🖼️ Save share image",
         "mentionShare": "🎄 Share with a friend",
+        "friendsTitle": "@ a friend to share with",
+        "friendsSearch": "Search by name or @handle",
+        "friendsLoading": "Loading who you follow…",
+        "friendsEmpty": "No one found",
+        "friendsFailed": "Could not load who you follow",
+        "shareTo": "🎄 Share with @{handle}",
+        "composeText": "Merry Christmas @{handle} 🎄 My Firefly 2026 Wrapped is here, go see yours on Firefly!",
         "shareTitle": "Share card preview",
         "shareEdition": "Christmas edition",
         "shareHeadline": "@{username}'s {year}",

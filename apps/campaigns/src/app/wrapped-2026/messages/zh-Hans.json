@@ -10,7 +10,8 @@
     "toast": {
         "saved": "🖼️ 图片已保存",
         "saveFailed": "图片保存失败，请重试",
-        "comingSoon": "🎄 @好友分享即将上线"
+        "openInFirefly": "请在 Firefly 中打开，才能分享给好友",
+        "composeFailed": "无法打开发帖，请重试"
     },
     "cover": {
         "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · 圣诞版",
@@ -91,6 +92,13 @@
         "tip": "把你的 2026 分享出去 🎁",
         "shareCard": "🖼️ 保存分享图",
         "mentionShare": "🎄 @好友 分享",
+        "friendsTitle": "@ 一位好友一起分享",
+        "friendsSearch": "搜索名字或 @handle",
+        "friendsLoading": "正在加载你关注的人…",
+        "friendsEmpty": "没有找到",
+        "friendsFailed": "关注列表加载失败",
+        "shareTo": "🎄 分享给 @{handle}",
+        "composeText": "圣诞快乐 @{handle} 🎄 我的 Firefly 2026 年度总结出炉啦，快来 Firefly 看看你的吧！",
         "shareTitle": "分享图预览",
         "shareEdition": "圣诞版",
         "shareHeadline": "@{username} 的 {year}",

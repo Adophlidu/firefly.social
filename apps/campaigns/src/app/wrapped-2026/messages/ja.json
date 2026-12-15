@@ -10,7 +10,8 @@
     "toast": {
         "saved": "🖼️ 画像を保存しました",
         "saveFailed": "画像を保存できませんでした。もう一度お試しください",
-        "comingSoon": "🎄 友達とのシェアはまもなく公開"
+        "openInFirefly": "友達にシェアするにはFireflyで開いてください",
+        "composeFailed": "投稿画面を開けませんでした。もう一度お試しください"
     },
     "cover": {
         "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · クリスマス",
@@ -91,6 +92,13 @@
         "tip": "あなたの2026をシェアしよう 🎁",
         "shareCard": "🖼️ シェア画像を保存",
         "mentionShare": "🎄 友達に@してシェア",
+        "friendsTitle": "友達を@してシェア",
+        "friendsSearch": "名前または@ハンドルで検索",
+        "friendsLoading": "フォロー中のユーザーを読み込み中…",
+        "friendsEmpty": "見つかりませんでした",
+        "friendsFailed": "フォロー中のユーザーを読み込めませんでした",
+        "shareTo": "🎄 @{handle} にシェア",
+        "composeText": "メリークリスマス @{handle} 🎄 私のFirefly 2026年まとめができたよ。あなたのもFireflyで見てみて！",
         "shareTitle": "シェア画像プレビュー",
         "shareEdition": "クリスマス版",
         "shareHeadline": "@{username} の {year}",

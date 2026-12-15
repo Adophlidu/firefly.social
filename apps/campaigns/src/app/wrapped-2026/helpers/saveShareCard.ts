@@ -175,8 +175,8 @@ function layout(
     return y + PAD;
 }
 
-/** Returns false when the browser cannot draw it (no canvas). */
-export async function saveShareCard(card: HTMLElement, fileName: string) {
+/** Draws the rendered share card at 3x; null when the browser has no 2D canvas. */
+async function renderShareCard(card: HTMLElement) {
     await document.fonts.ready;
     const data = {
         brand: textOf(card, '.sc-brand'),
@@ -195,14 +195,19 @@ export async function saveShareCard(card: HTMLElement, fileName: string) {
 
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d');
-    if (!context) return false;
+    if (!context) return null;
     const height = layout(context, data, 0, false);
     canvas.width = WIDTH * SCALE;
     canvas.height = height * SCALE;
     context.scale(SCALE, SCALE);
     layout(context, data, height, true);
+    return canvas;
+}
 
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+/** Downloads the card as a PNG; false when it cannot be drawn. */
+export async function saveShareCard(card: HTMLElement, fileName: string) {
+    const canvas = await renderShareCard(card);
+    const blob = canvas ? await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png')) : null;
     if (!blob) return false;
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -211,4 +216,9 @@ export async function saveShareCard(card: HTMLElement, fileName: string) {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     return true;
+}
+
+/** The card as a `data:image/png;base64,` URL, which the host's Compose takes and uploads itself. */
+export async function shareCardDataUrl(card: HTMLElement) {
+    return (await renderShareCard(card))?.toDataURL('image/png') ?? null;
 }

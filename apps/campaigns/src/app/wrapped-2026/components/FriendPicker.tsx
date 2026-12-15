@@ -1,0 +1,80 @@
+'use client';
+
+import { useQuery } from '@tanstack/react-query';
+import { useTranslations } from 'next-intl';
+import { memo, useState } from 'react';
+
+import { type Friend, type FriendPlatform, fetchFriends } from '#/app/wrapped-2026/services/friends.js';
+
+const PLATFORM_LABELS: Record<FriendPlatform, string> = {
+    twitter: 'X',
+    lens: 'Lens',
+    farcaster: 'Farcaster',
+    bsky: 'Bluesky',
+};
+
+interface Props {
+    onPick: (friend: Friend) => void;
+}
+
+/** Who the user follows on their bound platforms, filtered by name or @handle. */
+export const FriendPicker = memo(function FriendPicker({ onPick }: Props) {
+    const t = useTranslations();
+    const [search, setSearch] = useState('');
+    const friends = useQuery({
+        queryKey: ['wrapped-2026', 'friends'],
+        queryFn: ({ signal }) => fetchFriends(signal),
+        staleTime: 5 * 60 * 1000,
+    });
+
+    const keyword = search.trim().replace(/^@/, '').toLowerCase();
+    const matches = (friends.data ?? []).filter(
+        (friend) =>
+            !keyword || friend.handle.toLowerCase().includes(keyword) || friend.name.toLowerCase().includes(keyword),
+    );
+
+    return (
+        <>
+            <input
+                className="friend-search"
+                type="search"
+                value={search}
+                placeholder={t('pass.friendsSearch')}
+                aria-label={t('pass.friendsSearch')}
+                onChange={(event) => setSearch(event.target.value)}
+            />
+            <div className="friends">
+                {friends.isPending ? (
+                    <div className="friends-note">{t('pass.friendsLoading')}</div>
+                ) : friends.isError ? (
+                    <div className="friends-note">{t('pass.friendsFailed')}</div>
+                ) : matches.length === 0 ? (
+                    <div className="friends-note">{t('pass.friendsEmpty')}</div>
+                ) : (
+                    matches.map((friend) => (
+                        <button
+                            key={`${friend.platform}:${friend.id}`}
+                            className="friend"
+                            type="button"
+                            onClick={() => onPick(friend)}
+                        >
+                            <span className="avatar" aria-hidden>
+                                {friend.avatar ? (
+                                    // eslint-disable-next-line @next/next/no-img-element
+                                    <img src={friend.avatar} alt="" loading="lazy" />
+                                ) : (
+                                    friend.handle.charAt(0).toUpperCase()
+                                )}
+                            </span>
+                            <span className="friend-name">
+                                {friend.name}
+                                <small>@{friend.handle}</small>
+                            </span>
+                            <span className="friend-platform">{PLATFORM_LABELS[friend.platform]}</span>
+                        </button>
+                    ))
+                )}
+            </div>
+        </>
+    );
+});
