@@ -3,9 +3,9 @@
 import { useFormatter, useTranslations } from 'next-intl';
 import { type CSSProperties, memo, type ReactNode } from 'react';
 
+import { BulbLoader } from '#/app/wrapped-2026/components/BulbLoader.js';
 import { ChristmasHat } from '#/app/wrapped-2026/components/ChristmasHat.js';
 import { CountUp } from '#/app/wrapped-2026/components/CountUp.js';
-import { BulbLoader } from '#/app/wrapped-2026/components/BulbLoader.js';
 import { Lights } from '#/app/wrapped-2026/components/Lights.js';
 import { Sheet } from '#/app/wrapped-2026/components/Sheet.js';
 import { Snow } from '#/app/wrapped-2026/components/Snow.js';
