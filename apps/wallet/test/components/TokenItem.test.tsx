@@ -10,8 +10,8 @@ import { TokenItem } from '#/components/TokenItem.js';
 
 /**
  * Portfolio lists (wallet home and /tokens crypto tab) display sub-cent
- * holdings as "<$0.01" — formatTokenUSD policy, not formatPrice's
- * subscript notation. Zero stays "$0".
+ * holdings — including unpriced/zero-price positive balances — as "<$0.01".
+ * Zero holdings stay "$0".
  */
 
 vi.mock('#/components/TokenIcon.js', () => ({
@@ -75,9 +75,16 @@ describe('TokenItem portfolio USD value', () => {
         expect(await renderUsd('0.02', '0.25', 'portfolio')).toContain('<$0.01');
     });
 
-    it('keeps zero as "$0" in the portfolio variant', async () => {
-        expect(await renderUsd('0', '5', 'portfolio')).toContain('$0');
-        expect(await renderUsd('0', '5', 'portfolio')).not.toContain('<$0.01');
+    it('renders zero-price positive holdings as "<$0.01" in the portfolio variant', async () => {
+        expect(await renderUsd('0', '5', 'portfolio')).toContain('<$0.01');
+        expect(await renderUsd('', '2', 'portfolio')).toContain('<$0.01');
+    });
+
+    it('keeps zero holdings as "$0" in the portfolio variant', async () => {
+        expect(await renderUsd('5', '0', 'portfolio')).toContain('$0');
+        expect(await renderUsd('5', '0', 'portfolio')).not.toContain('<$0.01');
+        expect(await renderUsd('0', '0', 'portfolio')).toContain('$0');
+        expect(await renderUsd('0', '0', 'portfolio')).not.toContain('<$0.01');
     });
 
     it('formats cent-and-above values with two decimals in the portfolio variant', async () => {

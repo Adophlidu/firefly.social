@@ -3,13 +3,13 @@ import { Badge } from '@dimensiondev/ui/Badge';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
-import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 
 import { TokenIcon } from '#/components/TokenIcon.js';
+import { formatHoldingUSD } from '#/helpers/formatHoldingUSD.js';
 import type { Token } from '#/providers/types/Transfer.js';
 
 interface TokenItemProps extends ClickableButtonProps {
@@ -48,9 +48,9 @@ export function TokenItem({
     const isPortfolio = variant === 'portfolio';
     const usdRaw = multipliedBy(token.price, token.amount).toString();
     const usd = formatPrice(usdRaw);
-    // Portfolio lists display sub-cent holdings as "<$0.01" (formatTokenUSD
-    // policy) instead of formatPrice's subscript notation.
-    const portfolioUsd = isPortfolio ? formatTokenUSD(usdRaw, { minDisplay: 0.01 }) : null;
+    // Portfolio lists display sub-cent holdings (including unpriced/zero-price
+    // positive balances) as "<$0.01" instead of formatPrice's subscript notation or "$0".
+    const portfolioUsd = isPortfolio ? formatHoldingUSD(usdRaw, token.amount) : null;
     const balance = formatTokenItemAmount(token.amount);
     const secondaryText = props.secondaryText ?? (
         <>

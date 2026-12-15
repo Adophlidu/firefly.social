@@ -89,13 +89,20 @@ async function renderList(tokens: AggregatedSendToken[], showBalances = true) {
 
 describe('SendTokenList', () => {
     it('folds tokens below $1 behind the toggle, keeps exactly $1 visible, and formats sub-cent as <$0.01', async () => {
-        const tokens = [makeToken('ETH', 25), makeToken('EXACT', 1), makeToken('DUST', 0.004), makeToken('ZERO', 0, 0)];
+        const tokens = [
+            makeToken('ETH', 25),
+            makeToken('EXACT', 1),
+            makeToken('DUST', 0.004),
+            makeToken('UNPRICED', 0, 2),
+            makeToken('ZERO', 0, 0),
+        ];
 
         await renderList(tokens, true);
 
         expect(container.textContent).toContain('ETH');
         expect(container.textContent).toContain('EXACT');
         expect(container.textContent).not.toContain('DUST');
+        expect(container.textContent).not.toContain('UNPRICED');
         expect(container.textContent).not.toContain('ZERO');
 
         const toggle = Array.from(container.querySelectorAll('button')).find((b) =>
@@ -107,10 +114,13 @@ describe('SendTokenList', () => {
             toggle?.click();
         });
 
-        expect(container.textContent).toContain('DUST');
-        expect(container.textContent).toContain('<$0.01');
-        expect(container.textContent).toContain('ZERO');
-        expect(container.textContent).toContain('$0');
+        const rows = Array.from(container.querySelectorAll('button'));
+        const rowText = (symbol: string) => rows.find((row) => row.textContent?.includes(symbol))?.textContent ?? '';
+        expect(rowText('DUST')).toContain('<$0.01');
+        expect(rowText('UNPRICED')).toContain('<$0.01');
+        expect(rowText('UNPRICED')).not.toContain('$0 ');
+        expect(rowText('ZERO')).toContain('$0');
+        expect(rowText('ZERO')).not.toContain('<$0.01');
         expect(container.textContent).toContain('Hide low value assets');
     });
 

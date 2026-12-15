@@ -5,11 +5,9 @@ import { memo, useCallback, useMemo } from 'react';
 import { TabEmptyState } from '#/components/FireflyWallet/TabEmptyState.js';
 import { SmallAssetsToggle } from '#/components/FireflyWallet/tabs/SmallAssetsToggle.js';
 import { useStockTokens } from '#/components/FireflyWallet/tabs/useStockTokens.js';
-import {
-    formatStockTokenBalance,
-    formatStockTokenUsdValue,
-} from '#/components/SwapUI/TokenSelector/stockTokenPresentation.js';
+import { formatStockTokenBalance } from '#/components/SwapUI/TokenSelector/stockTokenPresentation.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
+import { formatHoldingUSD } from '#/helpers/formatHoldingUSD.js';
 import { getTokenPagePath } from '#/helpers/getTokenPagePath.js';
 import { useExpandableTokens } from '#/hooks/useExpandableTokens.js';
 import type { SwapToken } from '#/providers/swap/types.js';
@@ -44,7 +42,7 @@ const StockRow = memo(function StockRow({ token }: { token: SwapToken }) {
                 </span>
             </span>
             <span className="shrink-0 text-base font-semibold leading-6 text-main">
-                {formatStockTokenUsdValue(token.usdValue)}
+                {formatHoldingUSD(token.usdValue, token.balance)}
             </span>
         </button>
     );

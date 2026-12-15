@@ -2,7 +2,6 @@ import NoDataIllustration from '@dimensiondev/assets/wallet-empty.svg';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { isGreaterThanOrEqualTo, isLessThan } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { t } from '@lingui/core/macro';
@@ -11,6 +10,7 @@ import { memo, useMemo, useState } from 'react';
 
 import { SmallAssetsToggle } from '#/components/FireflyWallet/tabs/SmallAssetsToggle.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
+import { formatHoldingUSD } from '#/helpers/formatHoldingUSD.js';
 import type { AggregatedSendToken } from '#/helpers/send/aggregateSendTokens.js';
 
 /**
@@ -118,7 +118,7 @@ export const SendTokenList = memo(function SendTokenList({
                                             {formatTokenItemAmount(token.amount)}
                                         </span>
                                         <span className="font-mono text-small font-medium leading-4 text-ui-v2-text-tertiary">
-                                            {formatTokenUSD(String(token.usdValue), { minDisplay: 0.01 })}
+                                            {formatHoldingUSD(token.usdValue, token.amount)}
                                         </span>
                                     </span>
                                 ) : null}

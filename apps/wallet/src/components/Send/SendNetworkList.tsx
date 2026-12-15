@@ -1,13 +1,13 @@
 import NoDataIllustration from '@dimensiondev/assets/wallet-empty.svg';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
+import { formatHoldingUSD } from '#/helpers/formatHoldingUSD.js';
 import { sendChainName } from '#/helpers/send/sendChainName.js';
 import type { Token } from '#/providers/types/Transfer.js';
 
@@ -67,7 +67,7 @@ export const SendNetworkList = memo(function SendNetworkList({
                                         {formatTokenItemAmount(variant.amount)}
                                     </span>
                                     <span className="font-mono text-small font-medium leading-4 text-ui-v2-text-tertiary">
-                                        ${renderShrankPrice(formatPrice(String(variant.usdValue)) ?? '-')}
+                                        {formatHoldingUSD(variant.usdValue, variant.amount)}
                                     </span>
                                 </span>
                             ) : null}
