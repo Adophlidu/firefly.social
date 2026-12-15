@@ -572,6 +572,9 @@ body:before {
     border-color: #fff;
     box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.9);
 }
+.btn-ghost:active {
+    box-shadow: 1px 1px 0 rgba(255, 255, 255, 0.9);
+}
 
 /* ============ 1 COVER ============ */
 .s1 .bg {
@@ -1653,6 +1656,12 @@ body:before {
     padding: 11px 8px;
     border-width: 2.5px;
     box-shadow: 3px 3px 0 var(--ink);
+}
+/* Buttons on a 3px shadow press 2px into a 1px one (.btn:active is for the 4px shadow). */
+.share-row .btn:active,
+.loss-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
 }
 .demo-note-sm {
     margin-top: 12px;
