@@ -54,10 +54,6 @@ function getSlides(review: YearReviewResult | null): SlideId[] {
 /** Taps on these never turn the page. */
 const INTERACTIVE_SELECTOR = 'button, .sheet, .modal-mask, .campaign-back-bar';
 
-function pad(n: number) {
-    return n < 10 ? `0${n}` : String(n);
-}
-
 export const CampaignPage = memo(function CampaignPage() {
     const t = useTranslations();
     const yearReview = useYearReview();
@@ -218,15 +214,16 @@ export const CampaignPage = memo(function CampaignPage() {
                     {t('cover.retry')}
                 </button>
             </>
-        ) : review ? (
-            <div className="tap-tip">{t('cover.tapTip')}</div>
-        ) : (
+        ) : review ? null : (
             <div className="tap-tip" role="status">
                 {yearReview.estimatedSeconds
                     ? t('cover.loadingEta', { seconds: yearReview.estimatedSeconds })
                     : t('cover.loading')}
             </div>
         );
+
+    // The page count is only known once the review is ready; until then the pager spins instead.
+    const loading = !review && yearReview.signedIn !== false && !yearReview.failed;
 
     const slideState = (id: SlideId) => {
         const position = slides.indexOf(id);
@@ -247,9 +244,11 @@ export const CampaignPage = memo(function CampaignPage() {
             >
                 <h1 className="sr-only">{t('title')}</h1>
                 <div className="progress" aria-hidden>
-                    {Array.from({ length: slideCount }, (_, i) => (
-                        <i key={i} className={i < index ? 'done' : i === index ? 'cur' : undefined} />
-                    ))}
+                    {review
+                        ? Array.from({ length: slideCount }, (_, i) => (
+                              <i key={i} className={i < index ? 'done' : i === index ? 'cur' : undefined} />
+                          ))
+                        : null}
                 </div>
                 <div className="topbar">
                     {/* stopPropagation: phone left/right taps must not swallow the back control */}
@@ -307,15 +306,21 @@ export const CampaignPage = memo(function CampaignPage() {
                     <button type="button" disabled={index === 0} onClick={() => setIndex(index - 1)}>
                         {t('prevPage')}
                     </button>
-                    <div className="pageno" aria-hidden>
-                        {pad(index + 1)} / {pad(slideCount)}
-                    </div>
+                    {loading ? (
+                        <div className="pageno pageno-loading" aria-hidden>
+                            <span className="spinner" />
+                        </div>
+                    ) : (
+                        <div />
+                    )}
                     <button type="button" disabled={index === slideCount - 1} onClick={() => setIndex(index + 1)}>
                         {t('nextPage')}
                     </button>
                 </nav>
                 <div className="sr-only" aria-live="polite">
-                    {t('pageStatus', { page: index + 1, total: slideCount, title: t(SLIDE_TITLES[slideId]) })}
+                    {review
+                        ? t('pageStatus', { page: index + 1, total: slideCount, title: t(SLIDE_TITLES[slideId]) })
+                        : null}
                 </div>
             </main>
         </WrappedDataContext>

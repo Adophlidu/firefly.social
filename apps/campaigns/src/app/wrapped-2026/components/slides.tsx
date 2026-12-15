@@ -99,7 +99,7 @@ const stagger = (index: number, style?: CSSProperties) => ({ ...style, '--i': in
 
 interface CoverSlideProps extends SlideState {
     username: string | null;
-    /** Sign-in, loading or retry; the tap tip once the review is ready. */
+    /** Sign-in, loading or retry; nothing once the review is ready. */
     action: ReactNode;
 }
 
@@ -143,7 +143,7 @@ export const SlideCover = memo(function SlideCover({ active, prev, username, act
             </h2>
             {username ? <div className="cover-user a3">{t('cover.userYear', { username })}</div> : null}
             <div className="cover-demo a4">{t('cover.wish')}</div>
-            <div className="cover-action a5">{action}</div>
+            {action ? <div className="cover-action a5">{action}</div> : null}
         </SlideShell>
     );
 });

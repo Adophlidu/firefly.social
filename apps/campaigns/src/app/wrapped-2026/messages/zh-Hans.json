@@ -18,7 +18,6 @@
         "titleEm": "戴上圣诞帽",
         "userYear": "@{username} 的年度回顾",
         "wish": "🎄 愿这个圣诞，你被温柔和好消息包围。",
-        "tapTip": "点击右侧开始 →",
         "signIn": "登录查看你的年度回顾",
         "loading": "正在打包你的这一年…",
         "loadingEta": "正在打包你的这一年… 约 {seconds} 秒",

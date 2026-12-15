@@ -339,6 +339,24 @@ body:before {
     font-family: var(--num);
     letter-spacing: 0.1em;
 }
+.pageno-loading {
+    display: grid;
+    place-items: center;
+    padding: 7px 16px;
+}
+.spinner {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--yellow);
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
 .phone button:focus-visible {
     outline: 3px solid #fff;
     outline-offset: 2px;
