@@ -4,7 +4,7 @@
  * would collide with it in the generated route tree (likewise `/cards`, the
  * Cards account page of FW-8222).
  */
-export const WALLET_HOME_TABS = ['crypto', 'stocks', 'predictions', 'perps', 'cards'] as const;
+export const WALLET_HOME_TABS = ['crypto', 'stocks', 'predictions', 'cards', 'perps'] as const;
 
 export type WalletHomeTab = (typeof WALLET_HOME_TABS)[number];
 

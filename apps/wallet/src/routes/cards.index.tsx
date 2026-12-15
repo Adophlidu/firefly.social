@@ -6,6 +6,7 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useCallback, useEffect } from 'react';
 import { z } from 'zod';
 
+import { CardsCashTokenIcon } from '#/components/Cards/CardsCashTokenIcon.js';
 import { CardsCollectionList } from '#/components/Cards/CardsCollectionList.js';
 import { CardsHistoryList } from '#/components/Cards/CardsHistoryList.js';
 import { CARDS_HOME_PATH, trackCardsExploreClick } from '#/components/Cards/openCardsOnWeb.js';
@@ -81,6 +82,7 @@ function CardsAccountPage() {
                             <span className="font-medium text-ui-v2-text-tertiary">
                                 <Trans>Cash:</Trans>
                             </span>
+                            <CardsCashTokenIcon />
                             <MaskedValue className="font-mono font-semibold text-ui-v2-text-primary">
                                 {cash && !isLoading ? formatPortfolioUSD(cash) : USD_PLACEHOLDER}
                             </MaskedValue>

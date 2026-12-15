@@ -74,8 +74,8 @@ const SubAccountCard = memo(function SubAccountCard({ label, value, disabled, on
 
 /**
  * Tokens / Predictions / Perps cards under the quick actions (Figma 2290:3131). The Cards chip
- * (FW-8222) comes last; with four chips the row turns into a horizontal scroller of fixed-width
- * chips (Figma 1238:36207).
+ * (FW-8222) sits before Perps (FW-8481); with four chips the row turns into a horizontal scroller
+ * of fixed-width chips (Figma 1238:36207).
  */
 export const SubAccountCardsRow = memo(function SubAccountCardsRow({ className }: { className?: string }) {
     const navigate = useNavigate();
@@ -122,8 +122,8 @@ export const SubAccountCardsRow = memo(function SubAccountCardsRow({ className }
     const chips: Array<{ account: PortfolioAccount; label: ReactNode }> = [
         { account: 'tokens', label: <Trans>Tokens</Trans> },
         { account: 'predictions', label: <Trans>Predictions</Trans> },
-        ...(perpsEnabled ? [{ account: 'perps' as const, label: <Trans>Perps</Trans> }] : []),
         ...(cardsEnabled ? [{ account: 'cards' as const, label: <Trans>Cards</Trans> }] : []),
+        ...(perpsEnabled ? [{ account: 'perps' as const, label: <Trans>Perps</Trans> }] : []),
     ];
     // Up to three chips share the row as a grid; four scroll horizontally.
     const scrollable = chips.length > 3;

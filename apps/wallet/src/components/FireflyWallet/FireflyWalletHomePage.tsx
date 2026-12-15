@@ -17,7 +17,7 @@ import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/s
 
 /**
  * Firefly Wallets home (FW-8181): aggregated total-assets card, quick actions,
- * sub-account cards and the Crypto/Stocks/Predictions/Perps/Cards tabs.
+ * sub-account cards and the Crypto/Stocks/Predictions/Collections/Perps tabs.
  */
 export function FireflyWalletHomePage({ children }: PropsWithChildren) {
     const navigate = useNavigate();
@@ -30,8 +30,9 @@ export function FireflyWalletHomePage({ children }: PropsWithChildren) {
         { id: 'crypto', label: <Trans>Crypto</Trans> },
         { id: 'stocks', label: <Trans>Stocks</Trans> },
         { id: 'predictions', label: <Trans>Predictions</Trans> },
+        // The Cards account's tab reads Collections and sits before Perps (FW-8481); its id stays `cards`.
+        cardsEnabled ? { id: 'cards', label: <Trans>Collections</Trans> } : null,
         perpsEnabled ? { id: 'perps', label: <Trans>Perps</Trans> } : null,
-        cardsEnabled ? { id: 'cards', label: <Trans>Cards</Trans> } : null,
     ]);
 
     return (
