@@ -43,8 +43,9 @@ function getSlides(review: YearReviewResult | null): SlideId[] {
         'posts',
         ...(review.top_liked_post.skip ? [] : (['topPost'] as const)),
         'market',
-        // The loss page is still mock, so it only follows a year with settled trades.
-        ...(hasWinRate ? (['winRate', 'loss'] as const) : []),
+        ...(hasWinRate ? (['winRate'] as const) : []),
+        // Only a year that actually lost money gets the easter egg.
+        ...((review.win_rate.worst_single_trade?.profit ?? 0) < 0 ? (['loss'] as const) : []),
         'blessing',
         'pass',
     ];

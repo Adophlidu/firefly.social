@@ -33,6 +33,7 @@
         "peakHoursLbl": "Horas favoritas",
         "hoursSuffix": "",
         "peakHoursNote": "Búho nocturno certificado 🦉",
+        "peakHoursCount": "{count} publicaciones en esa hora",
         "footer": "Publicado en {platforms} ✨",
         "chartLabel": "Posts por mes. El mayor: {month}.",
         "emptyTitle": "Aún no publicaste este año —\nun verdadero explorador 🧭",
@@ -76,7 +77,7 @@
         "hide": "🙈 Ocultar",
         "joke": "Tranquilo — Santa dice que el calcetín lo compensa. El año que viene leerás mejor el tablero 🧦",
         "jokeSign": "— un reno de paso",
-        "marketLabel": "📍 Mercado · \"Fecha de lanzamiento de GTA VI\" · marzo"
+        "marketLabel": "📍 Mercado · \"{market}\" · {outcome}"
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",

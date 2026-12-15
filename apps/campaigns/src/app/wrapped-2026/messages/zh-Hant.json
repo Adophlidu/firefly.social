@@ -33,6 +33,7 @@
         "peakHoursLbl": "最愛冒泡的時段",
         "hoursSuffix": "點",
         "peakHoursNote": "夜貓子認證 🦉",
+        "peakHoursCount": "這個時段發了 {count} 則",
         "footer": "發佈在 {platforms} ✨",
         "chartLabel": "每月發帖數，{month}最多",
         "emptyTitle": "今年還沒有發文——\n你是一位探索者 🧭",
@@ -76,7 +77,7 @@
         "hide": "🙈 隱藏這個",
         "joke": "沒關係，聖誕老人說：襪子裡的禮物遲早會補回來的。明年的你，一定更會看盤 🧦",
         "jokeSign": "—— 來自一隻路過的麋鹿",
-        "marketLabel": "📍 預測市場 · 「GTA VI 發售日」 · 3月"
+        "marketLabel": "📍 預測市場 · 「{market}」 · {outcome}"
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",

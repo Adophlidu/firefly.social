@@ -84,9 +84,14 @@ function formatUsd(value: number) {
     return `$${Math.abs(value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-/** Mock monthly bars with the real peak month raised to the top. */
-function barHeights(heights: readonly number[], peakMonth: number | null | undefined) {
-    return heights.map((height, index) => (peakMonth && index === peakMonth - 1 ? 100 : Math.min(height, 90)));
+/** Bar heights in percent; an empty month keeps a sliver so the row still reads as 12 months. */
+function barHeights(values: ReadonlyArray<number | null>, max = Math.max(...values.map((value) => value ?? 0))) {
+    return values.map((value) => (value && max > 0 ? Math.max(4, (value / max) * 100) : 4));
+}
+
+/** 21:00 to 04:59 UTC. */
+function isNightHour(hour: number) {
+    return hour >= 21 || hour < 5;
 }
 
 /** Position in a group whose items come in one after another. */
@@ -148,6 +153,7 @@ export const SlidePosts = memo(function SlidePosts({ active, prev }: SlideState)
     const monthName = useMonthName();
     const { social } = useWrappedData().review;
     const peak = social.peak_post_month;
+    const peakHours = social.peak_hours;
     const peakMonth = peak ? monthName(peak.month, 'short') : null;
     // "8月": the digits are set big and the unit small; "Aug" stays whole.
     const monthNumber = peakMonth ? /^\d+/.exec(peakMonth)?.[0] : undefined;
@@ -185,10 +191,22 @@ export const SlidePosts = memo(function SlidePosts({ active, prev }: SlideState)
                         <div className="stat-box sb-pink">
                             <div className="lbl">{t('posts.peakHoursLbl')}</div>
                             <div className="val" style={{ fontSize: 38, paddingTop: 8, whiteSpace: 'nowrap' }}>
-                                {mock.posts.peakHours}
-                                <small>{t('posts.hoursSuffix')}</small>
+                                {peakHours ? (
+                                    <>
+                                        {`${peakHours.start_hour}–${peakHours.end_hour}`}
+                                        <small>{t('posts.hoursSuffix')}</small>
+                                    </>
+                                ) : (
+                                    '—'
+                                )}
                             </div>
-                            <div className="note">{t('posts.peakHoursNote')}</div>
+                            {peakHours ? (
+                                <div className="note">
+                                    {isNightHour(peakHours.start_hour)
+                                        ? t('posts.peakHoursNote')
+                                        : t('posts.peakHoursCount', { count: peakHours.count })}
+                                </div>
+                            ) : null}
                         </div>
                     </div>
                     <div
@@ -196,7 +214,7 @@ export const SlidePosts = memo(function SlidePosts({ active, prev }: SlideState)
                         role="img"
                         aria-label={peak ? t('posts.chartLabel', { month: monthName(peak.month) }) : undefined}
                     >
-                        {barHeights(mock.posts.monthlyHeights, peak?.month).map((height, index) => (
+                        {barHeights(social.monthly_posts.map((month) => month.count)).map((height, index) => (
                             <i
                                 key={index}
                                 className={peak && index === peak.month - 1 ? 'hot' : undefined}
@@ -229,6 +247,8 @@ export const SlideTopPost = memo(function SlideTopPost({ active, prev }: SlideSt
     const { review, profile } = useWrappedData();
     const post = review.top_liked_post;
     if (post.skip) return null;
+    // "N× your average": one decimal, never divided by zero.
+    const times = post.average_like_count > 0 ? Math.round((post.like_count / post.average_like_count) * 10) / 10 : 0;
 
     return (
         <SlideShell className="s3" title={t('topPost.kicker')} active={active} prev={prev} decor={<Snow />}>
@@ -279,9 +299,11 @@ export const SlideTopPost = memo(function SlideTopPost({ active, prev }: SlideSt
                         </div>
                         <div className="t">{t('topPost.likesUnit')}</div>
                     </div>
-                    <div className="sub a4" style={{ marginTop: 14, fontWeight: 700 }}>
-                        {t('topPost.footer', { times: mock.topPost.likesVsAverage })}
-                    </div>
+                    {times > 1 ? (
+                        <div className="sub a4" style={{ marginTop: 14, fontWeight: 700 }}>
+                            {t('topPost.footer', { times })}
+                        </div>
+                    ) : null}
                 </>
             ) : null}
         </SlideShell>
@@ -406,7 +428,10 @@ export const SlideWinRate = memo(function SlideWinRate({ active, prev }: SlideSt
                 </div>
             </div>
             <div className="months" role="img" aria-label={t('winRate.chartLabel', { month: monthName(bestMonth) })}>
-                {barHeights(mock.winRate.monthlyHeights, bestMonth).map((height, index) => (
+                {barHeights(
+                    winRate.monthly.map((month) => month.win_rate),
+                    100,
+                ).map((height, index) => (
                     <i
                         key={index}
                         className={index === bestMonth - 1 ? 'hot' : undefined}
@@ -439,10 +464,10 @@ interface LossSlideProps extends SlideState {
     onToggleHide: () => void;
 }
 
-/** Still mock: the API has no largest loss yet. */
 export const SlideLoss = memo(function SlideLoss({ active, prev, hidden, onToggleHide }: LossSlideProps) {
     const t = useTranslations();
-    const { loss } = mock;
+    const trade = useWrappedData().review.win_rate.worst_single_trade;
+    if (!trade || trade.profit >= 0) return null;
 
     return (
         <SlideShell className="s6" title={t('loss.kicker')} active={active} prev={prev} decor={<Snow />}>
@@ -455,13 +480,15 @@ export const SlideLoss = memo(function SlideLoss({ active, prev, hidden, onToggl
                 <div className="loss-amt">
                     <span className="real">
                         -$
-                        <CountUp value={loss.amount} active={!!active && !hidden} decimals={2} delay={0} />
+                        <CountUp value={-trade.profit} active={!!active && !hidden} decimals={2} delay={0} />
                     </span>
                     <span className="masked">
                         <span className="sr-only">{t('loss.hidden')}</span>
                     </span>
                 </div>
-                <div className="loss-market">{t('loss.marketLabel')}</div>
+                <div className="loss-market">
+                    {t('loss.marketLabel', { market: trade.market_title, outcome: trade.outcome })}
+                </div>
                 <button
                     className="btn btn-white loss-btn"
                     type="button"

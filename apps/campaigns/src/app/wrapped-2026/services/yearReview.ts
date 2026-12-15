@@ -8,6 +8,10 @@ export interface YearReviewSocial {
     total_posts: number;
     /** UTC month; null when there are no posts. */
     peak_post_month: { month: number; label: string; count: number } | null;
+    /** Always 12 entries, months 1 to 12. */
+    monthly_posts: Array<{ month: number; label: string; count: number }>;
+    /** Busiest UTC hour; null when there are no posts. */
+    peak_hours: { start_hour: number; end_hour: number; label: string; count: number } | null;
     active_platforms: Array<{ id: YearReviewPlatform; name: string; count: number }>;
     bound_platforms: Array<{ id: YearReviewPlatform; name: string }>;
     /** No social account is bound: show Firefly in the platform area. */
@@ -30,6 +34,8 @@ export type YearReviewTopLikedPost =
           /** UTC unix seconds. */
           created_at: number;
           like_count: number;
+          /** Average likes per counted post, 1 decimal; may be 0. */
+          average_like_count: number;
           reply_count: number;
           repost_count: number;
           quote_count: number;
@@ -49,13 +55,25 @@ export interface YearReviewCategories {
     top: Array<{ key: YearReviewCategoryKey; label: string; percentage: number; volume: number }>;
 }
 
+export interface YearReviewTrade {
+    market_title: string;
+    /** Option text as is, not translated. */
+    outcome: string;
+    /** USD. */
+    profit: number;
+}
+
 export interface YearReviewWinRate {
     skip: boolean;
     peak_winrate_month: number | null;
     peak_winrate_label: string | null;
     peak_winrate_value: number | null;
     settled_count: number;
-    best_single_trade: { market_title: string; outcome: string; profit: number } | null;
+    /** Always 12 entries; `win_rate` is null in a month without settled trades. */
+    monthly: Array<{ month: number; label: string; settled_count: number; win_rate: number | null }>;
+    best_single_trade: YearReviewTrade | null;
+    /** Lowest realized profit; can be positive when the year had no loss. */
+    worst_single_trade: YearReviewTrade | null;
 }
 
 export interface YearReviewResult {
