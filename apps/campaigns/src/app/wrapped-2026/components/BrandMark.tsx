@@ -1,6 +1,28 @@
 import { memo } from 'react';
 
-export const BrandMark = memo(function BrandMark() {
+interface BrandMarkProps {
+    /** Signed-in account; the Firefly Wrapped mark is shown without one. */
+    name: string | null;
+    avatarUrl: string | null;
+}
+
+export const BrandMark = memo(function BrandMark({ name, avatarUrl }: BrandMarkProps) {
+    if (name) {
+        return (
+            <div className="brand">
+                {avatarUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="brand-avatar" src={avatarUrl} alt="" />
+                ) : (
+                    <span className="brand-avatar" aria-hidden>
+                        {name.charAt(0).toUpperCase()}
+                    </span>
+                )}
+                <span>{name}</span>
+            </div>
+        );
+    }
+
     return (
         <div className="brand">
             <svg viewBox="0 0 32 32" aria-hidden>

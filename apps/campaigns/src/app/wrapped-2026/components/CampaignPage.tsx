@@ -261,7 +261,7 @@ export const CampaignPage = memo(function CampaignPage() {
                         onClick={(event) => event.stopPropagation()}
                     >
                         <BackBar label={t('back')} className="wrapped-back" />
-                        <BrandMark />
+                        <BrandMark name={username} avatarUrl={account?.avatar.url || null} />
                     </div>
                     <div className="demo-pill">{t('editionPill')}</div>
                 </div>

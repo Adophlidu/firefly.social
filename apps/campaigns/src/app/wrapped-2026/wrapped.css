@@ -272,6 +272,20 @@ body:before {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+.brand .brand-avatar {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    display: grid;
+    place-items: center;
+    background: var(--yellow);
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 800;
+    overflow: hidden;
+}
 .demo-pill {
     background: #ffe23d;
     color: #120a2a;
