@@ -1883,3 +1883,22 @@ body:before {
         color: #ffe23d;
     }
 }
+
+/* cover tree, bottom left */
+.cover-tree {
+    position: absolute;
+    left: -14px;
+    top: 512px;
+    width: 128px;
+    transform: rotate(-6deg);
+    overflow: visible;
+}
+.cover-tree .tree-ornament {
+    animation: blink 1.6s ease-in-out infinite;
+}
+.cover-tree .tree-ornament:nth-of-type(2n) {
+    animation-delay: 0.5s;
+}
+.cover-tree .tree-ornament:nth-of-type(3n) {
+    animation-delay: 1s;
+}

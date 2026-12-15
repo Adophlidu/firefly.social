@@ -5,6 +5,7 @@ import { type CSSProperties, memo, type ReactNode } from 'react';
 
 import { BulbLoader } from '#/app/wrapped-2026/components/BulbLoader.js';
 import { ChristmasHat } from '#/app/wrapped-2026/components/ChristmasHat.js';
+import { ChristmasTree } from '#/app/wrapped-2026/components/ChristmasTree.js';
 import { CountUp } from '#/app/wrapped-2026/components/CountUp.js';
 import { Lights } from '#/app/wrapped-2026/components/Lights.js';
 import { Sheet } from '#/app/wrapped-2026/components/Sheet.js';
@@ -119,18 +120,7 @@ export const SlideCover = memo(function SlideCover({ active, prev, username, act
                 <>
                     <Snow />
                     <Lights className="cover-lights" />
-                    <svg
-                        style={{ position: 'absolute', left: -70, top: 520, width: 170, opacity: 0.95 }}
-                        viewBox="0 0 200 200"
-                        aria-hidden
-                    >
-                        <g fill="#FFE23D">
-                            <rect x="12" y="95" width="176" height="10" rx="5" />
-                            <rect x="95" y="12" width="10" height="176" rx="5" />
-                            <rect x="12" y="95" width="176" height="10" rx="5" transform="rotate(45 100 100)" />
-                            <rect x="12" y="95" width="176" height="10" rx="5" transform="rotate(-45 100 100)" />
-                        </g>
-                    </svg>
+                    <ChristmasTree className="cover-tree" />
                 </>
             }
         >

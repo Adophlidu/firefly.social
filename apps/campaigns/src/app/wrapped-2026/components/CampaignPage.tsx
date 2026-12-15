@@ -17,6 +17,7 @@ import {
     SlideWinRate,
 } from '#/app/wrapped-2026/components/slides.js';
 import { WrappedDataContext } from '#/app/wrapped-2026/components/WrappedDataContext.js';
+import { useImageReady } from '#/app/wrapped-2026/hooks/useImageReady.js';
 import { useYearReview } from '#/app/wrapped-2026/hooks/useYearReview.js';
 import type { YearReviewResult } from '#/app/wrapped-2026/services/yearReview.js';
 
@@ -57,9 +58,13 @@ const INTERACTIVE_SELECTOR = 'button, .sheet, .modal-mask, .campaign-back-bar';
 export const CampaignPage = memo(function CampaignPage() {
     const t = useTranslations();
     const yearReview = useYearReview();
-    const { data: account } = useAccountProfile();
+    const accountProfile = useAccountProfile();
+    const account = accountProfile.data;
+    const avatarUrl = account?.avatar.url || null;
+    const avatarReady = useImageReady(avatarUrl);
     const [{ loading: loggingIn }, login] = useLogin();
-    const review = yearReview.result;
+    // Held back until the account and its avatar are in too, so the whole deck appears at once.
+    const review = yearReview.result && !accountProfile.isLoading && avatarReady ? yearReview.result : null;
     const slides = useMemo(() => getSlides(review), [review]);
     const slideCount = slides.length;
     const [rawIndex, setIndex] = useState(0);
@@ -67,11 +72,8 @@ export const CampaignPage = memo(function CampaignPage() {
     const slideId = slides[index];
     const username = account?.nickname ?? null;
     const data = useMemo(
-        () =>
-            review
-                ? { review, profile: { username: username ?? 'Firefly', avatarUrl: account?.avatar.url || null } }
-                : null,
-        [review, username, account?.avatar.url],
+        () => (review ? { review, profile: { username: username ?? 'Firefly', avatarUrl } } : null),
+        [review, username, avatarUrl],
     );
     // Hidden first, so a glance or a screenshot does not give the amount away.
     const [lossHidden, setLossHidden] = useState(true);
@@ -261,7 +263,7 @@ export const CampaignPage = memo(function CampaignPage() {
                     >
                         <BackBar label={t('back')} className="wrapped-back" />
                         {/* The account only shows once the review is ready. */}
-                        {loading ? null : <BrandMark name={username} avatarUrl={account?.avatar.url || null} />}
+                        {loading ? null : <BrandMark name={username} avatarUrl={avatarUrl} />}
                     </div>
                     <div className="demo-pill">{t('editionPill')}</div>
                 </div>
