@@ -236,7 +236,7 @@ describe('useGachaPullFlow', () => {
         await waitFor(() => expect(result.current.phase).toBe('idle'));
     });
 
-    test('plays the rip video while pending / opening (progress 0), reveals on skip; reports the rarest tier', async () => {
+    test('plays the rip stage while pending / opening (progress 0), reveals on skip; reports the rarest tier', async () => {
         const draws = [v2Draw('1', 'C'), v2Draw('2', 'A'), v2Draw('3', 'B'), v2Draw('4', 'C'), v2Draw('5', 'C')];
         const progress: number[] = [];
         const sessions = [
@@ -251,7 +251,7 @@ describe('useGachaPullFlow', () => {
         });
         mocks.prepare.mockResolvedValue({ ...PREPARED, unsignedPullPayload: { numOfTokens: 5, packId: PACK_ID } });
         useGachaFlowStore.getState().update({ hostMounted: true });
-        const { result } = setup(makePack({ gachaRippingPackAnimationVideoUrl: 'https://x/rip.mp4' }), 5);
+        const { result } = setup(makePack(), 5);
 
         await startPull(result);
 
@@ -268,7 +268,8 @@ describe('useGachaPullFlow', () => {
 
         await act(async () => result.current.skipVideo());
 
-        expect(mocks.confetti).toHaveBeenCalledTimes(1);
+        // The stage has its own burst: no confetti on top of it.
+        expect(mocks.confetti).not.toHaveBeenCalled();
         expect(mocks.openResult).toHaveBeenCalledTimes(1);
     });
 

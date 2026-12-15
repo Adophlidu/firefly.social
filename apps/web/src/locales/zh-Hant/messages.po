@@ -6393,6 +6393,10 @@ msgstr "返回對話"
 msgid "Choose the language used across Firefly."
 msgstr "選擇 Firefly 使用的語言。"
 
+#. placeholder {0}: index + 1
+msgid "Reveal card {0}"
+msgstr "翻開第 {0} 張卡"
+
 #. placeholder {0}: error instanceof Error ? ` ${error.message}` : ''
 msgid "Failed to vote.{0}"
 msgstr "投票失敗。{0}"
@@ -9457,6 +9461,10 @@ msgstr "外觀"
 
 msgid "name"
 msgstr "名稱"
+
+#. placeholder {0}: getTierMark(heroDraw.tier)
+msgid "Tier {0}"
+msgstr "Tier {0}"
 
 msgid "Sell"
 msgstr "賣出"

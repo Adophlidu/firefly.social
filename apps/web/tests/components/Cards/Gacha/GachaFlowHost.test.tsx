@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { GachaFlowHost } from '#/components/Cards/Gacha/GachaFlowHost.js';
-import type { CardPack } from '@dimensiondev/renaiss/types';
+import type { CardPack, GachaPullDraw } from '@dimensiondev/renaiss/types';
 import { useGachaFlowStore } from '#/store/useGachaFlowStore.js';
 
 const mocks = vi.hoisted(() => ({ finishVideo: vi.fn() }));
@@ -28,6 +28,18 @@ const PACK: CardPack = {
     vendingMachineAddress: '0x2',
 };
 
+const DRAW: GachaPullDraw = {
+    tokenId: '1',
+    checkoutId: null,
+    settlementId: null,
+    name: '#87 Zacian',
+    cardNumber: null,
+    setName: null,
+    tier: 'A',
+    frontImageUrl: null,
+    backImageUrl: null,
+};
+
 function setPhase(phase: ReturnType<typeof useGachaFlowStore.getState>['phase']) {
     act(() => useGachaFlowStore.getState().update({ phase }));
 }
@@ -49,7 +61,7 @@ describe('GachaFlowHost', () => {
         expect(useGachaFlowStore.getState().hostMounted).toBe(false);
     });
 
-    test('plays the animation while pulling and offers Skip once the result is in', () => {
+    test('plays the stage while pulling and offers Skip once the result is in', () => {
         render(<GachaFlowHost />);
         expect(screen.queryByRole('dialog')).toBeNull();
 
@@ -58,23 +70,37 @@ describe('GachaFlowHost', () => {
         expect(screen.getByText('Opening the pack...')).toBeTruthy();
         expect(screen.queryByRole('button', { name: 'Skip' })).toBeNull();
 
-        setPhase('rip-video');
+        act(() =>
+            useGachaFlowStore
+                .getState()
+                .update({ phase: 'rip-video', result: { draws: [DRAW], txHashes: [], checkoutId: null } }),
+        );
         fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
         expect(mocks.finishVideo).toHaveBeenCalledTimes(1);
 
+        // The stage stays up into the result while its card flies into the modal.
         setPhase('result');
+        expect(screen.getByRole('dialog')).toBeTruthy();
+
+        setPhase('idle');
         expect(screen.queryByRole('dialog')).toBeNull();
     });
 
-    test('renders nothing for a pack without a rip animation', () => {
+    test('plays for a pack without a rip video too', () => {
         useGachaFlowStore.getState().update({ pack: { ...PACK, gachaRippingPackAnimationVideoUrl: null } });
         render(<GachaFlowHost />);
         setPhase('pulling');
+        expect(screen.getByRole('dialog')).toBeTruthy();
+    });
+
+    test('stays away from a result that was reached without the stage', () => {
+        render(<GachaFlowHost />);
+        setPhase('result');
         expect(screen.queryByRole('dialog')).toBeNull();
     });
 });
 
-describe('RipAnimationOverlay', () => {
+describe('RipStage', () => {
     function renderWithPage(buttonDisabled: boolean) {
         return render(
             <>
@@ -96,7 +122,7 @@ describe('RipAnimationOverlay', () => {
         setPhase('pulling');
         expect(document.body.style.overflow).toBe('hidden');
 
-        setPhase('result');
+        setPhase('idle');
         expect(document.body.style.overflow).toBe('auto');
     });
 
@@ -127,7 +153,7 @@ describe('RipAnimationOverlay', () => {
                 <GachaFlowHost />
             </>,
         );
-        setPhase('result');
+        setPhase('error');
         expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Summer' }));
     });
 });

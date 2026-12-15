@@ -243,11 +243,12 @@ export function ripGachaAgain() {
     void runGachaPull({ pack, quantity, isReady: !!accountAddress, accountAddress }, flowDeps);
 }
 
-async function revealGachaPull(pull: GachaPullResult) {
+/** `celebrate`: fire the confetti here; the rip stage has its own burst and skips it. */
+async function revealGachaPull(pull: GachaPullResult, { celebrate }: { celebrate: boolean }) {
     const { phase, pack, quantity, accountAddress } = getFlow();
     if (phase === 'result' || !pack) return;
     getFlow().update({ phase: 'result' });
-    confettiWithRealistic();
+    if (celebrate) confettiWithRealistic();
 
     const { action } = await openAndWaitForCloseGachaResultModal({ pack, quantity, draws: pull.draws, accountAddress });
     if (action === 'ripAgain') ripGachaAgain();
@@ -259,7 +260,7 @@ export function finishGachaVideo() {
     getFlow().update({ videoEnded: true });
     const { phase, result } = getFlow();
     if (phase !== 'rip-video' || !result) return;
-    void revealGachaPull(result);
+    void revealGachaPull(result, { celebrate: false });
 }
 
 function onPullResult(pull: GachaPullResult, { recovered }: { recovered: boolean }) {
@@ -276,10 +277,10 @@ function onPullResult(pull: GachaPullResult, { recovered }: { recovered: boolean
     refreshCardsQueries(ALL_CARDS_QUERIES);
 
     const { videoEnded, hostMounted } = getFlow();
-    if (!recovered && pack.gachaRippingPackAnimationVideoUrl && !videoEnded && hostMounted) {
+    if (!recovered && !videoEnded && hostMounted) {
         getFlow().update({ phase: 'rip-video' });
     } else {
-        void revealGachaPull(pull);
+        void revealGachaPull(pull, { celebrate: true });
     }
 }
 

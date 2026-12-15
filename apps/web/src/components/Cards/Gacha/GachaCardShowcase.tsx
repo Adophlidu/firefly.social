@@ -59,7 +59,11 @@ export const GachaCardShowcase = memo(function GachaCardShowcase({
             </div>
             <div className="flex flex-col gap-4 px-5 pb-5">
                 <div className="flex flex-col items-stretch gap-4 md:flex-row">
-                    <div className="relative mx-auto w-full max-w-[292px] shrink-0 md:mx-0 md:max-w-none md:flex-1">
+                    {/* `data-gacha-result-card`: where the rip stage's card lands (`RIP_HANDOFF_TARGET`). */}
+                    <div
+                        data-gacha-result-card
+                        className="relative mx-auto w-full max-w-[292px] shrink-0 md:mx-0 md:max-w-none md:flex-1"
+                    >
                         <CardImage
                             src={card.frontImageUrl}
                             alt={card.name ?? ''}

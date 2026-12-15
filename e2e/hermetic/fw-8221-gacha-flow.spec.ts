@@ -1,3 +1,5 @@
+import type { Page } from '@playwright/test';
+
 import { expect, test } from './fixtures';
 import {
     expectNetworkOnEveryCall,
@@ -37,6 +39,18 @@ function pullHandlers(
     };
 }
 
+/**
+ * Starts a pull and leaves the rip stage for the result: Skip while the stage is still playing,
+ * Continue once every card is revealed.
+ */
+async function ripAndSkipStage(page: Page) {
+    await page.getByRole('button', { name: 'Rip a pack for $28' }).click();
+    await page
+        .getByRole('dialog', { name: 'Opening the pack' })
+        .getByRole('button', { name: /^(Skip|Continue)$/ })
+        .click({ timeout: 20_000 });
+}
+
 test.beforeEach(async ({ request }) => {
     await skipUnlessCardsEnabled(request);
 });
@@ -48,7 +62,7 @@ test.describe('AC-21 / AC-22 / AC-24 / AC-25 rip a pack', () => {
         const stubs = await setupCards(page, { handlers: pullHandlers() });
         await page.goto(PACK_URL);
 
-        await page.getByRole('button', { name: 'Rip a pack for $28' }).click();
+        await ripAndSkipStage(page);
 
         // The headlessui dialog wrapper has no box of its own; assert on its heading.
         const dialog = page.getByRole('dialog').filter({ hasText: 'Congratulations!' });
@@ -88,7 +102,7 @@ test.describe('AC-21 / AC-22 / AC-24 / AC-25 rip a pack', () => {
         });
         await page.goto(PACK_URL);
 
-        await page.getByRole('button', { name: 'Rip a pack for $28' }).click();
+        await ripAndSkipStage(page);
 
         const result = page.getByRole('dialog').filter({ hasText: 'Congratulations!' });
         await expect(result).toContainText('85% Community Offer');
@@ -123,7 +137,7 @@ test.describe('AC-20 account setup', () => {
         });
         await page.goto(PACK_URL);
 
-        await page.getByRole('button', { name: 'Rip a pack for $28' }).click();
+        await ripAndSkipStage(page);
         await expect(
             page
                 .getByRole('dialog')
@@ -144,7 +158,7 @@ test.describe('Renaiss v2 pull session', () => {
         });
         await page.goto(PACK_URL);
 
-        await page.getByRole('button', { name: 'Rip a pack for $28' }).click();
+        await ripAndSkipStage(page);
 
         const dialog = page.getByRole('dialog').filter({ hasText: 'Congratulations!' });
         await expect(dialog.getByRole('heading', { name: 'Congratulations!' })).toBeVisible();
@@ -167,7 +181,7 @@ test.describe('Renaiss v2 pull session', () => {
         });
         await page.goto(PACK_URL);
 
-        await page.getByRole('button', { name: 'Rip a pack for $28' }).click();
+        await ripAndSkipStage(page);
 
         const dialog = page.getByRole('dialog').filter({ hasText: 'Congratulations!' });
         await expect(dialog.getByRole('heading', { name: 'Congratulations!' })).toBeVisible({ timeout: 15_000 });

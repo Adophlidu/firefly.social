@@ -6393,6 +6393,10 @@ msgstr "チャットに戻る"
 msgid "Choose the language used across Firefly."
 msgstr "Fireflyで使用する言語を選択します。"
 
+#. placeholder {0}: index + 1
+msgid "Reveal card {0}"
+msgstr "{0} 枚目のカードをめくる"
+
 #. placeholder {0}: error instanceof Error ? ` ${error.message}` : ''
 msgid "Failed to vote.{0}"
 msgstr "投票に失敗しました。{0}"
@@ -9457,6 +9461,10 @@ msgstr "表示"
 
 msgid "name"
 msgstr "名前"
+
+#. placeholder {0}: getTierMark(heroDraw.tier)
+msgid "Tier {0}"
+msgstr "Tier {0}"
 
 msgid "Sell"
 msgstr "売却"
