@@ -166,7 +166,8 @@ async function fetchBskyFollowings(did: string, signal?: AbortSignal): Promise<F
 
 /**
  * Who the signed-in user follows on every platform bound to their Firefly account, in
- * {@link FRIEND_PLATFORMS} order. A platform that fails is left out; the rest still load.
+ * {@link FRIEND_PLATFORMS} order. A platform that fails is left out while another loads; it
+ * throws only when every bound platform failed, so `[]` really means "follows no one".
  */
 export async function fetchFriends(signal?: AbortSignal): Promise<Friend[]> {
     const connections = await campaign.requestFireflyApi<Connections>('/v2/accountConnection', { signal });
@@ -175,11 +176,14 @@ export async function fetchFriends(signal?: AbortSignal): Promise<Friend[]> {
     const fid = connections.farcaster?.connected?.[0]?.fid;
     const did = connections.bsky?.connected?.[0]?.id;
 
-    const results = await Promise.allSettled([
-        twitterId ? fetchTwitterFollowings(twitterId, signal) : Promise.resolve([]),
-        lensAddress ? fetchLensFollowings(lensAddress, signal) : Promise.resolve([]),
-        fid !== undefined ? fetchFarcasterFollowings(String(fid), signal) : Promise.resolve([]),
-        did ? fetchBskyFollowings(did, signal) : Promise.resolve([]),
-    ]);
-    return results.flatMap((result) => (result.status === 'fulfilled' ? result.value : []));
+    const requests = [
+        twitterId ? fetchTwitterFollowings(twitterId, signal) : null,
+        lensAddress ? fetchLensFollowings(lensAddress, signal) : null,
+        fid !== undefined ? fetchFarcasterFollowings(String(fid), signal) : null,
+        did ? fetchBskyFollowings(did, signal) : null,
+    ].filter((request) => request !== null);
+    const results = await Promise.allSettled(requests);
+    const loaded = results.filter((result) => result.status === 'fulfilled');
+    if (results.length > 0 && loaded.length === 0) throw new Error('Could not load any following list');
+    return loaded.flatMap((result) => result.value);
 }

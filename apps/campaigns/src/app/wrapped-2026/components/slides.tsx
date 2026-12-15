@@ -572,12 +572,14 @@ interface PassSlideProps extends SlideState {
     onCloseSheet: () => void;
     /** Opens the friend picker; picking one comes back through `onPickFriend`. */
     onMentionShare: () => void;
-    /** The friend the share card goes to, if the user picked one. */
-    friend: Friend | null;
+    /** Where the share sheet posts the card: a picked friend, a post without an @, or nowhere (save only). */
+    shareTo: Friend | 'post' | null;
     onPickFriend: (friend: Friend) => void;
+    /** From the picker when there is no one to @: post the card without a mention. */
+    onPostWithoutFriend: () => void;
     /** Gets the rendered share card, which is redrawn into the saved image. */
     onSaveShare: (card: HTMLElement) => void;
-    /** Opens Compose for `friend` with the rendered share card. */
+    /** Opens Compose for `shareTo` with the rendered share card. */
     onShareToFriend: (card: HTMLElement) => void;
     toast: { text: string; shown: boolean } | null;
 }
@@ -589,8 +591,9 @@ export const SlidePass = memo(function SlidePass({
     onOpenShare,
     onCloseSheet,
     onMentionShare,
-    friend,
+    shareTo,
     onPickFriend,
+    onPostWithoutFriend,
     onSaveShare,
     onShareToFriend,
     toast,
@@ -727,7 +730,7 @@ export const SlidePass = memo(function SlidePass({
                     </div>
                 </div>
                 <div className="share-row">
-                    {friend ? (
+                    {shareTo ? (
                         <button
                             className="btn btn-yellow"
                             type="button"
@@ -735,11 +738,11 @@ export const SlidePass = memo(function SlidePass({
                                 if (shareCardRef.current) onShareToFriend(shareCardRef.current);
                             }}
                         >
-                            {t('pass.shareTo', { handle: friend.handle })}
+                            {shareTo === 'post' ? t('pass.post') : t('pass.shareTo', { handle: shareTo.handle })}
                         </button>
                     ) : null}
                     <button
-                        className={friend ? 'btn btn-white' : 'btn btn-yellow'}
+                        className={shareTo ? 'btn btn-white' : 'btn btn-yellow'}
                         type="button"
                         onClick={() => {
                             if (shareCardRef.current) onSaveShare(shareCardRef.current);
@@ -747,7 +750,7 @@ export const SlidePass = memo(function SlidePass({
                     >
                         {t('pass.save')}
                     </button>
-                    {friend ? null : (
+                    {shareTo ? null : (
                         <button className="btn btn-white" type="button" onClick={onCloseSheet}>
                             {t('pass.close')}
                         </button>
@@ -756,7 +759,9 @@ export const SlidePass = memo(function SlidePass({
             </Sheet>
 
             <Sheet open={sheet === 'friends'} title={t('pass.friendsTitle')} onClose={onCloseSheet}>
-                {sheet === 'friends' ? <FriendPicker onPick={onPickFriend} /> : null}
+                {sheet === 'friends' ? (
+                    <FriendPicker onPick={onPickFriend} onPostWithout={onPostWithoutFriend} />
+                ) : null}
             </Sheet>
 
             <div className={toast?.shown ? 'toast show' : 'toast'} aria-live="polite">

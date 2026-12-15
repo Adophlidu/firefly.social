@@ -9,14 +9,18 @@ import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
 import type { Friend } from '#/app/wrapped-2026/services/friends.js';
 
 /**
- * Opens Firefly Compose with `text` (which carries `@handle`) and the share card:
+ * Opens Firefly Compose with `text` (which carries `@handle` when there is a friend) and the share card:
  *  - firefly.social embed → the host's Compose gets the card as a data URL and uploads it; the
  *    host binds only official handles, so the friend's `@handle` stays text (a real mention on X)
  *  - Firefly app → native Compose with the friend bound as a mention; it takes no image
  *  - standalone browser → `false`: there is no Compose to open
  */
-export async function composeWithFriend(friend: Friend, text: string, imageDataUrl: string | null) {
+export async function composeWithFriend(friend: Friend | null, text: string, imageDataUrl: string | null) {
     if (nativeBridgeProvider.supported) {
+        if (!friend) {
+            await requestNativeBridge(SupportedMethod.COMPOSE, { text });
+            return true;
+        }
         const mention = createMention(`@${friend.handle}`, [
             {
                 platform_id: friend.id,

@@ -91,7 +91,7 @@ export const CampaignPage = memo(function CampaignPage() {
     // Hidden first, so a glance or a screenshot does not give the amount away.
     const [lossHidden, setLossHidden] = useState(true);
     const [sheet, setSheet] = useState<'share' | 'friends' | null>(null);
-    const [friend, setFriend] = useState<Friend | null>(null);
+    const [shareTo, setShareTo] = useState<Friend | 'post' | null>(null);
     // The text stays while the bubble fades out; `shown` alone drives the fade.
     const [toast, setToast] = useState<{ text: string; shown: boolean } | null>(null);
     const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -195,11 +195,11 @@ export const CampaignPage = memo(function CampaignPage() {
     };
 
     const handleShareToFriend = async (card: HTMLElement) => {
-        if (!friend) return;
+        if (!shareTo) return;
+        const friend = shareTo === 'post' ? null : shareTo;
+        const text = friend ? t('pass.composeText', { handle: friend.handle }) : t('pass.composeTextPlain');
         const image = await shareCardDataUrl(card).catch(() => null);
-        const opened = await composeWithFriend(friend, t('pass.composeText', { handle: friend.handle }), image).catch(
-            () => null,
-        );
+        const opened = await composeWithFriend(friend, text, image).catch(() => null);
         if (opened) {
             closeSheet();
             return;
@@ -313,15 +313,19 @@ export const CampaignPage = memo(function CampaignPage() {
                                 prev={false}
                                 sheet={sheet}
                                 onOpenShare={() => {
-                                    setFriend(null);
+                                    setShareTo(null);
                                     setSheet('share');
                                     void campaignEvents.captureShareClick();
                                 }}
                                 onCloseSheet={closeSheet}
                                 onMentionShare={() => setSheet('friends')}
-                                friend={friend}
+                                shareTo={shareTo}
                                 onPickFriend={(picked) => {
-                                    setFriend(picked);
+                                    setShareTo(picked);
+                                    setSheet('share');
+                                }}
+                                onPostWithoutFriend={() => {
+                                    setShareTo('post');
                                     setSheet('share');
                                 }}
                                 onSaveShare={handleSaveShare}
