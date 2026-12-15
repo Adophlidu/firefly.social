@@ -5,9 +5,9 @@ import type { PullHistoryItem } from '@dimensiondev/renaiss/types';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { useInfiniteQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { capitalize } from 'lodash-es';
-import { memo, type UIEvent, useCallback, useEffect, useMemo, useRef } from 'react';
+import { type CSSProperties, memo, useEffect, useRef, useState } from 'react';
 
 import { getTierTextColor } from '#/components/Cards/Pack/getTierTextColor.js';
 import { BbbvPill } from '#/components/Cards/shared/BbbvPill.js';
@@ -19,11 +19,10 @@ import { STALE_TIMES } from '#/constants/query.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { getCardPackPullHistory } from '#/providers/firefly/cards/getCardPackPullHistory.js';
 
-const PAGE_SIZE = 20;
-/** Start loading the next page this many pixels before the end of the row. */
-const LOAD_MORE_THRESHOLD = 120;
-/** While the row does not overflow, keep loading pages up to this many so wide screens are not left short. */
-const MAX_AUTO_FILL_PAGES = 5;
+/** One page is the whole loop: a marquee has no end to load more at. */
+const PULL_LIMIT = 30;
+/** Marquee speed, in pixels per second. */
+const MARQUEE_SPEED = 40;
 
 interface PullHistoryStripProps {
     slug: string;
@@ -44,39 +43,44 @@ function PullHistoryTier({ tier }: { tier: string | null | undefined }) {
     );
 }
 
-const PullHistoryCell = memo(function PullHistoryCell({ pull }: { pull: PullHistoryItem }) {
-    return (
-        <CardHoverTooltip card={pull}>
-            <Link
-                href={RouteResolver.card(pull.tokenId)}
-                aria-label={pull.name}
-                className="flex h-11 shrink-0 items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-highlight"
-            >
-                <CardImage
-                    src={pull.frontImageUrl}
-                    alt={pull.name}
-                    fit="cover"
-                    standalone
-                    sizes="22px"
-                    className="h-[37px] w-[22px]"
+const PullHistoryCell = memo(function PullHistoryCell({ pull, hidden }: { pull: PullHistoryItem; hidden?: boolean }) {
+    // Spacing is padding, not the row's gap, so two copies end to end loop at exactly half the track.
+    const link = (
+        <Link
+            href={RouteResolver.card(pull.tokenId)}
+            aria-label={pull.name}
+            tabIndex={hidden ? -1 : undefined}
+            className="flex h-11 items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-highlight"
+        >
+            <CardImage
+                src={pull.frontImageUrl}
+                alt={pull.name}
+                fit="cover"
+                standalone
+                sizes="22px"
+                className="h-[37px] w-[22px]"
+            />
+            <span className="flex flex-col items-start gap-1">
+                <PullHistoryTier tier={pull.tier} />
+                {/* The design's compact pull-history pill: 10px text, 16px tall. */}
+                <BbbvPill
+                    valueInCents={pull.buybackBaseValueInUsd}
+                    size="sm"
+                    className="px-1.5 py-0.5 text-[10px] leading-3"
                 />
-                <span className="flex flex-col items-start gap-1">
-                    <PullHistoryTier tier={pull.tier} />
-                    {/* The design's compact pull-history pill: 10px text, 16px tall. */}
-                    <BbbvPill
-                        valueInCents={pull.buybackBaseValueInUsd}
-                        size="sm"
-                        className="px-1.5 py-0.5 text-[10px] leading-3"
-                    />
-                </span>
-            </Link>
-        </CardHoverTooltip>
+            </span>
+        </Link>
+    );
+    return (
+        <li aria-hidden={hidden || undefined} className="shrink-0 pr-7">
+            {hidden ? link : <CardHoverTooltip card={pull}>{link}</CardHoverTooltip>}
+        </li>
     );
 });
 
 function PullHistorySkeleton() {
     return (
-        <>
+        <div className="flex gap-7">
             {Array.from({ length: 6 }, (_, index) => (
                 <div key={index} className="flex h-11 shrink-0 items-center gap-2" aria-hidden>
                     <div className="h-[37px] w-[22px] animate-pulse rounded bg-skeleton" />
@@ -86,47 +90,64 @@ function PullHistorySkeleton() {
                     </div>
                 </div>
             ))}
-        </>
+        </div>
     );
 }
 
+function usePrefersReducedMotion() {
+    const [reduced, setReduced] = useState(false);
+    useEffect(() => {
+        const query = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+        if (!query) return;
+        const update = () => setReduced(query.matches);
+        update();
+        query.addEventListener('change', update);
+        return () => query.removeEventListener('change', update);
+    }, []);
+    return reduced;
+}
+
+/**
+ * Pulls drift past as a marquee once they overflow the row. It stops under the pointer and while a pull has focus;
+ * with reduced motion, or when every pull fits, it stays a still row that scrolls by hand.
+ */
 export const PullHistoryStrip = memo(function PullHistoryStrip({ slug, className }: PullHistoryStripProps) {
     const { t } = useLingui();
-    const { data, isLoading, isError, hasNextPage, isFetchingNextPage, fetchNextPage } = useInfiniteQuery({
-        queryKey: CARDS_QUERY_KEYS.pullHistory(slug),
-        initialPageParam: 0,
-        queryFn: ({ pageParam }) => getCardPackPullHistory(slug, { limit: PAGE_SIZE, offset: pageParam }),
-        getNextPageParam: (lastPage) =>
-            lastPage.pagination?.hasMore
-                ? (lastPage.pagination.offset ?? 0) + (lastPage.pulls?.length ?? PAGE_SIZE)
-                : undefined,
+    const { data, isLoading, isError } = useQuery({
+        queryKey: [...CARDS_QUERY_KEYS.pullHistory(slug), 'strip', PULL_LIMIT],
+        queryFn: () => getCardPackPullHistory(slug, { limit: PULL_LIMIT }),
         staleTime: STALE_TIMES.MINUTE_1,
     });
+    const pulls = data?.pulls ?? [];
 
-    const pulls = useMemo(() => data?.pages.flatMap((page) => page.pulls ?? []) ?? [], [data]);
-    const pageCount = data?.pages.length ?? 0;
-    const rowRef = useRef<HTMLDivElement>(null);
+    const viewportRef = useRef<HTMLDivElement>(null);
+    const listRef = useRef<HTMLUListElement>(null);
+    // Width of one copy of the pulls, and whether it is wider than the row.
+    const [listWidth, setListWidth] = useState(0);
+    const [overflows, setOverflows] = useState(false);
+    const reducedMotion = usePrefersReducedMotion();
 
-    // Scrolling never fires when the first pages fit the row; re-measure after each page settles.
     useEffect(() => {
-        const node = rowRef.current;
-        if (!node || !hasNextPage || isFetchingNextPage || pageCount === 0 || pageCount >= MAX_AUTO_FILL_PAGES) return;
-        if (node.scrollWidth <= node.clientWidth) fetchNextPage();
-    }, [pageCount, hasNextPage, isFetchingNextPage, fetchNextPage]);
+        const viewport = viewportRef.current;
+        const list = listRef.current;
+        if (!viewport || !list) return;
+        const measure = () => {
+            setListWidth(list.scrollWidth);
+            setOverflows(list.scrollWidth > viewport.clientWidth);
+        };
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(viewport);
+        observer.observe(list);
+        return () => observer.disconnect();
+    }, [pulls.length]);
 
-    const onScroll = useCallback(
-        (event: UIEvent<HTMLDivElement>) => {
-            const node = event.currentTarget;
-            if (!hasNextPage || isFetchingNextPage) return;
-            if (node.scrollLeft + node.clientWidth >= node.scrollWidth - LOAD_MORE_THRESHOLD) fetchNextPage();
-        },
-        [hasNextPage, isFetchingNextPage, fetchNextPage],
-    );
+    const animate = overflows && !reducedMotion;
 
     return (
         <section className={cn('flex items-center gap-3', className)} aria-label={t`Pull history`}>
-            <div className="flex w-16 shrink-0 items-center gap-1">
-                <h2 className="text-xs font-medium leading-[15px] text-third">
+            <div className="flex shrink-0 items-center gap-1">
+                <h2 className="whitespace-nowrap text-xs font-medium leading-[15px] text-third">
                     <Trans>Pull history</Trans>
                 </h2>
                 <Tooltip
@@ -156,18 +177,45 @@ export const PullHistoryStrip = memo(function PullHistoryStrip({ slug, className
                     </button>
                 </Tooltip>
             </div>
-            <div ref={rowRef} className="no-scrollbar flex min-w-0 flex-1 gap-7 overflow-x-auto" onScroll={onScroll}>
+            <div
+                ref={viewportRef}
+                className={cn(
+                    'no-scrollbar min-w-0 flex-1',
+                    animate
+                        ? 'overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_4%,#000_96%,transparent)]'
+                        : 'overflow-x-auto',
+                )}
+            >
                 {isLoading ? (
                     <PullHistorySkeleton />
                 ) : pulls.length ? (
-                    <>
-                        {pulls.map((pull, index) => (
-                            <PullHistoryCell key={`${pull.tokenId}-${index}`} pull={pull} />
-                        ))}
-                        {isFetchingNextPage ? (
-                            <div className="h-11 w-8 shrink-0 animate-pulse rounded-lg bg-skeleton" aria-hidden />
+                    <div
+                        className={cn('flex w-max', {
+                            'animate-cards-marquee focus-within:[animation-play-state:paused] hover:[animation-play-state:paused]':
+                                animate,
+                        })}
+                        style={
+                            animate
+                                ? ({
+                                      '--cards-marquee-duration': `${listWidth / MARQUEE_SPEED}s`,
+                                  } as CSSProperties)
+                                : undefined
+                        }
+                    >
+                        <ul ref={listRef} className="flex shrink-0">
+                            {pulls.map((pull, index) => (
+                                <PullHistoryCell key={`${pull.tokenId}-${index}`} pull={pull} />
+                            ))}
+                        </ul>
+                        {/* A second copy makes the loop seamless. */}
+                        {animate ? (
+                            <ul aria-hidden className="flex shrink-0">
+                                {pulls.map((pull, index) => (
+                                    <PullHistoryCell key={`${pull.tokenId}-${index}`} pull={pull} hidden />
+                                ))}
+                            </ul>
                         ) : null}
-                    </>
+                    </div>
                 ) : (
                     <p className="flex h-11 items-center text-xs text-third">
                         {isError ? <Trans>Failed to load pull history.</Trans> : <Trans>No pulls yet</Trans>}

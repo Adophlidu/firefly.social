@@ -91,9 +91,15 @@ module.exports = {
                     '0%, 50%, 100%': { opacity: '1' },
                     '25%, 75%': { opacity: '0.35' },
                 },
+                // The Cards home ticker: the list holds its items twice, so half its width is one loop.
+                'cards-marquee': {
+                    from: { transform: 'translateX(0)' },
+                    to: { transform: 'translateX(-50%)' },
+                },
             },
             animation: {
                 'price-flash': 'price-flash 1s ease-in-out',
+                'cards-marquee': 'cards-marquee var(--cards-marquee-duration, 60s) linear infinite',
             },
         },
         // please apply the same value in packages/hooks/src/useMediaQuery.ts

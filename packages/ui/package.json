@@ -93,6 +93,10 @@
             "types": "./src/useGifPickerResult.ts",
             "import": "./src/useGifPickerResult.ts"
         },
+        "./useScrollArrows": {
+            "types": "./src/useScrollArrows.ts",
+            "import": "./src/useScrollArrows.ts"
+        },
         "./chatToolTypes": {
             "types": "./src/chatToolTypes.ts",
             "import": "./src/chatToolTypes.ts"
