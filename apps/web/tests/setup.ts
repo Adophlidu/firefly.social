@@ -29,3 +29,8 @@ if (typeof globalThis.ResizeObserver === 'undefined') {
         disconnect() {}
     } as unknown as typeof ResizeObserver;
 }
+
+// jsdom has no element scrolling. TierTabs scrolls the selected tier into view on mount.
+if (typeof Element !== 'undefined' && typeof Element.prototype.scrollTo !== 'function') {
+    Element.prototype.scrollTo = function scrollTo() {};
+}

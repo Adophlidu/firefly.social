@@ -54,25 +54,21 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe('PullHistoryStrip', () => {
-    it('keeps loading pages while the row does not overflow, capped at five', async () => {
+    it('loads one page of 30 pulls, once', async () => {
+        renderStrip();
+
+        await waitFor(() => expect(screen.getAllByRole('link')).toHaveLength(1));
+        expect(getCardPackPullHistory).toHaveBeenCalledTimes(1);
+        expect(getCardPackPullHistory).toHaveBeenCalledWith('pandora-48', { limit: 30 });
+    });
+
+    it('shows a single still row while the pulls fit', async () => {
         // jsdom lays nothing out: scrollWidth === clientWidth === 0, so the row never overflows.
         renderStrip();
 
-        await waitFor(() => expect(screen.getAllByRole('link')).toHaveLength(5));
-        expect(getCardPackPullHistory).toHaveBeenCalledTimes(5);
-        expect(vi.mocked(getCardPackPullHistory).mock.calls.map(([, options]) => options?.offset)).toEqual([
-            0, 1, 2, 3, 4,
-        ]);
-    });
-
-    it('stops when the backend has no more pulls', async () => {
-        vi.mocked(getCardPackPullHistory).mockImplementation(async (_slug, options) =>
-            page(options?.offset ?? 0, (options?.offset ?? 0) < 1),
-        );
-        renderStrip();
-
-        await waitFor(() => expect(screen.getAllByRole('link')).toHaveLength(2));
-        expect(getCardPackPullHistory).toHaveBeenCalledTimes(2);
+        await screen.findByRole('link');
+        expect(screen.getAllByRole('list')).toHaveLength(1);
+        expect(document.querySelector('ul[aria-hidden]')).toBeNull();
     });
 
     it('labels the tier as plain text in the tier color', async () => {
