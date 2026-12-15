@@ -128,11 +128,58 @@ html:has([data-app-shell-wide]) {
         right: calc(385px + 1.5rem);
     }
 
-    /* Replace the standard three-column right aside while Firefly Wallet is attached on the right,
-       preventing clipped AsideSearchBar / sidebar strips across 1280px–1920px. */
+    /* Prediction market detail pages replace the right aside with the attached wallet pane. */
+    html:has([data-wallet-attached][data-wallet-replaces-aside]) [data-normal-aside] {
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* Below 1382px (101px compact sidebar + 592px main + 288px aside + 401px attached wallet),
+   a standard three-column page cannot fit beside the attached wallet without clipping. */
+@media (min-width: 1280px) and (not (min-width: 1382px)) {
     html:has([data-wallet-attached]) [data-normal-aside] {
         visibility: hidden;
         pointer-events: none;
+    }
+}
+
+/* 1382px–1477px: keep the right aside visible alongside the attached wallet by pairing
+   AppShell's compact sidebar (101px) with the 288px aside (total 981px + 401px wallet). */
+@media (min-width: 1382px) and (not (min-width: 1478px)) {
+    html:has([data-wallet-attached]:not([data-wallet-replaces-aside]))
+        [data-app-shell]:not([data-app-shell-wide]):not(:has([data-media-viewer])):has([data-normal-aside]) {
+        width: 981px;
+        margin-left: max(0px, min(calc((100% - 981px) / 2), calc(100vw - 981px - 401px)));
+        margin-right: auto;
+    }
+
+    html:has([data-wallet-attached]:not([data-wallet-replaces-aside])) [data-normal-main] {
+        max-width: calc(100% - 288px);
+    }
+
+    html:has([data-wallet-attached]:not([data-wallet-replaces-aside])) [data-normal-aside] {
+        width: 288px;
+    }
+}
+
+/* 1478px–1665px: compact sidebar (101px) + full 592px main + full 384px aside = 1077px. */
+@media (min-width: 1478px) and (not (min-width: 1666px)) {
+    html:has([data-wallet-attached]:not([data-wallet-replaces-aside]))
+        [data-app-shell]:not([data-app-shell-wide]):not(:has([data-media-viewer])):has([data-normal-aside]) {
+        width: 1077px;
+        margin-left: max(0px, min(calc((100% - 1077px) / 2), calc(100vw - 1077px - 401px)));
+        margin-right: auto;
+    }
+}
+
+/* >= 1666px: full 1265px three-column frame + 401px attached wallet; shifts left only when
+   the centered frame would enter the wallet's 401px right column. */
+@media (min-width: 1666px) {
+    html:has([data-wallet-attached]:not([data-wallet-replaces-aside]))
+        [data-app-shell]:not([data-app-shell-wide]):not(:has([data-media-viewer])):has([data-normal-aside]) {
+        margin-left: max(0px, min(calc((100% - 1265px) / 2), calc(100vw - 1265px - 401px)));
+        margin-right: auto;
     }
 }
 

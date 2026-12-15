@@ -267,12 +267,14 @@ test.describe('FW-8461: Floating Dock & Multi-Panel Window Management', () => {
         await expect(page.locator('[data-wallet-attached]')).toHaveCount(0);
         await expect(attachToggle).toHaveAttribute('aria-label', 'Attach to side');
 
-        // Clicking Attach pins Wallet to the far-right full-height edge, hides the standard right aside,
+        // Clicking Attach pins Wallet to the far-right full-height edge, keeps the right aside visible
+        // at 1440px by folding the left sidebar to compact (101px) and narrowing the aside to 288px,
         // and shifts Dock left of it.
         await attachToggle.click();
         await expect(page.locator('[data-wallet-attached]')).toHaveCount(1);
         await expect(attachToggle).toHaveAttribute('aria-label', 'Detach wallet');
-        await expect(page.locator('[data-normal-aside]')).toBeHidden();
+        await expect(page.locator('[data-normal-aside]')).toBeVisible();
+        await expect(page.locator('[data-sidebar]')).toHaveAttribute('data-sidebar-mode', 'compact');
 
         await aiBtn.click();
         await expect(aiPanel).not.toHaveAttribute('inert');
@@ -282,12 +284,18 @@ test.describe('FW-8461: Floating Dock & Multi-Panel Window Management', () => {
                 const db = await dock.boundingBox();
                 const wb = await walletPanel.boundingBox();
                 const ab = await aiPanel.boundingBox();
-                if (!db || !wb || !ab) return false;
-                // Attached wallet sits flush right (~8px) & taller than 600px; Dock and floating AI
-                // sit strictly to the left of the attached wallet with zero overlap.
+                const aside = await page.locator('[data-normal-aside]').boundingBox();
+                const sidebar = await page.locator('[data-sidebar]').boundingBox();
+                if (!db || !wb || !ab || !aside || !sidebar) return false;
+                // Attached wallet sits flush right (~8px) & taller than 600px; compact sidebar (101px)
+                // and narrowed aside (288px) sit strictly left of the attached wallet; Dock and floating
+                // AI also sit strictly left of the attached wallet with zero overlap.
                 return (
                     wb.height > 700 &&
                     Math.abs(1440 - (wb.x + wb.width) - 8) <= 2 &&
+                    Math.abs(sidebar.width - 101) <= 2 &&
+                    Math.abs(aside.width - 288) <= 2 &&
+                    aside.x + aside.width <= wb.x - 6 &&
                     db.x + db.width <= wb.x - 10 &&
                     ab.x + ab.width <= wb.x - 10 &&
                     ab.y + ab.height <= db.y
@@ -295,12 +303,13 @@ test.describe('FW-8461: Floating Dock & Multi-Panel Window Management', () => {
             })
             .toBe(true);
 
-        // Clicking Detach restores Wallet as a floating window above the Dock, restores the right aside,
-        // and returns Dock to right edge.
+        // Clicking Detach restores Wallet as a floating window above the Dock, restores the expanded
+        // sidebar and full right aside, and returns Dock to right edge.
         await attachToggle.click();
         await expect(page.locator('[data-wallet-attached]')).toHaveCount(0);
         await expect(attachToggle).toHaveAttribute('aria-label', 'Attach to side');
         await expect(page.locator('[data-normal-aside]')).toBeVisible();
+        await expect(page.locator('[data-sidebar]')).toHaveAttribute('data-sidebar-mode', 'expanded');
 
         await expect
             .poll(async () => {
@@ -333,10 +342,107 @@ test.describe('FW-8461: Floating Dock & Multi-Panel Window Management', () => {
         await expect(attachToggle).toHaveAttribute('aria-label', 'Detach wallet');
         await expect(normalAside).toBeHidden();
 
+        // Even at 1920px, the event detail page keeps replacing the right aside while attached.
+        await page.setViewportSize({ width: 1920, height: 1000 });
+        await expect(normalAside).toBeHidden();
+
         // Detaching restores the right aside immediately and switches Wallet to floating mode above the Dock.
         await attachToggle.click();
         await expect(page.locator('[data-wallet-attached]')).toHaveCount(0);
         await expect(normalAside).toBeVisible();
+
+        expect(pageErrors).toEqual([]);
+    });
+
+    test('keeps the right aside visible at >= 1382px across desktop widths when attaching Wallet on normal pages, and hides it below 1382px', async ({
+        page,
+    }) => {
+        const pageErrors: string[] = [];
+        page.on('pageerror', (err) => pageErrors.push(err.message));
+
+        await stubDockBackends(page);
+        await page.setViewportSize({ width: 2504, height: 1000 });
+        await page.goto('/posts', { waitUntil: 'domcontentloaded' });
+
+        const shell = page.locator('[data-app-shell]');
+        const sidebar = page.locator('[data-sidebar]');
+        const aside = page.locator('[data-normal-aside]');
+        const walletBtn = page.locator('[data-dock-button="wallet"]');
+        const walletPanel = page.locator('[data-dock-panel="wallet"]');
+        const attachToggle = page.locator('[data-wallet-attach-toggle]');
+
+        await expect(walletBtn).toBeVisible({ timeout: 20_000 });
+        const centeredShellBefore = (await shell.boundingBox())!;
+
+        await walletBtn.click();
+        await attachToggle.click();
+        await expect(page.locator('[data-wallet-attached]')).toHaveCount(1);
+
+        // 2504px: stays centered with full 289px sidebar, full 384px aside visible, and clear of wallet.
+        await expect(aside).toBeVisible();
+        await expect(sidebar).toHaveAttribute('data-sidebar-mode', 'expanded');
+        await expect
+            .poll(async () => {
+                const sb = await sidebar.boundingBox();
+                const sh = await shell.boundingBox();
+                const as = await aside.boundingBox();
+                const wp = await walletPanel.boundingBox();
+                if (!sb || !sh || !as || !wp) return false;
+                return (
+                    Math.abs(sh.x - centeredShellBefore.x) <= 2 &&
+                    Math.abs(sb.x - sh.x) <= 2 &&
+                    Math.abs(as.width - 384) <= 2 &&
+                    as.x + as.width <= wp.x - 6
+                );
+            })
+            .toBe(true);
+
+        // 1920px: shifts left just enough to keep the full 1265px shell and right aside clear of wallet.
+        await page.setViewportSize({ width: 1920, height: 1000 });
+        await expect(aside).toBeVisible();
+        await expect(sidebar).toHaveAttribute('data-sidebar-mode', 'expanded');
+        await expect
+            .poll(async () => {
+                const sb = await sidebar.boundingBox();
+                const sh = await shell.boundingBox();
+                const as = await aside.boundingBox();
+                const wp = await walletPanel.boundingBox();
+                if (!sb || !sh || !as || !wp) return false;
+                return (
+                    Math.abs(sb.x - sh.x) <= 2 &&
+                    Math.abs(sh.width - 1265) <= 2 &&
+                    Math.abs(as.width - 384) <= 2 &&
+                    as.x + as.width <= wp.x - 6
+                );
+            })
+            .toBe(true);
+
+        // 1600px: folds sidebar to 101px while keeping the full 384px aside visible.
+        await page.setViewportSize({ width: 1600, height: 960 });
+        await expect(aside).toBeVisible();
+        await expect(sidebar).toHaveAttribute('data-sidebar-mode', 'compact');
+        await expect
+            .poll(async () => {
+                const sb = await sidebar.boundingBox();
+                const sh = await shell.boundingBox();
+                const as = await aside.boundingBox();
+                const wp = await walletPanel.boundingBox();
+                if (!sb || !sh || !as || !wp) return false;
+                return (
+                    Math.abs(sb.x - sh.x) <= 2 &&
+                    Math.abs(sb.width - 101) <= 2 &&
+                    Math.abs(as.width - 384) <= 2 &&
+                    as.x + as.width <= wp.x - 6
+                );
+            })
+            .toBe(true);
+
+        // 1280px: too narrow for three columns + attached wallet; hides the right aside until detached.
+        await page.setViewportSize({ width: 1280, height: 860 });
+        await expect(aside).toBeHidden();
+
+        await attachToggle.click();
+        await expect(aside).toBeVisible();
 
         expect(pageErrors).toEqual([]);
     });

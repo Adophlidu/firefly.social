@@ -47,7 +47,24 @@ function measureSidebarRight(): number {
 export function useDockSidebarRight(viewportWidth: number, routeKey?: string): number {
     const sidebarRight = useDockStore.use.sidebarRight();
     const setSidebarRight = useDockStore.use.setSidebarRight();
+    const panels = useDockStore.use.panels();
+    const walletAttachDefault = useDockStore.use.walletAttachDefault();
+    const walletAttachOverride = useDockStore.use.walletAttachOverride();
+    const isWalletAttached = isWalletActivelyAttached(
+        { panels, walletAttachDefault, walletAttachOverride },
+        viewportWidth,
+    );
     const hasViewport = viewportWidth > 0;
+
+    // Re-measure when an attached wallet shifts `[data-app-shell]` horizontally via margin without
+    // changing its width (ResizeObserver only fires on box size changes).
+    useEffect(() => {
+        if (!hasViewport) return;
+        const rafId = window.requestAnimationFrame(() => {
+            setSidebarRight(measureSidebarRight());
+        });
+        return () => window.cancelAnimationFrame(rafId);
+    }, [hasViewport, isWalletAttached, setSidebarRight]);
 
     useEffect(() => {
         if (!hasViewport) {

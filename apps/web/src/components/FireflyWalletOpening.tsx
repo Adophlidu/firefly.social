@@ -12,7 +12,7 @@ import {
     DOCK_EDGE_MARGIN,
     DOCK_PANEL_BOTTOM_OFFSET,
 } from '#/helpers/resolveDockLayout.js';
-import { isWalletAttachDefaultPath } from '#/helpers/walletDockPaths.js';
+import { isPredictionEventDetailPath, isWalletAttachDefaultPath } from '#/helpers/walletDockPaths.js';
 import { useDockViewportWidth } from '#/hooks/useDockLayout.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useDockStore } from '#/store/useDockStore.js';
@@ -30,11 +30,13 @@ export const FireflyWalletOpening = memo(function FireflyWalletOpening() {
     const walletAttachOverride = useDockStore.use.walletAttachOverride();
     const effectiveMode = walletAttachOverride ?? (isWalletAttachDefaultPath(pathname) ? 'attached' : 'floating');
     const isAttached = viewportWidth >= DOCK_ATTACH_MIN_WIDTH && effectiveMode === 'attached';
+    const replacesAside = isAttached && isPredictionEventDetailPath(pathname);
 
     return (
         <div
             data-wallet-dock="open"
             data-wallet-attached={isAttached ? '' : undefined}
+            data-wallet-replaces-aside={replacesAside ? '' : undefined}
             className="pointer-events-none fixed inset-x-0 bottom-0 z-50 h-0"
         >
             <div

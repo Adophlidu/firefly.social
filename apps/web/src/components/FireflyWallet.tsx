@@ -445,6 +445,7 @@ export function FireflyWallet() {
                 // The perps terminal reserves a column only while the wallet pane is attached.
                 data-wallet-dock={isOpen ? 'open' : 'closed'}
                 data-wallet-attached={isOpen && isAttached ? '' : undefined}
+                data-wallet-replaces-aside={isOpen && isAttached && isPredictionDetailPath ? '' : undefined}
                 data-perps-order-form={isPerpsOrderFormOpen ? '' : undefined}
                 className={cn(
                     'pointer-events-none fixed inset-x-0 bottom-0 h-0',

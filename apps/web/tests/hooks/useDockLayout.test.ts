@@ -110,5 +110,18 @@ describe('useDockSidebarRight', () => {
             resizeCallback?.([], {} as ResizeObserver);
         });
         expect(useDockStore.getState().sidebarRight).toBe(616);
+
+        // Attaching the wallet can shift `[data-app-shell]` horizontally via margin without changing
+        // its width; sidebarRight must re-measure without recreating observers.
+        sidebarRight = 543;
+        act(() => {
+            useDockStore.setState({
+                panels: { wallet: 'expanded', chat: 'closed', groupChat: 'closed', dm: 'closed' },
+                walletAttachOverride: 'attached',
+            });
+        });
+        expect(useDockStore.getState().sidebarRight).toBe(543);
+        expect(resizeObserverInstances).toBe(initialResizeCount);
+        expect(mutationObserverInstances).toBe(initialMutationCount);
     });
 });

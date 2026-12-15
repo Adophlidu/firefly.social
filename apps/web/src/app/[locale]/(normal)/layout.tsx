@@ -32,6 +32,7 @@ export default async function Layout({ children, modal, sidebar }: Props) {
             <ContentSegmentsProvider>
                 <main
                     data-fab-clearance
+                    data-normal-main
                     className="flex min-h-svh w-full flex-[1_1_100%] flex-col md:border-r md:border-line min-[1024px]:max-lg:max-w-[calc(100%-288px)] lg:w-[599px] lg:max-w-[calc(100%-384px)]"
                 >
                     <SignedOutPromos />

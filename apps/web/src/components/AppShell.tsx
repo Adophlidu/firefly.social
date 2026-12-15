@@ -9,6 +9,11 @@ import { useAgent } from '#/components/AgentProvider.js';
 import { SideBar } from '#/components/SideBar/index.js';
 import { ASIDE_HIDDEN_HINT_MEDIA_QUERY } from '#/helpers/asideHiddenHint.js';
 import { type AppShellSidebar, resolveAppShellMode } from '#/helpers/resolveAppShellMode.js';
+import { useIsWalletAttached } from '#/hooks/useDockLayout.js';
+
+// Band where an attached wallet on a standard three-column page keeps the right aside visible by
+// folding the navigation rail from 289px to 101px (paired with globals.css).
+const WALLET_ATTACHED_COMPACT_MEDIA_QUERY = '(min-width: 1382px) and (not (min-width: 1666px))';
 
 /**
  * The navigation sidebar's width per mode, published as `--sidebar-width` on
@@ -96,10 +101,16 @@ interface AppShellProps {
 export const AppShell = memo(function AppShell({ children }: AppShellProps) {
     const agent = useAgent();
     const mode = resolveAppShellMode(useSelectedLayoutSegments(), agent);
+    const segments = useSelectedLayoutSegments();
     // The fold (see the docblock above). It applies to the presentation only — the hooks
     // below keep the route's mode so a viewport crossing snaps instead of animating.
     const asideHidden = useMediaQuery(ASIDE_HIDDEN_HINT_MEDIA_QUERY);
-    const sidebar = asideHidden && mode.sidebar === 'expanded' ? 'compact' : mode.sidebar;
+    const isWalletAttached = useIsWalletAttached();
+    const isWalletCompactBand = useMediaQuery(WALLET_ATTACHED_COMPACT_MEDIA_QUERY);
+    const isNormalGroup = segments[0] === '(normal)';
+    const isPredictionEventDetail = isNormalGroup && segments[2] === 'polymarket' && segments[3] === 'event';
+    const foldForAttachedWallet = isWalletAttached && isNormalGroup && !isPredictionEventDetail && isWalletCompactBand;
+    const sidebar = (asideHidden || foldForAttachedWallet) && mode.sidebar === 'expanded' ? 'compact' : mode.sidebar;
     const moving = useSidebarMotion(mode.sidebar);
     const column = useContentFade(mode.sidebar);
 
