@@ -17,7 +17,7 @@
         "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · クリスマス",
         "titleBefore": "あなたの {year}、",
         "titleEm": "サンタ帽をかぶって",
-        "userYear": "@{username} の一年",
+        "userYear": "{username} の一年",
         "wish": "🎄 このクリスマスが優しさと良い知らせに包まれますように。",
         "signIn": "ログインして1年を振り返る",
         "loading": "あなたの1年をまとめています…",
@@ -37,10 +37,12 @@
         "chartLabel": "月ごとの投稿数。{month}が最多",
         "emptyTitle": "今年はまだ投稿なし——\nあなたは探検家 🧭",
         "emptyFooter": "見ているだけでも参加のうち。来年はひと言どうぞ ✨",
+        "emptyPlatforms": "連携中：{platforms}",
         "unavailable": "{platforms} を今回は読み込めませんでした"
     },
     "topPost": {
         "kicker": "TOP POST · 最多いいね",
+        "latestKicker": "LATEST POST · 最新の投稿",
         "title": "この投稿が、みんなのいいねを集めた ❤️",
         "likesUnit": "いいね",
         "footer": "年間平均の {times} 倍 — 本当に刺さった一本。",
@@ -85,10 +87,10 @@
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",
-        "title": "<to>@{username}</to> への\nクリスマスの願い 🎄"
+        "title": "<to>{username}</to> への\nクリスマスの願い 🎄"
     },
     "pass": {
-        "title": "<b>@{username}</b>\nがサンタ帽をかぶりました 🎅",
+        "title": "<b>{username}</b>\nがサンタ帽をかぶりました 🎅",
         "tip": "あなたの2026をシェアしよう 🎁",
         "shareCard": "🖼️ シェア画像を保存",
         "mentionShare": "🎄 友達に@してシェア",
@@ -106,7 +108,7 @@
         "composeTextPlain": "🎄 私のFirefly 2026年まとめができたよ。あなたのもFireflyで見てみて！",
         "shareTitle": "シェア画像プレビュー",
         "shareEdition": "クリスマス版",
-        "shareHeadline": "@{username} の {year}",
+        "shareHeadline": "{username} の {year}",
         "shareHatLine": "サンタ帽をゲット 🎅",
         "statPosts": "年間投稿",
         "statLikes": "最多いいね",

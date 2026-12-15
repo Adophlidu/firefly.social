@@ -17,7 +17,7 @@
         "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · Christmas",
         "titleBefore": "Your {year},",
         "titleEm": "wearing a Santa hat",
-        "userYear": "@{username}'s year in review",
+        "userYear": "{username}'s year in review",
         "wish": "🎄 May this Christmas wrap you in kindness and good news.",
         "signIn": "Sign in to unwrap your year",
         "loading": "Wrapping up your year…",
@@ -37,10 +37,12 @@
         "chartLabel": "Posts per month. {month} has the most.",
         "emptyTitle": "No posts yet this year —\na true explorer 🧭",
         "emptyFooter": "Lurking counts too. Say hi next year ✨",
+        "emptyPlatforms": "Connected: {platforms}",
         "unavailable": "Couldn't load {platforms} this time"
     },
     "topPost": {
         "kicker": "TOP POST · Most liked",
+        "latestKicker": "LATEST POST · Most recent",
         "title": "This one earned the room's love ❤️",
         "likesUnit": "likes",
         "footer": "{times}× your yearly average per post — this one really spoke.",
@@ -85,10 +87,10 @@
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",
-        "title": "A Christmas wish for <to>@{username}</to> 🎄"
+        "title": "A Christmas wish for <to>{username}</to> 🎄"
     },
     "pass": {
-        "title": "<b>@{username}</b>\ngot a Santa hat 🎅",
+        "title": "<b>{username}</b>\ngot a Santa hat 🎅",
         "tip": "Share your 2026 🎁",
         "shareCard": "🖼️ Save share image",
         "mentionShare": "🎄 Share with a friend",
@@ -106,7 +108,7 @@
         "composeTextPlain": "🎄 My Firefly 2026 Wrapped is here, go see yours on Firefly!",
         "shareTitle": "Share card preview",
         "shareEdition": "Christmas edition",
-        "shareHeadline": "@{username}'s {year}",
+        "shareHeadline": "{username}'s {year}",
         "shareHatLine": "got a Santa hat 🎅",
         "statPosts": "Posts this year",
         "statLikes": "Most likes",

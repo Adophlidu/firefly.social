@@ -17,7 +17,7 @@
         "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · 크리스마스",
         "titleBefore": "당신의 {year},",
         "titleEm": "산타 모자를 쓰고",
-        "userYear": "@{username}의 한 해 돌아보기",
+        "userYear": "{username}의 한 해 돌아보기",
         "wish": "🎄 이번 크리스마스가 다정함과 좋은 소식으로 가득하길.",
         "signIn": "로그인하고 올해를 돌아보기",
         "loading": "당신의 한 해를 정리하는 중…",
@@ -37,10 +37,12 @@
         "chartLabel": "월별 게시물 수, {month}이 가장 많음",
         "emptyTitle": "올해는 아직 게시물이 없어요 —\n당신은 탐험가 🧭",
         "emptyFooter": "지켜보는 것도 참여예요. 내년엔 인사해 주세요 ✨",
+        "emptyPlatforms": "연결됨: {platforms}",
         "unavailable": "이번에는 {platforms}을(를) 불러오지 못했어요"
     },
     "topPost": {
         "kicker": "TOP POST · 최다 좋아요",
+        "latestKicker": "LATEST POST · 최근 게시물",
         "title": "이 게시물이 모두의 마음을 받았어요 ❤️",
         "likesUnit": "좋아요",
         "footer": "연간 평균의 {times}배 — 정말 와닿은 한 줄.",
@@ -85,10 +87,10 @@
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",
-        "title": "<to>@{username}</to>에게 보내는\n크리스마스 응원 🎄"
+        "title": "<to>{username}</to>에게 보내는\n크리스마스 응원 🎄"
     },
     "pass": {
-        "title": "<b>@{username}</b>\n산타 모자를 썼어요 🎅",
+        "title": "<b>{username}</b>\n산타 모자를 썼어요 🎅",
         "tip": "나의 2026을 공유해 보세요 🎁",
         "shareCard": "🖼️ 공유 이미지 저장",
         "mentionShare": "🎄 친구를 태그해 공유",
@@ -106,7 +108,7 @@
         "composeTextPlain": "🎄 나의 Firefly 2026 연말 결산이 나왔어요. Firefly에서 너의 것도 확인해 봐!",
         "shareTitle": "공유 카드 미리보기",
         "shareEdition": "크리스마스 에디션",
-        "shareHeadline": "@{username}의 {year}",
+        "shareHeadline": "{username}의 {year}",
         "shareHatLine": "산타 모자를 썼어요 🎅",
         "statPosts": "연간 게시물",
         "statLikes": "최다 좋아요",

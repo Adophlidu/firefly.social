@@ -17,7 +17,7 @@
         "brand": "FIREFLY <wrapped>WRAPPED</wrapped> · 聖誕版",
         "titleBefore": "你的 {year}，",
         "titleEm": "戴上聖誕帽",
-        "userYear": "@{username} 的年度回顧",
+        "userYear": "{username} 的年度回顧",
         "wish": "🎄 願這個聖誕，你被溫柔和好消息包圍。",
         "signIn": "登入查看你的年度回顧",
         "loading": "正在打包你的這一年…",
@@ -37,10 +37,12 @@
         "chartLabel": "每月發帖數，{month}最多",
         "emptyTitle": "今年還沒有發文——\n你是一位探索者 🧭",
         "emptyFooter": "潛水也是一種參與，明年來打個招呼吧 ✨",
+        "emptyPlatforms": "已綁定：{platforms}",
         "unavailable": "{platforms} 這次沒能載入"
     },
     "topPost": {
         "kicker": "TOP POST · 最多讚",
+        "latestKicker": "LATEST POST · 最新",
         "title": "這一條，\n全場為你按讚 ❤️",
         "likesUnit": "個讚",
         "footer": "是你全年平均每條的 {times} 倍，這條是真的會說話。",
@@ -85,10 +87,10 @@
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",
-        "title": "致 <to>@{username}</to> 的\n聖誕祝福 🎄"
+        "title": "致 <to>{username}</to> 的\n聖誕祝福 🎄"
     },
     "pass": {
-        "title": "<b>@{username}</b>\n戴上了聖誕帽 🎅",
+        "title": "<b>{username}</b>\n戴上了聖誕帽 🎅",
         "tip": "把你的 2026 分享出去 🎁",
         "shareCard": "🖼️ 儲存分享圖",
         "mentionShare": "🎄 @好友 分享",
@@ -106,7 +108,7 @@
         "composeTextPlain": "🎄 我的 Firefly 2026 年度總結出爐啦，快來 Firefly 看看你的吧！",
         "shareTitle": "分享圖預覽",
         "shareEdition": "聖誕版",
-        "shareHeadline": "@{username} 的 {year}",
+        "shareHeadline": "{username} 的 {year}",
         "shareHatLine": "戴上了聖誕帽 🎅",
         "statPosts": "全年發帖",
         "statLikes": "最多讚",

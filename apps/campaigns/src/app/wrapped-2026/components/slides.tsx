@@ -125,7 +125,6 @@ export const SlideCover = memo(function SlideCover({
                 <>
                     <Snow />
                     <Lights className="cover-lights" lit={loading ? litBulbs : undefined} />
-                    <ChristmasTree className="cover-tree" />
                 </>
             }
         >
@@ -144,13 +143,30 @@ export const SlideCover = memo(function SlideCover({
                         <em>{t('cover.titleEm')}</em>
                     </h2>
                     {username ? <div className="cover-user a3">{t('cover.userYear', { username })}</div> : null}
-                    <div className="cover-demo a4">{t('cover.wish')}</div>
+                    <div className="cover-demo a4">
+                        {/* Perched on the wish box, so it moves with it instead of sitting under it. */}
+                        <ChristmasTree className="cover-tree" />
+                        {t('cover.wish')}
+                    </div>
                     {action ? <div className="cover-action a5">{action}</div> : null}
                 </>
             )}
         </SlideShell>
     );
 });
+
+/** Long market titles push the best-trade line under the pager; keep it to about two lines. */
+const MARKET_TITLE_MAX = 56;
+
+function clip(text: string, max: number) {
+    const chars = Array.from(text);
+    return chars.length > max
+        ? `${chars
+              .slice(0, max - 1)
+              .join('')
+              .trimEnd()}…`
+        : text;
+}
 
 export const SlidePosts = memo(function SlidePosts({ active, prev }: SlideState) {
     const t = useTranslations();
@@ -161,9 +177,12 @@ export const SlidePosts = memo(function SlidePosts({ active, prev }: SlideState)
     const peakMonth = peak ? monthName(peak.month, 'short') : null;
     // "8月": the digits are set big and the unit small; "Aug" stays whole.
     const monthNumber = peakMonth ? /^\d+/.exec(peakMonth)?.[0] : undefined;
+    // No posts: list the bound platforms instead (or Firefly when none is bound), per the PRD.
     const platforms = social.show_firefly
         ? 'Firefly'
-        : social.active_platforms.map((platform) => platform.name).join(' · ');
+        : (social.empty ? social.bound_platforms : social.active_platforms)
+              .map((platform) => platform.name)
+              .join(' · ');
     const unavailable = social.unavailable_platforms.map((id) => PLATFORM_NAMES[id]).join(' · ');
 
     return (
@@ -189,7 +208,9 @@ export const SlidePosts = memo(function SlidePosts({ active, prev }: SlideState)
                                 )}
                             </div>
                             {peak ? (
-                                <div className="note">{t('posts.peakMonthNote', { count: peak.count })}</div>
+                                <div className="note">
+                                    {t('posts.peakMonthNote', { count: peak.count.toLocaleString('en-US') })}
+                                </div>
                             ) : null}
                         </div>
                         <div className="stat-box sb-pink">
@@ -208,7 +229,7 @@ export const SlidePosts = memo(function SlidePosts({ active, prev }: SlideState)
                                 <div className="note">
                                     {isNightHour(peakHours.start_hour)
                                         ? t('posts.peakHoursNote')
-                                        : t('posts.peakHoursCount', { count: peakHours.count })}
+                                        : t('posts.peakHoursCount', { count: peakHours.count.toLocaleString('en-US') })}
                                 </div>
                             ) : null}
                         </div>
@@ -236,6 +257,11 @@ export const SlidePosts = memo(function SlidePosts({ active, prev }: SlideState)
             <div className="sub a5" style={{ marginTop: 18, fontWeight: 700 }}>
                 {social.empty ? t('posts.emptyFooter') : platforms ? t('posts.footer', { platforms }) : null}
             </div>
+            {social.empty && platforms ? (
+                <div className="sub a5" style={{ marginTop: 6, fontSize: 13 }}>
+                    {t('posts.emptyPlatforms', { platforms })}
+                </div>
+            ) : null}
             {unavailable ? (
                 <div className="sub a5" style={{ marginTop: 6, fontSize: 13 }}>
                     {t('posts.unavailable', { platforms: unavailable })}
@@ -253,10 +279,11 @@ export const SlideTopPost = memo(function SlideTopPost({ active, prev }: SlideSt
     if (post.skip) return null;
     // "N× your average": one decimal, never divided by zero.
     const times = post.average_like_count > 0 ? Math.round((post.like_count / post.average_like_count) * 10) / 10 : 0;
+    const kicker = post.emphasize_likes ? 'topPost.kicker' : 'topPost.latestKicker';
 
     return (
-        <SlideShell className="s3" title={t('topPost.kicker')} active={active} prev={prev} decor={<Snow />}>
-            <div className="kicker a1">{t('topPost.kicker')}</div>
+        <SlideShell className="s3" title={t(kicker)} active={active} prev={prev} decor={<Snow />}>
+            <div className="kicker a1">{t(kicker)}</div>
             <h2 className="cn-title a1" style={{ whiteSpace: 'pre-line' }}>
                 {post.emphasize_likes ? t('topPost.title') : t('topPost.latestTitle')}
             </h2>
@@ -474,7 +501,7 @@ export const SlideWinRate = memo(function SlideWinRate({ active, prev }: SlideSt
                 {trade
                     ? t('winRate.bestTrade', {
                           profit: `${trade.profit < 0 ? '-' : '+'}${formatUsd(trade.profit)}`,
-                          market: trade.market_title,
+                          market: clip(trade.market_title, MARKET_TITLE_MAX),
                           outcome: trade.outcome,
                       })
                     : t('winRate.footer')}

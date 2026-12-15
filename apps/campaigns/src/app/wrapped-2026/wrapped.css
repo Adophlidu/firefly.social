@@ -1944,11 +1944,18 @@ body:before {
 /* cover tree, bottom left */
 .cover-tree {
     position: absolute;
-    left: -14px;
-    top: 512px;
-    width: 128px;
+    left: -16px;
+    bottom: calc(100% - 12px);
+    width: 64px;
     transform: rotate(-6deg);
     overflow: visible;
+    pointer-events: none;
+}
+/* Short screens have no room above the wish box: the tree would sit on the title. */
+@media (max-height: 700px) {
+    .cover-tree {
+        display: none;
+    }
 }
 .cover-tree .tree-ornament {
     animation: blink 1.6s ease-in-out infinite;

@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { useLocale } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { campaign, useAccountQuerySync, useLoginState } from '#/app/wrapped-2026/campaign.js';
 import { createYearReview, fetchYearReview, type YearReviewJob } from '#/app/wrapped-2026/services/yearReview.js';
@@ -12,6 +12,9 @@ const YEAR_REVIEW_QUERY_KEY = [...campaign.accountQueryKey, 'year-review'];
 function isSettled(job: YearReviewJob | undefined) {
     return job?.status === 'done' || job?.status === 'failed';
 }
+
+/** A job still running after this is treated as failed, so the page offers "Try again" instead of polling forever. */
+const POLL_LIMIT_MS = 3 * 60 * 1000;
 
 /** Poll faster when the server expects to finish soon, never hammer it. */
 function pollInterval(job: YearReviewJob | undefined) {
@@ -42,9 +45,11 @@ export function useYearReview() {
     });
 
     const jobId = created.data?.job_id;
+    const [timedOutAttempt, setTimedOutAttempt] = useState<number | null>(null);
+    const timedOut = timedOutAttempt === attempt;
     const polled = useQuery({
         queryKey: [...YEAR_REVIEW_QUERY_KEY, 'job', jobId],
-        enabled: !!jobId && !isSettled(created.data),
+        enabled: !!jobId && !isSettled(created.data) && !timedOut,
         refetchOnWindowFocus: false,
         queryFn: ({ signal }) => fetchYearReview(jobId!, signal),
         refetchInterval: (query) => pollInterval(query.state.data ?? created.data),
@@ -53,12 +58,19 @@ export function useYearReview() {
     // A failed poll keeps the last good `data`, so the newest job is the one that is settled, else the poll.
     const job = isSettled(created.data) ? created.data : (polled.data ?? created.data);
     const error = created.error ?? (polled.data ? null : polled.error);
+    const running = !!jobId && !isSettled(job);
+
+    useEffect(() => {
+        if (!running) return;
+        const timer = setTimeout(() => setTimedOutAttempt(attempt), POLL_LIMIT_MS);
+        return () => clearTimeout(timer);
+    }, [running, attempt]);
 
     return {
         signedIn: token === undefined ? undefined : !!token,
         job,
         result: job?.status === 'done' ? job.result : null,
-        failed: job?.status === 'failed' || !!error,
+        failed: job?.status === 'failed' || !!error || (running && timedOut),
         estimatedSeconds: job?.estimated_seconds ?? null,
         retry: () => setAttempt((value) => value + 1),
     };
