@@ -13,6 +13,10 @@ function isFocusVisible(element: Element | null) {
     }
 }
 
+function isInteractiveProps(props: unknown) {
+    return typeof props === 'object' && props !== null && 'interactive' in props && Boolean(props.interactive);
+}
+
 /**
  * Keyboard access for hover tooltips (WCAG 1.4.13): show while the reference holds keyboard
  * focus, hide on blur, and dismiss on Escape however it was opened.
@@ -23,7 +27,7 @@ function isFocusVisible(element: Element | null) {
 export const tooltipFocusPlugin: Plugin = {
     name: 'tooltipFocus',
     fn(instance: Instance) {
-        const { reference } = instance;
+        const { popper, reference } = instance;
         const doc = reference.ownerDocument;
         let shownByFocus = false;
 
@@ -35,7 +39,9 @@ export const tooltipFocusPlugin: Plugin = {
         const onFocusIn = (event: Event) => showForFocus(event.target as Element | null);
         const onFocusOut = (event: Event) => {
             const next = (event as FocusEvent).relatedTarget as Node | null;
-            if (next && reference.contains(next)) return;
+            if (next && (reference.contains(next) || (isInteractiveProps(instance.props) && popper.contains(next)))) {
+                return;
+            }
             if (!shownByFocus) return;
             shownByFocus = false;
             instance.hide();
@@ -53,15 +59,18 @@ export const tooltipFocusPlugin: Plugin = {
                 if (active && reference.contains(active)) showForFocus(active);
             },
             onShow() {
+                popper.addEventListener('focusout', onFocusOut);
                 doc.addEventListener('keydown', onKeyDown);
             },
             onHide() {
+                popper.removeEventListener('focusout', onFocusOut);
                 doc.removeEventListener('keydown', onKeyDown);
                 shownByFocus = false;
             },
             onDestroy() {
                 reference.removeEventListener('focusin', onFocusIn);
                 reference.removeEventListener('focusout', onFocusOut);
+                popper.removeEventListener('focusout', onFocusOut);
                 doc.removeEventListener('keydown', onKeyDown);
             },
         };

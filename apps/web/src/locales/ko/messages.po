@@ -1138,6 +1138,9 @@ msgstr "Solana"
 msgid "Search in profile"
 msgstr "프로필에서 검색"
 
+msgid "View more"
+msgstr "더 보기"
+
 msgid "Casts"
 msgstr "게시물"
 
@@ -7575,6 +7578,9 @@ msgstr "이 트레이더를 불러오지 못했습니다"
 
 msgid "Post collected successfully!"
 msgstr "게시물 수집에 성공했습니다!"
+
+msgid "View less"
+msgstr "접기"
 
 msgid "Filter by platform"
 msgstr "플랫폼별 필터"

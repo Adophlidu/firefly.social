@@ -1144,6 +1144,9 @@ msgstr "Solana"
 msgid "Search in profile"
 msgstr "Search in profile"
 
+msgid "View more"
+msgstr "View more"
+
 msgid "Casts"
 msgstr "Casts"
 
@@ -7616,6 +7619,9 @@ msgstr "Failed to load this trader"
 
 msgid "Post collected successfully!"
 msgstr "Post collected successfully!"
+
+msgid "View less"
+msgstr "View less"
 
 msgid "Filter by platform"
 msgstr "Filter by platform"

@@ -301,6 +301,9 @@ msgstr "다음 날짜"
 msgid "{formatted} raw units"
 msgstr "{formatted} (최소 단위)"
 
+msgid "View more"
+msgstr "더 보기"
+
 msgid "Lending protocols on Base ranked by TVL."
 msgstr "TVL 순으로 정렬한 Base의 대출 프로토콜."
 
@@ -1943,6 +1946,9 @@ msgstr "미리보기"
 
 msgid "Failed to load this trader"
 msgstr "이 트레이더를 불러오지 못했습니다"
+
+msgid "View less"
+msgstr "접기"
 
 msgid "File is too large. The limit is 25 MB."
 msgstr "파일이 너무 큽니다. 최대 25MB까지 가능합니다."

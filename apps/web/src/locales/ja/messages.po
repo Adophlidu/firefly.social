@@ -1138,6 +1138,9 @@ msgstr "Solana"
 msgid "Search in profile"
 msgstr "プロフィール内を検索"
 
+msgid "View more"
+msgstr "もっと見る"
+
 msgid "Casts"
 msgstr "投稿"
 
@@ -7575,6 +7578,9 @@ msgstr "このトレーダーを読み込めませんでした"
 
 msgid "Post collected successfully!"
 msgstr "投稿のコレクトに成功しました！"
+
+msgid "View less"
+msgstr "表示を減らす"
 
 msgid "Filter by platform"
 msgstr "プラットフォームで絞り込む"

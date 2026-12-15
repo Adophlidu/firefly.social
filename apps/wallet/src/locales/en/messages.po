@@ -467,6 +467,9 @@ msgstr "Solana"
 msgid "No wallet found"
 msgstr "No wallet found"
 
+msgid "View more"
+msgstr "View more"
+
 msgid "Your position is {leverage}x the amount you put in, so every price move counts {leverage}x toward your result. Isolated margin: only the amount you put in is at risk."
 msgstr "Your position is {leverage}x the amount you put in, so every price move counts {leverage}x toward your result. Isolated margin: only the amount you put in is at risk."
 
@@ -3052,6 +3055,9 @@ msgstr "Select"
 
 msgid "Failed to load this trader"
 msgstr "Failed to load this trader"
+
+msgid "View less"
+msgstr "View less"
 
 msgid "Failed to place sell order. "
 msgstr "Failed to place sell order. "

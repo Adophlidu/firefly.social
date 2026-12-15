@@ -463,6 +463,9 @@ msgstr "Solana"
 msgid "No wallet found"
 msgstr "ウォレットが見つかりません"
 
+msgid "View more"
+msgstr "もっと見る"
+
 msgid "Your position is {leverage}x the amount you put in, so every price move counts {leverage}x toward your result. Isolated margin: only the amount you put in is at risk."
 msgstr "ポジションは投入額の {leverage} 倍になるため、価格の動きは損益に {leverage} 倍で反映されます。分離マージン：リスクにさらされるのは投入額のみです。"
 
@@ -3037,6 +3040,9 @@ msgstr "選択"
 
 msgid "Failed to load this trader"
 msgstr "このトレーダーを読み込めませんでした"
+
+msgid "View less"
+msgstr "表示を減らす"
 
 msgid "Failed to place sell order. "
 msgstr "売り注文の発注に失敗しました。"

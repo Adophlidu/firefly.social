@@ -33,7 +33,7 @@ import { PopoverDemo } from '#/components/catalog/foundation/overlays/PopoverDem
 import { ResponsiveModalDemo } from '#/components/catalog/foundation/overlays/ResponsiveModalDemo.js';
 import { TextOverflowTooltipDemo } from '#/components/catalog/foundation/overlays/TextOverflowTooltipDemo.js';
 import { TokenSecurityHoverDemo } from '#/components/catalog/foundation/overlays/TokenSecurityHoverDemo.js';
-import { TooltipDemo } from '#/components/catalog/foundation/overlays/TooltipDemo.js';
+import { CollapsibleTooltipDemo, TooltipDemo } from '#/components/catalog/foundation/overlays/TooltipDemo.js';
 import { UserListHoverDemo } from '#/components/catalog/foundation/overlays/UserListHoverDemo.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
 
@@ -243,7 +243,7 @@ import { ModalPanel } from '@dimensiondev/ui/ModalPanel';
             slug: 'tooltip',
             title: 'Tooltip',
             description:
-                'Live @dimensiondev/ui/Tooltip component, forced open via the visible prop — rounded-lg text-xs bg-gray-800, shown on hover with a delay in production. alwaysVisible drops the built-in skin (the touch-device gate plus the !important box rules) so a narrow embed can style the box itself, and enableOnMobile keeps it mounted on touch devices. The default skin hides tooltips on touch/no-hover devices (via @media(hover:none)) rather than by viewport width, so tooltips remain visible in narrow containers like chat panels on desktop.',
+                'Live @dimensiondev/ui/Tooltip component, forced open via the visible prop — rounded-lg text-xs bg-gray-800, shown on hover with a delay in production. alwaysVisible drops the built-in skin (the touch-device gate plus the !important box rules) so a narrow embed can style the box itself, enableOnMobile keeps it mounted on touch devices, and maxLines clamps overflowing text with a "View more" / "View less" toggle (enabling interactive hover and resetting to collapsed on close). The default skin hides tooltips on touch/no-hover devices (via @media(hover:none)) rather than by viewport width, so tooltips remain visible in narrow containers like chat panels on desktop.',
             examples: [
                 {
                     render: (
@@ -278,6 +278,16 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
   content="Helpful hint"
 >
   <span>Hover me</span>
+</Tooltip>`,
+                },
+                {
+                    render: (
+                        <div className="relative inline-block pb-4">
+                            <CollapsibleTooltipDemo />
+                        </div>
+                    ),
+                    usage: `<Tooltip placement="bottom" maxLines={10} content={names.join(', ')}>
+  <span>Hover for long list</span>
 </Tooltip>`,
                 },
             ],

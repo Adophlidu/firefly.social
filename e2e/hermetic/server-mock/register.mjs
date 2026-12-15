@@ -21,6 +21,7 @@ import {
     TAKE_POST_ID,
     takePost,
     tokenSearchResponse,
+    walletStatusResponse,
 } from './fixtures.mjs';
 
 const FIREFLY_API = /^https:\/\/api(-dev)?\.firefly\.land$/;
@@ -52,7 +53,19 @@ async function resolveMock(input, init) {
 
     if (FIREFLY_API.test(url.origin)) {
         if (url.pathname === '/v2/wallet/profileinfo') {
-            return profileInfoResponse(url.searchParams.get('uid'), url.searchParams.get('twitterHandle'));
+            return profileInfoResponse(
+                url.searchParams.get('uid'),
+                url.searchParams.get('twitterHandle'),
+                url.searchParams.get('walletAddress'),
+            );
+        }
+        if (url.pathname === '/v2/wallet/status') {
+            const body = await requestBody(input, init);
+            try {
+                return walletStatusResponse(JSON.parse(body).addresses);
+            } catch {
+                return null;
+            }
         }
         if (url.pathname === '/v1/polymarket/event/detail')
             return polymarketEventResponse(url.searchParams.get('slug'));

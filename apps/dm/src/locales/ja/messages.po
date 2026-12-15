@@ -244,6 +244,9 @@ msgstr "{formatted}（最小単位）"
 msgid "No unread messages"
 msgstr "未読メッセージはありません"
 
+msgid "View more"
+msgstr "もっと見る"
+
 msgid "{displayName} authorization declined."
 msgstr "{displayName} の認証が拒否されました。"
 
@@ -1561,6 +1564,9 @@ msgstr "プレビュー"
 
 msgid "Failed to load this trader"
 msgstr "このトレーダーを読み込めませんでした"
+
+msgid "View less"
+msgstr "表示を減らす"
 
 msgid "Edit 1 file"
 msgstr "1 件のファイルを編集"

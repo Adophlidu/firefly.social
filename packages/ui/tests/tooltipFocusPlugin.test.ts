@@ -24,17 +24,20 @@ function focusEvent(type: 'focusin' | 'focusout', relatedTarget: FakeElement | n
     return Object.assign(new Event(type), { relatedTarget });
 }
 
-function setup() {
+function setup({ interactive = false }: { interactive?: boolean } = {}) {
     const doc = new FakeDocument();
     const reference = new FakeElement(doc);
     const button = new FakeElement(doc);
     reference.children.push(button);
+    const popper = new FakeElement(doc);
+    const popperButton = new FakeElement(doc);
+    popper.children.push(popperButton);
 
-    const instance = { reference, show: vi.fn(), hide: vi.fn() };
+    const instance = { reference, popper, props: { interactive }, show: vi.fn(), hide: vi.fn() };
     const hooks = tooltipFocusPlugin.fn(instance as never);
     instance.show.mockImplementation(() => hooks.onShow?.(instance as never));
     instance.hide.mockImplementation(() => hooks.onHide?.(instance as never));
-    return { doc, reference, button, instance, hooks };
+    return { doc, reference, button, popper, popperButton, instance, hooks };
 }
 
 describe('tooltipFocusPlugin', () => {
@@ -96,5 +99,31 @@ describe('tooltipFocusPlugin', () => {
 
         hooks.onCreate?.(instance as never);
         expect(instance.show).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps an interactive tooltip open while focus moves into the popper and hides when focus leaves', () => {
+        const { reference, popper, popperButton, instance, hooks } = setup({ interactive: true });
+        hooks.onCreate?.(instance as never);
+
+        reference.focusVisible = true;
+        reference.dispatchEvent(focusEvent('focusin'));
+        reference.dispatchEvent(focusEvent('focusout', popperButton));
+        expect(instance.hide).not.toHaveBeenCalled();
+
+        popper.dispatchEvent(focusEvent('focusout', reference));
+        expect(instance.hide).not.toHaveBeenCalled();
+
+        popper.dispatchEvent(focusEvent('focusout'));
+        expect(instance.hide).toHaveBeenCalledTimes(1);
+    });
+
+    it('hides a non-interactive tooltip when focus moves to the popper', () => {
+        const { reference, popperButton, instance, hooks } = setup({ interactive: false });
+        hooks.onCreate?.(instance as never);
+
+        reference.focusVisible = true;
+        reference.dispatchEvent(focusEvent('focusin'));
+        reference.dispatchEvent(focusEvent('focusout', popperButton));
+        expect(instance.hide).toHaveBeenCalledTimes(1);
     });
 });

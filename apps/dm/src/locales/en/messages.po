@@ -248,6 +248,9 @@ msgstr "{formatted} raw units"
 msgid "No unread messages"
 msgstr "No unread messages"
 
+msgid "View more"
+msgstr "View more"
+
 msgid "{displayName} authorization declined."
 msgstr "{displayName} authorization declined."
 
@@ -1575,6 +1578,9 @@ msgstr "Preview"
 
 msgid "Failed to load this trader"
 msgstr "Failed to load this trader"
+
+msgid "View less"
+msgstr "View less"
 
 msgid "Edit 1 file"
 msgstr "Edit 1 file"

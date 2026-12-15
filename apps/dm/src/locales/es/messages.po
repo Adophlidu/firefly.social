@@ -248,6 +248,9 @@ msgstr "{formatted} unidades base"
 msgid "No unread messages"
 msgstr "No hay mensajes sin leer"
 
+msgid "View more"
+msgstr "Ver más"
+
 msgid "{displayName} authorization declined."
 msgstr "Autorización de {displayName} rechazada."
 
@@ -1576,6 +1579,9 @@ msgstr "Vista previa"
 
 msgid "Failed to load this trader"
 msgstr "No se pudo cargar a este trader"
+
+msgid "View less"
+msgstr "Ver menos"
 
 msgid "Edit 1 file"
 msgstr "Editar 1 archivo"

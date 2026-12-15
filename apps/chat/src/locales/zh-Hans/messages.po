@@ -301,6 +301,9 @@ msgstr "下一个日期"
 msgid "{formatted} raw units"
 msgstr "{formatted}（原始单位）"
 
+msgid "View more"
+msgstr "查看更多"
+
 msgid "Lending protocols on Base ranked by TVL."
 msgstr "按 TVL 排序的 Base 链借贷协议。"
 
@@ -1943,6 +1946,9 @@ msgstr "预览"
 
 msgid "Failed to load this trader"
 msgstr "加载这位交易者失败"
+
+msgid "View less"
+msgstr "收起"
 
 msgid "File is too large. The limit is 25 MB."
 msgstr "文件过大，上限为 25 MB。"

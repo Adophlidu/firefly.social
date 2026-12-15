@@ -244,6 +244,9 @@ msgstr "{formatted} (최소 단위)"
 msgid "No unread messages"
 msgstr "읽지 않은 메시지가 없습니다"
 
+msgid "View more"
+msgstr "더 보기"
+
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 인증이 거부되었습니다."
 
@@ -1561,6 +1564,9 @@ msgstr "미리보기"
 
 msgid "Failed to load this trader"
 msgstr "이 트레이더를 불러오지 못했습니다"
+
+msgid "View less"
+msgstr "접기"
 
 msgid "Edit 1 file"
 msgstr "파일 1개 편집"

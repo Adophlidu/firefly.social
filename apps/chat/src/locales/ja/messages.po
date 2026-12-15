@@ -301,6 +301,9 @@ msgstr "次の日付"
 msgid "{formatted} raw units"
 msgstr "{formatted}（最小単位）"
 
+msgid "View more"
+msgstr "もっと見る"
+
 msgid "Lending protocols on Base ranked by TVL."
 msgstr "Base 上のレンディングプロトコルを TVL 順に。"
 
@@ -1943,6 +1946,9 @@ msgstr "プレビュー"
 
 msgid "Failed to load this trader"
 msgstr "このトレーダーを読み込めませんでした"
+
+msgid "View less"
+msgstr "表示を減らす"
 
 msgid "File is too large. The limit is 25 MB."
 msgstr "ファイルが大きすぎます。上限は 25 MB です。"

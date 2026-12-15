@@ -48,6 +48,27 @@ export const TOKEN_NAME = 'Hermetic Coin';
 export const X_GIF_POST_ID = '990000000000008447';
 export const X_VIDEO_POST_ID = '990000000000008448';
 
+/** Hermetic wallet profiles with short and overflowing ENS lists for tooltip collapse tests. */
+export const WALLET_SHORT_ENS_ADDRESS = `0x${'8485a'.repeat(8)}`;
+export const WALLET_LONG_ENS_ADDRESS = `0x${'8485b'.repeat(8)}`;
+const WALLET_LONG_LABELHASH_ENS = `[${'596154d1'.repeat(8)}].eth`;
+export const WALLET_SHORT_ENS_NAMES = ['short-one.eth', 'short-two.eth', 'short-three.eth'];
+export const WALLET_LONG_ENS_NAMES = [
+    ...Array.from({ length: 18 }, (_, index) => `long-domain-${String(index + 1).padStart(2, '0')}.eth`),
+    WALLET_LONG_LABELHASH_ENS,
+    ...Array.from({ length: 55 }, (_, index) => `extra-domain-${String(index + 19).padStart(2, '0')}.eth`),
+];
+
+/** `POST /v2/wallet/status` body for the hermetic wallet fixtures, or null otherwise. */
+export function walletStatusResponse(addresses) {
+    if (!Array.isArray(addresses) || addresses.length === 0) return null;
+    const normalized = addresses.map((address) => address?.toLowerCase());
+    if (!normalized.every((address) => address === WALLET_SHORT_ENS_ADDRESS || address === WALLET_LONG_ENS_ADDRESS)) {
+        return null;
+    }
+    return { code: 0, data: normalized.map((address) => ({ address, is_hack: false })) };
+}
+
 /** Hermetic X profile handles covering poisoned Nitter 404s, SSR deferral, and genuine missing users. */
 export const X_POISONED_NITTER_HANDLE = 'ff8479poisoned';
 export const X_NITTER_MISS_HANDLE = 'ff8479nitterms';
@@ -212,8 +233,8 @@ function account(uid, displayName) {
     return { uid, displayName, avatar: IMAGE };
 }
 
-/** `GET /v2/wallet/profileinfo?uid=…|twitterHandle=…` body, or null for any non-fixture identity. */
-export function profileInfoResponse(uid, twitterHandle) {
+/** `GET /v2/wallet/profileinfo?uid=…|twitterHandle=…|walletAddress=…` body, or null for any non-fixture identity. */
+export function profileInfoResponse(uid, twitterHandle, walletAddress) {
     const base = {
         walletProfiles: [],
         solanaWalletProfiles: [],
@@ -222,6 +243,27 @@ export function profileInfoResponse(uid, twitterHandle) {
         twitterProfiles: [],
         bskyProfiles: [],
     };
+    const normalizedWallet = walletAddress?.toLowerCase();
+    if (normalizedWallet === WALLET_SHORT_ENS_ADDRESS || normalizedWallet === WALLET_LONG_ENS_ADDRESS) {
+        const ens = normalizedWallet === WALLET_LONG_ENS_ADDRESS ? WALLET_LONG_ENS_NAMES : WALLET_SHORT_ENS_NAMES;
+        return {
+            code: 0,
+            data: {
+                ...base,
+                walletProfiles: [
+                    {
+                        address: normalizedWallet,
+                        ens,
+                        primary_ens: ens[0],
+                        blockchain: 'ethereum',
+                        is_connected: false,
+                        verifiedSources: [],
+                        avatar: IMAGE,
+                    },
+                ],
+            },
+        };
+    }
     if (
         twitterHandle === X_POISONED_NITTER_HANDLE ||
         twitterHandle === X_NITTER_MISS_HANDLE ||

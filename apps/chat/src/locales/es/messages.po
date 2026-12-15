@@ -306,6 +306,9 @@ msgstr "Fecha siguiente"
 msgid "{formatted} raw units"
 msgstr "{formatted} unidades base"
 
+msgid "View more"
+msgstr "Ver más"
+
 msgid "Lending protocols on Base ranked by TVL."
 msgstr "Protocolos de préstamos en Base ordenados por TVL."
 
@@ -1959,6 +1962,9 @@ msgstr "Vista previa"
 
 msgid "Failed to load this trader"
 msgstr "No se pudo cargar a este trader"
+
+msgid "View less"
+msgstr "Ver menos"
 
 msgid "File is too large. The limit is 25 MB."
 msgstr "El archivo es demasiado grande. El límite es de 25 MB."

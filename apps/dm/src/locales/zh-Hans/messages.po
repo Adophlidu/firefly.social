@@ -244,6 +244,9 @@ msgstr "{formatted}（原始单位）"
 msgid "No unread messages"
 msgstr "暂无未读消息"
 
+msgid "View more"
+msgstr "查看更多"
+
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 授权已被拒绝。"
 
@@ -1561,6 +1564,9 @@ msgstr "预览"
 
 msgid "Failed to load this trader"
 msgstr "加载这位交易者失败"
+
+msgid "View less"
+msgstr "收起"
 
 msgid "Edit 1 file"
 msgstr "编辑了 1 个文件"

@@ -26,3 +26,15 @@ export const TooltipDemo = memo(function TooltipDemo({ alwaysVisible = false }: 
         </Tooltip>
     );
 });
+
+const LONG_TOOLTIP_SAMPLE = Array.from({ length: 24 }, (_, index) => `domain-${index + 1}.eth`).join(', ');
+
+export const CollapsibleTooltipDemo = memo(function CollapsibleTooltipDemo() {
+    return (
+        <Tooltip content={LONG_TOOLTIP_SAMPLE} placement="bottom" maxLines={4} appendTo="parent">
+            <span className="cursor-default rounded-lg border border-secondaryLine px-2.5 py-1 text-xs leading-6 tracking-wide">
+                Hover for long list
+            </span>
+        </Tooltip>
+    );
+});

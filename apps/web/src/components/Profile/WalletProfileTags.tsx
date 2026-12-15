@@ -172,8 +172,8 @@ export const WalletProfileTags = memo<WalletProfileTagsProps>(function WalletPro
                 </Tooltip>
             ))}
             {allEnsList.map(({ Icon, ensList, id, className, size }) => (
-                // Plain-text Tooltip, exactly like the verified-source icons beside it.
-                <Tooltip key={id} placement="bottom" content={ensList.join(', ')}>
+                // Same shared Tooltip as the verified-source icons beside it, clamped past 10 lines.
+                <Tooltip key={id} placement="bottom" content={ensList.join(', ')} maxLines={10}>
                     <span>
                         <TagIconSlot>
                             <Icon width={size} height={size} className={cn('shrink-0 cursor-pointer', className)} />

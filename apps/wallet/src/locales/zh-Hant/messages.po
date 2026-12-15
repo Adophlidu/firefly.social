@@ -463,6 +463,9 @@ msgstr "Solana"
 msgid "No wallet found"
 msgstr "未找到錢包"
 
+msgid "View more"
+msgstr "查看更多"
+
 msgid "Your position is {leverage}x the amount you put in, so every price move counts {leverage}x toward your result. Isolated margin: only the amount you put in is at risk."
 msgstr "你的倉位是投入金額的 {leverage} 倍，價格的每次變動對盈虧的影響也會放大 {leverage} 倍。逐倉保證金：只有你投入的金額會面臨風險。"
 
@@ -3037,6 +3040,9 @@ msgstr "選擇"
 
 msgid "Failed to load this trader"
 msgstr "載入這位交易者失敗"
+
+msgid "View less"
+msgstr "折疊"
 
 msgid "Failed to place sell order. "
 msgstr "下單賣出失敗。"

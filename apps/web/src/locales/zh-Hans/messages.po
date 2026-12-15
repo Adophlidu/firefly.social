@@ -1138,6 +1138,9 @@ msgstr "Solana"
 msgid "Search in profile"
 msgstr "在个人资料中搜索"
 
+msgid "View more"
+msgstr "查看更多"
+
 msgid "Casts"
 msgstr "帖子"
 
@@ -7575,6 +7578,9 @@ msgstr "加载这位交易者失败"
 
 msgid "Post collected successfully!"
 msgstr "帖子铸造收集成功！"
+
+msgid "View less"
+msgstr "收起"
 
 msgid "Filter by platform"
 msgstr "按平台筛选"
