@@ -222,7 +222,7 @@ export const CampaignPage = memo(function CampaignPage() {
             </div>
         );
 
-    // The page count is only known once the review is ready; until then the pager spins instead.
+    // Signed in and waiting for the review: the cover shows the bulb loader and no page count yet.
     const loading = !review && yearReview.signedIn !== false && !yearReview.failed;
 
     const slideState = (id: SlideId) => {
@@ -260,13 +260,14 @@ export const CampaignPage = memo(function CampaignPage() {
                         onClick={(event) => event.stopPropagation()}
                     >
                         <BackBar label={t('back')} className="wrapped-back" />
-                        <BrandMark name={username} avatarUrl={account?.avatar.url || null} />
+                        {/* The account only shows once the review is ready. */}
+                        {loading ? null : <BrandMark name={username} avatarUrl={account?.avatar.url || null} />}
                     </div>
                     <div className="demo-pill">{t('editionPill')}</div>
                 </div>
 
                 <div className="slides">
-                    <SlideCover {...slideState('cover')} username={username} action={coverAction} />
+                    <SlideCover {...slideState('cover')} username={username} action={coverAction} loading={loading} />
                     {data ? (
                         <>
                             <SlidePosts {...slideState('posts')} />
@@ -306,13 +307,7 @@ export const CampaignPage = memo(function CampaignPage() {
                     <button type="button" disabled={index === 0} onClick={() => setIndex(index - 1)}>
                         {t('prevPage')}
                     </button>
-                    {loading ? (
-                        <div className="pageno pageno-loading" aria-hidden>
-                            <span className="spinner" />
-                        </div>
-                    ) : (
-                        <div />
-                    )}
+                    <div />
                     <button type="button" disabled={index === slideCount - 1} onClick={() => setIndex(index + 1)}>
                         {t('nextPage')}
                     </button>

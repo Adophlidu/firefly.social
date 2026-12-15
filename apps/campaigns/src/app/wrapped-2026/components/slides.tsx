@@ -5,6 +5,7 @@ import { type CSSProperties, memo, type ReactNode } from 'react';
 
 import { ChristmasHat } from '#/app/wrapped-2026/components/ChristmasHat.js';
 import { CountUp } from '#/app/wrapped-2026/components/CountUp.js';
+import { BulbLoader } from '#/app/wrapped-2026/components/BulbLoader.js';
 import { Lights } from '#/app/wrapped-2026/components/Lights.js';
 import { Sheet } from '#/app/wrapped-2026/components/Sheet.js';
 import { Snow } from '#/app/wrapped-2026/components/Snow.js';
@@ -101,9 +102,11 @@ interface CoverSlideProps extends SlideState {
     username: string | null;
     /** Sign-in, loading or retry; nothing once the review is ready. */
     action: ReactNode;
+    /** The review is on its way: the cover is only the bulb loader and the action. */
+    loading: boolean;
 }
 
-export const SlideCover = memo(function SlideCover({ active, prev, username, action }: CoverSlideProps) {
+export const SlideCover = memo(function SlideCover({ active, prev, username, action, loading }: CoverSlideProps) {
     const t = useTranslations();
 
     return (
@@ -131,19 +134,28 @@ export const SlideCover = memo(function SlideCover({ active, prev, username, act
                 </>
             }
         >
-            <div className="wrapped-label a1">{t.rich('cover.brand', { wrapped: renderSpan })}</div>
-            <div className="cover-year-wrap pop">
-                <div className="cover-year">{YEAR}</div>
-                <ChristmasHat className="cover-hat" />
-            </div>
-            <h2 className="cover-title a2">
-                {t('cover.titleBefore', { year: YEAR })}
-                <br />
-                <em>{t('cover.titleEm')}</em>
-            </h2>
-            {username ? <div className="cover-user a3">{t('cover.userYear', { username })}</div> : null}
-            <div className="cover-demo a4">{t('cover.wish')}</div>
-            {action ? <div className="cover-action a5">{action}</div> : null}
+            {loading ? (
+                <div className="cover-loading">
+                    <BulbLoader />
+                    {action}
+                </div>
+            ) : (
+                <>
+                    <div className="wrapped-label a1">{t.rich('cover.brand', { wrapped: renderSpan })}</div>
+                    <div className="cover-year-wrap pop">
+                        <div className="cover-year">{YEAR}</div>
+                        <ChristmasHat className="cover-hat" />
+                    </div>
+                    <h2 className="cover-title a2">
+                        {t('cover.titleBefore', { year: YEAR })}
+                        <br />
+                        <em>{t('cover.titleEm')}</em>
+                    </h2>
+                    {username ? <div className="cover-user a3">{t('cover.userYear', { username })}</div> : null}
+                    <div className="cover-demo a4">{t('cover.wish')}</div>
+                    {action ? <div className="cover-action a5">{action}</div> : null}
+                </>
+            )}
         </SlideShell>
     );
 });
