@@ -34,12 +34,12 @@ import {
     type TokenCategoryValue,
 } from '#/components/SwapUI/TokenSelector/index.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
+import { WithdrawTokenPicker } from '#/components/Withdraw/WithdrawTokenPicker.js';
 import { ModalType } from '#/configs/modalRoutes.js';
 import { POLYMARKET_DEPOSIT_EVM_CHAIN_IDS } from '#/constants/ethereum.js';
 import { formatTokenAmount } from '#/helpers/swap/formatSwapAmount.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { createSwapTokenIdentityKey, isSameSwapChain, isSameSwapToken } from '#/helpers/swap/swapPairPolicy.js';
-import { useTrendingTokensForWithdraw } from '#/hooks/bet/useTrendingTokensForWithdraw.js';
 import { useEffectiveSwapWalletAddress } from '#/hooks/swap/useEffectiveSwapWalletAddress.js';
 import { useGoBackAfterSelectToken } from '#/hooks/swap/useGoBackAfterSelectToken.js';
 import { usePopularSwapTokens } from '#/hooks/swap/usePopularSwapTokens.js';
@@ -109,12 +109,36 @@ function toStockTokenItemData(token: SwapToken, supportedChains: readonly Suppor
 }
 
 export function SelectTokenPage() {
-    const { side, from, account, transferFrom, transferTo, anchor, evmOnly } = useSearch({
+    const searchParams = useSearch({
         from: '/swap/select-token',
     }) as Partial<SelectTokenSearch>;
+    const { from, account, transferFrom, transferTo, anchor } = searchParams;
+    const goBack = useGoBackAfterSelectToken(from);
+    const isWithdrawPicker =
+        from === SwapFromPage.BetWithdraw || (from === SwapFromPage.Transfer && account === 'predictions');
+
+    if (isWithdrawPicker) {
+        return (
+            <WithdrawTokenPicker
+                onBack={() => goBack({ transferFrom, transferTo, anchor })}
+                onSelect={(token) => goBack({ token, transferFrom, transferTo, anchor })}
+            />
+        );
+    }
+
+    return <SwapSelectTokenContent searchParams={searchParams} goBack={goBack} />;
+}
+
+function SwapSelectTokenContent({
+    searchParams,
+    goBack,
+}: {
+    searchParams: Partial<SelectTokenSearch>;
+    goBack: ReturnType<typeof useGoBackAfterSelectToken>;
+}) {
+    const { side, from, account, transferFrom, transferTo, anchor, evmOnly } = searchParams;
     const navigate = useNavigate();
     const location = useLocation();
-    const goBack = useGoBackAfterSelectToken(from);
     const setFromAmount = useSetAtom(fromAmountAtom);
     const setFromToken = useSetAtom(setFromTokenAtom);
     const setToToken = useSetAtom(setToTokenAtom);
@@ -156,23 +180,11 @@ export function SelectTokenPage() {
     const isBetDeposit = from === SwapFromPage.BetDeposit;
     const isPerpsDeposit = from === SwapFromPage.PerpsDeposit;
     const isWalletDeposit = isBetDeposit || isPerpsDeposit;
-    // A transfer out of the Predictions account draws from the same Polymarket
-    // withdraw whitelist as the bet deposit/withdraw pickers.
-    const isBetPage =
-        isWalletDeposit ||
-        from === SwapFromPage.BetWithdraw ||
-        (from === SwapFromPage.Transfer && account === 'predictions');
+    // Deposit pickers for Predictions/Perps draw from the whitelisted chain/token universe.
+    const isBetPage = isWalletDeposit;
     // The transfer picker of the Tokens account swaps Trendings/Popular for the
     // U and Native quick-pick lists.
     const isTokenTransferPicker = from === SwapFromPage.Transfer && account === 'tokens';
-
-    // Withdraw pickers list the whole whitelist, not only the tokens the wallet already holds.
-    const isWithdrawPicker =
-        from === SwapFromPage.BetWithdraw || (from === SwapFromPage.Transfer && account === 'predictions');
-    const { data: trendingTokensForWithdraw } = useTrendingTokensForWithdraw({
-        enabled: isWithdrawPicker,
-        chainId: selectedChainId ?? undefined,
-    });
     const { data: supportedChains, isLoading: isLoadingChains } = useSwapSupportedChains();
     const depositChainIds = useMemo(() => new Set([...POLYMARKET_DEPOSIT_EVM_CHAIN_IDS, 101]), []);
     // A Transfer into an EVM-only destination (Cards) lists no Solana chain or token.
@@ -256,11 +268,8 @@ export function SelectTokenPage() {
         [rawRecentTokens],
     );
     const trendingTokens = useMemo(
-        () =>
-            (isWithdrawPicker ? trendingTokensForWithdraw : rawTrendingTokensForSwap)?.filter(
-                (token) => token.isStockToken !== true,
-            ) || [],
-        [trendingTokensForWithdraw, rawTrendingTokensForSwap, isWithdrawPicker],
+        () => rawTrendingTokensForSwap?.filter((token) => token.isStockToken !== true) || [],
+        [rawTrendingTokensForSwap],
     );
 
     const { data: rawSearchResults = [], isLoading: isSearching } = useSearchTokens(

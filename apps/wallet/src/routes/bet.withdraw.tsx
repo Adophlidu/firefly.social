@@ -7,7 +7,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { isGreaterThan, isLessThan } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
+import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
@@ -77,7 +77,7 @@ function WithdrawClient() {
     const minCheckoutUsd = useMemo(() => {
         if (!supportedTokens || !targetToken) return BET_DEPOSIT_MIN_USD;
         const match = supportedTokens.find(
-            (t) => isSameEthereumAddress(t.token_address, targetToken.id) && t.chain_id === targetToken.chainId,
+            (t) => isSameAddress(t.token_address, targetToken.id) && t.chain_id === targetToken.chainId,
         );
         return match?.min_checkout_usd ?? BET_DEPOSIT_MIN_USD;
     }, [supportedTokens, targetToken]);

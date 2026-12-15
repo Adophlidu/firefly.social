@@ -3451,6 +3451,9 @@ msgstr "更改信箱"
 msgid "Bio should be at least {extra} characters"
 msgstr "個人簡介至少需要 {extra} 個字元"
 
+msgid "Min: {minLabel}"
+msgstr "最低：{minLabel}"
+
 msgid "Fear and Greed"
 msgstr "恐懼貪婪指數"
 

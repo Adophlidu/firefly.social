@@ -49,9 +49,6 @@ vi.mock('#/components/SwapUI/TokenSelector/index.js', () => ({
     TokenCategoryTabs: () => null,
 }));
 vi.mock('#/components/TokenIcon.js', () => ({ TokenIcon: () => null }));
-vi.mock('#/hooks/bet/useTrendingTokensForWithdraw.js', () => ({
-    useTrendingTokensForWithdraw: () => ({ data: undefined }),
-}));
 vi.mock('#/hooks/swap/useEffectiveSwapWalletAddress.js', () => ({
     useEffectiveSwapWalletAddress: () => EXTERNAL_EVM,
 }));
@@ -104,6 +101,18 @@ vi.mock('#/hooks/swap/useSwapTokens.js', () => ({
 }));
 vi.mock('#/hooks/swap/useTransferQuickPickTokens.js', () => ({
     useTransferQuickPickTokens: () => ({ uTokens: [], nativeTokens: [], isLoading: false }),
+}));
+vi.mock('#/components/Withdraw/WithdrawTokenPicker.js', () => ({
+    WithdrawTokenPicker: ({ onSelect }: { onSelect: (token: { address: string; chainId: number }) => void }) =>
+        createElement(
+            'button',
+            {
+                type: 'button',
+                'data-testid': 'withdraw-picker-pick',
+                onClick: () => onSelect({ address: '0x5fc5', chainId: 4663 }),
+            },
+            'Pick withdraw token',
+        ),
 }));
 vi.mock('#/queries/firefly/getPolymarketWithdrawSupportedTokensQueryOptions.js', () => ({
     getPolymarketWithdrawSupportedTokensQueryOptions: () => ({}),
@@ -212,5 +221,31 @@ describe('SelectTokenPage wallet scope', () => {
                 currentChainId: 1,
             }),
         );
+    });
+
+    it('delegates Predictions Transfer and BetWithdraw pickers to WithdrawTokenPicker without calling useSwapTokens', async () => {
+        await renderPicker({
+            side: 'pay',
+            from: SwapFromPage.Transfer,
+            account: 'predictions',
+            transferFrom: 'predictions',
+            transferTo: 'tokens',
+        });
+
+        expect(mocks.useSwapTokens).not.toHaveBeenCalled();
+        const pickButton = container.querySelector<HTMLButtonElement>('[data-testid="withdraw-picker-pick"]');
+        expect(pickButton).not.toBeNull();
+        await act(async () => pickButton!.click());
+        expect(mocks.goBack).toHaveBeenCalledWith({
+            token: { address: '0x5fc5', chainId: 4663 },
+            transferFrom: 'predictions',
+            transferTo: 'tokens',
+            anchor: undefined,
+        });
+
+        vi.clearAllMocks();
+        await renderPicker({ side: 'receive', from: SwapFromPage.BetWithdraw });
+        expect(mocks.useSwapTokens).not.toHaveBeenCalled();
+        expect(container.querySelector('[data-testid="withdraw-picker-pick"]')).not.toBeNull();
     });
 });

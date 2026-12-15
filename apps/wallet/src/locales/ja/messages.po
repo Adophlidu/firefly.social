@@ -3451,6 +3451,9 @@ msgstr "メールを変更"
 msgid "Bio should be at least {extra} characters"
 msgstr "自己紹介は {extra} 文字以上にしてください"
 
+msgid "Min: {minLabel}"
+msgstr "最小: {minLabel}"
+
 msgid "Fear and Greed"
 msgstr "恐怖と貪欲指数"
 

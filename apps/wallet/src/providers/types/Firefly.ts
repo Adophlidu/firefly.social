@@ -210,6 +210,7 @@ export type PreviewPolymarketWithdrawResponse = Response<{
 export interface WithdrawSupportedToken {
     chain_id: number;
     chain_name: string;
+    chain_type?: string;
     token_address: string;
     token_symbol: string;
     token_name: string;
@@ -220,8 +221,12 @@ export interface WithdrawSupportedToken {
 
 /** One asset of the v2 withdraw whitelist, in the backend's display order, with its per-chain tokens. */
 export interface WithdrawSupportedTokenGroup {
+    group_key?: string;
+    token_symbol?: string;
     token_name: string;
     token_icon: string;
+    is_multi_chain?: boolean;
+    sort_priority?: number;
     networks: Array<Omit<WithdrawSupportedToken, 'token_name'>>;
 }
 

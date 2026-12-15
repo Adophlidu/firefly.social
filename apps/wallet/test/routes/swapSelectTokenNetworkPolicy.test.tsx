@@ -80,9 +80,6 @@ vi.mock('#/components/SwapUI/TokenSelector/index.js', () => ({
     TokenCategoryTabs: () => null,
 }));
 vi.mock('#/components/TokenIcon.js', () => ({ TokenIcon: () => null }));
-vi.mock('#/hooks/bet/useTrendingTokensForWithdraw.js', () => ({
-    useTrendingTokensForWithdraw: () => ({ data: undefined }),
-}));
 vi.mock('#/hooks/swap/useEffectiveSwapWalletAddress.js', () => ({
     useEffectiveSwapWalletAddress: () => null,
 }));

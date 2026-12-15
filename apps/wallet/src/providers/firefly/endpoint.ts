@@ -331,11 +331,15 @@ export class FireflyEndpoint extends Fetch {
         return resolveFireflyResponseData(result.data);
     }
 
-    async getPolymarketWithdrawSupportedTokens() {
+    async getPolymarketWithdrawSupportedTokenGroups() {
         const result = await this.get<WithdrawSupportedTokensResponse>(
             '/polymarket/v2/polymarket/withdraw/supported_tokens',
         );
-        return flattenWithdrawTokenGroups(resolveFireflyResponseData(result.data));
+        return resolveFireflyResponseData(result.data);
+    }
+
+    async getPolymarketWithdrawSupportedTokens() {
+        return flattenWithdrawTokenGroups(await this.getPolymarketWithdrawSupportedTokenGroups());
     }
 
     /** One cursor page of regular (non-combo) positions from `/v3/polymarket/current/positions`. */

@@ -3466,6 +3466,9 @@ msgstr "Change Email"
 msgid "Bio should be at least {extra} characters"
 msgstr "Bio should be at least {extra} characters"
 
+msgid "Min: {minLabel}"
+msgstr "Min: {minLabel}"
+
 msgid "Fear and Greed"
 msgstr "Fear and Greed"
 
