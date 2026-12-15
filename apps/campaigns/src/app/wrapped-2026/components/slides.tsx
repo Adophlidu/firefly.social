@@ -558,7 +558,7 @@ interface PassSlideProps extends SlideState {
     onCloseSheet: () => void;
     onSendHat: () => void;
     onSaveShare: () => void;
-    toast: string | null;
+    toast: { text: string; shown: boolean } | null;
 }
 
 export const SlidePass = memo(function SlidePass({
@@ -750,8 +750,8 @@ export const SlidePass = memo(function SlidePass({
                 </div>
             </Sheet>
 
-            <div className={toast ? 'toast show' : 'toast'} aria-live="polite">
-                {toast}
+            <div className={toast?.shown ? 'toast show' : 'toast'} aria-live="polite">
+                {toast?.text}
             </div>
         </section>
     );

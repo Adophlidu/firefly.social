@@ -84,7 +84,8 @@ export const CampaignPage = memo(function CampaignPage() {
     const [lossHidden, setLossHidden] = useState(true);
     const [sheet, setSheet] = useState<'pass' | 'share' | null>(null);
     const [selectedFriend, setSelectedFriend] = useState<string | null>(null);
-    const [toast, setToast] = useState<string | null>(null);
+    // The text stays while the bubble fades out; `shown` alone drives the fade.
+    const [toast, setToast] = useState<{ text: string; shown: boolean } | null>(null);
     const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const phoneRef = useRef<HTMLDivElement>(null);
     const pointer = useRef({ x: 0, y: 0, moved: false, ignored: false });
@@ -92,9 +93,9 @@ export const CampaignPage = memo(function CampaignPage() {
     const closeSheet = useCallback(() => setSheet(null), []);
 
     const showToast = useCallback((message: string) => {
-        setToast(message);
+        setToast({ text: message, shown: true });
         if (toastTimer.current) clearTimeout(toastTimer.current);
-        toastTimer.current = setTimeout(() => setToast(null), 2200);
+        toastTimer.current = setTimeout(() => setToast((value) => (value ? { ...value, shown: false } : null)), 2200);
     }, []);
 
     const go = useEffectEvent((nextIndex: number) => {
