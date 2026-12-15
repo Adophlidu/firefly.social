@@ -31,9 +31,9 @@ export const SideBarForDesktop = memo(function SideBarForDesktop({ compact = fal
             data-sidebar
             data-sidebar-mode={compact ? 'compact' : 'expanded'}
             data-sidebar-animate={mounted ? '' : undefined}
-            className="fixed inset-y-0 z-30 flex h-svh min-h-[626px] w-[var(--sidebar-width)] flex-col overflow-x-clip border-r border-line max-md:hidden"
+            className="fixed inset-y-0 z-30 flex h-svh w-[var(--sidebar-width)] flex-col overflow-x-clip border-r border-line max-md:hidden"
         >
-            <div className="flex w-[var(--sidebar-expanded-width)] grow flex-col gap-y-4 px-3 lg:px-6">
+            <div className="flex min-h-0 w-[var(--sidebar-expanded-width)] grow flex-col gap-y-4 px-3 lg:px-6">
                 {/* 19px puts the 31px flame's centre on the icon axis (8px row inset + 16px cell padding + 10px). */}
                 <header className="flex h-16 shrink-0 items-center pl-[19px]">
                     <Link href={homeUrl} aria-label="Firefly">

@@ -253,4 +253,26 @@ describe('Menu', () => {
 
         expect(screen.getByText('Chat').getAttribute('data-selected')).toBe('true');
     });
+
+    test('lets the desktop menu list scroll independently without a hardcoded min-height', () => {
+        const { container } = renderMenu();
+        const nav = container.querySelector('nav');
+        const menu = container.querySelector('menu');
+
+        expect(nav?.className.split(' ')).toContain('min-h-0');
+        expect(nav?.className).not.toContain('min-h-[658px]');
+        expect(menu?.className.split(' ')).toEqual(expect.arrayContaining(['min-h-0', 'overflow-y-auto']));
+    });
+
+    test('keeps the mobile drawer menu non-scrolling so the drawer container owns scroll', () => {
+        const { container } = render(createElement(Menu, { footer: 'none' }), {
+            wrapper: createQueryClientWrapper(),
+        });
+        const nav = container.querySelector('nav');
+        const menu = container.querySelector('menu');
+
+        expect(nav?.className.split(' ')).not.toContain('min-h-0');
+        expect(menu?.className.split(' ')).toContain('overflow-hidden');
+        expect(menu?.className.split(' ')).not.toContain('overflow-y-auto');
+    });
 });

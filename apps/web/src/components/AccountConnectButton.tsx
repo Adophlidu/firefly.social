@@ -49,7 +49,7 @@ export const AccountConnectButton = memo<Props>(function AccountConnectButton({
                         ? null
                         : iconOnly
                           ? 'min-w-10 gap-0 rounded-xl border-line px-[9px] shadow-sm hover:bg-bg focus-visible:bg-bg'
-                          : 'min-w-[120px] gap-3 rounded-lg border-transparent px-4',
+                          : 'min-w-[120px] max-w-full gap-3 rounded-lg border-transparent px-3 lg:px-4',
                 )}
                 aria-label={iconOnly ? 'My Accounts' : undefined}
             >
@@ -75,14 +75,16 @@ export const AccountConnectButton = memo<Props>(function AccountConnectButton({
                         </>
                     )}
                 </span>
-                <span className="sidebar-collapsible">
-                    <span className="sidebar-expanded-only flex items-center gap-3">
-                        <Trans>My Accounts</Trans>
+                <span className="sidebar-collapsible min-w-0">
+                    <span className="sidebar-expanded-only flex min-w-0 items-center gap-2 lg:gap-3">
+                        <span className="truncate">
+                            <Trans>My Accounts</Trans>
+                        </span>
                         {hasProfiles ? (
                             isLoading ? (
                                 <LoadingIcon size="md" />
                             ) : (
-                                <span className="flex items-center">
+                                <span className="flex shrink-0 items-center">
                                     {profiles.map((profile, index, self) => {
                                         return (
                                             <ProfileSourceIcon

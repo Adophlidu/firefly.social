@@ -74,13 +74,21 @@ export const Menu = memo(function Menu({ collapsed = false, footer = 'embedded' 
     return (
         <nav
             className={cn('relative flex flex-1 flex-col', {
-                // Desktop keeps a tall rail so the absolute footer sits at the viewport bottom.
-                'min-h-[658px]': footer === 'embedded',
+                // Allow the desktop nav list to shrink and scroll so the footer stays in view on short or zoomed viewports.
+                'min-h-0': footer === 'embedded',
             })}
         >
             {/* Single list: the old outer menu + lone wrapper <li> was leftover from when
-                the rail had multiple top-level sections; keep overflow-hidden for collapse. */}
-            <menu role="list" className="w-full flex-1 overflow-hidden">
+                the rail had multiple top-level sections. */}
+            <menu
+                role="list"
+                className={cn(
+                    'w-full flex-1',
+                    footer === 'embedded'
+                        ? 'no-scrollbar min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain pb-4 pt-0.5'
+                        : 'overflow-hidden',
+                )}
+            >
                 <HomeEntry collapsed={collapsed} />
                 {compact([
                     {
