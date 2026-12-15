@@ -8,4 +8,5 @@ export interface WalletConnectModalOpenProps {
 
 export interface WalletConnectModalCloseProps {
     networkType: NetworkType;
+    address?: string;
 }

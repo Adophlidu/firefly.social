@@ -106,6 +106,7 @@ function buildCSP(): string {
 
         '*.walletconnect.com',
         '*.walletconnect.org',
+        'wss://*.walletconnect.com',
         'wss://*.walletconnect.org',
         ...EXTRA_SOURCES,
     ];

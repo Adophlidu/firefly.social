@@ -14,7 +14,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { forwardRef } from 'react';
-import { getAccount, getConnections } from 'wagmi/actions';
+import { getAccount, getConnections, reconnect } from 'wagmi/actions';
 
 import { wagmiConfig } from '#/configs/wagmiClient.js';
 import { WalletNotConnectedError } from '#/constants/error.js';
@@ -115,14 +115,37 @@ export const VerifiedAddressModalContent = forwardRef<HTMLDivElement, VerifiedAd
 
                 switch (network) {
                     case NetworkType.Ethereum: {
-                        const recentConnectionId = getWagmiCurrentConnectionId();
+                        const findConnectorByAddress = (
+                            connections: ReturnType<typeof getConnections>,
+                            address?: string,
+                        ) =>
+                            address
+                                ? connections.find((conn) =>
+                                      conn.accounts.some((account) => isSameAddress(account, address)),
+                                  )?.connector
+                                : undefined;
 
-                        const connections = getConnections(wagmiConfig);
+                        let connections = getConnections(wagmiConfig);
+                        let targetConnector = findConnectorByAddress(connections, selectedWallet.address);
 
-                        let targetConnector = connections.find(
-                            (conn) =>
-                                conn.connector.id === recentConnectionId || conn.connector.uid === recentConnectionId,
-                        )?.connector;
+                        if (selectedWallet.address && !targetConnector) {
+                            try {
+                                await reconnect(wagmiConfig);
+                                connections = getConnections(wagmiConfig);
+                                targetConnector = findConnectorByAddress(connections, selectedWallet.address);
+                            } catch {
+                                // reconnect may fail when no connectors hold stored state yet
+                            }
+                        }
+
+                        if (!targetConnector) {
+                            const recentConnectionId = getWagmiCurrentConnectionId();
+                            targetConnector = connections.find(
+                                (conn) =>
+                                    conn.connector.id === recentConnectionId ||
+                                    conn.connector.uid === recentConnectionId,
+                            )?.connector;
+                        }
 
                         if (!targetConnector) {
                             const account = getAccount(wagmiConfig);
@@ -145,14 +168,14 @@ export const VerifiedAddressModalContent = forwardRef<HTMLDivElement, VerifiedAd
                             { connector: targetConnector },
                             { origin: ClickOrigin.Settings },
                         );
-                        const addressToVerify = walletClient.account.address.toLowerCase();
+                        const addressToVerify = (selectedWallet.address ?? walletClient.account.address).toLowerCase();
 
                         if (checkIfAlreadyVerified(addressToVerify)) {
                             enqueueSuccessMessage(<Trans>This address is already verified</Trans>);
                             return null;
                         }
 
-                        return verifyEthereumAddress(fid, addressToVerify as `0x${string}`);
+                        return verifyEthereumAddress(fid, addressToVerify as `0x${string}`, targetConnector);
                     }
                     case NetworkType.Solana: {
                         const adapter = await getWalletAdaptorRequired({

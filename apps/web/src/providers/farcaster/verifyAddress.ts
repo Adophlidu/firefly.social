@@ -1,5 +1,6 @@
 import { ClickOrigin, Source } from '@dimensiondev/enums';
 import { mainnet } from 'viem/chains';
+import type { Connector } from 'wagmi';
 
 import { wagmiConfig } from '#/configs/wagmiClient.js';
 import { Protocol } from '#/constants/farcaster.js';
@@ -18,12 +19,24 @@ import { getWalletAdaptorRequired } from '#/providers/solana/getWalletAdapter.js
  * Verify an Ethereum address for Farcaster
  * @param fid - Farcaster ID
  * @param account - Optional account address to use for verification
+ * @param connector - Optional connector that owns the account (avoids resolving against wagmi's current connector)
  * @returns The verified Ethereum address
  */
-export async function verifyEthereumAddress(fid: string, account?: `0x${string}`): Promise<string> {
+export async function verifyEthereumAddress(
+    fid: string,
+    account?: `0x${string}`,
+    connector?: Connector,
+): Promise<string> {
     const blockHash = await getEthereumBlockHash();
 
-    const walletClient = await getWalletClientRequired(wagmiConfig, account ? { account } : undefined, {
+    const clientParameters =
+        account || connector
+            ? {
+                  ...(account ? { account } : undefined),
+                  ...(connector ? { connector } : undefined),
+              }
+            : undefined;
+    const walletClient = await getWalletClientRequired(wagmiConfig, clientParameters, {
         origin: ClickOrigin.Settings,
     });
     const address = walletClient.account.address.toLowerCase() as `0x${string}`;
