@@ -21,6 +21,7 @@
         "signIn": "登入查看你的年度回顧",
         "loading": "正在打包你的這一年…",
         "loadingEta": "正在打包你的這一年… 約 {seconds} 秒",
+        "packed": "打包好啦！🎁",
         "failed": "產生失敗了",
         "retry": "再試一次"
     },

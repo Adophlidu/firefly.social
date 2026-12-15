@@ -3,10 +3,10 @@
 import { useFormatter, useTranslations } from 'next-intl';
 import { type CSSProperties, memo, type ReactNode } from 'react';
 
-import { BulbLoader } from '#/app/wrapped-2026/components/BulbLoader.js';
 import { ChristmasHat } from '#/app/wrapped-2026/components/ChristmasHat.js';
 import { ChristmasTree } from '#/app/wrapped-2026/components/ChristmasTree.js';
 import { CountUp } from '#/app/wrapped-2026/components/CountUp.js';
+import { GiftLoader } from '#/app/wrapped-2026/components/GiftLoader.js';
 import { Lights } from '#/app/wrapped-2026/components/Lights.js';
 import { Sheet } from '#/app/wrapped-2026/components/Sheet.js';
 import { Snow } from '#/app/wrapped-2026/components/Snow.js';
@@ -103,11 +103,20 @@ interface CoverSlideProps extends SlideState {
     username: string | null;
     /** Sign-in, loading or retry; nothing once the review is ready. */
     action: ReactNode;
-    /** The review is on its way: the cover is only the bulb loader and the action. */
+    /** The review is on its way: the cover is only the gift loader and the action. */
     loading: boolean;
+    /** Everything is in and the gift is being unwrapped. */
+    unwrapping: boolean;
 }
 
-export const SlideCover = memo(function SlideCover({ active, prev, username, action, loading }: CoverSlideProps) {
+export const SlideCover = memo(function SlideCover({
+    active,
+    prev,
+    username,
+    action,
+    loading,
+    unwrapping,
+}: CoverSlideProps) {
     const t = useTranslations();
 
     return (
@@ -126,7 +135,7 @@ export const SlideCover = memo(function SlideCover({ active, prev, username, act
         >
             {loading ? (
                 <div className="cover-loading">
-                    <BulbLoader />
+                    <GiftLoader done={unwrapping} />
                     {action}
                 </div>
             ) : (

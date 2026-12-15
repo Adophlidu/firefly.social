@@ -21,6 +21,7 @@
         "signIn": "Inicia sesión para ver tu año",
         "loading": "Envolviendo tu año…",
         "loadingEta": "Envolviendo tu año… faltan unos {seconds} s",
+        "packed": "¡Todo envuelto! 🎁",
         "failed": "No pudimos preparar tu año",
         "retry": "Reintentar"
     },

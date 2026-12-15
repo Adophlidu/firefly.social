@@ -18,6 +18,7 @@ import {
 } from '#/app/wrapped-2026/components/slides.js';
 import { WrappedDataContext } from '#/app/wrapped-2026/components/WrappedDataContext.js';
 import { useImageReady } from '#/app/wrapped-2026/hooks/useImageReady.js';
+import { useUnwrap } from '#/app/wrapped-2026/hooks/useUnwrap.js';
 import { useYearReview } from '#/app/wrapped-2026/hooks/useYearReview.js';
 import type { YearReviewResult } from '#/app/wrapped-2026/services/yearReview.js';
 
@@ -63,8 +64,11 @@ export const CampaignPage = memo(function CampaignPage() {
     const avatarUrl = account?.avatar.url || null;
     const avatarReady = useImageReady(avatarUrl);
     const [{ loading: loggingIn }, login] = useLogin();
-    // Held back until the account and its avatar are in too, so the whole deck appears at once.
-    const review = yearReview.result && !accountProfile.isLoading && avatarReady ? yearReview.result : null;
+    // Held back until the account and its avatar are in too, and the gift is unwrapped, so the deck appears at once.
+    const dataReady = !!yearReview.result && !accountProfile.isLoading && avatarReady;
+    const revealed = useUnwrap(dataReady);
+    const unwrapping = dataReady && !revealed;
+    const review = revealed ? yearReview.result : null;
     const slides = useMemo(() => getSlides(review), [review]);
     const slideCount = slides.length;
     const [rawIndex, setIndex] = useState(0);
@@ -218,13 +222,15 @@ export const CampaignPage = memo(function CampaignPage() {
             </>
         ) : review ? null : (
             <div className="tap-tip" role="status">
-                {yearReview.estimatedSeconds
-                    ? t('cover.loadingEta', { seconds: yearReview.estimatedSeconds })
-                    : t('cover.loading')}
+                {unwrapping
+                    ? t('cover.packed')
+                    : yearReview.estimatedSeconds
+                      ? t('cover.loadingEta', { seconds: yearReview.estimatedSeconds })
+                      : t('cover.loading')}
             </div>
         );
 
-    // Signed in and waiting for the review: the cover shows the bulb loader and no page count yet.
+    // Signed in and waiting for the review: the cover shows the gift loader and no page count yet.
     const loading = !review && yearReview.signedIn !== false && !yearReview.failed;
 
     const slideState = (id: SlideId) => {
@@ -262,14 +268,20 @@ export const CampaignPage = memo(function CampaignPage() {
                         onClick={(event) => event.stopPropagation()}
                     >
                         <BackBar label={t('back')} className="wrapped-back" />
-                        {/* The account only shows once the review is ready. */}
+                        {/* The bar fills in once the review is ready; back stays, it is the only way out on phones. */}
                         {loading ? null : <BrandMark name={username} avatarUrl={avatarUrl} />}
                     </div>
-                    <div className="demo-pill">{t('editionPill')}</div>
+                    {loading ? null : <div className="demo-pill">{t('editionPill')}</div>}
                 </div>
 
                 <div className="slides">
-                    <SlideCover {...slideState('cover')} username={username} action={coverAction} loading={loading} />
+                    <SlideCover
+                        {...slideState('cover')}
+                        username={username}
+                        action={coverAction}
+                        loading={loading}
+                        unwrapping={unwrapping}
+                    />
                     {data ? (
                         <>
                             <SlidePosts {...slideState('posts')} />

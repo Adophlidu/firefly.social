@@ -21,6 +21,7 @@
         "signIn": "Sign in to unwrap your year",
         "loading": "Wrapping up your year…",
         "loadingEta": "Wrapping up your year… about {seconds}s left",
+        "packed": "All wrapped! 🎁",
         "failed": "Couldn't wrap your year",
         "retry": "Try again"
     },
