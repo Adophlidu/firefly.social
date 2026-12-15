@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { memo, useState } from 'react';
 
-import { type Friend, type FriendPlatform, fetchFriends } from '#/app/wrapped-2026/services/friends.js';
+import { fetchFriends, type Friend, type FriendPlatform } from '#/app/wrapped-2026/services/friends.js';
 
 const PLATFORM_LABELS: Record<FriendPlatform, string> = {
     twitter: 'X',
