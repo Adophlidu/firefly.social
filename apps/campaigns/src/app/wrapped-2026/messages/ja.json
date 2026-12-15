@@ -46,17 +46,22 @@
         "latestTitle": "あなたの最新の投稿 📝"
     },
     "market": {
-        "kicker": "FAVORITE MARKET · 最多取引",
-        "title": "今年いちばん取引した\nカテゴリーは",
-        "kind": "予測",
+        "kicker": "PREDICTIONS · 年間の予測成績",
+        "title": "この1年、予測市場で\n残した成績",
         "volume": "年間取引額",
         "peakMonth": "取引が最も多い月",
         "peakMonthValue": "{month} · {volume}",
         "events": "参加イベント",
         "eventsUnit": "件",
-        "chip": "{emoji} {label} {pct}%",
         "emptyTitle": "今年は\n様子見の1年 👀",
         "emptyFooter": "まだ取引なし——来年はあなたの出番かも 🎯"
+    },
+    "categories": {
+        "kicker": "FAVORITE MARKET · 最多取引",
+        "title": "今年いちばん取引した\nカテゴリーは",
+        "kind": "予測",
+        "share": "年間取引額に占める割合",
+        "rest": "ほかによく取引したカテゴリー"
     },
     "winRate": {
         "kicker": "BEST MONTH · 勝率",

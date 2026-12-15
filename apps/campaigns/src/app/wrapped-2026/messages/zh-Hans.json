@@ -46,17 +46,22 @@
         "latestTitle": "你最新的一条 📝"
     },
     "market": {
-        "kicker": "FAVORITE MARKET · 最常交易",
-        "title": "这一年，你最常出手的\n类别是",
-        "kind": "预测",
+        "kicker": "PREDICTIONS · 年度预测战绩",
+        "title": "这一年，你在预测市场\n留下的成绩",
         "volume": "全年成交额",
         "peakMonth": "成交最多的月份",
         "peakMonthValue": "{month} · {volume}",
         "events": "参与活动",
         "eventsUnit": "个",
-        "chip": "{emoji} {label} {pct}%",
         "emptyTitle": "这一年，你选择了\n静静观望 👀",
         "emptyFooter": "还没有成交——明年也许就是你出手的时候 🎯"
+    },
+    "categories": {
+        "kicker": "FAVORITE MARKET · 最常交易",
+        "title": "这一年，你最常出手的\n类别是",
+        "kind": "预测",
+        "share": "占你全年成交额",
+        "rest": "其他常玩的类别"
     },
     "winRate": {
         "kicker": "BEST MONTH · 胜率",

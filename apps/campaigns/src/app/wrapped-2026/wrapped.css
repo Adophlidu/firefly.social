@@ -464,9 +464,6 @@ body:before {
 .active .gauge-arc {
     animation: trace 1.2s 0.3s backwards cubic-bezier(0.25, 1, 0.5, 1);
 }
-.active .chip {
-    animation: pop 0.45s calc(0.6s + var(--i) * 80ms) backwards cubic-bezier(0.2, 1.4, 0.4, 1);
-}
 .count-up {
     display: inline-grid;
 }
@@ -1052,25 +1049,82 @@ body:before {
     font-size: 14px;
     font-weight: 800;
 }
-.chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 22px;
-    position: relative;
-    z-index: 3;
+
+/* ============ 4b CATEGORIES ============ */
+.s4c .bg {
+    background: var(--electric);
 }
-.chip {
-    border: 2.5px solid var(--ink);
-    background: #fff;
-    color: var(--ink);
-    border-radius: 999px;
-    padding: 6px 12px;
+.s4c .bg:before {
+    content: '';
+    position: absolute;
+    right: -120px;
+    bottom: -60px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: var(--yellow);
+    border: 3px solid var(--ink);
+}
+.s4c .bg:after {
+    content: '';
+    position: absolute;
+    left: -70px;
+    top: -70px;
+    width: 220px;
+    height: 220px;
+    background: var(--pink);
+    transform: rotate(18deg);
+    border-radius: 36px;
+}
+.s4c h2 {
+    font-size: 28px;
+    margin-top: 8px;
+    font-weight: 900;
+}
+.category-share {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 12px;
+    color: var(--yellow);
+}
+.category-share .n {
+    flex: none;
+    white-space: nowrap;
+    font-family: var(--num);
+    font-size: 72px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-shadow: 5px 5px 0 var(--ink);
+}
+.category-share .t {
+    min-width: 0;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    text-shadow: 2px 2px 0 var(--ink);
+}
+.category-rest {
+    margin-top: 22px;
+    padding: 12px 24px;
+}
+.category-rest:before,
+.category-rest:after {
+    background: var(--electric);
+}
+.category-rest-title {
     font-size: 13px;
     font-weight: 800;
+    letter-spacing: 0.04em;
+    opacity: 0.7;
+    padding-top: 4px;
 }
-.chip.on {
-    background: var(--yellow);
+.category-rest .t-row {
+    padding: 7px 0;
+    font-size: 15px;
+}
+.category-rest .t-row .v {
+    font-size: 20px;
 }
 
 /* ============ 5 WIN RATE ============ */
@@ -1785,9 +1839,6 @@ body:before {
     .bars {
         height: 84px;
         margin-top: 14px;
-    }
-    .chips {
-        margin-top: 12px;
     }
 }
 

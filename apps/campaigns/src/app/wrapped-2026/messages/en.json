@@ -46,17 +46,22 @@
         "latestTitle": "Your latest post 📝"
     },
     "market": {
-        "kicker": "FAVORITE MARKET · Most traded",
-        "title": "This year, the category you traded most was",
-        "kind": "predictions",
+        "kicker": "PREDICTIONS · Your trading year",
+        "title": "Your year on the\nprediction markets",
         "volume": "Total volume",
         "peakMonth": "Busiest month",
         "peakMonthValue": "{month} · {volume}",
         "events": "Events joined",
         "eventsUnit": "",
-        "chip": "{emoji} {label} {pct}%",
         "emptyTitle": "This year you watched from\nthe sidelines 👀",
         "emptyFooter": "No trades yet — maybe next year is your call 🎯"
+    },
+    "categories": {
+        "kicker": "FAVORITE MARKET · Most traded",
+        "title": "This year, the category you traded most was",
+        "kind": "predictions",
+        "share": "of your trading volume",
+        "rest": "Also on your list"
     },
     "winRate": {
         "kicker": "BEST MONTH · Win rate",

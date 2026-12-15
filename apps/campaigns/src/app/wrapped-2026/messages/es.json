@@ -46,17 +46,22 @@
         "latestTitle": "Tu publicación más reciente 📝"
     },
     "market": {
-        "kicker": "FAVORITE MARKET · Más operado",
-        "title": "Este año, la categoría en la que más operaste fue",
-        "kind": "predicciones",
+        "kicker": "PREDICTIONS · Tu año prediciendo",
+        "title": "Tu año en los\nmercados de predicción",
         "volume": "Volumen total",
         "peakMonth": "Mes con más volumen",
         "peakMonthValue": "{month} · {volume}",
         "events": "Eventos",
         "eventsUnit": "",
-        "chip": "{emoji} {label} {pct}%",
         "emptyTitle": "Este año observaste\ndesde la barrera 👀",
         "emptyFooter": "Aún sin operaciones — quizá el próximo año sea tu jugada 🎯"
+    },
+    "categories": {
+        "kicker": "FAVORITE MARKET · Más operado",
+        "title": "Este año, la categoría en la que más operaste fue",
+        "kind": "predicciones",
+        "share": "de tu volumen de trading",
+        "rest": "También en tu lista"
     },
     "winRate": {
         "kicker": "BEST MONTH · Acierto",

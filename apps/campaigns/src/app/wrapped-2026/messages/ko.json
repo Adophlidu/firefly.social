@@ -46,17 +46,22 @@
         "latestTitle": "가장 최근 게시물 📝"
     },
     "market": {
-        "kicker": "FAVORITE MARKET · 최다 거래",
-        "title": "올해 가장 많이 거래한\n카테고리는",
-        "kind": "예측",
+        "kicker": "PREDICTIONS · 올해의 예측 성적",
+        "title": "올해 예측 시장에서\n남긴 기록",
         "volume": "연간 거래액",
         "peakMonth": "거래가 가장 많은 달",
         "peakMonthValue": "{month} · {volume}",
         "events": "참여 이벤트",
         "eventsUnit": "개",
-        "chip": "{emoji} {label} {pct}%",
         "emptyTitle": "올해는 조용히\n지켜본 한 해 👀",
         "emptyFooter": "아직 거래가 없어요 — 내년엔 당신 차례일지도 🎯"
+    },
+    "categories": {
+        "kicker": "FAVORITE MARKET · 최다 거래",
+        "title": "올해 가장 많이 거래한\n카테고리는",
+        "kind": "예측",
+        "share": "올해 거래액 중 비중",
+        "rest": "자주 거래한 다른 카테고리"
     },
     "winRate": {
         "kicker": "BEST MONTH · 승률",

@@ -8,6 +8,7 @@ import { campaignEvents, useAccountProfile, useLogin } from '#/app/wrapped-2026/
 import { BrandMark } from '#/app/wrapped-2026/components/BrandMark.js';
 import {
     SlideBlessing,
+    SlideCategories,
     SlideCover,
     SlideLoss,
     SlideMarket,
@@ -29,6 +30,7 @@ const SLIDE_TITLES = {
     posts: 'posts.kicker',
     topPost: 'topPost.kicker',
     market: 'market.kicker',
+    categories: 'categories.kicker',
     winRate: 'winRate.kicker',
     loss: 'loss.kicker',
     blessing: 'blessing.kicker',
@@ -40,12 +42,15 @@ type SlideId = keyof typeof SLIDE_TITLES;
 /** Only the cover until the review is ready; then the pages the API does not ask to skip. */
 function getSlides(review: YearReviewResult | null): SlideId[] {
     if (!review) return ['cover'];
-    const hasWinRate = !review.win_rate.skip && !!review.win_rate.peak_winrate_month;
+    const traded = !review.prediction.empty;
+    const hasCategories = traded && !review.categories.skip && review.categories.top.length > 0;
+    const hasWinRate = traded && !review.win_rate.skip && !!review.win_rate.peak_winrate_month;
     return [
         'cover',
         'posts',
         ...(review.top_liked_post.skip ? [] : (['topPost'] as const)),
         'market',
+        ...(hasCategories ? (['categories'] as const) : []),
         ...(hasWinRate ? (['winRate'] as const) : []),
         // Only a year that actually lost money gets the easter egg.
         ...((review.win_rate.worst_single_trade?.profit ?? 0) < 0 ? (['loss'] as const) : []),
@@ -285,6 +290,7 @@ export const CampaignPage = memo(function CampaignPage() {
                             <SlidePosts {...slideState('posts')} />
                             {slides.includes('topPost') ? <SlideTopPost {...slideState('topPost')} /> : null}
                             <SlideMarket {...slideState('market')} />
+                            {slides.includes('categories') ? <SlideCategories {...slideState('categories')} /> : null}
                             {slides.includes('winRate') ? <SlideWinRate {...slideState('winRate')} /> : null}
                             {slides.includes('loss') ? (
                                 <SlideLoss

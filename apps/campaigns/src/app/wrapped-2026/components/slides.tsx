@@ -320,8 +320,7 @@ export const SlideTopPost = memo(function SlideTopPost({ active, prev }: SlideSt
 export const SlideMarket = memo(function SlideMarket({ active, prev }: SlideState) {
     const t = useTranslations();
     const monthName = useMonthName();
-    const { prediction, categories } = useWrappedData().review;
-    const [top] = categories.top;
+    const { prediction } = useWrappedData().review;
     const peak = prediction.peak_volume_month;
 
     return (
@@ -330,15 +329,6 @@ export const SlideMarket = memo(function SlideMarket({ active, prev }: SlideStat
             <h2 className="a2" style={{ whiteSpace: 'pre-line' }}>
                 {prediction.empty ? t('market.emptyTitle') : t('market.title')}
             </h2>
-            {!prediction.empty && top ? (
-                <div className="market-name pop">
-                    <span>
-                        {CATEGORY_EMOJI[top.key]} {top.label}
-                    </span>
-                    <br />
-                    {t('market.kind')}
-                </div>
-            ) : null}
             <div className="ticket a3">
                 {prediction.empty ? null : (
                     <>
@@ -379,19 +369,49 @@ export const SlideMarket = memo(function SlideMarket({ active, prev }: SlideStat
                 <div className="sub a4" style={{ marginTop: 18, fontWeight: 700 }}>
                     {t('market.emptyFooter')}
                 </div>
-            ) : (
-                <div className="chips">
-                    {categories.top.map((category, index) => (
-                        <div key={category.key} className={index === 0 ? 'chip on' : 'chip'} style={stagger(index)}>
-                            {t('market.chip', {
-                                emoji: CATEGORY_EMOJI[category.key],
-                                label: category.label,
-                                pct: category.percentage,
-                            })}
+            ) : null}
+        </SlideShell>
+    );
+});
+
+/** Top category big, then up to three more in a compact list; only shown when there is at least one. */
+export const SlideCategories = memo(function SlideCategories({ active, prev }: SlideState) {
+    const t = useTranslations();
+    const [top, ...rest] = useWrappedData().review.categories.top;
+    if (!top) return null;
+
+    return (
+        <SlideShell className="s4c" title={t('categories.kicker')} active={active} prev={prev} decor={<Snow />}>
+            <div className="kicker a1">{t('categories.kicker')}</div>
+            <h2 className="a2" style={{ whiteSpace: 'pre-line' }}>
+                {t('categories.title')}
+            </h2>
+            <div className="market-name pop">
+                <span>
+                    {CATEGORY_EMOJI[top.key]} {top.label}
+                </span>
+                <br />
+                {t('categories.kind')}
+            </div>
+            <div className="category-share a3">
+                <div className="n">
+                    <CountUp value={top.percentage} active={active} delay={350} />%
+                </div>
+                <div className="t">{t('categories.share')}</div>
+            </div>
+            {rest.length ? (
+                <div className="ticket category-rest a4">
+                    <div className="category-rest-title">{t('categories.rest')}</div>
+                    {rest.slice(0, 3).map((category, index) => (
+                        <div key={category.key} className="t-row">
+                            <span>
+                                {index + 2}. {CATEGORY_EMOJI[category.key]} {category.label}
+                            </span>
+                            <span className="v">{category.percentage}%</span>
                         </div>
                     ))}
                 </div>
-            )}
+            ) : null}
         </SlideShell>
     );
 });
