@@ -1739,6 +1739,11 @@ body:before {
     line-height: 1.1;
     margin-top: 2px;
 }
+.sc-cell .v.text {
+    font-family: var(--sans);
+    font-weight: 900;
+    font-size: 18px;
+}
 .toast {
     position: absolute;
     left: 50%;

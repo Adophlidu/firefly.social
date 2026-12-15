@@ -702,10 +702,8 @@ export const SlidePass = memo(function SlidePass({
                             </div>
                             <div className="sc-cell">
                                 <div className="l">{t('pass.statMarket')}</div>
-                                <div
-                                    className="v text"
-                                    style={{ fontFamily: 'var(--sans)', fontWeight: 900, fontSize: 18 }}
-                                >
+                                {/* An empty cell keeps the number font, so its dash matches the other cells. */}
+                                <div className={topCategory ? 'v text' : 'v'}>
                                     {topCategory ? t('pass.statMarketValue', { name: topCategory.label }) : '—'}
                                 </div>
                             </div>
@@ -730,6 +728,7 @@ export const SlidePass = memo(function SlidePass({
                     </div>
                 </div>
                 <div className="share-row">
+                    {/* Posting gets only the post button; saving is the "Save share image" path. */}
                     {shareTo ? (
                         <button
                             className="btn btn-yellow"
@@ -740,21 +739,20 @@ export const SlidePass = memo(function SlidePass({
                         >
                             {shareTo === 'post' ? t('pass.post') : t('pass.shareTo', { handle: shareTo.handle })}
                         </button>
-                    ) : null}
-                    <button
-                        className={shareTo ? 'btn btn-white' : 'btn btn-yellow'}
-                        type="button"
-                        onClick={() => {
-                            if (shareCardRef.current) onSaveShare(shareCardRef.current);
-                        }}
-                    >
-                        {t('pass.save')}
-                    </button>
-                    {shareTo ? null : (
-                        <button className="btn btn-white" type="button" onClick={onCloseSheet}>
-                            {t('pass.close')}
+                    ) : (
+                        <button
+                            className="btn btn-yellow"
+                            type="button"
+                            onClick={() => {
+                                if (shareCardRef.current) onSaveShare(shareCardRef.current);
+                            }}
+                        >
+                            {t('pass.save')}
                         </button>
                     )}
+                    <button className="btn btn-white" type="button" onClick={onCloseSheet}>
+                        {shareTo ? t('pass.cancel') : t('pass.close')}
+                    </button>
                 </div>
             </Sheet>
 

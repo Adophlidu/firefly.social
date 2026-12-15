@@ -99,9 +99,9 @@
         "friendsNone": "你还没有关注任何人",
         "friendsFailed": "关注列表加载失败",
         "friendsRetry": "重试",
-        "friendsPostWithout": "🖼️ 直接发帖",
+        "friendsPostWithout": "✍️ 直接发帖",
         "shareTo": "🎄 分享给 @{handle}",
-        "post": "🖼️ 发帖分享",
+        "post": "✍️ 发帖分享",
         "composeText": "圣诞快乐 @{handle} 🎄 我的 Firefly 2026 年度总结出炉啦，快来 Firefly 看看你的吧！",
         "composeTextPlain": "🎄 我的 Firefly 2026 年度总结出炉啦，快来 Firefly 看看你的吧！",
         "shareTitle": "分享图预览",
@@ -115,7 +115,8 @@
         "statWin": "最高胜率月份",
         "statWinValue": "{month} {pct}%",
         "shareFooter": "来 Firefly 看看你的 2026 · firefly.social",
-        "save": "保存图片",
-        "close": "关闭"
+        "save": "🖼️ 保存图片",
+        "close": "关闭",
+        "cancel": "取消"
     }
 }

@@ -99,9 +99,9 @@
         "friendsNone": "まだ誰もフォローしていません",
         "friendsFailed": "フォロー中のユーザーを読み込めませんでした",
         "friendsRetry": "再試行",
-        "friendsPostWithout": "🖼️ そのまま投稿",
+        "friendsPostWithout": "✍️ そのまま投稿",
         "shareTo": "🎄 @{handle} にシェア",
-        "post": "🖼️ 投稿する",
+        "post": "✍️ 投稿する",
         "composeText": "メリークリスマス @{handle} 🎄 私のFirefly 2026年まとめができたよ。あなたのもFireflyで見てみて！",
         "composeTextPlain": "🎄 私のFirefly 2026年まとめができたよ。あなたのもFireflyで見てみて！",
         "shareTitle": "シェア画像プレビュー",
@@ -115,7 +115,8 @@
         "statWin": "最高勝率の月",
         "statWinValue": "{month} {pct}%",
         "shareFooter": "あなたの2026もFireflyで · firefly.social",
-        "save": "画像を保存",
-        "close": "閉じる"
+        "save": "🖼️ 画像を保存",
+        "close": "閉じる",
+        "cancel": "キャンセル"
     }
 }
