@@ -151,7 +151,7 @@ const TraitsCard = memo(function TraitsCard({ address, traits }: { address: stri
                     <dt className="truncate text-xs leading-4 text-second">
                         <Trans>Win Rate</Trans>
                     </dt>
-                    <dd className="flex min-w-0 items-baseline justify-between gap-2">
+                    <dd className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-2">
                         <span className="truncate text-lg font-bold tabular-nums leading-6 text-main">
                             {winRate === undefined ? '--' : formatPerpsPercent(winRate * 100)}
                         </span>
@@ -180,7 +180,7 @@ const TraitsCard = memo(function TraitsCard({ address, traits }: { address: stri
                     <dt className="truncate text-xs leading-4 text-second">
                         <Trans>Realized PnL</Trans>
                     </dt>
-                    <dd className="flex min-w-0 items-baseline justify-between gap-2">
+                    <dd className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-2">
                         <span
                             className={cn(
                                 'truncate text-lg font-bold tabular-nums leading-6',

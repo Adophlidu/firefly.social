@@ -118,8 +118,9 @@ const PositionCard = memo(function PositionCard({ position, szDecimals, owner }:
                     ) : null}
                 </div>
             </div>
-            {/* Three fixed columns: long numbers are abbreviated so they never run into each other. */}
-            <dl className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)] gap-3 text-sm font-semibold tabular-nums leading-5">
+            {/* Three fixed columns: long numbers are abbreviated so they never run into each other. On a phone the
+                PnL column takes the width it needs, or its percentage would be cut off. */}
+            <dl className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-2 text-sm font-semibold tabular-nums leading-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)] md:gap-3">
                 <PositionStat
                     label={
                         <>

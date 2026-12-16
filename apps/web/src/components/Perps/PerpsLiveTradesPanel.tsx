@@ -19,6 +19,7 @@ import { type PerpsRecentTrade, usePerpsRecentTrades } from '#/components/Perps/
 import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
 import { fetchPerpsLeaderboard, PERPS_LEADERBOARD_STALE_MS } from '#/components/Perps/perpsLeaderboardQuery.js';
 import { formatPerpsCompactNumber, formatPerpsMarketUsd } from '#/components/Perps/perpsNumberPresentation.js';
+import { PerpsShowMoreButton } from '#/components/Perps/PerpsShowMoreButton.js';
 import { PerpsTraderIdentity } from '#/components/Perps/PerpsTraderIdentity.js';
 import { Link } from '#/esm/Link.js';
 import { buildPerpsLeaderboardRankIndex } from '#/helpers/perps/buildPerpsLeaderboardRankIndex.js';
@@ -28,6 +29,8 @@ interface Props {
     coin: string;
     szDecimals?: number;
     enabled: boolean;
+    /** Lists this many trades and grows on request, for a panel that scrolls with the page. */
+    pageSize?: number;
 }
 
 export interface PerpsTradesRatio {
@@ -138,7 +141,7 @@ const TradeRow = memo(function TradeRow({
                     <Link
                         href={RouteResolver.perpsProfile(taker)}
                         title={taker}
-                        className="flex min-w-0 items-center gap-1 font-medium text-third hover:text-main hover:underline"
+                        className="flex min-w-0 items-center gap-1 font-medium text-third hover:text-main hover:underline max-lg:-my-2.5 max-lg:py-2.5"
                     >
                         {takerRank !== undefined ? (
                             <Badge tone="highlight" size="sm" title={t`Hyperliquid PnL leaderboard`}>
@@ -175,11 +178,14 @@ const WhalesOnlyToggle = memo(function WhalesOnlyToggle({
     );
 });
 
-export const PerpsLiveTradesPanel = memo(function PerpsLiveTradesPanel({ coin, szDecimals, enabled }: Props) {
+export const PerpsLiveTradesPanel = memo(function PerpsLiveTradesPanel({ coin, szDecimals, enabled, pageSize }: Props) {
     const coinDisplayName = toPerpsCoinDisplayName(coin);
     const { trades, isLoading, error, retry } = usePerpsRecentTrades(coin, enabled);
     const ratio = useMemo(() => computePerpsTradesRatio(trades), [trades]);
     const [whalesOnly, setWhalesOnly] = useState(false);
+    // The size at opening: a browser bar that slides away must not add rows under the finger.
+    const [firstPage] = useState(pageSize);
+    const [limit, setLimit] = useState(firstPage ?? Number.POSITIVE_INFINITY);
     const visibleTrades = useMemo(
         () => (whalesOnly ? trades.filter((trade) => getTradeNotional(trade) >= PERPS_WHALE_TRADE_USD) : trades),
         [trades, whalesOnly],
@@ -196,7 +202,7 @@ export const PerpsLiveTradesPanel = memo(function PerpsLiveTradesPanel({ coin, s
     if (isLoading && !trades.length) {
         return (
             <div role="status" aria-label={t`Loading recent trades`} className="flex flex-col gap-2 p-3">
-                {SKELETON_KEYS.map((key) => (
+                {SKELETON_KEYS.slice(0, firstPage).map((key) => (
                     <div key={key} className="flex flex-col gap-1.5 border-b border-line pb-2">
                         <div className="flex justify-between gap-2">
                             <Skeleton className="h-4 w-24" />
@@ -259,7 +265,7 @@ export const PerpsLiveTradesPanel = memo(function PerpsLiveTradesPanel({ coin, s
             ) : null}
             {visibleTrades.length ? (
                 <div className="flex flex-col" role="list" aria-label={t`Recent trades`}>
-                    {visibleTrades.map((trade) => {
+                    {visibleTrades.slice(0, limit).map((trade) => {
                         const taker = trade.users?.[1];
                         return (
                             <TradeRow
@@ -271,6 +277,9 @@ export const PerpsLiveTradesPanel = memo(function PerpsLiveTradesPanel({ coin, s
                             />
                         );
                     })}
+                    {firstPage && visibleTrades.length > limit ? (
+                        <PerpsShowMoreButton onClick={() => setLimit((current) => current + 20)} />
+                    ) : null}
                 </div>
             ) : (
                 <NoResultsFallback size="sm" message={<Trans>No whale trades in the recent tape</Trans>} />

@@ -8104,8 +8104,8 @@ msgid "To connect it here, sign in to that Firefly account and disconnect it in 
 msgstr "如需绑定到当前账号，请先登录原 Firefly 账号，并在「设置 → 已绑定的账号」中解绑。"
 
 #. placeholder {0}: formatPerpsMarketUsd(market.volume).display
+#. placeholder {0}: metricValues.volume.display
 #. placeholder {0}: volume.display
-#. placeholder {0}: volumeText.display
 msgid "Vol {0}"
 msgstr "成交量 {0}"
 

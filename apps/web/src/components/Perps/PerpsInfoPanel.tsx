@@ -16,7 +16,7 @@ import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { memo, type MouseEvent, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { VirtuosoHandle } from 'react-virtuoso';
 
 import { HOT_CATEGORY, usePerpsMarketCategories } from '#/components/Perps/hooks/usePerpsMarketCategories.js';
@@ -36,6 +36,7 @@ import {
     type PerpsMarketCellItem,
     PerpsMarketListCell,
 } from '#/components/Perps/PerpsMarketListCell.js';
+import { PerpsMarketSortHeader } from '#/components/Perps/PerpsMarketSortHeader.js';
 import { PerpsTakes } from '#/components/Perps/PerpsTakes.js';
 import { TakesFilterButton } from '#/components/Takes/TakesFilterButton.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
@@ -66,40 +67,6 @@ const MARKET_SKELETON_KEYS = ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'] as
 function getMarketKey(_: number, market: PerpsMarketCellItem) {
     return market.coin;
 }
-
-interface SortHeaderProps {
-    sortKey: PerpsMarketSortKey;
-    sort: PerpsMarketSort;
-    className?: string;
-    children: ReactNode;
-    onSort: (key: PerpsMarketSortKey) => void;
-}
-
-/** A column header of the market list; the arrow shows on the column the list is ordered by. */
-const SortHeader = memo(function SortHeader({ sortKey, sort, className, children, onSort }: SortHeaderProps) {
-    const active = sort.key === sortKey;
-    return (
-        <button
-            type="button"
-            aria-pressed={active}
-            className={cn(
-                'flex items-center gap-0.5 rounded text-xs leading-4 outline-none transition-colors hover:text-main focus-visible:ring-2 focus-visible:ring-highlight',
-                active ? 'font-semibold text-main' : 'text-second',
-                className,
-            )}
-            onClick={() => onSort(sortKey)}
-        >
-            {children}
-            <ChevronDownIcon
-                aria-hidden
-                className={cn('size-3 shrink-0', {
-                    invisible: !active,
-                    'rotate-180': active && !sort.descending,
-                })}
-            />
-        </button>
-    );
-});
 
 export const PerpsInfoPanel = memo(function PerpsInfoPanel({
     activeTab,
@@ -352,12 +319,17 @@ export const PerpsInfoPanel = memo(function PerpsInfoPanel({
                         ) : null}
                     </div>
                     <div className="flex h-7 shrink-0 items-center justify-between border-b border-line px-3">
-                        <SortHeader sortKey="volume" sort={sort} onSort={handleSort}>
+                        <PerpsMarketSortHeader sortKey="volume" sort={sort} onSort={handleSort}>
                             <Trans>Market / Vol</Trans>
-                        </SortHeader>
-                        <SortHeader sortKey="change" sort={sort} className="flex-row-reverse" onSort={handleSort}>
+                        </PerpsMarketSortHeader>
+                        <PerpsMarketSortHeader
+                            sortKey="change"
+                            sort={sort}
+                            className="flex-row-reverse"
+                            onSort={handleSort}
+                        >
                             <Trans>Price / 24h</Trans>
-                        </SortHeader>
+                        </PerpsMarketSortHeader>
                     </div>
                     <div className="flex min-h-0 flex-1 flex-col">
                         {categoryMarkets.length ? (

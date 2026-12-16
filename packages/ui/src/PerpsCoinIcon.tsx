@@ -64,7 +64,7 @@ export const PerpsCoinIcon = memo(function PerpsCoinIcon({
                 />
             ) : null}
             {resource.loading ? (
-                <span className="bg-bg absolute inset-0 animate-pulse rounded-full" />
+                <span className="bg-main/15 absolute inset-0 animate-pulse rounded-full" />
             ) : resource.failed ? (
                 <span
                     className={cn(

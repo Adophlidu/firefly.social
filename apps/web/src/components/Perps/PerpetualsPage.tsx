@@ -2,7 +2,7 @@
 
 import { useRouter } from '@bprogress/next';
 import { PageRoute } from '@dimensiondev/enums';
-import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
+import { useIsLarge, useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { ChevronDoubleLeftIcon } from '@dimensiondev/icons/ChevronDoubleLeftIcon';
 import { ChevronDoubleRightIcon } from '@dimensiondev/icons/ChevronDoubleRightIcon';
 import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
@@ -45,6 +45,7 @@ import {
 } from 'react';
 
 import { AskChatButton } from '#/components/AskChatButton.js';
+import { getFirstScreenRows } from '#/components/Perps/getFirstScreenRows.js';
 import { usePerpsFavorites } from '#/components/Perps/hooks/usePerpsFavorites.js';
 import { toPerpsCoinDisplayName, toRawPerpsMarketName } from '#/components/Perps/marketSelection.js';
 import { createPerpsOrderBookIntent } from '#/components/Perps/orderBookIntent.js';
@@ -107,6 +108,11 @@ import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfil
 type WorkspaceTab = 'chart' | 'order-book' | 'trades' | 'takes' | 'leaderboard' | 'details';
 
 const ACCOUNT_PANEL_HEIGHT_STORAGE_KEY = 'firefly:perps:account-panel-height';
+/** Heights of the Trades and Leaderboard panels' own header and rows, see `getFirstScreenRows`. */
+const TRADES_LAYOUT = { headerHeight: 74, rowHeight: 46 };
+const LEADERBOARD_LAYOUT = { headerHeight: 53, rowHeight: 45 };
+/** Switching market remounts the page; the trader who compares order books stays on that tab. */
+let lastWorkspaceTab: WorkspaceTab = 'chart';
 const DEFAULT_ACCOUNT_PANEL_HEIGHT = 200;
 const MIN_ACCOUNT_PANEL_HEIGHT = 140;
 /** From here the page is the terminal (PerpsResponsive.module.css), with a column for the open order panel. */
@@ -319,7 +325,7 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
     const { coinInfo, isLoading: isMarketsLoading, markets, rawCoin, error } = usePerpsMarketData(selectedCoin);
     const { evm: privyEvmAddress } = usePrivyAddresses();
     const accountAddress = privyEvmAddress as PerpsAddress | undefined;
-    const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('chart');
+    const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>(lastWorkspaceTab);
     const [infoPanelOpen, setInfoPanelOpen] = useState(true);
     const [infoTab, setInfoTab] = useState<PerpsInfoTab>('markets');
     const [orderBookOpen, setOrderBookOpen] = useState(false);
@@ -412,13 +418,27 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
         capturePerpsEvent(eventId, { firefly_wallet_address: accountAddress });
     }, [accountAddress, accountTab]);
 
+    const isTerminal = useIsLarge();
     const handleSelectMarket = useCallback(
-        (coin: string) => {
+        (coin: string, history?: 'replace') => {
             const nextSearchParams = new URLSearchParams(searchParams);
             nextSearchParams.set('source', 'perps detail');
-            router.replace(resolvePerpsMarketPath(coin, resolvedAccountTab, nextSearchParams));
+            const path = resolvePerpsMarketPath(coin, resolvedAccountTab, nextSearchParams);
+            // On a phone Back is the way to return to the last market; the terminal keeps its list in view.
+            if (isTerminal || history === 'replace') router.replace(path);
+            else router.push(path);
         },
-        [resolvedAccountTab, router, searchParams],
+        [isTerminal, resolvedAccountTab, router, searchParams],
+    );
+
+    const showChart = useCallback(() => {
+        lastWorkspaceTab = 'chart';
+        setWorkspaceTab('chart');
+        window.scrollTo({ top: 0 });
+    }, []);
+    const handleSheetSelectMarket = useCallback(
+        (coin: string) => handleSelectMarket(coin, 'replace'),
+        [handleSelectMarket],
     );
 
     const handleWalletIntent = useCallback(
@@ -898,8 +918,9 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                                         selectedFavorite={selectedFavorite}
                                         isLoggedIn={isFavoritesLoggedIn}
                                         favoriteDisabled={isFavoritePending}
-                                        onSelect={handleSelectMarket}
+                                        onSelect={handleSheetSelectMarket}
                                         onToggleFavorite={toggleFavorite}
+                                        caption={isMarketLoading ? undefined : t`Vol ${metricValues.volume.display}`}
                                     />
                                 </div>
                                 <div className={styles.mobileMarketSummary}>
@@ -1133,7 +1154,11 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                                     aria-selected={workspaceTab === item.id}
                                     aria-controls={item.controls}
                                     className={styles.workspaceTab}
-                                    onClick={() => setWorkspaceTab(item.id)}
+                                    onClick={(event) => {
+                                        lastWorkspaceTab = item.id;
+                                        setWorkspaceTab(item.id);
+                                        event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center' });
+                                    }}
                                 >
                                     {item.label}
                                 </button>
@@ -1142,7 +1167,8 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
 
                         <div
                             className={cn(styles.workspace, {
-                                [styles.workspaceAutoHeight]: workspaceTab === 'details' || workspaceTab === 'takes',
+                                [styles.workspaceAutoHeight]: workspaceTab !== 'chart' && workspaceTab !== 'order-book',
+                                [styles.workspaceFitContent]: workspaceTab === 'details',
                             })}
                         >
                             <div
@@ -1187,10 +1213,14 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                                         styles.workspacePane,
                                         styles.mobileOnlyPane,
                                         styles.workspacePaneActive,
-                                        'overflow-y-auto',
                                     )}
                                 >
-                                    <PerpsLiveTradesPanel coin={rawCoin} szDecimals={coinInfo?.szDecimals} enabled />
+                                    <PerpsLiveTradesPanel
+                                        coin={rawCoin}
+                                        szDecimals={coinInfo?.szDecimals}
+                                        enabled
+                                        pageSize={getFirstScreenRows(window.innerHeight, TRADES_LAYOUT)}
+                                    />
                                 </div>
                             ) : null}
                             {workspaceTab === 'takes' && FEATURE_FLAGS.takes ? (
@@ -1221,10 +1251,12 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                                         styles.workspacePane,
                                         styles.mobileOnlyPane,
                                         styles.workspacePaneActive,
-                                        'flex flex-col',
                                     )}
                                 >
-                                    <PerpsCompactLeaderboard />
+                                    <PerpsCompactLeaderboard
+                                        pageSize={getFirstScreenRows(window.innerHeight, LEADERBOARD_LAYOUT)}
+                                        onShowOnChart={showChart}
+                                    />
                                 </div>
                             ) : null}
                             {workspaceTab === 'details' ? (
@@ -1300,10 +1332,16 @@ export function PerpetualsPage({ coin: selectedCoin }: Props) {
                         className={cn(styles.mobileTradeButton, 'bg-successSolid')}
                         onClick={buyIntent}
                     >
-                        <Trans>Buy/Long</Trans>
+                        <span className="shrink-0">
+                            <Trans>Buy/Long</Trans>
+                        </span>
+                        <span className="min-w-0 truncate">{selectedCoinDisplayName}</span>
                     </button>
                     <button type="button" className={cn(styles.mobileTradeButton, 'bg-fail')} onClick={sellIntent}>
-                        <Trans>Sell/Short</Trans>
+                        <span className="shrink-0">
+                            <Trans>Sell/Short</Trans>
+                        </span>
+                        <span className="min-w-0 truncate">{selectedCoinDisplayName}</span>
                     </button>
                 </div>
             </div>

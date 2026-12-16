@@ -1,5 +1,6 @@
 'use client';
 
+import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
@@ -40,6 +41,7 @@ const MAX_BOOK_LEVELS = 10;
 const MIN_BOOK_LEVELS = 3;
 const MIN_ROW_HEIGHT_PX = 20;
 const SPREAD_ROW_HEIGHT_PX = 44;
+const COMPACT_SPREAD_ROW_HEIGHT_PX = 28;
 
 interface OrderBookSelectProps<T extends string | number> {
     label: string;
@@ -58,7 +60,7 @@ function OrderBookSelectInner<T extends string | number>({ label, options, value
             buttonProps={{
                 'aria-label': label,
                 className:
-                    'flex h-6 w-full items-center justify-between rounded bg-lightBg px-2 text-xs font-medium text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight',
+                    'flex h-6 w-full items-center justify-between rounded bg-lightBg px-2 text-xs font-medium text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight max-lg:h-9 max-lg:rounded-lg max-lg:border max-lg:border-line max-lg:px-3',
             }}
             // eslint-disable-next-line react/no-unstable-nested-components -- render prop, not a component
             button={({ open }) => (
@@ -77,7 +79,7 @@ function OrderBookSelectInner<T extends string | number>({ label, options, value
                         type="button"
                         role="option"
                         aria-selected={option.value === value}
-                        className="flex h-7 w-full items-center rounded px-2 text-left text-xs font-medium text-main hover:bg-lightBg aria-selected:bg-lightBg"
+                        className="flex h-7 w-full items-center rounded px-2 text-left text-xs font-medium text-main hover:bg-lightBg aria-selected:bg-lightBg max-lg:h-11 max-lg:rounded-lg max-lg:px-3 max-lg:text-sm"
                         onClick={() => {
                             onChange(option.value);
                             close();
@@ -103,12 +105,7 @@ interface BookRowsProps {
 
 const BookRows = memo(function BookRows({ rows, side, unit, szDecimals, onSelectPrice }: BookRowsProps) {
     return (
-        <div
-            className={cn(
-                'flex min-h-0 flex-1 flex-col overflow-hidden',
-                side === 'ask' ? styles.orderBookAsks : styles.orderBookBids,
-            )}
-        >
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
             {rows.map((level, index) => {
                 const displayPrice = szDecimals === undefined ? level.px : formatPerpsPrice(level.px, szDecimals);
                 return (
@@ -118,7 +115,7 @@ const BookRows = memo(function BookRows({ rows, side, unit, szDecimals, onSelect
                         type="button"
                         aria-label={side === 'ask' ? t`Buy at ${displayPrice}` : t`Sell at ${displayPrice}`}
                         className={cn(
-                            'relative grid min-h-4 flex-1 grid-cols-[minmax(0,0.9fr)_minmax(0,0.8fr)_minmax(0,1.1fr)] items-center gap-2 border-0 bg-transparent p-0 text-left text-xs font-medium tabular-nums leading-[14px] outline-none focus-visible:ring-2 focus-visible:ring-highlight',
+                            'relative grid min-h-4 flex-1 grid-cols-[minmax(0,0.9fr)_minmax(0,0.8fr)_minmax(0,1.1fr)] items-center gap-2 border-0 bg-transparent p-0 text-left text-xs font-medium tabular-nums leading-[14px] outline-none focus-visible:ring-2 focus-visible:ring-highlight max-lg:px-1.5',
                             side === 'ask' ? 'hover:bg-fail/10' : 'hover:bg-success/10',
                         )}
                         onClick={() => onSelectPrice(level.px, side)}
@@ -182,6 +179,8 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
 }: PerpsOrderBookContentProps) {
     const coinDisplayName = toPerpsCoinDisplayName(coin);
     const levelsAreaRef = useRef<HTMLDivElement>(null);
+    const isTerminal = useIsLarge();
+    const spreadRowHeight = isTerminal ? SPREAD_ROW_HEIGHT_PX : COMPACT_SPREAD_ROW_HEIGHT_PX;
     const [visibleLevels, setVisibleLevels] = useState(MAX_BOOK_LEVELS);
     const { book, levels, isLoading, error } = usePerpsOrderBook(coin, stepIndex, MAX_BOOK_LEVELS);
 
@@ -189,7 +188,7 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
         const element = levelsAreaRef.current;
         if (!element || typeof ResizeObserver === 'undefined') return;
         const measure = () => {
-            const available = element.clientHeight - SPREAD_ROW_HEIGHT_PX;
+            const available = element.clientHeight - spreadRowHeight;
             const perSide = Math.floor(available / 2 / MIN_ROW_HEIGHT_PX);
             setVisibleLevels(Math.max(MIN_BOOK_LEVELS, Math.min(MAX_BOOK_LEVELS, perSide)));
         };
@@ -197,7 +196,7 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
         const observer = new ResizeObserver(measure);
         observer.observe(element);
         return () => observer.disconnect();
-    }, []);
+    }, [spreadRowHeight]);
 
     // Keep the levels closest to the spread when vertical space shrinks:
     // best asks sit at the bottom of the ask list; best bids sit at the top of the bid list.
@@ -240,7 +239,7 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
             className={cn(styles.orderBook, 'flex shrink-0 flex-col border-b border-line bg-primaryBottom')}
         >
             <div className={cn(styles.orderBookBody, 'flex min-h-0 flex-1 flex-col pt-2')}>
-                <div className="flex h-6 gap-3">
+                <div className="flex h-6 gap-3 max-lg:mb-1 max-lg:h-9 max-lg:gap-2 max-lg:px-1.5">
                     <OrderBookSelect<number>
                         label={t`Select price aggregation`}
                         options={stepOptions}
@@ -254,7 +253,7 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
                         onChange={onUnitChange}
                     />
                 </div>
-                <div className="grid h-6 grid-cols-[minmax(0,0.9fr)_minmax(0,0.8fr)_minmax(0,1.1fr)] items-center gap-2 text-xs leading-[14px] text-second">
+                <div className="grid h-6 grid-cols-[minmax(0,0.9fr)_minmax(0,0.8fr)_minmax(0,1.1fr)] items-center gap-2 text-xs leading-[14px] text-second max-lg:px-1.5">
                     <span>
                         <Trans>Price</Trans>
                     </span>
@@ -298,7 +297,7 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
                                 szDecimals={szDecimals}
                                 onSelectPrice={onSelectPrice}
                             />
-                            <div className="my-1 flex h-9 shrink-0 items-center justify-center bg-lightBg px-2 text-xs leading-[14px] text-main">
+                            <div className="my-1 flex h-9 shrink-0 items-center justify-center bg-lightBg px-2 text-xs leading-[14px] text-main max-lg:my-0.5 max-lg:h-6">
                                 <span className="flex items-center gap-2 text-second">
                                     <Trans>Spread</Trans>
                                     <span className="tabular-nums text-main">

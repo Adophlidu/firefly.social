@@ -68,7 +68,7 @@ export const PerpsPositionsEmptyState = memo(function PerpsPositionsEmptyState({
                 size="sm"
                 fill
                 data-perps-account-empty=""
-                className="min-h-[72px] flex-1"
+                className="min-h-[72px] flex-1 max-lg:flex-none max-lg:py-8"
                 message={<Trans>No open positions</Trans>}
                 description={<Trans>Deposit USDC to place your first trade.</Trans>}
                 action={
@@ -87,7 +87,7 @@ export const PerpsPositionsEmptyState = memo(function PerpsPositionsEmptyState({
             size="sm"
             fill
             data-perps-account-empty=""
-            className="min-h-[72px] flex-1"
+            className="min-h-[72px] flex-1 max-lg:flex-none max-lg:py-8"
             message={<Trans>No open positions</Trans>}
             description={
                 suggestedMarkets.length === 0 ? undefined : favoriteMarkets.length ? (

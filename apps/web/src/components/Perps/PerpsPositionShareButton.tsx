@@ -127,7 +127,8 @@ export const PerpsPositionShareButton = memo(function PerpsPositionShareButton({
                 aria-label={t`Share`}
                 disabled={loading}
                 className={cn(
-                    'inline-flex size-7 shrink-0 items-center justify-center rounded-full text-second hover:bg-link/[0.2] hover:text-link',
+                    'relative inline-flex size-7 shrink-0 items-center justify-center rounded-full text-second hover:bg-link/[0.2] hover:text-link',
+                    "[@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:-inset-2 [@media(pointer:coarse)]:after:content-['']",
                     className,
                 )}
                 onClick={() => void openPreview()}

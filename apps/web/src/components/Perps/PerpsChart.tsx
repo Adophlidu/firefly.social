@@ -225,7 +225,9 @@ export const PerpsChart = memo(function PerpsChart({
     const chartMessages = useMemo(() => resolveKlineMessages(locale), [locale]);
     const [chartApi, setChartApi] = useState<ChartApi | null>(null);
     const datafeed = useMemo(() => createVisibleDataFeed(createHyperliquidDataFeed(client)), [client]);
-    const theme = resolvePerpsKlineTheme(isDarkMode, useFestiveSkin());
+    const baseTheme = resolvePerpsKlineTheme(isDarkMode, useFestiveSkin());
+    // The OHLC line is one unbroken row on the canvas: at the default 12px it runs into the price axis.
+    const theme = useMemo(() => (isMobile ? { ...baseTheme, fontSize: 10 } : baseTheme), [baseTheme, isMobile]);
     const dexes = useMemo(() => getPerpsDexes(markets.data), [markets.data]);
     const accountQueries = useQueries({
         queries: dexes.map((dex) => ({

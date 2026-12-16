@@ -59,6 +59,7 @@ import { getPerpsLiquidationDistance } from '#/components/Perps/perpsPositionRis
 import { PerpsPositionsEmptyState } from '#/components/Perps/PerpsPositionsEmptyState.js';
 import { PerpsPositionShareButton } from '#/components/Perps/PerpsPositionShareButton.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
+import { PerpsShowMoreButton } from '#/components/Perps/PerpsShowMoreButton.js';
 import { PerpsTpslDetailsModal } from '#/components/Perps/PerpsTpslDetailsModal.js';
 import { PerpsWeeklyRecapButton } from '#/components/Perps/PerpsWeeklyRecapButton.js';
 import { buildTradingHistoryFinancials } from '#/components/Perps/tradingHistoryPresentation.js';
@@ -125,7 +126,7 @@ function EmptyState({
             description={description}
             action={action}
             data-perps-account-empty={settled ? '' : undefined}
-            className="min-h-[72px] flex-1"
+            className="min-h-[72px] flex-1 max-lg:flex-none max-lg:py-8"
             message={children}
         />
     );
@@ -221,6 +222,21 @@ function AccountSummary({ positions }: { positions: PerpsAccountData['assetPosit
     );
 }
 
+/**
+ * On a phone the tabs sit at the foot of the first screen and their content below it, so tapping one
+ * brings the panel up. The terminal shows the panel already, and scrolling would move its fixed layout.
+ */
+function scrollToAccountPanel(event: React.MouseEvent<HTMLElement>) {
+    if (window.matchMedia('(min-width: 1280px)').matches) return;
+    const tab = event.currentTarget;
+    // The tab bar answers a second tap by scrolling the page to its top, away from the list.
+    if (tab.dataset.state === 'active') event.preventDefault();
+    tab.closest('section')?.scrollIntoView({
+        block: 'start',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+}
+
 function AccountTabs({ tab, counts, onChange, summary }: TabsProps) {
     const tabs = [
         { id: 'positions' as const, label: <Trans>Positions</Trans> },
@@ -242,7 +258,7 @@ function AccountTabs({ tab, counts, onChange, summary }: TabsProps) {
             <TabBar
                 value={tab}
                 onValueChange={(value) => onChange(value as PerpsAccountTab)}
-                className="flex items-start"
+                className={cn(styles.accountTabBar, 'flex items-start')}
             >
                 <TabBarList
                     aria-label={t`Perpetuals account`}
@@ -252,6 +268,7 @@ function AccountTabs({ tab, counts, onChange, summary }: TabsProps) {
                         <TabBarItem
                             key={item.id}
                             value={item.id}
+                            onClick={scrollToAccountPanel}
                             className={cn(
                                 getUnderlineTabClassName({ active: 'data-state', branded: false, size: 'md' }),
                                 styles.accountTab,
@@ -369,12 +386,17 @@ const MobileAccountCard = memo(function MobileAccountCard({
     header,
     primary,
     summary,
+    summaryClassName,
+    actions,
     details,
 }: {
     id: string;
     header: React.ReactNode;
     primary: React.ReactNode;
     summary: React.ReactNode;
+    summaryClassName?: string;
+    /** Always on the card, so the urgent ones never sit behind "Show details". */
+    actions?: React.ReactNode;
     details?: React.ReactNode;
 }) {
     const [isExpanded, setIsExpanded] = useState(false);
@@ -389,11 +411,11 @@ const MobileAccountCard = memo(function MobileAccountCard({
                         <IconButton
                             icon={ChevronDownIcon}
                             label={isExpanded ? t`Hide details` : t`Show details`}
-                            size="sm"
+                            size="lg"
                             aria-expanded={isExpanded}
                             aria-controls={detailsId}
                             iconProps={{
-                                className: cn('transition-transform motion-reduce:transition-none', {
+                                className: cn('size-5 transition-transform motion-reduce:transition-none', {
                                     'rotate-180': isExpanded,
                                 }),
                             }}
@@ -403,7 +425,8 @@ const MobileAccountCard = memo(function MobileAccountCard({
                     ) : null}
                 </div>
             </div>
-            <div className={styles.mobileCardSummary}>{summary}</div>
+            <div className={cn(styles.mobileCardSummary, summaryClassName)}>{summary}</div>
+            {actions ? <div className={styles.mobileCardActions}>{actions}</div> : null}
             {details && isExpanded ? (
                 <div id={detailsId} className={styles.mobileCardDetails}>
                     {details}
@@ -435,9 +458,6 @@ const MobilePositionCards = memo(function MobilePositionCards({
     return (
         <div className={styles.mobileAccountCards}>
             <div className={styles.mobileAccountListHeader}>
-                <span className="text-xs text-third">
-                    <Trans>Positions</Trans> ({positions.length})
-                </span>
                 <button
                     type="button"
                     className={styles.mobileAccountListAction}
@@ -478,26 +498,17 @@ const MobilePositionCards = memo(function MobilePositionCards({
                             <>
                                 <button
                                     type="button"
-                                    className={cn(
-                                        'block max-w-full truncate text-left text-base font-bold leading-5',
-                                        isLong ? 'text-success' : 'text-fail',
-                                    )}
+                                    className="-my-1.5 block max-w-full truncate py-1.5 text-left text-base font-bold leading-5 text-main"
                                     onClick={() => onSelectMarket(coin)}
                                 >
                                     {coinDisplayName}
                                 </button>
                                 <span className="mt-1 inline-flex items-center gap-1 text-xs leading-4 text-third">
-                                    <span>{isLong ? <Trans>Long</Trans> : <Trans>Short</Trans>}</span>
+                                    <span className={cn('font-semibold', isLong ? 'text-success' : 'text-fail')}>
+                                        {isLong ? <Trans>Long</Trans> : <Trans>Short</Trans>}
+                                    </span>
                                     <span>·</span>
                                     <span>{position.leverage.value}x</span>
-                                </span>
-                            </>
-                        }
-                        primary={
-                            <div className={pnl.isNegative() ? 'text-fail' : 'text-success'}>
-                                <span className="block text-sm font-bold leading-5">{formatPerpsPnl(pnl)}</span>
-                                <span className="flex items-center justify-end gap-1 text-xs leading-4">
-                                    {formatPositionReturnOnEquity(position.returnOnEquity)}
                                     <PerpsPositionShareButton
                                         className="-my-1.5"
                                         position={position}
@@ -509,6 +520,14 @@ const MobilePositionCards = memo(function MobilePositionCards({
                                         szDecimals={szDecimals}
                                         address={address}
                                     />
+                                </span>
+                            </>
+                        }
+                        primary={
+                            <div className={pnl.isNegative() ? 'text-fail' : 'text-success'}>
+                                <span className="block text-sm font-bold leading-5">{formatPerpsPnl(pnl)}</span>
+                                <span className="block text-xs leading-4">
+                                    {formatPositionReturnOnEquity(position.returnOnEquity)}
                                 </span>
                             </div>
                         }
@@ -527,32 +546,79 @@ const MobilePositionCards = memo(function MobilePositionCards({
                                     value={formatPerpsUsd(position.positionValue)}
                                 />
                                 <MobileField
+                                    label={<Trans>Liq. Price</Trans>}
+                                    value={
+                                        <LiquidationPrice
+                                            liquidationPrice={position.liquidationPx}
+                                            markPrice={getPositionMarkPrice(
+                                                markPriceByCoin.get(position.coin),
+                                                position.positionValue,
+                                                position.szi,
+                                            )}
+                                            isLong={isLong}
+                                            szDecimals={szDecimals}
+                                        />
+                                    }
+                                />
+                                <MobileField
                                     label={<Trans>Entry Price</Trans>}
                                     value={
                                         szDecimals === undefined ? '--' : formatPerpsPrice(position.entryPx, szDecimals)
                                     }
                                 />
                                 <MobileField label={<Trans>Mark Price</Trans>} value={markPrice} />
+                                <MobileField
+                                    label={<Trans>TP/SL</Trans>}
+                                    value={
+                                        showAttachedOrders ? (
+                                            <button
+                                                type="button"
+                                                className="text-highlight"
+                                                onClick={() => onTabChange('orders')}
+                                            >
+                                                <Trans>View orders</Trans>
+                                            </button>
+                                        ) : (
+                                            <span>
+                                                <span className="text-success">
+                                                    {tp && szDecimals !== undefined
+                                                        ? formatPerpsPrice(tp.triggerPx, szDecimals)
+                                                        : '--'}
+                                                </span>{' '}
+                                                /{' '}
+                                                <span className="text-fail">
+                                                    {sl && szDecimals !== undefined
+                                                        ? formatPerpsPrice(sl.triggerPx, szDecimals)
+                                                        : '--'}
+                                                </span>
+                                            </span>
+                                        )
+                                    }
+                                />
+                            </>
+                        }
+                        summaryClassName={styles.mobileCardSummaryWide}
+                        actions={
+                            <>
+                                <button
+                                    type="button"
+                                    className={styles.mobileCardSecondaryAction}
+                                    onClick={() => onIntent({ kind: 'edit-tpsl', ...positionIntent })}
+                                >
+                                    <Trans>Edit TP/SL</Trans>
+                                </button>
+                                <button
+                                    type="button"
+                                    className={styles.mobileCardPrimaryAction}
+                                    onClick={() => onIntent({ kind: 'market-close', ...positionIntent })}
+                                >
+                                    <Trans>Market close</Trans>
+                                </button>
                             </>
                         }
                         details={
                             <>
                                 <div className={styles.mobileCardDetailGrid}>
-                                    <MobileField
-                                        label={<Trans>Liq. Price</Trans>}
-                                        value={
-                                            <LiquidationPrice
-                                                liquidationPrice={position.liquidationPx}
-                                                markPrice={getPositionMarkPrice(
-                                                    markPriceByCoin.get(position.coin),
-                                                    position.positionValue,
-                                                    position.szi,
-                                                )}
-                                                isLong={isLong}
-                                                szDecimals={szDecimals}
-                                            />
-                                        }
-                                    />
                                     <MobileField
                                         label={<Trans>Margin</Trans>}
                                         value={
@@ -570,35 +636,7 @@ const MobilePositionCards = memo(function MobilePositionCards({
                                                 ? undefined
                                                 : fundingPaymentValue.isPositive()
                                                   ? 'text-success'
-                                                  : 'text-danger'
-                                        }
-                                    />
-                                    <MobileField
-                                        label={<Trans>TP/SL</Trans>}
-                                        value={
-                                            showAttachedOrders ? (
-                                                <button
-                                                    type="button"
-                                                    className="text-highlight"
-                                                    onClick={() => onTabChange('orders')}
-                                                >
-                                                    <Trans>View orders</Trans>
-                                                </button>
-                                            ) : (
-                                                <span>
-                                                    <span className="text-success">
-                                                        {tp && szDecimals !== undefined
-                                                            ? formatPerpsPrice(tp.triggerPx, szDecimals)
-                                                            : '--'}
-                                                    </span>{' '}
-                                                    /{' '}
-                                                    <span className="text-fail">
-                                                        {sl && szDecimals !== undefined
-                                                            ? formatPerpsPrice(sl.triggerPx, szDecimals)
-                                                            : '--'}
-                                                    </span>
-                                                </span>
-                                            )
+                                                  : 'text-fail'
                                         }
                                     />
                                 </div>
@@ -615,23 +653,9 @@ const MobilePositionCards = memo(function MobilePositionCards({
                                     <button
                                         type="button"
                                         className={styles.mobileCardSecondaryAction}
-                                        onClick={() => onIntent({ kind: 'edit-tpsl', ...positionIntent })}
-                                    >
-                                        <Trans>Edit TP/SL</Trans>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className={styles.mobileCardSecondaryAction}
                                         onClick={() => onIntent({ kind: 'limit-close', ...positionIntent })}
                                     >
                                         <Trans>Limit close</Trans>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className={styles.mobileCardPrimaryAction}
-                                        onClick={() => onIntent({ kind: 'market-close', ...positionIntent })}
-                                    >
-                                        <Trans>Market close</Trans>
                                     </button>
                                 </div>
                             </>
@@ -667,9 +691,6 @@ const MobileOrderCards = memo(function MobileOrderCards({
     return (
         <div className={styles.mobileAccountCards}>
             <div className={styles.mobileAccountListHeader}>
-                <span className="text-xs text-third">
-                    <Trans>Open Orders</Trans> ({orders.length})
-                </span>
                 <button
                     type="button"
                     className={styles.mobileAccountListAction}
@@ -703,22 +724,36 @@ const MobileOrderCards = memo(function MobileOrderCards({
                             <>
                                 <button
                                     type="button"
-                                    className={cn(
-                                        'block max-w-full truncate text-left text-base font-bold leading-5',
-                                        isLong ? 'text-success' : 'text-fail',
-                                    )}
+                                    className="-my-1.5 block max-w-full truncate py-1.5 text-left text-base font-bold leading-5 text-main"
                                     onClick={() => onSelectMarket(toDisplayPerpsMarketName(order.coin))}
                                 >
                                     {coinDisplayName}
                                 </button>
                                 <span className="mt-1 flex min-w-0 items-center gap-1 text-xs leading-4 text-third">
-                                    <OrderDirectionLabel direction={presentation.direction} />
+                                    <span className={cn('font-semibold', isLong ? 'text-success' : 'text-fail')}>
+                                        <OrderDirectionLabel direction={presentation.direction} />
+                                    </span>
                                     <span>·</span>
                                     <OrderTypeLabel orderType={order.orderType} />
                                 </span>
                             </>
                         }
-                        primary={<span className="text-sm font-bold leading-5 text-main">{formattedPrice}</span>}
+                        primary={
+                            <button
+                                type="button"
+                                aria-label={t`Cancel order`}
+                                className={cn(styles.mobileCardSecondaryAction, 'px-3')}
+                                onClick={() =>
+                                    onIntent({
+                                        kind: 'cancel-order',
+                                        coin: toDisplayPerpsMarketName(order.coin),
+                                        orderId: String(order.oid),
+                                    })
+                                }
+                            >
+                                <Trans>Cancel</Trans>
+                            </button>
+                        }
                         summary={
                             <>
                                 <MobileField
@@ -856,19 +891,6 @@ const MobileOrderCards = memo(function MobileOrderCards({
                                             <Trans>Edit price</Trans>
                                         </button>
                                     ) : null}
-                                    <button
-                                        type="button"
-                                        className={styles.mobileCardDangerAction}
-                                        onClick={() =>
-                                            onIntent({
-                                                kind: 'cancel-order',
-                                                coin: toDisplayPerpsMarketName(order.coin),
-                                                orderId: String(order.oid),
-                                            })
-                                        }
-                                    >
-                                        <Trans>Cancel order</Trans>
-                                    </button>
                                 </div>
                             </>
                         }
@@ -879,6 +901,8 @@ const MobileOrderCards = memo(function MobileOrderCards({
     );
 });
 
+const HISTORY_PAGE_SIZE = 10;
+
 const MobileHistoryCards = memo(function MobileHistoryCards({
     fills,
     szDecimalsByCoin,
@@ -888,12 +912,13 @@ const MobileHistoryCards = memo(function MobileHistoryCards({
     szDecimalsByCoin: ReadonlyMap<string, number>;
     onSelectMarket: (coin: string) => void;
 }) {
+    const [limit, setLimit] = useState(HISTORY_PAGE_SIZE);
     return (
         <div className={styles.mobileAccountCards}>
-            {fills.map((fill) => {
+            {fills.slice(0, limit).map((fill) => {
                 const { tradeValue, fee, closedPnl, closedPnlPercent } = buildTradingHistoryFinancials(fill);
                 const isBuy = fill.side === 'B';
-                const directionClassName = isBuy ? 'text-success' : 'text-danger';
+                const directionClassName = isBuy ? 'text-success' : 'text-fail';
                 const szDecimals = szDecimalsByCoin.get(fill.coin);
                 const coinDisplayName = toPerpsCoinDisplayName(fill.coin);
                 return (
@@ -904,16 +929,17 @@ const MobileHistoryCards = memo(function MobileHistoryCards({
                             <>
                                 <button
                                     type="button"
-                                    className={cn(
-                                        'block max-w-full truncate text-left text-base font-bold leading-5',
-                                        directionClassName,
-                                    )}
+                                    className="-my-1.5 block max-w-full truncate py-1.5 text-left text-base font-bold leading-5 text-main"
                                     onClick={() => onSelectMarket(toDisplayPerpsMarketName(fill.coin))}
                                 >
                                     {coinDisplayName}
                                 </button>
-                                <span className={cn('mt-1 block text-xs leading-4', directionClassName)}>
-                                    <FillDirectionLabel direction={fill.dir} />
+                                <span className="mt-1 flex flex-wrap items-center gap-x-1 text-xs leading-4 text-third">
+                                    <span className={cn('font-semibold', directionClassName)}>
+                                        <FillDirectionLabel direction={fill.dir} />
+                                    </span>
+                                    <span>·</span>
+                                    <span>{formatDateTime(fill.time)}</span>
                                 </span>
                             </>
                         }
@@ -923,13 +949,11 @@ const MobileHistoryCards = memo(function MobileHistoryCards({
                                     closedPnl?.isPositive()
                                         ? 'text-success'
                                         : closedPnl?.isNegative()
-                                          ? 'text-danger'
+                                          ? 'text-fail'
                                           : 'text-main'
                                 }
                             >
-                                {closedPnl === null || closedPnlPercent === null ? (
-                                    <span className="block text-sm font-bold leading-5">--</span>
-                                ) : (
+                                {closedPnl === null || closedPnlPercent === null ? null : (
                                     <>
                                         <span className="block text-sm font-bold leading-5">
                                             {formatPerpsPnl(closedPnl)}
@@ -964,12 +988,14 @@ const MobileHistoryCards = memo(function MobileHistoryCards({
                                     value={formatPerpsUsd(fee)}
                                     valueClassName={fee.isNegative() ? 'text-success' : undefined}
                                 />
-                                <MobileField label={<Trans>Date</Trans>} value={formatDateTime(fill.time)} />
                             </>
                         }
                     />
                 );
             })}
+            {fills.length > limit ? (
+                <PerpsShowMoreButton onClick={() => setLimit((current) => current + HISTORY_PAGE_SIZE * 2)} />
+            ) : null}
         </div>
     );
 });

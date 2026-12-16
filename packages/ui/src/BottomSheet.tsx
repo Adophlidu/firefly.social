@@ -3,8 +3,17 @@
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
 import { cn } from '@dimensiondev/utils/cn';
 import { Dialog, Transition } from '@headlessui/react';
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, type PointerEvent, type ReactNode, useRef } from 'react';
 
+/** Dragged this far down, or flicked down this fast (px/ms), the sheet closes; otherwise it springs back. */
+const DISMISS_DISTANCE = 96;
+const DISMISS_VELOCITY = 0.5;
+const LEAVE_DURATION = 200;
+
+/**
+ * Closes by dragging its handle down. Mark a header inside `children` with `data-sheet-drag-handle`
+ * and `touch-none` to let it drag the sheet too; controls in it keep their own taps.
+ */
 export interface BottomSheetProps {
     open: boolean;
     children?: ReactNode;
@@ -38,6 +47,50 @@ export function BottomSheet({
     modal = true,
 }: BottomSheetProps) {
     const { setRef } = useDisableScrollPassive();
+    const dragRef = useRef<{ pointerId: number; startY: number; startTime: number } | null>(null);
+
+    // The offset is the `translate` property, which adds to the `transform` the open/close transition
+    // animates: a dismissed sheet keeps sliding from where the finger left it.
+    function handlePointerDown(event: PointerEvent<HTMLElement>) {
+        const target = event.target as HTMLElement;
+        if (!event.isPrimary || event.button !== 0) return;
+        if (!target.closest('[data-sheet-drag-handle]') || target.closest('button, a, input')) return;
+        dragRef.current = { pointerId: event.pointerId, startY: event.clientY, startTime: event.timeStamp };
+        event.currentTarget.setPointerCapture(event.pointerId);
+    }
+
+    function handlePointerMove(event: PointerEvent<HTMLElement>) {
+        if (dragRef.current?.pointerId !== event.pointerId) return;
+        event.currentTarget.style.translate = `0 ${Math.max(0, event.clientY - dragRef.current.startY)}px`;
+    }
+
+    function handlePointerEnd(event: PointerEvent<HTMLElement>) {
+        const drag = dragRef.current;
+        if (drag?.pointerId !== event.pointerId) return;
+        dragRef.current = null;
+        const panel = event.currentTarget;
+        const springBack = () => {
+            panel.style.translate = '';
+            panel.animate?.([{ translate: `0 ${distance}px` }, { translate: '0 0' }], {
+                duration: 200,
+                easing: 'ease-out',
+            });
+        };
+        const distance = Math.max(0, event.clientY - drag.startY);
+        const velocity = distance / Math.max(1, event.timeStamp - drag.startTime);
+        const dismissed =
+            event.type === 'pointerup' &&
+            (distance > DISMISS_DISTANCE || (distance > 24 && velocity > DISMISS_VELOCITY));
+        if (!dismissed) {
+            springBack();
+            return;
+        }
+        onClose?.();
+        // A caller may refuse to close; the sheet then returns instead of staying half off screen.
+        window.setTimeout(() => {
+            if (panel.isConnected) springBack();
+        }, LEAVE_DURATION * 2);
+    }
 
     return (
         <Transition appear show={open} as={Fragment}>
@@ -76,9 +129,16 @@ export function BottomSheet({
                             dialogPanelClassName,
                         )}
                         style={{ overflow: !enableOverflow ? 'unset' : 'hidden' }}
+                        onPointerDown={handlePointerDown}
+                        onPointerMove={handlePointerMove}
+                        onPointerUp={handlePointerEnd}
+                        onPointerCancel={handlePointerEnd}
                     >
                         {!hiddenTopLine ? (
-                            <div className="absolute inset-x-0 top-0.5 z-10 m-auto flex w-20 cursor-pointer justify-center p-2">
+                            <div
+                                data-sheet-drag-handle
+                                className="absolute inset-x-0 top-0 z-10 m-auto flex h-7 w-40 cursor-grab touch-none justify-center pt-2.5"
+                            >
                                 <div className="bg-main h-1 w-12 rounded-full" />
                             </div>
                         ) : null}

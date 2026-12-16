@@ -8147,8 +8147,8 @@ msgid "To connect it here, sign in to that Firefly account and disconnect it in 
 msgstr "Para conectarla aquí, inicia sesión en esa cuenta de Firefly y desconéctala en Configuración → Cuentas conectadas."
 
 #. placeholder {0}: formatPerpsMarketUsd(market.volume).display
+#. placeholder {0}: metricValues.volume.display
 #. placeholder {0}: volume.display
-#. placeholder {0}: volumeText.display
 msgid "Vol {0}"
 msgstr "Vol. {0}"
 

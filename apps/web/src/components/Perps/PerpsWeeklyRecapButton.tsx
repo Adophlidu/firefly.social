@@ -27,11 +27,12 @@ export const PerpsWeeklyRecapButton = memo(function PerpsWeeklyRecapButton({ add
     usePerpsWeeklyRecapNudge(address, hasClosedTrades);
 
     return (
-        <div className="flex h-10 shrink-0 items-center border-b border-line px-2">
+        <div className="flex h-10 shrink-0 items-center border-b border-line px-2 max-lg:h-auto max-lg:self-stretch">
             <IconButton
                 icon={ChartBarIcon}
                 label={t`Weekly recap`}
                 size="sm"
+                className="[@media(pointer:coarse)]:size-9"
                 data-testid="perps-weekly-recap"
                 onClick={() => openPerpsWeeklyRecapModal({ address })}
             />

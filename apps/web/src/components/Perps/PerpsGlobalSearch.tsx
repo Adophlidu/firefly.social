@@ -171,7 +171,7 @@ export const PerpsGlobalSearch = memo(function PerpsGlobalSearch({
                     aria-label={t`Search Perps markets`}
                     placeholder={t`Search Perps markets...`}
                     value={query}
-                    className="min-w-0 flex-1 text-sm text-main placeholder:text-third"
+                    className="min-w-0 flex-1 text-sm text-main placeholder:text-third [@media(pointer:coarse)]:text-base"
                     onFocus={() => setOpen(true)}
                     onChange={(event) => {
                         setQuery(event.target.value);

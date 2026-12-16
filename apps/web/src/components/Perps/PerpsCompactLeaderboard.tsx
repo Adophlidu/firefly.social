@@ -22,6 +22,7 @@ import type { Address } from 'viem';
 
 import { fetchPerpsLeaderboard, PERPS_LEADERBOARD_STALE_MS } from '#/components/Perps/perpsLeaderboardQuery.js';
 import { formatPerpsMarketUsd } from '#/components/Perps/perpsNumberPresentation.js';
+import { PerpsShowMoreButton } from '#/components/Perps/PerpsShowMoreButton.js';
 import { PerpsTraderIdentity } from '#/components/Perps/PerpsTraderIdentity.js';
 import { perpsTraderParser } from '#/components/Perps/perpsTraderOverlay.js';
 import { WatchButton } from '#/components/Profile/WatchButton.js';
@@ -141,7 +142,7 @@ const CompactTraderRow = memo(function CompactTraderRow({
             {link}
             <div
                 className={cn(
-                    'flex shrink-0 items-center gap-1 overflow-hidden transition-[width] duration-150 motion-reduce:transition-none',
+                    'flex shrink-0 items-center gap-1 overflow-hidden transition-[width] duration-150 motion-reduce:transition-none [@media(hover:none)]:h-11 [@media(hover:none)]:justify-center',
                     showFollow
                         ? 'group-focus-within:w-[4.5rem] group-hover:w-[4.5rem] [@media(hover:none)]:w-[4.5rem]'
                         : 'group-focus-within:w-10 group-hover:w-10 [@media(hover:none)]:w-10',
@@ -150,6 +151,7 @@ const CompactTraderRow = memo(function CompactTraderRow({
             >
                 <IconButton
                     icon={CandlestickIcon}
+                    className="relative [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:-inset-1 [@media(pointer:coarse)]:after:content-['']"
                     label={shownOnChart ? t`Hide trades on chart` : t`Show trades on chart`}
                     aria-pressed={shownOnChart}
                     iconProps={shownOnChart ? { variant: 'filled' } : undefined}
@@ -161,7 +163,17 @@ const CompactTraderRow = memo(function CompactTraderRow({
     );
 });
 
-export const PerpsCompactLeaderboard = memo(function PerpsCompactLeaderboard() {
+interface Props {
+    /** Lists this many traders and grows on request, for a panel that scrolls with the page. */
+    pageSize?: number;
+    /** The trades were just drawn on the chart, which this panel hides on a phone. */
+    onShowOnChart?: () => void;
+}
+
+export const PerpsCompactLeaderboard = memo(function PerpsCompactLeaderboard({ pageSize, onShowOnChart }: Props) {
+    // The size at opening: a browser bar that slides away must not add rows under the finger.
+    const [firstPage] = useState(pageSize);
+    const [limit, setLimit] = useState(firstPage ?? Number.POSITIVE_INFINITY);
     const [window, setWindow] = useState<PerpsLeaderboardWindow>('day');
     const [sort, setSort] = useState<PerpsLeaderboardSort>('pnl');
     const isLogin = useIsLogin();
@@ -169,9 +181,11 @@ export const PerpsCompactLeaderboard = memo(function PerpsCompactLeaderboard() {
     const toggleChartTrader = useCallback(
         (address: string) => {
             const next = address.toLowerCase() as `0x${string}`;
-            void setChartTrader((current) => (current === next ? null : next));
+            const isShown = chartTrader === next;
+            void setChartTrader(isShown ? null : next);
+            if (!isShown) onShowOnChart?.();
         },
-        [setChartTrader],
+        [chartTrader, onShowOnChart, setChartTrader],
     );
 
     const { data, isPending, isError, refetch } = useQuery({
@@ -184,7 +198,7 @@ export const PerpsCompactLeaderboard = memo(function PerpsCompactLeaderboard() {
 
     return (
         <div className="flex min-h-0 flex-1 flex-col">
-            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-line px-2.5 py-2">
+            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-line px-2.5 py-2 max-lg:px-3">
                 <div role="tablist" aria-label={t`Leaderboard timeframe`} className="flex items-center gap-0.5">
                     {WINDOWS.map((item) => {
                         const active = window === item.value;
@@ -195,7 +209,7 @@ export const PerpsCompactLeaderboard = memo(function PerpsCompactLeaderboard() {
                                 role="tab"
                                 aria-selected={active}
                                 className={cn(
-                                    'rounded-md px-2 py-1 text-xs font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-highlight',
+                                    'rounded-md px-2 py-1 text-xs font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-highlight max-lg:h-9 max-lg:min-w-11 max-lg:rounded-lg',
                                     active ? 'bg-lightBg text-main' : 'text-third hover:text-main',
                                 )}
                                 onClick={() => setWindow(item.value)}
@@ -208,7 +222,7 @@ export const PerpsCompactLeaderboard = memo(function PerpsCompactLeaderboard() {
                 <SelectRoot value={sort} onValueChange={(value) => setSort(value as PerpsLeaderboardSort)}>
                     <SelectTrigger
                         aria-label={t`Sort leaderboard by`}
-                        className="h-7 w-auto min-w-[82px] gap-1.5 rounded-lg px-2 py-0 text-xs font-semibold"
+                        className="h-7 w-auto min-w-[82px] gap-1.5 rounded-lg px-2 py-0 text-xs font-semibold max-lg:h-9"
                     >
                         <SelectValue />
                     </SelectTrigger>
@@ -226,10 +240,14 @@ export const PerpsCompactLeaderboard = memo(function PerpsCompactLeaderboard() {
                 </SelectRoot>
             </div>
 
-            <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto">
+            <div className={cn('flex-1', { 'no-scrollbar min-h-0 overflow-y-auto': !pageSize })}>
                 {isPending ? (
-                    <div role="status" aria-label={t`Loading leaderboard`} className="flex flex-col gap-2 p-3">
-                        {SKELETON_KEYS.map((key) => (
+                    <div
+                        role="status"
+                        aria-label={t`Loading leaderboard`}
+                        className={cn('flex flex-col', firstPage ? 'gap-[13px] px-3 py-1.5' : 'gap-2 p-3')}
+                    >
+                        {SKELETON_KEYS.slice(0, firstPage).map((key) => (
                             <Skeleton key={key} className="h-8 w-full rounded-lg" />
                         ))}
                     </div>
@@ -242,7 +260,7 @@ export const PerpsCompactLeaderboard = memo(function PerpsCompactLeaderboard() {
                     />
                 ) : rankedIndexes.length && data ? (
                     <div className="flex flex-col">
-                        {rankedIndexes.map((traderIndex, index) => {
+                        {rankedIndexes.slice(0, limit).map((traderIndex, index) => {
                             const trader = data.traders[traderIndex];
                             if (!trader) return null;
                             return (
@@ -258,6 +276,9 @@ export const PerpsCompactLeaderboard = memo(function PerpsCompactLeaderboard() {
                                 />
                             );
                         })}
+                        {firstPage && rankedIndexes.length > limit ? (
+                            <PerpsShowMoreButton onClick={() => setLimit((current) => current + 20)} />
+                        ) : null}
                     </div>
                 ) : (
                     <NoResultsFallback size="sm" fill message={<Trans>No traders found</Trans>} />

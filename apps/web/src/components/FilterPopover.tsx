@@ -55,6 +55,8 @@ export interface FilterPopoverProps {
      * Use `popover` to keep the anchored Headless panel.
      */
     mobilePresentation?: 'sheet' | 'popover';
+    /** The mobile sheet was opened or closed by the user; not called for the anchored panel. */
+    onSheetOpenChange?: (open: boolean) => void;
 }
 
 function renderContent(content: TriggerContent, ctx: FilterPopoverRenderContext): ReactNode {
@@ -76,9 +78,13 @@ function MobileSheetFilterPopover({
     tooltipProps,
     sheetProps,
     children,
+    onSheetOpenChange,
 }: Omit<FilterPopoverProps, 'panelClassName' | 'panelProps' | 'panelChrome' | 'mobilePresentation'>) {
     const [open, setOpen] = useState(false);
-    const close = useCallback(() => setOpen(false), []);
+    const close = useCallback(() => {
+        setOpen(false);
+        onSheetOpenChange?.(false);
+    }, [onSheetOpenChange]);
     const ctx: FilterPopoverRenderContext = { open, close };
     const {
         className: buttonClassName,
@@ -97,7 +103,8 @@ function MobileSheetFilterPopover({
             onClick={(event) => {
                 buttonOnClick?.(event);
                 if (event.defaultPrevented) return;
-                setOpen((current) => !current);
+                setOpen(!open);
+                onSheetOpenChange?.(!open);
             }}
             {...restButtonProps}
         >
@@ -137,6 +144,7 @@ export function FilterPopover({
     sheetProps,
     children,
     mobilePresentation = 'sheet',
+    onSheetOpenChange,
 }: FilterPopoverProps) {
     const isMedium = useIsMedium();
     const useSheet = !isMedium && mobilePresentation === 'sheet';
@@ -150,6 +158,7 @@ export function FilterPopover({
                 tooltip={tooltip}
                 tooltipProps={tooltipProps}
                 sheetProps={sheetProps}
+                onSheetOpenChange={onSheetOpenChange}
             >
                 {children}
             </MobileSheetFilterPopover>

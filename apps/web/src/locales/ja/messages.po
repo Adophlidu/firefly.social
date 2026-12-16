@@ -8104,8 +8104,8 @@ msgid "To connect it here, sign in to that Firefly account and disconnect it in 
 msgstr "ここで接続するには、その Firefly アカウントにサインインして「設定 → 接続済みアカウント」から連携を解除してください。"
 
 #. placeholder {0}: formatPerpsMarketUsd(market.volume).display
+#. placeholder {0}: metricValues.volume.display
 #. placeholder {0}: volume.display
-#. placeholder {0}: volumeText.display
 msgid "Vol {0}"
 msgstr "出来高 {0}"
 

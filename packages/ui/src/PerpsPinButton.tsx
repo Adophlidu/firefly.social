@@ -23,7 +23,9 @@ export const PerpsPinButton = memo(function PerpsPinButton({
             aria-label={label}
             aria-pressed={pinned}
             className={cn(
-                'focus-visible:ring-highlight group/pin flex shrink-0 items-center justify-center outline-none focus-visible:rounded focus-visible:ring-2 disabled:cursor-wait disabled:opacity-60',
+                // On touch screens the invisible ::after widens the target; the glyph keeps its size.
+                "focus-visible:ring-highlight group/pin relative [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:-inset-3 [@media(pointer:coarse)]:after:content-['']",
+                'flex shrink-0 items-center justify-center outline-none focus-visible:rounded focus-visible:ring-2 disabled:cursor-wait disabled:opacity-60',
                 pinned ? (variant === 'star' ? 'text-warn' : 'text-main') : 'text-third hover:text-main',
                 className,
             )}
