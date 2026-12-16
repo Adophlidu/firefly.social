@@ -25,7 +25,7 @@ import { useLitBulbs } from '#/app/wrapped-2026/hooks/useLitBulbs.js';
 import { useReveal } from '#/app/wrapped-2026/hooks/useReveal.js';
 import { useYearReview } from '#/app/wrapped-2026/hooks/useYearReview.js';
 import type { Friend } from '#/app/wrapped-2026/services/friends.js';
-import type { YearReviewResult } from '#/app/wrapped-2026/services/yearReview.js';
+import type { YearReviewResult, YearReviewStep } from '#/app/wrapped-2026/services/yearReview.js';
 
 /** Message key of each slide's name, read out when the slide changes. */
 const SLIDE_TITLES = {
@@ -64,6 +64,15 @@ function getSlides(review: YearReviewResult | null): SlideId[] {
 
 /** Taps on these never turn the page. */
 const INTERACTIVE_SELECTOR = 'button, .sheet, .modal-mask, .campaign-back-bar';
+
+/** Cover copy for the job step the poll last returned. */
+function loadingKey(step: YearReviewStep | null) {
+    if (step === 'queued') return 'cover.queued';
+    if (step === 'social') return 'cover.social';
+    if (step === 'prediction') return 'cover.prediction';
+    if (step === 'greeting') return 'cover.greeting';
+    return 'cover.loading';
+}
 
 export const CampaignPage = memo(function CampaignPage() {
     const t = useTranslations();
@@ -236,8 +245,11 @@ export const CampaignPage = memo(function CampaignPage() {
                 </button>
             </>
         ) : review ? null : (
-            <div className="tap-tip" role="status">
-                {t('cover.loading')}
+            <div className="cover-status" role="status">
+                <div className="tap-tip">{t(loadingKey(yearReview.step))}</div>
+                {yearReview.estimatedSeconds != null && yearReview.estimatedSeconds > 0 ? (
+                    <div className="cover-eta">{t('cover.remaining', { seconds: yearReview.estimatedSeconds })}</div>
+                ) : null}
             </div>
         );
 

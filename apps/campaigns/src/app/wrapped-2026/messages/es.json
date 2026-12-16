@@ -21,6 +21,11 @@
         "wish": "🎄 Que esta Navidad te envuelva en cariño y buenas noticias.",
         "signIn": "Inicia sesión para ver tu año",
         "loading": "Envolviendo tu año…",
+        "queued": "Esperando en la cola…",
+        "social": "Contando tus posts…",
+        "prediction": "Contando tus predicciones…",
+        "greeting": "Escribiendo tu deseo de Navidad…",
+        "remaining": "Quedan unos {seconds} s",
         "failed": "No pudimos preparar tu año",
         "retry": "Reintentar"
     },
@@ -87,7 +92,8 @@
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",
-        "title": "Un deseo de Navidad para <to>{username}</to> 🎄"
+        "title": "Un deseo de Navidad para <to>{username}</to> 🎄",
+        "fallback": "Feliz Navidad. Que el año nuevo te traiga calidez, buenas noticias y un poco de suerte."
     },
     "pass": {
         "title": "<b>{username}</b>\nya lleva gorro de Santa 🎅",

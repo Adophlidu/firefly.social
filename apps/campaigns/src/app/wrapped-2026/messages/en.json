@@ -21,6 +21,11 @@
         "wish": "🎄 May this Christmas wrap you in kindness and good news.",
         "signIn": "Sign in to unwrap your year",
         "loading": "Wrapping up your year…",
+        "queued": "Waiting in line…",
+        "social": "Counting your posts…",
+        "prediction": "Counting your predictions…",
+        "greeting": "Writing your Christmas wish…",
+        "remaining": "About {seconds}s left",
         "failed": "Couldn't wrap your year",
         "retry": "Try again"
     },
@@ -87,7 +92,8 @@
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",
-        "title": "A Christmas wish for <to>{username}</to> 🎄"
+        "title": "A Christmas wish for <to>{username}</to> 🎄",
+        "fallback": "Merry Christmas. May the new year bring you warmth, good news, and a little extra luck."
     },
     "pass": {
         "title": "<b>{username}</b>\ngot a Santa hat 🎅",

@@ -6,11 +6,11 @@ export type YearReviewCategoryKey = 'crypto' | 'sports' | 'esports' | 'politics'
 
 export interface YearReviewSocial {
     total_posts: number;
-    /** UTC month; null when there are no posts. */
+    /** Busiest month in the job timezone; null when there are no posts. */
     peak_post_month: { month: number; label: string; count: number } | null;
-    /** Always 12 entries, months 1 to 12. */
+    /** Always 12 entries, months 1 to 12, in the job timezone. */
     monthly_posts: Array<{ month: number; label: string; count: number }>;
-    /** Busiest UTC hour; null when there are no posts. */
+    /** Busiest hour in the job timezone; null when there are no posts. */
     peak_hours: { start_hour: number; end_hour: number; label: string; count: number } | null;
     active_platforms: Array<{ id: YearReviewPlatform; name: string; count: number }>;
     bound_platforms: Array<{ id: YearReviewPlatform; name: string }>;
@@ -83,25 +83,33 @@ export interface YearReviewResult {
     categories: YearReviewCategories;
     win_rate: YearReviewWinRate;
     greeting: { text: string; source: 'ai' | 'template' };
+    /** Timezone the months and peak hours were computed in. */
+    time_zone?: string;
 }
 
 export type YearReviewStatus = 'queued' | 'running' | 'done' | 'failed';
 
+export type YearReviewStep = 'queued' | 'social' | 'prediction' | 'greeting' | 'done' | 'failed' | 'collecting';
+
 export interface YearReviewJob {
     job_id: string;
     status: YearReviewStatus;
-    step: 'queued' | 'collecting' | 'done' | 'failed';
+    step: YearReviewStep;
+    /** IANA zone the server actually used. Absent until the timezone-aware API is live. */
+    time_zone?: string;
     language: string;
     result: YearReviewResult | null;
     error: string | null;
     estimated_seconds: number;
+    /** People who have a saved 2026 review. Present on GET, not on POST. */
+    hat_count?: number;
 }
 
 /** Starts (or reuses, within 15 minutes) the year review job of the signed-in account. */
-export function createYearReview(language: string, signal?: AbortSignal) {
+export function createYearReview(language: string, timeZone: string, signal?: AbortSignal) {
     return campaign.requestFireflyApi<YearReviewJob>('/v1/year-review/2026', {
         method: 'POST',
-        body: { language },
+        body: { language, time_zone: timeZone },
         signal,
     });
 }

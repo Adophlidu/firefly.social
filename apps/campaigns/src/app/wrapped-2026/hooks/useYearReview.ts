@@ -6,6 +6,7 @@ import { useLocale } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 import { campaign, useAccountQuerySync, useLoginState } from '#/app/wrapped-2026/campaign.js';
+import { browserTimeZone } from '#/app/wrapped-2026/helpers/browserTimeZone.js';
 import { createYearReview, fetchYearReview, type YearReviewJob } from '#/app/wrapped-2026/services/yearReview.js';
 
 const YEAR_REVIEW_QUERY_KEY = [...campaign.accountQueryKey, 'year-review'];
@@ -29,6 +30,7 @@ function pollInterval(job: YearReviewJob | undefined) {
  */
 export function useYearReview() {
     const locale = useLocale();
+    const timeZone = browserTimeZone();
     const loginState = useLoginState();
     const token = loginState.data;
     const [attempt, setAttempt] = useState(0);
@@ -36,13 +38,13 @@ export function useYearReview() {
     useAccountQuerySync(token);
 
     const created = useQuery({
-        queryKey: [...YEAR_REVIEW_QUERY_KEY, 'create', locale, attempt],
+        queryKey: [...YEAR_REVIEW_QUERY_KEY, 'create', locale, timeZone, attempt],
         enabled: !!token,
         // The server returns the running job again, so a repeated POST is harmless, but there is no need for one.
         staleTime: Infinity,
         refetchOnWindowFocus: false,
         retry: 1,
-        queryFn: ({ signal }) => createYearReview(locale, signal),
+        queryFn: ({ signal }) => createYearReview(locale, timeZone, signal),
     });
 
     const jobId = created.data?.job_id;
@@ -74,7 +76,9 @@ export function useYearReview() {
         job,
         result: job?.status === 'done' ? job.result : null,
         failed: !expired && (job?.status === 'failed' || !!error || (running && timedOut)),
+        step: job?.step ?? null,
         estimatedSeconds: job?.estimated_seconds ?? null,
+        timeZone: job?.time_zone ?? timeZone,
         retry: () => setAttempt((value) => value + 1),
     };
 }

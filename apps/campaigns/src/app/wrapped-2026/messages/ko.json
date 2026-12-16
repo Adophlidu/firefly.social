@@ -21,6 +21,11 @@
         "wish": "🎄 이번 크리스마스가 다정함과 좋은 소식으로 가득하길.",
         "signIn": "로그인하고 올해를 돌아보기",
         "loading": "당신의 한 해를 정리하는 중…",
+        "queued": "대기 중이에요…",
+        "social": "게시물을 집계하는 중…",
+        "prediction": "예측을 집계하는 중…",
+        "greeting": "크리스마스 응원을 쓰는 중…",
+        "remaining": "약 {seconds}초 남았어요",
         "failed": "만들지 못했어요",
         "retry": "다시 시도"
     },
@@ -87,7 +92,8 @@
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",
-        "title": "<to>{username}</to>에게 보내는\n크리스마스 응원 🎄"
+        "title": "<to>{username}</to>에게 보내는\n크리스마스 응원 🎄",
+        "fallback": "메리 크리스마스. 새해에는 따뜻함과 좋은 소식, 작은 행운이 함께하길."
     },
     "pass": {
         "title": "<b>{username}</b>\n산타 모자를 썼어요 🎅",

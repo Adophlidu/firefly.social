@@ -21,6 +21,11 @@
         "wish": "🎄 このクリスマスが優しさと良い知らせに包まれますように。",
         "signIn": "ログインして1年を振り返る",
         "loading": "あなたの1年をまとめています…",
+        "queued": "順番待ちです…",
+        "social": "投稿を集計しています…",
+        "prediction": "予測を集計しています…",
+        "greeting": "クリスマスの願いを書いています…",
+        "remaining": "あと約 {seconds} 秒",
         "failed": "作成できませんでした",
         "retry": "もう一度試す"
     },
@@ -87,7 +92,8 @@
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",
-        "title": "<to>{username}</to> への\nクリスマスの願い 🎄"
+        "title": "<to>{username}</to> への\nクリスマスの願い 🎄",
+        "fallback": "メリークリスマス。新しい一年が、あたたかさと良い知らせ、少しの幸運に包まれますように。"
     },
     "pass": {
         "title": "<b>{username}</b>\nがサンタ帽をかぶりました 🎅",

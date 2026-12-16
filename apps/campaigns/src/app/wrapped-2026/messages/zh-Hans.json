@@ -21,6 +21,11 @@
         "wish": "🎄 愿这个圣诞，你被温柔和好消息包围。",
         "signIn": "登录查看你的年度回顾",
         "loading": "正在打包你的这一年…",
+        "queued": "正在排队…",
+        "social": "正在统计发帖…",
+        "prediction": "正在统计预测…",
+        "greeting": "正在写寄语…",
+        "remaining": "大约还要 {seconds} 秒",
         "failed": "生成失败了",
         "retry": "再试一次"
     },
@@ -87,7 +92,8 @@
     },
     "blessing": {
         "kicker": "CHRISTMAS WISH",
-        "title": "致 <to>{username}</to> 的\n圣诞祝福 🎄"
+        "title": "致 <to>{username}</to> 的\n圣诞祝福 🎄",
+        "fallback": "圣诞快乐，愿新的一年每一次判断都精准命中。"
     },
     "pass": {
         "title": "<b>{username}</b>\n戴上了圣诞帽 🎅",

@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormatter, useTranslations } from 'next-intl';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { type CSSProperties, memo, type ReactNode, useRef } from 'react';
 import QRCode from 'react-qr-code';
 
@@ -14,6 +14,7 @@ import { Snow } from '#/app/wrapped-2026/components/Snow.js';
 import { useMonthName } from '#/app/wrapped-2026/components/useMonthName.js';
 import { useWrappedData } from '#/app/wrapped-2026/components/WrappedDataContext.js';
 import { EVENT_URL } from '#/app/wrapped-2026/constants.js';
+import { displayGreeting } from '#/app/wrapped-2026/helpers/displayGreeting.js';
 import { mockWrapped } from '#/app/wrapped-2026/mock.js';
 import type { Friend } from '#/app/wrapped-2026/services/friends.js';
 import type { YearReviewCategoryKey, YearReviewPlatform } from '#/app/wrapped-2026/services/yearReview.js';
@@ -89,7 +90,7 @@ function barHeights(values: ReadonlyArray<number | null>, max = Math.max(...valu
     return values.map((value) => (value && max > 0 ? Math.max(4, (value / max) * 100) : 4));
 }
 
-/** 21:00 to 04:59 UTC. */
+/** 21:00 to 04:59 in the review timezone. */
 function isNightHour(hour: number) {
     return hour >= 21 || hour < 5;
 }
@@ -566,8 +567,11 @@ export const SlideLoss = memo(function SlideLoss({ active, prev, hidden, onToggl
 
 export const SlideBlessing = memo(function SlideBlessing({ active, prev }: SlideState) {
     const t = useTranslations();
+    const locale = useLocale();
     const { review, profile } = useWrappedData();
-    const paragraphs = review.greeting.text.split(/\n+/).filter(Boolean);
+    const paragraphs = displayGreeting(review.greeting.text, locale, t('blessing.fallback'))
+        .split(/\n+/)
+        .filter(Boolean);
 
     return (
         <SlideShell
