@@ -110,7 +110,7 @@ function chatState() {
 }
 
 beforeEach(() => {
-    Object.defineProperty(document.documentElement, 'clientWidth', { configurable: true, value: 1440 });
+    vi.spyOn(document.documentElement, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1440, 0));
     Object.defineProperty(window, 'matchMedia', {
         configurable: true,
         value: vi.fn(() => ({ matches: viewportState.current })),

@@ -48,7 +48,7 @@ import { useGlobalState } from '#/store/useGlobalStore.js';
 
 describe('FloatingDockHost ghost wallet cleanup', () => {
     beforeEach(() => {
-        Object.defineProperty(document.documentElement, 'clientWidth', { configurable: true, value: 1440 });
+        vi.spyOn(document.documentElement, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1440, 0));
         presenceState.initial = { isPresent: true, isOpen: false, isSlotVisible: true };
         uidState.initial = 'uid-1';
         pathnameState.current = '/perpetuals/BTC';

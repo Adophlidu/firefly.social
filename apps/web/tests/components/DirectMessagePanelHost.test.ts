@@ -85,7 +85,7 @@ const bob: DirectMessagePanelTarget = { targetUserId: '0xb0b', name: 'Bob', hand
 
 function setViewportWidth(width: number) {
     act(() => {
-        Object.defineProperty(document.documentElement, 'clientWidth', { configurable: true, value: width });
+        vi.spyOn(document.documentElement, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, width, 0));
         window.dispatchEvent(new Event('resize'));
     });
 }

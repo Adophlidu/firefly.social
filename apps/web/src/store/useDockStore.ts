@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 import { createSelectors } from '#/helpers/createSelector.js';
+import { readDockViewportWidth } from '#/helpers/readDockViewportWidth.js';
 import {
     DOCK_ATTACH_MIN_WIDTH,
     type DockPanelId,
@@ -93,8 +94,7 @@ const INITIAL_CHAT_BADGE: DockChatBadge = {
 
 function readViewportWidth(override?: number) {
     if (typeof override === 'number') return override;
-    if (typeof document === 'undefined') return 0;
-    return document.documentElement.clientWidth;
+    return readDockViewportWidth();
 }
 
 function syncGlobalWalletOpen(isOpen: boolean) {

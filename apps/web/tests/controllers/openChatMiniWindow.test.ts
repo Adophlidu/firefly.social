@@ -36,7 +36,7 @@ function expectUntouched() {
 }
 
 beforeEach(() => {
-    Object.defineProperty(document.documentElement, 'clientWidth', { configurable: true, value: 1440 });
+    vi.spyOn(document.documentElement, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1440, 0));
     mockViewport(true);
     envState.NEXT_PUBLIC_IFRAME_BRIDGE = STATUS.Enabled;
     visit('/post/farcaster/0x1');

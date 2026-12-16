@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 
+import { readDockViewportWidth } from '#/helpers/readDockViewportWidth.js';
 import {
     DOCK_ATTACHED_WALLET_RESERVED_WIDTH,
     type DockPanelId,
@@ -16,16 +17,12 @@ function subscribeToResize(onChange: () => void) {
     return () => window.removeEventListener('resize', onChange);
 }
 
-function readViewportWidth() {
-    return document.documentElement.clientWidth;
-}
-
 /**
- * Viewport width the dock lays out against; 0 on the server. Reads `clientWidth`, not
- * `innerWidth`, so scrollbars are excluded.
+ * Viewport width the dock lays out against; 0 on the server. Scrollbars and the stable scrollbar
+ * gutter are excluded (see readDockViewportWidth).
  */
 export function useDockViewportWidth() {
-    return useSyncExternalStore(subscribeToResize, readViewportWidth, () => 0);
+    return useSyncExternalStore(subscribeToResize, readDockViewportWidth, () => 0);
 }
 
 function measureSidebarRight(): number {

@@ -1,5 +1,5 @@
 /// @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import {
     connectWalletDockSync,
@@ -10,7 +10,7 @@ import {
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
 function setViewportWidth(width: number) {
-    Object.defineProperty(document.documentElement, 'clientWidth', { configurable: true, value: width });
+    vi.spyOn(document.documentElement, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, width, 0));
 }
 
 let disconnectSync: (() => void) | null = null;
@@ -126,7 +126,7 @@ describe('useDockStore — compact mode (< 1200px)', () => {
         expect(useDockStore.getState().lastFocusedId).toBe('wallet');
     });
 
-    test('counts columns using documentElement.clientWidth (excluding scrollbar)', () => {
+    test('counts columns using the root element width (excluding scrollbar and gutter)', () => {
         Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1208 });
         setViewportWidth(1193);
 
