@@ -15,6 +15,10 @@ const ExternalEnvSchema = z.object({
 const InternalEnvSchema = z.object({
     /** Forwards browser exception beacons to the exception tracker (route handler). */
     FIREFLY_EXCEPTION_TRACKER_API_KEY: z.string().optional(),
+    /** cs2: PandaScore token for the bracket route; without it the route serves an all-TBD bracket. */
+    PANDASCORE_API_KEY: z.string().optional(),
+    /** cs2: pins the PandaScore serie when the name lookup picks the wrong one. */
+    PANDASCORE_CS2_SERIE_ID: z.string().optional(),
 });
 
 export const envs = {

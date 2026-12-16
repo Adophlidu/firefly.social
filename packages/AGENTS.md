@@ -12,6 +12,6 @@
 
 App call sites must use `@dimensiondev/ui` variants/props only — no hardcoded appearance in `apps/*`. When look or a11y is wrong, fix it here (or in the design token) so every usage inherits the fix. When adding a component or variant: export it in `packages/ui/package.json` (the `./*` wildcard maps to `.tsx`; `.ts` modules need an explicit export), and in the same PR add an `apps/ui` catalog entry, a guidelines specimen and a `component-guidelines.ts` mapping. Rules: `/ui/guidelines/using-components`.
 
-- `packages/campaign` is the runtime of the campaign microsites (`apps/campaigns`, `apps/cs2-major-2026`): backend selection, the Firefly session, bridges and page links, the Polymarket account, next-intl locale and metadata, observability and the provider shell. A new campaign app starts from its README instead of copying an existing app.
-- `packages/envs` exposes one entry per app (`web`, `wallet`, `dm`, `cs2-major-2026`, `campaigns`); add a variable to the app's schema there instead of reading `process.env` in app code.
+- `packages/campaign` is the runtime of the campaign pages in `apps/campaigns`: backend selection, the Firefly session, bridges and page links, the Polymarket account, next-intl locale and metadata, observability and the provider shell. A new campaign app starts from its README instead of copying an existing app.
+- `packages/envs` exposes one entry per app (`web`, `wallet`, `dm`, `campaigns`); add a variable to the app's schema there instead of reading `process.env` in app code.
 - Publishing: packages without `"private": true` go to GitHub Packages through `publish-packages.yml` (manual dispatch; it bumps every package's version with `.github/scripts/bump-packages-version.mjs`). Don't hand-edit versions in a feature PR.

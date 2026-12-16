@@ -12,11 +12,6 @@
             "import": "./dist/campaigns.js",
             "require": "./dist/campaigns.cjs"
         },
-        "./cs2-major-2026": {
-            "types": "./dist/cs2-major-2026.d.ts",
-            "import": "./dist/cs2-major-2026.js",
-            "require": "./dist/cs2-major-2026.cjs"
-        },
         "./dm": {
             "types": "./dist/dm.d.ts",
             "import": "./dist/dm.js",

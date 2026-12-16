@@ -38,7 +38,7 @@ Layer 1 (base + Layer 0):
 Layer 1.5 (base + Layer 0 + 1; only apps and other Layer 1.5 packages may depend on them):
   @dimensiondev/ui             — Tailwind apps only; docs/adr/0004, 0005, 0007, 0008, 0009
   @dimensiondev/auth
-  @dimensiondev/campaign     — runtime shared by the campaign pages (campaigns, cs2-major-2026)
+  @dimensiondev/campaign     — runtime shared by the campaign pages (apps/campaigns)
   @dimensiondev/miniapps
   @dimensiondev/web3
 

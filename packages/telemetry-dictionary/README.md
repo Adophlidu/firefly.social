@@ -45,7 +45,7 @@ a BigQuery mapping view so funnels stay comparable across the rename.
 - `wallet` events travel through the iframe-bridge `wallet-telemetry` channel
   and are forwarded by apps/web — so every wallet event must also exist in
   web's `EventId` and the `WALLET_TELEMETRY_EVENTS` whitelist (tested).
-- Campaign apps (`lol-worlds-2026`, `cs2-major-2026`) have their own small
-  enums and go through their own GA properties.
-- `campaigns` is one enum shared by every campaign in `apps/campaigns`; the `activity`
+- `lol-worlds-2026` is the small enum of one ended campaign in `apps/campaigns`, kept from
+  when it was its own app.
+- `campaigns` is one enum shared by every other campaign in `apps/campaigns`; the `activity`
   parameter tells them apart.

@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
     turbopack: {
         rules: {
             '*.svg': {
+                // `*.svg?url` stays a plain image import.
+                condition: { not: { query: '?url' } },
                 loaders: [
                     {
                         loader: '@svgr/webpack',

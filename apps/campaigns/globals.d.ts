@@ -8,7 +8,9 @@ declare module '*.svg' {
 }
 
 declare module '*.svg?url' {
-    const content: string;
+    import type { StaticImageData } from 'next/image.js';
+
+    const content: StaticImageData;
     export default content;
 }
 

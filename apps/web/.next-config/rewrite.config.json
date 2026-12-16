@@ -35,9 +35,9 @@
         "production": "https://the-international-2026.firefly.social/dota-iframe"
     },
     "/cs2-iframe": {
-        "staging": "https://firefly-cs2-major-2026.vercel.app/cs2-iframe",
-        "canary": "https://firefly-cs2-major-2026.vercel.app/cs2-iframe",
-        "production": "https://firefly-cs2-major-2026.firefly.social/cs2-iframe"
+        "staging": "https://firefly-campaigns.vercel.app/campaigns-iframe/cs2",
+        "canary": "https://firefly-campaigns.vercel.app/campaigns-iframe/cs2",
+        "production": "https://firefly-campaigns.firefly.social/campaigns-iframe/cs2"
     },
     "/campaigns-iframe": {
         "staging": "https://firefly-campaigns.vercel.app/campaigns-iframe",

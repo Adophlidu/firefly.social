@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { type Locale, localeToOgLocale } from '#/i18n/locale.js';
 
 export interface CampaignMetadataOptions {
-    /** The standalone production origin, e.g. `https://firefly-cs2-major-2026.firefly.social`. */
+    /** The standalone production origin, e.g. `https://firefly-campaigns.firefly.social`. */
     siteUrl: string;
     title: string;
     description: string;

@@ -10,7 +10,7 @@ export const Cs2MajorModal = memo(function Cs2MajorModal() {
     return (
         <RoutedActivityIframeModal
             dark
-            src={urlcat(SITE_URL, '/cs2-iframe')}
+            src={urlcat(SITE_URL, '/campaigns-iframe/cs2')}
             title="Firefly Esports Cup: CS2 Singapore Major"
         />
     );

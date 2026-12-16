@@ -20,7 +20,6 @@ const SOURCES = [
     { platform: 'web', file: 'apps/web/src/providers/types/Telemetry.ts', enumName: 'EventId' },
     { platform: 'wallet', file: 'apps/wallet/src/helpers/swap/swapAnalytics.ts', enumName: 'WalletTelemetryEventId' },
     { platform: 'lol-worlds-2026', file: 'apps/campaigns/src/app/lol-worlds/telemetry/events.ts', enumName: 'EventId' },
-    { platform: 'cs2-major-2026', file: 'apps/cs2-major-2026/src/providers/types/Telemetry.ts', enumName: 'EventId' },
     { platform: 'campaigns', file: 'apps/campaigns/src/shared/telemetry.ts', enumName: 'EventId' },
 ];
 

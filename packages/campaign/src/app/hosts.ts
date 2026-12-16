@@ -7,7 +7,7 @@ const FIREFLY_DEV_API_URL = 'https://api-dev.firefly.land';
 const PROD_SESSION_HOSTNAMES = new Set(['firefly.social', 'www.firefly.social']);
 
 export interface CampaignHostsOptions {
-    /** The campaign's own production domain, e.g. `firefly-cs2-major-2026.firefly.social`. */
+    /** The campaign's own production domain, e.g. `firefly-campaigns.firefly.social`. */
     standaloneHost: string;
     /** Explicit `NEXT_PUBLIC_API_URL`: wins over every other rule (local dev against a chosen backend). */
     apiUrl?: string;

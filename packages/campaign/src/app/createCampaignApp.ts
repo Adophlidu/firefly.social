@@ -10,9 +10,9 @@ import { createOpenFireflyPage } from '#/bridge/openFireflyPage.js';
 import { createPolymarketAccountApi } from '#/polymarket/account.js';
 
 export interface CampaignAppOptions extends CampaignHostsOptions {
-    /** Next.js `basePath` of the microsite, e.g. `/cs2-iframe`. */
+    /** Next.js `basePath` of the microsite, e.g. `/campaigns-iframe`. */
     basePath: string;
-    /** Exception-tracker service name, e.g. `firefly-cs2-major-2026`. */
+    /** Exception-tracker service name, e.g. `firefly-campaign-cs2`. */
     serviceName: string;
     /** Prefix of every query holding the signed-in account's data, e.g. `['cs2-major', 'account']`. */
     accountQueryKey: readonly string[];
