@@ -2,7 +2,7 @@ import { SeverityError } from '@dimensiondev/utils/error';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 
 import { ensureCreatedFireflyWallet } from '#/helpers/ensureCreatedFireflyWallet.js';
-import { signMessageWithPrivy } from '#/providers/firefly/endpoint/signMessageWithPrivy.js';
+import { signLensChallengeWithPrivy } from '#/providers/firefly/endpoint/signLensChallengeWithPrivy.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import { createLensSessionFromCredentials } from '#/providers/lens/createLensSession.js';
 import { getProfilesByAddress } from '#/providers/lens/getProfilesByAddress.js';
@@ -33,10 +33,7 @@ export async function autoLoginProfileWithPrivy(profile: Profile, address: strin
     // 1. login lens
     const credentials = await loginLensProfile(profile, {
         ownerOrManager: address,
-        signMessage: async (message) => {
-            const result = await signMessageWithPrivy(message);
-            return result.signature;
-        },
+        signMessage: signLensChallengeWithPrivy,
     });
 
     // 2. create new account

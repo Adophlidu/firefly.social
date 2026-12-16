@@ -3047,6 +3047,11 @@ export type PrivySignMessageResponse = Response<{
     encoding: string;
 }>;
 
+export type LensSignResponse = Response<{
+    signature: string;
+    address: string;
+}>;
+
 export type RegisterFarcasterResponse = Response<{
     success: boolean;
     message: string;
