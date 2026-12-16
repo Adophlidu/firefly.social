@@ -729,6 +729,10 @@ body:before {
     inset: 0;
     background-image: radial-gradient(rgba(18, 10, 42, 0.13) 3px, transparent 3.5px);
     background-size: 24px 24px;
+    background-position: 0 0;
+}
+.s2.active .bg:before {
+    animation: dots-drift 5.6s linear infinite;
 }
 .s2 .bg:after {
     content: '';
@@ -836,6 +840,12 @@ body:before {
 }
 
 /* ============ 3 MOST LIKED ============ */
+/* Length so the diagonal stripes can slide by one 44px period and loop. */
+@property --s3-stripe {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
 .s3 .bg {
     background: var(--pink);
 }
@@ -843,7 +853,31 @@ body:before {
     content: '';
     position: absolute;
     inset: -50%;
-    background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0 18px, transparent 18px 44px);
+    --s3-stripe: 0px;
+    background: repeating-linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.1) var(--s3-stripe) calc(var(--s3-stripe) + 18px),
+        transparent calc(var(--s3-stripe) + 18px) calc(var(--s3-stripe) + 44px)
+    );
+}
+.s3.active .bg:before {
+    animation: s3-stripes 2.8s linear infinite;
+}
+@keyframes s3-stripes {
+    to {
+        --s3-stripe: 44px;
+    }
+}
+/* One tile of the dotted grid, so the drift loops without a jump. */
+@keyframes dots-drift {
+    to {
+        background-position: 24px 24px;
+    }
+}
+@keyframes dots-drift-s7 {
+    to {
+        background-position: 22px 22px;
+    }
 }
 .s3 .bg:after {
     content: '';
@@ -956,6 +990,12 @@ body:before {
 }
 
 /* ============ 4 MARKET ============ */
+/* Length so the concentric rings can slide outward by one 30px period and loop. */
+@property --s4-ripple {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
 .s4 .bg {
     background: var(--green-deep);
 }
@@ -968,8 +1008,21 @@ body:before {
     height: 900px;
     margin-left: -450px;
     border-radius: 50%;
-    background: repeating-radial-gradient(circle, var(--ink) 0 10px, transparent 10px 30px);
+    --s4-ripple: 0px;
+    background: repeating-radial-gradient(
+        circle,
+        var(--ink) var(--s4-ripple) calc(var(--s4-ripple) + 10px),
+        transparent calc(var(--s4-ripple) + 10px) calc(var(--s4-ripple) + 30px)
+    );
     opacity: 0.16;
+}
+.s4.active .bg:before {
+    animation: s4-ripple 3.2s linear infinite;
+}
+@keyframes s4-ripple {
+    to {
+        --s4-ripple: 30px;
+    }
 }
 .s4 .bg:after {
     content: '';
@@ -1351,6 +1404,10 @@ body:before {
     inset: 0;
     background-image: radial-gradient(rgba(255, 255, 255, 0.14) 2.5px, transparent 3px);
     background-size: 22px 22px;
+    background-position: 0 0;
+}
+.s7.active .bg:before {
+    animation: dots-drift-s7 5.6s linear infinite;
 }
 .s7 .bg:after {
     content: '';
