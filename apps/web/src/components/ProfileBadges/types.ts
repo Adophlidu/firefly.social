@@ -15,8 +15,19 @@ export enum ProfileBadgeSurface {
     Activity = 'activity',
 }
 
-/** Who a badge is looked up for: a social profile, or a wallet address shown without one. */
-export type ProfileBadgeTarget = { type: 'profile'; profile: Profile } | { type: 'wallet'; address: string };
+/** Where on the identity a badge is drawn. */
+export enum ProfileBadgePlacement {
+    /** After the name, beside the verification marks. */
+    Name = 'name',
+    /** Over the avatar; the host wraps the avatar in a `relative` box of its size. */
+    Avatar = 'avatar',
+}
+
+/** Who a badge is looked up for: a social profile, a wallet address shown without one, or a Firefly account. */
+export type ProfileBadgeTarget =
+    | { type: 'profile'; profile: Profile }
+    | { type: 'wallet'; address: string }
+    | { type: 'firefly'; uid: string };
 
 interface ProfileBadgeQuery<T> {
     queryKey: QueryKey;
@@ -31,6 +42,8 @@ export interface ProfileBadgeDefinition<T> {
     key: string;
     /** Surfaces the badge appears on; it is neither requested nor rendered anywhere else. */
     surfaces: ProfileBadgeSurface[];
+    /** Defaults to Name. */
+    placement?: ProfileBadgePlacement;
     /** Turns the badge off without removing its code, e.g. once a campaign ends. */
     enabled?(): boolean;
     /** Returns null when the badge never applies to this target, so no request is made. */

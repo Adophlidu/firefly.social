@@ -27,6 +27,8 @@ export interface ProfileHoverCardProps {
     bio?: ReactNode;
     /** Verification and tier badges, shown after the name. */
     badges?: ReactNode;
+    /** Drawn over the avatar, e.g. a campaign decoration such as AvatarChristmasHat. */
+    avatarOverlay?: ReactNode;
     /** Follow button; omit on the viewer's own profile. */
     action?: ReactNode;
     isDark?: boolean;
@@ -45,6 +47,7 @@ export const ProfileHoverCard = memo(function ProfileHoverCard({
     followersHref,
     bio,
     badges,
+    avatarOverlay,
     action,
     isDark,
     LinkComponent,
@@ -59,6 +62,7 @@ export const ProfileHoverCard = memo(function ProfileHoverCard({
                 imageUrl={avatarUrl}
                 subtitle={`@${handle}`}
                 badges={badges}
+                avatarOverlay={avatarOverlay}
                 isDark={isDark}
             />
             <HoverCardBio>{bio}</HoverCardBio>

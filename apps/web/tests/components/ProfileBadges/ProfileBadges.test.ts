@@ -5,6 +5,7 @@ import { describe, expect, test, vi } from 'vitest';
 
 import {
     type ProfileBadgeDefinition,
+    ProfileBadgePlacement,
     ProfileBadgeSurface,
     type ProfileBadgeTarget,
 } from '#/components/ProfileBadges/types.js';
@@ -27,14 +28,18 @@ function defineBadge(key: string, overrides: Partial<ProfileBadgeDefinition<stri
 
 const TARGET: ProfileBadgeTarget = { type: 'wallet', address: '0x0' };
 
-function render(cache: Record<string, string | null>, surface = ProfileBadgeSurface.ProfilePage) {
+function render(
+    cache: Record<string, string | null>,
+    surface = ProfileBadgeSurface.ProfilePage,
+    placement?: ProfileBadgePlacement,
+) {
     const queryClient = new QueryClient();
     for (const [key, value] of Object.entries(cache)) queryClient.setQueryData([key], value);
     return renderToStaticMarkup(
         createElement(
             QueryClientProvider,
             { client: queryClient },
-            createElement(ProfileBadges, { surface, target: TARGET, className: 'shrink-0' }),
+            createElement(ProfileBadges, { surface, target: TARGET, placement, className: 'shrink-0' }),
         ),
     );
 }
@@ -74,5 +79,19 @@ describe('ProfileBadges', () => {
 
         expect(render({ a: 'a', b: 'b' }, ProfileBadgeSurface.Post)).toBe('<i class="shrink-0">b</i>');
         expect(render({ a: 'a', b: 'b' }, ProfileBadgeSurface.Activity)).toBe('');
+    });
+
+    test('renders name badges by default and avatar badges only in the avatar slot', () => {
+        registry.splice(
+            0,
+            registry.length,
+            defineBadge('a'),
+            defineBadge('b', { placement: ProfileBadgePlacement.Avatar }),
+        );
+
+        expect(render({ a: 'a', b: 'b' })).toBe('<i class="shrink-0">a</i>');
+        expect(render({ a: 'a', b: 'b' }, ProfileBadgeSurface.ProfilePage, ProfileBadgePlacement.Avatar)).toBe(
+            '<i class="shrink-0">b</i>',
+        );
     });
 });

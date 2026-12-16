@@ -30,6 +30,7 @@ export const defiUnitedBadge: ProfileBadgeDefinition<DefiUnitedBadgeInfo> = {
             };
         }
 
+        if (target.type !== 'profile') return null;
         const { source, profileId } = target.profile;
         const platform = SOURCE_TO_PLATFORM[source];
         if (!platform) return null;

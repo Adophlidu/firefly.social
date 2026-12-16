@@ -4,17 +4,29 @@ import { useQueries } from '@tanstack/react-query';
 import { Fragment, memo } from 'react';
 
 import { PROFILE_BADGES } from '#/components/ProfileBadges/registry.js';
-import type { ProfileBadgeSurface, ProfileBadgeTarget } from '#/components/ProfileBadges/types.js';
+import {
+    ProfileBadgePlacement,
+    type ProfileBadgeSurface,
+    type ProfileBadgeTarget,
+} from '#/components/ProfileBadges/types.js';
 
 interface ProfileBadgesProps {
     surface: ProfileBadgeSurface;
     target: ProfileBadgeTarget;
+    /** Which badges this slot holds: the ones after the name (default) or the ones over the avatar. */
+    placement?: ProfileBadgePlacement;
     /** Applied to each badge, so it lines up with the badges around it. */
     className?: string;
 }
 
-export const ProfileBadges = memo(function ProfileBadges({ surface, target, className }: ProfileBadgesProps) {
+export const ProfileBadges = memo(function ProfileBadges({
+    surface,
+    target,
+    placement = ProfileBadgePlacement.Name,
+    className,
+}: ProfileBadgesProps) {
     const entries = PROFILE_BADGES.flatMap((definition) => {
+        if ((definition.placement ?? ProfileBadgePlacement.Name) !== placement) return [];
         if (!definition.surfaces.includes(surface)) return [];
         if (definition.enabled && !definition.enabled()) return [];
         const query = definition.query(target);

@@ -43,6 +43,8 @@ export interface HoverCardHeaderProps {
     isDark?: boolean;
     /** Replaces the platform icon after the title, for accounts that stand for another product. */
     sourceIcon?: ReactNode;
+    /** Drawn over the avatar, e.g. a campaign decoration such as AvatarChristmasHat. */
+    avatarOverlay?: ReactNode;
 }
 
 export function HoverCardHeader({
@@ -55,16 +57,20 @@ export function HoverCardHeader({
     badges,
     isDark,
     sourceIcon,
+    avatarOverlay,
 }: HoverCardHeaderProps) {
     return (
         <div className="flex items-center gap-3">
             {/* Duplicate of the title link below, so it stays out of the tab order and the accessibility tree. */}
             <LinkComponent href={href} className="shrink-0" aria-hidden tabIndex={-1}>
-                {imageUrl ? (
-                    <Avatar src={imageUrl} alt="" size={56} className="size-14 rounded-full" />
-                ) : (
-                    <SocialSourceIcon source={source} size={56} isDark={isDark} className="rounded-full" />
-                )}
+                <span className="relative block size-14">
+                    {imageUrl ? (
+                        <Avatar src={imageUrl} alt="" size={56} className="size-14 rounded-full" />
+                    ) : (
+                        <SocialSourceIcon source={source} size={56} isDark={isDark} className="rounded-full" />
+                    )}
+                    {avatarOverlay}
+                </span>
             </LinkComponent>
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <div className="flex min-w-0 items-center gap-1">

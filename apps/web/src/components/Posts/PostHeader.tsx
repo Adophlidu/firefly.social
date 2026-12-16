@@ -12,7 +12,7 @@ import { Link } from '#/components/Link.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { ProfileTippy } from '#/components/Profile/ProfileTippy.js';
 import { ProfileBadges } from '#/components/ProfileBadges/index.js';
-import { ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
+import { ProfileBadgePlacement, ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
 import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
 import { SignedIn } from '#/components/SignedIn.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
@@ -94,7 +94,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
             className={cn('flex', compact ? 'gap-2' : 'gap-3', isQuote ? 'items-center' : 'items-start')}
         >
             <ProfileTippy identity={identity} disabled={post.isTruthSocial}>
-                <Link href={profileLink} className="z-1" onClick={stopPropagation} prefetch={false}>
+                <Link href={profileLink} className="relative z-1 flex" onClick={stopPropagation} prefetch={false}>
                     <Avatar
                         data-post-avatar=""
                         className={cn({
@@ -105,6 +105,11 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
                         src={author.pfp || getStampAvatarByProfileId(author.source, author.profileId)}
                         size={avatarSize}
                         alt={author.profileId}
+                    />
+                    <ProfileBadges
+                        surface={ProfileBadgeSurface.Post}
+                        placement={ProfileBadgePlacement.Avatar}
+                        target={{ type: 'profile', profile: author }}
                     />
                 </Link>
             </ProfileTippy>

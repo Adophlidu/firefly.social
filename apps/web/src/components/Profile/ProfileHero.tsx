@@ -9,6 +9,12 @@ import { useContext } from 'react';
 
 import { Image } from '#/components/Image.js';
 import { ProfileSourceTabs } from '#/components/Profile/ProfileSourceTabs/index.js';
+import { ProfileBadges } from '#/components/ProfileBadges/index.js';
+import {
+    ProfileBadgePlacement,
+    ProfileBadgeSurface,
+    type ProfileBadgeTarget,
+} from '#/components/ProfileBadges/types.js';
 import { ProfileContext } from '#/contexts/ProfileContext.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { useWalletRisk } from '#/hooks/useWalletRisk.js';
@@ -23,6 +29,18 @@ function resolveAvatar(socialProfile: Profile | null, walletProfile?: WalletProf
     if (!socialProfile) return null;
     if (socialProfile.source === Source.Twitter) return getLargeTwitterAvatar(socialProfile.pfp);
     return socialProfile.pfp || getStampAvatarByProfileId(socialProfile.source, socialProfile.profileId);
+}
+
+function resolveBadgeTarget(
+    source: ProfilePageSource | Source.Firefly,
+    identity: FireflyIdentity,
+    socialProfile: Profile | null,
+    walletProfile?: WalletProfile | null,
+): ProfileBadgeTarget | null {
+    if (source === Source.Firefly) return { type: 'firefly', uid: identity.id };
+    if (source === Source.WalletMix) return { type: 'wallet', address: identity.id };
+    if (walletProfile) return { type: 'wallet', address: walletProfile.address };
+    return socialProfile ? { type: 'profile', profile: socialProfile } : null;
 }
 
 /** Banner, overlapping avatar and the platform icons of the profile page. */
@@ -49,6 +67,7 @@ export function ProfileHero({
             : source === Source.WalletMix
               ? getStampAvatarByProfileId(Source.Wallet, identity.id)
               : resolveAvatar(socialProfile, walletProfile);
+    const badgeTarget = resolveBadgeTarget(source, identity, socialProfile, walletProfile);
 
     return (
         <div className="relative z-30">
@@ -89,6 +108,13 @@ export function ProfileHero({
                             alt=""
                             size={AVATAR_SIZE}
                             className="rounded-full border-2 border-primaryBottom"
+                        />
+                    ) : null}
+                    {avatar && badgeTarget ? (
+                        <ProfileBadges
+                            surface={ProfileBadgeSurface.ProfilePage}
+                            placement={ProfileBadgePlacement.Avatar}
+                            target={badgeTarget}
                         />
                     ) : null}
                 </div>

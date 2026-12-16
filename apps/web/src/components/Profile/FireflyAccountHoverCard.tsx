@@ -18,7 +18,7 @@ import { PortfolioValue } from '#/components/FireflyProfile/PortfolioValue.js';
 import { Link } from '#/components/Link.js';
 import { useHyperliquidProfileAccount } from '#/components/Perps/useHyperliquidProfileAccount.js';
 import { ProfileBadges } from '#/components/ProfileBadges/index.js';
-import { ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
+import { ProfileBadgePlacement, ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
 import { getFireflyAccountWallets } from '#/helpers/getFireflyAccountWallets.js';
@@ -145,6 +145,13 @@ export const FireflyAccountHoverCard = memo(function FireflyAccountHoverCard({
                         surface={ProfileBadgeSurface.HoverCard}
                         target={{ type: 'profile', profile }}
                         className="shrink-0"
+                    />
+                }
+                avatarOverlay={
+                    <ProfileBadges
+                        surface={ProfileBadgeSurface.HoverCard}
+                        placement={ProfileBadgePlacement.Avatar}
+                        target={uid ? { type: 'firefly', uid } : { type: 'profile', profile }}
                     />
                 }
                 sourceIcon={<FireflyMonochromeIcon width={16} height={16} className="shrink-0 text-main" />}

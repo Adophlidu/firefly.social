@@ -12,7 +12,7 @@ import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { FireflyAccountHoverCard } from '#/components/Profile/FireflyAccountHoverCard.js';
 import { FollowButton } from '#/components/Profile/FollowButton.js';
 import { ProfileBadges } from '#/components/ProfileBadges/index.js';
-import { ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
+import { ProfileBadgePlacement, ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
 import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
@@ -100,6 +100,13 @@ export const ProfileCard = memo<ProfileCardProps>(function ProfileCard({ identit
                         className="shrink-0"
                     />
                 </>
+            }
+            avatarOverlay={
+                <ProfileBadges
+                    surface={ProfileBadgeSurface.HoverCard}
+                    placement={ProfileBadgePlacement.Avatar}
+                    target={{ type: 'profile', profile }}
+                />
             }
             action={followAction}
             isDark={isDarkMode}

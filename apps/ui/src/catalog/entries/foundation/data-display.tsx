@@ -4,6 +4,8 @@ import { ActivityCellAction } from '@dimensiondev/ui/ActivityCellAction';
 import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
 import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
 import { AsideTitle } from '@dimensiondev/ui/AsideTitle';
+import { Avatar } from '@dimensiondev/ui/Avatar';
+import { AvatarChristmasHat } from '@dimensiondev/ui/AvatarChristmasHat';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { Code } from '@dimensiondev/ui/Code';
 import { CountBadge } from '@dimensiondev/ui/CountBadge';
@@ -316,6 +318,44 @@ export const dataDisplayCategory: CatalogCategory = {
                     usage: `import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 
 <DefiUnitedBadge tier={DefiUnitedTier.Gold} symbol="ETH" amount="120" />`,
+                },
+            ],
+        },
+        {
+            slug: 'avatar-christmas-hat',
+            title: 'Avatar Christmas Hat',
+            description:
+                'Live @dimensiondev/ui/AvatarChristmasHat — the Santa hat of the 2026 year review, worn on the avatar of everyone who generated theirs. Put it inside a `relative` box the size of the avatar; it scales with the box and sits on its top, sticking out above it, so the box must not clip overflow.',
+            examples: [
+                {
+                    render: (
+                        <>
+                            <Swatch label="24px">
+                                <span className="relative flex size-6">
+                                    <Avatar size={24} />
+                                    <AvatarChristmasHat />
+                                </span>
+                            </Swatch>
+                            <Swatch label="40px">
+                                <span className="relative flex size-10">
+                                    <Avatar size={40} />
+                                    <AvatarChristmasHat />
+                                </span>
+                            </Swatch>
+                            <Swatch label="88px">
+                                <span className="relative flex size-[88px]">
+                                    <Avatar size={88} />
+                                    <AvatarChristmasHat />
+                                </span>
+                            </Swatch>
+                        </>
+                    ),
+                    usage: `import { AvatarChristmasHat } from '@dimensiondev/ui/AvatarChristmasHat';
+
+<span className="relative flex size-10">
+    <Avatar src={src} size={40} />
+    <AvatarChristmasHat />
+</span>`,
                 },
             ],
         },
