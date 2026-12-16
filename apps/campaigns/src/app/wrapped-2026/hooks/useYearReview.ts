@@ -1,5 +1,6 @@
 'use client';
 
+import { isUnauthorizedError } from '@dimensiondev/campaign/app/fireflyApi';
 import { useQuery } from '@tanstack/react-query';
 import { useLocale } from 'next-intl';
 import { useEffect, useState } from 'react';
@@ -59,6 +60,8 @@ export function useYearReview() {
     const job = isSettled(created.data) ? created.data : (polled.data ?? created.data);
     const error = created.error ?? (polled.data ? null : polled.error);
     const running = !!jobId && !isSettled(job);
+    // A 401 the token refresh could not fix: the session is gone, so offer sign-in rather than "Try again".
+    const expired = isUnauthorizedError(created.error) || isUnauthorizedError(polled.error);
 
     useEffect(() => {
         if (!running) return;
@@ -67,10 +70,10 @@ export function useYearReview() {
     }, [running, attempt]);
 
     return {
-        signedIn: token === undefined ? undefined : !!token,
+        signedIn: token === undefined ? undefined : !!token && !expired,
         job,
         result: job?.status === 'done' ? job.result : null,
-        failed: job?.status === 'failed' || !!error || (running && timedOut),
+        failed: !expired && (job?.status === 'failed' || !!error || (running && timedOut)),
         estimatedSeconds: job?.estimated_seconds ?? null,
         retry: () => setAttempt((value) => value + 1),
     };

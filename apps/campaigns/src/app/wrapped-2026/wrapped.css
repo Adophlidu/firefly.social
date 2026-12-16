@@ -1188,6 +1188,24 @@ body:before {
     line-height: 1.1;
     letter-spacing: -0.04em;
 }
+/* Shorter phones: a smaller gauge and chart keep the best-trade line above the pager. */
+@media (max-height: 820px) {
+    .gauge-wrap {
+        width: 240px;
+        height: 240px;
+        margin-top: 10px;
+    }
+    .gauge-center .m {
+        font-size: 18px;
+    }
+    .gauge-center .p {
+        font-size: 46px;
+    }
+    .months {
+        height: 80px;
+        margin-top: 14px;
+    }
+}
 .months {
     display: grid;
     grid-template-columns: repeat(12, 1fr);

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { type CampaignTokenSource, createRequestFireflyApi } from '#/app/fireflyApi.js';
+import { type CampaignTokenSource, createRequestFireflyApi, isUnauthorizedError } from '#/app/fireflyApi.js';
 
 function authWith(token: string | null, refreshed: string | null = token) {
     return {
@@ -70,6 +70,28 @@ describe('createRequestFireflyApi', () => {
         expect(auth.refresh).toHaveBeenCalledTimes(1);
         const [, init] = fetchMock.mock.calls[1] as unknown as [URL, RequestInit];
         expect((init.headers as Record<string, string>).Authorization).toBe('Bearer new');
+    });
+
+    it('reports a 401 that survives the token refresh as unauthorized', async () => {
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => json(401, { code: 401, error: ['expired'] })),
+        );
+        const request = createRequestFireflyApi(() => 'https://api.test', authWith('old'));
+
+        const error = await request('/v1/x').catch((reason: unknown) => reason);
+        expect(isUnauthorizedError(error)).toBe(true);
+        expect((error as Error).message).toBe('expired');
+    });
+
+    it('does not report other failures as unauthorized', async () => {
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => json(500, { code: 500, error: ['boom'] })),
+        );
+        const request = createRequestFireflyApi(() => 'https://api.test', authWith('t'));
+
+        expect(isUnauthorizedError(await request('/v1/x').catch((reason: unknown) => reason))).toBe(false);
     });
 
     it('surfaces the backend error message', async () => {

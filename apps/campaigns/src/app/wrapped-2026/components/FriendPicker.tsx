@@ -1,10 +1,16 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
-import { memo, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
-import { fetchFriends, type Friend, type FriendPlatform } from '#/app/wrapped-2026/services/friends.js';
+import {
+    fetchFriendsPage,
+    type Friend,
+    FRIEND_PLATFORMS,
+    type FriendPlatform,
+    type FriendsPageParam,
+} from '#/app/wrapped-2026/services/friends.js';
 
 const PLATFORM_LABELS: Record<FriendPlatform, string> = {
     twitter: 'X',
@@ -23,14 +29,46 @@ interface Props {
 export const FriendPicker = memo(function FriendPicker({ onPick, onPostWithout }: Props) {
     const t = useTranslations();
     const [search, setSearch] = useState('');
-    const friends = useQuery({
+    const friends = useInfiniteQuery({
         queryKey: ['wrapped-2026', 'friends'],
-        queryFn: ({ signal }) => fetchFriends(signal),
+        initialPageParam: null as FriendsPageParam | null,
+        queryFn: ({ pageParam, signal }) => fetchFriendsPage(pageParam, signal),
+        getNextPageParam: (page) => page.next ?? undefined,
         staleTime: 5 * 60 * 1000,
     });
+    const { hasNextPage, isFetchingNextPage, fetchNextPage } = friends;
+
+    // Pages interleave platforms, so keep Jira's platform order and drop repeats across pages.
+    const loaded = useMemo(() => {
+        const seen = new Set<string>();
+        return (friends.data?.pages ?? [])
+            .flatMap((page) => page.friends)
+            .filter((friend) => {
+                const key = `${friend.platform}:${friend.id}`;
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            })
+            .sort((a, b) => FRIEND_PLATFORMS.indexOf(a.platform) - FRIEND_PLATFORMS.indexOf(b.platform));
+    }, [friends.data]);
+
+    // Load the next page when the end of the list scrolls into view.
+    const endRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const end = endRef.current;
+        if (!end || !hasNextPage) return;
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry?.isIntersecting && !isFetchingNextPage) void fetchNextPage();
+            },
+            { root: end.parentElement, rootMargin: '120px' },
+        );
+        observer.observe(end);
+        return () => observer.disconnect();
+    }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
     const keyword = search.trim().replace(/^@/, '').toLowerCase();
-    const matches = (friends.data ?? []).filter(
+    const matches = loaded.filter(
         (friend) =>
             !keyword || friend.handle.toLowerCase().includes(keyword) || friend.name.toLowerCase().includes(keyword),
     );
@@ -57,7 +95,7 @@ export const FriendPicker = memo(function FriendPicker({ onPick, onPostWithout }
         );
     }
 
-    if (friends.data.length === 0) {
+    if (loaded.length === 0) {
         return (
             <>
                 <div className="friends-note">{t('pass.friendsNone')}</div>
@@ -78,7 +116,10 @@ export const FriendPicker = memo(function FriendPicker({ onPick, onPostWithout }
             />
             <div className="friends">
                 {matches.length === 0 ? (
-                    <div className="friends-note">{t('pass.friendsEmpty')}</div>
+                    // A search with no match keeps paging through the rest of the list before giving up.
+                    <div className="friends-note">
+                        {hasNextPage ? t('pass.friendsLoading') : t('pass.friendsEmpty')}
+                    </div>
                 ) : (
                     matches.map((friend) => (
                         <button
@@ -103,6 +144,10 @@ export const FriendPicker = memo(function FriendPicker({ onPick, onPostWithout }
                         </button>
                     ))
                 )}
+                {matches.length > 0 && isFetchingNextPage ? (
+                    <div className="friends-note">{t('pass.friendsLoading')}</div>
+                ) : null}
+                <div ref={endRef} aria-hidden />
             </div>
         </>
     );

@@ -14,8 +14,14 @@ export interface Friend {
     avatar: string | null;
 }
 
-/** First page of each platform; the picker filters what is loaded. */
+/** Per platform and page; the picker loads the next page as the list scrolls. */
 const PAGE_SIZE = 50;
+
+/** One page of one platform's following list, with the cursor of the next page if there is one. */
+interface PlatformPage {
+    friends: Friend[];
+    cursor?: string;
+}
 
 /** The parts of `/v2/accountConnection` that name the user's own account on each platform. */
 interface Connections {
@@ -37,6 +43,12 @@ interface KooEntry {
     content?: { entryType?: string; itemContent?: { user_results?: { result?: KooUser } } };
 }
 
+interface KooEnvelope {
+    error?: boolean | string;
+    result?: KooTimeline;
+    cursor?: { bottom?: string };
+}
+
 interface KooTimeline {
     timeline?: { instructions?: Array<{ entry?: KooEntry; entries?: KooEntry[] }> };
     instructions?: Array<{ entry?: KooEntry; entries?: KooEntry[] }>;
@@ -47,18 +59,18 @@ function compactFriends(friends: Array<Friend | null>) {
 }
 
 /** X followings through Firefly's KooSocial proxy, as apps/web reads them. */
-async function fetchTwitterFollowings(userId: string, signal?: AbortSignal): Promise<Friend[]> {
-    const envelope = await campaign.requestFireflyApi<{ error?: boolean | string; result?: KooTimeline }>(
-        '/v1/twitter/followings',
-        { query: { user: userId, count: PAGE_SIZE }, signal },
-    );
-    if (envelope.error || !envelope.result) return [];
+async function fetchTwitterFollowings(userId: string, cursor?: string, signal?: AbortSignal): Promise<PlatformPage> {
+    const envelope = await campaign.requestFireflyApi<KooEnvelope>('/v1/twitter/followings', {
+        query: { user: userId, count: PAGE_SIZE, cursor },
+        signal,
+    });
+    if (envelope.error || !envelope.result) return { friends: [] };
     const instructions = envelope.result.timeline?.instructions ?? envelope.result.instructions ?? [];
     const entries = instructions.flatMap((instruction) => [
         ...(instruction.entry ? [instruction.entry] : []),
         ...(instruction.entries ?? []),
     ]);
-    return compactFriends(
+    const friends = compactFriends(
         entries.map((entry) => {
             if (entry.content?.entryType === 'TimelineTimelineModule') return null;
             const user = entry.content?.itemContent?.user_results?.result;
@@ -73,15 +85,19 @@ async function fetchTwitterFollowings(userId: string, signal?: AbortSignal): Pro
             };
         }),
     );
+    // X timelines keep handing out a bottom cursor; an empty page is the end.
+    return { friends, cursor: friends.length ? envelope.cursor?.bottom || undefined : undefined };
 }
 
-async function fetchFarcasterFollowings(fid: string, signal?: AbortSignal): Promise<Friend[]> {
+async function fetchFarcasterFollowings(fid: string, cursor?: string, signal?: AbortSignal): Promise<PlatformPage> {
     type User = { fid: number | string; username?: string; display_name?: string | null; pfp?: string };
-    const page = await campaign.requestFireflyApi<{ items?: User[]; list?: User[] } | null>(
-        '/v3/farcaster-hub/followings',
-        { query: { fid, size: PAGE_SIZE, sourceFid: fid }, allowNullData: true, signal },
-    );
-    return compactFriends(
+    type Page = { items?: User[]; list?: User[]; nextCursor?: string | null; next_cursor?: string | null };
+    const page = await campaign.requestFireflyApi<Page | null>('/v3/farcaster-hub/followings', {
+        query: { fid, size: PAGE_SIZE, sourceFid: fid, cursor },
+        allowNullData: true,
+        signal,
+    });
+    const friends = compactFriends(
         (page?.items ?? page?.list ?? []).map((user) => ({
             platform: 'farcaster',
             id: String(user.fid),
@@ -90,11 +106,15 @@ async function fetchFarcasterFollowings(fid: string, signal?: AbortSignal): Prom
             avatar: user.pfp || null,
         })),
     );
+    return { friends, cursor: page?.nextCursor || page?.next_cursor || undefined };
 }
 
 const LENS_FOLLOWING_QUERY = `
     query WrappedFollowing($request: FollowingRequest!) {
         following(request: $request) {
+            pageInfo {
+                next
+            }
             items {
                 following {
                     address
@@ -112,7 +132,7 @@ const LENS_FOLLOWING_QUERY = `
 `;
 
 /** Lens following is public: the Lens API answers it without a session. */
-async function fetchLensFollowings(address: string, signal?: AbortSignal): Promise<Friend[]> {
+async function fetchLensFollowings(address: string, cursor?: string, signal?: AbortSignal): Promise<PlatformPage> {
     type Account = {
         address: string;
         username?: { localName?: string } | null;
@@ -124,13 +144,15 @@ async function fetchLensFollowings(address: string, signal?: AbortSignal): Promi
         body: JSON.stringify({
             operationName: 'WrappedFollowing',
             query: LENS_FOLLOWING_QUERY,
-            variables: { request: { account: address, pageSize: 'FIFTY' } },
+            variables: { request: { account: address, pageSize: 'FIFTY', ...(cursor ? { cursor } : {}) } },
         }),
         signal,
     });
     if (!response.ok) throw new Error(`Lens following failed: ${response.status}`);
-    const json = (await response.json()) as { data?: { following?: { items?: Array<{ following: Account }> } } };
-    return compactFriends(
+    const json = (await response.json()) as {
+        data?: { following?: { items?: Array<{ following: Account }>; pageInfo?: { next?: string | null } } };
+    };
+    const friends = compactFriends(
         (json.data?.following?.items ?? []).map(({ following }) => {
             const handle = following.username?.localName ?? '';
             return {
@@ -142,18 +164,20 @@ async function fetchLensFollowings(address: string, signal?: AbortSignal): Promi
             };
         }),
     );
+    return { friends, cursor: json.data?.following?.pageInfo?.next || undefined };
 }
 
 /** Bluesky follows are public on the AppView, no session needed. */
-async function fetchBskyFollowings(did: string, signal?: AbortSignal): Promise<Friend[]> {
+async function fetchBskyFollowings(did: string, cursor?: string, signal?: AbortSignal): Promise<PlatformPage> {
     type Follow = { did: string; handle: string; displayName?: string; avatar?: string };
     const url = new URL('https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows');
     url.searchParams.set('actor', did);
     url.searchParams.set('limit', String(PAGE_SIZE));
+    if (cursor) url.searchParams.set('cursor', cursor);
     const response = await fetch(url, { signal });
     if (!response.ok) throw new Error(`Bluesky follows failed: ${response.status}`);
-    const json = (await response.json()) as { follows?: Follow[] };
-    return compactFriends(
+    const json = (await response.json()) as { follows?: Follow[]; cursor?: string };
+    const friends = compactFriends(
         (json.follows ?? []).map((follow) => ({
             platform: 'bsky',
             id: follow.did,
@@ -162,28 +186,69 @@ async function fetchBskyFollowings(did: string, signal?: AbortSignal): Promise<F
             avatar: follow.avatar || null,
         })),
     );
+    return { friends, cursor: json.cursor || undefined };
+}
+
+/** The user's own account id on each bound platform. */
+type FriendAccounts = Partial<Record<FriendPlatform, string>>;
+
+/** Where the next page of each platform starts; a platform with no more pages is absent. */
+type FriendCursors = Partial<Record<FriendPlatform, string>>;
+
+export interface FriendsPageParam {
+    accounts: FriendAccounts;
+    cursors: FriendCursors;
+}
+
+export interface FriendsPage {
+    friends: Friend[];
+    /** The next page to load, or null at the end of every list. */
+    next: FriendsPageParam | null;
+}
+
+const FETCHERS: Record<
+    FriendPlatform,
+    (account: string, cursor: string | undefined, signal?: AbortSignal) => Promise<PlatformPage>
+> = {
+    twitter: fetchTwitterFollowings,
+    lens: fetchLensFollowings,
+    farcaster: fetchFarcasterFollowings,
+    bsky: fetchBskyFollowings,
+};
+
+async function fetchAccounts(signal?: AbortSignal): Promise<FriendAccounts> {
+    const connections = await campaign.requestFireflyApi<Connections>('/v2/accountConnection', { signal });
+    const fid = connections.farcaster?.connected?.[0]?.fid;
+    return {
+        twitter: connections.twitter?.connected?.[0]?.id,
+        lens: connections.lens?.connected?.flatMap((item) => item.lens ?? [])[0]?.id,
+        farcaster: fid === undefined ? undefined : String(fid),
+        bsky: connections.bsky?.connected?.[0]?.id,
+    };
 }
 
 /**
- * Who the signed-in user follows on every platform bound to their Firefly account, in
- * {@link FRIEND_PLATFORMS} order. A platform that fails is left out while another loads; it
- * throws only when every bound platform failed, so `[]` really means "follows no one".
+ * One page of who the signed-in user follows on every platform bound to their Firefly account;
+ * `param` null is the first page. A platform that fails is left out while another loads; the
+ * first page throws only when every bound platform failed, so no friends really means "follows no one".
  */
-export async function fetchFriends(signal?: AbortSignal): Promise<Friend[]> {
-    const connections = await campaign.requestFireflyApi<Connections>('/v2/accountConnection', { signal });
-    const twitterId = connections.twitter?.connected?.[0]?.id;
-    const lensAddress = connections.lens?.connected?.flatMap((item) => item.lens ?? [])[0]?.id;
-    const fid = connections.farcaster?.connected?.[0]?.fid;
-    const did = connections.bsky?.connected?.[0]?.id;
+export async function fetchFriendsPage(param: FriendsPageParam | null, signal?: AbortSignal): Promise<FriendsPage> {
+    const accounts = param?.accounts ?? (await fetchAccounts(signal));
+    const platforms = FRIEND_PLATFORMS.filter((platform) =>
+        param ? param.cursors[platform] !== undefined : accounts[platform] !== undefined,
+    );
+    const results = await Promise.allSettled(
+        platforms.map((platform) => FETCHERS[platform](accounts[platform]!, param?.cursors[platform], signal)),
+    );
+    if (!param && results.length > 0 && results.every((result) => result.status === 'rejected')) {
+        throw new Error('Could not load any following list');
+    }
 
-    const requests = [
-        twitterId ? fetchTwitterFollowings(twitterId, signal) : null,
-        lensAddress ? fetchLensFollowings(lensAddress, signal) : null,
-        fid !== undefined ? fetchFarcasterFollowings(String(fid), signal) : null,
-        did ? fetchBskyFollowings(did, signal) : null,
-    ].filter((request) => request !== null);
-    const results = await Promise.allSettled(requests);
-    const loaded = results.filter((result) => result.status === 'fulfilled');
-    if (results.length > 0 && loaded.length === 0) throw new Error('Could not load any following list');
-    return loaded.flatMap((result) => result.value);
+    const cursors: FriendCursors = {};
+    const friends = results.flatMap((result, index) => {
+        if (result.status === 'rejected') return [];
+        if (result.value.cursor) cursors[platforms[index]] = result.value.cursor;
+        return result.value.friends;
+    });
+    return { friends, next: Object.keys(cursors).length ? { accounts, cursors } : null };
 }

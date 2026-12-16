@@ -27,6 +27,21 @@ export interface CampaignTokenSource {
 
 export type RequestFireflyApi = <T>(path: string, options?: RequestFireflyApiOptions) => Promise<T>;
 
+/** A Firefly API request that failed with an HTTP status; 401 means the session is gone even after a refresh. */
+export class FireflyApiError extends Error {
+    constructor(
+        message: string,
+        readonly status: number,
+    ) {
+        super(message);
+        this.name = 'FireflyApiError';
+    }
+}
+
+export function isUnauthorizedError(error: unknown) {
+    return error instanceof FireflyApiError && error.status === 401;
+}
+
 function resolveFireflyApiData<T>(response: FireflyApiResponse<T>, allowNullData: boolean): T {
     if (response.error?.length) {
         throw new Error(response.error[0] ?? 'Unknown error');
@@ -63,7 +78,7 @@ export function createRequestFireflyApi(getApiUrl: () => string, authClient: Cam
         const read = refresh ? authClient.refresh() : authClient.getAccessToken();
         // A public request still goes out when the session cannot be read.
         const token = auth === 'optional' ? await read.catch(() => null) : await read;
-        if (!token && auth !== 'optional') throw new Error('Unauthorized');
+        if (!token && auth !== 'optional') throw new FireflyApiError('Unauthorized', 401);
         return token;
     }
 
@@ -102,7 +117,7 @@ export function createRequestFireflyApi(getApiUrl: () => string, authClient: Cam
                 }
             } catch {}
 
-            throw new Error(errorMessage);
+            throw new FireflyApiError(errorMessage, response.status);
         }
 
         const json = (await response.json()) as FireflyApiResponse<T>;
