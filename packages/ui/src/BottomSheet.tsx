@@ -14,6 +14,11 @@ export interface BottomSheetProps {
     dialogPanelClassName?: string;
     hiddenTopLine?: boolean;
     /**
+     * The body takes the whole height the panel was given, so a `flex-1` list inside it gets that
+     * height and scrolls. Without it the body is as tall as its content and such a list is 0px tall.
+     */
+    fillHeight?: boolean;
+    /**
      * When false, skip Headless Dialog inert, body scroll-lock and focus trap.
      * Menu sheets use this so opening the sheet does not freeze or shift the page
      * underneath; backdrop click and Escape still dismiss via Dialog.
@@ -29,6 +34,7 @@ export function BottomSheet({
     enableOverflow = true,
     dialogPanelClassName,
     hiddenTopLine = false,
+    fillHeight = false,
     modal = true,
 }: BottomSheetProps) {
     const { setRef } = useDisableScrollPassive();
@@ -77,7 +83,10 @@ export function BottomSheet({
                             </div>
                         ) : null}
                         <div
-                            className="no-scrollbar flex max-h-[50vh] w-full shrink-0 flex-col overflow-y-auto pt-3"
+                            className={cn(
+                                'no-scrollbar flex max-h-[50vh] w-full flex-col overflow-y-auto pt-3',
+                                fillHeight ? 'min-h-0 flex-1' : 'shrink-0',
+                            )}
                             style={{
                                 overflow: !enableOverflow ? 'unset' : undefined,
                                 maxHeight: !enableOverflow ? 'unset' : undefined,

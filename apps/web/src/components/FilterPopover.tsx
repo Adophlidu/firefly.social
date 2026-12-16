@@ -43,7 +43,7 @@ export interface FilterPopoverProps {
     /** Forwarded to the mobile `BottomSheet` (tall panels, full-bleed sheets, …). */
     sheetProps?: Pick<
         BottomSheetProps,
-        'dialogPanelClassName' | 'enableOverflow' | 'enableBackdrop' | 'hiddenTopLine' | 'modal'
+        'dialogPanelClassName' | 'enableOverflow' | 'enableBackdrop' | 'fillHeight' | 'hiddenTopLine' | 'modal'
     >;
     /**
      * Panel body. Receives `close` when the caller needs to dismiss after an

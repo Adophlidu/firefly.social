@@ -224,7 +224,7 @@ import { ModalPanel } from '@dimensiondev/ui/ModalPanel';
             slug: 'bottom-sheet',
             title: 'Bottom Sheet',
             description:
-                'Live @dimensiondev/ui/BottomSheet — bottom sheet with a drag handle and scrollable body, the mobile counterpart of Modal. Click to open, since BottomSheet renders a real headlessui Dialog. Prefer ResponsiveModal when the sheet is the mobile half of a titled dialog. Pass modal={false} for menu sheets (MoreActionMenu) so Dialog does not inert or scroll-lock the page underneath.',
+                'Live @dimensiondev/ui/BottomSheet — bottom sheet with a drag handle and scrollable body, the mobile counterpart of Modal. Click to open, since BottomSheet renders a real headlessui Dialog. Prefer ResponsiveModal when the sheet is the mobile half of a titled dialog. Pass modal={false} for menu sheets (MoreActionMenu) so Dialog does not inert or scroll-lock the page underneath. Pass fillHeight when the panel has a fixed height and the body holds its own flex-1 scroller (a virtual list).',
             examples: [
                 {
                     render: <BottomSheetDemo />,

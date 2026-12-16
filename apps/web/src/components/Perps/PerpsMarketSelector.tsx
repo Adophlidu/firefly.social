@@ -236,6 +236,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                     panelChrome={false}
                     sheetProps={{
                         enableOverflow: false,
+                        fillHeight: true,
                         dialogPanelClassName: cn(
                             styles.mobileMarketSheet,
                             'inset-x-0 bottom-0 mx-0 max-w-none justify-start rounded-b-none p-0',
