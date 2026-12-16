@@ -4,7 +4,7 @@ import '#/Tooltip.css';
 import '#/EntityHoverCard.css';
 
 import EvmIcon from '@dimensiondev/assets/evm.svg';
-import SolanaIcon from '@dimensiondev/assets/solana.svg';
+import SolanaIcon from '@dimensiondev/assets/solana-gradient.svg';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';

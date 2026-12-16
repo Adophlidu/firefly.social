@@ -15,6 +15,10 @@ const HOUR = 3600 * 1000;
 export const PROFILE_WITH_LENS_UID = '990000000001';
 /** A Firefly account whose `profileinfo` lists no Firefly Lens account. */
 export const PROFILE_WITHOUT_LENS_UID = '990000000002';
+/** A Firefly account whose `profileinfo` lists both Privy EVM and Solana wallets. */
+export const PROFILE_WITH_WALLETS_UID = '990000000003';
+export const PROFILE_WITH_WALLETS_EVM = '0xe52900000000000000000000000000000000578c';
+export const PROFILE_WITH_WALLETS_SOLANA = '5gyK111111111111111111111111111111111111pNaL';
 export const PROFILE_LENS_ACCOUNT = `0x${'e2'.repeat(20)}`;
 /**
  * Uids with this prefix all exist in the mock. The server probe asks for a fresh one per run: the
@@ -63,7 +67,14 @@ export const WALLET_LONG_ENS_NAMES = [
 export function walletStatusResponse(addresses) {
     if (!Array.isArray(addresses) || addresses.length === 0) return null;
     const normalized = addresses.map((address) => address?.toLowerCase());
-    if (!normalized.every((address) => address === WALLET_SHORT_ENS_ADDRESS || address === WALLET_LONG_ENS_ADDRESS)) {
+    if (
+        !normalized.every(
+            (address) =>
+                address === WALLET_SHORT_ENS_ADDRESS ||
+                address === WALLET_LONG_ENS_ADDRESS ||
+                address === PROFILE_WITH_WALLETS_EVM,
+        )
+    ) {
         return null;
     }
     return { code: 0, data: normalized.map((address) => ({ address, is_hack: false })) };
@@ -295,6 +306,36 @@ export function profileInfoResponse(uid, twitterHandle, walletAddress) {
     }
     if (uid === PROFILE_WITHOUT_LENS_UID) {
         return { code: 0, data: { ...base, fireflyAccountId: uid, account: account(uid, 'Hermetic lurker') } };
+    }
+    if (uid === PROFILE_WITH_WALLETS_UID) {
+        return {
+            code: 0,
+            data: {
+                ...base,
+                fireflyAccountId: uid,
+                account: account(uid, 'Hermetic holder'),
+                walletProfiles: [
+                    {
+                        address: PROFILE_WITH_WALLETS_EVM,
+                        blockchain: 'ethereum',
+                        dataSource: 'privy',
+                        ens: [],
+                        is_connected: false,
+                        verifiedSources: [],
+                    },
+                ],
+                solanaWalletProfiles: [
+                    {
+                        address: PROFILE_WITH_WALLETS_SOLANA,
+                        blockchain: 'solana',
+                        dataSource: 'privy',
+                        ens: [],
+                        is_connected: false,
+                        verifiedSources: [],
+                    },
+                ],
+            },
+        };
     }
     return null;
 }
