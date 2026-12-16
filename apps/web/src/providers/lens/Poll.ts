@@ -18,6 +18,7 @@ import { getPrivyEvmAddress } from '#/helpers/getPrivyEvmAddress.js';
 import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
 import { getPollDurationSeconds } from '#/helpers/polls.js';
 import { commitPoll } from '#/providers/firefly/poll/commitPoll.js';
+import { createOrbVoteSigningClient } from '#/providers/lens/createOrbVoteSigningClient.js';
 import { isLensOwnerOrManager } from '#/providers/lens/isLensOwnerOrManager.js';
 import { getLensAuthenticatedSigner } from '#/providers/lens/lensAuthenticationApi.js';
 import { resolvePollWalletType } from '#/providers/lens/resolvePollWalletType.js';
@@ -108,10 +109,11 @@ class LensPoll implements Provider {
         const accountForTx = isPrivy ? privyEvm : currentAddress;
         if (!accountForTx) throw new Error('Wallet not connected');
         const transactionAccount = getAddress(accountForTx);
-        // Use silent Privy client whenever the signing address is the Firefly wallet
+        // Use silent Privy client whenever the signing address is the Firefly wallet; the vote
+        // signature itself goes through the PIN-free backend endpoint.
         const useSilentPrivy = !!privyEvm && !!accountForTx && isSameEthereumAddress(accountForTx, privyEvm);
         const txClient = useSilentPrivy
-            ? await createPrivyWalletClient({ chainId: lens.id })
+            ? createOrbVoteSigningClient(await createPrivyWalletClient({ chainId: lens.id }))
             : await getWalletClientRequired(wagmiConfig, { chainId: lens.id });
 
         for (const transaction of result.transactions) {
