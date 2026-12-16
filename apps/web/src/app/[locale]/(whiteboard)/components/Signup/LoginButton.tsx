@@ -89,7 +89,7 @@ function LoginGlyphDisc({ className, glyph }: { className: string; glyph: ReactN
     );
 }
 
-/** Figma row: Google sits in a 40px white disc; Email is the 40px black disc itself. */
+/** Figma row: Google sits in a 40px white disc; X and Email sit in 40px black discs. */
 function LoginRowIcon({ source }: { source: LoginSource }) {
     if (source === Source.Google) {
         return (
@@ -99,6 +99,13 @@ function LoginRowIcon({ source }: { source: LoginSource }) {
         );
     }
     if (source === Source.Email) return <EmailIcon width={40} height={40} />;
+    if (source === Source.Twitter) {
+        return (
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-black">
+                <XGlyph width={20} height={20} />
+            </span>
+        );
+    }
     return (
         <span className="flex size-10 shrink-0 items-center justify-center">
             <LoginChipIcon source={source} />

@@ -305,40 +305,58 @@ test.describe('new user', () => {
 });
 
 base.describe('signed out', () => {
-    base('the sign-in step offers Google and Email first and folds the social options', async ({ page }) => {
-        await stubBackend(page, {});
+    base(
+        'the sign-in step offers Google, X and Email first and folds the remaining social options',
+        async ({ page }) => {
+            await stubBackend(page, {});
 
-        await page.goto('/signup?step=login_social_platform');
+            await page.goto('/signup?step=login_social_platform');
 
-        await baseExpect(page.getByRole('heading', { name: 'Pick a way to sign in' })).toBeVisible();
-        await baseExpect(page.getByText('Connect your Web3 social graph or continue with your email.')).toHaveCount(0);
-        await baseExpect(page.getByText('Scan QR code by Firefly app to access your account')).toBeVisible();
-        await baseExpect(page.getByRole('button', { name: 'Firefly App' })).toBeVisible();
-        await baseExpect(page.getByRole('button', { name: 'Orb App' })).toBeVisible();
-        await baseExpect(page.getByText('Pair code')).toBeVisible();
-        await baseExpect(page.getByRole('button', { name: 'Add Google Account' })).toBeVisible();
-        await baseExpect(page.getByRole('button', { name: 'Add Email' })).toBeVisible();
-        await baseExpect(page.getByRole('button', { name: 'Add X' })).toHaveCount(0);
+            await baseExpect(page.getByRole('heading', { name: 'Pick a way to sign in' })).toBeVisible();
+            await baseExpect(page.getByText('Connect your Web3 social graph or continue with your email.')).toHaveCount(
+                0,
+            );
+            await baseExpect(page.getByText('Scan QR code by Firefly app to access your account')).toBeVisible();
+            await baseExpect(page.getByRole('button', { name: 'Firefly App' })).toBeVisible();
+            await baseExpect(page.getByRole('button', { name: 'Orb App' })).toBeVisible();
+            await baseExpect(page.getByText('Pair code')).toBeVisible();
+            const google = page.getByRole('button', { name: 'Google Account', exact: true });
+            const x = page.getByRole('button', { name: 'X', exact: true });
+            const email = page.getByRole('button', { name: 'Email', exact: true });
+            await baseExpect(google).toBeVisible();
+            await baseExpect(x).toBeVisible();
+            await baseExpect(email).toBeVisible();
+            const [googleBox, xBox, emailBox] = await Promise.all([
+                google.boundingBox(),
+                x.boundingBox(),
+                email.boundingBox(),
+            ]);
+            baseExpect(googleBox!.y).toBeLessThan(xBox!.y);
+            baseExpect(xBox!.y).toBeLessThan(emailBox!.y);
+            await baseExpect(page.getByRole('button', { name: 'Lens', exact: true })).toHaveCount(0);
 
-        // the caption names the app of the active QR tab
-        await page.getByRole('button', { name: 'Orb App' }).click();
-        await baseExpect(page.getByText('Scan QR code by Orb app to access your account')).toBeVisible();
-        await page.getByRole('button', { name: 'Firefly App' }).click();
-        await baseExpect(page.getByText('Scan QR code by Firefly app to access your account')).toBeVisible();
+            // the caption names the app of the active QR tab
+            await page.getByRole('button', { name: 'Orb App' }).click();
+            await baseExpect(page.getByText('Scan QR code by Orb app to access your account')).toBeVisible();
+            await page.getByRole('button', { name: 'Firefly App' }).click();
+            await baseExpect(page.getByText('Scan QR code by Firefly app to access your account')).toBeVisible();
 
-        await page.getByRole('button', { name: 'More social options' }).click();
+            await page.getByRole('button', { name: 'More social options' }).click();
 
-        for (const name of ['Add X', 'Add Lens', 'Add Farcaster', 'Add Bluesky', 'Add Telegram', 'Add Apple ID']) {
-            await baseExpect(page.getByRole('button', { name })).toBeVisible();
-        }
-        await baseExpect(page.getByRole('button', { name: 'Fewer social options' })).toBeVisible();
-        // the card scrolls up to the list; the QR code stays mounted above it
-        await baseExpect(page.getByRole('button', { name: 'Refresh QR code' })).toBeAttached();
+            for (const name of ['Lens', 'Farcaster', 'Bluesky', 'Telegram', 'Apple ID']) {
+                await baseExpect(page.getByRole('button', { name, exact: true })).toBeVisible();
+            }
+            await baseExpect(page.getByRole('button', { name: 'X', exact: true })).toHaveCount(1);
+            await baseExpect(page.getByRole('button', { name: 'Fewer social options' })).toBeVisible();
+            // the card scrolls up to the list; the QR code stays mounted above it
+            await baseExpect(page.getByRole('button', { name: 'Refresh QR code' })).toBeAttached();
 
-        await page.getByRole('button', { name: 'Fewer social options' }).click();
+            await page.getByRole('button', { name: 'Fewer social options' }).click();
 
-        await baseExpect(page.getByRole('button', { name: 'Add X' })).toHaveCount(0);
-    });
+            await baseExpect(page.getByRole('button', { name: 'X', exact: true })).toBeVisible();
+            await baseExpect(page.getByRole('button', { name: 'Lens', exact: true })).toHaveCount(0);
+        },
+    );
 
     base('the checks are not reachable without a session', async ({ page }) => {
         await stubBackend(page, {});

@@ -22,14 +22,7 @@ import { autoLoginLensAccountsInSignup } from '#/providers/lens/autoLoginLensAcc
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 /** the collapsed "More social options" list, in Figma order */
-const MORE_SOCIAL_SOURCES = [
-    Source.Twitter,
-    Source.Lens,
-    Source.Farcaster,
-    Source.Bsky,
-    Source.Telegram,
-    Source.Apple,
-] as const;
+const MORE_SOCIAL_SOURCES = [Source.Lens, Source.Farcaster, Source.Bsky, Source.Telegram, Source.Apple] as const;
 
 interface SocialLoginPageProps {
     /** the flow is running the post-login checks, or already navigating away */
@@ -42,8 +35,8 @@ interface SocialLoginPageProps {
 }
 
 /**
- * Step 1 (FW-8177): the Firefly App / Orb App QR code, Google and Email first, the social
- * options folded. No Next button: a session appearing on any channel moves the flow on.
+ * Step 1 (FW-8177): the Firefly App / Orb App QR code, Google, X and Email first, the remaining
+ * social options folded. No Next button: a session appearing on any channel moves the flow on.
  */
 export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: SocialLoginPageProps) {
     // Reaching the login step is the first point a wallet flow (Lens / wallet
@@ -138,7 +131,7 @@ export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: Soci
                         </SquareButton>
                     </CardOverlay>
                 ) : null}
-                <div className="flex h-full flex-col p-3 md:p-12">
+                <div className="flex h-full flex-col px-3 pb-2 pt-3 md:px-12 md:pb-6 md:pt-8">
                     <div className="flex h-6 shrink-0 items-center bg-white">
                         <BackButton
                             className="-m-1.5 hover:bg-black/5 active:bg-black/5"
@@ -147,7 +140,7 @@ export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: Soci
                         />
                     </div>
                     {/* Figma: the title stays put; only the QR code and the options below it scroll */}
-                    <div className="mt-4 shrink-0 text-center">
+                    <div className="mt-2 shrink-0 text-center">
                         <h1
                             ref={headingRef}
                             tabIndex={-1}
@@ -157,21 +150,22 @@ export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: Soci
                         </h1>
                     </div>
                     {emailOpen ? <SignupEmailStep onConnected={closeEmail} /> : null}
-                    {/* The fades say there is more above or below (the scrollbar is hidden); pt-4 and pb-8 keep
+                    {/* The fades say there is more above or below (the scrollbar is hidden); pt-3 and pb-6 keep
                         the first and last rows clear of them at either end (#11829 SU1, SU2). */}
                     <div
                         hidden={emailOpen}
-                        className="no-scrollbar mt-2 min-h-0 w-full flex-1 overflow-y-auto pb-8 pt-4 [mask-image:linear-gradient(to_bottom,transparent,black_16px,black_calc(100%-32px),transparent)]"
+                        className="no-scrollbar mt-1 min-h-0 w-full flex-1 overflow-y-auto pb-6 pt-3 [mask-image:linear-gradient(to_bottom,transparent,black_12px,black_calc(100%-24px),transparent)]"
                     >
                         <QrLoginTabs />
 
-                        <div className="mt-6 space-y-3">
+                        <div className="mt-3 space-y-2.5 md:mt-4">
                             <LoginButton source={Source.Google} variant="row" signInWith={onSignIn} />
+                            <LoginButton source={Source.Twitter} variant="row" signInWith={onSignIn} />
                             <LoginButton source={Source.Email} variant="row" onSelect={openEmail} />
                         </div>
 
                         {/* the underline sits below the text box; keep room for it at the bottom of the scroll area */}
-                        <div className="mt-6 pb-2 text-center">
+                        <div className="mt-3 pb-2 text-center md:mt-4">
                             <ClickableButton
                                 type="button"
                                 touchTarget
@@ -201,7 +195,7 @@ export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: Soci
                                 >
                                     {/* the same full-width rows as Google and Email, not centred pills of
                                         uneven widths (#11829 SU6) */}
-                                    <div className="mt-6 space-y-3 pb-2">
+                                    <div className="mt-4 space-y-2.5 pb-2">
                                         {MORE_SOCIAL_SOURCES.map((source) => (
                                             <LoginButton
                                                 key={source}
