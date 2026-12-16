@@ -291,6 +291,7 @@ export const CampaignPage = memo(function CampaignPage() {
                         username={username}
                         action={coverAction}
                         loading={loading}
+                        failed={!review && yearReview.failed && yearReview.signedIn !== false}
                         litBulbs={litBulbs.lit}
                     />
                     {data ? (

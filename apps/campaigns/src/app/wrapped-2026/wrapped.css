@@ -1748,6 +1748,26 @@ body:before {
     gap: 8px;
     margin-top: 12px;
 }
+.sc-foot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+.sc-footer {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.9;
+}
+.sc-qr {
+    flex-shrink: 0;
+    padding: 5px;
+    border: 2.5px solid var(--ink);
+    border-radius: 10px;
+    background: #fff;
+    line-height: 0;
+}
 .sc-cell {
     background: rgba(255, 255, 255, 0.95);
     color: var(--ink);
@@ -1955,6 +1975,7 @@ body:before {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 20px;
 }
 .cover-loading .tap-tip {
     margin-top: 0;

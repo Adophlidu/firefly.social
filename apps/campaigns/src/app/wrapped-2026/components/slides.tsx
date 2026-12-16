@@ -2,6 +2,7 @@
 
 import { useFormatter, useTranslations } from 'next-intl';
 import { type CSSProperties, memo, type ReactNode, useRef } from 'react';
+import QRCode from 'react-qr-code';
 
 import { ChristmasHat } from '#/app/wrapped-2026/components/ChristmasHat.js';
 import { ChristmasTree } from '#/app/wrapped-2026/components/ChristmasTree.js';
@@ -12,6 +13,7 @@ import { Sheet } from '#/app/wrapped-2026/components/Sheet.js';
 import { Snow } from '#/app/wrapped-2026/components/Snow.js';
 import { useMonthName } from '#/app/wrapped-2026/components/useMonthName.js';
 import { useWrappedData } from '#/app/wrapped-2026/components/WrappedDataContext.js';
+import { EVENT_URL } from '#/app/wrapped-2026/constants.js';
 import { mockWrapped } from '#/app/wrapped-2026/mock.js';
 import type { Friend } from '#/app/wrapped-2026/services/friends.js';
 import type { YearReviewCategoryKey, YearReviewPlatform } from '#/app/wrapped-2026/services/yearReview.js';
@@ -101,6 +103,8 @@ interface CoverSlideProps extends SlideState {
     action: ReactNode;
     /** The review is on its way: the cover is only the light string and the action. */
     loading: boolean;
+    /** The review could not be made: the cover is only the error and the retry button, centred. */
+    failed: boolean;
     /** Bulbs on while loading, see useLitBulbs. */
     litBulbs: number;
 }
@@ -111,6 +115,7 @@ export const SlideCover = memo(function SlideCover({
     username,
     action,
     loading,
+    failed,
     litBulbs,
 }: CoverSlideProps) {
     const t = useTranslations();
@@ -128,7 +133,7 @@ export const SlideCover = memo(function SlideCover({
                 </>
             }
         >
-            {loading ? (
+            {loading || failed ? (
                 <div className="cover-loading">{action}</div>
             ) : (
                 <>
@@ -746,11 +751,11 @@ export const SlidePass = memo(function SlidePass({
                                 </div>
                             </div>
                         </div>
-                        <div
-                            className="sc-footer"
-                            style={{ marginTop: 12, fontSize: 12, fontWeight: 700, opacity: 0.9 }}
-                        >
-                            {t('pass.shareFooter')}
+                        <div className="sc-foot">
+                            <div className="sc-footer">{t('pass.shareFooter')}</div>
+                            <div className="sc-qr">
+                                <QRCode value={EVENT_URL} size={60} bgColor="#ffffff" fgColor="#120a2a" level="M" />
+                            </div>
                         </div>
                     </div>
                 </div>

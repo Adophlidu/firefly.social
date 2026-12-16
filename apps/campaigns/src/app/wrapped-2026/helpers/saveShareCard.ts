@@ -11,6 +11,8 @@ const INK = '#120a2a';
 const BLUE = '#1e3cff';
 const YELLOW = '#ffe23d';
 const PINK_DEEP = '#d6186f';
+/** Matches the `size` of the QR code on the card. */
+const QR_SIZE = 60;
 
 interface Cell {
     label: string;
@@ -60,6 +62,7 @@ function layout(
         hatLine: string;
         cells: Cell[];
         footer: string;
+        qr: HTMLImageElement | null;
         numFont: string;
         sansFont: string;
     },
@@ -155,16 +158,28 @@ function layout(
     }
     y -= 8;
 
-    // Footer.
+    // Footer: the text, with the QR code box on the right when there is one.
     y += 12;
+    const qrBox = card.qr ? QR_SIZE + 10 + 5 : 0;
     context.font = `700 12px ${card.sansFont}`;
-    for (const line of wrap(context, card.footer, inner)) {
-        if (draw) {
-            context.fillStyle = 'rgba(255, 255, 255, 0.9)';
-            context.fillText(line, PAD, y);
+    const footerLines = wrap(context, card.footer, inner - (qrBox ? qrBox + 12 : 0));
+    const footerHeight = Math.max(footerLines.length * 16, qrBox);
+    if (draw) {
+        const textTop = y + (footerHeight - footerLines.length * 16) / 2;
+        context.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        footerLines.forEach((line, index) => context.fillText(line, PAD, textTop + index * 16));
+        if (card.qr) {
+            const x = WIDTH - PAD - qrBox;
+            roundRect(context, x + 1.25, y + 1.25, qrBox - 2.5, qrBox - 2.5, 10);
+            context.fillStyle = '#ffffff';
+            context.fill();
+            context.lineWidth = 2.5;
+            context.strokeStyle = INK;
+            context.stroke();
+            context.drawImage(card.qr, x + 7.5, y + 7.5, QR_SIZE, QR_SIZE);
         }
-        y += 16;
     }
+    y += footerHeight;
 
     if (draw) {
         roundRect(context, 1.5, 1.5, WIDTH - 3, height - 3, 20);
@@ -173,6 +188,20 @@ function layout(
         context.stroke();
     }
     return y + PAD;
+}
+
+/** The card's QR code SVG as an image the canvas can draw; null if it is missing or fails to load. */
+async function loadQrImage(card: HTMLElement) {
+    const svg = card.querySelector('.sc-qr svg');
+    if (!svg) return null;
+    const image = new Image();
+    image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`;
+    try {
+        await image.decode();
+        return image;
+    } catch {
+        return null;
+    }
 }
 
 /** Draws the rendered share card at 3x; null when the browser has no 2D canvas. */
@@ -189,6 +218,7 @@ async function renderShareCard(card: HTMLElement) {
             text: cell.querySelector('.v')?.classList.contains('text') ?? false,
         })),
         footer: textOf(card, '.sc-footer'),
+        qr: await loadQrImage(card),
         numFont: fontOf(card.querySelector('.sc-cell .v:not(.text)'), 'sans-serif'),
         sansFont: fontOf(card, 'sans-serif'),
     };
