@@ -978,6 +978,9 @@ msgstr "JSON"
 msgid "shares"
 msgstr "份"
 
+msgid "View activities"
+msgstr "查看活动"
+
 msgid "Upload failed"
 msgstr "上传失败"
 
@@ -2777,6 +2780,9 @@ msgstr "BTC 期货持仓量"
 msgid "Full screen"
 msgstr "全屏"
 
+msgid "Transaction status unconfirmed. Check your activities before trying again."
+msgstr "交易状态暂未确认，请先查看活动记录后再重试。"
+
 msgid "Tags"
 msgstr "标签"
 
@@ -2866,6 +2872,9 @@ msgstr "帖子已被删除"
 
 msgid "The order is no longer available."
 msgstr "该订单已不存在。"
+
+msgid "Your transfer may have already been sent. Check your activities before trying again."
+msgstr "您的转账可能已发送，请先查看活动记录后再重试。"
 
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "美国现货 BTC 与 ETH ETF 资金流"
@@ -3492,6 +3501,9 @@ msgstr "不能提现到 Cards 账户本身。"
 
 msgid "Binance BTC Long/Short Ratio (12h)"
 msgstr "Binance BTC 多空比（12 小时）"
+
+msgid "Transaction unconfirmed"
+msgstr "交易未确认"
 
 msgid "Approve service fee"
 msgstr "授权服务费"

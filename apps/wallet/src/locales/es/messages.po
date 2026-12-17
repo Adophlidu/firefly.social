@@ -982,6 +982,9 @@ msgstr "JSON"
 msgid "shares"
 msgstr "acciones"
 
+msgid "View activities"
+msgstr "Ver actividades"
+
 msgid "Upload failed"
 msgstr "Error al subir"
 
@@ -2791,6 +2794,9 @@ msgstr "Interés abierto de futuros de BTC"
 msgid "Full screen"
 msgstr "Pantalla completa"
 
+msgid "Transaction status unconfirmed. Check your activities before trying again."
+msgstr "Estado de la transacción sin confirmar. Revise sus actividades antes de intentarlo nuevamente."
+
 msgid "Tags"
 msgstr "Etiquetas"
 
@@ -2881,6 +2887,9 @@ msgstr "La publicación ha sido eliminada"
 
 msgid "The order is no longer available."
 msgstr "La orden ya no está disponible."
+
+msgid "Your transfer may have already been sent. Check your activities before trying again."
+msgstr "Es posible que su transferencia ya se haya enviado. Revise sus actividades antes de intentarlo nuevamente."
 
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "Flujos de ETF spot de BTC y ETH en EE. UU."
@@ -3507,6 +3516,9 @@ msgstr "No puedes retirar a tu propia cuenta de Cards."
 
 msgid "Binance BTC Long/Short Ratio (12h)"
 msgstr "Ratio long/short de BTC en Binance (12 h)"
+
+msgid "Transaction unconfirmed"
+msgstr "Transacción sin confirmar"
 
 msgid "Approve service fee"
 msgstr "Aprobar comisión de servicio"

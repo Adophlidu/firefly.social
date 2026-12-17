@@ -978,6 +978,9 @@ msgstr "JSON"
 msgid "shares"
 msgstr "주"
 
+msgid "View activities"
+msgstr "활동 보기"
+
 msgid "Upload failed"
 msgstr "업로드 실패"
 
@@ -2777,6 +2780,9 @@ msgstr "BTC 선물 미결제약정"
 msgid "Full screen"
 msgstr "전체 화면"
 
+msgid "Transaction status unconfirmed. Check your activities before trying again."
+msgstr "트랜잭션 상태를 확인할 수 없습니다. 다시 시도하기 전에 활동을 확인해 주세요."
+
 msgid "Tags"
 msgstr "태그"
 
@@ -2866,6 +2872,9 @@ msgstr "게시물이 삭제되었습니다"
 
 msgid "The order is no longer available."
 msgstr "주문을 더 이상 사용할 수 없습니다."
+
+msgid "Your transfer may have already been sent. Check your activities before trying again."
+msgstr "전송이 이미 발송되었을 수 있습니다. 다시 시도하기 전에 활동을 확인해 주세요."
 
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "미국 현물 BTC·ETH ETF 자금 흐름"
@@ -3492,6 +3501,9 @@ msgstr "Cards 계정 자체로는 출금할 수 없습니다."
 
 msgid "Binance BTC Long/Short Ratio (12h)"
 msgstr "Binance BTC 롱/숏 비율 (12시간)"
+
+msgid "Transaction unconfirmed"
+msgstr "트랜잭션 미확인"
 
 msgid "Approve service fee"
 msgstr "서비스 수수료 승인"

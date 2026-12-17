@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BaseError, InsufficientFundsError, UserRejectedRequestError } from 'viem';
 
-import { BelowMinimumDepositError, FundsNotArrivedError } from '#/constants/error.js';
+import { BelowMinimumDepositError, FundsNotArrivedError, TransactionStatusUncertainError } from '#/constants/error.js';
 import { getUserFacingErrorMessage } from '../../src/helpers/getErrorMessage.js';
 
 describe('getUserFacingErrorMessage stock swap errors', () => {
@@ -36,6 +36,19 @@ describe('getUserFacingErrorMessage transfer errors', () => {
     it('maps a below-minimum deposit error nested as a cause', () => {
         const error = new Error('Deposit failed', { cause: new BelowMinimumDepositError() });
         expect(getUserFacingErrorMessage(error).id).toBe('below-minimum-deposit');
+    });
+
+    it('maps an uncertain submission error ahead of generic network timeout errors', () => {
+        const error = new TransactionStatusUncertainError('operation was aborted due to timeout');
+        expect(getUserFacingErrorMessage(error)).toMatchObject({
+            id: 'transaction-status-uncertain',
+            details: 'operation was aborted due to timeout',
+        });
+    });
+
+    it('maps an uncertain submission error nested as a cause', () => {
+        const error = new Error('Send failed', { cause: new TransactionStatusUncertainError('Failed to fetch') });
+        expect(getUserFacingErrorMessage(error).id).toBe('transaction-status-uncertain');
     });
 });
 

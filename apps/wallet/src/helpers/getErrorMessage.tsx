@@ -3,7 +3,12 @@ import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 import { InsufficientFundsError, UserRejectedRequestError } from 'viem';
 
-import { BelowMinimumDepositError, FundsNotArrivedError, InsufficientGasError } from '#/constants/error.js';
+import {
+    BelowMinimumDepositError,
+    FundsNotArrivedError,
+    InsufficientGasError,
+    TransactionStatusUncertainError,
+} from '#/constants/error.js';
 import { MIN_HYPERLIQUID_DEPOSIT_USDC } from '#/constants/hyperliquid.js';
 
 export function getErrorMessage(error: unknown, options?: { fallback?: string; firstLineOnly?: boolean }): string {
@@ -54,6 +59,11 @@ const ERROR_HANDLERS: ErrorHandler[] = [
         id: 'aborted',
         test: (error) => AbortError.is(error),
         renderMessage: () => <Trans>Cancelled.</Trans>,
+    },
+    {
+        id: 'transaction-status-uncertain',
+        test: (error) => TransactionStatusUncertainError.is(error),
+        renderMessage: () => <Trans>Transaction status unconfirmed. Check your activities before trying again.</Trans>,
     },
     {
         id: 'insufficient-gas',

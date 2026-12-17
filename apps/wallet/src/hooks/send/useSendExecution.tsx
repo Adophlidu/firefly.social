@@ -6,8 +6,13 @@ import { type HistoryState, useNavigate } from '@tanstack/react-router';
 import { useCallback, useState } from 'react';
 
 import { type FormValues, RoutePath, useSendStepSearch } from '#/components/SendTransactionModal/types.js';
-import { FundsNotArrivedError } from '#/constants/error.js';
-import { closeSnackbar, enqueueLoadingMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { FundsNotArrivedError, TransactionStatusUncertainError } from '#/constants/error.js';
+import {
+    closeSnackbar,
+    enqueueErrorMessage,
+    enqueueLoadingMessage,
+    enqueueSuccessMessage,
+} from '#/helpers/enqueueMessage.js';
 import { runSendLegs } from '#/helpers/send/runSendLegs.js';
 import { captureSendCall, captureSendSuccess } from '#/helpers/send/sendTelemetry.js';
 import type { TransferTokenRef } from '#/helpers/transfer/accounts/types.js';
@@ -177,6 +182,13 @@ export function useSendExecution({
                                 enqueueSuccessMessage(<Trans>Your withdrawal is arriving later than usual.</Trans>, {
                                     toastId: TOAST_ID,
                                 });
+                            } else if (TransactionStatusUncertainError.is(outcome.error)) {
+                                enqueueErrorMessage(
+                                    <Trans>
+                                        Transaction status unconfirmed. Check your activities before trying again.
+                                    </Trans>,
+                                    { toastId: TOAST_ID },
+                                );
                             } else {
                                 enqueueSuccessMessage(
                                     <Trans>Your funds are safe in your Firefly Token account.</Trans>,

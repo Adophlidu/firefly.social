@@ -301,6 +301,15 @@ describe('PrivyWalletProvider host-relayed gas sponsoring', () => {
         expect(mocks.sendEvmTransaction).toHaveBeenCalledTimes(1);
     });
 
+    it('does not fall back to a paid send when the sponsored submit rejects', async () => {
+        mocks.hostTransactionReviewModalCall.mockResolvedValue(true);
+        mocks.tryFreeGasTransaction.mockRejectedValue(new Error('operation was aborted due to timeout'));
+
+        await expect(sendFromHost(transferData)).rejects.toThrow('operation was aborted due to timeout');
+
+        expect(mocks.sendEvmTransaction).not.toHaveBeenCalled();
+    });
+
     it('leaves in-wallet transfers alone (no host context)', async () => {
         await createProvider().request({
             method: 'eth_sendTransaction',

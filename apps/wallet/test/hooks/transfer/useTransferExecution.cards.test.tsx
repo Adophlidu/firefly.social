@@ -9,7 +9,7 @@ import { UserRejectedRequestError } from 'viem';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { queryClient } from '#/configs/queryClient.js';
-import { InsufficientGasError } from '#/constants/error.js';
+import { InsufficientGasError, TransactionStatusUncertainError } from '#/constants/error.js';
 import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS, arbUsdcTokenFallback } from '#/constants/hyperliquid.js';
 import { RenaissTransferFailedError } from '#/helpers/cards/waitForRenaissTransferStatus.js';
 import { enqueueErrorMessage, enqueueLoadingMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
@@ -401,6 +401,21 @@ describe('useTransferExecution — Cards → Predictions/Perps (leg A: Cards wit
 
         expect(mocks.addFunds.mutateAsync).toHaveBeenCalledWith({ amount: '12.5', baseline: 3_000_000n });
         expect(texts(enqueueSuccessMessage)).toEqual(['Your funds are safe in your Firefly Token account.']);
+        expect(mocks.navigate).not.toHaveBeenCalled();
+    });
+
+    it('an uncertain leg B does not claim funds are still safe in the Tokens account', async () => {
+        mocks.withdraw.mockResolvedValue({
+            ...status(RenaissTransferStatus.Success),
+            method: 'relay',
+            received: '12.4',
+        });
+        mocks.addFunds.mutateAsync.mockRejectedValue(
+            new TransactionStatusUncertainError('operation was aborted due to timeout'),
+        );
+        await run({ from: 'cards', to: 'predictions' });
+
+        expect(enqueueSuccessMessage).not.toHaveBeenCalled();
         expect(mocks.navigate).not.toHaveBeenCalled();
     });
 });

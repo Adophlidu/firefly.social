@@ -16,7 +16,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type HistoryState, Navigate, useNavigate, useRouter } from '@tanstack/react-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 
 import { FlowStepper } from '#/components/FlowStepper.js';
@@ -32,6 +32,7 @@ import {
     useSendToken,
 } from '#/components/SendTransactionModal/types.js';
 import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
+import { TransactionStatusUncertainError } from '#/constants/error.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { resolveSendQuickAmount } from '#/helpers/send/sendQuickAmount.js';
 import { captureSendCall, captureSendSuccess } from '#/helpers/send/sendTelemetry.js';
@@ -220,8 +221,15 @@ function AmountForm() {
     };
 
     const transferOnChain = useSendOnChainTransfer();
+    // Blocks duplicate submits fired before React commits isSending (e.g. rapid double-click or Enter).
+    const isSubmittingRef = useRef(false);
+    // Keeps the Confirm button disabled after success or an uncertain outcome while navigation is
+    // pending (defaultPendingMs: Infinity keeps this form mounted until the next route loads).
+    const [isSubmitLocked, setIsSubmitLocked] = useState(false);
     const [{ loading: isSending }, onSubmit] = useAsyncFn(
         async (values: FormValues) => {
+            if (isSubmittingRef.current) return;
+            isSubmittingRef.current = true;
             try {
                 const networkType = values.token.networkType;
                 const to = values.to;
@@ -241,12 +249,18 @@ function AmountForm() {
                     avatar: values.recipient?.avatar,
                 });
 
+                setIsSubmitLocked(true);
                 router.navigate({
                     to: RoutePath.Success,
                     search: sendSearch,
                     state: { ...values, hash } as unknown as HistoryState,
                 });
             } catch (error) {
+                if (TransactionStatusUncertainError.is(error)) {
+                    setIsSubmitLocked(true);
+                } else {
+                    isSubmittingRef.current = false;
+                }
                 router.navigate({
                     to: RoutePath.Failed,
                     search: sendSearch,
@@ -261,6 +275,7 @@ function AmountForm() {
     // fails after the last keystroke surfaces here as a toast instead of
     // disabling the button.
     const onConfirm = handleSubmit((values) => {
+        if (isSubmittingRef.current) return;
         if (validatedResult?.error) {
             enqueueErrorMessage(validatedResult.error);
             return;
@@ -354,7 +369,7 @@ function AmountForm() {
                     className="h-10 w-full flex-none rounded-lg"
                     type="submit"
                     loading={isSending}
-                    disabled={!to || !amount || !token || isValidating}
+                    disabled={!to || !amount || !token || isValidating || isSubmitLocked}
                 >
                     <span className="text-medium">
                         <Trans>Confirm</Trans>

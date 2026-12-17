@@ -575,7 +575,21 @@ export class FireflyEndpoint extends Fetch {
 
     async submitFreeGasTransaction(body: FreeGasRequestBody) {
         const result = await this.post<Response<FreeGasResponse>>('/v1/privy/tx/free-gas', body);
-        return resolveFireflyResponseData(result.data);
+        if (!result.data || typeof result.data !== 'object' || Array.isArray(result.data)) {
+            throw new Error(`Free-gas request failed with status ${result.status}`);
+        }
+        // HTTP 408 (e.g. TimeoutInterceptor) and 5xx can occur after broadcast even when the
+        // body is a JSON error envelope, so avoid wrapping them as FireflyApiError.
+        if (result.status === 408 || result.status >= 500) {
+            const rawError = result.data.error;
+            const message = Array.isArray(rawError) ? rawError[0] : typeof rawError === 'string' ? rawError : undefined;
+            throw new Error(message || `Free-gas request failed with status ${result.status}`);
+        }
+        const data = resolveFireflyResponseData(result.data);
+        if (!result.ok) {
+            throw new Error(`Free-gas request failed with status ${result.status}`);
+        }
+        return data;
     }
 
     async checkFreeGasEligibility(body: { chainId: number; txType: string; tx: { to: string } }) {

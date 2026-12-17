@@ -129,21 +129,18 @@ export class PrivyWalletProvider extends BrowserEventEmitter {
             if (!confirmed) throw new UserRejectionError('User rejected transaction');
         }
 
-        try {
-            const result = await tryFreeGasTransaction({
-                chainId: context.chainId,
-                txType,
-                from,
-                to,
-                data,
-                value: rawTx.value,
-            });
-            return result.type === 'free-gas' ? (result.hash as Hash) : undefined;
-        } catch (error) {
-            if (error instanceof UserRejectionError) throw error;
-            logger.error('free-gas attempt failed, falling back to relay send', error);
-            return undefined;
-        }
+        // Only fall back when tryFreeGasTransaction confirms the relay did not broadcast;
+        // thrown errors (including timeouts and ambiguous failures) must stop the send
+        // rather than re-submitting as a paid EOA transaction under a separate nonce space.
+        const result = await tryFreeGasTransaction({
+            chainId: context.chainId,
+            txType,
+            from,
+            to,
+            data,
+            value: rawTx.value,
+        });
+        return result.type === 'free-gas' ? (result.hash as Hash) : undefined;
     }
 
     async request<M extends RpcMethod>({
