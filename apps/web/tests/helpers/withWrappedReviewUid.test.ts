@@ -5,7 +5,7 @@ import { withWrappedReviewUid } from '#/helpers/withWrappedReviewUid.js';
 describe('withWrappedReviewUid', () => {
     it('copies a display UID onto the wrapped iframe', () => {
         expect(withWrappedReviewUid('/campaigns-iframe/wrapped-2026', 'wrapped-2026', '1703719365')).toBe(
-            '/campaigns-iframe/wrapped-2026?uid=1703719365',
+            '/campaigns-iframe/wrapped-2026?sid=1703719365',
         );
     });
 

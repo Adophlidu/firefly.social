@@ -10,8 +10,10 @@ describe('yearReviewShare', () => {
         expect(parseDisplayUid('')).toBeNull();
     });
 
-    test('puts the UID on the event URL', () => {
-        expect(yearReviewShareUrl('1703719365')).toBe('https://firefly.social/event/wrapped-2026?uid=1703719365');
-        expect(yearReviewShareUrl(null)).toBe('https://firefly.social/event/wrapped-2026');
+    test('puts the account id on the campaign URL as sid', () => {
+        expect(yearReviewShareUrl('1703719365')).toBe(
+            'https://firefly.social/campaigns-iframe/wrapped-2026?sid=1703719365',
+        );
+        expect(yearReviewShareUrl(null)).toBe('https://firefly.social/campaigns-iframe/wrapped-2026');
     });
 });

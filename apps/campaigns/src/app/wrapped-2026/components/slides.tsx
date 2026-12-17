@@ -607,7 +607,7 @@ interface PassSlideProps extends SlideState {
     onCloseSheet: () => void;
     /** Opens the friend picker; picking one comes back through `onPickFriend`. */
     onMentionShare: () => void;
-    /** Event URL for the signed-in account, including `uid` when that account has one. */
+    /** Campaign URL for the signed-in account, including `sid` when that account has one. */
     shareUrl: string;
     /** Where the share sheet posts the card: a picked friend, a post without an @, or nowhere (save only). */
     shareTo: Friend | 'post' | null;

@@ -1,4 +1,4 @@
-import { EVENT_URL } from '#/app/wrapped-2026/constants.js';
+import { SHARE_URL } from '#/app/wrapped-2026/constants.js';
 
 const DISPLAY_UID = /^\d+$/;
 
@@ -8,8 +8,8 @@ export function parseDisplayUid(value: string | null | undefined) {
     return DISPLAY_UID.test(uid) ? uid : null;
 }
 
-/** Share links always point at the event page, with the signed-in account's UID when there is one. */
+/** Share links open the campaign URL, with the signed-in account's id as `sid` when there is one. */
 export function yearReviewShareUrl(uid: string | null | undefined) {
     const parsed = parseDisplayUid(uid);
-    return parsed ? `${EVENT_URL}?uid=${encodeURIComponent(parsed)}` : EVENT_URL;
+    return parsed ? `${SHARE_URL}?sid=${encodeURIComponent(parsed)}` : SHARE_URL;
 }

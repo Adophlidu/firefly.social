@@ -27,7 +27,7 @@ const ActivityEndedDialog = dynamic(
     { ssr: false },
 );
 
-interface Props extends LayoutProps<{ name: string }>, SearchProps<{ uid?: string | string[] }> {}
+interface Props extends LayoutProps<{ name: string }>, SearchProps<{ sid?: string | string[] }> {}
 
 async function getCachedEventPageData(name: string) {
     'use cache';
@@ -59,7 +59,7 @@ export default async function Page(props: Props) {
         return (
             <RoutedActivityIframeModal
                 dark={dark}
-                src={withWrappedReviewUid(iframeSrc, name, searchParams.uid)}
+                src={withWrappedReviewUid(iframeSrc, name, searchParams.sid)}
                 title={data.title}
             />
         );
