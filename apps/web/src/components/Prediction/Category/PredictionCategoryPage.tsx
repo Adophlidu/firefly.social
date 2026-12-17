@@ -73,7 +73,7 @@ function PredictionCategoryStickyNav({
 }) {
     const isCryptoPrimary = context?.primaryItem.slug === CRYPTO_PRIMARY_SLUG;
     return (
-        <div className="sticky top-0 z-30 bg-primaryBottom">
+        <div className="sticky top-[var(--mobile-header-offset,54px)] z-30 bg-primaryBottom transition-[top] duration-200 motion-reduce:transition-none md:top-0">
             <PredictionCategoryToolbar />
             {slugs && context ? (
                 <div className="flex flex-col gap-3">

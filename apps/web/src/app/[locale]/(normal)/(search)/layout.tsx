@@ -11,16 +11,21 @@ interface Props {
     subnav: ReactNode;
 }
 
-// Search: the navigator tabs, the header search bar and the per-search-type
-// subnav from the @subnav slot.
+// Search: search/navigator stay in ContentHeader; the @subnav slot is a sibling
+// sticky strip (matching (explore)) so it pins under the header and remains
+// visible after the mobile header collapses.
+//
+// md top offset matches HeaderSearchBar's 57px slot (SearchBarSkeleton).
 export default function Layout({ children, subnav }: Props) {
     return (
         <>
             <ContentHeader>
                 <NavigatorBar />
                 <HeaderSearchBar />
-                <Suspense fallback={<SubnavSkeleton />}>{subnav}</Suspense>
             </ContentHeader>
+            <div className="sticky top-[var(--mobile-header-offset,54px)] z-30 bg-primaryBottom transition-[top] duration-200 motion-reduce:transition-none md:top-[57px]">
+                <Suspense fallback={<SubnavSkeleton />}>{subnav}</Suspense>
+            </div>
             {children}
             <AppMobileTabBar />
         </>
