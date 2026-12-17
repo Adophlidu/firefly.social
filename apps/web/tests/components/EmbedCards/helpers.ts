@@ -347,15 +347,31 @@ describe('extractEmbedResources', () => {
 describe('isAvailableAddress', () => {
     const base = { chain: 'ethereum', chain_id: '1' };
 
-    test('accepts wallets and known contracts', () => {
+    test('accepts wallets and known token contracts', () => {
         expect(isAvailableAddress({ ...base, type: 'eth', address_type: 'eoa' } as DetectedAddress)).toBe(true);
+        expect(isAvailableAddress({ ...base, type: 'solana', address_type: 'soa' } as DetectedAddress)).toBe(true);
         expect(isAvailableAddress({ ...base, type: 'eth', address_type: 'contract', contract_type: 'ERC20' })).toBe(
+            true,
+        );
+        expect(isAvailableAddress({ ...base, type: 'solana', address_type: 'contract', contract_type: 'token' })).toBe(
             true,
         );
     });
 
-    test('rejects unknown and program contracts', () => {
+    test('rejects retired NFT collections, unknown contracts, and programs', () => {
+        expect(isAvailableAddress({ ...base, type: 'eth', address_type: 'contract', contract_type: 'ERC721' })).toBe(
+            false,
+        );
+        expect(isAvailableAddress({ ...base, type: 'eth', address_type: 'contract', contract_type: 'ERC1155' })).toBe(
+            false,
+        );
+        expect(isAvailableAddress({ ...base, type: 'solana', address_type: 'contract', contract_type: 'nft' })).toBe(
+            false,
+        );
         expect(isAvailableAddress({ ...base, type: 'eth', address_type: 'contract', contract_type: 'unknown' })).toBe(
+            false,
+        );
+        expect(isAvailableAddress({ ...base, type: 'eth', address_type: 'contract', contract_type: 'program' })).toBe(
             false,
         );
         expect(

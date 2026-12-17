@@ -103,7 +103,8 @@ export const TokenEmbedCard = memo<TokenEmbedCardProps>(function TokenEmbedCard(
                 </div>
                 {swapButton ? <div className="ml-auto shrink-0">{swapButton}</div> : null}
             </div>
-            <div className="flex items-center gap-3">
+            {/* Reserve 24px price + 4px gap + 24px market cap so late marketCap data does not grow the card. */}
+            <div className="flex min-h-[52px] items-center gap-3">
                 <div className="flex min-w-0 flex-col gap-1">
                     <div className="flex flex-wrap items-center gap-2">
                         <strong className="text-main text-xl font-bold leading-6">${price}</strong>
@@ -125,7 +126,7 @@ export const TokenEmbedCard = memo<TokenEmbedCardProps>(function TokenEmbedCard(
                         </span>
                     </div>
                     {marketCap ? (
-                        <div className="text-medium text-secondary flex flex-wrap items-center gap-x-1">
+                        <div className="text-medium text-secondary flex flex-wrap items-center gap-x-1 leading-6">
                             <Trans>Market Cap</Trans>
                             <span className="text-main whitespace-nowrap font-bold">{marketCap}</span>
                             {rank ? <span className="whitespace-nowrap">· #{rank}</span> : null}

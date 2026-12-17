@@ -1,14 +1,11 @@
-import { Indicator, type IndicatorProps } from '@dimensiondev/ui/Indicator';
-import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { useQuery } from '@tanstack/react-query';
-import { memo, useLayoutEffect } from 'react';
+import { memo } from 'react';
 
 import { ContractCard } from '#/components/EmbedCards/ContractCard.js';
+import { isAvailableAddress } from '#/components/EmbedCards/helpers.js';
 import type { AddressCardProps } from '#/components/EmbedCards/types.js';
 import { WalletCard } from '#/components/EmbedCards/WalletCard.js';
-import { useTokenInfo } from '#/hooks/useTokenInfo.js';
-import { useWalletProfile } from '#/hooks/useWalletProfile.js';
 import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
 
 export const AddressCard = memo<AddressCardProps>(function AddressCard(props) {
@@ -16,7 +13,7 @@ export const AddressCard = memo<AddressCardProps>(function AddressCard(props) {
     const { data: detected } = useQuery({
         queryKey: ['detect-address', address.toLowerCase()],
         queryFn: () => fireflyWalletProvider.detectAddress(address),
-        select: (data) => data?.list[0],
+        select: (data) => data?.list.find(isAvailableAddress),
     });
     const address_type = detected?.address_type;
     if (!address_type) return null;
@@ -24,76 +21,14 @@ export const AddressCard = memo<AddressCardProps>(function AddressCard(props) {
     switch (address_type) {
         case 'eoa':
         case 'soa':
-            return <WalletCard {...props} className={cn('min-h-[76px]', props.className)} />;
+            return <WalletCard {...props} />;
         case 'contract':
             if (detected.contract_type === 'program' || detected.contract_type === 'unknown') return null;
-            return (
-                <ContractCard
-                    contractType={detected.contract_type}
-                    chainId={+detected.chain_id}
-                    {...props}
-                    className={cn('min-h-[109px]', props.className)}
-                />
-            );
+            return <ContractCard contractType={detected.contract_type} chainId={+detected.chain_id} {...props} />;
         case 'unknown':
             return null;
         default:
             safeUnreachable(address_type);
             return null;
     }
-});
-
-interface AddressCardIndicatorProps extends IndicatorProps, Pick<AddressCardProps, 'address' | 'domain'> {
-    data: string;
-    onAvailableUpdate: (data: string, available: boolean) => void;
-}
-
-export const AddressCardIndicator = memo<AddressCardIndicatorProps>(function AddressCardIndicator({
-    address,
-    data,
-    onAvailableUpdate,
-    ...rest
-}) {
-    const { data: detected } = useQuery({
-        queryKey: ['detect-address', address.toLowerCase()],
-        queryFn: () => fireflyWalletProvider.detectAddress(address),
-        select: (data) => data?.list[0],
-    });
-    const contractType = detected?.contract_type;
-    const addressType = detected?.address_type;
-
-    const attributes = detected?.contract_info?.attributes;
-    const coingecko_coin_id = attributes?.coingecko_coin_id;
-
-    // NFT collection contracts have no render-able embed card anymore, so treat them as unavailable.
-    const isCollection = contractType ? ['ERC721', 'ERC1155', 'nft'].includes(contractType) : false;
-
-    const isToken = addressType === 'contract' && (contractType === 'token' || contractType === 'ERC20');
-    const { data: token, isPending: isLoadingToken } = useTokenInfo(
-        { coingecko_id: coingecko_coin_id, address },
-        isToken,
-    );
-
-    const isWallet = addressType === 'eoa' || addressType === 'soa';
-    const { data: walletProfile, isPending: isLoadingWalletProfile } = useWalletProfile(address, isWallet);
-
-    const isUnknownContract = contractType === 'unknown' || contractType === 'program';
-    const isTokenButNotLoaded = isToken && !token && !isLoadingToken;
-    const isWalletButNotLoaded = isWallet && !walletProfile && !isLoadingWalletProfile;
-
-    const unavailable =
-        !addressType ||
-        addressType === 'unknown' ||
-        isUnknownContract ||
-        isCollection ||
-        isTokenButNotLoaded ||
-        isWalletButNotLoaded;
-
-    useLayoutEffect(() => {
-        onAvailableUpdate(data, !unavailable);
-    }, [data, unavailable, onAvailableUpdate]);
-
-    if (unavailable) return null;
-
-    return <Indicator {...rest} />;
 });

@@ -86,7 +86,7 @@ export const WalletCard = memo<AddressCardProps>(function WalletCard({ address, 
             <div
                 {...rest}
                 className={cn(
-                    'flex cursor-default items-center gap-3 rounded-2xl border border-line bg-lightBg p-3',
+                    'flex min-h-[76px] cursor-default items-center gap-3 rounded-2xl border border-line bg-lightBg p-3',
                     rest.className,
                 )}
                 onClick={(e) => {
@@ -113,7 +113,10 @@ export const WalletCard = memo<AddressCardProps>(function WalletCard({ address, 
                                 height={18}
                             />
                         ) : null}
-                        <Link href={profileUrl} className="text-lg font-bold leading-6 text-main hover:underline">
+                        <Link
+                            href={profileUrl}
+                            className="min-w-0 truncate text-lg font-bold leading-6 text-main hover:underline"
+                        >
                             {getEnsNameFromWalletProfile(walletProfile) || <Trans>Wallet</Trans>}
                         </Link>
                         {walletSecurity ? <SecurityBadge security={walletSecurity} /> : null}
@@ -134,7 +137,7 @@ export const WalletCard = memo<AddressCardProps>(function WalletCard({ address, 
                         />
                     </div>
                 </div>
-                <div className="ml-auto flex flex-col items-end gap-1">
+                <div className="ml-auto flex shrink-0 flex-col items-end gap-1">
                     <div className="flex gap-2">
                         {SORTED_SOCIAL_SOURCES.map((source) => {
                             const url = resolveProfileUrlBySource(source, profiles);

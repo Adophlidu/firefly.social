@@ -17,8 +17,8 @@ import type { DetectAddressResponse } from '#/providers/types/Firefly.js';
 type AddressRecord = NonNullable<DetectAddressResponse['data']>['list'][number];
 
 export function isAvailableAddress(x: AddressRecord) {
-    if (x.address_type === 'unknown') return false;
-    return !(x.type === 'solana' && x.contract_type === 'program') && x.contract_type !== 'unknown';
+    if (x.address_type === 'eoa' || x.address_type === 'soa') return true;
+    return x.address_type === 'contract' && (x.contract_type === 'ERC20' || x.contract_type === 'token');
 }
 
 const hosts = [

@@ -1,13 +1,12 @@
 'use client';
 
-import { Indicator, type IndicatorProps } from '@dimensiondev/ui/Indicator';
 import { TokenEmbedCard } from '@dimensiondev/ui/post-links/TokenEmbedCard';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
-import { memo, useLayoutEffect } from 'react';
+import { memo } from 'react';
 
 import { SecurityBadge } from '#/components/EmbedCards/TokenSecurityBadge.js';
 import type { AddressCardProps } from '#/components/EmbedCards/types.js';
@@ -118,26 +117,4 @@ export const TokenCard = memo<TokenCardProps>(function TokenCard({
             LinkComponent={Link}
         />
     );
-});
-
-interface TokenCardIndicatorProps extends IndicatorProps, Pick<TokenCardProps, 'address' | 'chainId'> {
-    data: string;
-    onAvailableUpdate: (data: string, available: boolean) => void;
-}
-
-export const TokenCardIndicator = memo<TokenCardIndicatorProps>(function TokenCardIndicator({
-    address,
-    chainId,
-    data,
-    onAvailableUpdate,
-    ...rest
-}) {
-    const { data: token } = useTokenInfo({ address, chain_id: chainId });
-
-    useLayoutEffect(() => {
-        onAvailableUpdate(data, !!token);
-    }, [data, token, onAvailableUpdate]);
-
-    if (!token) return null;
-    return <Indicator {...rest} />;
 });
