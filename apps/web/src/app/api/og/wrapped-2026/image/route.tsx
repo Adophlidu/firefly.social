@@ -69,7 +69,7 @@ function DotGrid() {
 
 function SantaHat() {
     return (
-        <svg width="165" height="124" viewBox="0 0 160 120">
+        <svg width="180" height="136" viewBox="-8 -8 184 136">
             <path
                 d="M14 86 C18 40 60 8 104 14 C138 18 150 44 150 70 L150 86 Z"
                 fill="#E8263B"
@@ -92,6 +92,7 @@ function WrappedOgImage({ card }: { card: Wrapped2026OgCard }) {
                 height: '100%',
                 display: 'flex',
                 position: 'relative',
+                overflow: 'visible',
                 background: '#1e3cff',
                 color: '#ffffff',
                 fontFamily: SANS,
@@ -126,6 +127,7 @@ function WrappedOgImage({ card }: { card: Wrapped2026OgCard }) {
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
+                    overflow: 'visible',
                     width: '100%',
                     height: '100%',
                     padding: '42px 56px 36px',
@@ -168,19 +170,28 @@ function WrappedOgImage({ card }: { card: Wrapped2026OgCard }) {
                         Christmas edition
                     </div>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 28 }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', width: 500 }}>
+                <div
+                    style={{
+                        display: 'flex',
+                        alignItems: 'flex-end',
+                        justifyContent: 'space-between',
+                        overflow: 'visible',
+                        gap: 28,
+                    }}
+                >
+                    <div style={{ display: 'flex', flexDirection: 'column', overflow: 'visible', width: 500 }}>
                         <div style={{ fontSize: 32, fontFamily: SANS, fontWeight: 700, lineHeight: 1.1 }}>
-                            {card.username}
+                            {card.username}'s
                         </div>
                         <div
                             style={{
                                 display: 'flex',
                                 position: 'relative',
+                                overflow: 'visible',
                                 alignSelf: 'flex-start',
                                 marginTop: 4,
                                 paddingTop: 80,
-                                paddingRight: 55,
+                                paddingRight: 72,
                                 paddingLeft: 12,
                             }}
                         >
@@ -201,7 +212,8 @@ function WrappedOgImage({ card }: { card: Wrapped2026OgCard }) {
                                 style={{
                                     display: 'flex',
                                     position: 'absolute',
-                                    right: 27,
+                                    overflow: 'visible',
+                                    right: 18,
                                     top: 0,
                                     transform: 'rotate(22deg)',
                                 }}
@@ -233,8 +245,18 @@ function WrappedOgImage({ card }: { card: Wrapped2026OgCard }) {
                         </div>
                     </div>
                 </div>
-                <div style={{ fontSize: 24, fontFamily: SANS, fontWeight: 700 }}>
-                    See your own 2026 on Firefly · firefly.social
+                <div
+                    style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        fontSize: 24,
+                        fontFamily: SANS,
+                        fontWeight: 700,
+                    }}
+                >
+                    <div>See your own 2026 on Firefly</div>
+                    <div>firefly.social</div>
                 </div>
             </div>
         </div>
