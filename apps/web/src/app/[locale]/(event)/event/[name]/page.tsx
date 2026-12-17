@@ -1,5 +1,5 @@
 import { ActivityStatus } from '@dimensiondev/enums';
-import type { LayoutProps } from '@dimensiondev/types';
+import type { LayoutProps, SearchProps } from '@dimensiondev/types';
 import type { Metadata } from 'next';
 import { cacheLife } from 'next/cache.js';
 import { notFound } from 'next/navigation.js';
@@ -10,6 +10,7 @@ import { dynamic } from '#/esm/dynamic.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { isActivityOfflineExpired } from '#/helpers/isActivityOfflineExpired.js';
 import { resolveActivityIframeSrc } from '#/helpers/normalizeActivityUrl.js';
+import { withWrappedReviewUid } from '#/helpers/withWrappedReviewUid.js';
 import { createEventMetadataFromActivity } from '#/providers/firefly/metadata/createEventMetadataFromActivity.js';
 import { getEventPageData } from '#/providers/firefly/metadata/getEventPageData.js';
 
@@ -26,7 +27,7 @@ const ActivityEndedDialog = dynamic(
     { ssr: false },
 );
 
-interface Props extends LayoutProps<{ name: string }> {}
+interface Props extends LayoutProps<{ name: string }>, SearchProps<{ uid?: string | string[] }> {}
 
 async function getCachedEventPageData(name: string) {
     'use cache';
@@ -43,7 +44,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function Page(props: Props) {
-    const { name } = await props.params;
+    const [{ name }, searchParams] = await Promise.all([props.params, props.searchParams]);
     const data = await getCachedEventPageData(name);
     if (!data) notFound();
 
@@ -55,7 +56,13 @@ export default async function Page(props: Props) {
     if (iframeSrc) {
         // apps/campaigns pages paint their own background, so they skip the white loading surface.
         const dark = iframeSrc.startsWith('/campaigns-iframe/');
-        return <RoutedActivityIframeModal dark={dark} src={iframeSrc} title={data.title} />;
+        return (
+            <RoutedActivityIframeModal
+                dark={dark}
+                src={withWrappedReviewUid(iframeSrc, name, searchParams.uid)}
+                title={data.title}
+            />
+        );
     }
 
     return (

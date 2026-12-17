@@ -13,7 +13,6 @@ import { Sheet } from '#/app/wrapped-2026/components/Sheet.js';
 import { Snow } from '#/app/wrapped-2026/components/Snow.js';
 import { useMonthName } from '#/app/wrapped-2026/components/useMonthName.js';
 import { useWrappedData } from '#/app/wrapped-2026/components/WrappedDataContext.js';
-import { EVENT_URL } from '#/app/wrapped-2026/constants.js';
 import { displayGreeting } from '#/app/wrapped-2026/helpers/displayGreeting.js';
 import { mockWrapped } from '#/app/wrapped-2026/mock.js';
 import type { Friend } from '#/app/wrapped-2026/services/friends.js';
@@ -608,6 +607,8 @@ interface PassSlideProps extends SlideState {
     onCloseSheet: () => void;
     /** Opens the friend picker; picking one comes back through `onPickFriend`. */
     onMentionShare: () => void;
+    /** Event URL for the signed-in account, including `uid` when that account has one. */
+    shareUrl: string;
     /** Where the share sheet posts the card: a picked friend, a post without an @, or nowhere (save only). */
     shareTo: Friend | 'post' | null;
     onPickFriend: (friend: Friend) => void;
@@ -627,6 +628,7 @@ export const SlidePass = memo(function SlidePass({
     onOpenShare,
     onCloseSheet,
     onMentionShare,
+    shareUrl,
     shareTo,
     onPickFriend,
     onPostWithoutFriend,
@@ -758,7 +760,7 @@ export const SlidePass = memo(function SlidePass({
                         <div className="sc-foot">
                             <div className="sc-footer">{t('pass.shareFooter')}</div>
                             <div className="sc-qr">
-                                <QRCode value={EVENT_URL} size={60} bgColor="#ffffff" fgColor="#120a2a" level="M" />
+                                <QRCode value={shareUrl} size={60} bgColor="#ffffff" fgColor="#120a2a" level="M" />
                             </div>
                         </div>
                     </div>
