@@ -33,4 +33,8 @@ describe('redirectsConfig', () => {
         const group = localized?.source.match(/^\/:locale\(([^)]+)\)\//)?.[1];
         expect(group?.split('|').sort()).toEqual(Object.values(Locale).sort());
     });
+
+    test('keeps wrapped-2026 on the exclusive event route', () => {
+        expect(redirects.some((redirect) => redirect.source.includes('wrapped-2026'))).toBe(false);
+    });
 });

@@ -90,19 +90,5 @@ export const redirectsConfig: NonNullable<NextConfig['redirects']> = async () =>
             destination: '/campaigns-iframe/hotpot/:path*',
             permanent: false,
         },
-        // Temporary: no backend activity yet — skip /event/[name] so smoke can hit the
-        // campaigns iframe directly. Remove once activity `wrapped-2026` exists with
-        // iframe `/campaigns-iframe/wrapped-2026`.
-        {
-            source: '/event/wrapped-2026',
-            destination: '/campaigns-iframe/wrapped-2026',
-            permanent: false,
-        },
-        {
-            source: '/:locale(en|es|ja|ko|zh-Hans|zh-Hant)/event/wrapped-2026',
-            // campaigns-iframe must stay un-prefixed (see proxy.ts localeRewriteExcludedPaths).
-            destination: '/campaigns-iframe/wrapped-2026',
-            permanent: false,
-        },
     ];
 };
