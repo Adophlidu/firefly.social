@@ -100,7 +100,7 @@ function IdleCompose({
                 className="flex w-full gap-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                 onClick={onClick}
             >
-                <InlineComposeAvatar />
+                <InlineComposeAvatar linkable={false} />
                 <span className="min-w-0 flex-1 truncate py-2 text-[16px] leading-6 text-secondary">{placeholder}</span>
             </button>
         </div>
@@ -200,10 +200,11 @@ function InlineComposeUI({
     const markInside = useCallback(
         (event: SyntheticEvent) => {
             insideEventsRef.current.add(event.nativeEvent);
-            if (!active) {
-                claim(true);
-                focusEditor();
-            }
+            if (active) return;
+            // Pressing or focusing a link while inactive must not replace it with the editor before click.
+            if (event.target instanceof Element && event.target.closest('a')) return;
+            claim(true);
+            focusEditor();
         },
         [active, claim, focusEditor],
     );
