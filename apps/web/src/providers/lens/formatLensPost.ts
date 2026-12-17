@@ -19,7 +19,7 @@ import { formatLensImageUrl } from '#/helpers/formatImageUrl.js';
 import { getEmbedUrls } from '#/helpers/getEmbedUrls.js';
 import { getPollFrameUrl } from '#/helpers/getPollFrameUrl.js';
 import { resolveSizeFromS3Url } from '#/helpers/resolveSizeFromS3Url.js';
-import { formatLensChannelFromPostGroup } from '#/providers/lens/formatLensChannel.js';
+import { formatLensChannelFromPostFeed } from '#/providers/lens/formatLensChannel.js';
 import {
     formatLensMediaAudioMimeType,
     formatLensMediaImageMimeType,
@@ -334,7 +334,7 @@ export function formatLensQuoteOrCommentV3(
 
         ...formatLensPostOperations(result.operations, result.actions),
         stats: formatLensPostStats(result.stats),
-        channel: result.feed.group ? formatLensChannelFromPostGroup(result.feed.group) : undefined,
+        channel: formatLensChannelFromPostFeed(result.feed),
         mentions: mentions.profiles,
         groups: mentions.groups,
         collectModule: formatCollectModuleV3(result.actions, result.stats.collects),
@@ -476,7 +476,7 @@ export function formatLensPostV3(result: AnyPost): Post {
                   }
                 : undefined,
             momoka: undefined,
-            channel: mirrorOn.feed.group ? formatLensChannelFromPostGroup(mirrorOn.feed.group) : undefined,
+            channel: formatLensChannelFromPostFeed(mirrorOn.feed),
         };
     }
 
@@ -490,7 +490,7 @@ export function formatLensPostV3(result: AnyPost): Post {
     const oembedUrl = last(content?.oembedUrls || content?.content.match(URL_REGEX) || EMPTY_LIST);
     const mentions = formatLensMentions(result.mentions);
     const locale = getPostLocale(result.metadata);
-    const channel = result.feed.group ? formatLensChannelFromPostGroup(result.feed.group) : undefined;
+    const channel = formatLensChannelFromPostFeed(result.feed);
 
     if (result.quoteOf) {
         return {

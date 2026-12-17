@@ -1,5 +1,8 @@
+import { Source } from '@dimensiondev/enums';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { createDummyChannel } from '#/helpers/createDummyChannel.js';
+import { createDummyPost } from '#/helpers/createDummyPost.js';
 import {
     actLensPostDirect,
     commentLensPostDirect,
@@ -10,6 +13,7 @@ import {
     repostLensPostDirect,
     undoRepostLensPostDirect,
 } from '#/providers/lens/lensPostActionApi.js';
+import { quoteLensPost } from '#/providers/lens/quoteLensPost.js';
 
 const mocks = vi.hoisted(() => ({
     fetchJson: vi.fn(),
@@ -46,7 +50,48 @@ function mockCreatedPost(postId: string) {
 
 afterEach(() => {
     vi.useRealTimers();
-    vi.clearAllMocks();
+    vi.resetAllMocks();
+});
+
+describe('quoteLensPost', () => {
+    const club = createDummyChannel(Source.Lens, '0x2222222222222222222222222222222222222222');
+    const feedId = '0x3333333333333333333333333333333333333333';
+    const draft = createDummyPost(Source.Lens, 'lens://quote');
+
+    it('sends the club feed address directly when quoting a club post', async () => {
+        mockCreatedPost('quote-1');
+        await quoteLensPost('post-1', { ...draft, channel: { ...club, feedId } });
+
+        expect(getRequests()[0].body).toMatchObject({
+            operationName: 'FireflyLensCreatePost',
+            variables: { request: { contentUri: 'lens://quote', quoteOf: { post: 'post-1' }, feed: feedId } },
+        });
+    });
+
+    it('looks up the feed for a restored draft containing only a club address', async () => {
+        mocks.fetchJson.mockResolvedValueOnce({ data: { group: { feed: { address: feedId } } } });
+        mockCreatedPost('quote-1');
+        await quoteLensPost('post-1', { ...draft, channel: club });
+
+        const [lookup, create] = getRequests();
+        expect(lookup.body.variables).toMatchObject({ groupRequest: { group: club.id } });
+        expect(create.body.variables).toMatchObject({ request: { feed: feedId } });
+    });
+
+    it('stops before publishing when the club has no feed', async () => {
+        mocks.fetchJson.mockResolvedValueOnce({ data: { group: { feed: null } } });
+        await expect(quoteLensPost('post-1', { ...draft, channel: club })).rejects.toThrow('Lens club feed not found');
+        expect(getRequests().map(({ body }) => body.operationName)).toEqual(['FireflyLensGroupWithStats']);
+    });
+
+    it('omits the feed for a quote outside a club', async () => {
+        mockCreatedPost('quote-1');
+        await quoteLensPost('post-1', draft);
+
+        expect(getRequests()[0].body.variables).toEqual({
+            request: { contentUri: 'lens://quote', quoteOf: { post: 'post-1' } },
+        });
+    });
 });
 
 describe('lensPostActionApi', () => {

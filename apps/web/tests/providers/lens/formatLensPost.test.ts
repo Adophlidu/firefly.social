@@ -67,6 +67,22 @@ function linkPost(overrides: Record<string, unknown> = {}): AnyPost {
     } as unknown as AnyPost;
 }
 
+describe('formatLensPostV3 club channels', () => {
+    it('keeps the group and feed addresses distinct on posts, reposts and quoted posts', () => {
+        const group = { address: '0x2222222222222222222222222222222222222222' };
+        const feed = { address: '0x3333333333333333333333333333333333333333', group };
+        const original = linkPost({ feed });
+        const repost = linkPost({ __typename: 'Repost', repostOf: original });
+        const quote = formatLensPostV3(linkPost({ quoteOf: original }));
+
+        const channel = { id: group.address, feedId: feed.address };
+        expect(formatLensPostV3(original).channel).toMatchObject(channel);
+        expect(formatLensPostV3(repost).channel).toMatchObject(channel);
+        expect(quote.quoteOn?.channel).toMatchObject(channel);
+        expect(quote.channel).toBeUndefined();
+    });
+});
+
 describe('formatLensPostV3 LinkMetadata', () => {
     it('keeps Orb link-post text and treats sharingLink as an oembed URL', () => {
         const post = formatLensPostV3(linkPost());

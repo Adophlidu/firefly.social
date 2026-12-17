@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import type { Group, LoggedInGroupOperations, PostGroupInfo } from '@lens-protocol/client';
+import type { Group, LoggedInGroupOperations, PostFeedInfo } from '@lens-protocol/client';
 
 import { formatLensImageUrl } from '#/helpers/formatImageUrl.js';
 import { resolveLensGroupMembershipStatus } from '#/providers/lens/resolveChannelMembershipStatus.js';
@@ -45,7 +45,9 @@ export function formatLensChannelFromGroup(group: Group): Channel {
     };
 }
 
-export function formatLensChannelFromPostGroup(group: PostGroupInfo): Channel {
+export function formatLensChannelFromPostFeed({ group, address }: PostFeedInfo): Channel | undefined {
+    if (!group) return;
+
     return {
         source: Source.Lens,
         id: group.address,
@@ -63,7 +65,7 @@ export function formatLensChannelFromPostGroup(group: PostGroupInfo): Channel {
         canJoin: true,
         membershipStatus: 'join',
         unavailable: false,
-        feedId: undefined,
+        feedId: address,
         ownerId: undefined,
         __lazy__: true, // need to lazy load followers count and owner
     };
