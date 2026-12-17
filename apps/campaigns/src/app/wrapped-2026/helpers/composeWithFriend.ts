@@ -12,13 +12,16 @@ import type { Friend } from '#/app/wrapped-2026/services/friends.js';
  * Opens Firefly Compose with `text` (which carries `@handle` when there is a friend) and the share card:
  *  - firefly.social embed → the host's Compose gets the card as a data URL and uploads it; the
  *    host binds only official handles, so the friend's `@handle` stays text (a real mention on X)
- *  - Firefly app → native Compose with the friend bound as a mention; it takes no image
+ *  - Firefly app → native Compose with the friend bound as a mention, and the card as a PNG data
+ *    URL in `imageUrls` (MX-19508); omit the field when the card could not be drawn
  *  - standalone browser → `false`: there is no Compose to open
  */
 export async function composeWithFriend(friend: Friend | null, text: string, imageDataUrl: string | null) {
+    const images = imageDataUrl ? { imageUrls: [imageDataUrl] } : {};
+
     if (nativeBridgeProvider.supported) {
         if (!friend) {
-            await requestNativeBridge(SupportedMethod.COMPOSE, { text });
+            await requestNativeBridge(SupportedMethod.COMPOSE, { text, ...images });
             return true;
         }
         const mention = createMention(`@${friend.handle}`, [
@@ -34,6 +37,7 @@ export async function composeWithFriend(friend: Friend | null, text: string, ima
         await requestNativeBridge(SupportedMethod.COMPOSE, {
             text: getMobileDevice() === 'Android' ? formatAndroidMentions(text, [mention]) : text,
             mentions: [mention],
+            ...images,
         });
         return true;
     }
@@ -41,7 +45,7 @@ export async function composeWithFriend(friend: Friend | null, text: string, ima
     if (isEmbedded()) {
         await iframeBridgeProvider.request(IframeBridgeMethod.COMPOSE, {
             text,
-            ...(imageDataUrl ? { imageUrls: [imageDataUrl] } : {}),
+            ...images,
         });
         return true;
     }

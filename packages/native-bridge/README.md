@@ -110,7 +110,7 @@ The full method catalogue lives in [`src/types.ts`](./src/types.ts). Highlights:
 - **Wallet** — `GET_WALLET_ADDRESS`, `CONNECT_WALLET`, `BIND_WALLET`, `GET_CHAIN_ID`
 - **EVM / Solana** — `SIGN_MESSAGE`, `SIGN_TYPED_DATA`, `SIGN_TRANSACTION`, `SEND_TRANSACTION`, `SEND_EVM_TRANSACTION`, `SEND_SOLANA_TRANSACTION`, `ADD_ETHEREUM_CHAIN`, `SWITCH_ETHEREUM_CHAIN`
 - **Social** — `IS_TWITTER_USER_FOLLOWING`, `FOLLOW_TWITTER_USER`, `FOLLOW_LENS_USER`, `FOLLOW_FARCASTER_USER`
-- **UI / navigation** — `UPDATE_NAVIGATOR_BAR`, `SET_PRIMARY_BUTTON`, `OPEN_URL`, `SHARE`, `COMPOSE`, `ADD_CALENDAR`, `BACK`, `CLOSE`
+- **UI / navigation** — `UPDATE_NAVIGATOR_BAR`, `SET_PRIMARY_BUTTON`, `OPEN_URL`, `SHARE`, `COMPOSE` (`text`, optional `mentions` / `activity` / `imageUrls`), `ADD_CALENDAR`, `BACK`, `CLOSE`
 - **Privy** — `FUND_PRIVY_ACCOUNT`
 
 Each method's request params and response type are fully typed via `RequestArguments`

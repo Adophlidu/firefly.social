@@ -167,6 +167,11 @@ export interface RequestArguments {
         // Both are optional on the Android and iOS hosts.
         activity?: string;
         mentions?: Mention[];
+        /**
+         * Images native Compose attaches to the post. Each entry is an http(s) URL the host
+         * downloads, or a `data:image/png;base64,...` (and jpeg/gif/webp) data URL.
+         */
+        imageUrls?: string[];
     };
     [SupportedMethod.BACK]: {};
     [SupportedMethod.CLOSE]: {};
