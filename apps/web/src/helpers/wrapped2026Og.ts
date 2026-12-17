@@ -23,8 +23,8 @@ function firstQueryValue(value: string | string[] | undefined) {
 
 /** Display UID from the event query. `uid` is the link the OG card was requested for; `sid` is the share query. */
 export function readWrappedReviewUid(uid: string | string[] | undefined, sid: string | string[] | undefined) {
-    const raw = firstQueryValue(uid) || firstQueryValue(sid);
-    return DISPLAY_UID.test(raw) ? raw : null;
+    // Fall back to sid when uid is missing or not a display UID.
+    return [firstQueryValue(uid), firstQueryValue(sid)].find((value) => DISPLAY_UID.test(value)) ?? null;
 }
 
 export function wrapped2026OgImagePath(uid: string) {

@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server.js';
 import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
 import { getDefaultOgImageUrl } from '#/helpers/getDefaultOgImageUrl.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
-import { readWrappedReviewUid, wrapped2026OgCard, type Wrapped2026OgCard } from '#/helpers/wrapped2026Og.js';
+import { readWrappedReviewUid, type Wrapped2026OgCard, wrapped2026OgCard } from '#/helpers/wrapped2026Og.js';
 import { getFireflyActivityInfo } from '#/providers/firefly/activity/getFireflyActivityInfo.js';
 import { getAllRelatedProfileInfo } from '#/providers/firefly/endpoint/getAllRelatedProfileInfo.js';
 import { getSavedYearReview } from '#/providers/firefly/endpoint/getSavedYearReview.js';
@@ -46,8 +46,8 @@ function Stat({ label, value, text }: { label: string; value: string; text?: boo
 
 function DotGrid() {
     const dots = [];
-    for (let row = 0; row < 25; row++) {
-        for (let col = 0; col < 48; col++) {
+    for (let row = 0; row < 25; row += 1) {
+        for (let col = 0; col < 48; col += 1) {
             dots.push(
                 <circle
                     key={`${col}-${row}`}
@@ -60,6 +60,7 @@ function DotGrid() {
             );
         }
     }
+
     return (
         <svg width="1200" height="630" style={{ position: 'absolute', top: 0, left: 0 }}>
             {dots}
