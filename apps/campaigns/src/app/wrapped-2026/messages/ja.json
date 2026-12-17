@@ -25,7 +25,6 @@
         "social": "投稿を集計しています…",
         "prediction": "予測を集計しています…",
         "greeting": "クリスマスの願いを書いています…",
-        "remaining": "あと約 {seconds} 秒",
         "failed": "作成できませんでした",
         "retry": "もう一度試す"
     },

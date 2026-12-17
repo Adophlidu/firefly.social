@@ -25,7 +25,6 @@
         "social": "Counting your posts…",
         "prediction": "Counting your predictions…",
         "greeting": "Writing your Christmas wish…",
-        "remaining": "About {seconds}s left",
         "failed": "Couldn't wrap your year",
         "retry": "Try again"
     },

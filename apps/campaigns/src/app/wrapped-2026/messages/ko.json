@@ -25,7 +25,6 @@
         "social": "게시물을 집계하는 중…",
         "prediction": "예측을 집계하는 중…",
         "greeting": "크리스마스 응원을 쓰는 중…",
-        "remaining": "약 {seconds}초 남았어요",
         "failed": "만들지 못했어요",
         "retry": "다시 시도"
     },

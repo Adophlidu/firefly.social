@@ -77,7 +77,6 @@ export function useYearReview() {
         result: job?.status === 'done' ? job.result : null,
         failed: !expired && (job?.status === 'failed' || !!error || (running && timedOut)),
         step: job?.step ?? null,
-        estimatedSeconds: job?.estimated_seconds ?? null,
         timeZone: job?.time_zone ?? timeZone,
         retry: () => setAttempt((value) => value + 1),
     };

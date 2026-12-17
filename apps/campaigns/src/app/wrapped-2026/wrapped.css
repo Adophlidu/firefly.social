@@ -2043,12 +2043,6 @@ body:before {
     align-items: center;
     gap: 10px;
 }
-.cover-eta {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: #fff;
-}
 /* cover tree, bottom left */
 .cover-tree {
     position: absolute;

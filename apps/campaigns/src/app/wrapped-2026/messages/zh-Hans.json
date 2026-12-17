@@ -25,7 +25,6 @@
         "social": "正在统计发帖…",
         "prediction": "正在统计预测…",
         "greeting": "正在写寄语…",
-        "remaining": "大约还要 {seconds} 秒",
         "failed": "生成失败了",
         "retry": "再试一次"
     },

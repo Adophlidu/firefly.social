@@ -254,11 +254,6 @@ export const CampaignPage = memo(function CampaignPage() {
         ) : review ? null : (
             <div className="cover-status" role="status">
                 <div className="tap-tip">{t(loadingKey(yearReview.step))}</div>
-                {yearReview.estimatedSeconds !== null &&
-                yearReview.estimatedSeconds !== undefined &&
-                yearReview.estimatedSeconds > 0 ? (
-                    <div className="cover-eta">{t('cover.remaining', { seconds: yearReview.estimatedSeconds })}</div>
-                ) : null}
             </div>
         );
 
