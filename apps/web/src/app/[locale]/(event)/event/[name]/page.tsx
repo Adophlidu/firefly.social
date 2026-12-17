@@ -11,8 +11,10 @@ import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { isActivityOfflineExpired } from '#/helpers/isActivityOfflineExpired.js';
 import { resolveActivityIframeSrc } from '#/helpers/normalizeActivityUrl.js';
 import { withWrappedReviewUid } from '#/helpers/withWrappedReviewUid.js';
+import { readWrappedReviewUid } from '#/helpers/wrapped2026Og.js';
 import { createEventMetadataFromActivity } from '#/providers/firefly/metadata/createEventMetadataFromActivity.js';
 import { getEventPageData } from '#/providers/firefly/metadata/getEventPageData.js';
+import { withWrapped2026OgImage } from '#/providers/firefly/metadata/withWrapped2026OgImage.js';
 
 const ActivityNavigationBar = dynamic(
     () => import('#/components/Activity/ActivityNavigationBar.js').then((m) => m.ActivityNavigationBar),
@@ -27,7 +29,8 @@ const ActivityEndedDialog = dynamic(
     { ssr: false },
 );
 
-interface Props extends LayoutProps<{ name: string }>, SearchProps<{ sid?: string | string[] }> {}
+interface Props
+    extends LayoutProps<{ name: string }>, SearchProps<{ uid?: string | string[]; sid?: string | string[] }> {}
 
 async function getCachedEventPageData(name: string) {
     'use cache';
@@ -36,11 +39,12 @@ async function getCachedEventPageData(name: string) {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-    const { name } = await props.params;
+    const [{ name }, searchParams] = await Promise.all([props.params, props.searchParams]);
     const pathname = `/event/${name}`;
     const data = await getCachedEventPageData(name);
+    const metadata = data ? createEventMetadataFromActivity(data, name, pathname) : createSiteMetadata(pathname);
 
-    return data ? createEventMetadataFromActivity(data, name, pathname) : createSiteMetadata(pathname);
+    return withWrapped2026OgImage(metadata, name, readWrappedReviewUid(searchParams.uid, searchParams.sid));
 }
 
 export default async function Page(props: Props) {

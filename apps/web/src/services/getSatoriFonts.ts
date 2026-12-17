@@ -20,6 +20,8 @@ const FONT_CONFIGS: FontConfig[] = [
     { name: 'NotoSans', url: urlcat(SITE_URL, '/font/NotoSans-Bold.ttf'), weight: 700, style: 'normal' },
     { name: 'Bedstead', url: urlcat(SITE_URL, '/font/Bedstead-Regular.ttf'), weight: 400, style: 'normal' },
     { name: 'Bedstead', url: urlcat(SITE_URL, '/font/Bedstead-Bold.ttf'), weight: 700, style: 'normal' },
+    { name: 'Archivo Black', url: urlcat(SITE_URL, '/font/ArchivoBlack-Regular.ttf'), weight: 400, style: 'normal' },
+    { name: 'Space Grotesk', url: urlcat(SITE_URL, '/font/SpaceGrotesk-Bold.ttf'), weight: 700, style: 'normal' },
     { name: 'Noto Sans Symbols 2', url: urlcat(SITE_URL, '/font/NotoSansSymbols2-Regular.ttf') },
 ];
 
