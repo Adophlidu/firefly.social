@@ -11,9 +11,7 @@ describe('yearReviewShare', () => {
     });
 
     test('puts the account id on the campaign URL as sid', () => {
-        expect(yearReviewShareUrl('1703719365')).toBe(
-            'https://firefly.social/event/wrapped-2026?sid=1703719365',
-        );
+        expect(yearReviewShareUrl('1703719365')).toBe('https://firefly.social/event/wrapped-2026?sid=1703719365');
         expect(yearReviewShareUrl(null)).toBe('https://firefly.social/event/wrapped-2026');
     });
 });
