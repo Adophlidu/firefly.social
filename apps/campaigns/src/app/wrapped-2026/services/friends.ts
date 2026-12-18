@@ -1,3 +1,9 @@
+import { isEmbedded } from '@dimensiondev/campaign/bridge/isEmbedded';
+import { requestNativeBridge } from '@dimensiondev/campaign/bridge/requestNativeBridge';
+import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
+import { parseJson } from '@dimensiondev/utils/parseJson';
+import { timeout } from '@dimensiondev/utils/timeout';
+
 import { campaign } from '#/app/wrapped-2026/campaign.js';
 
 /** Jira's order for the @-a-friend picker: X, then Lens, Farcaster, Bluesky. */
@@ -189,7 +195,7 @@ async function fetchBskyFollowings(did: string, cursor?: string, signal?: AbortS
     return { friends, cursor: json.cursor || undefined };
 }
 
-/** The user's own account id on each bound platform. */
+/** The user's own account id on each currently logged-in platform. */
 type FriendAccounts = Partial<Record<FriendPlatform, string>>;
 
 /** Where the next page of each platform starts; a platform with no more pages is absent. */
@@ -216,7 +222,82 @@ const FETCHERS: Record<
     bsky: fetchBskyFollowings,
 };
 
-async function fetchAccounts(signal?: AbortSignal): Promise<FriendAccounts> {
+const PROFILE_STORAGE_KEYS: Record<FriendPlatform, string> = {
+    twitter: 'twitter-state',
+    lens: 'lens-state',
+    farcaster: 'farcaster-state',
+    bsky: 'bsky-state',
+};
+
+/** Reserved auto-created `ff-<uid>` Lens handle owned by FireflyLens, not a user Lens login. */
+const INTERNAL_LENS_HANDLE_RE = /^(?:lens\/)?ff[1-9]?-\d{9,}(?:\.lens)?$/i;
+
+const NATIVE_PROBE_TIMEOUT_MS = 3 * 1000;
+
+interface PersistedProfileStore {
+    state?: {
+        currentProfile?: {
+            profileId?: unknown;
+            handle?: unknown;
+        } | null;
+        currentProfileSession?: unknown;
+    };
+}
+
+function isNativeHost(): boolean {
+    return !isEmbedded() && nativeBridgeProvider.supported;
+}
+
+function readNonEmptyString(value: unknown): string | undefined {
+    return typeof value === 'string' && value.trim().length > 0 ? value.trim() : undefined;
+}
+
+/**
+ * Reads the currently logged-in account id for `platform` from apps/web's same-origin
+ * persisted profile store (`*-state` in `localStorage`).
+ */
+function readWebLoggedInProfileId(platform: FriendPlatform): string | undefined {
+    if (typeof localStorage === 'undefined') return undefined;
+
+    let raw: string | null;
+    try {
+        raw = localStorage.getItem(PROFILE_STORAGE_KEYS[platform]);
+    } catch {
+        return undefined;
+    }
+    if (!raw) return undefined;
+
+    const parsed = parseJson<PersistedProfileStore>(raw);
+    const session = readNonEmptyString(parsed?.state?.currentProfileSession);
+    const profileId = readNonEmptyString(parsed?.state?.currentProfile?.profileId);
+    if (!session || !profileId) return undefined;
+
+    if (platform === 'lens') {
+        const handle = readNonEmptyString(parsed?.state?.currentProfile?.handle);
+        if (handle && INTERNAL_LENS_HANDLE_RE.test(handle)) return undefined;
+    }
+
+    return profileId;
+}
+
+/** Logged-in social accounts read from apps/web's persisted profile stores. */
+export function readWebLoggedInAccounts(): FriendAccounts {
+    const accounts: FriendAccounts = {};
+    for (const platform of FRIEND_PLATFORMS) {
+        const profileId = readWebLoggedInProfileId(platform);
+        if (profileId) accounts[platform] = profileId;
+    }
+    return accounts;
+}
+
+/** Cache-key segment for React Query so web provider logins/logouts bust the friend list cache. */
+export function getLoggedInAccountsKey(): string {
+    if (isNativeHost()) return 'native';
+    const accounts = readWebLoggedInAccounts();
+    return FRIEND_PLATFORMS.map((platform) => `${platform}:${accounts[platform] ?? ''}`).join('|');
+}
+
+async function fetchBoundAccounts(signal?: AbortSignal): Promise<FriendAccounts> {
     const connections = await campaign.requestFireflyApi<Connections>('/v2/accountConnection', { signal });
     const fid = connections.farcaster?.connected?.[0]?.fid;
     return {
@@ -227,10 +308,46 @@ async function fetchAccounts(signal?: AbortSignal): Promise<FriendAccounts> {
     };
 }
 
+async function fetchNativeLoggedInAccounts(signal?: AbortSignal): Promise<FriendAccounts> {
+    const bound = await fetchBoundAccounts(signal);
+    const boundPlatforms = FRIEND_PLATFORMS.filter((platform) => bound[platform] !== undefined);
+    if (boundPlatforms.length === 0) return {};
+
+    const supportedMethods = await timeout(
+        requestNativeBridge(SupportedMethod.GET_SUPPORTED_METHODS, {}),
+        NATIVE_PROBE_TIMEOUT_MS,
+    ).catch(() => null);
+    if (!supportedMethods?.includes(SupportedMethod.IS_PLATFORM_LOGIN)) {
+        return bound;
+    }
+
+    const checks = await Promise.allSettled(
+        boundPlatforms.map((platform) =>
+            timeout(requestNativeBridge(SupportedMethod.IS_PLATFORM_LOGIN, { platform }), NATIVE_PROBE_TIMEOUT_MS),
+        ),
+    );
+
+    const accounts: FriendAccounts = {};
+    boundPlatforms.forEach((platform, index) => {
+        const check = checks[index];
+        if (check?.status === 'fulfilled' && check.value === 'true') {
+            accounts[platform] = bound[platform];
+        }
+    });
+    return accounts;
+}
+
+async function fetchAccounts(signal?: AbortSignal): Promise<FriendAccounts> {
+    if (isNativeHost()) {
+        return fetchNativeLoggedInAccounts(signal);
+    }
+    return readWebLoggedInAccounts();
+}
+
 /**
- * One page of who the signed-in user follows on every platform bound to their Firefly account;
+ * One page of who the signed-in user follows on every platform they are currently logged into;
  * `param` null is the first page. A platform that fails is left out while another loads; the
- * first page throws only when every bound platform failed, so no friends really means "follows no one".
+ * first page throws only when every logged-in platform failed, so no friends really means "follows no one".
  */
 export async function fetchFriendsPage(param: FriendsPageParam | null, signal?: AbortSignal): Promise<FriendsPage> {
     const accounts = param?.accounts ?? (await fetchAccounts(signal));

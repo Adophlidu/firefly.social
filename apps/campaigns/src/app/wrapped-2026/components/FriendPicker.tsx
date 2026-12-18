@@ -4,12 +4,14 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
+import { campaign } from '#/app/wrapped-2026/campaign.js';
 import {
     fetchFriendsPage,
     type Friend,
     FRIEND_PLATFORMS,
     type FriendPlatform,
     type FriendsPageParam,
+    getLoggedInAccountsKey,
 } from '#/app/wrapped-2026/services/friends.js';
 
 const PLATFORM_LABELS: Record<FriendPlatform, string> = {
@@ -25,12 +27,13 @@ interface Props {
     onPostWithout: () => void;
 }
 
-/** Who the user follows on their bound platforms, filtered by name or @handle. */
+/** Who the user follows on their currently logged-in platforms, filtered by name or @handle. */
 export const FriendPicker = memo(function FriendPicker({ onPick, onPostWithout }: Props) {
     const t = useTranslations();
     const [search, setSearch] = useState('');
+    const loggedInKey = getLoggedInAccountsKey();
     const friends = useInfiniteQuery({
-        queryKey: ['wrapped-2026', 'friends'],
+        queryKey: [...campaign.accountQueryKey, 'friends', loggedInKey],
         initialPageParam: null as FriendsPageParam | null,
         queryFn: ({ pageParam, signal }) => fetchFriendsPage(pageParam, signal),
         getNextPageParam: (page) => page.next ?? undefined,
