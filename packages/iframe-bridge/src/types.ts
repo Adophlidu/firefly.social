@@ -50,6 +50,27 @@ export type SolanaResponse<M extends SolanaMethod = SolanaMethod> = {
 // For full Chars type support, use the main project types
 export type Chars = string;
 
+/**
+ * A compose @-mention the campaign already resolved (e.g. wrapped-2026 friend share).
+ * `profiles` is one row per social platform Firefly links to that identity so the host
+ * can show a cross-at pill for the sources the user is logged into.
+ */
+export interface ComposeMentionProfile {
+    platform_id: string;
+    /** FireflyPlatform value: twitter | lens | farcaster | bsky */
+    platform: string;
+    handle: string;
+    name: string;
+    hit: boolean;
+    score: number;
+}
+
+export interface ComposeMention {
+    /** Exact `@handle` substring in {@link IframeBridgeRequestArguments}'s COMPOSE `text`. */
+    content: string;
+    profiles: ComposeMentionProfile[];
+}
+
 // Polymarket share-image params, mirrored structurally from
 // apps/web/src/helpers/polymarketShareImage.ts so the wallet iframe can ask the host (web) to render
 // the card (the host forwards it to its server renderer). Kept self-contained (no app imports).
@@ -310,6 +331,12 @@ export interface IframeBridgeRequestArguments {
         text: Chars;
         /** Remote images (e.g. the FW-7696 position share image) the host fetches and attaches to the compose editor. */
         imageUrls?: string[];
+        /**
+         * Cross-at (or single-platform) mentions already resolved by the iframe. The host splices
+         * each `content` out of `text` into a mention node with these profiles. Optional and
+         * additive: a host that predates it leaves `@handle` as plain text.
+         */
+        mentions?: ComposeMention[];
         /**
          * When set with {@link tweetId}, the host opens Compose as a quote or reply to that X post
          * (using the bound Twitter session) instead of a plain root compose.

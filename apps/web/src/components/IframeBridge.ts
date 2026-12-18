@@ -43,6 +43,7 @@ import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { openDownloadMobileAppModal } from '#/controllers/openDownloadMobileAppModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { applyComposeMentions } from '#/helpers/applyComposeMentions.js';
 import { confettiWithRealistic } from '#/helpers/confetti.js';
 import { enqueueChatTurnNotification } from '#/helpers/enqueueChatTurnNotification.js';
 import { enqueueLinkInfoMessage, enqueueLinkSuccessMessage } from '#/helpers/enqueueLinkMessage.js';
@@ -290,7 +291,10 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
             params: IframeBridgeRequestArguments[IframeBridgeMethod.COMPOSE],
             sender,
         ) => {
-            const chars = transformComposeTextToChars(params.text);
+            // Campaigns (e.g. wrapped-2026) may send cross-at profiles; otherwise only official handles bind.
+            const chars = params.mentions?.length
+                ? applyComposeMentions(params.text, params.mentions)
+                : transformComposeTextToChars(params.text);
             const composeType = params.type ?? 'compose';
             const isTweetTarget = (composeType === 'quote' || composeType === 'reply') && !!params.tweetId;
             // A tweet target posts to X only, so it gets the X cap; generic compose keeps the shared 4.
