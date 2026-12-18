@@ -68,26 +68,12 @@ export function useAvailabilityComputed(payload: RedPacketJSONPayload, post: Pos
 
     const { data: availability, refetch: recheckAvailability } = useAvailability(payload);
 
-    const { parsed } = useParseRedPacket(account, post);
+    const { parsed, isLoading: isParsing } = useParseRedPacket(account, post);
 
     const chainId = payloadChainId ?? (networkType === NetworkType.Ethereum ? mainnet.id : solana.id);
     const checkAvailability = recheckAvailability as (
         options?: RefetchOptions,
     ) => Promise<QueryObserverResult<typeof availability>>;
-
-    const { data: password } = useQuery({
-        // rpid, not the payload: it carries the claim privateKey/password.
-        queryKey: ['red-packet', 'signed-message', account?.toLowerCase(), post.source, payload.rpid],
-        queryFn: async () => {
-            const signed = await signClaimMessage({
-                account,
-                contextChainId: chainId,
-                source: post.source,
-                payload,
-            });
-            return signed?.signedMessage;
-        },
-    });
 
     const signedMessage = 'privateKey' in payload ? payload.privateKey : payload.password;
     const { data, refetch, isFetching, isLoading } = useClaimStrategyStatus(
@@ -102,13 +88,51 @@ export function useAvailabilityComputed(payload: RedPacketJSONPayload, post: Pos
         return data?.data?.canClaim;
     }, [refetch]);
 
-    const { data: isSponsorable = false } = useCheckSponsorableGasFee(
+    const { data: isSponsorable = false, isPending: isSponsorablePending } = useCheckSponsorableGasFee(
         payloadChainId,
         account,
         networkType === NetworkType.Ethereum,
     );
 
     const redpacket = parsed?.redpacket;
+    const canSignLocally = Boolean(signedMessage) || payload.contract_version <= 3;
+    const isContractClaimable = Boolean(
+        availability &&
+        availability.balance !== '0' &&
+        !availability.expired &&
+        !redpacket?.isClaimed &&
+        !redpacket?.isFireflyClaimed &&
+        !redpacket?.isBlacklist,
+    );
+    // Centralized red packets call POST /v1/redpacket/claim, which only serves EVM gas estimation here
+    // and rejects with 400 when strategy checks fail; gate it until the packet is actually claimable.
+    const shouldFetchSignedMessage =
+        Boolean(account) &&
+        (canSignLocally ||
+            (networkType === NetworkType.Ethereum &&
+                isContractClaimable &&
+                !isParsing &&
+                parsed !== undefined &&
+                data?.data?.canClaim === true &&
+                !isSponsorablePending &&
+                !isSponsorable));
+
+    const { data: password } = useQuery({
+        enabled: shouldFetchSignedMessage,
+        retry: false,
+        retryOnMount: false,
+        // rpid, not the payload: it carries the claim privateKey/password.
+        queryKey: ['red-packet', 'signed-message', account?.toLowerCase(), post.source, payload.rpid],
+        queryFn: async () => {
+            const signed = await signClaimMessage({
+                account,
+                contextChainId: chainId,
+                source: post.source,
+                payload,
+            });
+            return signed?.signedMessage ?? null;
+        },
+    });
     if (!availability || (!payload.password && !data))
         return {
             parsedChainId: chainId,
@@ -123,7 +147,7 @@ export function useAvailabilityComputed(payload: RedPacketJSONPayload, post: Pos
             claimStrategyStatus: null,
             checkingClaimStatus: isFetching,
             recheckClaimStatus,
-            password,
+            password: password ?? undefined,
             checkStrategyData: {
                 data,
                 refetch,
@@ -158,7 +182,7 @@ export function useAvailabilityComputed(payload: RedPacketJSONPayload, post: Pos
         claimStrategyStatus: data?.data,
         recheckClaimStatus,
         checkingClaimStatus: isFetching,
-        password,
+        password: password ?? undefined,
         computed: {
             canClaim,
             canRefund: isExpired && !isEmpty && isCreator,

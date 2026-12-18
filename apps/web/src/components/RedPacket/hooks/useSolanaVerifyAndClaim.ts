@@ -36,8 +36,8 @@ export function useSolanaVerifyAndClaim(payload: RedPacketJSONPayload, source: S
         if (!payload.token) throw new Error('Token is missing');
 
         const { data } = await recheckClaimStatus();
-        if (data?.data && !data.data.canClaim) {
-            const hasRequirements = !!data?.data.claimStrategyStatus.length;
+        if (!data?.data?.canClaim) {
+            const hasRequirements = !!data?.data?.claimStrategyStatus?.length;
             if (hasRequirements) enqueueWarningMessage(t`Oops... Not all the requirements have been met`);
             else enqueueErrorMessage(t`You are not eligible to claim this red packet`);
             return { canClaim: false };

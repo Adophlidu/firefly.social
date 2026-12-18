@@ -34,7 +34,7 @@ export function useEthereumVerifyAndClaim(payload: RedPacketJSONPayload, source:
 
     const verifyAndClaim = useCallback(async () => {
         const { data } = await recheckClaimStatus();
-        if (!data?.data.canClaim) {
+        if (!data?.data?.canClaim) {
             enqueueWarningMessage(t`Oops... Not all the requirements have been met`);
             return { canClaim: false };
         }
