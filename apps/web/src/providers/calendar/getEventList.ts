@@ -1,14 +1,14 @@
-import { CALENDAR_BASE_URL } from '@dimensiondev/constants/static';
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { formatEvent } from '#/providers/calendar/formatEvent.js';
+import { settings } from '#/settings/index.js';
 import type { EventResponse } from '#/types/calendar.js';
 
 export async function getEventList(start_date: number, end_date: number, indicator?: PageIndicator) {
     const response = await fetchJson<EventResponse>(
-        urlcat(CALENDAR_BASE_URL, 'crypto_event_list', {
+        urlcat(settings.FIREFLY_ROOT_URL, '/v1/calendar/crypto_event_list', {
             provider_type: 'luma',
             size: 100,
             cursor: indicator?.id,
