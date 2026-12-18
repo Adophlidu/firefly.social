@@ -1,10 +1,12 @@
 /**
  * Redraws the share card shown in the share sheet onto a canvas and downloads it as a PNG. The texts and fonts are
  * read from the rendered card, so the image matches the page language; the layout mirrors `.share-card` in
- * wrapped.css at 3x.
+ * wrapped.css, capped at 900px on the long edge so X keeps the PNG alpha channel instead of converting to JPEG.
  */
 
 const SCALE = 3;
+/** X converts PNGs larger than 900px on either edge to JPEG, which drops the transparent rounded corners. */
+const MAX_EDGE = 900;
 const WIDTH = 360;
 const PAD = 18;
 const INK = '#120a2a';
@@ -204,7 +206,7 @@ async function loadQrImage(card: HTMLElement) {
     }
 }
 
-/** Draws the rendered share card at 3x; null when the browser has no 2D canvas. */
+/** Draws the rendered share card within `MAX_EDGE`; null when the browser has no 2D canvas. */
 async function renderShareCard(card: HTMLElement) {
     await document.fonts.ready;
     const data = {
@@ -227,9 +229,10 @@ async function renderShareCard(card: HTMLElement) {
     const context = canvas.getContext('2d');
     if (!context) return null;
     const height = layout(context, data, 0, false);
-    canvas.width = WIDTH * SCALE;
-    canvas.height = height * SCALE;
-    context.scale(SCALE, SCALE);
+    const scale = Math.min(SCALE, MAX_EDGE / Math.max(WIDTH, height));
+    canvas.width = Math.floor(WIDTH * scale);
+    canvas.height = Math.floor(height * scale);
+    context.scale(scale, scale);
     layout(context, data, height, true);
     return canvas;
 }
