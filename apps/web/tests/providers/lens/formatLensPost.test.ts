@@ -1,4 +1,4 @@
-import { AttachmentType } from '@dimensiondev/enums';
+import { AttachmentType, PostType } from '@dimensiondev/enums';
 import type { AnyPost } from '@lens-protocol/client';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -114,5 +114,29 @@ describe('formatLensPostV3 LinkMetadata', () => {
             expect.objectContaining({ uri: imageUrl, type: AttachmentType.Image }),
         ]);
         expect(post.mediaObjects).toEqual([expect.objectContaining({ url: imageUrl })]);
+    });
+});
+
+describe('formatLensPostV3 commentOn type', () => {
+    it('marks an intermediate commentOn as Comment when root differs from commentOn', () => {
+        const root = linkPost({ id: 'p1', slug: 'slug-p1' });
+        const middle = linkPost({ id: 'p2', slug: 'slug-p2' });
+        const reply = formatLensPostV3(linkPost({ id: 'p3', slug: 'slug-p3', root, commentOn: middle }));
+
+        expect(reply.type).toBe(PostType.Comment);
+        expect(reply.root?.postId).toBe('p1');
+        expect(reply.root?.type).toBe(PostType.Post);
+        expect(reply.commentOn?.postId).toBe('p2');
+        expect(reply.commentOn?.type).toBe(PostType.Comment);
+    });
+
+    it('keeps commentOn as Post when replying directly to the root post', () => {
+        const root = linkPost({ id: 'p1', slug: 'slug-p1' });
+        const reply = formatLensPostV3(linkPost({ id: 'p2', slug: 'slug-p2', root, commentOn: root }));
+
+        expect(reply.type).toBe(PostType.Comment);
+        expect(reply.root).toBeUndefined();
+        expect(reply.commentOn?.postId).toBe('p1');
+        expect(reply.commentOn?.type).toBe(PostType.Post);
     });
 });

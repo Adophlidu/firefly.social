@@ -36,6 +36,20 @@ export const TAKE_POST_CONTENT = 'Hermetic Take on the ETH perps market.';
 export const PREDICTION_TAKE_POST_ID = '990000000000000002';
 export const PREDICTION_TAKE_POST_CONTENT = 'Hermetic Take on the long-slug prediction event.';
 
+/** A 3-post Lens self-thread used to verify in-place deletion, upward reconstruction, and timeline disconnect. */
+export const LENS_THREAD_AUTHOR_ADDRESS = `0x${'908a'.repeat(10)}`;
+export const LENS_THREAD_AUTHOR_HANDLE = 'hermeticfw908';
+export const LENS_THREAD_P1_ID = '9900000000000009081';
+export const LENS_THREAD_P2_ID = '9900000000000009082';
+export const LENS_THREAD_P3_ID = '9900000000000009083';
+export const LENS_THREAD_P1_SLUG = 'fw908-p1';
+export const LENS_THREAD_P2_SLUG = 'fw908-p2';
+export const LENS_THREAD_P3_SLUG = 'fw908-p3';
+export const LENS_THREAD_P3_DELETED_MID_SLUG = 'fw908-p3-after-delete';
+export const LENS_THREAD_P1_CONTENT = 'FW908 thread root post one';
+export const LENS_THREAD_P2_CONTENT = 'FW908 thread middle red packet post two';
+export const LENS_THREAD_P3_CONTENT = 'FW908 thread follow-up post three';
+
 /** A Polymarket event whose slug is longer than an `lpt1/item/` key allows (40 characters). */
 export const LONG_EVENT_SLUG = 'will-the-hermetic-e2e-suite-run-in-ci-before-the-end-of-2026';
 export const LONG_EVENT_ID = '990001';
@@ -244,8 +258,8 @@ function account(uid, displayName) {
     return { uid, displayName, avatar: IMAGE };
 }
 
-/** `GET /v2/wallet/profileinfo?uid=…|twitterHandle=…|walletAddress=…` body, or null for any non-fixture identity. */
-export function profileInfoResponse(uid, twitterHandle, walletAddress) {
+/** `GET /v2/wallet/profileinfo?uid=…|twitterHandle=…|walletAddress=…|lensHandle=…` body, or null for any non-fixture identity. */
+export function profileInfoResponse(uid, twitterHandle, walletAddress, lensHandle) {
     const base = {
         walletProfiles: [],
         solanaWalletProfiles: [],
@@ -254,6 +268,9 @@ export function profileInfoResponse(uid, twitterHandle, walletAddress) {
         twitterProfiles: [],
         bskyProfiles: [],
     };
+    if (lensHandle?.toLowerCase() === LENS_THREAD_AUTHOR_HANDLE) {
+        return { code: 0, data: base };
+    }
     const normalizedWallet = walletAddress?.toLowerCase();
     if (normalizedWallet === WALLET_SHORT_ENS_ADDRESS || normalizedWallet === WALLET_LONG_ENS_ADDRESS) {
         const ens = normalizedWallet === WALLET_LONG_ENS_ADDRESS ? WALLET_LONG_ENS_NAMES : WALLET_SHORT_ENS_NAMES;
@@ -490,4 +507,162 @@ export function polymarketEventResponse(slug) {
             ],
         },
     };
+}
+
+export function lensThreadAuthor() {
+    return {
+        address: LENS_THREAD_AUTHOR_ADDRESS,
+        owner: LENS_THREAD_AUTHOR_ADDRESS,
+        username: {
+            localName: LENS_THREAD_AUTHOR_HANDLE,
+            namespace: '0x1aA55B9042f08f45825dC4b651B64c9F98Af4615',
+            value: `lens/${LENS_THREAD_AUTHOR_HANDLE}`,
+        },
+        metadata: {
+            name: 'Hermetic Thread Author',
+            bio: null,
+            picture: IMAGE,
+            coverPicture: null,
+            attributes: [],
+        },
+        operations: {
+            isFollowedByMe: false,
+            isFollowingMe: false,
+            isMutedByMe: false,
+            isBlockedByMe: false,
+            canFollow: { __typename: 'AccountFollowOperationValidationPassed' },
+            canUnfollow: { __typename: 'AccountFollowOperationValidationPassed' },
+        },
+        hasSubscribed: false,
+    };
+}
+
+function lensThreadPostNode({ id, slug, content, offsetMs, isDeleted = false, commentsCount = 0 }) {
+    return {
+        __typename: 'Post',
+        id,
+        slug,
+        author: lensThreadAuthor(),
+        isEdited: false,
+        isDeleted,
+        timestamp: new Date(Date.now() - 3 * HOUR + offsetMs).toISOString(),
+        contentUri: '',
+        feed: { address: '0xcB5E109FFC0E15565082d78E68dDDf2573703580', group: null },
+        app: { address: FIREFLY_APP, metadata: { name: 'Firefly' } },
+        metadata: {
+            __typename: 'TextOnlyMetadata',
+            content: isDeleted ? 'This post has been deleted.' : content,
+            locale: 'en-US',
+            tags: [],
+            attributes: [],
+        },
+        mentions: [],
+        stats: {
+            bookmarks: 0,
+            comments: commentsCount,
+            reposts: 0,
+            quotes: 0,
+            collects: 0,
+            upvotes: 0,
+        },
+        operations: {
+            hasBookmarked: false,
+            hasReported: false,
+            hasUpvoted: false,
+            canComment: { __typename: 'PostOperationValidationPassed' },
+            canQuote: { __typename: 'PostOperationValidationPassed' },
+            canRepost: { __typename: 'PostOperationValidationPassed' },
+            hasQuoted: { onChain: false },
+            hasReposted: { onChain: false },
+            hasSimpleCollected: false,
+        },
+        actions: [],
+    };
+}
+
+/** Build the 3-post Lens thread (`p1 -> p2 -> p3`) for either live or post-deletion state. */
+export function buildLensThreadPosts({ deletedIds = new Set(), p3Slug = LENS_THREAD_P3_SLUG } = {}) {
+    const p1Deleted = deletedIds.has(LENS_THREAD_P1_ID);
+    const p2Deleted = deletedIds.has(LENS_THREAD_P2_ID);
+    const p3Deleted = deletedIds.has(LENS_THREAD_P3_ID);
+
+    const p1Ref = lensThreadPostNode({
+        id: LENS_THREAD_P1_ID,
+        slug: LENS_THREAD_P1_SLUG,
+        content: LENS_THREAD_P1_CONTENT,
+        offsetMs: 0,
+        isDeleted: p1Deleted,
+        commentsCount: p2Deleted ? 0 : 1,
+    });
+    const p2Ref = lensThreadPostNode({
+        id: LENS_THREAD_P2_ID,
+        slug: LENS_THREAD_P2_SLUG,
+        content: LENS_THREAD_P2_CONTENT,
+        offsetMs: 60_000,
+        isDeleted: p2Deleted,
+        commentsCount: p3Deleted ? 0 : 1,
+    });
+    const p3Ref = lensThreadPostNode({
+        id: LENS_THREAD_P3_ID,
+        slug: p3Slug,
+        content: LENS_THREAD_P3_CONTENT,
+        offsetMs: 120_000,
+        isDeleted: p3Deleted,
+        commentsCount: 0,
+    });
+
+    return {
+        p1: { ...p1Ref, root: null, quoteOf: null, commentOn: null },
+        p2: { ...p2Ref, root: p1Ref, quoteOf: null, commentOn: p1Ref },
+        p3: { ...p3Ref, root: p1Ref, quoteOf: null, commentOn: p2Ref },
+    };
+}
+
+export function lensThreadServerMock(body) {
+    const { operationName, variables } = JSON.parse(body);
+    const serialized = JSON.stringify(variables ?? {});
+
+    if (operationName === 'FireflyLensPost') {
+        const reqPost = variables?.request?.post;
+        if (reqPost === LENS_THREAD_P1_SLUG || reqPost === LENS_THREAD_P1_ID) {
+            return { data: { value: buildLensThreadPosts().p1 } };
+        }
+        if (reqPost === LENS_THREAD_P2_SLUG || reqPost === LENS_THREAD_P2_ID) {
+            return { data: { value: buildLensThreadPosts().p2 } };
+        }
+        if (reqPost === LENS_THREAD_P3_SLUG || reqPost === LENS_THREAD_P3_ID) {
+            return { data: { value: buildLensThreadPosts().p3 } };
+        }
+        if (reqPost === LENS_THREAD_P3_DELETED_MID_SLUG) {
+            return {
+                data: {
+                    value: buildLensThreadPosts({
+                        deletedIds: new Set([LENS_THREAD_P2_ID]),
+                        p3Slug: LENS_THREAD_P3_DELETED_MID_SLUG,
+                    }).p3,
+                },
+            };
+        }
+    }
+
+    if (
+        (operationName === 'FireflyLensAccount' || operationName === 'FireflyLensAccountWithStats') &&
+        (serialized.toLowerCase().includes(LENS_THREAD_AUTHOR_ADDRESS.toLowerCase()) ||
+            serialized.toLowerCase().includes(LENS_THREAD_AUTHOR_HANDLE))
+    ) {
+        const account = lensThreadAuthor();
+        return operationName === 'FireflyLensAccountWithStats'
+            ? { data: { account, accountStats: { graphFollowStats: { followers: 10, following: 5 } } } }
+            : { data: { account } };
+    }
+
+    if (
+        operationName === 'FireflyLensPosts' &&
+        serialized.toLowerCase().includes(LENS_THREAD_AUTHOR_ADDRESS.toLowerCase())
+    ) {
+        const { p1 } = buildLensThreadPosts();
+        return { data: { posts: { items: [p1], pageInfo: { next: null } } } };
+    }
+
+    return null;
 }

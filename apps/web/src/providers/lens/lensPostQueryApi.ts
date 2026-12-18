@@ -615,6 +615,7 @@ export interface LensPostReferencesRequest {
     referenceTypes: PostReferenceType[];
     relevancyFilter?: ReferenceRelevancyFilter;
     visibilityFilter?: PostVisibilityFilter;
+    authors?: Array<`0x${string}`>;
 }
 
 export interface LensPostBookmarksRequest {

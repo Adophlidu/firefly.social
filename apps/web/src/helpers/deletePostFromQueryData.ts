@@ -4,7 +4,8 @@ import { updateQueryForPosts } from '#/helpers/updateQueryForPosts.js';
 
 export function deletePostFromQueryData(source: SocialSource, postId: string) {
     updateQueryForPosts(source, (posts) => {
-        const index = posts.findIndex((p) => p.postId === postId);
-        if (index !== -1) posts.splice(index, 1);
+        for (let i = posts.length - 1; i >= 0; i -= 1) {
+            if (posts[i].postId === postId) posts.splice(i, 1);
+        }
     });
 }

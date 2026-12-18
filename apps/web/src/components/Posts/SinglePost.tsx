@@ -99,9 +99,10 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
     const show = useMemo(() => {
         if (post.source === Source.Twitter) return false;
         if (!post.isThread || isPostPage) return false;
+        if (!isDetail && post.commentOn?.isHidden) return false;
         if (post.source === Source.Farcaster && post.stats?.comments === 0) return false;
         return true;
-    }, [post, isPostPage]);
+    }, [post, isPostPage, isDetail]);
 
     const ref = useRef<HTMLElement>(null!);
     const hover = useHover(ref);

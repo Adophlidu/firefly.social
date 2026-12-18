@@ -531,6 +531,7 @@ export function formatLensPostV3(result: AnyPost): Post {
             channel,
         };
     } else if (result.commentOn) {
+        const hasDistinctRoot = Boolean(result.root && !isEmpty(result.root) && result.root.id !== result.commentOn.id);
         return {
             publicationId: result.id,
             type: PostType.Comment,
@@ -554,14 +555,11 @@ export function formatLensPostV3(result: AnyPost): Post {
             },
             stats: formatLensPostStats(result.stats),
             ...formatLensPostOperations(result.operations, result.actions),
-            commentOn: formatLensQuoteOrCommentV3(result.commentOn),
+            commentOn: formatLensQuoteOrCommentV3(result.commentOn, hasDistinctRoot ? PostType.Comment : PostType.Post),
             firstComment: undefined,
             mentions: mentions.profiles,
             groups: mentions.groups,
-            root:
-                result.root && !isEmpty(result.root) && result.root.id !== result.commentOn.id
-                    ? formatLensPostV3(result.root as AnyPost)
-                    : undefined,
+            root: hasDistinctRoot ? formatLensPostV3(result.root as AnyPost) : undefined,
             collectModule: formatCollectModuleV3(result.actions, result.stats.collects),
             momoka: undefined,
             sendFrom: result.app?.metadata?.name

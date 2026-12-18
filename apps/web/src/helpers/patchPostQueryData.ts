@@ -16,32 +16,38 @@ function patchPostTree(
     post: Draft<Post> | null | undefined,
     matcher: MatcherFn,
     patcher: Patcher,
-    visited = new WeakSet<object>(),
+    ancestors = new WeakSet<object>(),
 ) {
     if (!post) return;
 
     const current = (isDraft(post) ? original(post) : post) as object;
-    if (visited.has(current)) return;
+    if (ancestors.has(current)) return;
 
-    visited.add(current);
+    // Track only the active ancestor chain so cycles terminate while distinct Immer draft paths
+    // pointing to the same interned original post each get patched.
+    ancestors.add(current);
 
-    if (matcher(post)) {
-        patcher(post);
-    }
+    try {
+        if (matcher(post)) {
+            patcher(post);
+        }
 
-    const children = [
-        post.root,
-        post.commentOn,
-        post.quoteOn,
-        post.mirrorOn,
-        post.firstComment,
-        ...(post.comments ?? []),
-        ...(post.embedPosts ?? []),
-        ...(post.threads ?? []),
-    ];
+        const children = [
+            post.root,
+            post.commentOn,
+            post.quoteOn,
+            post.mirrorOn,
+            post.firstComment,
+            ...(post.comments ?? []),
+            ...(post.embedPosts ?? []),
+            ...(post.threads ?? []),
+        ];
 
-    for (const child of children) {
-        patchPostTree(child, matcher, patcher, visited);
+        for (const child of children) {
+            patchPostTree(child, matcher, patcher, ancestors);
+        }
+    } finally {
+        ancestors.delete(current);
     }
 }
 

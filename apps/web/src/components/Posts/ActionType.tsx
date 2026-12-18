@@ -152,6 +152,7 @@ interface PostParentProps {
 
 function PostRoot({ post, isDetail }: PostParentProps) {
     if (post.type !== PostType.Comment) return null;
+    if (!isDetail && (post.root?.isHidden || post.commentOn?.isHidden || post.isParentDeleted)) return null;
     // avoid undefined === undefined
     if (
         (post.rootPostId && post.rootPostId === post.parentPostId) ||
@@ -170,6 +171,7 @@ function PostRoot({ post, isDetail }: PostParentProps) {
 function PostParent({ post, isDetail }: PostParentProps) {
     // Checked before the type: a Farcaster reply whose parent is gone is not typed as a Comment.
     if (post.isParentDeleted) {
+        if (!isDetail) return null;
         return (
             <div>
                 <CollapsedContent isQuote={false} />
@@ -178,6 +180,7 @@ function PostParent({ post, isDetail }: PostParentProps) {
         );
     }
     if (post.type !== PostType.Comment) return null;
+    if (!isDetail && post.commentOn?.isHidden) return null;
     if (post.commentOn) {
         return <ThreadBody isDetail={isDetail} post={post.commentOn} />;
     }

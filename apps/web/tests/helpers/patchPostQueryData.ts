@@ -171,4 +171,27 @@ describe('patchPostQueryData', () => {
         expect(feedPages?.pages[0].data[0].hasLiked).toBe(true);
         expect(feedPages?.pages[0].data[1].hasLiked).toBeUndefined();
     });
+
+    it('patches every distinct path sharing the same interned post reference while guarding cycles', () => {
+        const sharedParent = createPost('shared-parent', { source: Source.Lens });
+        const replyA = createPost('reply-a', { source: Source.Lens, commentOn: sharedParent });
+        const replyB = createPost('reply-b', { source: Source.Lens, commentOn: sharedParent });
+
+        queryClient.setQueryData(['posts', Source.Lens, 'replies-of', 'alice'], {
+            pages: [{ data: [replyA, replyB] }],
+        });
+
+        patchPostQueryData(Source.Lens, 'shared-parent', (draft) => {
+            draft.isHidden = true;
+        });
+
+        const feedPages = queryClient.getQueryData<{ pages: Array<{ data: Post[] }> }>([
+            'posts',
+            Source.Lens,
+            'replies-of',
+            'alice',
+        ]);
+        expect(feedPages?.pages[0].data[0].commentOn?.isHidden).toBe(true);
+        expect(feedPages?.pages[0].data[1].commentOn?.isHidden).toBe(true);
+    });
 });

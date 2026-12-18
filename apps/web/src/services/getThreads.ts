@@ -21,9 +21,25 @@ async function getBskyThreads(post: Post) {
     return createPageable(enrichedPosts, undefined);
 }
 
+async function getLensThreads(post: Post) {
+    const root = post.root ?? post.commentOn ?? post;
+    if (!isSameProfile(root.author, post.author)) return createPageable<Post, undefined>(EMPTY_LIST, undefined);
+    // Only short-circuit at the root itself: a reply below a deleted middle post can still
+    // reconstruct the thread upward even when root.stats.comments has dropped to 0.
+    if (isSamePost(root, post) && !root.stats?.comments) {
+        return createPageable<Post, undefined>(EMPTY_LIST, undefined);
+    }
+
+    const posts = await resolveSocialMediaProvider(Source.Lens).getThreadByPostId(post.postId, post);
+    if (!posts.some((x) => isSamePost(x, post))) return createPageable(EMPTY_LIST, undefined);
+
+    return createPageable(posts, undefined);
+}
+
 export async function getThreads(post: Post, source: SocialSource) {
     if (source === Source.Twitter) return getTwitterThreads(post);
     if (source === Source.Bsky) return getBskyThreads(post);
+    if (source === Source.Lens) return getLensThreads(post);
 
     const root = post.root ?? post.commentOn ?? post;
     if (!root?.stats?.comments) return createPageable<Post, undefined>(EMPTY_LIST, undefined);

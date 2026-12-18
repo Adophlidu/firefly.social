@@ -11,6 +11,7 @@
  */
 
 import {
+    lensThreadServerMock,
     nitterProfileResponse,
     nitterTweetStatusResponse,
     polymarketEventResponse,
@@ -57,6 +58,7 @@ async function resolveMock(input, init) {
                 url.searchParams.get('uid'),
                 url.searchParams.get('twitterHandle'),
                 url.searchParams.get('walletAddress'),
+                url.searchParams.get('lensHandle'),
             );
         }
         if (url.pathname === '/v2/wallet/status') {
@@ -87,6 +89,8 @@ async function resolveMock(input, init) {
 
     if (url.origin === LENS_API && url.pathname === '/graphql') {
         const body = await requestBody(input, init);
+        const threadMock = lensThreadServerMock(body);
+        if (threadMock) return threadMock;
         const fixture = body.includes(TAKE_POST_ID)
             ? takePost()
             : body.includes(PREDICTION_TAKE_POST_ID)

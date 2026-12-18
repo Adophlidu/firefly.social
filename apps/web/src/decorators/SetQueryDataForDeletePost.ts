@@ -2,6 +2,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 
 import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
 import { deletePostFromQueryData } from '#/helpers/deletePostFromQueryData.js';
+import { patchPostQueryData } from '#/helpers/patchPostQueryData.js';
 import type { Provider } from '#/providers/types/SocialMedia.js';
 import type { ClassType } from '#/types/utility.js';
 
@@ -12,7 +13,12 @@ export function SetQueryDataForDeletePost(source: SocialSource) {
             return async (postId: string) => {
                 const result = await m?.call(target.prototype, postId);
 
-                if (postId) deletePostFromQueryData(source, postId);
+                if (result && postId) {
+                    deletePostFromQueryData(source, postId);
+                    patchPostQueryData(source, postId, (draft) => {
+                        draft.isHidden = true;
+                    });
+                }
 
                 return result;
             };
