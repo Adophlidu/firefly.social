@@ -76,5 +76,7 @@ export function applyComposeMentions(text: string, mentions: ComposeMention[] | 
         parts = next;
     }
 
-    return parts.flatMap((part) => (typeof part === 'string' ? flattenChars(transformComposeTextToChars(part)) : [part]));
+    return parts.flatMap((part) =>
+        typeof part === 'string' ? flattenChars(transformComposeTextToChars(part)) : [part],
+    );
 }

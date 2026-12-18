@@ -71,7 +71,9 @@ describe('applyComposeMentions', () => {
             applyComposeMentions('hi @ghost', [
                 {
                     content: '@ghost',
-                    profiles: [{ platform_id: '1', platform: 'wallet', handle: 'ghost', name: 'g', hit: true, score: 0 }],
+                    profiles: [
+                        { platform_id: '1', platform: 'wallet', handle: 'ghost', name: 'g', hit: true, score: 0 },
+                    ],
                 },
             ]),
         ).toBe('hi @ghost');
