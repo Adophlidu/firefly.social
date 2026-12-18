@@ -7264,6 +7264,9 @@ msgstr "{method} リクエストを処理"
 msgid "PENALTY"
 msgstr "PK"
 
+msgid "Announcement"
+msgstr "お知らせ"
+
 #. placeholder {0}: resolveSourceName(target!)
 msgid "Your post was sent to {0}"
 msgstr "あなたの投稿が {0} に送信されました"

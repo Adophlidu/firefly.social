@@ -7304,6 +7304,9 @@ msgstr "Handle a {method} request"
 msgid "PENALTY"
 msgstr "PENALTY"
 
+msgid "Announcement"
+msgstr "Announcement"
+
 #. placeholder {0}: resolveSourceName(target!)
 msgid "Your post was sent to {0}"
 msgstr "Your post was sent to {0}"

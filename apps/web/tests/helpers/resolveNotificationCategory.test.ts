@@ -20,10 +20,11 @@ describe('resolveNotificationCategory', () => {
         expect(resolveNotificationCategory(NotificationType.LikeDAO)).toBe(NotificationCategory.Reactions);
     });
 
-    test('sorts tips, schedule and rewards into Firefly', () => {
+    test('sorts tips, schedule, rewards and announcements into Firefly', () => {
         expect(resolveNotificationCategory(NotificationType.Tips)).toBe(NotificationCategory.Firefly);
         expect(resolveNotificationCategory(NotificationType.Schedule)).toBe(NotificationCategory.Firefly);
         expect(resolveNotificationCategory(NotificationType.PredictionReward)).toBe(NotificationCategory.Firefly);
+        expect(resolveNotificationCategory(NotificationType.Announcement)).toBe(NotificationCategory.Firefly);
     });
 
     test('sorts the trading types into Trades', () => {

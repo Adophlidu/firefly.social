@@ -19,6 +19,7 @@ const CATEGORY_BY_TYPE: Record<string, NotificationCategory> = {
     [NotificationType.Tips]: NotificationCategory.Firefly,
     [NotificationType.Schedule]: NotificationCategory.Firefly,
     [NotificationType.PredictionReward]: NotificationCategory.Firefly,
+    [NotificationType.Announcement]: NotificationCategory.Firefly,
 };
 
 /**

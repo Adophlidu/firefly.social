@@ -2323,6 +2323,10 @@ export interface SwapQuoteNotification {
  * send details (`sendHash`, `proxyAddress`, `pnl`, ...).
  */
 export interface PolymarketRewardNotificationData {
+    /** Pre-formatted headline on `type=reward` rows (e.g. daily check-in rewards). */
+    title?: string | null;
+    /** Pre-formatted body copy on `type=reward` rows. */
+    post_body?: string | null;
     /** Reward record type, e.g. `polymarket_activity_rank_reward`. */
     record_type?: string;
     /** Deduplication id built from the distribution tx. */

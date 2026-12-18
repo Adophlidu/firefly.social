@@ -46,6 +46,8 @@ function isPredictionReward(data: PolymarketRewardNotificationData): boolean {
 export const PolymarketRewardNotificationItem = memo(function PolymarketRewardNotificationItem({
     notification,
 }: PolymarketRewardNotificationItemProps) {
+    const title = typeof notification.data.title === 'string' ? notification.data.title.trim() : '';
+    const body = typeof notification.data.post_body === 'string' ? notification.data.post_body.trim() : '';
     const rewardAmount = parseRewardAmountUsd(notification.data);
 
     const handleClick = async () => {
@@ -73,11 +75,11 @@ export const PolymarketRewardNotificationItem = memo(function PolymarketRewardNo
             <div className="flex w-full items-start gap-4">
                 <GiftIcon className="shrink-0 text-secondary" width={24} height={24} />
                 <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between">
-                        <div className="text-medium font-bold leading-4 text-main">
-                            <Trans>Firefly Rewards</Trans>
+                    <div className="flex items-center justify-between gap-2">
+                        <div className="min-w-0 truncate text-medium font-bold leading-4 text-main">
+                            {title || <Trans>Firefly Rewards</Trans>}
                         </div>
-                        <div className="flex items-center space-x-2">
+                        <div className="flex shrink-0 items-center space-x-2">
                             <FireflyMonochromeIcon
                                 fontSize={15}
                                 width={15}
@@ -90,23 +92,29 @@ export const PolymarketRewardNotificationItem = memo(function PolymarketRewardNo
                         </div>
                     </div>
 
-                    <div className="mt-2 text-medium font-medium leading-4 text-main">
-                        {rewardAmount !== null ? (
-                            isPredictionReward(notification.data) ? (
-                                <Trans>
-                                    You have <span className="font-bold">{formatTokenUSD(rewardAmount)}</span> rewards
-                                    sent to your Predictions Account.
-                                </Trans>
+                    {body ? (
+                        <p className="mt-2 line-clamp-4 whitespace-pre-line break-words text-medium leading-5 text-main">
+                            {body}
+                        </p>
+                    ) : (
+                        <div className="mt-2 text-medium font-medium leading-4 text-main">
+                            {rewardAmount !== null ? (
+                                isPredictionReward(notification.data) ? (
+                                    <Trans>
+                                        You have <span className="font-bold">{formatTokenUSD(rewardAmount)}</span>{' '}
+                                        rewards sent to your Predictions Account.
+                                    </Trans>
+                                ) : (
+                                    <Trans>
+                                        You have <span className="font-bold">{formatTokenUSD(rewardAmount)}</span>{' '}
+                                        rewards sent to your Tokens Account.
+                                    </Trans>
+                                )
                             ) : (
-                                <Trans>
-                                    You have <span className="font-bold">{formatTokenUSD(rewardAmount)}</span> rewards
-                                    sent to your Tokens Account.
-                                </Trans>
-                            )
-                        ) : (
-                            <Trans>Rewards have been sent to your account.</Trans>
-                        )}
-                    </div>
+                                <Trans>Rewards have been sent to your account.</Trans>
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
         </motion.div>

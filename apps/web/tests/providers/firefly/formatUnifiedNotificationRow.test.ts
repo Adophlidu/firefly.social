@@ -59,6 +59,28 @@ describe('formatUnifiedNotificationRow', () => {
         expect(formatted?.notificationId).toBe('biz-3');
     });
 
+    test('formats a v2 reward row with title and post_body as PredictionReward instead of unknown fallback', () => {
+        const row: V2NotificationRow = {
+            mainType: 'reward',
+            subType: 'reward_daily',
+            title: '🎁 Daily check-in reward received!',
+            post_body: 'Your $4.00 daily reward has arrived. Check your wallet!',
+            created_at: '2026-12-12T03:00:00Z',
+        };
+
+        const formatted = formatUnifiedNotificationRow(row);
+
+        expect(formatted).toMatchObject({
+            source: Source.Firefly,
+            type: NotificationType.PredictionReward,
+            data: {
+                title: '🎁 Daily check-in reward received!',
+                post_body: 'Your $4.00 daily reward has arrived. Check your wallet!',
+            },
+            timestamp: new Date('2026-12-12T03:00:00Z').getTime(),
+        });
+    });
+
     test('resolves the timestamp and id from the bare reward fields', () => {
         // No created_at, no biz_id: event_time is seconds and the id composes
         // from the type pair.

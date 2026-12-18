@@ -189,7 +189,13 @@ export const FireflyNotifications = memo<FireflyNotificationsProps>(function Fir
                 : list;
 
             if (!types.length) return filtered;
-            return filtered.filter((x) => types.includes(x.type));
+            return filtered.filter((x) =>
+                // Unknown v2 types share the Announcement row shell on All,
+                // so selecting Announcement must keep only genuine announcements.
+                x.type === NotificationType.Announcement && 'data' in x && x.data.variant === 'fallback'
+                    ? false
+                    : types.includes(x.type),
+            );
         },
     );
 

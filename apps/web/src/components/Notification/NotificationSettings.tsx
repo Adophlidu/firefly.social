@@ -73,11 +73,17 @@ const REWARD: NotificationTypeOption = {
     types: [NotificationType.PredictionReward],
 };
 
+const ANNOUNCEMENT: NotificationTypeOption = {
+    type: NotificationType.Announcement,
+    text: <Trans>Announcement</Trans>,
+    types: [NotificationType.Announcement],
+};
+
 const TAB_MENU_ITEMS: Record<NotificationSettingsTab, NotificationTypeOption[]> = {
-    [Tab.All]: [COMMENT_OR_MENTION, REPOST_OR_QUOTE, LIKE, FOLLOW, COLLECT, TIP, SCHEDULE, REWARD],
+    [Tab.All]: [COMMENT_OR_MENTION, REPOST_OR_QUOTE, LIKE, FOLLOW, COLLECT, TIP, SCHEDULE, REWARD, ANNOUNCEMENT],
     [Tab.Me]: [COMMENT_OR_MENTION, REPOST_OR_QUOTE],
     [Tab.Reactions]: [LIKE, REPOST_OR_QUOTE, FOLLOW, COLLECT],
-    [Tab.Firefly]: [TIP, SCHEDULE, REWARD],
+    [Tab.Firefly]: [TIP, SCHEDULE, REWARD, ANNOUNCEMENT],
     // Trades rows have no sub-filters yet (copy + perps types only).
     [Tab.Trades]: [],
     [Tab.Lens]: [COMMENT_OR_MENTION, REPOST_OR_QUOTE, LIKE, FOLLOW, COLLECT],

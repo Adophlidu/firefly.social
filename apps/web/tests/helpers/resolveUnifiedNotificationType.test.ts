@@ -53,11 +53,15 @@ describe('resolveUnifiedNotificationType', () => {
             type: NotificationType.LikeSwap,
         });
         expect(resolveUnifiedNotificationType('quote', 'quote')).toEqual({ kind: 'swapQuote' });
+        expect(resolveUnifiedNotificationType('reward', 'reward_daily')).toEqual({
+            kind: 'firefly',
+            type: NotificationType.PredictionReward,
+        });
         expect(resolveUnifiedNotificationType('rank_reward', 'rank_reward')).toEqual({
             kind: 'firefly',
             type: NotificationType.PredictionReward,
         });
-        // The iOS app queries both aliases; keep them aligned.
+        // The iOS app queries all three aliases; keep them aligned.
         expect(resolveUnifiedNotificationType('polymarket_reward', 'polymarket_reward')).toEqual({
             kind: 'firefly',
             type: NotificationType.PredictionReward,
@@ -142,9 +146,9 @@ describe('NOTIFICATION_TAB_V2_QUERIES', () => {
         // direct Lens provider instead of issuing a dead v2 query.
         expect(NOTIFICATION_TAB_V2_QUERIES[NotificationTab.Lens]).toEqual([]);
         expect(NOTIFICATION_TAB_V2_QUERIES[NotificationTab.Farcaster]).toEqual([{ mainTypes: ['farcaster'] }]);
-        // Both reward aliases, iOS-aligned.
+        // Reward aliases plus system announcements, iOS/backend-aligned.
         expect(NOTIFICATION_TAB_V2_QUERIES[NotificationTab.Firefly]).toEqual([
-            { mainTypes: ['rank_reward', 'polymarket_reward'] },
+            { mainTypes: ['reward', 'rank_reward', 'polymarket_reward', 'announcement'] },
         ]);
     });
 

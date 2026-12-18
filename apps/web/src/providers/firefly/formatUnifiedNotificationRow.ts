@@ -208,7 +208,8 @@ export function formatUnifiedNotificationRow(row: V2NotificationRow): Notificati
                     // of being dropped.
                     return {
                         source: Source.Firefly,
-                        notificationId: readString(row, 'biz_id') ?? notificationId,
+                        notificationId:
+                            readString(row, 'biz_id') ?? readString(row, 'notificationId') ?? notificationId,
                         type: NotificationType.PredictionReward,
                         data: row as unknown as PolymarketRewardNotification['data'],
                         timestamp: timestamp ?? 0,

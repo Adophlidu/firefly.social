@@ -57,8 +57,9 @@ const MAIN_TYPE_TO_FIREFLY_TYPE: Record<string, NotificationType> = {
     like_limo: NotificationType.LikeLimo,
     like_bets: NotificationType.LikeBets,
     like_dao: NotificationType.LikeDAO,
+    reward: NotificationType.PredictionReward,
     rank_reward: NotificationType.PredictionReward,
-    // The iOS app queries both aliases; keep them aligned so rows from either
+    // The iOS app queries all three aliases; keep them aligned so rows from any
     // ingestion era resolve.
     polymarket_reward: NotificationType.PredictionReward,
     token_tips: NotificationType.Tips,

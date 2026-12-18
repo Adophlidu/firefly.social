@@ -7264,6 +7264,9 @@ msgstr "{method} 요청 처리"
 msgid "PENALTY"
 msgstr "승부차기"
 
+msgid "Announcement"
+msgstr "공지사항"
+
 #. placeholder {0}: resolveSourceName(target!)
 msgid "Your post was sent to {0}"
 msgstr "게시물이 {0}에 전송되었습니다"

@@ -7264,6 +7264,9 @@ msgstr "處理 {method} 請求"
 msgid "PENALTY"
 msgstr "PK"
 
+msgid "Announcement"
+msgstr "公告"
+
 #. placeholder {0}: resolveSourceName(target!)
 msgid "Your post was sent to {0}"
 msgstr "你的貼文已發布至 {0}"
