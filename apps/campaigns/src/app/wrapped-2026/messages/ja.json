@@ -66,7 +66,6 @@
     "categories": {
         "kicker": "FAVORITE MARKET · 最多取引",
         "title": "今年いちばん取引した\nカテゴリーは",
-        "kind": "予測",
         "share": "年間取引額に占める割合",
         "rest": "ほかによく取引したカテゴリー"
     },
@@ -118,7 +117,7 @@
         "statPosts": "年間投稿",
         "statLikes": "最多いいね",
         "statMarket": "最多取引",
-        "statMarketValue": "{name} 予測",
+        "statMarketValue": "{name}",
         "statWin": "最高勝率の月",
         "statWinValue": "{month} {pct}%",
         "shareFooter": "あなたの2026もFireflyで · firefly.social",

@@ -66,7 +66,6 @@
     "categories": {
         "kicker": "FAVORITE MARKET · Más operado",
         "title": "Este año, la categoría en la que más operaste fue",
-        "kind": "predicciones",
         "share": "de tu volumen de trading",
         "rest": "También en tu lista"
     },
@@ -118,7 +117,7 @@
         "statPosts": "Posts del año",
         "statLikes": "Más likes",
         "statMarket": "Más operado",
-        "statMarketValue": "Predicción {name}",
+        "statMarketValue": "{name}",
         "statWin": "Mejor mes de acierto",
         "statWinValue": "{month} {pct}%",
         "shareFooter": "Mira tu 2026 en Firefly · firefly.social",

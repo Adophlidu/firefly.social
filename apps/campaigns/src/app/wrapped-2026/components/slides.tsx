@@ -419,8 +419,6 @@ export const SlideCategories = memo(function SlideCategories({ active, prev }: S
                 <span>
                     {CATEGORY_EMOJI[top.key]} {top.label}
                 </span>
-                <br />
-                {t('categories.kind')}
             </div>
             <div className="category-share a3">
                 <div className="n">

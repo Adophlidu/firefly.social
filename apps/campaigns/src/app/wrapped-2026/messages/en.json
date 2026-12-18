@@ -66,7 +66,6 @@
     "categories": {
         "kicker": "FAVORITE MARKET · Most traded",
         "title": "This year, the category you traded most was",
-        "kind": "predictions",
         "share": "of your trading volume",
         "rest": "Also on your list"
     },
@@ -118,7 +117,7 @@
         "statPosts": "Posts this year",
         "statLikes": "Most likes",
         "statMarket": "Most traded",
-        "statMarketValue": "{name} prediction",
+        "statMarketValue": "{name}",
         "statWin": "Best win-rate month",
         "statWinValue": "{month} {pct}%",
         "shareFooter": "See your own 2026 on Firefly · firefly.social",

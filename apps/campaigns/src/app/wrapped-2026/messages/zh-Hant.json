@@ -66,7 +66,6 @@
     "categories": {
         "kicker": "FAVORITE MARKET · 最常交易",
         "title": "這一年，你最常出手的\n類別是",
-        "kind": "預測",
         "share": "占你全年成交額",
         "rest": "其他常玩的類別"
     },
@@ -118,7 +117,7 @@
         "statPosts": "全年發帖",
         "statLikes": "最多讚",
         "statMarket": "最常交易",
-        "statMarketValue": "{name} 預測",
+        "statMarketValue": "{name}",
         "statWin": "最高勝率月份",
         "statWinValue": "{month} {pct}%",
         "shareFooter": "來 Firefly 看看你的 2026 · firefly.social",

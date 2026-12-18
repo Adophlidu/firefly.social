@@ -66,7 +66,6 @@
     "categories": {
         "kicker": "FAVORITE MARKET · 최다 거래",
         "title": "올해 가장 많이 거래한\n카테고리는",
-        "kind": "예측",
         "share": "올해 거래액 중 비중",
         "rest": "자주 거래한 다른 카테고리"
     },
@@ -118,7 +117,7 @@
         "statPosts": "연간 게시물",
         "statLikes": "최다 좋아요",
         "statMarket": "최다 거래",
-        "statMarketValue": "{name} 예측",
+        "statMarketValue": "{name}",
         "statWin": "최고 승률 달",
         "statWinValue": "{month} {pct}%",
         "shareFooter": "Firefly에서 나의 2026 보기 · firefly.social",
