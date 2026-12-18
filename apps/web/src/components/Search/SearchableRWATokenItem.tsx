@@ -55,7 +55,7 @@ export const SearchableRWATokenItem = memo<SearchableRWATokenItemProps>(function
                             {token.issue_logo_url ? (
                                 <Image
                                     src={token.issue_logo_url}
-                                    className="size-3.5 shrink-0 rounded-full object-cover"
+                                    className="size-3.5 shrink-0 object-contain"
                                     alt={token.issuer}
                                     width={14}
                                     height={14}

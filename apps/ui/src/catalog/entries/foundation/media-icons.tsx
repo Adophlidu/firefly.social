@@ -167,7 +167,7 @@ export const mediaIconsCategory: CatalogCategory = {
                 {
                     label: 'Token Icon',
                     description:
-                        "TokenIcon — a token logo with a chain badge in the bottom-right corner. Resolves the logo from chainId + address (or an explicit icon url), tries a CDN-optimized variant first, and falls back to a bg-main circle with the token's first letter.",
+                        "TokenIcon — a token logo with a chain badge in the bottom-right corner: the SquareChainIcon tile (theme-aware) when the chain has one, else the round ChainIcon in a white ring. Resolves the logo from chainId + address (or an explicit icon url), tries a CDN-optimized variant first, and falls back to a bg-main circle with the token's first letter.",
                     render: (
                         <SwatchGrid>
                             <Swatch label="icon + chain badge">

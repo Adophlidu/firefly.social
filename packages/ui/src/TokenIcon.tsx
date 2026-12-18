@@ -8,6 +8,8 @@ import { first } from 'lodash-es';
 import { type HTMLProps, memo, useMemo } from 'react';
 
 import { ChainIcon } from '#/ChainIcon.js';
+import { getSquareChainIcon, SquareChainIcon } from '#/SquareChainIcon.js';
+import { useDocumentDarkMode } from '#/useDocumentDarkMode.js';
 
 export interface TokenIconProps extends HTMLProps<HTMLSpanElement> {
     chainId?: number;
@@ -39,6 +41,7 @@ export const TokenIcon = memo(function TokenIcon({
     style,
     ...rest
 }: TokenIconProps) {
+    const isDarkMode = useDocumentDarkMode();
     const defaultBadgeSize = Math.max(24, Math.floor(size / 2));
     const chainSize = badgeSize || defaultBadgeSize;
     const badgeGlyphSize = badgeIcon ? chainSize : badgeSize;
@@ -91,7 +94,12 @@ export const TokenIcon = memo(function TokenIcon({
                     {name ? first(name) : null}
                 </span>
             )}
-            {!disableBadge && (badgeIcon || chainId || coingeckoChain) ? (
+            {disableBadge ? null : !badgeIcon && getSquareChainIcon(chainId) ? (
+                // Squircle tiles carry their own background, so they skip the white ring.
+                <span className={cn('absolute -bottom-px', badgeClassName)} style={{ right: -badgeSize / 2 }}>
+                    <SquareChainIcon chainId={chainId} isDark={isDarkMode} size={badgeSize} />
+                </span>
+            ) : badgeIcon || chainId || coingeckoChain ? (
                 <span
                     className={cn(
                         'absolute -bottom-px box-content flex items-center justify-center overflow-hidden rounded-full bg-white p-px empty:hidden',

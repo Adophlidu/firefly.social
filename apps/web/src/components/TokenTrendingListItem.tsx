@@ -47,7 +47,7 @@ export function TokenTrendingListItem({ data, className }: { data: TokenTrending
                         {data.deployPlatformLogo ? (
                             <Image
                                 src={data.deployPlatformLogo}
-                                className="size-[15px] rounded-full"
+                                className="size-[15px] shrink-0 object-contain"
                                 alt={data.deployPlatform || 'Mint platform'}
                                 width={15}
                                 height={15}
