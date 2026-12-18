@@ -24,6 +24,7 @@ import { getWalletClient, sendTransaction } from 'wagmi/actions';
 
 import { config } from '#/configs/wagmiClient.js';
 import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
+import { TransactionStatusUncertainError } from '#/constants/error.js';
 import { runAsUserConnectionChange } from '#/helpers/activeConnectingWallet.js';
 import { closeSnackbar, enqueueErrorMessage, enqueueLoadingMessage } from '#/helpers/enqueueMessage.js';
 import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
@@ -41,7 +42,12 @@ import {
 } from '#/helpers/swap/resolveSwapSigningWallet.js';
 import { signStockIntent } from '#/helpers/swap/signStockIntent.js';
 import { isSameSwapChain, isStockPairNetworkMismatch, isStockSwap } from '#/helpers/swap/swapPairPolicy.js';
-import { RelayBridgeFailedError, waitForRelayBridgeStatus } from '#/helpers/swap/waitForRelayBridgeStatus.js';
+import {
+    RelayBridgeFailedError,
+    resolveRelayBridgeOutcome,
+    waitForRelayBridgeStatus,
+    waitForRelayBridgeSubmission,
+} from '#/helpers/swap/waitForRelayBridgeStatus.js';
 import { getStockSwapQuoteQueryKey } from '#/hooks/swap/useSwapQuoteCore.js';
 import { type AppKitSolanaWallet, useAppKitSolanaWallets } from '#/hooks/useAppKitSolanaWallets.js';
 import { logger } from '#/lib/Logger.js';
@@ -302,27 +308,54 @@ async function executeEvmSwap({
         recipientAddress: quoteParams.recipientAddress,
     });
 
-    const hash = await sendEvmSwapTransaction({
-        tx: quoteResult.tx,
-        connector,
-        requestHostEvmRpc,
-        chainId,
-        walletAddress,
-        freeGasTxType,
-    });
+    let hash: Hex;
+    let isBridgeSettled = false;
+    let hasShownConfirming = false;
+    try {
+        hash = await sendEvmSwapTransaction({
+            tx: quoteResult.tx,
+            connector,
+            requestHostEvmRpc,
+            chainId,
+            walletAddress,
+            freeGasTxType,
+        });
+    } catch (error) {
+        if (!TransactionStatusUncertainError.is(error) || !quoteResult.requestId) {
+            throw error;
+        }
+        // A sponsored UserOp can land on-chain after the free-gas relay times out;
+        // check Relay's intent status before surfacing an unconfirmed error.
+        if (onSubmitted) onSubmitted();
+        else enqueueLoadingMessage(t`Confirming your transaction...`, { toastId, dismissible: true });
+        hasShownConfirming = true;
+
+        const recovered = await waitForRelayBridgeSubmission(endpoint, quoteResult.requestId);
+        if (!recovered) throw error;
+        if (!recovered.hash) throw new RelayBridgeFailedError(recovered.status);
+
+        hash = recovered.hash as Hex;
+        const outcome = resolveRelayBridgeOutcome(recovered.status, hash);
+        if (outcome === 'failed') throw new RelayBridgeFailedError(recovered.status);
+        isBridgeSettled = outcome === 'success';
+    }
 
     setTxHash(hash);
 
     // Show loading toast, reset amount
-    if (onSubmitted) onSubmitted();
-    else enqueueLoadingMessage(t`Confirming your transaction...`, { toastId, dismissible: true });
+    if (!hasShownConfirming) {
+        if (onSubmitted) onSubmitted();
+        else enqueueLoadingMessage(t`Confirming your transaction...`, { toastId, dismissible: true });
+    }
     setFromAmount('');
     setSwapStep('input');
 
-    // Wait for on-chain confirmation
-    await waitForEthereumTransaction(config, chainId, hash);
-    // A Relay bridge is done when the destination chain is filled, not when the origin tx lands.
-    if (quoteResult.requestId) await waitForRelayBridgeStatus(endpoint, quoteResult.requestId, hash);
+    if (!isBridgeSettled) {
+        // Wait for on-chain confirmation
+        await waitForEthereumTransaction(config, chainId, hash);
+        // A Relay bridge is done when the destination chain is filled, not when the origin tx lands.
+        if (quoteResult.requestId) await waitForRelayBridgeStatus(endpoint, quoteResult.requestId, hash);
+    }
 
     if (onSuccess) {
         await onSuccess({
@@ -739,7 +772,16 @@ export function useSwapExecuteCore({
             const errorCode = classifySwapExecutionError(err);
             const isUserRejection = errorCode === SwapExecutionErrorCode.UserRejected;
 
-            if (isUserRejection) {
+            if (throwError) {
+                if (errorCode === SwapExecutionErrorCode.QuoteChanged) {
+                    logger.error('Swap rejected by a quote change:', err);
+                } else if (errorCode === SwapExecutionErrorCode.QuoteExpired) {
+                    logger.error('Swap rejected by an expired quote:', err);
+                } else if (!isUserRejection) {
+                    logger.error('Swap execution failed:', err);
+                }
+                closeSnackbar(toastId);
+            } else if (isUserRejection) {
                 errorMessage = t`User rejected`;
                 // icon of `loading` is exactly matching the design.
                 enqueueLoadingMessage(errorMessage, { toastId, dismissible: true });

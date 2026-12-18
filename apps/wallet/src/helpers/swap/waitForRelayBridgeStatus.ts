@@ -6,8 +6,15 @@ import type { RelayBridgeStatus } from '#/providers/swap/types.js';
 
 const POLL_INTERVAL_MS = 1000;
 const POLL_MAX_ATTEMPTS = 180;
+const SUBMISSION_POLL_INTERVAL_MS = 1500;
+const SUBMISSION_POLL_MAX_ATTEMPTS = 20;
 
 type RelayBridgeOutcome = 'pending' | 'success' | 'failed';
+
+export interface RecoveredRelayBridgeSubmission {
+    hash?: string;
+    status: RelayBridgeStatus;
+}
 
 /** Terminal bridge failure reported by Relay (`refund`, or `failure` with a refund error). */
 export class RelayBridgeFailedError extends Error {
@@ -72,4 +79,33 @@ export async function waitForRelayBridgeStatus(
 
     logger.error(`Relay bridge status still pending after ${times} polls: ${requestId}`);
     return false;
+}
+
+/**
+ * Polls `GET /v1/swap/status` after an uncertain submit (e.g. a sponsored relay timeout) to detect
+ * whether the origin transaction actually landed on-chain. Returns once Relay links an origin hash
+ * or reports a terminal failure; returns `null` when the request stays unseen past the budget.
+ */
+export async function waitForRelayBridgeSubmission(
+    endpoint: SwapEndpoint,
+    requestId: string,
+    { interval = SUBMISSION_POLL_INTERVAL_MS, times = SUBMISSION_POLL_MAX_ATTEMPTS }: Options = {},
+): Promise<RecoveredRelayBridgeSubmission | null> {
+    for (let attempt = 1; attempt <= times; attempt += 1) {
+        const status = await endpoint.getRelayBridgeStatus(requestId).catch(() => null);
+        if (status) {
+            const hash = status.inTxHashes?.[0];
+            if (hash) return { hash, status };
+            if (
+                status.status === 'refund' ||
+                status.status === 'refunded' ||
+                (status.status === 'failure' && status.refundFailReason && status.refundFailReason !== 'N/A')
+            ) {
+                return { status };
+            }
+        }
+        if (attempt < times) await delay(interval);
+    }
+
+    return null;
 }

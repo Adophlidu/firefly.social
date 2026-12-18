@@ -2,7 +2,7 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { FundsNotArrivedError } from '#/constants/error.js';
+import { FundsNotArrivedError, TransactionStatusUncertainError } from '#/constants/error.js';
 import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS } from '#/constants/hyperliquid.js';
 import { convertDepositUsdToTokenAmount } from '#/hooks/deposit/useDepositAmountConversion.js';
 import { useDepositToHyperliquid } from '#/hooks/perps/useDepositToHyperliquid.js';
@@ -11,12 +11,16 @@ import type { SwapToken } from '#/providers/swap/types.js';
 const mocks = vi.hoisted(() => ({
     clampAmountToDelivered: vi.fn(),
     enqueueError: vi.fn(),
+    enqueueWarning: vi.fn(),
+    invalidatePerpsQueries: vi.fn(),
+    invalidateQueries: vi.fn(),
+    publishPerpsMutation: vi.fn(),
     transferArbUsdc: vi.fn(),
 }));
 
 vi.mock('@tanstack/react-query', () => ({
     useMutation: (options: unknown) => options,
-    useQueryClient: () => ({ invalidateQueries: vi.fn() }),
+    useQueryClient: () => ({ invalidateQueries: mocks.invalidateQueries }),
 }));
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => vi.fn() }));
 vi.mock('#/components/useComeback.js', () => ({ useComeback: () => vi.fn() }));
@@ -25,9 +29,10 @@ vi.mock('#/helpers/enqueueMessage.js', () => ({
     closeSnackbar: vi.fn(),
     enqueueErrorMessage: mocks.enqueueError,
     enqueueSuccessMessage: vi.fn(),
+    enqueueWarningMessage: mocks.enqueueWarning,
 }));
-vi.mock('#/helpers/invalidatePerpsQueries.js', () => ({ invalidatePerpsQueries: vi.fn() }));
-vi.mock('#/helpers/perpsMutation.js', () => ({ publishPerpsMutation: vi.fn() }));
+vi.mock('#/helpers/invalidatePerpsQueries.js', () => ({ invalidatePerpsQueries: mocks.invalidatePerpsQueries }));
+vi.mock('#/helpers/perpsMutation.js', () => ({ publishPerpsMutation: mocks.publishPerpsMutation }));
 vi.mock('#/helpers/swap/uploadSwapTx.js', () => ({ uploadSwapTx: vi.fn() }));
 vi.mock('#/helpers/transfer/clampAmountToDelivered.js', () => ({
     clampAmountToDelivered: mocks.clampAmountToDelivered,
@@ -141,5 +146,15 @@ describe('useDepositToHyperliquid composite leg B', () => {
 
         mount('10').onError(new Error('reverted'));
         expect(mocks.enqueueError).toHaveBeenCalledOnce();
+    });
+
+    it('shows a non-fatal warning and refreshes balances on an unconfirmed free-gas deposit', () => {
+        mount('10').onError(new TransactionStatusUncertainError('operation was aborted due to timeout'));
+
+        expect(mocks.enqueueWarning).toHaveBeenCalledOnce();
+        expect(mocks.enqueueError).not.toHaveBeenCalled();
+        expect(mocks.publishPerpsMutation).not.toHaveBeenCalled();
+        expect(mocks.invalidatePerpsQueries).toHaveBeenCalledWith(expect.anything(), { includeTokenBalance: true });
+        expect(mocks.invalidateQueries).toHaveBeenCalledWith({ queryKey: ['multi-chain-token'] });
     });
 });

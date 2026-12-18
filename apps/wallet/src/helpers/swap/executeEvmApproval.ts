@@ -1,4 +1,5 @@
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
+import { delay } from '@dimensiondev/utils/delay';
 import { estimateSwapGas } from '@dimensiondev/web3/actions/estimateSwapGas';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
 import type { ChainId } from '@dimensiondev/web3/chains/eth';
@@ -10,6 +11,7 @@ import { type Address, encodeFunctionData, erc20Abi, type Hex, toHex } from 'vie
 import { readContract, sendTransaction } from 'wagmi/actions';
 
 import { config } from '#/configs/wagmiClient.js';
+import { TransactionStatusUncertainError } from '#/constants/error.js';
 import { tryParseErc20ApproveFromCalldata } from '#/helpers/evm/tokenApprovalSession.js';
 import { type TryFreeGasResult, tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
 import { logger } from '#/lib/Logger.js';
@@ -78,6 +80,41 @@ export function buildVerifiedApprovalCalldata(input: {
     }
     if (decoded.amount > input.amount) throw new Error('Token approval amount exceeds the swap amount');
     return encodeExactStockApproval(input.expectedSpender as Address, input.amount);
+}
+
+const APPROVAL_RECOVERY_POLL_INTERVAL_MS = 1500;
+const APPROVAL_RECOVERY_POLL_MAX_ATTEMPTS = 20;
+
+async function waitForErc20Allowance({
+    chainId,
+    tokenAddress,
+    owner,
+    spender,
+    requiredAmount,
+    interval = APPROVAL_RECOVERY_POLL_INTERVAL_MS,
+    times = APPROVAL_RECOVERY_POLL_MAX_ATTEMPTS,
+}: {
+    chainId: number;
+    tokenAddress: Address;
+    owner: Address;
+    spender: Address;
+    requiredAmount: bigint;
+    interval?: number;
+    times?: number;
+}): Promise<boolean> {
+    for (let attempt = 1; attempt <= times; attempt += 1) {
+        const allowance = await readContract(config, {
+            chainId: chainId as ChainId,
+            address: tokenAddress,
+            abi: erc20Abi,
+            functionName: 'allowance',
+            args: [owner, spender],
+        }).catch(() => null);
+        if (allowance !== null && (allowance as bigint) >= requiredAmount) return true;
+        if (attempt < times) await delay(interval);
+    }
+
+    return false;
 }
 
 export async function executeEvmApproval(params: ExecuteEvmApprovalParams): Promise<void> {
@@ -172,15 +209,34 @@ export async function executeEvmApproval(params: ExecuteEvmApprovalParams): Prom
     // against the session's Privy wallet and rejects any other signer ("Invalid
     // wallet"). External wallets and host signers pay their own gas.
     const isEmbeddedSigner = connector?.id === PRIVY_CONNECTOR_ID;
-    const freeGasResult: TryFreeGasResult = isEmbeddedSigner
-        ? await tryFreeGasTransaction({
-              chainId,
-              txType: FreeGasTxType.TokenApprove,
-              from: walletAddress as Address,
-              to: approveTo,
-              data: approveData,
-          })
-        : { type: 'fallback' };
+    let freeGasResult: TryFreeGasResult;
+    if (isEmbeddedSigner) {
+        try {
+            freeGasResult = await tryFreeGasTransaction({
+                chainId,
+                txType: FreeGasTxType.TokenApprove,
+                from: walletAddress as Address,
+                to: approveTo,
+                data: approveData,
+            });
+        } catch (error) {
+            if (
+                TransactionStatusUncertainError.is(error) &&
+                (await waitForErc20Allowance({
+                    chainId,
+                    tokenAddress: approveTo,
+                    owner: walletAddress as Address,
+                    spender: spenderAddress as Address,
+                    requiredAmount: amountBigInt,
+                }))
+            ) {
+                return;
+            }
+            throw error;
+        }
+    } else {
+        freeGasResult = { type: 'fallback' };
+    }
 
     let approveHash: Hex;
     if (freeGasResult.type === 'free-gas') {

@@ -2,7 +2,7 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { FundsNotArrivedError } from '#/constants/error.js';
+import { FundsNotArrivedError, TransactionStatusUncertainError } from '#/constants/error.js';
 import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS } from '#/constants/hyperliquid.js';
 import { useAddFunds } from '#/hooks/bet/useAddFunds.js';
 import { pusdTokenFallback } from '#/hooks/bet/useTokenDetail.js';
@@ -10,6 +10,9 @@ import type { SwapToken } from '#/providers/swap/types.js';
 
 const mocks = vi.hoisted(() => ({
     enqueueError: vi.fn(),
+    enqueueWarning: vi.fn(),
+    invalidateQueries: vi.fn(),
+    refetchQueries: vi.fn(),
     addFundsWithPolUsdc: vi.fn(),
     addFundsWithSwap: vi.fn(),
     clampAmountToDelivered: vi.fn(),
@@ -17,13 +20,14 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('@tanstack/react-query', () => ({
     useMutation: (options: unknown) => options,
-    useQueryClient: () => ({}),
+    useQueryClient: () => ({ invalidateQueries: mocks.invalidateQueries, refetchQueries: mocks.refetchQueries }),
 }));
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => vi.fn() }));
 vi.mock('#/helpers/enqueueMessage.js', () => ({
     closeSnackbar: vi.fn(),
     enqueueErrorMessage: mocks.enqueueError,
     enqueueSuccessMessage: vi.fn(),
+    enqueueWarningMessage: mocks.enqueueWarning,
 }));
 vi.mock('#/helpers/swap/uploadSwapTx.js', () => ({ uploadSwapTx: vi.fn() }));
 vi.mock('#/helpers/transfer/clampAmountToDelivered.js', () => ({
@@ -168,5 +172,14 @@ describe('useAddFunds failure', () => {
         fail(new FundsNotArrivedError());
 
         expect(mocks.enqueueError).not.toHaveBeenCalled();
+    });
+
+    it('shows a non-fatal warning and refreshes balances on an unconfirmed deposit', () => {
+        fail(new TransactionStatusUncertainError('operation was aborted due to timeout'));
+
+        expect(mocks.enqueueWarning).toHaveBeenCalledOnce();
+        expect(mocks.enqueueError).not.toHaveBeenCalled();
+        expect(mocks.invalidateQueries).toHaveBeenCalledWith({ queryKey: ['multi-chain-token'] });
+        expect(mocks.refetchQueries).toHaveBeenCalledWith({ queryKey: ['polymarket-balance'] });
     });
 });

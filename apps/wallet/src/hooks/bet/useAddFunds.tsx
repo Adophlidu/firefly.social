@@ -10,7 +10,12 @@ import { useNavigate } from '@tanstack/react-router';
 import type { Address } from 'viem';
 
 import { FundsNotArrivedError } from '#/constants/error.js';
-import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import {
+    closeSnackbar,
+    enqueueErrorMessage,
+    enqueueSuccessMessage,
+    enqueueWarningMessage,
+} from '#/helpers/enqueueMessage.js';
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { optimisticAddBalance } from '#/helpers/polymarketBalanceCache.js';
 import { uploadSwapTx } from '#/helpers/swap/uploadSwapTx.js';
@@ -178,7 +183,13 @@ export function useAddFunds(options: Options) {
             closeSnackbar(toastId);
             // Nothing arrived to deposit yet: the caller says the withdrawal is late, which is not a failure.
             if (FundsNotArrivedError.is(error)) return;
-            const { message: userHint, details } = getUserFacingErrorMessage(error);
+            const { id, message: userHint, details } = getUserFacingErrorMessage(error);
+            if (id === 'transaction-status-uncertain') {
+                void queryClient.invalidateQueries({ queryKey: ['multi-chain-token'] });
+                void queryClient.refetchQueries({ queryKey: ['polymarket-balance'] });
+                enqueueWarningMessage(<Trans>Transaction unconfirmed</Trans>, { description: userHint });
+                return;
+            }
             enqueueErrorMessage(<Trans>Failed to add funds.</Trans>, { description: userHint || details });
         },
         onSettled,

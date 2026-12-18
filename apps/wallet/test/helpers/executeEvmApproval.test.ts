@@ -2,6 +2,7 @@ import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { decodeFunctionData, encodeFunctionData, erc20Abi, maxUint256 } from 'viem';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { TransactionStatusUncertainError } from '#/constants/error.js';
 import {
     buildVerifiedApprovalCalldata,
     encodeExactStockApproval,
@@ -24,6 +25,10 @@ vi.mock('wagmi/actions', () => ({
 
 vi.mock('#/helpers/freeGas/tryFreeGasTransaction.js', () => ({
     tryFreeGasTransaction: mocks.tryFreeGasTransaction,
+}));
+
+vi.mock('@dimensiondev/utils/delay', () => ({
+    delay: vi.fn().mockResolvedValue(undefined),
 }));
 
 vi.mock('@dimensiondev/web3/actions/waitForEthereumTransaction', () => ({
@@ -220,6 +225,26 @@ describe('executeEvmApproval free-gas routing', () => {
             expect.anything(),
             expect.objectContaining({ connector, account: approvalParams().walletAddress }),
         );
+    });
+
+    it('succeeds without fallback when an uncertain free-gas approval lands on-chain', async () => {
+        mocks.readContract.mockResolvedValueOnce(0n).mockResolvedValueOnce(0n).mockResolvedValueOnce(amount);
+        mocks.tryFreeGasTransaction.mockRejectedValue(
+            new TransactionStatusUncertainError('operation was aborted due to timeout'),
+        );
+
+        await expect(executeEvmApproval(approvalParams({ id: PRIVY_CONNECTOR_ID }))).resolves.toBeUndefined();
+        expect(mocks.sendTransaction).not.toHaveBeenCalled();
+        expect(mocks.waitForEthereumTransaction).not.toHaveBeenCalled();
+    });
+
+    it('rethrows TransactionStatusUncertainError when allowance never updates after an uncertain free-gas approval', async () => {
+        const uncertain = new TransactionStatusUncertainError('operation was aborted due to timeout');
+        mocks.readContract.mockResolvedValue(0n);
+        mocks.tryFreeGasTransaction.mockRejectedValue(uncertain);
+
+        await expect(executeEvmApproval(approvalParams({ id: PRIVY_CONNECTOR_ID }))).rejects.toBe(uncertain);
+        expect(mocks.sendTransaction).not.toHaveBeenCalled();
     });
 });
 

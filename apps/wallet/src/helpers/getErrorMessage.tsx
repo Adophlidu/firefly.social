@@ -10,6 +10,7 @@ import {
     TransactionStatusUncertainError,
 } from '#/constants/error.js';
 import { MIN_HYPERLIQUID_DEPOSIT_USDC } from '#/constants/hyperliquid.js';
+import { RelayBridgeFailedError } from '#/helpers/swap/waitForRelayBridgeStatus.js';
 
 export function getErrorMessage(error: unknown, options?: { fallback?: string; firstLineOnly?: boolean }): string {
     const fallback = options?.fallback ?? 'Unknown error';
@@ -92,6 +93,23 @@ const ERROR_HANDLERS: ErrorHandler[] = [
         id: 'below-minimum-deposit',
         test: (error) => BelowMinimumDepositError.is(error),
         renderMessage: () => <Trans>Minimum {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC required</Trans>,
+    },
+    {
+        id: 'relay-bridge-failed',
+        test: (error) => error instanceof RelayBridgeFailedError,
+        renderMessage: (error) =>
+            error instanceof RelayBridgeFailedError && error.status.status.startsWith('refund') ? (
+                <Trans>Bridge failed. Your funds were refunded.</Trans>
+            ) : (
+                <Trans>Your transaction failed.</Trans>
+            ),
+    },
+    {
+        id: 'min-return-not-reached',
+        test: (_error, details) => /min return not reached/i.test(details),
+        renderMessage: () => (
+            <Trans>Transaction failed: minimum return amount not reached. Try increasing slippage.</Trans>
+        ),
     },
     {
         id: 'contract-execution',

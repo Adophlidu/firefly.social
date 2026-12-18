@@ -4,6 +4,7 @@ import {
     RelayBridgeFailedError,
     resolveRelayBridgeOutcome,
     waitForRelayBridgeStatus,
+    waitForRelayBridgeSubmission,
 } from '#/helpers/swap/waitForRelayBridgeStatus.js';
 import type { SwapEndpoint } from '#/providers/swap/swapEndpoint.js';
 import type { RelayBridgeStatus } from '#/providers/swap/types.js';
@@ -88,6 +89,41 @@ describe('waitForRelayBridgeStatus', () => {
         await expect(
             waitForRelayBridgeStatus(createEndpoint(getStatus), REQUEST_ID, HASH, { interval: 0, times: 3 }),
         ).resolves.toBe(false);
+        expect(getStatus).toHaveBeenCalledTimes(3);
+    });
+});
+
+describe('waitForRelayBridgeSubmission', () => {
+    it('recovers the origin hash once Relay indexes the broadcast transaction', async () => {
+        const settled = withStatus('success');
+        const getStatus = vi
+            .fn()
+            .mockRejectedValueOnce(new Error('429'))
+            .mockResolvedValueOnce(withStatus('waiting', { inTxHashes: [] }))
+            .mockResolvedValueOnce(settled);
+
+        await expect(
+            waitForRelayBridgeSubmission(createEndpoint(getStatus), REQUEST_ID, { interval: 0, times: 4 }),
+        ).resolves.toEqual({ hash: HASH.toLowerCase(), status: settled });
+        expect(getStatus).toHaveBeenCalledTimes(3);
+    });
+
+    it('returns a terminal refund status even when Relay omits inTxHashes', async () => {
+        const refunded = withStatus('refund', { inTxHashes: [] });
+        const getStatus = vi.fn().mockResolvedValue(refunded);
+
+        await expect(
+            waitForRelayBridgeSubmission(createEndpoint(getStatus), REQUEST_ID, { interval: 0, times: 3 }),
+        ).resolves.toEqual({ status: refunded });
+        expect(getStatus).toHaveBeenCalledTimes(1);
+    });
+
+    it('returns null when the request never receives a deposit within the budget', async () => {
+        const getStatus = vi.fn().mockResolvedValue(withStatus('waiting', { inTxHashes: [] }));
+
+        await expect(
+            waitForRelayBridgeSubmission(createEndpoint(getStatus), REQUEST_ID, { interval: 0, times: 3 }),
+        ).resolves.toBeNull();
         expect(getStatus).toHaveBeenCalledTimes(3);
     });
 });

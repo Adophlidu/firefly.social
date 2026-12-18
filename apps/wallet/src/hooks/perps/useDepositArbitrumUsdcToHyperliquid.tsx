@@ -8,7 +8,7 @@ import { type Address, encodeFunctionData, erc20Abi, parseUnits } from 'viem';
 import { useConfig } from 'wagmi';
 import { simulateContract, waitForTransactionReceipt, writeContract } from 'wagmi/actions';
 
-import { InsufficientGasError } from '#/constants/error.js';
+import { InsufficientGasError, TransactionStatusUncertainError } from '#/constants/error.js';
 import {
     ARBITRUM_CHAIN_ID,
     ARBITRUM_USDC_ADDRESS,
@@ -17,6 +17,10 @@ import {
 } from '#/constants/hyperliquid.js';
 import { enqueueLoadingMessage } from '#/helpers/enqueueMessage.js';
 import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
+import {
+    captureErc20TransferBaseline,
+    waitForConfirmedErc20TransferHash,
+} from '#/helpers/freeGas/waitForConfirmedErc20Transfer.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
 import { resolveEvmConnector, switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
 import type { TransferProgressReporter } from '#/helpers/transfer/progress.js';
@@ -63,28 +67,59 @@ export function useDepositArbitrumUsdcToHyperliquid({ toastId, onProgress, onSet
                     account: embeddedAddress as Address,
                 });
 
-                let txHash: Address;
-                const freeGasResult = await tryFreeGasTransaction({
-                    chainId: ARBITRUM_CHAIN_ID,
-                    txType: FreeGasTxType.TokenTransfer,
+                const publicClient = createWagmiPublicClient(ARBITRUM_CHAIN_ID, resolvePublicRpcUrl(ARBITRUM_CHAIN_ID));
+                const recoveryBaseline = await captureErc20TransferBaseline({
+                    client: publicClient,
+                    tokenAddress: ARBITRUM_USDC_ADDRESS,
                     from: embeddedAddress as Address,
-                    to: ARBITRUM_USDC_ADDRESS,
-                    data: encodeFunctionData({
-                        abi: erc20Abi,
-                        functionName: 'transfer',
-                        args: [HYPERLIQUID_DEPOSIT_ADDRESS, parsedValue],
-                    }),
+                    to: HYPERLIQUID_DEPOSIT_ADDRESS,
                 });
+
+                let txHash: Address;
+                let hasShownConfirming = false;
+                let freeGasResult: Awaited<ReturnType<typeof tryFreeGasTransaction>> | undefined;
+                try {
+                    freeGasResult = await tryFreeGasTransaction({
+                        chainId: ARBITRUM_CHAIN_ID,
+                        txType: FreeGasTxType.TokenTransfer,
+                        from: embeddedAddress as Address,
+                        to: ARBITRUM_USDC_ADDRESS,
+                        data: encodeFunctionData({
+                            abi: erc20Abi,
+                            functionName: 'transfer',
+                            args: [HYPERLIQUID_DEPOSIT_ADDRESS, parsedValue],
+                        }),
+                    });
+                } catch (error) {
+                    if (!TransactionStatusUncertainError.is(error) || !recoveryBaseline) {
+                        throw error;
+                    }
+                    if (onProgress) onProgress('confirming');
+                    else
+                        enqueueLoadingMessage(<Trans>Your funds are on the way...</Trans>, {
+                            toastId,
+                            dismissible: true,
+                        });
+                    hasShownConfirming = true;
+
+                    const recoveredHash = await waitForConfirmedErc20TransferHash({
+                        client: publicClient,
+                        tokenAddress: ARBITRUM_USDC_ADDRESS,
+                        from: embeddedAddress as Address,
+                        to: HYPERLIQUID_DEPOSIT_ADDRESS,
+                        value: parsedValue,
+                        baseline: recoveryBaseline,
+                    });
+                    if (!recoveredHash) throw error;
+                    freeGasResult = { type: 'free-gas', hash: recoveredHash };
+                }
+
                 if (freeGasResult.type === 'free-gas') {
                     txHash = freeGasResult.hash as Address;
                 } else {
                     let gas: bigint | undefined;
                     try {
-                        const client = createWagmiPublicClient(
-                            ARBITRUM_CHAIN_ID,
-                            resolvePublicRpcUrl(ARBITRUM_CHAIN_ID),
-                        );
-                        const estimated = await client.estimateContractGas({
+                        const estimated = await publicClient.estimateContractGas({
                             ...transferCall,
                             account: embeddedAddress as Address,
                         });
@@ -101,13 +136,9 @@ export function useDepositArbitrumUsdcToHyperliquid({ toastId, onProgress, onSet
                     }
 
                     if (gas) {
-                        const client = createWagmiPublicClient(
-                            ARBITRUM_CHAIN_ID,
-                            resolvePublicRpcUrl(ARBITRUM_CHAIN_ID),
-                        );
                         const [gasPrice, nativeBalance] = await Promise.all([
-                            client.getGasPrice(),
-                            client.getBalance({ address: embeddedAddress as Address }),
+                            publicClient.getGasPrice(),
+                            publicClient.getBalance({ address: embeddedAddress as Address }),
                         ]);
                         const fee = gas * gasPrice;
                         if (nativeBalance < fee) {
@@ -122,8 +153,14 @@ export function useDepositArbitrumUsdcToHyperliquid({ toastId, onProgress, onSet
                     });
                 }
 
-                if (onProgress) onProgress('confirming');
-                else enqueueLoadingMessage(<Trans>Your funds are on the way...</Trans>, { toastId, dismissible: true });
+                if (!hasShownConfirming) {
+                    if (onProgress) onProgress('confirming');
+                    else
+                        enqueueLoadingMessage(<Trans>Your funds are on the way...</Trans>, {
+                            toastId,
+                            dismissible: true,
+                        });
+                }
                 await waitForTransactionReceipt(wagmiConfig, {
                     hash: txHash,
                     chainId: ARBITRUM_CHAIN_ID,

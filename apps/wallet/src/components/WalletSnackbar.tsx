@@ -3,7 +3,7 @@ import { SNACKBAR_ACTION_CLASS, SnackbarContent } from '@dimensiondev/ui/Snackba
 import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode } from 'react';
 
-export type WalletSnackbarVariant = 'success' | 'error' | 'loading';
+export type WalletSnackbarVariant = 'success' | 'error' | 'warning' | 'loading';
 
 export interface WalletSnackbarAction {
     label: ReactNode;

@@ -56,6 +56,10 @@ export function enqueueErrorMessage(message: SnackbarMessage, options?: EnqueueM
     return enqueueMessage('error', message, options);
 }
 
+export function enqueueWarningMessage(message: SnackbarMessage, options?: EnqueueMessageOptions): string {
+    return enqueueMessage('warning', message, options);
+}
+
 export function enqueueLoadingMessage(message: SnackbarMessage, options?: EnqueueLoadingMessageOptions): string {
     return enqueueMessage('loading', message, options);
 }

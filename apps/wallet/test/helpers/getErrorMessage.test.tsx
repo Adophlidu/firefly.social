@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BaseError, InsufficientFundsError, UserRejectedRequestError } from 'viem';
 
 import { BelowMinimumDepositError, FundsNotArrivedError, TransactionStatusUncertainError } from '#/constants/error.js';
+import { RelayBridgeFailedError } from '#/helpers/swap/waitForRelayBridgeStatus.js';
 import { getUserFacingErrorMessage } from '../../src/helpers/getErrorMessage.js';
 
 describe('getUserFacingErrorMessage stock swap errors', () => {
@@ -49,6 +50,16 @@ describe('getUserFacingErrorMessage transfer errors', () => {
     it('maps an uncertain submission error nested as a cause', () => {
         const error = new Error('Send failed', { cause: new TransactionStatusUncertainError('Failed to fetch') });
         expect(getUserFacingErrorMessage(error).id).toBe('transaction-status-uncertain');
+    });
+
+    it('maps a refunded Relay bridge error', () => {
+        const error = new RelayBridgeFailedError({ status: 'refund' });
+        expect(getUserFacingErrorMessage(error).id).toBe('relay-bridge-failed');
+    });
+
+    it('maps a slippage min-return error', () => {
+        const error = new Error('execution reverted: Min return not reached');
+        expect(getUserFacingErrorMessage(error).id).toBe('min-return-not-reached');
     });
 });
 

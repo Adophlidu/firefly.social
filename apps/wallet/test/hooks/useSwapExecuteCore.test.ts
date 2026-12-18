@@ -18,7 +18,11 @@ import {
 } from 'viem';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { enqueueErrorMessage, enqueueLoadingMessage } from '../../src/helpers/enqueueMessage.js';
+import { TransactionStatusUncertainError } from '#/constants/error.js';
+import { closeSnackbar, enqueueErrorMessage, enqueueLoadingMessage } from '#/helpers/enqueueMessage.js';
+import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
+import { RelayBridgeFailedError } from '#/helpers/swap/waitForRelayBridgeStatus.js';
+import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 import { config } from '../../src/configs/wagmiClient.js';
 import { SwapExecutionErrorCode, useSwapExecuteCore } from '../../src/hooks/swap/useSwapExecuteCore.js';
 import { getStockSwapQuoteQueryKey, useSwapQuoteCore } from '../../src/hooks/swap/useSwapQuoteCore.js';
@@ -27,6 +31,7 @@ import type { StockQuote, SwapToken } from '../../src/providers/swap/types.js';
 
 const mocks = vi.hoisted(() => ({
     endpoint: null as SwapEndpoint | null,
+    evmConnectorId: 'privy',
     estimateGas: vi.fn().mockResolvedValue(21_000n),
     waitForEthereumTransaction: vi.fn().mockResolvedValue(undefined),
     executeEvmApproval: vi.fn().mockResolvedValue(undefined),
@@ -61,7 +66,7 @@ vi.mock('wagmi', () => ({
     useConnections: () => [
         {
             accounts: ['0x1111111111111111111111111111111111111111'],
-            connector: { id: 'privy' },
+            connector: { id: mocks.evmConnectorId },
         },
     ],
 }));
@@ -231,6 +236,8 @@ function createEndpoint() {
     return {
         getStockQuote: vi.fn(),
         createStockOrder: vi.fn(),
+        getCrossChainBuildTx: vi.fn(),
+        getRelayBridgeStatus: vi.fn(),
     } as unknown as SwapEndpoint;
 }
 
@@ -318,6 +325,7 @@ afterAll(() => {
 
 beforeEach(() => {
     vi.clearAllMocks();
+    mocks.evmConnectorId = 'privy';
     mocks.walletRequest.mockResolvedValue('0xsigned');
     mocks.sendTransaction.mockResolvedValue('0xhash');
     mocks.estimateGas.mockResolvedValue(21_000n);
@@ -854,5 +862,146 @@ describe('estimateSwapGas fallback gas hint', () => {
         await expect(estimateSwapGas(config, estimateGasParams, { fallbackGasLimit: 3_000_000n })).rejects.toThrow(
             /min return not reached/i,
         );
+    });
+});
+
+describe('useSwapExecuteCore uncertain free-gas Relay recovery and throwError handling', () => {
+    const bscUsdt: SwapToken = {
+        address: '0x55d398326f99059ff775485246999027b3197955',
+        symbol: 'USDT',
+        name: 'Tether USD',
+        decimals: 18,
+        chainId: 56,
+    };
+    const hyperliquidUsdc: SwapToken = {
+        address: '0x00000000000000000000000000000000',
+        symbol: 'USDC',
+        name: 'USDC',
+        decimals: 6,
+        chainId: 1337,
+    };
+    const requestId = '0x1111111111111111111111111111111111111111111111111111111111111111';
+    const recoveredHash = '0xabcdef0000000000000000000000000000000000000000000000000000000001';
+
+    async function renderCrossChainDeposit(overrides?: Partial<Parameters<typeof useSwapExecuteCore>[0]>) {
+        mocks.evmConnectorId = PRIVY_CONNECTOR_ID;
+        const endpoint = createEndpoint();
+        vi.mocked(endpoint.getCrossChainBuildTx).mockResolvedValue({
+            fromTokenAmount: '20000000000000000000',
+            toTokenAmount: '19950000',
+            minimumReceive: '19900000',
+            requestId,
+            tx: {
+                from: walletAddress,
+                to: bscUsdt.address,
+                data: '0xa9059cbb',
+                value: '0',
+                gas: '100000',
+            },
+        });
+        mocks.endpoint = endpoint;
+        const callbacks = createCallbacks();
+        const onSubmitted = vi.fn();
+        await renderHook(callbacks, {
+            fromToken: bscUsdt,
+            toToken: hyperliquidUsdc,
+            fromAmount: '20',
+            fromChainId: 56,
+            toChainId: 1337,
+            recipientAddress: walletAddress,
+            freeGasTxType: FreeGasTxType.TokenTransfer,
+            throwError: true,
+            onSubmitted,
+            ...overrides,
+        });
+        return { callbacks, endpoint, onSubmitted };
+    }
+
+    it('recovers and completes as success when Relay already filled a timed-out free-gas deposit', async () => {
+        const { callbacks, endpoint, onSubmitted } = await renderCrossChainDeposit();
+        vi.mocked(tryFreeGasTransaction).mockRejectedValue(
+            new TransactionStatusUncertainError('operation was aborted due to timeout'),
+        );
+        vi.mocked(endpoint.getRelayBridgeStatus).mockResolvedValue({
+            status: 'success',
+            inTxHashes: [recoveredHash],
+            txHashes: ['0xdest'],
+        });
+
+        await execute();
+
+        expect(mocks.sendTransaction).not.toHaveBeenCalled();
+        expect(onSubmitted).toHaveBeenCalledOnce();
+        expect(mocks.waitForEthereumTransaction).not.toHaveBeenCalled();
+        expect(callbacks.onFromAmountChange).toHaveBeenCalledWith('');
+        expect(callbacks.onSuccess).toHaveBeenCalledWith(
+            expect.objectContaining({ hash: recoveredHash, chainId: 56, isCrossChain: true }),
+            expect.any(Object),
+        );
+        expect(enqueueErrorMessage).not.toHaveBeenCalled();
+    });
+
+    it('continues waiting for confirmation and bridge fill once Relay sees the origin hash', async () => {
+        const { callbacks, endpoint, onSubmitted } = await renderCrossChainDeposit();
+        vi.mocked(tryFreeGasTransaction).mockRejectedValue(
+            new TransactionStatusUncertainError('operation was aborted due to timeout'),
+        );
+        vi.mocked(endpoint.getRelayBridgeStatus)
+            .mockResolvedValueOnce({ status: 'waiting', inTxHashes: [] })
+            .mockResolvedValueOnce({ status: 'pending', inTxHashes: [recoveredHash] })
+            .mockResolvedValueOnce({ status: 'success', inTxHashes: [recoveredHash], txHashes: ['0xdest'] });
+
+        await execute();
+
+        expect(mocks.sendTransaction).not.toHaveBeenCalled();
+        expect(onSubmitted).toHaveBeenCalledOnce();
+        expect(mocks.waitForEthereumTransaction).toHaveBeenCalledWith(expect.anything(), 56, recoveredHash);
+        expect(callbacks.onSuccess).toHaveBeenCalledWith(
+            expect.objectContaining({ hash: recoveredHash }),
+            expect.any(Object),
+        );
+        expect(enqueueErrorMessage).not.toHaveBeenCalled();
+    });
+
+    it('surfaces RelayBridgeFailedError without a duplicate toast when Relay refunds a recovered deposit', async () => {
+        const { callbacks, endpoint } = await renderCrossChainDeposit();
+        vi.mocked(tryFreeGasTransaction).mockRejectedValue(
+            new TransactionStatusUncertainError('operation was aborted due to timeout'),
+        );
+        vi.mocked(endpoint.getRelayBridgeStatus).mockResolvedValue({
+            status: 'refund',
+            inTxHashes: [recoveredHash],
+        });
+
+        let caught: unknown;
+        await act(async () => {
+            caught = await currentResult?.execute().catch((error: unknown) => error);
+        });
+
+        expect(caught).toBeInstanceOf(RelayBridgeFailedError);
+        expect(callbacks.onSuccess).not.toHaveBeenCalled();
+        expect(enqueueErrorMessage).not.toHaveBeenCalled();
+        expect(closeSnackbar).toHaveBeenCalledOnce();
+    });
+
+    it('rethrows TransactionStatusUncertainError without a duplicate toast when Relay never sees the deposit', async () => {
+        const { callbacks, endpoint } = await renderCrossChainDeposit();
+        const uncertain = new TransactionStatusUncertainError('operation was aborted due to timeout');
+        vi.mocked(tryFreeGasTransaction).mockRejectedValue(uncertain);
+        vi.mocked(endpoint.getRelayBridgeStatus).mockResolvedValue({
+            status: 'waiting',
+            inTxHashes: [],
+        });
+
+        let caught: unknown;
+        await act(async () => {
+            caught = await currentResult?.execute().catch((error: unknown) => error);
+        });
+
+        expect(caught).toBe(uncertain);
+        expect(mocks.sendTransaction).not.toHaveBeenCalled();
+        expect(callbacks.onSuccess).not.toHaveBeenCalled();
+        expect(enqueueErrorMessage).not.toHaveBeenCalled();
+        expect(closeSnackbar).toHaveBeenCalledOnce();
     });
 });

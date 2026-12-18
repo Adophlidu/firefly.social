@@ -17,7 +17,12 @@ import {
     MIN_HYPERLIQUID_DEPOSIT_USDC,
 } from '#/constants/hyperliquid.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
-import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import {
+    closeSnackbar,
+    enqueueErrorMessage,
+    enqueueSuccessMessage,
+    enqueueWarningMessage,
+} from '#/helpers/enqueueMessage.js';
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
 import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
@@ -176,10 +181,19 @@ export function useDepositToHyperliquid({
         onError(error: unknown) {
             store.set(showEmbeddedWalletUIAtom, true);
             closeSnackbar(toastId);
-            publishPerpsMutation('deposit', 'failed');
             // Nothing arrived to deposit yet: the caller says the withdrawal is late, which is not a failure.
-            if (FundsNotArrivedError.is(error)) return;
-            const { message: userHint, details } = getUserFacingErrorMessage(error);
+            if (FundsNotArrivedError.is(error)) {
+                publishPerpsMutation('deposit', 'failed');
+                return;
+            }
+            const { id, message: userHint, details } = getUserFacingErrorMessage(error);
+            if (id === 'transaction-status-uncertain') {
+                void invalidatePerpsQueries(queryClient, { includeTokenBalance: true });
+                void queryClient.invalidateQueries({ queryKey: ['multi-chain-token'] });
+                enqueueWarningMessage(<Trans>Transaction unconfirmed</Trans>, { description: userHint });
+                return;
+            }
+            publishPerpsMutation('deposit', 'failed');
             enqueueErrorMessage(<Trans>Deposit failed.</Trans>, { description: userHint || details });
         },
         onSettled,
