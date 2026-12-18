@@ -21,6 +21,7 @@ import BigNumber from 'bignumber.js';
 import { useEffect, useMemo } from 'react';
 
 import { STALE_TIMES } from '#/constants/query.js';
+import { addPerpsDexAccountValues } from '#/helpers/perps/addPerpsDexAccountValues.js';
 
 export interface UseHyperliquidProfileAccountResult {
     accountValue: string | undefined;
@@ -41,8 +42,10 @@ export interface UseHyperliquidProfileAccountResult {
  *
  * Portfolio uses `computePerpsAccountValue` so unified / portfolio /
  * DEX-abstraction accounts report `spotTotalUsd` (spot + perps) instead of the
- * raw perps-only `marginSummary.accountValue`. PnL is summed across every
- * HIP-3 dex (e.g. `xyz:SOFTBANK`) with BigNumber-exact addition.
+ * raw perps-only `marginSummary.accountValue`. Outside unified and portfolio
+ * margin, every HIP-3 dex's own account value is added on top (see
+ * `addPerpsDexAccountValues`). PnL is summed
+ * across every HIP-3 dex (e.g. `xyz:SOFTBANK`) with BigNumber-exact addition.
  */
 export function useHyperliquidProfileAccount(address: string): UseHyperliquidProfileAccountResult {
     // Self-contained read-only client — the profile page has no PerpsClientProvider.
@@ -96,8 +99,10 @@ export function useHyperliquidProfileAccount(address: string): UseHyperliquidPro
         })),
     });
 
-    // Portfolio — same formula as the wallet's PerpsAccountPage.tsx.
+    // Portfolio — the wallet's PerpsAccountPage.tsx formula, plus the HIP-3
+    // dexes, which the profile shows for any address, not only unified ones.
     const accountValue = useMemo(() => {
+        const mode = normalizePerpsAbstractionMode(abstraction.data);
         const summary = account.data
             ? {
                   accountValue: account.data.marginSummary?.accountValue,
@@ -105,15 +110,15 @@ export function useHyperliquidProfileAccount(address: string): UseHyperliquidPro
               }
             : undefined;
         const spotData = buildPerpsSpotData(spotAccount.data, spotMarkets.data);
-        const computed = computePerpsAccountValue({
-            mode: normalizePerpsAbstractionMode(abstraction.data),
-            summary,
-            spotData,
-        });
+        const computed = computePerpsAccountValue({ mode, summary, spotData });
         // Fall back to the raw perps account value while spot data is still
         // loading (matches PerpsAccountPage.tsx balance computation).
-        return computed.accountValue ?? account.data?.marginSummary?.accountValue;
-    }, [abstraction.data, account.data, spotAccount.data, spotMarkets.data]);
+        const value = computed.accountValue ?? account.data?.marginSummary?.accountValue;
+        const dexAccountValues = accountQueries.flatMap((query, index) =>
+            dexes[index] ? [query.data?.marginSummary?.accountValue] : [],
+        );
+        return addPerpsDexAccountValues(value, mode, dexAccountValues);
+    }, [abstraction.data, account.data, spotAccount.data, spotMarkets.data, accountQueries, dexes]);
 
     // Positions across every dex (default '' first, then named dexes).
     const positions = useMemo(
