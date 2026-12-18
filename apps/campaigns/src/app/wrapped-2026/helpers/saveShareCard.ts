@@ -23,6 +23,14 @@ interface Cell {
     text: boolean;
 }
 
+interface QrPaths {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    paths: Array<{ d: string; fill: string }>;
+}
+
 function fontOf(element: Element | null, fallback: string) {
     return element ? getComputedStyle(element).fontFamily : fallback;
 }
@@ -50,8 +58,14 @@ function wrap(context: CanvasRenderingContext2D, text: string, width: number) {
 }
 
 function roundRect(context: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+    const radius = Math.min(r, w / 2, h / 2);
     context.beginPath();
-    context.roundRect(x, y, w, h, r);
+    context.moveTo(x + radius, y);
+    context.arcTo(x + w, y, x + w, y + h, radius);
+    context.arcTo(x + w, y + h, x, y + h, radius);
+    context.arcTo(x, y + h, x, y, radius);
+    context.arcTo(x, y, x + w, y, radius);
+    context.closePath();
 }
 
 /** Lays the card out; with `draw` false it only measures and returns the height. */
@@ -64,7 +78,7 @@ function layout(
         hatLine: string;
         cells: Cell[];
         footer: string;
-        qr: HTMLImageElement | null;
+        qr: QrPaths | null;
         numFont: string;
         sansFont: string;
     },
@@ -178,7 +192,15 @@ function layout(
             context.lineWidth = 2.5;
             context.strokeStyle = INK;
             context.stroke();
-            context.drawImage(card.qr, x + 7.5, y + 7.5, QR_SIZE, QR_SIZE);
+            context.save();
+            context.translate(x + 7.5, y + 7.5);
+            context.scale(QR_SIZE / card.qr.width, QR_SIZE / card.qr.height);
+            if (card.qr.x || card.qr.y) context.translate(-card.qr.x, -card.qr.y);
+            for (const path of card.qr.paths) {
+                context.fillStyle = path.fill;
+                context.fill(new Path2D(path.d));
+            }
+            context.restore();
         }
     }
     y += footerHeight;
@@ -192,23 +214,45 @@ function layout(
     return y + PAD;
 }
 
-/** The card's QR code SVG as an image the canvas can draw; null if it is missing or fails to load. */
-async function loadQrImage(card: HTMLElement) {
+/**
+ * Reads the rendered QR SVG's vector paths so the canvas draws them directly via `Path2D`.
+ * Avoids `data:image/svg+xml` `<Image>` draws, which can taint the canvas in mobile WebViews
+ * and make `toDataURL()` throw `SecurityError`.
+ */
+function readQrPaths(card: HTMLElement): QrPaths | null {
+    if (typeof Path2D === 'undefined') return null;
     const svg = card.querySelector('.sc-qr svg');
     if (!svg) return null;
-    const image = new Image();
-    image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`;
-    try {
-        await image.decode();
-        return image;
-    } catch {
+    const parts = (svg.getAttribute('viewBox') ?? '')
+        .trim()
+        .split(/[\s,]+/)
+        .map(Number);
+    if (parts.length !== 4) return null;
+    const [x, y, width, height] = parts;
+    if (
+        x === undefined ||
+        y === undefined ||
+        width === undefined ||
+        height === undefined ||
+        !Number.isFinite(x) ||
+        !Number.isFinite(y) ||
+        !Number.isFinite(width) ||
+        !Number.isFinite(height) ||
+        width <= 0 ||
+        height <= 0
+    ) {
         return null;
     }
+    const paths = Array.from(svg.querySelectorAll('path'))
+        .map((path) => ({ d: path.getAttribute('d') ?? '', fill: path.getAttribute('fill') ?? '' }))
+        .filter((path) => path.d && path.fill);
+    if (!paths.length) return null;
+    return { x, y, width, height, paths };
 }
 
 /** Draws the rendered share card within `MAX_EDGE`; null when the browser has no 2D canvas. */
 async function renderShareCard(card: HTMLElement) {
-    await document.fonts.ready;
+    await document.fonts?.ready.catch(() => undefined);
     const data = {
         brand: textOf(card, '.sc-brand'),
         edition: textOf(card, '.demo-pill'),
@@ -220,7 +264,7 @@ async function renderShareCard(card: HTMLElement) {
             text: cell.querySelector('.v')?.classList.contains('text') ?? false,
         })),
         footer: textOf(card, '.sc-footer'),
-        qr: await loadQrImage(card),
+        qr: readQrPaths(card),
         numFont: fontOf(card.querySelector('.sc-cell .v:not(.text)'), 'sans-serif'),
         sansFont: fontOf(card, 'sans-serif'),
     };

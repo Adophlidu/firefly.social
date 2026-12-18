@@ -43,4 +43,22 @@ describe('fetchImageAsMediaObject', () => {
 
         await expect(fetchImageAsMediaObject('https://example.com/missing.png')).rejects.toThrow();
     });
+
+    it('decodes base64 image data URLs locally without calling fetch', async () => {
+        const fetchMock = vi.fn();
+        vi.stubGlobal('fetch', fetchMock);
+
+        const media = await fetchImageAsMediaObject('data:image/png;base64,AQID', 'card.png');
+        expect(fetchMock).not.toHaveBeenCalled();
+        expect(media.file.name).toBe('card.png');
+        expect(media.mimeType).toBe('image/png');
+        expect(Array.from(new Uint8Array(await media.file.arrayBuffer()))).toEqual([1, 2, 3]);
+    });
+
+    it.each(['data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=', 'data:text/html;base64,PGh0bWw+'])(
+        'refuses disallowed data URL %s',
+        async (url) => {
+            await expect(fetchImageAsMediaObject(url)).rejects.toThrow('Unsupported image type');
+        },
+    );
 });
