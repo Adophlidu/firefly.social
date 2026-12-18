@@ -1,10 +1,12 @@
 import { SupportedMethod } from '@dimensiondev/native-bridge';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
-const requestFireflyApi = vi.fn();
-const requestNativeBridge = vi.fn();
-const isEmbedded = vi.fn(() => false);
-const nativeBridgeProvider = { supported: false };
+const { requestFireflyApi, requestNativeBridge, isEmbedded, nativeBridgeProvider } = vi.hoisted(() => ({
+    requestFireflyApi: vi.fn(),
+    requestNativeBridge: vi.fn(),
+    isEmbedded: vi.fn(() => false),
+    nativeBridgeProvider: { supported: false },
+}));
 
 vi.mock('#/app/wrapped-2026/campaign.js', () => ({
     campaign: { requestFireflyApi: (...args: unknown[]) => requestFireflyApi(...args) },

@@ -3,7 +3,7 @@ import type { ComposeMention } from '@dimensiondev/iframe-bridge';
 import type { Profile } from '@dimensiondev/types/firefly';
 
 import { transformComposeTextToChars } from '#/helpers/transformComposeTextToChars.js';
-import type { Chars, MentionChars } from '#/types/chars.js';
+import type { Chars, ComplexChars, MentionChars } from '#/types/chars.js';
 
 const SOCIAL_PLATFORMS = new Set<string>([
     FireflyPlatform.Twitter,
@@ -25,7 +25,7 @@ function toProfiles(mention: ComposeMention): Profile[] {
         }));
 }
 
-function flattenChars(chars: Chars): Array<string | MentionChars> {
+function flattenChars(chars: Chars): Array<string | ComplexChars> {
     if (typeof chars === 'string') return chars ? [chars] : [];
     return chars;
 }
