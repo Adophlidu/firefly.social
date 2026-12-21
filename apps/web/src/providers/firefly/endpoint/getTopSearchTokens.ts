@@ -7,17 +7,16 @@ import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { TrendingTokensResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
+const DEFAULT_TOP_SEARCH_POOLS = 10;
+
 export async function getTopSearchTokens({ indicator }: { indicator?: PageIndicator } = {}) {
-    const page = !indicator?.id || indicator.id === '0' ? 1 : Number(indicator.id);
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/token/topsearch', {
-        page,
+        pools: DEFAULT_TOP_SEARCH_POOLS,
     });
     const response = await fireflySessionHolder.fetch<TrendingTokensResponse>(url);
     const data = resolveFireflyResponseData(response);
 
-    const formattedData = data.map((item) => {
-        return formatTrendingToken(item, 'h24');
-    });
+    const formattedData = Array.isArray(data) ? data.map((item) => formatTrendingToken(item, 'h24')) : [];
 
     const currentIndicator = createIndicator(indicator);
 
