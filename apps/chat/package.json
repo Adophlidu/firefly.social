@@ -35,7 +35,7 @@
         "@dimensiondev/utils": "workspace:^",
         "eve": "1.0.2",
         "idb": "^8.0.4",
-        "next": "16.5.0",
+        "next": "16.5.1",
         "react": "19.2.9",
         "react-dom": "19.2.9"
     },

@@ -18,7 +18,7 @@
         "@dimensiondev/utils": "workspace:^",
         "@dimensiondev/workers-shared": "workspace:*",
         "@hono/zod-validator": "^0.7.6",
-        "hono": "^4.13.23",
+        "hono": "^4.13.24",
         "viem": "^2.56.9",
         "zod": "^4.6.7"
     },
