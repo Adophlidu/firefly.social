@@ -130,7 +130,7 @@ function withSlug(item: MappedMatch, events: GammaEvent[]): BracketMatch {
 }
 
 /** An all-TBD bracket, served while PandaScore is unconfigured or unavailable. */
-export function emptyBracket(): BracketData {
+function emptyBracket(): BracketData {
     return {
         stage1: buildSwissStage([]),
         stage2: buildSwissStage([]),
